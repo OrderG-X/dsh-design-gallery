@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>发现 · 墨光日报</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .hot-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .htag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 13px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .rank-list {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    padding: 4px 14px;
+  }
+  .rank-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rank-item:last-child { border-bottom: 0; }
+  .rank-no {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--muted);
+    width: 22px;
+    flex: 0 0 22px;
+  }
+  .rank-no.top { color: var(--primary); }
+  .rank-text { flex: 1; min-width: 0; display: block; min-height: 44px; }
+  .rank-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+  .rank-sub { font-size: var(--fs-xs); color: var(--muted); margin-top: 3px; }
+
+  .column-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    margin-bottom: 10px;
+  }
+  .col-seal {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--r-sm);
+    flex: 0 0 52px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 800;
+    color: #FFFDF9;
+  }
+  .col-body { flex: 1; min-width: 0; }
+  .col-name { font-family: var(--font-serif); font-size: 16px; font-weight: 700; }
+  .col-desc { font-size: var(--fs-xs); color: var(--muted); margin-top: 3px; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></symbol>
+  <symbol id="i-bm" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14.8l-6.5-3.8-6.5 3.8V5.5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M7 8.5h10M7 12h6M7 15.5h8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 19.2c1.2-3.5 4-5.2 7-5.2s5.8 1.7 7 5.2"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="masthead thin">
+  <a class="nav-back" href="home.html"><svg class="ico"><use href="#i-back"/></svg><span>返回</span></a>
+  <span class="masthead-title">发现与检索</span>
+  <span style="width:44px"></span>
+</header>
+
+<main class="page">
+  <label class="search-box">
+    <svg class="ico"><use href="#i-search"/></svg>
+    <input type="search" placeholder="搜索文章标题、专栏作者或议题" aria-label="搜索文章">
+  </label>
+
+  <div class="hot-tags">
+    <a class="htag" href="article.html">旧船坞改造</a>
+    <a class="htag" href="article.html">端侧芯片</a>
+    <a class="htag" href="article.html">海岛微电网</a>
+    <a class="htag" href="article.html">中文宋体</a>
+    <a class="htag" href="article.html">夜间公交</a>
+  </div>
+
+  <div class="sec-head">
+    <h2>今日热读排行</h2>
+    <span class="mono" style="font-size:11px;color:var(--muted)">每小时更新</span>
+  </div>
+
+  <ol class="rank-list">
+    <li class="rank-item">
+      <span class="rank-no top">01</span>
+      <a class="rank-text" href="article.html">
+        <div class="rank-title">把旧船坞改成市民图书馆：一场历时六年的空间更新实验</div>
+        <div class="rank-sub">城市建筑 · 4.8 万阅读</div>
+      </a>
+    </li>
+    <li class="rank-item">
+      <span class="rank-no top">02</span>
+      <a class="rank-text" href="article.html">
+        <div class="rank-title">低功耗传感器架构演进：微瓦级待机如何改变穿戴设备</div>
+        <div class="rank-sub">芯片工程 · 3.6 万阅读</div>
+      </a>
+    </li>
+    <li class="rank-item">
+      <span class="rank-no top">03</span>
+      <a class="rank-text" href="article.html">
+        <div class="rank-title">海岛微电网实录：台风过境后十二小时自愈</div>
+        <div class="rank-sub">气候能源 · 2.9 万阅读</div>
+      </a>
+    </li>
+    <li class="rank-item">
+      <span class="rank-no">04</span>
+      <a class="rank-text" href="article.html">
+        <div class="rank-title">精密机床厂里的年轻调试师与微米级手感</div>
+        <div class="rank-sub">制造现场 · 2.2 万阅读</div>
+      </a>
+    </li>
+    <li class="rank-item">
+      <span class="rank-no">05</span>
+      <a class="rank-text" href="article.html">
+        <div class="rank-title">小屏读长文：中文宋体字重与行距的十年试错笔记</div>
+        <div class="rank-sub">字体排版 · 1.9 万阅读</div>
+      </a>
+    </li>
+  </ol>
+
+  <div class="sec-head subtle">
+    <h2>推荐出品刊物</h2>
+    <a class="sec-more" href="interests.html">全部 ›</a>
+  </div>
+
+  <a class="column-card" href="interests.html">
+    <div class="col-seal" style="background:#1E467A">工</div>
+    <div class="col-body">
+      <div class="col-name">工坊周报</div>
+      <div class="col-desc">聚焦开源软件、硬件工艺与工程一线拆解</div>
+    </div>
+    <span class="sub-pill is-on">已订</span>
+  </a>
+
+  <a class="column-card" href="interests.html">
+    <div class="col-seal" style="background:#1E5D46">川</div>
+    <div class="col-body">
+      <div class="col-name">山川纪行</div>
+      <div class="col-desc">城市行走、建筑测绘与地方生态田野调查</div>
+    </div>
+    <span class="sub-pill">+ 订阅</span>
+  </a>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab is-on" href="home.html"><svg class="ico"><use href="#i-news"/></svg><span>头条</span></a>
+  <a class="tab" href="interests.html"><svg class="ico"><use href="#i-grid"/></svg><span>兴趣</span></a>
+  <a class="tab" href="bookmarks.html"><svg class="ico"><use href="#i-bm"/></svg><span>收藏</span></a>
+  <a class="tab" href="profile.html"><svg class="ico"><use href="#i-user"/></svg><span>我的</span></a>
+</nav>
+</body>
+</html>
