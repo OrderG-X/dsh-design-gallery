@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="miniprogram">
+<title>确认订单 · 炉畔烘豆</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.addr-card { position: relative; display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: var(--r-md); padding: 14px 14px 18px; box-shadow: var(--shadow-card); overflow: hidden; }
+.addr-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: repeating-linear-gradient(135deg, #BA431E 0 12px, #FFFFFF 12px 18px, #3A251A 18px 30px, #FFFFFF 30px 36px); }
+.addr-pin { width: 34px; height: 34px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
+.addr-body { flex: 1; min-width: 0; }
+.addr-top { display: flex; align-items: center; gap: 6px; }
+.addr-top b { font-size: 15px; }
+.addr-top span { font-size: 13px; color: var(--muted); }
+.addr-det { margin-top: 4px; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+.o-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line-light); }
+.o-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.o-pic { width: 62px; height: 62px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+.o-info { flex: 1; min-width: 0; }
+.o-info h3 { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.o-info p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.o-right { text-align: right; flex-shrink: 0; }
+.o-right .price { font-size: 15px; display: inline-flex; align-items: baseline; }
+.o-right > small { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.kv { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line-light); font-size: 14px; }
+.kv:first-child { padding-top: 2px; }
+.kv:last-child { border-bottom: 0; padding-bottom: 2px; }
+.kv-k { color: var(--ink-2); white-space: nowrap; }
+.kv-v { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 500; text-align: right; }
+.kv-v.hi { color: var(--primary); font-weight: 700; }
+.note-txt { font-size: 13px; color: var(--muted); }
+.pay-bar { justify-content: space-between; }
+.pay-total { line-height: 1.25; }
+.pay-total b { font-size: 20px; color: var(--primary); }
+.pay-total small { display: block; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="mp-top">
+  <div class="mp-status"><span>9:41</span><span class="mp-sys"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2z"/><path d="M8 5.8c1.5 0 2.9.6 3.9 1.5l1.2-1.3A7.4 7.4 0 0 0 8 4a7.4 7.4 0 0 0-5.1 2l1.2 1.3c1-.9 2.4-1.5 3.9-1.5z"/><path d="M8 9.3c.6 0 1.2.2 1.6.6L8 11.6 6.4 9.9c.4-.4 1-.6 1.6-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" opacity=".5"/></svg></span></div>
+  <div class="mp-nav"><a class="mp-back" href="cart.html" aria-label="返回购物车"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>确认订单</h1></div>
+</header>
+
+<main class="mp-page">
+  <a class="addr-card" href="addresses.html">
+    <span class="addr-pin"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.8 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg></span>
+    <div class="addr-body">
+      <div class="addr-top"><span class="badge roast">默认</span><b>林晚舟</b><span class="num">138 0000 1248</span></div>
+      <p class="addr-det">浙江省杭州市西湖区文三路 208 号青松苑 3 幢 602 室</p>
+    </div>
+    <svg class="ico sm" style="color:var(--muted);" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+
+  <section class="card" style="margin-top:10px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+      <h2 style="font-size:14px;font-weight:700;">炉畔烘豆工坊</h2>
+      <span style="font-size:12px;color:var(--ok);font-weight:600;">预计明日上午现烘发货</span>
+    </div>
+    <div class="o-row">
+      <div class="o-pic" style="background:#F4E5D6;"><svg width="48" height="48" viewBox="0 0 72 72" aria-hidden="true"><path d="M18 14h36l4 46H14z" fill="#BA431E" stroke="#4D1E10" stroke-width="2"/><rect x="22" y="24" width="28" height="22" rx="4" fill="#FBF7F2"/><circle cx="36" cy="35" r="5" fill="#BA431E"/></svg></div>
+      <div class="o-info">
+        <h3>埃塞俄比亚耶加雪菲日晒豆</h3>
+        <p>浅烘整豆 · 200g</p>
+      </div>
+      <div class="o-right"><span class="price"><small>¥</small>78.00</span><small class="num">× 1</small></div>
+    </div>
+    <div class="o-row">
+      <div class="o-pic" style="background:#E6EFEA;"><svg width="48" height="48" viewBox="0 0 72 72" aria-hidden="true"><rect x="15" y="14" width="42" height="46" rx="5" fill="#3B6E56" stroke="#1E3D2E" stroke-width="2"/><rect x="21" y="22" width="30" height="24" rx="4" fill="#F6F1EA"/><path d="M27 34h18" stroke="#3B6E56" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="o-info">
+        <h3>云南保山蜜处理手冲挂耳</h3>
+        <p>中浅烘 · 10 袋礼盒</p>
+      </div>
+      <div class="o-right"><span class="price"><small>¥</small>43.00</span><small class="num">× 2</small></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kv"><span class="kv-k">配送方式</span><span class="kv-v">冷链直发 · 免运费</span></div>
+    <a class="kv" href="coupons.html"><span class="kv-k">优惠券</span><span class="kv-v hi">满 120 减 15（-¥15）<svg class="ico sm" style="color:var(--muted);" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="kv" href="invoice.html"><span class="kv-k">开具发票</span><span class="kv-v">电子普通发票 · 企业<svg class="ico sm" style="color:var(--muted);" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <div class="kv"><span class="kv-k">订单备注</span><span class="note-txt">请附手冲参数卡片，谢谢</span></div>
+  </section>
+
+  <section class="card">
+    <div class="kv"><span class="kv-k">商品总额</span><span class="kv-v num">¥164.00</span></div>
+    <div class="kv"><span class="kv-k">优惠券抵扣</span><span class="kv-v hi num">-¥15.00</span></div>
+    <div class="kv"><span class="kv-k">运费</span><span class="kv-v num">¥0.00</span></div>
+  </section>
+</main>
+
+<div class="mp-actionbar pay-bar">
+  <div class="pay-total">
+    <div class="num">实付 <b>¥149.00</b></div>
+    <small>共 3 件，已省 ¥15.00</small>
+  </div>
+  <a class="btn-primary" href="result.html">提交订单</a>
+</div>
+</body>
+</html>

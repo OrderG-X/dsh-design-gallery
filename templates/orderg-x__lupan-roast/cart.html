@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="miniprogram">
+<title>购物车 · 炉畔烘豆</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.shop-head { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line-light); }
+.shop-head h2 { flex: 1; font-size: 14px; font-weight: 700; }
+.promo-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 8px 10px; border-radius: var(--r-sm); background: var(--primary-soft); font-size: 12px; color: var(--primary-deep); }
+.promo-bar a { color: var(--primary); font-weight: 700; white-space: nowrap; }
+.c-item { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line-light); }
+.c-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+.c-thumb { width: 78px; height: 78px; border-radius: 10px; display: grid; place-items: center; padding: 6px; flex-shrink: 0; }
+.c-thumb.b1 { background: linear-gradient(145deg, #F6E9DC 0%, #EAD4BE 100%); }
+.c-thumb.b2 { background: linear-gradient(145deg, #E8EFEA 0%, #D4E3D8 100%); }
+.c-thumb.b3 { background: linear-gradient(145deg, #EFE9F2 0%, #DFD4E6 100%); }
+.c-thumb.off { background: #EFECE8; opacity: .65; }
+.c-body { flex: 1; min-width: 0; }
+.c-title { font-size: 14px; font-weight: 600; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-spec { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; height: 22px; padding: 0 8px; border-radius: 5px; background: var(--bg); font-size: 11px; color: var(--ink-2); }
+.c-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.c-foot .price { font-size: 16px; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.stepper span { width: 26px; height: 24px; display: grid; place-items: center; font-size: 13px; color: var(--ink); }
+.stepper .val { width: 28px; border-left: 1px solid var(--line-light); border-right: 1px solid var(--line-light); font-weight: 600; }
+.inv-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.inv-head h3 { font-size: 13px; font-weight: 700; color: var(--muted); }
+.inv-head span { font-size: 12px; color: var(--primary); font-weight: 600; }
+.settle-bar { position: fixed; left: 0; right: 0; bottom: 84px; z-index: 19; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: var(--surface); border-top: 1px solid var(--line); box-shadow: var(--shadow-bar); }
+.settle-all { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.settle-sum { display: flex; align-items: center; gap: 10px; }
+.sum-txt { text-align: right; line-height: 1.25; }
+.sum-txt b { font-size: 17px; color: var(--primary); }
+.sum-txt small { display: block; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="mp-top">
+  <div class="mp-status"><span>9:41</span><span class="mp-sys"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2z"/><path d="M8 5.8c1.5 0 2.9.6 3.9 1.5l1.2-1.3A7.4 7.4 0 0 0 8 4a7.4 7.4 0 0 0-5.1 2l1.2 1.3c1-.9 2.4-1.5 3.9-1.5z"/><path d="M8 9.3c.6 0 1.2.2 1.6.6L8 11.6 6.4 9.9c.4-.4 1-.6 1.6-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" opacity=".5"/></svg></span></div>
+  <div class="mp-nav left">
+    <h1 style="font-size:18px;font-weight:700;">购物车</h1>
+    <span class="badge roast num">共 4 件</span>
+  </div>
+</header>
+
+<main class="mp-page" style="padding-bottom:164px;">
+  <section class="card">
+    <div class="shop-head">
+      <span class="chk on" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+      <h2>炉畔烘豆 · 烘焙工坊直发</h2>
+      <span class="badge ok">48h 鲜烘</span>
+    </div>
+    <div class="promo-bar">
+      <span>已满 ¥120，结账自动立减 ¥15</span>
+      <a href="coupons.html">领更多券 ›</a>
+    </div>
+
+    <article class="c-item">
+      <span class="chk on" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+      <div class="c-thumb b1">
+        <svg width="64" height="64" viewBox="0 0 72 72" aria-hidden="true">
+          <path d="M18 14h36l4 46H14z" fill="#BA431E" stroke="#4D1E10" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="20" y="10" width="32" height="6" rx="2" fill="#8C2F13"/>
+          <rect x="22" y="24" width="28" height="22" rx="4" fill="#FBF7F2"/>
+          <circle cx="36" cy="35" r="5" fill="#BA431E"/>
+          <path d="M34 32c2 2 2 4 0 6" stroke="#FBF7F2" stroke-width="1.4" fill="none"/>
+        </svg>
+      </div>
+      <div class="c-body">
+        <h3 class="c-title">埃塞俄比亚耶加雪菲日晒豆</h3>
+        <span class="c-spec">浅烘整豆 · 200g</span>
+        <div class="c-foot">
+          <span class="price"><small>¥</small>78.00</span>
+          <div class="stepper"><span aria-hidden="true">−</span><span class="val num">1</span><span aria-hidden="true">+</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="c-item">
+      <span class="chk on" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+      <div class="c-thumb b2">
+        <svg width="64" height="64" viewBox="0 0 72 72" aria-hidden="true">
+          <rect x="15" y="14" width="42" height="46" rx="5" fill="#3B6E56" stroke="#1E3D2E" stroke-width="2"/>
+          <rect x="21" y="22" width="30" height="24" rx="4" fill="#F6F1EA"/>
+          <path d="M27 32h18M27 38h12" stroke="#3B6E56" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M15 20h42" stroke="#9AC4AE" stroke-width="2" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+      <div class="c-body">
+        <h3 class="c-title">云南保山蜜处理手冲挂耳</h3>
+        <span class="c-spec">中浅烘 · 10 袋礼盒</span>
+        <div class="c-foot">
+          <span class="price"><small>¥</small>43.00</span>
+          <div class="stepper"><span aria-hidden="true">−</span><span class="val num">2</span><span aria-hidden="true">+</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="c-item">
+      <span class="chk" aria-hidden="true"></span>
+      <div class="c-thumb b3">
+        <svg width="64" height="64" viewBox="0 0 72 72" aria-hidden="true">
+          <rect x="24" y="16" width="24" height="44" rx="7" fill="#5D4866" stroke="#2D2033" stroke-width="2"/>
+          <rect x="29" y="10" width="14" height="7" rx="2" fill="#2D2033"/>
+          <rect x="27" y="27" width="18" height="20" rx="3" fill="#FBF7F2"/>
+          <circle cx="36" cy="37" r="4.5" fill="#9A671F"/>
+        </svg>
+      </div>
+      <div class="c-body">
+        <h3 class="c-title">花魁冰滴浓缩液 8 颗尝鲜装</h3>
+        <span class="c-spec">柑橘花香 · 30ml×8</span>
+        <div class="c-foot">
+          <span class="price"><small>¥</small>62.00</span>
+          <div class="stepper"><span aria-hidden="true">−</span><span class="val num">1</span><span aria-hidden="true">+</span></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="card">
+    <div class="inv-head">
+      <h3>已售罄批次 (1)</h3>
+      <span>清空失效</span>
+    </div>
+    <article class="c-item" style="padding:6px 0 2px;">
+      <span class="badge stone">售罄</span>
+      <div class="c-thumb off" style="width:58px;height:58px;">
+        <svg width="46" height="46" viewBox="0 0 72 72" aria-hidden="true">
+          <path d="M18 14h36l4 46H14z" fill="#A69D95" stroke="#6E655E" stroke-width="2"/>
+          <rect x="22" y="26" width="28" height="18" rx="3" fill="#F4F0EC"/>
+        </svg>
+      </div>
+      <div class="c-body">
+        <h3 class="c-title" style="color:var(--muted);">哥斯达黎加红蜜处理微批次</h3>
+        <p style="font-size:12px;color:var(--muted);margin-top:4px;">本批已烘完，预计下周二补豆</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<div class="settle-bar">
+  <span class="settle-all"><span class="chk on" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>已选 3 件</span>
+  <div class="settle-sum">
+    <div class="sum-txt">
+      <div class="num">合计 <b>¥149.00</b></div>
+      <small>已享满减优惠 ¥15.00</small>
+    </div>
+    <a class="btn-primary" href="checkout.html">去结算 (3)</a>
+  </div>
+</div>
+
+<nav class="mp-tabbar" aria-label="底部导航">
+  <a class="on" href="cart.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 8.5H8L6 4H3"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/></svg><span>购物车</span></a>
+  <a href="coupons.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 6v12" stroke-dasharray="2 2"/></svg><span>优惠券</span></a>
+  <a href="addresses.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.8 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span>地址</span></a>
+  <a href="result.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span>订单</span></a>
+</nav>
+</body>
+</html>
