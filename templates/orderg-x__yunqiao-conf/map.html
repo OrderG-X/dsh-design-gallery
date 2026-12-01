@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>会场地图 · 云桥大会</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .floor-seg {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 8px;
+    background: rgba(118, 128, 148, 0.14);
+  }
+  .floor-seg span {
+    display: grid;
+    place-items: center;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 6px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .floor-seg .is-on {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  }
+
+  .map-stage {
+    position: relative;
+    width: 100%;
+    height: 368px;
+    background: #E8F2FC;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .map-svg { width: 100%; height: 100%; }
+  .map-controls {
+    position: absolute;
+    right: 12px;
+    bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .map-ctrl-stack {
+    display: flex;
+    flex-direction: column;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    border: 1px solid rgba(226, 230, 239, 0.9);
+    overflow: hidden;
+  }
+  .map-ctrl-btn {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+  }
+  .map-ctrl-btn + .map-ctrl-btn { border-top: 1px solid var(--line); }
+  .map-ctrl-btn .ico { width: 18px; height: 18px; }
+  .map-loc-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    border: 1px solid rgba(226, 230, 239, 0.9);
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+  }
+  .map-loc-btn .ico { width: 18px; height: 18px; }
+
+  .map-legend {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text);
+  }
+  .map-legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+
+  .sheet { padding: 14px var(--gutter) calc(var(--tab-h) + var(--home-bar) + 24px); }
+  .place-card { padding: 15px; }
+  .place-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .place-head h1 {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .place-sub { margin-top: 3px; font-size: var(--fs-sm); color: var(--muted); }
+  .walk-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .now-box {
+    margin-top: 12px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .now-bar { width: 3.5px; height: 34px; border-radius: 4px; background: var(--track-arch); flex: 0 0 3.5px; }
+  .now-txt { flex: 1; min-width: 0; }
+  .now-txt small { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--primary); }
+  .now-txt b {
+    display: block;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .poi-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3.2v3.2M16 3.2v3.2"/><path d="M8 13.5h3M8 17h6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.2" cy="8.5" r="3.3"/><path d="M3.5 19.2c.8-3.2 3-5 5.7-5s4.9 1.8 5.7 5"/><circle cx="16.8" cy="9.4" r="2.5"/><path d="M16 14.2c2.2.1 3.9 1.6 4.5 4.2"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 20.5s-6.2-5.4-6.2-10.6a6.2 6.2 0 1 1 12.4 0c0 5.2-6.2 10.6-6.2 10.6z"/><circle cx="12" cy="9.9" r="2.3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="m4.5 11.5 15-7-6.5 15-2-6.5z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="navbar">
+  <a class="nav-link" href="about.html">场馆说明</a>
+  <span class="navbar-title">会场地图</span>
+  <div class="floor-seg" aria-label="楼层选择">
+    <span>B1</span>
+    <span class="is-on">1F</span>
+    <span>2F</span>
+  </div>
+</header>
+
+<section class="map-stage" aria-label="滨海国际会展中心一层示意平面图">
+  <svg class="map-svg" viewBox="0 0 390 368" role="img" aria-label="云桥大会一层会场平面导览图">
+    <defs>
+      <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#CBE5FF"/>
+        <stop offset="1" stop-color="#AED5FF"/>
+      </linearGradient>
+      <filter id="bshadow" x="-5%" y="-5%" width="112%" height="116%">
+        <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1E3A8A" flood-opacity="0.12"/>
+      </filter>
+    </defs>
+
+    <rect width="390" height="368" fill="#F3F4F0"/>
+    <path d="M0 288 C75 278 145 305 225 294 C295 284 345 268 390 274 L390 368 L0 368 Z" fill="url(#sea)"/>
+    <path d="M24 320 q24 -6 48 0 t48 0" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M240 318 q22 -5 44 0 t44 0" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+
+    <path d="M0 0 L124 0 L114 82 L0 94 Z" fill="#DDEFD6"/>
+    <path d="M294 214 L390 198 L390 274 C345 268 295 284 260 289 Z" fill="#DDEFD6"/>
+    <circle cx="42" cy="48" r="10" fill="#BFE0B4"/><circle cx="64" cy="36" r="8" fill="#BFE0B4"/><circle cx="332" cy="242" r="11" fill="#BFE0B4"/>
+
+    <path d="M0 64 L390 36" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+    <path d="M0 64 L390 36" fill="none" stroke="#DFE4EC" stroke-width="1.2" stroke-dasharray="6 6"/>
+    <path d="M78 0 L60 286" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+    <path d="M312 0 L338 232" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+    <text x="176" y="47" font-family="PingFang SC, sans-serif" font-size="10" font-weight="600" fill="#64748B">蓝港北路</text>
+    <text x="20" y="182" font-family="PingFang SC, sans-serif" font-size="10" font-weight="600" fill="#64748B" transform="rotate(-86 20 182)">临海大道</text>
+
+    <g filter="url(#bshadow)">
+      <rect x="78" y="72" width="232" height="186" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    </g>
+
+    <rect x="88" y="82" width="110" height="82" rx="10" fill="#DBEAFE" stroke="#0B5FFF" stroke-width="2"/>
+    <text x="143" y="119" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#0A52DB">海湾厅 A</text>
+    <text x="143" y="136" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="10" fill="#1D4ED8">主会场 · 600 座</text>
+
+    <rect x="214" y="82" width="86" height="58" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.3"/>
+    <text x="257" y="109" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#4C38D6">珊瑚厅 B</text>
+    <text x="257" y="124" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="9.5" fill="#5B21B6">前端 / 设计</text>
+
+    <rect x="214" y="148" width="86" height="44" rx="9" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.3"/>
+    <text x="257" y="174" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="11.5" font-weight="700" fill="#166534">灯塔室 · 实验</text>
+
+    <rect x="88" y="178" width="68" height="70" rx="10" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="122" y="210" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="11" font-weight="700" fill="#0E6B85">餐饮</text>
+    <text x="122" y="225" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="10" fill="#0E6B85">茶歇廊</text>
+
+    <rect x="164" y="206" width="136" height="42" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="232" y="231" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="11" font-weight="600" fill="#334155">中庭签到台 · 开源展区</text>
+
+    <path d="M180 202 L180 172 L143 172 L143 160" fill="none" stroke="#0B5FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+
+    <circle cx="180" cy="202" r="9" fill="#0B5FFF" opacity=".2"/>
+    <circle cx="180" cy="202" r="4.8" fill="#0B5FFF" stroke="#FFFFFF" stroke-width="2"/>
+
+    <g transform="translate(143 90)">
+      <path d="M0 0 c-7-8 -11-14 -11-20 a11 11 0 1 1 22 0 c0 6 -4 12 -11 20 z" fill="#0B5FFF" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="0" cy="-20" r="4" fill="#FFFFFF"/>
+    </g>
+
+    <g transform="translate(274 26)" filter="url(#bshadow)">
+      <rect x="0" y="0" width="96" height="24" rx="12" fill="#0F172A"/>
+      <circle cx="13" cy="12" r="4.5" fill="#38BDF8"/>
+      <text x="24" y="16" font-family="PingFang SC, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">东港地铁 C 口</text>
+    </g>
+
+    <g transform="translate(131 308)" filter="url(#bshadow)">
+      <rect x="0" y="0" width="128" height="26" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <circle cx="14" cy="13" r="4.5" fill="#0A7A71"/>
+      <text x="25" y="17" font-family="PingFang SC, sans-serif" font-size="11" font-weight="600" fill="#0F172A">观澜露台 · 晚间酒会</text>
+    </g>
+
+    <g transform="translate(14 342)">
+      <path d="M0 6 H48 M0 2 V10 M48 2 V10" stroke="#334155" stroke-width="1.5"/>
+      <text x="54" y="10" font-family="PingFang SC, sans-serif" font-size="10" font-weight="600" fill="#334155">100 m</text>
+    </g>
+  </svg>
+
+  <div class="map-legend"><i></i>滨海国际会展中心 · 1F</div>
+
+  <div class="map-controls" aria-hidden="true">
+    <div class="map-ctrl-stack">
+      <span class="map-ctrl-btn"><svg class="ico"><use href="#i-plus"/></svg></span>
+      <span class="map-ctrl-btn"><svg class="ico"><use href="#i-minus"/></svg></span>
+    </div>
+    <span class="map-loc-btn"><svg class="ico"><use href="#i-nav"/></svg></span>
+  </div>
+</section>
+
+<main class="sheet">
+  <section class="card place-card">
+    <div class="place-head">
+      <div>
+        <h1>海湾厅 A · 一层主会场</h1>
+        <p class="place-sub">距中庭签到台 140 米 · 沿西侧连廊直达</p>
+      </div>
+      <span class="walk-chip tnum">步行 2 分钟</span>
+    </div>
+
+    <a class="now-box" href="session.html">
+      <span class="now-bar" aria-hidden="true"></span>
+      <div class="now-txt">
+        <small class="tnum">正在进行 · 09:30 – 10:15</small>
+        <b>面向百万级并发的轻量边缘运行时演进</b>
+      </div>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+  </section>
+
+  <p class="group-label">周边常用地点</p>
+  <div class="ios-group">
+    <a class="ios-row" href="session.html">
+      <i class="poi-dot" style="background:var(--track-frontend)"></i>
+      <div class="row-main">珊瑚厅 B<span class="row-sub">一层东翼 · 前端与设计系统专场</span></div>
+      <span class="row-val tnum">95 m</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+    <a class="ios-row" href="session.html">
+      <i class="poi-dot" style="background:var(--track-workshop)"></i>
+      <div class="row-main">灯塔室 · 动手工作坊<span class="row-sub">一层东南角 · 需提前预约席位</span></div>
+      <span class="row-val tnum">110 m</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+    <div class="ios-row">
+      <i class="poi-dot" style="background:var(--track-food)"></i>
+      <div class="row-main">餐饮茶歇廊<span class="row-sub">全天供应手冲咖啡、轻食与饮用水</span></div>
+      <span class="row-val tnum">60 m</span>
+    </div>
+    <a class="ios-row" href="about.html">
+      <i class="poi-dot" style="background:var(--accent)"></i>
+      <div class="row-main">观澜露台 · 开发者晚间酒会<span class="row-sub">南侧海滨栈道 · 18:30 开放入场</span></div>
+      <span class="row-val tnum">220 m</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="schedule.html"><svg class="ico"><use href="#i-cal"/></svg>日程</a>
+  <a class="tab" href="speakers.html"><svg class="ico"><use href="#i-users"/></svg>讲者</a>
+  <a class="tab is-on" href="map.html" aria-current="page"><svg class="ico"><use href="#i-map"/></svg>地图</a>
+  <a class="tab" href="about.html"><svg class="ico"><use href="#i-info"/></svg>关于</a>
+</nav>
+</body>
+</html>

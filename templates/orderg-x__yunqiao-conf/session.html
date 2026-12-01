@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>场次详情 · 云桥大会</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 16px 16px;
+  }
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: var(--track-arch);
+  }
+  .hero-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--success-soft);
+    color: var(--success);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 18px;
+  }
+  .status-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+  .hero-card h1 {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .meta-grid {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+  }
+  .meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+  }
+  .meta-item .ico { width: 17px; height: 17px; color: var(--primary); margin-top: 2px; }
+  .meta-item small { display: block; font-size: var(--fs-xs); color: var(--muted); }
+  .meta-item b { display: block; font-size: var(--fs-sm); font-weight: 600; color: var(--text); margin-top: 2px; white-space: nowrap; }
+
+  .speaker-mini {
+    margin-top: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .speaker-mini-txt { flex: 1; min-width: 0; }
+  .speaker-mini-txt b { display: block; font-size: var(--fs-body); font-weight: 600; color: var(--text); }
+  .speaker-mini-txt span { display: block; font-size: var(--fs-sm); color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .summary-card {
+    margin-top: 14px;
+    padding: 16px;
+  }
+  .summary-card h2 {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .summary-card p {
+    font-size: var(--fs-body);
+    line-height: 1.65;
+    color: var(--text-2);
+  }
+  .takeaways {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .takeaways li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+  .tk-num {
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex: 0 0 19px;
+    margin-top: 1px;
+  }
+
+  .star-filled { color: #C27803; }
+  .bar-fav { flex: 1; }
+  .bar-map { flex: 0 0 auto; padding: 0 16px; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5.5-6.5 6.5L15 18.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.4 5 5.5.8-4 3.8.9 5.5-4.8-2.6-4.8 2.6.9-5.5-4-3.8 5.5-.8z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V4.5M8 8.2l4-3.7 4 3.7"/><path d="M5.5 12.5v6a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 20.5s-6.2-5.4-6.2-10.6a6.2 6.2 0 1 1 12.4 0c0 5.2-6.2 10.6-6.2 10.6z"/><circle cx="12" cy="9.9" r="2.3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m10.2 8.8 5.3 3.2-5.3 3.2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-cal-add" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3.2v3.2M16 3.2v3.2M12 12.5v5M9.5 15h5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.5v10.5m-4-3.8 4 4 4-4"/><path d="M5 18.5h14"/></symbol>
+  <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M19.5 11.5c0 3.8-3.4 6.8-7.5 6.8-1 0-2-.2-2.9-.5L5 19.2l1.1-3.3a6.3 6.3 0 0 1-1.6-4.4c0-3.8 3.4-6.8 7.5-6.8s7.5 3 7.5 6.8z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="av-lin" viewBox="0 0 80 80">
+    <defs><linearGradient id="g-lin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DBEAFE"/><stop offset="1" stop-color="#93C5FD"/></linearGradient></defs>
+    <rect width="80" height="80" fill="url(#g-lin)"/>
+    <path d="M16 80c2-15 11-23 24-23s22 8 24 23z" fill="#1E3A8A"/>
+    <path d="M33 57l7 9 7-9z" fill="#EFF6FF"/>
+    <rect x="35" y="47" width="10" height="12" rx="4" fill="#F2C6A0"/>
+    <circle cx="40" cy="34" r="15" fill="#F5CFAF"/>
+    <path d="M25 32c0-11 6-17 15-17 10 0 16 6 15 16-3-5-8-7-15-7-6 0-11 3-15 8z" fill="#1E293B"/>
+    <rect x="29" y="31" width="9" height="6" rx="2.5" fill="none" stroke="#1E293B" stroke-width="1.8"/>
+    <rect x="42" y="31" width="9" height="6" rx="2.5" fill="none" stroke="#1E293B" stroke-width="1.8"/>
+    <path d="M38 34h4" stroke="#1E293B" stroke-width="1.8"/>
+    <path d="M36 42c2.5 2 5.5 2 8 0" fill="none" stroke="#9A5B37" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="navbar">
+  <a class="nav-link" href="schedule.html"><svg class="ico"><use href="#i-back"/></svg>日程</a>
+  <span class="navbar-title">场次详情</span>
+  <div class="nav-actions">
+    <span class="nav-icon-btn star-filled" role="button" aria-label="已收藏"><svg class="ico fill"><use href="#i-star"/></svg></span>
+    <span class="nav-icon-btn" role="button" aria-label="分享议题"><svg class="ico"><use href="#i-share"/></svg></span>
+  </div>
+</header>
+
+<main class="page has-bar">
+  <section class="card hero-card">
+    <div class="hero-badges">
+      <span class="track-pill t-arch">架构专题</span>
+      <span class="status-badge"><i></i>进行中 · 45 分钟</span>
+    </div>
+    <h1>面向百万级并发的轻量边缘运行时演进</h1>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <svg class="ico"><use href="#i-clock"/></svg>
+        <div>
+          <small>11月14日 · 周六</small>
+          <b class="tnum">09:30 – 10:15</b>
+        </div>
+      </div>
+      <div class="meta-item">
+        <svg class="ico"><use href="#i-pin"/></svg>
+        <div>
+          <small>一层主会场</small>
+          <b>海湾厅 A 馆</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="card speaker-mini" href="speaker.html">
+    <span class="speaker-av"><svg viewBox="0 0 80 80" role="img" aria-label="林砚舟头像"><use href="#av-lin"/></svg></span>
+    <div class="speaker-mini-txt">
+      <b>林砚舟</b>
+      <span>云桥技术委员会主席 · 首席架构师</span>
+    </div>
+    <svg class="ico chev"><use href="#i-right"/></svg>
+  </a>
+
+  <section class="card summary-card">
+    <h2>议题简介</h2>
+    <p>随着全球边缘节点密度与实时交互业务暴涨，传统容器化冷启动延迟和内存开销正成为瓶颈。本场将拆解我们在隔离沙箱、按需快照恢复和零拷贝路由上的三年演进，展示如何把 P99 响应稳在 12 毫秒以内。</p>
+    <ul class="takeaways" aria-label="本场要点">
+      <li><span class="tk-num">1</span><span>轻量隔离模型对比：微虚拟机与字节码沙箱的真实压测曲线</span></li>
+      <li><span class="tk-num">2</span><span>基于内存页预热的 8ms 冷启动方案与故障降级策略</span></li>
+      <li><span class="tk-num">3</span><span>多区域流量调度与可观测链路采样成本下降 60% 实践</span></li>
+    </ul>
+  </section>
+
+  <p class="group-label">参会操作</p>
+  <div class="ios-group">
+    <a class="ios-row has-icon" href="#">
+      <span class="row-ico"><svg class="ico"><use href="#i-play"/></svg></span>
+      <span class="row-main primary">观看主会场高清回放</span>
+      <span class="row-val">1080P</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+    <a class="ios-row has-icon" href="#">
+      <span class="row-ico teal"><svg class="ico"><use href="#i-cal-add"/></svg></span>
+      <span class="row-main primary">添加到系统日历</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+    <a class="ios-row has-icon" href="#">
+      <span class="row-ico purple"><svg class="ico"><use href="#i-download"/></svg></span>
+      <span class="row-main primary">下载演讲幻灯片</span>
+      <span class="row-val tnum">12.4 MB</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+    <a class="ios-row has-icon" href="#">
+      <span class="row-ico green"><svg class="ico"><use href="#i-check-c"/></svg></span>
+      <span class="row-main primary">标记为已听完</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+    <a class="ios-row has-icon" href="#">
+      <span class="row-ico amber"><svg class="ico"><use href="#i-chat"/></svg></span>
+      <span class="row-main primary">提交本场评分与反馈</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+  </div>
+</main>
+
+<footer class="bottom-bar">
+  <a class="ios-btn secondary bar-map" href="map.html"><svg class="ico"><use href="#i-pin"/></svg>去会场</a>
+  <a class="ios-btn bar-fav" href="schedule.html"><svg class="ico fill"><use href="#i-star"/></svg>已加入我的日程</a>
+</footer>
+</body>
+</html>
