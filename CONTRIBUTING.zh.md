@@ -47,7 +47,11 @@ node scripts/check.mjs templates/<你的目录>
 
 - `kind`：web / app / miniprogram / tablet / desktop / poster / slides / email
 - `categories` 最多 2 个、`tags` 最多 8 个，从 `vocab/` 里选
-- `license`：`CC0-1.0`（默认）或 `CC-BY-4.0`
+- `license`：`CC0-1.0`（默认）、`CC-BY-4.0` 或下方列出的原许可
 - 数字 id：`https://api.github.com/users/<用户名>` 里的 `id`
 
 收什么、不收什么见 [POLICY.md](POLICY.md)。
+
+## 开源改写件
+
+市场接收使用 CC-BY-3.0、MIT、Apache-2.0、BSD-2-Clause、BSD-3-Clause 或 ISC 的开源改写件。保留原许可，在 `design.json` 写 `derivedFrom`（原项目 HTTPS 网址或「作者__名字@版本」），在包根目录的 `ATTRIBUTION.md` 写明原项目、作者、网址、commit 和许可原文（只写纯文本 Markdown，不放 HTML 和图片）。再分享、再打包也须保留原许可。图片须自己画、自己拍或使用 CC0 图片，设计内不得出现真实品牌。GPL 等有相同许可（copyleft）要求、禁止再分发或未标明许可的作品一律不收。风格卡只收 CC0 或 CC BY 4.0。投稿表单选的许可要和包里一致。

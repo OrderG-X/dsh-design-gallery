@@ -22,13 +22,17 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { checkPack, renderPack, KINDS, STYLE_IDS } from 'dsh-design-studio/gallery'
+import { checkPack, renderPack, KINDS, STYLE_IDS, isDerivedLicense } from 'dsh-design-studio/gallery'
 import { ROOT, listEntries, loadDir, loadVocab, readJson, readPolicyJson } from './lib/repo.mjs'
 
 export const CATALOG_PKG = 'dsh-design-gallery'
 export const PACKS_PKG = 'dsh-design-gallery-packs'
 export const POLICY = 1
 export const MIN_PLUGIN = '0.11.0'
+const NEW_KINDS = new Set(['resume', 'document', 'bigscreen'])
+// 2.2.0 之前的插件只认「作者__名字@版本」这种出处：写成网址的旧版装不上，也只给 2.2.0 以上看
+const OLD_DERIVED = /^[a-z0-9-]{1,39}__[a-z0-9-]{3,40}@[0-9a-f]{7,40}$/
+const needs22 = (m) => NEW_KINDS.has(m.kind) || isDerivedLicense(m.license) || (m.derivedFrom !== undefined && !OLD_DERIVED.test(String(m.derivedFrom)))
 export const SOURCES = {
   registries: ['https://registry.npmmirror.com', 'https://mirrors.cloud.tencent.com/npm', 'https://repo.huaweicloud.com/repository/npm', 'https://registry.npmjs.org'],
   cdn: ['https://cdn.jsdelivr.net/npm', 'https://fastly.jsdelivr.net/npm'],
@@ -298,7 +302,7 @@ export async function build({ out, prev = null, prevDir = '', packsVersion = '',
       added: (before && before.added) || g.added || now.toISOString(),
       updated: g.updated || now.toISOString(),
       submission: g.submission,
-      minPlugin: MIN_PLUGIN,
+      minPlugin: needs22(m) ? '2.2.0' : MIN_PLUGIN,
     })
     if (e.type === 'style') {
       entry.style = JSON.parse(files.find((f) => f.path === 'style.json').data.toString('utf8'))

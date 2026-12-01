@@ -23,3 +23,7 @@ node scripts/check.mjs templates/<your-folder>
 ```
 
 What is and isn't accepted: [POLICY.md](POLICY.md).
+
+## Open-source adaptations
+
+The gallery accepts open-source adaptations under CC-BY-3.0, MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, or ISC. Keep the original license when submitting, sharing, or repackaging. Set `derivedFrom` in `design.json` to the original project’s HTTPS URL or `author__name@version`. Include the original project, author, URL, commit, and full license text in a top-level `ATTRIBUTION.md` (plain Markdown, no HTML or images). Draw or photograph your own images, or use CC0 images. Use fictional brands throughout the design. Work under copyleft licenses such as GPL, work that forbids redistribution, and work without a stated license are ineligible. Style cards accept CC0 or CC BY 4.0 only. The license chosen in the submission form must match the one in the package.
