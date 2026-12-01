@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="slides">
+<title>实验数据 · 数字交互简史讲义</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="deck.css">
+<style>
+  .chart-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 20px;
+  }
+  .chart-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 20px 14px;
+  }
+  .chart-legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .legend-row {
+    display: flex;
+    gap: 18px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-dark);
+  }
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .sw {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    border: 1px solid var(--black);
+  }
+  .sw-blue { background: var(--blue-navy); }
+  .sw-cyan { background: var(--blue-bright); }
+  .sw-red { background: var(--red-retro); }
+  .bars-stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    grid-template-rows: 1fr 34px;
+    column-gap: 12px;
+    margin-top: 8px;
+  }
+  .yaxis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-bottom: 2px;
+  }
+  .plot-area {
+    position: relative;
+    border-left: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 18px;
+    background-image: repeating-linear-gradient(
+      to top,
+      transparent 0 calc(25% - 1px),
+      #e2e2e2 calc(25% - 1px) 25%
+    );
+  }
+  .bar-pair {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 100%;
+  }
+  .bar-col {
+    width: 34px;
+    border: 1px solid var(--black);
+    position: relative;
+  }
+  .bar-col.a { background: var(--blue-navy); }
+  .bar-col.b { background: var(--blue-bright); }
+  .bar-col span {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dark);
+    white-space: nowrap;
+  }
+  .xaxis {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 6px 18px 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-dark);
+  }
+  .side-findings {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .finding-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .finding-row {
+    padding: 12px 14px;
+    background: var(--white);
+    border: 2px solid var(--btn-shadow);
+    border-right-color: var(--btn-highlight);
+    border-bottom-color: var(--btn-highlight);
+  }
+  .finding-row strong {
+    display: block;
+    font-size: 15px;
+    color: var(--blue-navy);
+    margin-bottom: 4px;
+  }
+  .finding-row p {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .threshold-card {
+    padding: 14px 16px;
+    background: var(--blue-navy);
+    color: var(--white);
+    border: 2px solid var(--btn-highlight);
+    border-right-color: var(--btn-dark-shadow);
+    border-bottom-color: var(--btn-dark-shadow);
+  }
+  .threshold-card .big {
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .threshold-card p {
+    font-size: 13.5px;
+    margin-top: 6px;
+    color: #dbe8ff;
+    line-height: 1.48;
+  }
+</style>
+</head>
+<body>
+<main class="slide">
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <section class="win-window">
+    <header class="win-titlebar">
+      <div class="win-title-left">
+        <span class="win-icon">C</span>
+        <span>LAB_BENCH.CHT — 课堂响应延迟与完成率实测</span>
+      </div>
+      <div class="win-buttons" aria-hidden="true">
+        <span class="win-btn">_</span>
+        <span class="win-btn">□</span>
+        <span class="win-btn">×</span>
+      </div>
+    </header>
+
+    <div class="win-body">
+      <div class="slide-head">
+        <div>
+          <h1>界面反馈超过 100 毫秒，操作连续感迅速下降</h1>
+          <p class="sub">2026 春季班 120 名受试者在五档响应延迟下的任务完成率与一次命中率对照</p>
+        </div>
+        <span class="badge-tag num">N = 120 样本</span>
+      </div>
+
+      <div class="chart-layout">
+        <div class="panel-sunken chart-panel">
+          <div class="chart-legend">
+            <strong style="font-size:15px;color:var(--blue-navy);">五档反馈延迟实测得分（%）</strong>
+            <div class="legend-row">
+              <span class="legend-chip"><i class="sw sw-blue"></i>任务完成率</span>
+              <span class="legend-chip"><i class="sw sw-cyan"></i>一次命中率</span>
+            </div>
+          </div>
+
+          <div class="bars-stage">
+            <div class="yaxis num">
+              <span>100%</span>
+              <span>75%</span>
+              <span>50%</span>
+              <span>25%</span>
+              <span>0%</span>
+            </div>
+            <div class="plot-area">
+              <div class="bar-pair">
+                <div class="bar-col a" style="height: 94%;"><span class="num">94</span></div>
+                <div class="bar-col b" style="height: 89%;"><span class="num">89</span></div>
+              </div>
+              <div class="bar-pair">
+                <div class="bar-col a" style="height: 91%;"><span class="num">91</span></div>
+                <div class="bar-col b" style="height: 83%;"><span class="num">83</span></div>
+              </div>
+              <div class="bar-pair">
+                <div class="bar-col a" style="height: 78%;"><span class="num">78</span></div>
+                <div class="bar-col b" style="height: 64%;"><span class="num">64</span></div>
+              </div>
+              <div class="bar-pair">
+                <div class="bar-col a" style="height: 61%;"><span class="num">61</span></div>
+                <div class="bar-col b" style="height: 45%;"><span class="num">45</span></div>
+              </div>
+              <div class="bar-pair">
+                <div class="bar-col a" style="height: 42%;"><span class="num">42</span></div>
+                <div class="bar-col b" style="height: 29%;"><span class="num">29</span></div>
+              </div>
+            </div>
+            <div class="xaxis num">
+              <span>50 ms</span>
+              <span>100 ms</span>
+              <span>300 ms</span>
+              <span>800 ms</span>
+              <span>1500 ms</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-findings">
+          <div class="threshold-card">
+            <p class="num" style="font-size:12px;letter-spacing:0.08em;margin-top:0;color:#b8d4ff;">关键感知阈值</p>
+            <div class="big num">100 ms</div>
+            <p>百毫秒内触发视觉回弹，大脑会将其视作直接物理因果；超过该阈值即开始反复补点。</p>
+          </div>
+
+          <div class="group-box finding-box">
+            <span class="group-box-title">实验室观察结论</span>
+            <div style="display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between;">
+              <div class="finding-row" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+                <strong>误触重按集中在 300 毫秒以后</strong>
+                <p>当按钮缺少即时凹陷态，超三成受试者在半秒内反复补点导致误触。</p>
+              </div>
+              <div class="finding-row" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+                <strong>分块进度条显著缓解等待焦虑</strong>
+                <p>面对 800 毫秒以上耗时操作，清晰分段进度让中途放弃率降低 38%。</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="win-statusbar">
+      <span class="status-cell grow">数据来源：南城交互实验室 · 2026 年 04 月双盲测试集</span>
+      <span class="status-cell num">图表：双柱对照</span>
+    </div>
+  </section>
+
+  <footer class="taskbar">
+    <div class="taskbar-left">
+      <span class="start-btn"><svg width="16" height="16" aria-hidden="true"><use href="art.svg#ico-flag"/></svg>开始</span>
+      <span class="task-tab">LAB_BENCH.CHT</span>
+    </div>
+    <nav class="taskbar-nav" aria-label="幻灯片导航">
+      <a class="nav-square" href="05-compare.html">← 上一页</a>
+      <span class="tray-clock num">06 / 09</span>
+      <a class="nav-square" href="07-anatomy.html">下一页 →</a>
+      <span class="tray-clock num">14:48</span>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
