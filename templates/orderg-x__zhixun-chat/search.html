@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>搜索消息 · 织讯</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .search-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .search-head .searchbar { flex: 1; }
+  .cancel-link {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+
+  .chip-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .f-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .f-chip.is-on {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .res-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 6px 4px 10px;
+  }
+  .hit-card {
+    display: block;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+  }
+  .hit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .hit-where { font-weight: 700; color: var(--primary-dark); }
+  .hit-time { color: var(--muted); }
+  .hit-body { font-size: 14px; line-height: 1.55; color: var(--ink); }
+  .hit-body mark {
+    background: #C9F0E9;
+    color: var(--primary-dark);
+    padding: 0 3px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .hit-author { margin-top: 7px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></symbol>
+  <symbol id="i-thread" viewBox="0 0 24 24"><path d="M5 6.5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9.5L5 20.5v-3a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.2c1.2-3.5 4-5.2 7-5.2s5.8 1.7 7 5.2"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="topbar">
+  <div class="search-head">
+    <label class="searchbar">
+      <svg class="ico" style="width:18px;height:18px"><use href="#i-search"/></svg>
+      <input type="search" value="状态同步" aria-label="搜索关键词">
+    </label>
+    <a class="cancel-link" href="channels.html">取消</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="chip-row">
+    <a class="f-chip is-on" href="search.html">全部 · 6</a>
+    <a class="f-chip" href="#">消息</a>
+    <a class="f-chip" href="#">文件</a>
+    <a class="f-chip" href="#">成员</a>
+  </div>
+
+  <div class="res-label">命中消息（4）</div>
+
+  <a class="card hit-card" href="conversation.html">
+    <div class="hit-top">
+      <span class="hit-where"># 架构讨论</span>
+      <span class="hit-time tnum">今天 09:24</span>
+    </div>
+    <div class="hit-body">刚才把离线队列重放和 <mark>状态同步</mark> 改成了流式合并，弱网切换时不会再出现消息乱序。</div>
+    <div class="hit-author">顾明远 · 附 1 张草图</div>
+  </a>
+
+  <a class="card hit-card" href="conversation.html">
+    <div class="hit-top">
+      <span class="hit-where"># 架构讨论</span>
+      <span class="hit-time tnum">昨天 18:10</span>
+    </div>
+    <div class="hit-body">多端同时在线时的未读计数 <mark>状态同步</mark> 延迟控制在 120ms 内，已经补完自动化回归用例。</div>
+    <div class="hit-author">林舒然</div>
+  </a>
+
+  <a class="card hit-card" href="direct.html">
+    <div class="hit-top">
+      <span class="hit-where">私聊 · 沈清禾</span>
+      <span class="hit-time tnum">11 月 29 日</span>
+    </div>
+    <div class="hit-body">重连横幅的 <mark>状态同步</mark> 文案改短了，统一显示「正在恢复连接」两秒后收起。</div>
+    <div class="hit-author">沈清禾</div>
+  </a>
+
+  <a class="card hit-card" href="channel-info.html">
+    <div class="hit-top">
+      <span class="hit-where"># 发布值班</span>
+      <span class="hit-time tnum">11 月 28 日</span>
+    </div>
+    <div class="hit-body">灰度包 #416 验证通过，<mark>状态同步</mark> 断网恢复成功率达到 99.94%。</div>
+    <div class="hit-author">陈屿</div>
+  </a>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="channels.html"><svg class="ico"><use href="#i-thread"/></svg><span>消息</span></a>
+  <a class="tab is-on" href="search.html" aria-current="page"><svg class="ico"><use href="#i-search"/></svg><span>搜索</span></a>
+  <a class="tab" href="profile.html"><svg class="ico"><use href="#i-user"/></svg><span>通讯录</span></a>
+</nav>
+</body>
+</html>
