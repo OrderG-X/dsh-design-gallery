@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>搜索 · 声浪电台</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .sbar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 44px;
+    padding: 0 13px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .sbar input {
+    width: 100%;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    font-size: 14.5px;
+    color: var(--text);
+    outline: none;
+  }
+  .sbar input::placeholder { color: var(--muted); }
+
+  .genre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .g-card {
+    height: 82px;
+    border-radius: 14px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .g-name { font-size: 15px; font-weight: 800; color: #FFFFFF; position: relative; z-index: 2; }
+  .g-cnt { font-size: 11.5px; color: rgba(255, 255, 255, 0.8); position: relative; z-index: 2; }
+  .g-orb {
+    position: absolute;
+    right: -14px;
+    bottom: -18px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .chart-card { overflow: hidden; }
+  .ch-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 13px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ch-row:last-child { border-bottom: 0; }
+  .ch-no {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gold);
+    width: 22px;
+    text-align: center;
+  }
+  .ch-main { flex: 1; min-width: 0; }
+  .ch-title { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .ch-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 5.3-5.3 2.2 2.2-5.3z"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><rect x="4" y="5" width="4.5" height="14" rx="1"/><rect x="10" y="5" width="4.5" height="14" rx="1"/><path d="m16.5 6 3.5 12.5"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 7h12M4 12h10M4 17h7M17 13v6l4.5-3z"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="topbar">
+  <a class="icon-btn" href="discover.html" aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></a>
+  <span class="top-title">搜索节目与频道</span>
+  <span style="width:44px"></span>
+</header>
+
+<main class="page no-mini">
+  <label class="sbar">
+    <svg class="ico" style="width:18px;height:18px"><use href="#i-search"/></svg>
+    <input type="search" placeholder="搜索节目名、主播或单集主题" aria-label="搜索播客">
+  </label>
+
+  <div class="sec-head">
+    <h2>按频道探索</h2>
+    <span style="font-size:12px;color:var(--muted)">6 个精选大类</span>
+  </div>
+
+  <div class="genre-grid">
+    <a class="g-card" href="podcast.html" style="background:linear-gradient(135deg,#124E5E,#0D2D38)">
+      <span class="g-name">城市人文</span><span class="g-cnt">38 档节目</span><i class="g-orb"></i>
+    </a>
+    <a class="g-card" href="podcast.html" style="background:linear-gradient(135deg,#2E3568,#1C1F3B)">
+      <span class="g-name">科技与工程</span><span class="g-cnt">52 档节目</span><i class="g-orb"></i>
+    </a>
+    <a class="g-card" href="podcast.html" style="background:linear-gradient(135deg,#6B1D34,#3D101E)">
+      <span class="g-name">电影与原声</span><span class="g-cnt">29 档节目</span><i class="g-orb"></i>
+    </a>
+    <a class="g-card" href="podcast.html" style="background:linear-gradient(135deg,#334B29,#1F2D19)">
+      <span class="g-name">生活商业</span><span class="g-cnt">31 档节目</span><i class="g-orb"></i>
+    </a>
+    <a class="g-card" href="podcast.html" style="background:linear-gradient(135deg,#4B316E,#28193D)">
+      <span class="g-name">天文与科普</span><span class="g-cnt">24 档节目</span><i class="g-orb"></i>
+    </a>
+    <a class="g-card" href="podcast.html" style="background:linear-gradient(135deg,#1A4B3C,#102C23)">
+      <span class="g-name">自然与园艺</span><span class="g-cnt">19 档节目</span><i class="g-orb"></i>
+    </a>
+  </div>
+
+  <div class="sec-head">
+    <h2>本周收听热榜</h2>
+    <a class="sec-link" href="discover.html">广场 ›</a>
+  </div>
+
+  <div class="card chart-card">
+    <a class="ch-row" href="episode.html">
+      <span class="ch-no">01</span>
+      <div class="ch-main">
+        <div class="ch-title">滨海旧码头的凌晨五点：货轮汽笛与早市</div>
+        <div class="ch-sub">海风与城市 · 46 分钟</div>
+      </div>
+    </a>
+    <a class="ch-row" href="episode.html">
+      <span class="ch-no">02</span>
+      <div class="ch-main">
+        <div class="ch-title">一个人做离线优先工具软件的三年账本</div>
+        <div class="ch-sub">代码之外 · 58 分钟</div>
+      </div>
+    </a>
+    <a class="ch-row" href="episode.html">
+      <span class="ch-no">03</span>
+      <div class="ch-main">
+        <div class="ch-title">街角茶室如何靠八张木桌撑过十年租金潮</div>
+        <div class="ch-sub">茶桌经济学 · 39 分钟</div>
+      </div>
+    </a>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab is-on" href="discover.html"><svg class="ico"><use href="#i-compass"/></svg><span>发现</span></a>
+  <a class="tab" href="library.html"><svg class="ico"><use href="#i-lib"/></svg><span>订阅库</span></a>
+  <a class="tab" href="queue.html"><svg class="ico"><use href="#i-queue"/></svg><span>队列</span></a>
+</nav>
+</body>
+</html>
