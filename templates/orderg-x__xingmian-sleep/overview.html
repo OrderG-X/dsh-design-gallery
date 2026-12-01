@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>睡眠总览 · 星眠</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .dawn-hero {
+    background: linear-gradient(155deg, #FCE3A1 0%, #FCEBC0 45%, #FAF7F1 100%);
+    padding: calc(var(--status-h) + 8px) var(--gutter) 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .dawn-art {
+    position: absolute;
+    right: -14px;
+    top: 56px;
+    width: 126px;
+    height: 126px;
+    pointer-events: none;
+  }
+  .dawn-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+  .dawn-brand { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: 0.02em; }
+  .dawn-date { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+  .wind-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--amber-line);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  .hero-kpis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .hk-lbl { font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+  .hk-val { font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 2px; letter-spacing: -0.02em; }
+  .hk-val small { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 2px; }
+
+  .timeline-card { margin-bottom: 14px; }
+  .time-axis {
+    display: grid;
+    grid-template-columns: 36px repeat(6, 1fr);
+    align-items: center;
+    padding: 6px 8px;
+    margin: 12px 0 10px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amber);
+    text-align: center;
+  }
+  .stage-legend {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  .week-bars { display: flex; flex-direction: column; gap: 9px; margin-top: 6px; }
+  .wb-row { display: flex; align-items: center; gap: 8px; }
+  .wb-day { width: 28px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .wb-track { flex: 1; height: 22px; border-radius: 999px; background: var(--bg); position: relative; }
+  .wb-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #F6CF79 0%, #EE9C49 100%);
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #3D2505;
+  }
+  .wb-fill.best { background: linear-gradient(90deg, #8B7AE8 0%, #5846C4 100%); color: #FFFFFF; }
+
+  .pair-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .bubble-card {
+    min-height: 136px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .bubble-bg {
+    position: absolute;
+    right: -18px;
+    bottom: -18px;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    opacity: 0.45;
+  }
+  .bc-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .bc-lbl { font-size: 12px; font-weight: 700; color: var(--muted); position: relative; z-index: 2; margin-top: 10px; }
+  .bc-val { font-size: 20px; font-weight: 800; color: var(--ink); position: relative; z-index: 2; }
+  .bc-sub { font-size: 11px; color: var(--muted); position: relative; z-index: 2; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.3 12 20 12 20z"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l5.5-5.5 4 4L20 9"/><path d="M15 9h5v5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3.5 17v-5a2.5 2.5 0 0 1 2.5-2.5h12a2.5 2.5 0 0 1 2.5 2.5v5M3.5 14h17M7 9.5V8a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 12 8v1.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+</svg>
+
+<header class="status on-dawn" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<section class="dawn-hero">
+  <svg class="dawn-art" viewBox="0 0 132 132" aria-hidden="true">
+    <circle cx="88" cy="48" r="28" fill="#F2A444" opacity=".68"/>
+    <circle cx="88" cy="48" r="44" fill="#F6C86E" opacity=".32"/>
+    <g stroke="#E38928" stroke-width="3.5" stroke-linecap="round" opacity=".55">
+      <path d="M44 48h10M88 6v10M56 18l7 7M120 18l-7 7M56 78l7-7"/>
+    </g>
+  </svg>
+  <div class="dawn-top">
+    <div>
+      <h1 class="dawn-brand">星眠 · 早安</h1>
+      <div class="dawn-date">12 月 1 日 周二 · 睡眠得分 89</div>
+    </div>
+    <a class="wind-pill" href="winddown.html">睡前助眠 ›</a>
+  </div>
+  <div class="hero-kpis">
+    <div>
+      <div class="hk-lbl">本周平均在床</div>
+      <div class="hk-val tnum">8<small>时</small>12<small>分</small></div>
+    </div>
+    <div>
+      <div class="hk-lbl">本周平均熟睡</div>
+      <div class="hk-val tnum">7<small>时</small>28<small>分</small></div>
+    </div>
+  </div>
+</section>
+
+<main class="page">
+  <div class="range-tabs">
+    <a class="rtab" href="night-detail.html">昨夜</a>
+    <a class="rtab is-on" href="overview.html" aria-current="page">本周</a>
+    <a class="rtab" href="trends.html">本月</a>
+    <a class="rtab" href="trends.html">半年</a>
+  </div>
+
+  <section class="soft-card amber timeline-card">
+    <div class="card-kicker">
+      <span>睡眠分期时间轴</span>
+      <a href="night-detail.html">昨夜详情 ›</a>
+    </div>
+
+    <div class="time-axis">
+      <span></span><span>22</span><span>00</span><span>02</span><span>04</span><span>06</span><span>08</span>
+    </div>
+
+    <svg viewBox="0 0 326 96" aria-hidden="true">
+      <defs>
+        <linearGradient id="slp" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F7D78C"/>
+          <stop offset="55%" stop-color="#F0A546"/>
+          <stop offset="100%" stop-color="#5846C4"/>
+        </linearGradient>
+      </defs>
+      <text x="2" y="16" font-size="11" font-weight="700" fill="#1F1C2E">周一</text>
+      <path d="M52 8h28v24h34v22h42V32h32v40h54V30h34V10h32" fill="none" stroke="url(#slp)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="42" cy="12" r="7" fill="#FEF4DE" stroke="#E09A2B" stroke-width="1.8"/>
+      <circle cx="40" cy="11" r="1.1" fill="#A65E08"/><circle cx="44" cy="11" r="1.1" fill="#A65E08"/>
+      <path d="M39.5 14c1.3 1.2 3.7 1.2 5 0" fill="none" stroke="#A65E08" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+
+    <div class="stage-legend">
+      <span class="leg-item"><i class="leg-dot" style="background:#F7D78C"></i>清醒 5%</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#F0A546"></i>眼动 22%</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#A68DF0"></i>浅睡 49%</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#5846C4"></i>深睡 24%</span>
+    </div>
+
+    <div class="week-bars">
+      <div class="wb-row"><span class="wb-day">周日</span><div class="wb-track"><div class="wb-fill best" style="left:14%;width:72%">7h 45m</div></div></div>
+      <div class="wb-row"><span class="wb-day">周六</span><div class="wb-track"><div class="wb-fill" style="left:22%;width:66%">7h 30m</div></div></div>
+      <div class="wb-row"><span class="wb-day">周五</span><div class="wb-track"><div class="wb-fill" style="left:18%;width:60%">6h 58m</div></div></div>
+      <div class="wb-row"><span class="wb-day">周四</span><div class="wb-track"><div class="wb-fill" style="left:12%;width:68%">7h 22m</div></div></div>
+    </div>
+  </section>
+
+  <div class="pair-grid">
+    <a class="soft-card violet bubble-card" href="night-detail.html">
+      <span class="bubble-bg" style="background:#D9D0F8"></span>
+      <span class="bc-ico" style="background:var(--violet-soft);color:var(--violet)"><svg class="ico"><use href="#i-bed"/></svg></span>
+      <div>
+        <div class="bc-lbl">昨夜深睡占比</div>
+        <div class="bc-val tnum">1h 54m</div>
+        <div class="bc-sub">较上周 +14 分钟</div>
+      </div>
+    </a>
+
+    <a class="soft-card rose bubble-card" href="heartrate.html">
+      <span class="bubble-bg" style="background:#F8D2DF"></span>
+      <span class="bc-ico" style="background:var(--rose-soft);color:var(--rose)"><svg class="ico"><use href="#i-heart"/></svg></span>
+      <div>
+        <div class="bc-lbl">静息平均心率</div>
+        <div class="bc-val tnum">58 bpm</div>
+        <div class="bc-sub">夜间恢复评级极佳</div>
+      </div>
+    </a>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab is-on" href="overview.html" aria-current="page"><svg class="ico"><use href="#i-moon"/></svg><span>总览</span></a>
+  <a class="tab" href="heartrate.html"><svg class="ico"><use href="#i-heart"/></svg><span>心率</span></a>
+  <a class="tab" href="trends.html"><svg class="ico"><use href="#i-trend"/></svg><span>趋势</span></a>
+  <a class="tab" href="settings.html"><svg class="ico"><use href="#i-gear"/></svg><span>设置</span></a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>夜间心率 · 星眠</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .hr-hero {
+    text-align: center;
+    padding: 18px 16px 14px;
+    margin-bottom: 14px;
+  }
+  .hr-big {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 6px 0 4px;
+  }
+  .hr-num { font-size: 42px; font-weight: 800; color: var(--rose); line-height: 1; letter-spacing: -0.02em; }
+  .hr-unit { font-size: 16px; font-weight: 700; color: var(--muted); }
+  .hr-pill {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--sage-soft);
+    color: var(--sage);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .hr-svg { width: 100%; height: 158px; }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .m-box .m-val { font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 8px; }
+  .m-box .m-val small { font-size: 13px; color: var(--muted); margin-left: 2px; }
+  .m-box .m-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .m-tag {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .zone-list { display: flex; flex-direction: column; gap: 11px; margin-top: 12px; }
+  .z-row { display: flex; flex-direction: column; gap: 5px; }
+  .z-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--ink); }
+  .z-top span:last-child { color: var(--muted); font-weight: 600; }
+  .z-track { height: 9px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .z-fill { height: 100%; border-radius: 999px; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.3 12 20 12 20z"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l5.5-5.5 4 4L20 9"/><path d="M15 9h5v5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="topbar">
+  <span class="top-title">心率与恢复</span>
+  <a class="top-link" href="night-detail.html">昨夜记录</a>
+</header>
+
+<main class="page">
+  <section class="soft-card rose hr-hero">
+    <div class="card-kicker">
+      <span>昨夜静息心率区间</span>
+      <span class="tnum">51 – 74 bpm</span>
+    </div>
+    <div class="hr-big">
+      <span class="hr-num tnum">58</span>
+      <span class="hr-unit">bpm</span>
+    </div>
+    <div><span class="hr-pill">夜间最低 51 bpm · 副交感恢复充分</span></div>
+
+    <svg class="hr-svg" viewBox="0 0 326 158" aria-hidden="true">
+      <g stroke="#F1E5EA" stroke-width="1">
+        <line x1="28" y1="22" x2="320" y2="22"/>
+        <line x1="28" y1="60" x2="320" y2="60"/>
+        <line x1="28" y1="98" x2="320" y2="98"/>
+        <line x1="28" y1="130" x2="320" y2="130"/>
+      </g>
+      <g font-size="10" fill="#656078" text-anchor="end">
+        <text x="24" y="26">80</text>
+        <text x="24" y="64">65</text>
+        <text x="24" y="102">50</text>
+      </g>
+      <g fill="#F4B2C5">
+        <rect x="44" y="34" width="16" height="44" rx="8"/>
+        <rect x="80" y="54" width="16" height="46" rx="8"/>
+        <rect x="116" y="72" width="16" height="44" rx="8"/>
+        <rect x="152" y="78" width="16" height="42" rx="8"/>
+        <rect x="188" y="68" width="16" height="44" rx="8"/>
+        <rect x="224" y="60" width="16" height="46" rx="8"/>
+        <rect x="260" y="48" width="16" height="48" rx="8"/>
+        <rect x="296" y="38" width="16" height="42" rx="8"/>
+      </g>
+      <polyline points="52,56 88,78 124,94 160,102 196,90 232,84 268,72 304,58" fill="none" stroke="#C2365E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#FFFFFF" stroke="#C2365E" stroke-width="2.5">
+        <circle cx="52" cy="56" r="4"/><circle cx="124" cy="94" r="4"/><circle cx="160" cy="102" r="4.5"/><circle cx="232" cy="84" r="4"/><circle cx="304" cy="58" r="4"/>
+      </g>
+      <g font-size="10" fill="#656078" text-anchor="middle">
+        <text x="52" y="148">23:00</text><text x="124" y="148">01:00</text><text x="196" y="148">03:00</text><text x="268" y="148">05:00</text><text x="308" y="148">07:00</text>
+      </g>
+    </svg>
+  </section>
+
+  <div class="metric-grid">
+    <div class="soft-card violet m-box">
+      <div class="card-kicker"><span>心率变异性 HRV</span></div>
+      <div class="m-val tnum">64<small>ms</small></div>
+      <div class="m-sub">较 7 日均值 +6 ms</div>
+      <span class="m-tag" style="background:var(--violet-soft);color:var(--violet)">自主神经平稳</span>
+    </div>
+
+    <div class="soft-card sage m-box">
+      <div class="card-kicker"><span>平均血氧饱和度</span></div>
+      <div class="m-val tnum">98<small>%</small></div>
+      <div class="m-sub">全程无低于 95% 片段</div>
+      <span class="m-tag" style="background:var(--sage-soft);color:var(--sage)">呼吸顺畅</span>
+    </div>
+  </div>
+
+  <section class="soft-card amber">
+    <div class="card-kicker">
+      <span>夜间心率分布区间</span>
+      <span class="tnum">总时长 7h 28m</span>
+    </div>
+    <div class="zone-list">
+      <div class="z-row">
+        <div class="z-top"><span>深度放松（≤ 55 bpm）</span><span class="tnum">42% · 3h 08m</span></div>
+        <div class="z-track"><div class="z-fill" style="width:42%;background:var(--violet)"></div></div>
+      </div>
+      <div class="z-row">
+        <div class="z-top"><span>平稳休息（56 – 64 bpm）</span><span class="tnum">46% · 3h 26m</span></div>
+        <div class="z-track"><div class="z-fill" style="width:46%;background:var(--amber-fill)"></div></div>
+      </div>
+      <div class="z-row">
+        <div class="z-top"><span>浅睡波动（≥ 65 bpm）</span><span class="tnum">12% · 54m</span></div>
+        <div class="z-track"><div class="z-fill" style="width:12%;background:var(--rose)"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="overview.html"><svg class="ico"><use href="#i-moon"/></svg><span>总览</span></a>
+  <a class="tab is-on" href="heartrate.html" aria-current="page"><svg class="ico"><use href="#i-heart"/></svg><span>心率</span></a>
+  <a class="tab" href="trends.html"><svg class="ico"><use href="#i-trend"/></svg><span>趋势</span></a>
+  <a class="tab" href="settings.html"><svg class="ico"><use href="#i-gear"/></svg><span>设置</span></a>
+</nav>
+</body>
+</html>
