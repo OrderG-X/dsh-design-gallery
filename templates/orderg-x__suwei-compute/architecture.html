@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="web">
+<title>技术架构 · 溯微计算</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top-header">
+  <a class="top-brand" href="home.html">
+    <i></i>
+    <span>溯微计算</span>
+  </a>
+  <nav class="top-nav" aria-label="主导航">
+    <a href="home.html">产品总览</a>
+    <a href="architecture.html" aria-current="page">技术架构</a>
+    <a href="solutions.html">行业方案</a>
+    <a href="pricing.html">版本与报价</a>
+  </nav>
+</header>
+
+<main class="sub-wrap">
+  <div class="kicker"><i></i>SW-400 HARDWARE &amp; RUNTIME SPEC</div>
+  <h1 class="major-heading">SW-400 端侧视觉推理硬件架构</h1>
+  <p class="sub-lead">传统工控机加装独立显卡往往受制于总线带宽与风扇灰尘。溯微 SW-400 采用统一内存的异构芯片架构，让取像、前处理与张量计算共享同一片高带宽存储池。</p>
+
+  <figure class="diagram-box">
+    <img src="assets/arch-diagram.svg" alt="SW-400 传感器输入、统一芯片复合体与现场控制输出完整框图">
+  </figure>
+
+  <div class="cols-3">
+    <article class="card">
+      <div class="card-tag">STAGE 01 · INGRESS</div>
+      <h3>多路相机硬件触发</h3>
+      <p>提供四路千兆网口与两路高速线扫接口，支持微秒级硬件硬触发同步，避免软件轮询引入的帧间漂移与丢帧。</p>
+    </article>
+    <article class="card">
+      <div class="card-tag">STAGE 02 · COMPUTE</div>
+      <h3>混合精度张量调度</h3>
+      <p>编译器自动把敏感特征层保留在 FP16 精度，把主干卷积折叠为 INT8 执行，在几乎不掉点的前提下翻倍吞吐。</p>
+    </article>
+    <article class="card">
+      <div class="card-tag">STAGE 03 · THERMAL</div>
+      <h3>无风扇直导热壳体</h3>
+      <p>芯片封装经高导热硅脂垫直接贴合压铸铝外框，即便四十五度车间满载跑满算力，核心结温依然留有余量。</p>
+    </article>
+  </div>
+
+  <table class="spec-table num" aria-label="典型模型推理延迟与功耗实测表">
+    <thead>
+      <tr>
+        <th>典型视觉任务</th>
+        <th>输入分辨率</th>
+        <th>推理精度</th>
+        <th>单帧耗时（P99）</th>
+        <th>整机实测功耗</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>金属表面微米划痕检测</td>
+        <td class="mono">1280 × 1280</td>
+        <td class="mono">INT8</td>
+        <td class="mono">3.8 ms</td>
+        <td class="mono">10.4 W</td>
+      </tr>
+      <tr>
+        <td>电路板焊点与元器件定位</td>
+        <td class="mono">1024 × 1024</td>
+        <td class="mono">FP16 + INT8</td>
+        <td class="mono">4.2 ms</td>
+        <td class="mono">11.8 W</td>
+      </tr>
+      <tr>
+        <td>高速包裹条码与破损语义分割</td>
+        <td class="mono">1920 × 1080</td>
+        <td class="mono">INT8</td>
+        <td class="mono">5.1 ms</td>
+        <td class="mono">12.0 W</td>
+      </tr>
+      <tr>
+        <td>轨交弓网磨耗双目三维重建</td>
+        <td class="mono">2× 1600 × 1200</td>
+        <td class="mono">FP16</td>
+        <td class="mono">6.4 ms</td>
+        <td class="mono">12.6 W</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="btn-row">
+    <a class="btn btn-primary" href="solutions.html">查看三大行业落地案例</a>
+    <a class="btn" href="pricing.html">申请开发评估套件</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-row">
+    <span>© 2026 溯微计算科技有限公司（虚构品牌示例）</span>
+    <span>版式改编自 HTML5 UP「Hyperspace」（CC BY 3.0）</span>
+  </div>
+</footer>
+
+</body>
+</html>
