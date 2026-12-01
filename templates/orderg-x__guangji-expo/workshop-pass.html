@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<meta name="dsh-design" content="poster 1080x1920">
+<title>工作坊与票务 · 光迹尺度双年展</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="poster.css">
+<style>
+  .top-field {
+    height: 432px;
+  }
+
+  .top-header {
+    padding-top: 52px;
+  }
+
+  .display-script {
+    font-size: 112px;
+  }
+
+  .content-col {
+    position: relative;
+    z-index: 3;
+    padding: 472px var(--safe) 0;
+  }
+
+  .sec-kicker {
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--color-vermilion);
+    margin-bottom: 18px;
+  }
+
+  .ws-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ws-card {
+    background: #FFFFFF;
+    border: 2px solid var(--color-stone-light);
+    border-radius: 20px;
+    padding: 24px 30px;
+    display: grid;
+    grid-template-columns: 158px 1fr 142px;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .ws-time {
+    padding: 16px 14px;
+    border-radius: 14px;
+    background: var(--color-paper);
+    text-align: center;
+  }
+
+  .ws-time b {
+    display: block;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--color-vermilion);
+  }
+
+  .ws-time span {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .ws-mid h2 {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--color-ink);
+  }
+
+  .ws-mid p {
+    margin-top: 8px;
+    font-size: 21px;
+    line-height: 1.48;
+    color: var(--color-muted);
+  }
+
+  .ws-fee {
+    text-align: right;
+    border-left: 2px dashed var(--color-stone);
+    padding-left: 20px;
+  }
+
+  .ws-fee b {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--color-ink);
+  }
+
+  .ws-fee span {
+    display: block;
+    margin-top: 4px;
+    font-size: 18px;
+    color: var(--color-muted);
+  }
+
+  .ticket-section {
+    margin-top: 38px;
+  }
+
+  .ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .t-card {
+    background: var(--color-paper);
+    border: 2px solid var(--color-stone);
+    border-radius: 20px;
+    padding: 26px 22px;
+    text-align: center;
+  }
+
+  .t-card.primary {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #FFFFFF;
+  }
+
+  .t-card small {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--color-vermilion);
+  }
+
+  .t-card.primary small {
+    color: #F4A582;
+  }
+
+  .t-card h3 {
+    margin-top: 10px;
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 900;
+  }
+
+  .t-price {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-vermilion);
+  }
+
+  .t-card.primary .t-price {
+    color: #FFFFFF;
+  }
+
+  .t-desc {
+    margin-top: 12px;
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+
+  .t-card.primary .t-desc {
+    color: #D9D2C8;
+  }
+
+  .scan-left {
+    position: absolute;
+    left: var(--safe);
+    bottom: 118px;
+    width: 530px;
+    padding: 26px 30px;
+    border-radius: 22px;
+    background: #FFFFFF;
+    border: 2px solid var(--color-stone);
+    display: grid;
+    grid-template-columns: 164px 1fr;
+    gap: 26px;
+    align-items: center;
+  }
+
+  .code-placeholder {
+    width: 164px;
+    height: 164px;
+    border: 3px dashed var(--color-vermilion);
+    border-radius: 16px;
+    background: var(--color-paper);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .code-placeholder b {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--color-vermilion);
+  }
+
+  .code-placeholder span {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-muted);
+  }
+
+  .scan-copy h3 {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--color-ink);
+  }
+
+  .scan-copy p {
+    margin-top: 10px;
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .flush-tab {
+    top: 1522px;
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+  <section class="top-field">
+    <svg class="top-beam" viewBox="0 0 1080 432" width="1080" height="432" aria-hidden="true">
+      <polygon points="680,0 1080,0 1080,350 520,432" fill="#000000" fill-opacity="0.16"/>
+    </svg>
+    <header class="top-header">
+      <p class="inst-line">WORKSHOPS &amp; TICKETS · 周末工坊与票务</p>
+      <p class="sub-caps">光迹尺度双年展 · 参与指南</p>
+      <h1 class="display-script">手作与票务</h1>
+    </header>
+  </section>
+
+  <div class="content-col">
+    <p class="sec-kicker">WEEKEND WORKSHOPS · 周末主题工坊（含当日展票与材料）</p>
+    <section class="ws-list">
+      <article class="ws-card">
+        <div class="ws-time">
+          <b>每周六</b>
+          <span>10:30–12:30</span>
+        </div>
+        <div class="ws-mid">
+          <h2>日光蓝晒建筑印像工坊</h2>
+          <p>用建筑透视底片在露台自然显影，成品可当场带走</p>
+        </div>
+        <div class="ws-fee">
+          <b>¥128</b>
+          <span>限 16 人/场</span>
+        </div>
+      </article>
+
+      <article class="ws-card">
+        <div class="ws-time">
+          <b>每周六</b>
+          <span>14:30–16:30</span>
+        </div>
+        <div class="ws-mid">
+          <h2>微型混凝土拱顶纸模搭建</h2>
+          <p>建筑师指导结构折纸与光缝开窗，制作桌面光影盒</p>
+        </div>
+        <div class="ws-fee">
+          <b>¥148</b>
+          <span>限 18 人/场</span>
+        </div>
+      </article>
+
+      <article class="ws-card">
+        <div class="ws-time">
+          <b>每周日</b>
+          <span>14:00–16:30</span>
+        </div>
+        <div class="ws-mid">
+          <h2>双色木刻套印藏书票</h2>
+          <p>学习赭红与烟墨套印技法，印制 6 张签名版画藏书票</p>
+        </div>
+        <div class="ws-fee">
+          <b>¥168</b>
+          <span>限 14 人/场</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="ticket-section">
+      <p class="sec-kicker">ADMISSION PASS · 展期票价方案</p>
+      <div class="ticket-grid">
+        <article class="t-card">
+          <small>SINGLE PASS</small>
+          <h3>单人全展票</h3>
+          <p class="t-price">¥68</p>
+          <p class="t-desc">含三大展厅通览与折页</p>
+        </article>
+
+        <article class="t-card primary">
+          <small>BEST VALUE</small>
+          <h3>双人同行联票</h3>
+          <p class="t-price">¥118</p>
+          <p class="t-desc">双人全展通览含咖啡券</p>
+        </article>
+
+        <article class="t-card">
+          <small>CONCESSION</small>
+          <h3>学生 / 优待票</h3>
+          <p class="t-price">¥34</p>
+          <p class="t-desc">学生及长者凭证核验</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="scan-left">
+    <div class="code-placeholder">
+      <b>预约码占位</b>
+      <span>BOOKING CODE</span>
+    </div>
+    <div class="scan-copy">
+      <h3>线上购票与工坊选场</h3>
+      <p>实名预约分时段入场，开场前 24 小时可无损改签或退款。</p>
+    </div>
+  </div>
+
+  <div class="flush-tab">
+    <small>WEDNESDAY NIGHT · 公益夜场</small>
+    <b>每逢周三晚间<br>免费延迟开放</b>
+    <p>16:00 – 20:00 凭证免票入馆</p>
+  </div>
+
+  <footer class="foot-hairline">
+    <span>地铁 7 号线「南河渡站」C 口步行 5 分钟</span>
+    <span class="muted">tickets@example.com · 138 0000 0000</span>
+  </footer>
+</main>
+</body>
+</html>
