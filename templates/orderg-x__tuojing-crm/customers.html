@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop windows">
+<title>客户列表 · 拓径 CRM</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.fbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.ftab {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.ftab.on { background: var(--primary-soft); border-color: rgba(29, 78, 216, 0.35); color: var(--primary-hover); font-weight: 600; }
+
+.tbl-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.crow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) 118px 94px 104px 110px 104px 82px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.crow.head {
+  height: 40px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  flex: none;
+}
+.crow.item { height: 55px; font-size: var(--fs-xs); }
+.crow.item:last-child { border-bottom: 0; }
+.crow.item:hover { background: var(--hover); }
+.co-cell { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.co-cell b { display: block; font-size: var(--fs-sm); font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.co-cell span { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.amt { font: 600 13px/1 var(--mono); color: var(--text); text-align: right; }
+.act-link { color: var(--primary); font-weight: 500; text-align: right; }
+
+.pager {
+  margin-top: auto;
+  height: 44px;
+  padding: 0 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  flex: none;
+}
+.pbtns { margin-left: auto; display: flex; gap: 6px; }
+.pbtn {
+  height: 26px;
+  min-width: 26px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pbtn.on { background: var(--primary); border-color: var(--primary); color: #FFFFFF; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="系统导航">
+    <a class="brand" href="dashboard.html">
+      <span class="brand-mark"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
+      拓径 CRM
+    </a>
+
+    <div class="side-sec">销售主线</div>
+    <nav class="nav">
+      <a href="dashboard.html"><svg class="i" aria-hidden="true"><use href="icons.svg#dash"></use></svg>销售仪表盘</a>
+      <a class="on" href="customers.html"><svg class="i" aria-hidden="true"><use href="icons.svg#users"></use></svg>客户列表<span class="cnt">148</span></a>
+      <a href="customer-detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#brief"></use></svg>重点商机<span class="cnt">24</span></a>
+      <a href="invoice.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inv"></use></svg>发票与对账<span class="cnt">9</span></a>
+    </nav>
+
+    <div class="side-sec">团队配置</div>
+    <nav class="nav">
+      <a href="settings.html"><svg class="i" aria-hidden="true"><use href="icons.svg#gear"></use></svg>系统设置</a>
+    </nav>
+
+    <div class="side-foot">
+      <span class="av sm navy">韩明</span>
+      <div>
+        <b>韩明轩</b>
+        <span>华东销售总监</span>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="crumb"><span>拓径 CRM</span><span>/</span><b>客户列表</b></div>
+    <div class="search"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>按公司名、联系人或行业检索…</div>
+    <span class="tb-badge"><i></i>共 148 家活跃企业</span>
+  </header>
+
+  <main class="main">
+    <div class="phead">
+      <div>
+        <h1>企业客户名录</h1>
+        <p>按重点等级与跟进阶段管理全部 B2B 客户档案</p>
+      </div>
+      <span class="spacer"></span>
+      <a class="btn" href="invoice.html"><svg class="i" aria-hidden="true"><use href="icons.svg#dl"></use></svg>导出名录</a>
+      <a class="btn primary" href="customer-detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg>新增客户</a>
+    </div>
+
+    <div class="fbar">
+      <a class="ftab on" href="customers.html">全部客户 (148)</a>
+      <a class="ftab" href="customer-detail.html">重点大客户 (28)</a>
+      <a class="ftab" href="#">本月待跟进 (19)</a>
+      <a class="ftab" href="#">已签约服务中 (64)</a>
+      <span class="spacer"></span>
+      <span class="ftab">地区：华东 / 华南</span>
+      <span class="ftab">排序：预计年额降序</span>
+    </div>
+
+    <section class="card tbl-wrap" aria-label="客户列表表格">
+      <div class="crow head">
+        <span>企业名称与主营</span>
+        <span>主联系人</span>
+        <span>行业分类</span>
+        <span>当前阶段</span>
+        <span style="text-align:right;">预计年合同额</span>
+        <span>下次跟进</span>
+        <span style="text-align:right;">操作</span>
+      </div>
+
+      <a class="crow item" href="customer-detail.html">
+        <div class="co-cell"><span class="av">海岳</span><div><b>海岳精密制造有限公司</b><span>苏州工业园 · A 级重点客户</span></div></div>
+        <span>陈景深 · 采购总监</span>
+        <span>高端制造</span>
+        <span class="pill blue">方案报价</span>
+        <span class="amt">¥248,000</span>
+        <span style="color:var(--red);font-weight:600;">今日 15:00</span>
+        <span class="act-link">查看档案 ›</span>
+      </a>
+
+      <a class="crow item" href="invoice.html">
+        <div class="co-cell"><span class="av indigo">远帆</span><div><b>远帆冷链物流集团</b><span>上海虹桥 · 战略续约客户</span></div></div>
+        <span>温书瑶 · 运营副总</span>
+        <span>冷链物流</span>
+        <span class="pill indigo">待开发票</span>
+        <span class="amt">¥315,000</span>
+        <span>12-03</span>
+        <span class="act-link">查看发票 ›</span>
+      </a>
+
+      <a class="crow item" href="customer-detail.html">
+        <div class="co-cell"><span class="av teal">栖林</span><div><b>栖林医疗器械科技</b><span>杭州滨江 · A 级重点客户</span></div></div>
+        <span>周牧云 · 信息总监</span>
+        <span>医疗器械</span>
+        <span class="pill teal">法务审阅</span>
+        <span class="amt">¥192,000</span>
+        <span>明日 10:30</span>
+        <span class="act-link">查看档案 ›</span>
+      </a>
+
+      <a class="crow item" href="customer-detail.html">
+        <div class="co-cell"><span class="av amber">明禾</span><div><b>明禾新材料研究院</b><span>南京江宁 · B 级潜力客户</span></div></div>
+        <span>顾清岚 · 研发主管</span>
+        <span>新材料</span>
+        <span class="pill amber">需求调研</span>
+        <span class="amt">¥128,000</span>
+        <span>12-04</span>
+        <span class="act-link">查看档案 ›</span>
+      </a>
+
+      <a class="crow item" href="customer-detail.html">
+        <div class="co-cell"><span class="av">青峰</span><div><b>青峰能源装备股份</b><span>无锡新区 · 已签约客户</span></div></div>
+        <span>郑远航 · 交付经理</span>
+        <span>新能源</span>
+        <span class="pill teal">已签约</span>
+        <span class="amt">¥260,000</span>
+        <span>12-12</span>
+        <span class="act-link">查看档案 ›</span>
+      </a>
+
+      <a class="crow item" href="customer-detail.html">
+        <div class="co-cell"><span class="av teal">云杉</span><div><b>云杉食品供应链公司</b><span>深圳前海 · B 级客户</span></div></div>
+        <span>何静姝 · 渠道总监</span>
+        <span>食品供应</span>
+        <span class="pill blue">方案报价</span>
+        <span class="amt">¥154,000</span>
+        <span>12-05</span>
+        <span class="act-link">查看档案 ›</span>
+      </a>
+
+      <a class="crow item" href="customer-detail.html">
+        <div class="co-cell"><span class="av indigo">星港</span><div><b>星港机电贸易有限公司</b><span>宁波鄞州 · 线索培育</span></div></div>
+        <span>方泽宇 · 总经理</span>
+        <span>机电贸易</span>
+        <span class="pill gray">初步建联</span>
+        <span class="amt">¥86,000</span>
+        <span>12-06</span>
+        <span class="act-link">查看档案 ›</span>
+      </a>
+
+      <a class="crow item" href="customer-detail.html">
+        <div class="co-cell"><span class="av amber">辰溪</span><div><b>辰溪建筑声学设计院</b><span>广州天河 · 已签约客户</span></div></div>
+        <span>林若川 · 合伙人</span>
+        <span>建筑咨询</span>
+        <span class="pill teal">已签约</span>
+        <span class="amt">¥112,000</span>
+        <span>12-15</span>
+        <span class="act-link">查看档案 ›</span>
+      </a>
+
+      <a class="crow item" href="customer-detail.html">
+        <div class="co-cell"><span class="av">北屿</span><div><b>北屿光学仪器有限公司</b><span>杭州余杭 · B 级客户</span></div></div>
+        <span>苏景行 · 研发总监</span>
+        <span>光学仪器</span>
+        <span class="pill amber">需求调研</span>
+        <span class="amt">¥168,000</span>
+        <span>12-07</span>
+        <span class="act-link">查看档案 ›</span>
+      </a>
+
+      <div class="pager">
+        <span>显示第 1–9 家，共 148 家企业客户</span>
+        <div class="pbtns">
+          <a class="pbtn" href="#">上一页</a>
+          <a class="pbtn on" href="customers.html">1</a>
+          <a class="pbtn" href="#">2</a>
+          <a class="pbtn" href="#">3</a>
+          <a class="pbtn" href="#">下一页</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
