@@ -1,0 +1,77 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+svg { display: block; flex-shrink: 0; }
+.serif { font-family: var(--font-serif); }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ico.sm { width: 16px; height: 16px; stroke-width: 1.9; }
+.ico.xs { width: 13px; height: 13px; stroke-width: 2; }
+
+/* 微信小程序顶栏：44px 状态栏 + 44px 导航栏，右上 101px 留给胶囊 */
+.mp-top { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line-light); }
+.mp-top.warm { background: var(--bg); border-bottom-color: transparent; }
+.mp-top.solid-green { background: var(--primary); color: var(--on-primary); border-bottom-color: transparent; }
+.mp-status { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px 0 28px; font: 600 15px/1 var(--font-num); }
+.mp-sys { display: flex; align-items: center; gap: 6px; }
+.mp-sys svg { fill: currentColor; }
+.mp-nav { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 101px; }
+.mp-nav h1 { font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-nav.left { justify-content: flex-start; padding: 0 101px 0 14px; gap: 8px; }
+.mp-back { position: absolute; left: 4px; top: 0; width: 44px; height: 44px; display: grid; place-items: center; }
+
+/* 底部 tabBar：高度 84px（50px 导航 + 34px 底部安全区） */
+.mp-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; height: 84px; padding-bottom: 34px; display: flex; background: var(--surface); border-top: 1px solid var(--line); }
+.mp-tabbar > a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: var(--muted); }
+.mp-tabbar > a.on { color: var(--primary); font-weight: 600; }
+.mp-tabbar > a.on .ico { fill: var(--primary-soft); }
+
+/* 底部操作条（详情/规格页）：34px 以上安全留白 */
+.mp-actionbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 10px 14px 40px; background: var(--surface); border-top: 1px solid var(--line); box-shadow: var(--shadow-bar); }
+
+.mp-page { padding: 12px 14px 104px; }
+
+/* 搜索胶囊 */
+.search-pill { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: var(--r-full); background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.search-pill.fill { background: #EFECE6; border-color: transparent; }
+.search-pill span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 价格与标签 */
+.price { font-family: var(--font-num); font-weight: 700; color: var(--accent); white-space: nowrap; line-height: 1.1; }
+.price small { font-size: 12px; font-weight: 600; margin-right: 1px; }
+.price-del { font-family: var(--font-num); font-size: 12px; color: var(--muted); text-decoration: line-through; margin-left: 5px; white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 5px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.tag.green { background: var(--primary-soft); color: var(--primary); }
+.tag.rust { background: var(--accent-soft); color: var(--accent); }
+.tag.gold { background: var(--gold-soft); color: var(--gold); }
+.tag.stone { background: #EFECE5; color: var(--ink-2); }
+
+/* 通用卡片 */
+.card { background: var(--surface); border-radius: var(--r-md); padding: 14px; box-shadow: var(--shadow-card); }
+.card + .card { margin-top: 10px; }
+
+/* 商品双列网格 */
+.goods-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.g-card { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-card); }
+.g-art { position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center; padding: 12px; overflow: hidden; }
+.g-art.t1 { background: linear-gradient(145deg, #EAEFE9 0%, #D9E5DC 100%); }
+.g-art.t2 { background: linear-gradient(145deg, #F5EFE6 0%, #E9DEC9 100%); }
+.g-art.t3 { background: linear-gradient(145deg, #EEF0F3 0%, #DCE2E8 100%); }
+.g-art.t4 { background: linear-gradient(145deg, #F6ECE7 0%, #EAD6CB 100%); }
+.g-art svg { width: 100%; height: 100%; }
+.g-badge { position: absolute; left: 8px; top: 8px; height: 20px; padding: 0 7px; border-radius: 5px; background: rgba(38, 86, 66, .9); color: #FFFFFF; font-size: 11px; font-weight: 500; display: inline-flex; align-items: center; }
+.g-badge.hot { background: var(--accent); }
+.g-body { padding: 10px 10px 12px; display: flex; flex-direction: column; flex: 1; }
+.g-title { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.g-tags { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+.g-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; }
+.g-foot .price { font-size: 16px; }
+.g-add { width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; }
+.g-add .ico { width: 15px; height: 15px; stroke-width: 2.3; }
+
+/* 按钮 */
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; border-radius: var(--r-full); background: var(--primary); color: var(--on-primary); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.btn-soft { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 18px; border-radius: var(--r-full); background: var(--primary-soft); color: var(--primary); font-size: 14px; font-weight: 600; white-space: nowrap; }

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="miniprogram">
+<title>首页 · 素屿器物</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.brand-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--primary); color: #FFFFFF; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.brand-name { font-size: 17px; font-weight: 700; letter-spacing: .5px; }
+.brand-sub { font-size: 11px; color: var(--muted); padding-left: 6px; border-left: 1px solid var(--line); white-space: nowrap; }
+.search-wrap { padding: 4px 14px 10px; background: var(--bg); }
+.hero { position: relative; border-radius: var(--r-lg); background: linear-gradient(128deg, #214B3A 0%, #2F6951 58%, #478368 100%); color: #FFFFFF; padding: 18px 16px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; overflow: hidden; }
+.hero-copy { flex: 1; min-width: 0; position: relative; z-index: 2; }
+.hero-eyebrow { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-full); background: rgba(255, 255, 255, .18); font-size: 11px; font-weight: 500; }
+.hero h2 { margin-top: 8px; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: .3px; }
+.hero p { margin-top: 4px; font-size: 12px; color: rgba(255, 255, 255, .88); }
+.hero-cta { display: inline-flex; align-items: center; gap: 4px; margin-top: 12px; height: 30px; padding: 0 12px; border-radius: var(--r-full); background: #FFFFFF; color: var(--primary); font-size: 12px; font-weight: 700; }
+.hero-art { width: 112px; height: 112px; position: relative; z-index: 2; }
+.hero-dots { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
+.hero-dots i { width: 5px; height: 5px; border-radius: 99px; background: #D2CCC0; }
+.hero-dots i.on { width: 16px; background: var(--primary); }
+.quick-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; background: var(--surface); border-radius: var(--r-md); padding: 12px 8px; box-shadow: var(--shadow-card); }
+.quick-item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--ink); }
+.quick-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; }
+.quick-ic.c1 { background: #E6F0EB; color: #265642; }
+.quick-ic.c2 { background: #F7EEE0; color: #8F5E24; }
+.quick-ic.c3 { background: #FCECE6; color: #B84C2B; }
+.quick-ic.c4 { background: #EAEEF4; color: #36506E; }
+.tabs-row { display: flex; align-items: center; gap: 16px; margin-top: 10px; padding: 0 2px 4px; overflow: hidden; }
+.tab-pill { position: relative; display: inline-flex; align-items: center; height: 44px; font-size: 14px; color: var(--muted); white-space: nowrap; font-weight: 500; }
+.tab-pill.on { color: var(--ink); font-size: 15px; font-weight: 700; }
+.tab-pill.on::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 18px; height: 3px; border-radius: 99px; background: var(--primary); transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<header class="mp-top warm">
+  <div class="mp-status"><span>9:41</span><span class="mp-sys"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2z"/><path d="M8 5.8c1.5 0 2.9.6 3.9 1.5l1.2-1.3A7.4 7.4 0 0 0 8 4a7.4 7.4 0 0 0-5.1 2l1.2 1.3c1-.9 2.4-1.5 3.9-1.5z"/><path d="M8 9.3c.6 0 1.2.2 1.6.6L8 11.6 6.4 9.9c.4-.4 1-.6 1.6-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" opacity=".5"/></svg></span></div>
+  <div class="mp-nav left">
+    <span class="brand-mark serif" aria-hidden="true">素</span>
+    <span class="brand-name serif">素屿器物</span>
+    <span class="brand-sub">日常茶席与餐厨</span>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <a class="search-pill" href="search.html">
+    <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <span>搜青釉主人杯、铸铁炖锅、乔迁礼盒</span>
+  </a>
+</div>
+
+<main class="mp-page" style="padding-top:2px;">
+  <a class="hero" href="results.html">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">秋日上新 · 满 299 减 40</span>
+      <h2 class="serif">山野秋色入茶席</h2>
+      <p>景德镇手捏青釉与胡桃木茶盘上新</p>
+      <span class="hero-cta">去逛专场<svg class="ico xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+    <svg class="hero-art" viewBox="0 0 112 112" aria-hidden="true">
+      <circle cx="58" cy="56" r="48" fill="rgba(255,255,255,.10)"/>
+      <ellipse cx="58" cy="92" rx="38" ry="8" fill="#173528" opacity=".45"/>
+      <rect x="22" y="81" width="72" height="10" rx="5" fill="#7D5438" stroke="#F7EFE2" stroke-width="1.4"/>
+      <path d="M35 46c0 16 4 35 23 35s23-19 23-35z" fill="#A9C8BA" stroke="#F7EFE2" stroke-width="1.6"/>
+      <ellipse cx="58" cy="46" rx="23" ry="6.5" fill="#DCECE4" stroke="#F7EFE2" stroke-width="1.4"/>
+      <ellipse cx="58" cy="46" rx="17" ry="4" fill="#6F9A87"/>
+      <path d="M81 52c10 0 13 6 11 13-1.6 5.5-7.5 8-13 8" fill="none" stroke="#DCECE4" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M48 33c-2-5 2.5-8 .5-13M58 31c-2-5 2.5-8 .5-13M68 33c-2-5 2.5-8 .5-13" fill="none" stroke="#E4EFEA" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+    </svg>
+  </a>
+  <div class="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <nav class="quick-row" aria-label="快捷入口">
+    <a class="quick-item" href="category.html">
+      <span class="quick-ic c1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4a5.5 5.5 0 0 1-11 0v-4z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M4 19h14"/></svg></span>
+      <span>茶器茗具</span>
+    </a>
+    <a class="quick-item" href="results.html">
+      <span class="quick-ic c2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="8" ry="5"/><path d="M7 13a5 2.6 0 0 0 10 0"/><path d="M8 6h8"/></svg></span>
+      <span>餐瓷碗盘</span>
+    </a>
+    <a class="quick-item" href="results.html">
+      <span class="quick-ic c3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12v6a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-6z"/><path d="M4 10h16"/><path d="M10 6h4"/></svg></span>
+      <span>暖冬锅具</span>
+    </a>
+    <a class="quick-item" href="reviews.html">
+      <span class="quick-ic c4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.4 6 .8-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.8z"/></svg></span>
+      <span>买家口碑</span>
+    </a>
+  </nav>
+
+  <div class="tabs-row" role="tablist" aria-label="精选分类">
+    <a class="tab-pill on" href="home.html">精选推荐</a>
+    <a class="tab-pill" href="results.html">茶席新作</a>
+    <a class="tab-pill" href="results.html">一日三餐</a>
+    <a class="tab-pill" href="results.html">居家香氛</a>
+    <a class="tab-pill" href="category.html">礼盒</a>
+  </div>
+
+  <section class="goods-grid" aria-label="推荐商品">
+    <a class="g-card" href="detail.html">
+      <div class="g-art t1">
+        <span class="g-badge">窑变手作</span>
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <ellipse cx="70" cy="112" rx="40" ry="9" fill="#B7C9BE"/>
+          <path d="M36 52c0 28 8 54 34 54s34-26 34-54z" fill="#63907D" stroke="#265642" stroke-width="2"/>
+          <path d="M39 76c14 6 48 6 62 0-3 18-13 30-31 30s-28-12-31-30z" fill="#46725F" opacity=".55"/>
+          <ellipse cx="70" cy="52" rx="34" ry="9.5" fill="#B9D5C8" stroke="#265642" stroke-width="2"/>
+          <ellipse cx="70" cy="52" rx="26" ry="6" fill="#8BB3A1"/>
+          <path d="M55 34c-2-5 3-8 1-13M70 31c-2-5 3-8 1-13M85 34c-2-5 3-8 1-13" fill="none" stroke="#6E8F7E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="g-body">
+        <h3 class="g-title">青釉窑变手捏主人杯 140ml</h3>
+        <div class="g-tags"><span class="tag green">满200减25</span><span class="tag stone">礼盒可选</span></div>
+        <div class="g-foot">
+          <div><span class="price"><small>¥</small>128</span><span class="price-del">¥168</span></div>
+          <span class="g-add" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="g-card" href="detail.html">
+      <div class="g-art t2">
+        <span class="g-badge hot">热销</span>
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <ellipse cx="70" cy="110" rx="44" ry="9" fill="#D5C6AE"/>
+          <rect x="24" y="64" width="92" height="36" rx="10" fill="#8C5E3C" stroke="#4D311E" stroke-width="2"/>
+          <rect x="30" y="69" width="80" height="24" rx="6" fill="#A6744F"/>
+          <path d="M36 78c18-3 46-3 68 0M40 86c16-2 42-2 60 0" stroke="#7D5031" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+          <ellipse cx="56" cy="58" rx="16" ry="8" fill="#E8DFD1" stroke="#4D311E" stroke-width="1.8"/>
+          <path d="M40 58v12c0 4 7 7 16 7s16-3 16-7V58" fill="#F5EFE6" stroke="#4D311E" stroke-width="1.8"/>
+          <circle cx="91" cy="60" r="11" fill="#46725F" stroke="#265642" stroke-width="1.8"/>
+          <path d="M91 49v-9" stroke="#265642" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="g-body">
+        <h3 class="g-title">北美黑胡桃整木长方茶盘</h3>
+        <div class="g-tags"><span class="tag gold">手工蜂蜡</span></div>
+        <div class="g-foot">
+          <div><span class="price"><small>¥</small>196</span><span class="price-del">¥239</span></div>
+          <span class="g-add" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="g-card" href="detail.html">
+      <div class="g-art t4">
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <ellipse cx="70" cy="112" rx="44" ry="9" fill="#D9C1B3"/>
+          <path d="M32 68h76v24c0 12-11 19-38 19s-38-7-38-19V68z" fill="#C45C3E" stroke="#6E2D1A" stroke-width="2"/>
+          <rect x="20" y="72" width="12" height="8" rx="4" fill="#A9472C" stroke="#6E2D1A" stroke-width="1.8"/>
+          <rect x="108" y="72" width="12" height="8" rx="4" fill="#A9472C" stroke="#6E2D1A" stroke-width="1.8"/>
+          <path d="M30 68c4-14 20-20 40-20s36 6 40 20z" fill="#D46E4E" stroke="#6E2D1A" stroke-width="2"/>
+          <circle cx="70" cy="43" r="6" fill="#D9A85B" stroke="#6E2D1A" stroke-width="1.8"/>
+          <path d="M46 84h48" stroke="#E5987E" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+      <div class="g-body">
+        <h3 class="g-title">柿红铸铁珐琅焖炖锅 22cm</h3>
+        <div class="g-tags"><span class="tag rust">直降40</span><span class="tag stone">明火电磁通用</span></div>
+        <div class="g-foot">
+          <div><span class="price"><small>¥</small>358</span><span class="price-del">¥398</span></div>
+          <span class="g-add" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="g-card" href="detail.html">
+      <div class="g-art t3">
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <ellipse cx="70" cy="112" rx="34" ry="8" fill="#C7D0D8"/>
+          <rect x="44" y="54" width="52" height="54" rx="10" fill="#F8F7F4" stroke="#455666" stroke-width="2"/>
+          <rect x="44" y="68" width="52" height="24" fill="#DCE4EC"/>
+          <rect x="54" y="74" width="32" height="12" rx="3" fill="#FFFFFF" stroke="#6B7E8F" stroke-width="1.2"/>
+          <line x1="70" y1="42" x2="70" y2="54" stroke="#455666" stroke-width="2" stroke-linecap="round"/>
+          <path d="M70 22c7 9 7 17 0 21-7-4-7-12 0-21z" fill="#E39D45"/>
+          <path d="M70 29c3.5 5 3.5 10 0 13-3.5-3-3.5-8 0-13z" fill="#FCE6B4"/>
+        </svg>
+      </div>
+      <div class="g-body">
+        <h3 class="g-title">雪松苔藓大豆蜡香薰杯 180g</h3>
+        <div class="g-tags"><span class="tag green">植物精油</span></div>
+        <div class="g-foot">
+          <div><span class="price"><small>¥</small>98</span><span class="price-del">¥128</span></div>
+          <span class="g-add" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+        </div>
+      </div>
+    </a>
+  </section>
+</main>
+
+<nav class="mp-tabbar" aria-label="底部导航">
+  <a class="on" href="home.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>首页</span></a>
+  <a href="category.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>分类</span></a>
+  <a href="search.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>找好物</span></a>
+  <a href="reviews.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.4 6 .8-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.8z"/></svg><span>口碑</span></a>
+</nav>
+</body>
+</html>
