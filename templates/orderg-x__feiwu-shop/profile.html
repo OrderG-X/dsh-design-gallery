@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>我的衣橱 · 绯物集</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .member-card {
+    background: linear-gradient(135deg, #442B2D 0%, #654043 100%);
+    color: #FFFBF9;
+    padding: 18px 18px 16px;
+    margin-bottom: 16px;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+  .member-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .m-av {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--pink-100);
+    color: var(--cocoa-900);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .m-meta strong { display: block; font-size: 17px; }
+  .m-meta span { display: block; font-size: var(--fs-xs); color: #F2D2CA; margin-top: 2px; }
+  .member-stats {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(254, 219, 208, 0.22);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+  }
+  .member-stats strong { display: block; font-size: 18px; }
+  .member-stats span { display: block; font-size: 11px; color: #F2D2CA; margin-top: 2px; }
+
+  .order-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 14px 8px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .ord-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: var(--fs-xs);
+    color: var(--cocoa-600);
+  }
+  .ord-cell strong {
+    font-size: 16px;
+    color: var(--cocoa-900);
+  }
+
+  .pref-list {
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .pref-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+    padding: 0 15px;
+    font-size: var(--fs-sm);
+  }
+  .pref-row + .pref-row { border-top: 1px solid var(--line); }
+  .pref-val { color: var(--cocoa-400); font-size: var(--fs-xs); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h14v15H5z"/><path d="M9 4.5v15M12.5 9h3.5M12.5 13h3.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c1.1-3.5 3.6-5.2 6.5-5.2s5.4 1.7 6.5 5.2"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="shrine-bar">
+  <span class="bar-btn"></span>
+  <span class="brand-mark">我的衣橱</span>
+  <a class="bar-btn" href="cart.html" aria-label="购物袋"><svg class="ico"><use href="#i-bag"/></svg></a>
+</header>
+
+<main class="page">
+  <section class="member-card" aria-label="会员资料">
+    <div class="member-top">
+      <div class="m-av" aria-hidden="true">溪</div>
+      <div class="m-meta">
+        <strong>林溪 · 绯物沙龙会员</strong>
+        <span class="tnum">lin.xi@example.com · FW-2048</span>
+      </div>
+    </div>
+    <div class="member-stats tnum">
+      <div><strong>2,480</strong><span>礼遇积分</span></div>
+      <div><strong>3 张</strong><span>可用礼券</span></div>
+      <div><strong>14 件</strong><span>心愿收藏</span></div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>我的订单</h2>
+    <a href="checkout.html">查看全部 ›</a>
+  </div>
+  <section class="order-bar tnum" aria-label="订单状态">
+    <a class="ord-cell" href="cart.html"><strong>3</strong><span>购物袋</span></a>
+    <a class="ord-cell" href="checkout.html"><strong>1</strong><span>待备货</span></a>
+    <a class="ord-cell" href="checkout.html"><strong>1</strong><span>配送中</span></a>
+    <a class="ord-cell" href="home.html"><strong>6</strong><span>已完成</span></a>
+  </section>
+
+  <div class="sec-head">
+    <h2>尺码与专属服务</h2>
+  </div>
+  <section class="pref-list" aria-label="服务与档案">
+    <a class="pref-row" href="product.html"><span>个人尺码档案</span><span class="pref-val tnum">上装 M · 鞋履 37 ›</span></a>
+    <a class="pref-row" href="checkout.html"><span>常用收货地址</span><span class="pref-val">滨海市青梧区 ›</span></a>
+    <a class="pref-row" href="lookbook.html"><span>私人穿搭顾问预约</span><span class="pref-val">周六可约 ›</span></a>
+    <a class="pref-row" href="home.html"><span>免费改衣与护理说明</span><span class="pref-val">全年 2 次 ›</span></a>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="底部导航">
+  <a class="tab" href="home.html"><svg class="ico"><use href="#i-home"/></svg>精选</a>
+  <a class="tab" href="categories.html"><svg class="ico"><use href="#i-grid"/></svg>分类</a>
+  <a class="tab" href="lookbook.html"><svg class="ico"><use href="#i-book"/></svg>画册</a>
+  <a class="tab is-on" href="profile.html" aria-current="page"><svg class="ico"><use href="#i-user"/></svg>衣橱</a>
+</nav>
+</body>
+</html>

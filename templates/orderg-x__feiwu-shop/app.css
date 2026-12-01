@@ -1,0 +1,232 @@
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--cocoa-900);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body.is-blush { background: var(--pink-100); }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+svg { display: block; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.tnum { font-variant-numeric: tabular-nums; }
+.serif { font-family: var(--font-serif); }
+
+.ico {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+
+/* 顶部状态栏 */
+.status {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--status-h);
+  padding: 10px 24px 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bar-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--cocoa-900);
+}
+.status.blush { background: rgba(254, 219, 208, 0.94); }
+.status-time { font-size: var(--fs-body); font-weight: 700; font-variant-numeric: tabular-nums; }
+.status-icons { display: flex; align-items: center; gap: 6px; }
+
+/* Shrine 顶栏 */
+.shrine-bar {
+  position: sticky;
+  top: var(--status-h);
+  z-index: 35;
+  height: 50px;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bar-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.shrine-bar.blush {
+  background: rgba(254, 219, 208, 0.94);
+  border-bottom-color: rgba(68, 43, 45, 0.08);
+}
+.bar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--cocoa-900);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cocoa-900);
+}
+.brand-diamond {
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  border: 2px solid var(--cocoa-900);
+  display: grid;
+  place-items: center;
+}
+.brand-diamond i {
+  width: 5px;
+  height: 5px;
+  background: var(--terracotta);
+}
+
+/* Shrine 切角按钮与标签 */
+.cut-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 20px;
+  background: var(--cocoa-900);
+  color: #FFFBF9;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+.cut-btn.soft {
+  background: var(--pink-100);
+  color: var(--cocoa-900);
+}
+.cut-btn.block { width: 100%; }
+
+.cut-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* 页面内边距 */
+.page {
+  padding: 14px var(--gutter) calc(var(--tab-h) + var(--home-bar) + 28px);
+}
+.page.has-cta {
+  padding-bottom: calc(74px + var(--home-bar) + 24px);
+}
+
+/* 底部 4-Tab 导航 */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px 8px var(--home-bar);
+  background: rgba(255, 251, 249, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--line);
+}
+.tab {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--cocoa-400);
+}
+.tab.is-on { color: var(--cocoa-900); font-weight: 700; }
+
+/* 底部固定结算/加购条 */
+.bottom-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px var(--gutter) calc(var(--home-bar) + 6px);
+  background: rgba(255, 251, 249, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--line);
+}
+
+/* 右下角 Shrine 切角购物袋浮标 */
+.bag-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--tab-h) + var(--home-bar) + 12px);
+  z-index: 38;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px 0 14px;
+  background: var(--pink-100);
+  color: var(--cocoa-900);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(68, 43, 45, 0.16);
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+}
+.bag-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background: var(--cocoa-900);
+  color: #FFFBF9;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.sec-head h2 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.sec-head a {
+  font-size: var(--fs-xs);
+  color: var(--cocoa-600);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
