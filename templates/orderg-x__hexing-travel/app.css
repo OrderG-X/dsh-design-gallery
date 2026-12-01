@@ -1,0 +1,329 @@
+* { box-sizing: border-box; }
+html { background: var(--plum-800); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--plum-800);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+body.is-light { background: var(--bg-light); }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+svg { display: block; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.tnum { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.ico {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+
+/* 顶部状态栏 */
+.status {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--status-h);
+  padding: 10px 24px 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(93, 16, 73, 0.96);
+  color: #FFFFFF;
+}
+.status-time { font-size: var(--fs-body); font-weight: 700; font-variant-numeric: tabular-nums; }
+.status-icons { display: flex; align-items: center; gap: 6px; }
+
+/* Crane 顶部导航（折纸鹤标志 + 白色描边胶囊标签） */
+.crane-nav {
+  position: sticky;
+  top: var(--status-h);
+  z-index: 35;
+  height: 52px;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(93, 16, 73, 0.96);
+  color: #FFFFFF;
+}
+.crane-logo {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  flex: 0 0 auto;
+}
+.pill-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pill-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--white-70);
+  white-space: nowrap;
+}
+.pill-tab.is-on {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+.trips-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: #FFFFFF;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+/* 二级页紫色顶栏 */
+.subbar {
+  position: sticky;
+  top: var(--status-h);
+  z-index: 35;
+  height: 50px;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--plum-800);
+  color: #FFFFFF;
+}
+.subbar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #FFFFFF;
+}
+.subbar-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Crane 深梅紫搜索表单背层 */
+.backlayer {
+  padding: 8px var(--gutter) 20px;
+  background: var(--plum-800);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.c-field {
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--plum-700);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #FFFFFF;
+}
+.c-field .ico { color: var(--white-70); width: 18px; height: 18px; }
+.c-field-txt {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.c-field-sub {
+  font-size: var(--fs-xs);
+  color: var(--white-70);
+  white-space: nowrap;
+}
+.c-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.search-cta {
+  height: 44px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--plum-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Crane 标志性纯白大圆角前沿纸层 */
+.frontlayer {
+  flex: 1 0 auto;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  padding: 18px var(--gutter) calc(var(--home-bar) + 28px);
+  box-shadow: 0 -6px 24px rgba(30, 10, 24, 0.22);
+}
+.front-handle {
+  width: 34px;
+  height: 4px;
+  border-radius: 99px;
+  background: #DFD5DC;
+  margin: 0 auto 14px;
+}
+.front-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.front-head h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.front-head span {
+  font-size: var(--fs-xs);
+  color: var(--plum-700);
+  font-weight: 600;
+}
+
+/* 探索列表项 */
+.dest-list {
+  display: flex;
+  flex-direction: column;
+}
+.dest-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dest-row:last-child { border-bottom: 0; }
+.dest-art {
+  width: 78px;
+  height: 68px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: 0 0 78px;
+}
+.dest-art svg { width: 100%; height: 100%; }
+.dest-body { flex: 1; min-width: 0; }
+.dest-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.dest-sub {
+  margin-top: 3px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.dest-tag {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--plum-700);
+  background: var(--plum-soft);
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+.dest-price {
+  text-align: right;
+  flex: 0 0 auto;
+}
+.dest-price strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.dest-price span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* 浅底二级页面主区 */
+.light-page {
+  padding: 14px var(--gutter) calc(var(--home-bar) + 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.light-page.has-cta {
+  padding-bottom: calc(74px + var(--home-bar) + 24px);
+}
+.c-card {
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  padding: 15px 16px;
+}
+
+/* 底部预订操作条 */
+.book-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px var(--gutter) calc(var(--home-bar) + 6px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--line);
+}
+.plum-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: var(--plum-800);
+  color: #FFFFFF;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
