@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>讲者 · 云桥大会</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .speaker-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .sp-card { overflow: hidden; }
+  .sp-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px 13px;
+  }
+  .sp-head .speaker-av { width: 52px; height: 52px; }
+  .sp-id { flex: 1; min-width: 0; }
+  .sp-name-row { display: flex; align-items: center; gap: 7px; }
+  .sp-id h2 { font-size: var(--fs-h3); font-weight: 700; color: var(--text); line-height: 1.25; }
+  .sp-id p {
+    margin-top: 3px;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sp-talks { border-top: 1px solid var(--line); }
+  .sp-talk {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 14px;
+    position: relative;
+  }
+  .sp-talk + .sp-talk::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .sp-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+  .sp-talk-txt { flex: 1; min-width: 0; }
+  .sp-talk-txt b {
+    display: block;
+    font-size: var(--fs-body);
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sp-talk-txt small {
+    display: block;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .sp-about {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0 14px;
+    border-top: 1px solid var(--line);
+    background: #FAFBFD;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--primary);
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3.2v3.2M16 3.2v3.2"/><path d="M8 13.5h3M8 17h6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.2" cy="8.5" r="3.3"/><path d="M3.5 19.2c.8-3.2 3-5 5.7-5s4.9 1.8 5.7 5"/><circle cx="16.8" cy="9.4" r="2.5"/><path d="M16 14.2c2.2.1 3.9 1.6 4.5 4.2"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 20.5s-6.2-5.4-6.2-10.6a6.2 6.2 0 1 1 12.4 0c0 5.2-6.2 10.6-6.2 10.6z"/><circle cx="12" cy="9.9" r="2.3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+
+  <symbol id="av-lin" viewBox="0 0 80 80">
+    <defs><linearGradient id="g-lin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DBEAFE"/><stop offset="1" stop-color="#93C5FD"/></linearGradient></defs>
+    <rect width="80" height="80" fill="url(#g-lin)"/>
+    <path d="M16 80c2-15 11-23 24-23s22 8 24 23z" fill="#1E3A8A"/>
+    <path d="M33 57l7 9 7-9z" fill="#EFF6FF"/>
+    <rect x="35" y="47" width="10" height="12" rx="4" fill="#F2C6A0"/>
+    <circle cx="40" cy="34" r="15" fill="#F5CFAF"/>
+    <path d="M25 32c0-11 6-17 15-17 10 0 16 6 15 16-3-5-8-7-15-7-6 0-11 3-15 8z" fill="#1E293B"/>
+    <rect x="29" y="31" width="9" height="6" rx="2.5" fill="none" stroke="#1E293B" stroke-width="1.8"/>
+    <rect x="42" y="31" width="9" height="6" rx="2.5" fill="none" stroke="#1E293B" stroke-width="1.8"/>
+    <path d="M38 34h4" stroke="#1E293B" stroke-width="1.8"/>
+    <path d="M36 42c2.5 2 5.5 2 8 0" fill="none" stroke="#9A5B37" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="av-su" viewBox="0 0 80 80">
+    <defs><linearGradient id="g-su" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDE9FE"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient></defs>
+    <rect width="80" height="80" fill="url(#g-su)"/>
+    <path d="M21 36c0-14 8-22 19-22s19 8 19 22v16H21z" fill="#312E81"/>
+    <path d="M18 80c3-14 10-22 22-22s19 8 22 22z" fill="#4F46E5"/>
+    <rect x="35" y="47" width="10" height="12" rx="4" fill="#F6D1B8"/>
+    <circle cx="40" cy="35" r="14" fill="#F9DAC4"/>
+    <path d="M26 32c3-7 9-11 16-11 6 0 10 3 12 8-4-2-9-3-14-2-6 1-10 3-14 5z" fill="#312E81"/>
+    <circle cx="35" cy="35" r="1.7" fill="#1E1B4B"/><circle cx="45" cy="35" r="1.7" fill="#1E1B4B"/>
+    <path d="M36.5 42c2 1.8 5 1.8 7 0" fill="none" stroke="#B45349" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="av-gu" viewBox="0 0 80 80">
+    <defs><linearGradient id="g-gu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FEE2E2"/><stop offset="1" stop-color="#FCA5A5"/></linearGradient></defs>
+    <rect width="80" height="80" fill="url(#g-gu)"/>
+    <path d="M15 80c3-15 12-23 25-23s22 8 25 23z" fill="#334155"/>
+    <path d="M32 57h16l-3 11H35z" fill="#E2E8F0"/>
+    <rect x="35" y="47" width="10" height="11" rx="4" fill="#EBBF9A"/>
+    <circle cx="40" cy="35" r="14.5" fill="#F2C8A6"/>
+    <path d="M25 32c1-10 7-16 15-16 9 0 15 6 15 15-4-4-9-5-15-5-7 0-11 2-15 6z" fill="#0F172A"/>
+    <circle cx="34.5" cy="35" r="1.7" fill="#0F172A"/><circle cx="45.5" cy="35" r="1.7" fill="#0F172A"/>
+    <path d="M35.5 42.5c3 1.5 6 1.5 9 0" fill="none" stroke="#8C4E2B" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="av-shen" viewBox="0 0 80 80">
+    <defs><linearGradient id="g-shen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FEF3C7"/><stop offset="1" stop-color="#FCD34D"/></linearGradient></defs>
+    <rect width="80" height="80" fill="url(#g-shen)"/>
+    <circle cx="40" cy="24" r="9" fill="#451A03"/>
+    <path d="M18 80c3-15 10-22 22-22s19 7 22 22z" fill="#0F766E"/>
+    <rect x="35" y="47" width="10" height="12" rx="4" fill="#F5CFB3"/>
+    <circle cx="40" cy="35" r="14" fill="#F9D8C0"/>
+    <path d="M26 35c0-10 6-16 14-16s14 6 14 16c-3-6-8-9-14-9s-11 3-14 9z" fill="#451A03"/>
+    <circle cx="34.5" cy="35.5" r="1.6" fill="#291408"/><circle cx="45.5" cy="35.5" r="1.6" fill="#291408"/>
+    <path d="M37 42.2c2 1.6 4 1.6 6 0" fill="none" stroke="#B45349" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="av-lu" viewBox="0 0 80 80">
+    <defs><linearGradient id="g-lu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCFCE7"/><stop offset="1" stop-color="#86EFAC"/></linearGradient></defs>
+    <rect width="80" height="80" fill="url(#g-lu)"/>
+    <path d="M16 80c3-14 12-22 24-22s21 8 24 22z" fill="#065F46"/>
+    <rect x="35" y="47" width="10" height="12" rx="4" fill="#EDBE97"/>
+    <circle cx="40" cy="34.5" r="14.5" fill="#F4C9A4"/>
+    <path d="M26 30c2-9 8-14 16-14 8 0 13 5 13 13-3-3-7-5-14-5-6 0-11 2-15 6z" fill="#1E293B"/>
+    <circle cx="34.5" cy="35" r="1.7" fill="#1E293B"/><circle cx="45.5" cy="35" r="1.7" fill="#1E293B"/>
+    <path d="M36 42.2c2.5 1.8 5.5 1.8 8 0" fill="none" stroke="#8C4E2B" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="navbar no-border">
+  <a class="acct-btn" href="account.html" aria-label="个人账户"><span class="acct-pill">屿</span></a>
+  <span class="navbar-title">大会讲者</span>
+  <span class="head-count tnum">12 位嘉宾</span>
+</header>
+
+<main class="page">
+  <div class="large-head">
+    <h1 class="large-title">讲者阵容</h1>
+  </div>
+
+  <label class="searchbar">
+    <svg class="ico"><use href="#i-search"/></svg>
+    <input type="search" placeholder="搜索讲者姓名、机构或议题" aria-label="搜索讲者">
+  </label>
+
+  <div class="speaker-cards">
+    <article class="card sp-card">
+      <a class="sp-head" href="speaker.html">
+        <span class="speaker-av"><svg viewBox="0 0 80 80" role="img" aria-label="林砚舟"><use href="#av-lin"/></svg></span>
+        <div class="sp-id">
+          <div class="sp-name-row">
+            <h2>林砚舟</h2>
+            <span class="track-pill t-arch">架构</span>
+          </div>
+          <p>云桥技术委员会主席 · 首席架构师</p>
+        </div>
+        <svg class="ico chev"><use href="#i-right"/></svg>
+      </a>
+      <div class="sp-talks">
+        <a class="sp-talk" href="session.html">
+          <i class="sp-dot" style="background:var(--track-arch)"></i>
+          <div class="sp-talk-txt">
+            <b>面向百万级并发的轻量边缘运行时演进</b>
+            <small class="tnum">09:30 – 10:15 · 海湾厅 A</small>
+          </div>
+          <svg class="ico chev"><use href="#i-right"/></svg>
+        </a>
+        <a class="sp-talk" href="session.html">
+          <i class="sp-dot" style="background:var(--track-ai)"></i>
+          <div class="sp-talk-txt">
+            <b>端侧小模型与多智能体协同的工程化评测</b>
+            <small class="tnum">14:00 – 14:45 · 海湾厅 A</small>
+          </div>
+          <svg class="ico chev"><use href="#i-right"/></svg>
+        </a>
+      </div>
+      <a class="sp-about" href="speaker.html"><span>查看林砚舟简介</span><svg class="ico chev" style="color:var(--primary)"><use href="#i-right"/></svg></a>
+    </article>
+
+    <article class="card sp-card">
+      <a class="sp-head" href="speaker.html">
+        <span class="speaker-av"><svg viewBox="0 0 80 80" role="img" aria-label="苏清和"><use href="#av-su"/></svg></span>
+        <div class="sp-id">
+          <div class="sp-name-row">
+            <h2>苏清和</h2>
+            <span class="track-pill t-frontend">前端</span>
+          </div>
+          <p>轻舟引擎前端负责人 · 跨端框架作者</p>
+        </div>
+        <svg class="ico chev"><use href="#i-right"/></svg>
+      </a>
+      <div class="sp-talks">
+        <a class="sp-talk" href="session.html">
+          <i class="sp-dot" style="background:var(--track-frontend)"></i>
+          <div class="sp-talk-txt">
+            <b>零运行时开销的声明式跨端渲染引擎实践</b>
+            <small class="tnum">09:30 – 10:15 · 珊瑚厅 B</small>
+          </div>
+          <svg class="ico chev"><use href="#i-right"/></svg>
+        </a>
+      </div>
+      <a class="sp-about" href="speaker.html"><span>查看苏清和简介</span><svg class="ico chev" style="color:var(--primary)"><use href="#i-right"/></svg></a>
+    </article>
+
+    <article class="card sp-card">
+      <a class="sp-head" href="speaker.html">
+        <span class="speaker-av"><svg viewBox="0 0 80 80" role="img" aria-label="顾明川"><use href="#av-gu"/></svg></span>
+        <div class="sp-id">
+          <div class="sp-name-row">
+            <h2>顾明川</h2>
+            <span class="track-pill t-tooling">工程化</span>
+          </div>
+          <p>织网工程平台总监 · 构建工具维护者</p>
+        </div>
+        <svg class="ico chev"><use href="#i-right"/></svg>
+      </a>
+      <div class="sp-talks">
+        <a class="sp-talk" href="session.html">
+          <i class="sp-dot" style="background:var(--track-tooling)"></i>
+          <div class="sp-talk-txt">
+            <b>百万行单仓的增量构建与毫秒级热更新</b>
+            <small class="tnum">10:30 – 11:15 · 海湾厅 A</small>
+          </div>
+          <svg class="ico chev"><use href="#i-right"/></svg>
+        </a>
+      </div>
+      <a class="sp-about" href="speaker.html"><span>查看顾明川简介</span><svg class="ico chev" style="color:var(--primary)"><use href="#i-right"/></svg></a>
+    </article>
+
+    <article class="card sp-card">
+      <a class="sp-head" href="speaker.html">
+        <span class="speaker-av"><svg viewBox="0 0 80 80" role="img" aria-label="沈知意"><use href="#av-shen"/></svg></span>
+        <div class="sp-id">
+          <div class="sp-name-row">
+            <h2>沈知意</h2>
+            <span class="track-pill t-design">设计系统</span>
+          </div>
+          <p>素墨设计语言主理人 · 交互与无障碍专家</p>
+        </div>
+        <svg class="ico chev"><use href="#i-right"/></svg>
+      </a>
+      <div class="sp-talks">
+        <a class="sp-talk" href="session.html">
+          <i class="sp-dot" style="background:var(--track-design)"></i>
+          <div class="sp-talk-txt">
+            <b>多品牌设计令牌系统与高对比度无障碍落地</b>
+            <small class="tnum">11:30 – 12:15 · 珊瑚厅 B</small>
+          </div>
+          <svg class="ico chev"><use href="#i-right"/></svg>
+        </a>
+      </div>
+      <a class="sp-about" href="speaker.html"><span>查看沈知意简介</span><svg class="ico chev" style="color:var(--primary)"><use href="#i-right"/></svg></a>
+    </article>
+
+    <article class="card sp-card">
+      <a class="sp-head" href="speaker.html">
+        <span class="speaker-av"><svg viewBox="0 0 80 80" role="img" aria-label="陆景行"><use href="#av-lu"/></svg></span>
+        <div class="sp-id">
+          <div class="sp-name-row">
+            <h2>陆景行</h2>
+            <span class="track-pill t-workshop">工作坊</span>
+          </div>
+          <p>澄海数据内核工程师 · 高并发存储专家</p>
+        </div>
+        <svg class="ico chev"><use href="#i-right"/></svg>
+      </a>
+      <div class="sp-talks">
+        <a class="sp-talk" href="session.html">
+          <i class="sp-dot" style="background:var(--track-workshop)"></i>
+          <div class="sp-talk-txt">
+            <b>动手实验：45 分钟搭建可观测分布式任务队列</b>
+            <small class="tnum">11:30 – 12:15 · 灯塔室</small>
+          </div>
+          <svg class="ico chev"><use href="#i-right"/></svg>
+        </a>
+        <a class="sp-talk" href="session.html">
+          <i class="sp-dot" style="background:var(--track-cloud)"></i>
+          <div class="sp-talk-txt">
+            <b>无服务器冷启动压缩至 15ms 的内核级优化</b>
+            <small class="tnum">14:55 – 15:40 · 珊瑚厅 B</small>
+          </div>
+          <svg class="ico chev"><use href="#i-right"/></svg>
+        </a>
+      </div>
+      <a class="sp-about" href="speaker.html"><span>查看陆景行简介</span><svg class="ico chev" style="color:var(--primary)"><use href="#i-right"/></svg></a>
+    </article>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="schedule.html"><svg class="ico"><use href="#i-cal"/></svg>日程</a>
+  <a class="tab is-on" href="speakers.html" aria-current="page"><svg class="ico"><use href="#i-users"/></svg>讲者</a>
+  <a class="tab" href="map.html"><svg class="ico"><use href="#i-map"/></svg>地图</a>
+  <a class="tab" href="about.html"><svg class="ico"><use href="#i-info"/></svg>关于</a>
+</nav>
+</body>
+</html>

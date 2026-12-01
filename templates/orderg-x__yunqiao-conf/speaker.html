@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>讲者详情 · 云桥大会</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .sp-hero {
+    position: relative;
+    padding: calc(var(--status-h) + 2px) var(--gutter) 34px;
+    background: linear-gradient(155deg, #0D1E4A 0%, #153D8A 52%, #0B5FFF 100%);
+    color: #FFFFFF;
+    overflow: hidden;
+  }
+  .sp-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .hero-nav {
+    position: relative;
+    z-index: 2;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hero-nav .nav-link,
+  .hero-nav .nav-icon-btn { color: #FFFFFF; }
+  .sp-profile {
+    position: relative;
+    z-index: 2;
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .sp-profile .speaker-av {
+    width: 88px;
+    height: 88px;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 26px rgba(10, 22, 52, 0.35);
+  }
+  .sp-profile h1 {
+    margin-top: 12px;
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+  }
+  .sp-profile p {
+    margin-top: 4px;
+    font-size: var(--fs-sm);
+    color: #E0ECFF;
+  }
+  .sp-tags {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .sp-tag {
+    padding: 3px 10px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+
+  .sp-sheet {
+    position: relative;
+    z-index: 3;
+    margin-top: -16px;
+    padding: 0 var(--gutter) calc(var(--home-bar) + 28px);
+  }
+  .bio-card { padding: 16px; }
+  .bio-card h2 { font-size: var(--fs-h3); font-weight: 700; margin-bottom: 8px; }
+  .bio-card p { font-size: var(--fs-body); line-height: 1.65; color: var(--text-2); }
+  .social-row {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .social-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 12px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .social-chip .ico { width: 15px; height: 15px; }
+  .sc-code { background: #1E293B; color: #FFFFFF; }
+  .sc-blog { background: var(--primary-soft); color: var(--primary); }
+  .sc-cast { background: var(--track-ai-bg); color: var(--track-ai); }
+
+  .talk-row {
+    display: flex;
+    align-items: stretch;
+    gap: 11px;
+    padding: 13px 14px 13px 12px;
+    position: relative;
+  }
+  .talk-row + .talk-row::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .talk-bar { width: 3.5px; border-radius: 4px; flex: 0 0 3.5px; }
+  .talk-body { flex: 1; min-width: 0; }
+  .talk-body h3 { font-size: var(--fs-body); font-weight: 600; line-height: 1.4; color: var(--text); }
+  .talk-body p { margin-top: 4px; font-size: var(--fs-sm); color: var(--muted); }
+  .talk-row .chev { align-self: center; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5.5-6.5 6.5L15 18.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 5.5L19.5 7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V4.5M8 8.2l4-3.7 4 3.7"/><path d="M5.5 12.5v6a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5h5.5a2.5 2.5 0 0 1 2.5 2.5v11a2 2 0 0 0-2-2H5zM19 5.5h-5.5A2.5 2.5 0 0 0 11 8v11a2 2 0 0 1 2-2H19z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="4" width="6" height="10" rx="3"/><path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5M9 20.5h6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 20.5s-6.2-5.4-6.2-10.6a6.2 6.2 0 1 1 12.4 0c0 5.2-6.2 10.6-6.2 10.6z"/><circle cx="12" cy="9.9" r="2.3"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="av-lin" viewBox="0 0 80 80">
+    <defs><linearGradient id="g-lin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DBEAFE"/><stop offset="1" stop-color="#93C5FD"/></linearGradient></defs>
+    <rect width="80" height="80" fill="url(#g-lin)"/>
+    <path d="M16 80c2-15 11-23 24-23s22 8 24 23z" fill="#1E3A8A"/>
+    <path d="M33 57l7 9 7-9z" fill="#EFF6FF"/>
+    <rect x="35" y="47" width="10" height="12" rx="4" fill="#F2C6A0"/>
+    <circle cx="40" cy="34" r="15" fill="#F5CFAF"/>
+    <path d="M25 32c0-11 6-17 15-17 10 0 16 6 15 16-3-5-8-7-15-7-6 0-11 3-15 8z" fill="#1E293B"/>
+    <rect x="29" y="31" width="9" height="6" rx="2.5" fill="none" stroke="#1E293B" stroke-width="1.8"/>
+    <rect x="42" y="31" width="9" height="6" rx="2.5" fill="none" stroke="#1E293B" stroke-width="1.8"/>
+    <path d="M38 34h4" stroke="#1E293B" stroke-width="1.8"/>
+    <path d="M36 42c2.5 2 5.5 2 8 0" fill="none" stroke="#9A5B37" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="status on-dark" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".45"/></svg>
+  </span>
+</header>
+
+<section class="sp-hero">
+  <svg class="sp-hero-bg" viewBox="0 0 390 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="330" cy="40" r="110" fill="#60A5FA" opacity=".16"/>
+    <circle cx="50" cy="240" r="95" fill="#38BDF8" opacity=".14"/>
+    <path d="M-20 190 Q95 130 195 170 T410 140" fill="none" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="1.5"/>
+    <path d="M-20 220 Q110 165 210 205 T410 175" fill="none" stroke="#FFFFFF" stroke-opacity=".1" stroke-width="1.5"/>
+    <g fill="#FFFFFF" opacity=".35"><circle cx="72" cy="162" r="2.5"/><circle cx="195" cy="170" r="3"/><circle cx="318" cy="153" r="2.5"/></g>
+  </svg>
+
+  <div class="hero-nav">
+    <a class="nav-link" href="speakers.html"><svg class="ico"><use href="#i-back"/></svg>讲者</a>
+    <div class="nav-actions">
+      <a class="nav-icon-btn" href="#contact" aria-label="联系方式"><svg class="ico"><use href="#i-mail"/></svg></a>
+      <span class="nav-icon-btn" role="button" aria-label="分享讲者"><svg class="ico"><use href="#i-share"/></svg></span>
+    </div>
+  </div>
+
+  <div class="sp-profile">
+    <span class="speaker-av"><svg viewBox="0 0 80 80" role="img" aria-label="林砚舟头像"><use href="#av-lin"/></svg></span>
+    <h1>林砚舟</h1>
+    <p>云桥技术委员会主席 · 首席架构师</p>
+    <div class="sp-tags">
+      <span class="sp-tag">分布式系统</span>
+      <span class="sp-tag">边缘计算</span>
+      <span class="sp-tag">开源维护者</span>
+    </div>
+  </div>
+</section>
+
+<main class="sp-sheet">
+  <section class="card bio-card">
+    <h2>讲者简介</h2>
+    <p>林砚舟长期深耕分布式运行时与高并发基础设施领域，曾主导多项百万级 QPS 边缘网关与多活容灾架构落地。作为云桥开源社区核心发起人，他热衷于分享工程一线的性能调优案例，业余时间喜欢帆船与手冲咖啡。</p>
+    <div class="social-row" aria-label="个人专栏与主页">
+      <a class="social-chip sc-code" href="#"><svg class="ico"><use href="#i-code"/></svg>开源主页</a>
+      <a class="social-chip sc-blog" href="#"><svg class="ico"><use href="#i-book"/></svg>技术博客</a>
+      <a class="social-chip sc-cast" href="#"><svg class="ico"><use href="#i-mic"/></svg>播客频道</a>
+    </div>
+  </section>
+
+  <p class="group-label">本届演讲场次</p>
+  <div class="ios-group">
+    <a class="talk-row" href="session.html">
+      <span class="talk-bar" style="background:var(--track-arch)" aria-hidden="true"></span>
+      <div class="talk-body">
+        <h3>面向百万级并发的轻量边缘运行时演进</h3>
+        <p class="tnum">11月14日 09:30–10:15 · 海湾厅 A</p>
+      </div>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+    <a class="talk-row" href="session.html">
+      <span class="talk-bar" style="background:var(--track-ai)" aria-hidden="true"></span>
+      <div class="talk-body">
+        <h3>端侧小模型与多智能体协同的工程化评测</h3>
+        <p class="tnum">11月14日 14:00–14:45 · 海湾厅 A</p>
+      </div>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+  </div>
+
+  <p class="group-label" id="contact">交流与联系</p>
+  <div class="ios-group">
+    <div class="ios-row has-icon">
+      <span class="row-ico"><svg class="ico"><use href="#i-mail"/></svg></span>
+      <div class="row-main">联系邮箱<span class="row-sub mono">lin.yanzhou@example.com</span></div>
+    </div>
+    <a class="ios-row has-icon" href="map.html">
+      <span class="row-ico teal"><svg class="ico"><use href="#i-pin"/></svg></span>
+      <div class="row-main">现场问答时段<span class="row-sub">11月14日 15:30 · 餐饮茶歇廊 B 区</span></div>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+  </div>
+</main>
+</body>
+</html>
