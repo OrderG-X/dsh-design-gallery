@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>邮件搜索 · 回声邮</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .search-top {
+    position: sticky;
+    top: var(--status-h);
+    z-index: 35;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 6px 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: var(--slate-50);
+  }
+  .search-box input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--fs-body);
+    color: var(--text);
+    outline: none;
+  }
+  .filter-strip {
+    display: flex;
+    gap: 8px;
+    overflow: hidden;
+  }
+  .f-chip {
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
+    background: var(--slate-50);
+    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--slate-700);
+    white-space: nowrap;
+  }
+  .f-chip.is-on {
+    background: var(--slate-700);
+    border-color: var(--slate-700);
+    color: #FFFFFF;
+  }
+  .res-body {
+    padding: 12px var(--gutter) calc(var(--home-bar) + 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sec-cap {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--muted);
+    padding: 2px 4px 0;
+  }
+  .recent-box {
+    background: var(--surface);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .recent-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    font-size: var(--fs-sm);
+    color: var(--text-2);
+  }
+  .recent-row + .recent-row { border-top: 1px solid var(--line); }
+  mark {
+    background: var(--amber-soft);
+    color: var(--amber-ink);
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5.5-6.5 6.5L15 18.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v4.8l3 1.8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.4 5 5.5.8-4 3.8.9 5.5-4.8-2.6-4.8 2.6.9-5.5-4-3.8 5.5-.8z"/></symbol>
+  <symbol id="av-1" viewBox="0 0 40 40"><rect width="40" height="40" rx="20" fill="#D5E3EB"/><circle cx="20" cy="16" r="6.5" fill="#344955"/><path d="M9 36c1.8-6.4 6-9.5 11-9.5s9.2 3.1 11 9.5" fill="#4A6572"/></symbol>
+  <symbol id="av-3" viewBox="0 0 40 40"><rect width="40" height="40" rx="20" fill="#DDE8DD"/><circle cx="20" cy="16" r="6.5" fill="#2F5947"/><path d="M9 36c1.8-6.4 6-9.5 11-9.5s9.2 3.1 11 9.5" fill="#4D7E68"/></symbol>
+</svg>
+
+<header class="status white" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<section class="search-top" aria-label="邮件检索条件">
+  <div class="search-box">
+    <a href="inbox.html" aria-label="返回收件箱" style="display:grid;place-items:center;width:32px;height:32px"><svg class="ico"><use href="#i-back"/></svg></a>
+    <input type="search" value="评审" placeholder="搜索发件人、主题或附件" aria-label="搜索邮件">
+  </div>
+  <div class="filter-strip">
+    <span class="f-chip is-on">包含附件</span>
+    <span class="f-chip">仅看未读</span>
+    <span class="f-chip">近 7 天</span>
+    <span class="f-chip">已加星标</span>
+  </div>
+</section>
+
+<main class="res-body">
+  <div class="sec-cap">最近搜索</div>
+  <div class="recent-box">
+    <a class="recent-row" href="mail-detail.html"><svg class="ico" style="width:16px;height:16px;color:var(--muted)"><use href="#i-clock"/></svg>冬季改版评审</a>
+    <a class="recent-row" href="mail-detail.html"><svg class="ico" style="width:16px;height:16px;color:var(--muted)"><use href="#i-clock"/></svg>报销单回执</a>
+  </div>
+
+  <div class="sec-cap">匹配结果 · 共 2 封</div>
+
+  <a class="mail-card unread" href="mail-detail.html">
+    <div class="mail-top">
+      <div class="mail-av"><svg viewBox="0 0 40 40"><use href="#av-1"/></svg></div>
+      <div class="mail-sender">
+        <strong>顾知遥 · 产品设计组</strong>
+        <span class="tnum">今天 09:26</span>
+      </div>
+      <svg class="ico fill star-ico is-on" aria-hidden="true"><use href="#i-star"/></svg>
+    </div>
+    <div class="mail-subj">冬季改版走查稿件与两版首屏对比</div>
+    <p class="mail-snippet">附件是新整理的两版首屏草图和字号标尺，今天下午三点<mark>评审</mark>前麻烦先看一眼配色对比。</p>
+  </a>
+
+  <a class="mail-card" href="mail-detail.html">
+    <div class="mail-top">
+      <div class="mail-av"><svg viewBox="0 0 40 40"><use href="#av-3"/></svg></div>
+      <div class="mail-sender">
+        <strong>陈序 · 架构委员会</strong>
+        <span class="tnum">11 月 24 日</span>
+      </div>
+      <svg class="ico star-ico" aria-hidden="true"><use href="#i-star"/></svg>
+    </div>
+    <div class="mail-subj">客户端离线缓存方案<mark>评审</mark>纪要</div>
+    <p class="mail-snippet">会上一致同意先按增量同步表结构落地第一期，详细分工与排期表见附件清单。</p>
+  </a>
+</main>
+</body>
+</html>
