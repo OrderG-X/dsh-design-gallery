@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop mac">
+<title>高级检索 · 纸舟邮</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.filter-strip {
+  padding: 0 14px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--line-soft);
+  flex: none;
+}
+.fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.fchip.dim {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 400;
+}
+.fchip svg.i { width: 11px; height: 11px; }
+
+.res-meta {
+  padding: 8px 16px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  flex: none;
+}
+
+.summary-strip {
+  margin: 14px 24px 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--pane-list);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  flex: none;
+}
+.stat-cell span { display: block; font-size: 11px; color: var(--muted); }
+.stat-cell b { display: block; font-size: 16px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+
+.hit-card {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+.hit-card h3 { font-size: var(--fs-xs); font-weight: 600; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.hit-files { display: flex; flex-direction: column; gap: 6px; }
+.hit-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  font-size: var(--fs-xs);
+}
+.hit-file b { font-weight: 600; color: var(--text); }
+.hit-file span { margin-left: auto; color: var(--muted); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="win">
+  <aside class="side" aria-label="邮件目录">
+    <a class="acct-btn" href="inbox.html">
+      <span class="acct-mark"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
+      <span class="acct-meta">
+        <b>林知微 · 纸舟邮</b>
+        <span>zhiwei@example.com</span>
+      </span>
+      <svg class="i chev" aria-hidden="true"><use href="icons.svg#chev-ud"></use></svg>
+    </a>
+
+    <a class="compose-cta" href="compose.html"><svg class="i" aria-hidden="true"><use href="icons.svg#pen"></use></svg>写新邮件</a>
+
+    <nav class="nav-group" aria-label="主文件夹">
+      <a class="nav-item" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inbox"></use></svg>收件箱<span class="cnt">18</span></a>
+      <a class="nav-item" href="compose.html"><svg class="i" aria-hidden="true"><use href="icons.svg#file"></use></svg>草稿箱<span class="cnt">4</span></a>
+      <a class="nav-item" href="thread.html"><svg class="i" aria-hidden="true"><use href="icons.svg#send"></use></svg>已发送</a>
+      <a class="nav-item on" href="search.html"><svg class="i" aria-hidden="true"><use href="icons.svg#star"></use></svg>星标邮件<span class="cnt">6</span></a>
+      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#archive"></use></svg>已归档</a>
+      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#junk"></use></svg>垃圾箱<span class="cnt">3</span></a>
+      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#trash"></use></svg>废纸篓</a>
+    </nav>
+
+    <div class="nav-div"></div>
+    <div class="nav-sec">邮件标签</div>
+    <nav class="nav-group" aria-label="邮件标签">
+      <a class="nav-item" href="search.html"><i class="dot indigo"></i>项目推进<span class="cnt">24</span></a>
+      <a class="nav-item" href="thread.html"><i class="dot terra"></i>设计评审<span class="cnt">9</span></a>
+      <a class="nav-item" href="#"><i class="dot sage"></i>合作洽谈<span class="cnt">11</span></a>
+      <a class="nav-item" href="#"><i class="dot ochre"></i>财务对账<span class="cnt">5</span></a>
+      <a class="nav-item" href="#"><i class="dot plum"></i>系统通知<span class="cnt">32</span></a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="quota-row"><span>云端邮箱容量</span><span>5.7 GB / 15 GB</span></div>
+      <div class="quota-bar"><i></i></div>
+    </div>
+  </aside>
+
+  <section class="list-pane" aria-label="检索结果">
+    <header class="pane-head">
+      <h1>高级检索</h1>
+      <a class="tb-btn" style="margin-left:auto;height:26px;padding:0 8px;" href="inbox.html">清空条件</a>
+    </header>
+
+    <div class="search-wrap">
+      <div class="search-box active">
+        <svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>
+        <span>版面 方案</span>
+        <kbd>12 封</kbd>
+      </div>
+    </div>
+
+    <div class="filter-strip">
+      <span class="fchip">含附件<svg class="i" aria-hidden="true"><use href="icons.svg#x"></use></svg></span>
+      <span class="fchip">近 30 天<svg class="i" aria-hidden="true"><use href="icons.svg#x"></use></svg></span>
+      <span class="fchip">标签：设计评审<svg class="i" aria-hidden="true"><use href="icons.svg#x"></use></svg></span>
+      <span class="fchip dim">+ 发件人</span>
+    </div>
+
+    <div class="res-meta">
+      <span>按相关度排序</span>
+      <span>命中 12 封 · 9 份附件</span>
+    </div>
+
+    <div class="mail-list">
+      <a class="mcard on" href="search.html">
+        <div class="mcard-top">
+          <span class="mcard-name">程远山</span>
+          <span class="mcard-time">10:42</span>
+        </div>
+        <div class="mcard-sub">春季<mark>版面</mark>改版终稿确认与上线排期</div>
+        <div class="mcard-snip">附件已打包最终标注与组件规范<mark>方案</mark>，重点调整了列表间距与暗色阶对比度。</div>
+        <div class="mcard-tags">
+          <span class="pill primary">2 份附件</span>
+          <span class="pill accent">设计评审</span>
+        </div>
+      </a>
+
+      <a class="mcard" href="thread.html">
+        <div class="mcard-top">
+          <span class="mcard-name">宋清禾</span>
+          <span class="mcard-time">09:18</span>
+        </div>
+        <div class="mcard-sub">南岸展厅空间导视印刷打样意见</div>
+        <div class="mcard-snip">入口导览牌与前言墙丝网直印<mark>方案</mark>已完成二次打样，工期比原计划缩短两天。</div>
+        <div class="mcard-tags">
+          <span class="pill primary">1 份附件</span>
+          <span class="pill accent">设计评审</span>
+        </div>
+      </a>
+
+      <a class="mcard" href="#">
+        <div class="mcard-top">
+          <span class="mcard-name">陆景明</span>
+          <span class="mcard-time">11月26日</span>
+        </div>
+        <div class="mcard-sub">官网产品图集<mark>版面</mark>色彩校准规范</div>
+        <div class="mcard-snip">针对高饱和暖灰在桌面端偏色的问题，已给出统一导出<mark>方案</mark>与校色预设包。</div>
+        <div class="mcard-tags">
+          <span class="pill primary">1 份附件</span>
+          <span class="pill accent">设计评审</span>
+        </div>
+      </a>
+
+      <a class="mcard" href="#">
+        <div class="mcard-top">
+          <span class="mcard-name">许宁远</span>
+          <span class="mcard-time">11月19日</span>
+        </div>
+        <div class="mcard-sub">冬季刊专题折页<mark>版面</mark>网格草案</div>
+        <div class="mcard-snip">附件是十二栏与八栏两套排版<mark>方案</mark>对比，建议周四例会一起定稿。</div>
+        <div class="mcard-tags">
+          <span class="pill primary">3 份附件</span>
+          <span class="pill sage">合作洽谈</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <main class="read-pane" aria-label="检索结果预览">
+    <header class="toolbar">
+      <svg class="i" style="color:var(--primary);margin-right:4px;" aria-hidden="true"><use href="icons.svg#filter"></use></svg>
+      <span style="font-size:var(--fs-xs);color:var(--muted);">检索条件：<b style="color:var(--text);">版面 方案</b> · 含附件 · 近 30 天</span>
+      <span class="spacer"></span>
+      <a class="tb-btn" href="inbox.html">在收件箱中打开</a>
+      <a class="tb-btn primary" href="compose.html"><svg class="i" aria-hidden="true"><use href="icons.svg#forward"></use></svg>汇总转发</a>
+    </header>
+
+    <div class="summary-strip">
+      <div class="stat-cell"><span>命中邮件</span><b>12 封</b></div>
+      <div class="stat-cell"><span>相关附件</span><b>9 份（21.4 MB）</b></div>
+      <div class="stat-cell"><span>主要往来人</span><b>程远山、宋清禾</b></div>
+    </div>
+
+    <div class="mail-head" style="padding-top:16px;">
+      <span class="av">程远</span>
+      <div class="mail-head-info">
+        <h2 class="mail-subj">春季<mark>版面</mark>改版终稿确认与上线排期</h2>
+        <div class="mail-from">
+          <b>程远山</b>
+          <span>&lt;yuanshan.cheng@example.com&gt;</span>
+          <span>·</span>
+          <span>2026 年 12 月 1 日 10:42</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mail-body">
+      <p>知微你好，昨天评审会上围绕春季<mark>版面</mark>提出的三处视觉细节已经全部修订完毕。针对列表密度与阅读区的留白比例，我们采用了第二套克制<mark>方案</mark>，目前在 1280×800 常规屏和视网膜屏上都已完成实机验收。</p>
+      <p>若今天下午三点前确认无误，研发组将在周三上午向全体内测用户推送更新包。</p>
+
+      <div class="hit-card">
+        <h3><svg class="i" style="color:var(--primary);width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#clip"></use></svg>该检索结果关联附件（快速预览）</h3>
+        <div class="hit-files">
+          <div class="hit-file">
+            <svg class="i" style="color:var(--primary);width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#file"></use></svg>
+            <b>春季改版视觉终稿标注.pdf</b>
+            <span>4.8 MB · 命中「版面」3 处</span>
+          </div>
+          <div class="hit-file">
+            <svg class="i" style="color:var(--accent);width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#file"></use></svg>
+            <b>上线检查清单-v2.4.xlsx</b>
+            <span>620 KB · 更新于今日 10:15</span>
+          </div>
+          <div class="hit-file">
+            <svg class="i" style="color:var(--sage);width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#file"></use></svg>
+            <b>组件间距与字体变量对照.pdf</b>
+            <span>1.9 MB · 命中「方案」5 处</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reply-dock">
+      <div class="reply-foot" style="margin-top:0;">
+        <span style="font-size:var(--fs-xs);color:var(--muted);">提示：保存此检索条件后，新收到的同类邮件会自动归入智能视图。</span>
+        <span class="spacer"></span>
+        <a class="tb-btn" href="thread.html">查看关联会话</a>
+        <a class="tb-btn primary" href="inbox.html">存为智能视图</a>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
