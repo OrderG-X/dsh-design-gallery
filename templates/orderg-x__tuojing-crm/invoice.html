@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop windows">
+<title>发票单据 · 拓径 CRM</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.inv-sheet {
+  flex: 1;
+  min-height: 0;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+}
+.inv-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.party h3 { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 6px; }
+.party b { display: block; font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.party p { font-size: var(--fs-xs); color: var(--text-2); line-height: 1.6; }
+.party.right { text-align: right; }
+
+.inv-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.inv-banner h2 { font: 700 18px/1.2 var(--mono); color: var(--text); }
+.inv-dates { display: flex; gap: 24px; font-size: var(--fs-xs); color: var(--muted); }
+.inv-dates b { color: var(--text); font-family: var(--mono); margin-left: 6px; }
+
+.inv-tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); }
+.inv-tbl th {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1.5px solid var(--line);
+  color: var(--muted);
+  font-weight: 600;
+  background: var(--surface-2);
+}
+.inv-tbl td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+.inv-tbl .r { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.inv-tbl .c { text-align: center; font-family: var(--mono); }
+.item-name { font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
+.item-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.totals {
+  margin-left: auto;
+  width: 310px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: var(--fs-xs);
+}
+.tot-row { display: flex; justify-content: space-between; color: var(--text-2); }
+.tot-row span:last-child { font-family: var(--mono); font-weight: 600; }
+.tot-row.grand {
+  padding-top: 9px;
+  border-top: 1.5px solid var(--line);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.inv-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="系统导航">
+    <a class="brand" href="dashboard.html">
+      <span class="brand-mark"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
+      拓径 CRM
+    </a>
+
+    <div class="side-sec">销售主线</div>
+    <nav class="nav">
+      <a href="dashboard.html"><svg class="i" aria-hidden="true"><use href="icons.svg#dash"></use></svg>销售仪表盘</a>
+      <a href="customers.html"><svg class="i" aria-hidden="true"><use href="icons.svg#users"></use></svg>客户列表<span class="cnt">148</span></a>
+      <a href="customer-detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#brief"></use></svg>重点商机<span class="cnt">24</span></a>
+      <a class="on" href="invoice.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inv"></use></svg>发票与对账<span class="cnt">9</span></a>
+    </nav>
+
+    <div class="side-sec">团队配置</div>
+    <nav class="nav">
+      <a href="settings.html"><svg class="i" aria-hidden="true"><use href="icons.svg#gear"></use></svg>系统设置</a>
+    </nav>
+
+    <div class="side-foot">
+      <span class="av sm navy">韩明</span>
+      <div>
+        <b>韩明轩</b>
+        <span>华东销售总监</span>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="crumb"><span>发票与对账</span><span>/</span><b>INV-2026-1108</b></div>
+    <div class="search"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>搜索发票号或企业抬头…</div>
+    <span class="tb-badge"><i></i>电子专票已核验</span>
+  </header>
+
+  <main class="main">
+    <div class="phead">
+      <div>
+        <h1>对账发票单据</h1>
+        <p>合同编号 HT-2026-089 · 关联客户：海岳精密制造有限公司</p>
+      </div>
+      <span class="spacer"></span>
+      <a class="btn" href="customer-detail.html">返回客户详情</a>
+      <a class="btn" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#dl"></use></svg>下载 PDF</a>
+      <a class="btn primary" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#print"></use></svg>打印发票</a>
+    </div>
+
+    <section class="card inv-sheet" aria-label="发票正文">
+      <div class="inv-parties">
+        <div class="party">
+          <h3>开票销售方</h3>
+          <b>拓径云软件科技有限公司</b>
+          <p>上海市徐汇区桂平路 480 号云溪园 B 座 9 层<br>统一识别码：91310000000010248X<br>财务联系：billing@example.com</p>
+        </div>
+        <div class="party right">
+          <h3>购方客户抬头</h3>
+          <b>海岳精密制造有限公司</b>
+          <p>江苏省苏州市工业园区星湖街 218 号 6 栋<br>统一识别码：91320500000055091K<br>收票邮箱：yutong@example.com</p>
+        </div>
+      </div>
+
+      <div class="inv-banner">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <h2>INV-2026-1108</h2>
+          <span class="pill amber">待结算回款</span>
+        </div>
+        <div class="inv-dates">
+          <span>开票日期<b>2026-12-01</b></span>
+          <span>约定到期<b>2026-12-15</b></span>
+          <span>币种<b>CNY (¥)</b></span>
+        </div>
+      </div>
+
+      <table class="inv-tbl">
+        <thead>
+          <tr>
+            <th style="width:58px;text-align:center;white-space:nowrap;">序号</th>
+            <th>软件服务与交付明细</th>
+            <th style="width:72px;text-align:center;">数量</th>
+            <th style="width:120px;text-align:right;">不含税单价</th>
+            <th style="width:130px;text-align:right;">小计金额</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c">01</td>
+            <td>
+              <div class="item-name">拓径 CRM 企业私有部署版年度授权</div>
+              <div class="item-sub">含 85 个销售与客户成功坐席，服务期 2026-12-01 至 2027-11-30</div>
+            </td>
+            <td class="c">85</td>
+            <td class="r">¥1,800.00</td>
+            <td class="r">¥153,000.00</td>
+          </tr>
+          <tr>
+            <td class="c">02</td>
+            <td>
+              <div class="item-name">ERP 订单与回款接口集成实施服务</div>
+              <div class="item-sub">双向数据同步中间件配置、字段映射与安全联调验收</div>
+            </td>
+            <td class="c">1</td>
+            <td class="r">¥56,000.00</td>
+            <td class="r">¥56,000.00</td>
+          </tr>
+          <tr>
+            <td class="c">03</td>
+            <td>
+              <div class="item-name">华东区管理层与业务员现场培训</div>
+              <div class="item-sub">两场定制化实操工作坊，含操作手册与录像归档</div>
+            </td>
+            <td class="c">2</td>
+            <td class="r">¥12,481.13</td>
+            <td class="r">¥24,962.26</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="totals">
+        <div class="tot-row"><span>不含税金额小计</span><span>¥233,962.26</span></div>
+        <div class="tot-row"><span>增值税税率（软件服务 6%）</span><span>6.0%</span></div>
+        <div class="tot-row"><span>应缴增值税额</span><span>¥14,037.74</span></div>
+        <div class="tot-row grand"><span>价税合计总额</span><span>¥248,000.00</span></div>
+      </div>
+
+      <div class="inv-foot">
+        <span>对公账户：示例银行上海徐汇支行 · 6222 0000 0000 1108（汇款请备注 INV-2026-1108）</span>
+        <span>感谢与拓径合作，期待持续助力贵司业绩增长。</span>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
