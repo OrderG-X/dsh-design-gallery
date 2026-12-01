@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>零食详情 · 咔享小食</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .hero-arc {
+    background: linear-gradient(145deg, #EA7235 0%, #C84317 65%, #9B2E0D 100%);
+    padding: calc(var(--status-h) + 8px) var(--gutter) 54px;
+    border-radius: 0 0 36px 36px;
+    position: relative;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .round-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    display: inline-grid;
+    place-items: center;
+  }
+  .donut-stage {
+    width: 192px;
+    height: 192px;
+    border-radius: 50%;
+    margin: -4px auto -94px;
+    background: #FFFBF4;
+    border: 6px solid #FFFFFF;
+    box-shadow: 0 14px 30px rgba(80, 32, 12, 0.2);
+    overflow: hidden;
+    position: relative;
+    z-index: 4;
+  }
+  .donut-stage svg { width: 100%; height: 100%; }
+
+  .detail-body { padding: 54px var(--gutter) calc(92px + var(--home-bar)); }
+  .d-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .d-title { font-size: 23px; font-weight: 800; color: var(--cocoa); line-height: 1.25; }
+  .d-sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .d-price { font-size: 24px; font-weight: 800; color: var(--primary); white-space: nowrap; }
+  .d-price small { font-size: 14px; }
+
+  .meta-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 18px;
+  }
+  .m-chip {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--cocoa-2);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .m-chip.green { background: var(--pistachio-soft); color: var(--pistachio); }
+
+  .opt-title { font-size: 14px; font-weight: 800; color: var(--cocoa); margin-bottom: 9px; }
+  .opt-row { display: flex; gap: 8px; margin-bottom: 18px; }
+  .opt-pill {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cocoa-2);
+  }
+  .opt-pill.is-on {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+
+  .info-card { padding: 14px 15px; margin-bottom: 14px; }
+  .info-card h2 { font-size: 15px; font-weight: 800; color: var(--cocoa); margin-bottom: 6px; }
+  .info-card p { font-size: 13.5px; line-height: 1.65; color: var(--cocoa-2); }
+
+  .nutri-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  .n-val { font-size: 16px; font-weight: 800; color: var(--cocoa); }
+  .n-lbl { font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.3 12 20 12 20z"/></symbol>
+</svg>
+
+<header class="status on-hero" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<section class="hero-arc">
+  <div class="hero-top">
+    <a class="round-btn" href="home.html" aria-label="返回首页"><svg class="ico"><use href="#i-back"/></svg></a>
+    <a class="round-btn" href="profile.html" aria-label="收藏商品"><svg class="ico"><use href="#i-heart"/></svg></a>
+  </div>
+  <div class="donut-stage">
+    <svg viewBox="0 0 192 192" aria-hidden="true">
+      <rect width="192" height="192" fill="#FFF7EC"/>
+      <circle cx="96" cy="103" r="64" fill="rgba(89,45,23,0.12)"/>
+      <circle cx="96" cy="96" r="63" fill="#DCA056"/>
+      <circle cx="96" cy="93" r="56" fill="#562A15"/>
+      <path d="M46 106c7 11 16 1 24 12s17 14 26 12 18-13 26-10 15 9 24-6c5-8 6-22 3-34-7-24-28-41-53-41s-46 17-53 41c-3 10-2 20 3 26z" fill="#633018"/>
+      <path d="M56 76c6-16 21-27 40-27 14 0 26 6 34 16" fill="none" stroke="#854829" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+      <circle cx="96" cy="96" r="22" fill="#FFF7EC"/>
+      <circle cx="96" cy="96" r="22" fill="none" stroke="#DCA056" stroke-width="3"/>
+      <g fill="#F8D27A">
+        <rect x="64" y="54" width="14" height="5" rx="2.5" transform="rotate(-24 71 56)"/>
+        <rect x="112" y="52" width="14" height="5" rx="2.5" transform="rotate(26 119 54)"/>
+        <rect x="132" y="92" width="14" height="5" rx="2.5" transform="rotate(78 139 94)"/>
+        <rect x="50" y="96" width="14" height="5" rx="2.5" transform="rotate(-68 57 98)"/>
+        <rect x="86" y="132" width="15" height="5" rx="2.5" transform="rotate(8 93 134)"/>
+      </g>
+      <g fill="#FFFDF9" opacity=".9">
+        <circle cx="88" cy="52" r="2.6"/><circle cx="128" cy="76" r="2.2"/><circle cx="66" cy="116" r="2.5"/><circle cx="116" cy="124" r="2.4"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<main class="detail-body">
+  <div class="d-head">
+    <div>
+      <h1 class="d-title">海盐黑巧甜甜圈</h1>
+      <div class="d-sub">65% 黑可可淋面 · 每日两炉现烤</div>
+    </div>
+    <div class="d-price tnum"><small>¥</small>18.9</div>
+  </div>
+
+  <div class="meta-chips">
+    <span class="m-chip green">反式脂肪 0g</span>
+    <span class="m-chip tnum">2 枚 / 约 130g</span>
+    <span class="m-chip">好评 98%</span>
+  </div>
+
+  <div class="opt-title">选择礼盒规格</div>
+  <div class="opt-row">
+    <span class="opt-pill is-on">双枚尝鲜装</span>
+    <span class="opt-pill">四枚分享盒</span>
+    <span class="opt-pill">双拼可颂盒</span>
+  </div>
+
+  <section class="card info-card">
+    <h2>风味说明</h2>
+    <p>采用低温发酵布里欧修面团烘烤，外层淋上微苦 65% 黑巧克力并点缀少许片状海盐与焦糖脆粒，松软不腻口，配黑咖啡或冷泡茶恰到好处。</p>
+    <div class="nutri-row">
+      <div><div class="n-val tnum">238</div><div class="n-lbl">千卡 / 枚</div></div>
+      <div><div class="n-val tnum">6.4g</div><div class="n-lbl">蛋白质</div></div>
+      <div><div class="n-val tnum">7.2g</div><div class="n-lbl">含糖量</div></div>
+    </div>
+  </section>
+
+  <section class="card info-card">
+    <h2>配料与过敏原</h2>
+    <p>小麦粉、发酵黄油、鲜鸡蛋、黑巧克力、纯牛奶、片状海盐、烤榛子碎。含麸质谷物、乳制品、蛋类及少量坚果。</p>
+  </section>
+</main>
+
+<footer class="bottom-bar" aria-label="加入购物袋">
+  <div class="stepper" aria-label="数量选择">
+    <span class="step-btn" aria-hidden="true">−</span>
+    <span class="step-val">2</span>
+    <span class="step-btn plus" aria-hidden="true">+</span>
+  </div>
+  <a class="cta-btn" href="cart.html" style="flex:1">加入购物袋 · ¥37.8</a>
+</footer>
+</body>
+</html>

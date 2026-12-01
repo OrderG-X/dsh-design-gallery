@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>购物袋 · 咔享小食</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .perk-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 13px;
+    border-radius: 14px;
+    background: var(--pistachio-soft);
+    color: var(--pistachio);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .bag-list { overflow: hidden; margin-bottom: 14px; }
+  .bag-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px;
+    border-bottom: 1px solid var(--line);
+  }
+  .bag-row:last-child { border-bottom: 0; }
+  .bag-img {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    flex: 0 0 62px;
+  }
+  .bag-img svg { width: 100%; height: 100%; }
+  .bag-main { flex: 1; min-width: 0; }
+  .bag-name { font-size: 15px; font-weight: 800; color: var(--cocoa); }
+  .bag-spec { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .bag-foot {
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .addon-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .addon-card {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px;
+  }
+  .addon-ico { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; flex: 0 0 42px; }
+  .addon-ico svg { width: 100%; height: 100%; }
+  .addon-name { font-size: 13px; font-weight: 700; color: var(--cocoa); }
+  .addon-price { font-size: 12px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+  .bill-card { padding: 14px 15px; }
+  .bill-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    color: var(--cocoa-2);
+    padding: 4px 0;
+  }
+  .bill-row.disc { color: var(--pistachio); font-weight: 600; }
+  .bill-total {
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .bill-total strong { font-size: 21px; font-weight: 800; color: var(--primary); }
+
+  .checkout-dock {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(var(--tab-h) + var(--home-bar) + 10px);
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px 8px 18px;
+    border-radius: 999px;
+    background: #2B1A12;
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px rgba(43, 26, 18, 0.28);
+  }
+  .dock-sum { font-size: 19px; font-weight: 800; }
+  .dock-sub { font-size: 11px; color: #E2CBBF; display: block; }
+  .dock-go {
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #EB6734 0%, #C84317 100%);
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 800;
+    display: inline-grid;
+    place-items: center;
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4.5 10.5 12 4.5l7.5 6v8.5a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 19.2c1.2-3.5 4-5.2 7-5.2s5.8 1.7 7 5.2"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="topbar">
+  <span class="top-title">购物袋（3）</span>
+  <a class="sec-link" href="home.html">继续挑选</a>
+</header>
+
+<main class="page has-cart-cta">
+  <div class="perk-bar">
+    <span>已满 ¥59 免配送费 · 享现烤保温袋</span>
+    <span>已达标</span>
+  </div>
+
+  <div class="card bag-list">
+    <div class="bag-row">
+      <a class="bag-img" href="detail.html">
+        <svg viewBox="0 0 62 62"><rect width="62" height="62" fill="#FFF7EC"/><circle cx="31" cy="31" r="21" fill="#592D17"/><circle cx="31" cy="31" r="7" fill="#FFF7EC"/></svg>
+      </a>
+      <div class="bag-main">
+        <div class="bag-name">海盐黑巧甜甜圈</div>
+        <div class="bag-spec">双枚尝鲜装 · 常规甜度</div>
+        <div class="bag-foot">
+          <span class="price"><small>¥</small>37.8</span>
+          <div class="stepper"><span class="step-btn">−</span><span class="step-val">2</span><span class="step-btn plus">+</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bag-row">
+      <a class="bag-img" href="detail.html">
+        <svg viewBox="0 0 62 62"><rect width="62" height="62" fill="#F2F9F4"/><path d="M12 38c3-15 13-22 19-22s16 7 19 22c-6 5-12 7-19 7s-13-2-19-7z" fill="#E39D49"/><path d="M23 20c5-3 11-3 16 0 2 3 1 8-8 8s-10-5-8-8z" fill="#5CA66F"/></svg>
+      </a>
+      <div class="bag-main">
+        <div class="bag-name">开心果酥皮可颂</div>
+        <div class="bag-spec">单枚现烤 · 附纸袋</div>
+        <div class="bag-foot">
+          <span class="price"><small>¥</small>22.0</span>
+          <div class="stepper"><span class="step-btn">−</span><span class="step-val">1</span><span class="step-btn plus">+</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bag-row">
+      <a class="bag-img" href="detail.html">
+        <svg viewBox="0 0 62 62"><rect width="62" height="62" fill="#FCE8F0"/><circle cx="26" cy="30" r="10" fill="#B82957"/><circle cx="38" cy="34" r="10" fill="#E3597E"/></svg>
+      </a>
+      <div class="bag-main">
+        <div class="bag-name">野莓希腊酸奶</div>
+        <div class="bag-spec">无额外加糖 · 冰袋配送</div>
+        <div class="bag-foot">
+          <span class="price"><small>¥</small>19.8</span>
+          <div class="stepper"><span class="step-btn">−</span><span class="step-val">1</span><span class="step-btn plus">+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:8px">
+    <h2>顺手带一件</h2>
+    <span style="font-size:12px;color:var(--muted)">配甜点更搭</span>
+  </div>
+
+  <div class="addon-row">
+    <a class="card addon-card" href="detail.html">
+      <div class="addon-ico"><svg viewBox="0 0 42 42"><rect width="42" height="42" fill="#E6F5F7"/><rect x="12" y="10" width="18" height="24" rx="5" fill="#1E6D7A"/></svg></div>
+      <div><div class="addon-name">冷萃乌龙茶</div><div class="addon-price tnum">¥9.9</div></div>
+    </a>
+    <a class="card addon-card" href="detail.html">
+      <div class="addon-ico"><svg viewBox="0 0 42 42"><rect width="42" height="42" fill="#FEF2DA"/><circle cx="21" cy="21" r="13" fill="#C97B35"/><circle cx="17" cy="18" r="2.2" fill="#4A2512"/><circle cx="25" cy="24" r="2.2" fill="#4A2512"/></svg></div>
+      <div><div class="addon-name">曲奇试吃包</div><div class="addon-price tnum">¥6.5</div></div>
+    </a>
+  </div>
+
+  <div class="card bill-card">
+    <div class="bill-row"><span>商品小计</span><span class="tnum">¥79.6</span></div>
+    <div class="bill-row disc"><span>配送费（满额减免）</span><span class="tnum">¥0.0</span></div>
+    <div class="bill-row disc"><span>烘焙会员立减券</span><span class="tnum">−¥10.0</span></div>
+    <div class="bill-total">
+      <span>预计实付</span>
+      <strong class="tnum">¥69.6</strong>
+    </div>
+  </div>
+</main>
+
+<div class="checkout-dock">
+  <div>
+    <span class="dock-sum tnum">¥69.6</span>
+    <span class="dock-sub">已省 ¥15.0 · 28 分钟达</span>
+  </div>
+  <a class="dock-go" href="order.html">提交订单</a>
+</div>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="home.html"><svg class="ico"><use href="#i-home"/></svg><span>首页</span></a>
+  <a class="tab" href="search.html"><svg class="ico"><use href="#i-search"/></svg><span>分类</span></a>
+  <a class="tab is-on" href="cart.html" aria-current="page"><svg class="ico"><use href="#i-bag"/></svg><span>购物袋</span><span class="tab-badge tnum">3</span></a>
+  <a class="tab" href="profile.html"><svg class="ico"><use href="#i-user"/></svg><span>我的</span></a>
+</nav>
+</body>
+</html>
