@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop mac">
+<title>客服收件箱 · 澄桥客服台</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.inb-body {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 16px;
+}
+.q-side {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.q-sec h3 { font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 10px 6px; letter-spacing: 0.05em; }
+.q-nav { display: flex; flex-direction: column; gap: 2px; }
+.q-nav a {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.q-nav a:hover { background: var(--hover); }
+.q-nav a.on { background: var(--primary-soft); color: var(--primary-ink); font-weight: 600; }
+.q-nav .c { margin-left: auto; font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.q-nav a.on .c { color: var(--primary-ink); }
+.ch-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+.sla-box {
+  margin-top: auto;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+}
+.sla-box b { display: block; font-size: var(--fs-xs); color: var(--text); margin-bottom: 6px; }
+.sla-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin-bottom: 6px; }
+.sla-bar i { display: block; height: 100%; width: 92%; background: var(--mint); border-radius: 99px; }
+.sla-box span { font-size: 11px; color: var(--muted); }
+
+.mail-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.mb-bar {
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.mrows { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.mrow {
+  display: grid;
+  grid-template-columns: 22px 22px 132px minmax(0, 1fr) 86px 96px 76px;
+  align-items: center;
+  gap: 10px;
+  height: 58px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-xs);
+}
+.mrow:last-child { border-bottom: 0; }
+.mrow:hover { background: var(--surface-2); }
+.mrow.unread { background: rgba(196, 64, 48, 0.035); }
+.chk { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid #C5BCD4; display: inline-block; }
+.star { color: #C5BCD4; }
+.star.on { color: #D97706; }
+.who { font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subj { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subj b { color: var(--text); font-weight: 600; }
+.subj span { color: var(--muted); margin-left: 6px; }
+.sla-t { font: 600 11px/1 var(--mono); text-align: right; color: var(--mint); white-space: nowrap; }
+.sla-t.hot { color: var(--primary); }
+.tm { font-size: 11px; color: var(--muted); text-align: right; white-space: nowrap; }
+
+.mb-foot {
+  height: 40px;
+  padding: 0 16px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  flex: none;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="主导航">
+    <a class="rail-logo" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></a>
+    <nav class="rail-nav">
+      <a class="rail-a on" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inbox"></use></svg>收件箱<span class="rail-badge">9</span></a>
+      <a class="rail-a" href="chat.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chat"></use></svg>聊天<span class="rail-badge">4</span></a>
+      <a class="rail-a" href="tickets.html"><svg class="i" aria-hidden="true"><use href="icons.svg#ticket"></use></svg>工单</a>
+      <a class="rail-a" href="settings.html"><svg class="i" aria-hidden="true"><use href="icons.svg#gear"></use></svg>设置</a>
+    </nav>
+    <div class="rail-foot">
+      <span class="av sm solid">沈念</span>
+      <span class="status-pill"><i></i>在线</span>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <h1>客服收件箱</h1>
+      <span class="sub">汇总网页会话、售后邮箱与工单提醒 · 今日新增 46 条</span>
+      <span class="spacer"></span>
+      <div class="search"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>搜索客户名、订单号或主题…</div>
+      <a class="btn primary" href="tickets.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg>新建工单</a>
+    </header>
+
+    <main class="inb-body">
+      <aside class="q-side" aria-label="队列与渠道">
+        <div class="q-sec">
+          <h3>分配队列</h3>
+          <nav class="q-nav">
+            <a class="on" href="inbox.html">全部待处理<span class="c">23</span></a>
+            <a href="chat.html">未分配新消息<span class="c" style="color:var(--primary);font-weight:700;">6</span></a>
+            <a href="inbox.html">分配给我的<span class="c">14</span></a>
+            <a href="tickets.html">即将超出 SLA<span class="c" style="color:var(--primary);">3</span></a>
+            <a href="#">已星标跟进<span class="c">5</span></a>
+            <a href="#">已归档关闭<span class="c">182</span></a>
+          </nav>
+        </div>
+
+        <div class="q-sec">
+          <h3>来源渠道</h3>
+          <nav class="q-nav">
+            <a href="chat.html"><i class="ch-dot" style="background:var(--primary);"></i>网页在线客服<span class="c">11</span></a>
+            <a href="inbox.html"><i class="ch-dot" style="background:var(--plum);"></i>支持邮箱<span class="c">7</span></a>
+            <a href="tickets.html"><i class="ch-dot" style="background:var(--sky);"></i>自助工单<span class="c">4</span></a>
+            <a href="#"><i class="ch-dot" style="background:var(--mint);"></i>团队协聊<span class="c">1</span></a>
+          </nav>
+        </div>
+
+        <div class="sla-box">
+          <b>今日团队 SLA 达标率</b>
+          <div class="sla-bar"><i></i></div>
+          <span>98.4% 按时响应 · 均耗 3m40s</span>
+        </div>
+      </aside>
+
+      <section class="mail-box" aria-label="收件箱消息列表">
+        <div class="mb-bar">
+          <a class="btn" href="chat.html">一键认领</a>
+          <a class="btn" href="tickets.html">批量转工单</a>
+          <a class="btn" href="#"><svg class="i" style="width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#archive"></use></svg>归档</a>
+          <span class="spacer"></span>
+          <span class="pill coral">3 条不足 15 分钟超时</span>
+          <a class="btn" href="inbox.html">按紧急度排序</a>
+        </div>
+
+        <div class="mrows">
+          <a class="mrow unread" href="chat.html">
+            <span class="chk"></span>
+            <svg class="i star on" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
+            <span class="who">林语堂 · 栖云设计</span>
+            <span class="subj"><b>企业版导出高分辨率 PDF 报字体缺失</b><span>— 升级后批量导出异常</span></span>
+            <span class="pill coral">网页客服</span>
+            <span class="sla-t hot">余 08 分钟</span>
+            <span class="tm">10:44</span>
+          </a>
+
+          <a class="mrow unread" href="tickets.html">
+            <span class="chk"></span>
+            <svg class="i star on" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
+            <span class="who">郑思远 · 蓝港贸易</span>
+            <span class="subj"><b>11 月年度账单电子专票抬头信息更正申请</b><span>— 税号末位需调整并重新发送邮箱</span></span>
+            <span class="pill plum">支持邮箱</span>
+            <span class="sla-t hot">余 12 分钟</span>
+            <span class="tm">10:36</span>
+          </a>
+
+          <a class="mrow unread" href="chat.html">
+            <span class="chk"></span>
+            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
+            <span class="who">许清欢 · 禾木文创</span>
+            <span class="subj"><b>团队新增 15 个成员席位后如何分配审批角色</b><span>— 希望按部门隔离项目可见范围</span></span>
+            <span class="pill coral">网页客服</span>
+            <span class="sla-t hot">余 14 分钟</span>
+            <span class="tm">10:29</span>
+          </a>
+
+          <a class="mrow" href="tickets.html">
+            <span class="chk"></span>
+            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
+            <span class="who">顾承泽 · 远山建材</span>
+            <span class="subj"><b>私有化部署节点定时备份脚本权限说明咨询</b><span>— 请提供最新运维文档和目录清单</span></span>
+            <span class="pill sky">自助工单</span>
+            <span class="sla-t">余 46 分钟</span>
+            <span class="tm">10:12</span>
+          </a>
+
+          <a class="mrow" href="chat.html">
+            <span class="chk"></span>
+            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
+            <span class="who">陈若微 · 晴昼茶室</span>
+            <span class="subj"><b>小程序门店预约通知延迟约两分钟收到</b><span>— 仅在晚间高峰期偶尔出现推送排队</span></span>
+            <span class="pill mint">团队协聊</span>
+            <span class="sla-t">余 1 小时</span>
+            <span class="tm">09:54</span>
+          </a>
+
+          <a class="mrow" href="tickets.html">
+            <span class="chk"></span>
+            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
+            <span class="who">周北辰 · 辰光测绘</span>
+            <span class="subj"><b>历史归档包导入新工作区附件失效</b><span>— 已附详细报错日志</span></span>
+            <span class="pill plum">支持邮箱</span>
+            <span class="sla-t">余 2 小时</span>
+            <span class="tm">09:30</span>
+          </a>
+
+          <a class="mrow" href="tickets.html">
+            <span class="chk"></span>
+            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
+            <span class="who">方静怡 · 南风咨询</span>
+            <span class="subj"><b>希望增加周报自动汇总至指定团队邮箱</b><span>— 每周五定时触发</span></span>
+            <span class="pill sky">自助工单</span>
+            <span class="sla-t">余 3 小时</span>
+            <span class="tm">09:15</span>
+          </a>
+
+          <a class="mrow" href="chat.html">
+            <span class="chk"></span>
+            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
+            <span class="who">陆鸣谦 · 东岸律所</span>
+            <span class="subj"><b>多端同步开启后离线草稿合并规则确认</b><span>— 核对本地保留天数</span></span>
+            <span class="pill plum">支持邮箱</span>
+            <span class="sla-t">余 4 小时</span>
+            <span class="tm">08:48</span>
+          </a>
+
+          <a class="mrow" href="tickets.html">
+            <span class="chk"></span>
+            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
+            <span class="who">温舒雅 · 景行教育</span>
+            <span class="subj"><b>年度企业订阅续费报价单与合同用印流程</b><span>— 需要本周内走完校方采购审批</span></span>
+            <span class="pill plum">支持邮箱</span>
+            <span class="sla-t">余 5 小时</span>
+            <span class="tm">昨天 18:20</span>
+          </a>
+        </div>
+
+        <div class="mb-foot">
+          <span>显示 1–9 / 共 23 条待处理客户消息</span>
+          <span>当前值班坐席：6 人在线 · 自动负载均衡开启中</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
