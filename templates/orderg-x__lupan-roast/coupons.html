@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="miniprogram">
+<title>优惠券 · 炉畔烘豆</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.c-tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--line-light); padding: 0 14px; }
+.c-tabs a { flex: 1; position: relative; height: 44px; display: grid; place-items: center; font-size: 14px; color: var(--muted); }
+.c-tabs a.on { color: var(--primary); font-weight: 700; }
+.c-tabs a.on::after { content: ""; position: absolute; left: 28%; right: 28%; bottom: 0; height: 3px; border-radius: 99px; background: var(--primary); }
+.ticket { position: relative; display: flex; background: var(--surface); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-card); }
+.ticket + .ticket { margin-top: 12px; }
+.ticket-l { width: 112px; flex-shrink: 0; background: linear-gradient(150deg, #BA431E 0%, #963012 100%); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 8px; text-align: center; }
+.ticket-l.gold { background: linear-gradient(150deg, #8F5E1A 0%, #704710 100%); }
+.ticket-l.dark { background: linear-gradient(150deg, #3A251A 0%, #24160F 100%); }
+.ticket-val { font-size: 28px; font-weight: 800; line-height: 1.25; }
+.ticket-val small { font-size: 13px; font-weight: 600; margin-right: 1px; }
+.ticket-cond { margin-top: 5px; font-size: 11px; color: rgba(255, 255, 255, .9); }
+.ticket-r { flex: 1; min-width: 0; padding: 12px 12px 12px 14px; display: flex; flex-direction: column; justify-content: space-between; border-left: 1.5px dashed var(--line); }
+.ticket-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.ticket-top h2 { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.ticket-scope { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.ticket-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line-light); }
+.ticket-exp { font-size: 11px; color: var(--muted); }
+.ticket-use { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 12px; border-radius: var(--r-full); background: var(--primary); color: #FFFFFF; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.ticket-use.used { background: var(--primary-soft); color: var(--primary); }
+.tip-box { margin-top: 14px; padding: 12px 14px; border-radius: var(--r-md); background: #EFE8DE; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+</style>
+</head>
+<body>
+<header class="mp-top">
+  <div class="mp-status"><span>9:41</span><span class="mp-sys"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2z"/><path d="M8 5.8c1.5 0 2.9.6 3.9 1.5l1.2-1.3A7.4 7.4 0 0 0 8 4a7.4 7.4 0 0 0-5.1 2l1.2 1.3c1-.9 2.4-1.5 3.9-1.5z"/><path d="M8 9.3c.6 0 1.2.2 1.6.6L8 11.6 6.4 9.9c.4-.4 1-.6 1.6-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" opacity=".5"/></svg></span></div>
+  <div class="mp-nav"><a class="mp-back" href="checkout.html" aria-label="返回结算"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>优惠券</h1></div>
+</header>
+
+<nav class="c-tabs" aria-label="优惠券状态">
+  <a class="on" href="coupons.html">可使用 (3)</a>
+  <a href="coupons.html">已使用 (4)</a>
+  <a href="coupons.html">已过期 (2)</a>
+</nav>
+
+<main class="mp-page">
+  <article class="ticket">
+    <div class="ticket-l">
+      <div class="ticket-val num"><small>¥</small>15</div>
+      <div class="ticket-cond">满 120 元可用</div>
+    </div>
+    <div class="ticket-r">
+      <div>
+        <div class="ticket-top">
+          <h2>鲜烘单品豆满减券</h2>
+          <span class="badge roast">已选</span>
+        </div>
+        <p class="ticket-scope">适用于单品豆、挂耳礼盒全系列</p>
+      </div>
+      <div class="ticket-foot">
+        <span class="ticket-exp num">2026.12.15 到期</span>
+        <a class="ticket-use used" href="checkout.html">当前已用</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="ticket">
+    <div class="ticket-l gold">
+      <div class="ticket-val num"><small>¥</small>35</div>
+      <div class="ticket-cond">满 260 元可用</div>
+    </div>
+    <div class="ticket-r">
+      <div>
+        <div class="ticket-top">
+          <h2>秋冬季囤豆专享券</h2>
+        </div>
+        <p class="ticket-scope">全店通用，不含限量瑰夏微批次</p>
+      </div>
+      <div class="ticket-foot">
+        <span class="ticket-exp num">2026.12.31 到期</span>
+        <a class="ticket-use" href="cart.html">去凑单</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="ticket">
+    <div class="ticket-l dark">
+      <div class="ticket-val num">8.8<small style="margin-left:1px;">折</small></div>
+      <div class="ticket-cond">无门槛最高减 20</div>
+    </div>
+    <div class="ticket-r">
+      <div>
+        <div class="ticket-top">
+          <h2>挂耳尝鲜会员折扣券</h2>
+        </div>
+        <p class="ticket-scope">仅限云南、埃塞挂耳 10 袋装</p>
+      </div>
+      <div class="ticket-foot">
+        <span class="ticket-exp num">2026.12.10 到期</span>
+        <a class="ticket-use" href="checkout.html">切换使用</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="tip-box">
+    每笔订单仅支持使用 1 张店铺优惠券，可与满包邮活动同享；若整单取消，未过期的优惠券将自动退回账户。
+  </div>
+</main>
+
+<nav class="mp-tabbar" aria-label="底部导航">
+  <a href="cart.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 8.5H8L6 4H3"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/></svg><span>购物车</span></a>
+  <a class="on" href="coupons.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 6v12" stroke-dasharray="2 2"/></svg><span>优惠券</span></a>
+  <a href="addresses.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.8 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span>地址</span></a>
+  <a href="result.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span>订单</span></a>
+</nav>
+</body>
+</html>
