@@ -6,10 +6,10 @@
  *   node scripts/intake.mjs --out out/intake
  *
  * 做的事：
- *   0. 「确认」四条都要勾（API 开的 issue 不受表单必填约束，这里自己查）
  *   1. 从表单里找附件：只认 https://github.com/user-attachments/ 下的 .zip，或投稿人自己仓库里按提交号钉死的 .zip
  *      （设计台一键投稿走这条），匿名下载，跳转只放行 GitHub 自己的存储
  *   2. 严格解包（和插件同一份 readZip：防路径穿越、软链接、zip 炸弹、限个数和大小）
+ *      按包内许可核对「确认」四条（API 开的 issue 不受表单必填约束，这里自己查）
  *   3. 能自动修的修掉（注释、站外链接改 #、表单提交地址），图片去掉 EXIF / 文字块；写清单 author = issue 作者
  *   4. 用 ci 规则查一遍：不过就写 intake.json { ok:false, errors }，由下一步回复投稿人
  *   5. 不渲染（渲染在 PR 检查里做）
@@ -19,7 +19,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
-import { readZip, normalizeHtml, checkPack, message, LICENSES, stripMeta, stripInline } from 'dsh-design-studio/gallery'
+import { readZip, normalizeHtml, checkPack, message, LICENSES, isDerivedLicense, stripMeta, stripInline } from 'dsh-design-studio/gallery'
 import { DIR_OF, ROOT, loadVocab, readJson } from './lib/repo.mjs'
 
 const ZIP_MAX = 8 * 1024 * 1024
@@ -71,10 +71,24 @@ export function findRepoZips(text, login) {
 // 表单「确认」四条的开头（.github/ISSUE_TEMPLATE/submit-design.yml；设计台一键投稿照抄同样的字）
 const AGREE = ['这是我自己', '品牌是虚构的', '里面没有真实的个人信息', '同意按上面选的授权公开']
 
+/** 表单「授权」那栏 → 许可编号（选项是「CC0-1.0（说明）」「MIT」这种）；认不出的按 CC0 */
+export function formLicense(v) {
+  const s = String(v || '').trim().toLowerCase()
+  return LICENSES.find((l) => s === l.toLowerCase() || s.startsWith(l.toLowerCase() + '（')) || 'CC0-1.0'
+}
+
 /** 「确认」那一栏四条都勾了（表单要求必勾；API 开的 issue 不受表单约束，这里逐条查，别的勾选顶替不了） */
-export function agreed(form) {
+export function agreed(form, license) {
   const lines = String(field(form, 'Confirm', '确认')).split(/\r?\n/)
-  return AGREE.every((a) => lines.some((l) => /^[ \t]*[-*] \[[xX]\] /.test(l) && l.replace(/^[ \t]*[-*] \[[xX]\] /, '').startsWith(a)))
+  const checked = lines.flatMap((line) => {
+    const match = /^[ \t]*[-*] \[[xX]\] (.*)$/.exec(line)
+    return match ? [match[1]] : []
+  })
+  const has = (prefix) => checked.some((line) => line.startsWith(prefix))
+  const [original, ...common] = AGREE
+  // 现有插件一键投稿仍会发送原来的确认文案。
+  const own = has(original) || (isDerivedLicense(license) && has('是我改写的开源模板，出处和署名都留在 ATTRIBUTION.md'))
+  return own && common.every(has)
 }
 
 /** 一键投稿的 zip 地址拆开：{ owner, repo, sha, file }（小写的 owner / repo），不是就 null */
@@ -168,7 +182,7 @@ export function slugify(s) {
  * 包（[{ path, data }]）→ 修好的文件 + 清单 + 改了什么
  * @returns { ok, dir, files, changes: [文字], errors: [{ code, msg }] }
  */
-export function prepare(files, { login, id, license, slug: wantSlug, title: wantTitle, vocab, lang = 'zh' }) {
+export function prepare(files, { login, id, license, form, slug: wantSlug, title: wantTitle, vocab, lang = 'zh' }) {
   const changes = []
   const fixed = []
   for (const f of files) {
@@ -207,13 +221,27 @@ export function prepare(files, { login, id, license, slug: wantSlug, title: want
     // 署名以 issue 作者为准；插件自己的本地字段（from、shareToken）不进仓库
     const name = m.author && typeof m.author === 'object' && typeof m.author.name === 'string' ? m.author.name : undefined
     m.author = { login, id, ...(name ? { name } : {}) }
-    if (LICENSES.includes(license)) m.license = license
+    // 表单只能在 CC0、CC BY 4.0 之间改（和没写许可的包）；包里写着别的许可（MIT 这类改写件，或 GPL 这种收不了的）照原样留着，下面的检查按它查
+    // 改写件的许可只认包里写的，表单选 MIT 这类不算
+    if ((!m.license || m.license === 'CC0-1.0' || m.license === 'CC-BY-4.0') && (license === 'CC0-1.0' || license === 'CC-BY-4.0')) m.license = license
     if (m.from && m.from.id && m.from.rev && !m.derivedFrom) m.derivedFrom = `${m.from.id}@${m.from.rev}`
     delete m.from
     delete m.shareToken
     delete m.share_token
     if (wantTitle && (!m.title || typeof m.title !== 'object')) m.title = { zh: wantTitle }
     fixed[mi] = { path: 'design.json', data: Buffer.from(JSON.stringify(m, null, 2) + '\n', 'utf8') }
+  }
+  // 开源改写件：表单选的许可要和包里一样。表单是 MIT 这类、包里却不是（旧版插件打的包会写成 CC0）：别按 CC0 发出去，让作者用 2.2.0 以上重新打包；
+  // 包里是 MIT、表单却选了 CC0：作者同意的和实际公开的对不上，也拦下让他改表单
+  if (license && (isDerivedLicense(license) || isDerivedLicense(m?.license)) && license !== m?.license) {
+    return { ok: false, dir: '', files: fixed, changes, flags: [], errors: [
+      { code: 'licenseMismatch', msg: `表单选的是 ${license}，包里写的是 ${m?.license || '（没写）'}：两边要一样。开源改写的模板请在表单里选包里的原许可，旧版插件打的包请用设计台 2.2.0 以上重新打包`, msgEn: `The form says ${license} but the pack says ${m?.license || '(none)'}; they must match. Pick the pack's original license in the form, or repack with Design Studio 2.2.0 or later` },
+    ] }
+  }
+  if (form && !agreed(form, m?.license)) {
+    return { ok: false, dir: '', files: fixed, changes, flags: [], errors: [
+      { code: 'agree', msg: '「确认」那四条没勾全：勾上再交', msgEn: 'Not all four boxes under "Confirm" are ticked' },
+    ] }
   }
   const r = checkPack(fixed, { mode: 'ci', vocab })
   const type = m && DIR_OF[m.type] ? m.type : 'template'
@@ -237,7 +265,6 @@ async function main() {
     if (!readJson(path.join(ROOT, 'policy', 'intake.json'), { open: true }).open) { result.errors.push({ code: 'closed', msg: '投稿暂停中，晚点再交', msgEn: 'Submissions are paused, please try later' }); return done() }
     if (!/^[A-Za-z0-9-]{1,39}$/.test(login) || !Number.isInteger(id) || id <= 0) throw new Error('不知道是谁交的')
     const form = parseForm(process.env.ISSUE_BODY || '')
-    if (!agreed(form)) { result.errors.push({ code: 'agree', msg: '「确认」那四条没勾全：勾上再交', msgEn: 'Not all four boxes under "Confirm" are ticked' }); return done() }
     const text = field(form, 'Design pack', '设计包') || process.env.ISSUE_BODY
     const repo = findRepoZips(text, login)
     const urls = [...findAttachments(text), ...repo.mine]
@@ -246,8 +273,8 @@ async function main() {
     const own = repoZipParts(urls[0])
     const zip = await download(urls[0], own ? { allow: sameRepoZip(own) } : {})
     const { files } = readZip(zip)
-    const license = /CC-BY/i.test(field(form, 'License', '授权')) ? 'CC-BY-4.0' : 'CC0-1.0'
-    const p = prepare(files, { login, id, license, slug: field(form, 'Short name', '短名'), vocab: loadVocab() })
+    const license = formLicense(field(form, 'License', '授权'))
+    const p = prepare(files, { login, id, license, form, slug: field(form, 'Short name', '短名'), vocab: loadVocab() })
     Object.assign(result, { ok: p.ok, dir: p.dir, changes: p.changes, errors: p.errors, flags: p.flags })
     if (p.ok) {
       for (const f of p.files) {

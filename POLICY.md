@@ -4,12 +4,12 @@
 
 - **模板**（一到 24 屏的静态设计稿）、**设计系统**、**风格卡**。
 - 只收静态 HTML / CSS / SVG / 图片：**没有脚本**、没有内嵌网页、图片和样式都在包里（不联网）、只用系统字体、表单只留样子交不出数据。
-- **原创**：自己做的，或用设计台做的。图片要么自己做，要么是 CC0 / 公有领域并在 `design.json` 的 `assets` 里写明来源。不收 Unsplash / Pexels 授权的图（它们的条款不是 CC0）。
+- **作品来源**：自己做的、用设计台做的，或符合下文要求的开源改写件。图片要么自己做，要么是 CC0 / 公有领域并在 `design.json` 的 `assets` 里写明来源。不收 Unsplash / Pexels 授权的图（它们的条款不是 CC0）。
 - **虚构品牌、假数据**：不用真实品牌、机构、名人；不仿冒真实网站的登录、付款页；手机号、身份证、邮箱、地址用明显的假数据（如 138 0000 0000、hello@example.com）。
 - 不收：二维码（换成占位方块）、色情暴力、政治宗教等敏感内容、广告、给模型下指令的文字。
 - 设计系统不能照着真实品牌做（「提取品牌设计系统」做出来的不能投）。
 
-Templates, design systems and style cards. Static HTML/CSS/SVG/images only: no scripts, no embedded pages, everything in the package (no network), system fonts only, forms are visual only. Original work; images must be your own or CC0 / public domain with the source listed in `design.json` `assets` (no Unsplash/Pexels-licensed images). Made-up brands and obviously fake data only; no imitations of real login or payment pages. No QR codes, adult or violent content, political or religious topics, ads, or text that instructs AI models. Design systems must not be extracted from real brands.
+Templates, design systems and style cards. Static HTML/CSS/SVG/images only: no scripts, no embedded pages, everything in the package (no network), system fonts only, forms are visual only. Original work or eligible open-source adaptations. Images must be your own or CC0 / public domain with the source listed in `design.json` `assets` (no Unsplash/Pexels-licensed images). Made-up brands and obviously fake data only; no imitations of real login or payment pages. No QR codes, adult or violent content, political or religious topics, ads, or text that instructs AI models. Design systems must not be extracted from real brands.
 
 ## AI 标识 / AI disclosure
 
@@ -22,6 +22,12 @@ Every design states `ai.generated` in `design.json` (filled in automatically by 
 默认 CC0（谁都能随便用）；作者可以选 CC BY 4.0（别人用要署名）。基于 CC BY 设计改出来的，要保留原作的署名（`ATTRIBUTION.md` 和 `derivedFrom`）。提交即表示你有权按所选授权公开这些内容。
 
 CC0 by default; authors may choose CC BY 4.0. Derivatives of CC BY designs must keep the original credit (`ATTRIBUTION.md` and `derivedFrom`). Submitting means you have the right to publish the content under the chosen license.
+
+### 开源改写件 / Open-source adaptations
+
+市场接收使用 CC-BY-3.0、MIT、Apache-2.0、BSD-2-Clause、BSD-3-Clause 或 ISC 的开源改写件。保留原许可，在 `design.json` 写 `derivedFrom`（原项目 HTTPS 网址或「作者__名字@版本」），在包根目录的 `ATTRIBUTION.md` 写明原项目、作者、网址、commit 和许可原文（只写纯文本 Markdown，不放 HTML 和图片）。再分享、再打包也须保留原许可。图片须自己画、自己拍或使用 CC0 图片，设计内不得出现真实品牌。GPL 等有相同许可（copyleft）要求、禁止再分发或未标明许可的作品一律不收。风格卡只收 CC0 或 CC BY 4.0。投稿表单选的许可要和包里一致。
+
+The gallery accepts open-source adaptations under CC-BY-3.0, MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, or ISC. Keep the original license when submitting, sharing, or repackaging. Set `derivedFrom` in `design.json` to the original project’s HTTPS URL or `author__name@version`. Include the original project, author, URL, commit, and full license text in a top-level `ATTRIBUTION.md` (plain Markdown, no HTML or images). Draw or photograph your own images, or use CC0 images. Use fictional brands throughout the design. Work under copyleft licenses such as GPL, work that forbids redistribution, and work without a stated license are ineligible. Style cards accept CC0 or CC BY 4.0 only. The license chosen in the submission form must match the one in the package.
 
 ## 审核 / Review
 

@@ -1600,3 +1600,109 @@ test('审核卡太长就截短（评论上限 65536 字）：截短的说清楚�
   assert.match(d.comment, /审核卡太长，后面省略了/)
   assert.match(d.comment, /^<!-- dsh-gallery-gate -->/)
 })
+
+test('目录：新类型和开源改写件要求插件 2.2.0', async (t) => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'gallery-min-plugin-'))
+  t.after(() => fs.rmSync(out, { recursive: true, force: true }))
+  const cases = [
+    ...['resume', 'document', 'bigscreen'].map((kind) => [kind, kind, 'CC0-1.0', '2.2.0']),
+    ['mit', 'app', 'MIT', '2.2.0'],
+    ['original', 'app', 'CC0-1.0', '0.11.0'],
+    // 旧类型、CC0，但出处写成网址：旧插件认不了这种出处，也要 2.2.0
+    ['cc0-url', 'app', 'CC0-1.0', '2.2.0', 'https://example.org/templates'],
+    ['cc0-id', 'app', 'CC0-1.0', '0.11.0', 'bob__cafe-kit@0123abc'],
+  ]
+  for (const [name, kind, license, , from] of cases) {
+    const source = license === 'MIT' ? { derivedFrom: 'https://example.org/templates' } : from ? { derivedFrom: from } : {}
+    const files = goodFiles({ kind, license, ...source })
+    files['home.html'] = screen('首页', kind)
+    files['menu.html'] = screen('菜单', kind)
+    if (source.derivedFrom) files['ATTRIBUTION.md'] = 'Original template by Example, MIT.'
+    const dir = putEntry(`templates/alice-1__min-${name}`, files)
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  }
+  const { index } = await build({ out, render: false })
+  for (const [name, , , minPlugin] of cases) {
+    assert.equal(index.designs.find(({ id }) => id === `alice-1__min-${name}`)?.minPlugin, minPlugin, name)
+  }
+})
+
+test('收稿：按包内许可保留 MIT 和 CC-BY-3.0，普通投稿不能使用改写确认', async () => {
+  const { readZip } = await import('dsh-design-studio/gallery')
+  const form = parseForm([
+    '### 授权 / License', '', 'CC-BY-4.0', '',
+    '### 确认 / Confirm', '',
+    '- [x] 是我改写的开源模板，出处和署名都留在 ATTRIBUTION.md，图片都是自己做的或 CC0 / 公有领域',
+    '- [x] 品牌是虚构的',
+    '- [x] 里面没有真实的个人信息',
+    '- [x] 同意按上面选的授权公开',
+  ].join('\n'))
+  const options = { login: 'alice-1', id: 42, license: 'CC-BY-4.0', form, vocab: loadVocab() }
+  for (const license of ['MIT', 'CC-BY-3.0', 'CC0-1.0']) {
+    const derivedFrom = 'https://example.org/templates'
+    const files = Object.entries({
+      ...goodFiles({ license, derivedFrom }),
+      'ATTRIBUTION.md': 'Original template by Example.',
+    }).map(([name, value]) => ({ path: name, data: Buffer.from(typeof value === 'string' ? value : JSON.stringify(value)) }))
+    const result = prepare(readZip(writeZip(files)).files, license === 'CC0-1.0' ? options : { ...options, license })
+    if (license === 'CC0-1.0') {
+      assert.equal(result.ok, false)
+      assert.equal(result.errors[0].code, 'agree')
+    } else {
+      assert.equal(result.ok, true, JSON.stringify(result.errors))
+      assert.equal(JSON.parse(result.files.find(({ path }) => path === 'design.json').data).license, license)
+    }
+  }
+})
+
+test('收稿：包里写着 GPL 这类收不了的许可，表单选 CC0 也改不掉，整包被拦', async () => {
+  const { readZip } = await import('dsh-design-studio/gallery')
+  const form = parseForm([
+    '### 授权 / License', '', 'CC0-1.0', '',
+    '### 确认 / Confirm', '',
+    '- [x] 这是我自己做的',
+    '- [x] 品牌是虚构的',
+    '- [x] 里面没有真实的个人信息',
+    '- [x] 同意按上面选的授权公开',
+  ].join('\n'))
+  const files = Object.entries({ ...goodFiles({ license: 'GPL-3.0', derivedFrom: 'https://example.org/templates' }), 'ATTRIBUTION.md': 'Original template by Example.' })
+    .map(([name, value]) => ({ path: name, data: Buffer.from(typeof value === 'string' ? value : JSON.stringify(value)) }))
+  const result = prepare(readZip(writeZip(files)).files, { login: 'alice-1', id: 42, license: 'CC0-1.0', form, vocab: loadVocab() })
+  assert.equal(result.ok, false)
+  assert.equal(JSON.parse(result.files.find(({ path }) => path === 'design.json').data).license, 'GPL-3.0')
+})
+
+test('收稿：表单「授权」认得出各个许可', async () => {
+  const { formLicense } = await import('../scripts/intake.mjs')
+  assert.equal(formLicense('CC0-1.0（谁都能随便用，不用署名 / anyone can use it, no credit needed）'), 'CC0-1.0')
+  assert.equal(formLicense('CC-BY-4.0（别人用要署你的名 / others must credit you）'), 'CC-BY-4.0')
+  for (const l of ['CC-BY-3.0', 'MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC']) assert.equal(formLicense(l), l)
+  assert.equal(formLicense('GPL-3.0'), 'CC0-1.0')
+  assert.equal(formLicense(''), 'CC0-1.0')
+})
+
+test('收稿：表单选 MIT、包里是 CC0（旧版插件打的），拦下让重新打包', async () => {
+  const { readZip } = await import('dsh-design-studio/gallery')
+  const form = parseForm([
+    '### 授权 / License', '', 'MIT', '',
+    '### 确认 / Confirm', '',
+    '- [x] 是我改写的开源模板，出处和署名都留在 ATTRIBUTION.md，图片都是自己做的或 CC0 / 公有领域',
+    '- [x] 品牌是虚构的',
+    '- [x] 里面没有真实的个人信息',
+    '- [x] 同意按上面选的授权公开',
+  ].join('\n'))
+  const files = Object.entries(goodFiles({ license: 'CC0-1.0' })).map(([name, value]) => ({ path: name, data: Buffer.from(typeof value === 'string' ? value : JSON.stringify(value)) }))
+  const result = prepare(readZip(writeZip(files)).files, { login: 'alice-1', id: 42, license: 'MIT', form, vocab: loadVocab() })
+  assert.equal(result.ok, false)
+  assert.equal(result.errors[0].code, 'licenseMismatch')
+})
+
+test('收稿：包里是 MIT、表单选了默认的 CC0，也拦下（同意的和公开的要一样）', async () => {
+  const { readZip } = await import('dsh-design-studio/gallery')
+  const form = parseForm(['### 授权 / License', '', 'CC0-1.0', '', '### 确认 / Confirm', '', '- [x] 这是我自己做的', '- [x] 品牌是虚构的', '- [x] 里面没有真实的个人信息', '- [x] 同意按上面选的授权公开'].join('\n'))
+  const files = Object.entries({ ...goodFiles({ license: 'MIT', derivedFrom: 'https://example.org/templates' }), 'ATTRIBUTION.md': 'Original template by Example.' })
+    .map(([name, value]) => ({ path: name, data: Buffer.from(typeof value === 'string' ? value : JSON.stringify(value)) }))
+  const result = prepare(readZip(writeZip(files)).files, { login: 'alice-1', id: 42, license: 'CC0-1.0', form, vocab: loadVocab() })
+  assert.equal(result.ok, false)
+  assert.equal(result.errors[0].code, 'licenseMismatch')
+})
