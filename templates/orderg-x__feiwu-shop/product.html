@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>单品详情 · 绯物集</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .hero-art {
+    width: 100%;
+    height: 292px;
+    background: linear-gradient(180deg, #FEEAE6 0%, #F7DFD8 100%);
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  }
+  .hero-art svg { width: 100%; height: 100%; }
+  .art-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+  }
+  .art-dots i {
+    width: 6px;
+    height: 6px;
+    background: rgba(68, 43, 45, 0.25);
+    transform: rotate(45deg);
+  }
+  .art-dots i.is-on { background: var(--cocoa-900); }
+
+  .pd-body {
+    padding: 16px var(--gutter) calc(74px + var(--home-bar) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .pd-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pd-cat {
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    color: var(--terracotta);
+    font-weight: 700;
+  }
+  .pd-head h1 {
+    margin-top: 3px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.28;
+  }
+  .pd-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cocoa-900);
+    white-space: nowrap;
+  }
+  .pd-desc {
+    font-size: var(--fs-sm);
+    color: var(--cocoa-600);
+    line-height: 1.6;
+  }
+  .opt-label {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cocoa-600);
+    margin-bottom: 8px;
+  }
+  .swatch-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    padding: 3px;
+    display: grid;
+    place-items: center;
+  }
+  .swatch.is-on { border-color: var(--cocoa-900); }
+  .swatch i {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+  .size-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .size-btn {
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--cocoa-900);
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  }
+  .size-btn.is-on {
+    background: var(--cocoa-900);
+    border-color: var(--cocoa-900);
+    color: #FFFBF9;
+  }
+  .spec-box {
+    background: var(--pink-50);
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  .spec-item span { display: block; font-size: 11px; color: var(--cocoa-400); }
+  .spec-item strong { display: block; margin-top: 2px; font-size: var(--fs-sm); font-weight: 600; }
+  .cta-fav {
+    width: 46px;
+    height: 46px;
+    background: var(--pink-100);
+    color: var(--cocoa-900);
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5.5-6.5 6.5L15 18.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-6.8-4.4-8.2-8.4C2.7 7.8 5 5 8 5c1.8 0 3.2 1 4 2.4C12.8 6 14.2 5 16 5c3 0 5.3 2.8 4.2 6.1-1.4 4-8.2 8.4-8.2 8.4z"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="shrine-bar">
+  <a class="bar-btn" href="home.html"><svg class="ico"><use href="#i-back"/></svg>返回</a>
+  <span class="brand-mark">单品详情</span>
+  <a class="bar-btn" href="cart.html" aria-label="前往购物袋"><svg class="ico"><use href="#i-bag"/></svg></a>
+</header>
+
+<div class="hero-art">
+  <svg viewBox="0 0 390 360" aria-hidden="true">
+    <circle cx="195" cy="186" r="126" fill="#FFFBF9" opacity=".82"/>
+    <path d="M138 56 L195 72 L252 56 L300 120 L270 148 L248 130 L264 316 H126 L142 130 L120 148 L90 120 Z" fill="#7D4F52"/>
+    <path d="M158 62 L195 144 L232 62" fill="#5A3437"/>
+    <line x1="195" y1="144" x2="195" y2="316" stroke="#442B2D" stroke-width="2"/>
+    <path d="M142 204 H248" stroke="#E8B9AF" stroke-width="10" stroke-linecap="round"/>
+    <rect x="184" y="196" width="22" height="16" fill="#442B2D"/>
+    <circle cx="176" cy="168" r="4" fill="#442B2D"/>
+    <circle cx="214" cy="168" r="4" fill="#442B2D"/>
+    <circle cx="176" cy="242" r="4" fill="#442B2D"/>
+    <circle cx="214" cy="242" r="4" fill="#442B2D"/>
+  </svg>
+  <div class="art-dots" aria-hidden="true">
+    <i class="is-on"></i><i></i><i></i>
+  </div>
+</div>
+
+<main class="pd-body">
+  <div class="pd-head">
+    <div>
+      <div class="pd-cat">精纺双面羊毛 · 外套</div>
+      <h1 class="serif">焙褐束腰长风衣</h1>
+    </div>
+    <span class="pd-price tnum">¥ 1,680</span>
+  </div>
+
+  <p class="pd-desc">选用 620 克重澳洲美利奴双面精纺呢，手工暗针锁边与微落肩版型兼顾挺括轮廓与轻盈垂坠感，配同色宽腰带。</p>
+
+  <div>
+    <div class="opt-label">颜色 · 深焙可可褐</div>
+    <div class="swatch-row">
+      <span class="swatch is-on" aria-label="深焙可可褐"><i style="background:#7D4F52"></i></span>
+      <span class="swatch" aria-label="暖燕麦色"><i style="background:#D9C2B6"></i></span>
+      <span class="swatch" aria-label="炭墨黑"><i style="background:#3A3233"></i></span>
+    </div>
+  </div>
+
+  <div>
+    <div class="opt-label">尺码 · 已选 M 码（适合 162–170 cm）</div>
+    <div class="size-grid">
+      <span class="size-btn">XS</span>
+      <span class="size-btn">S</span>
+      <span class="size-btn is-on">M</span>
+      <span class="size-btn">L</span>
+    </div>
+  </div>
+
+  <section class="spec-box" aria-label="面料与工艺参数">
+    <div class="spec-item"><span>面料成分</span><strong>92% 羊毛 · 8% 桑蚕丝</strong></div>
+    <div class="spec-item"><span>版型厚度</span><strong>宽松直筒 · 适中偏厚</strong></div>
+    <div class="spec-item"><span>保养建议</span><strong>建议专业干洗平摊</strong></div>
+    <div class="spec-item"><span>预计发货</span><strong>48 小时内顺丰直发</strong></div>
+  </section>
+</main>
+
+<footer class="bottom-cta">
+  <a class="cta-fav" href="profile.html" aria-label="收藏单品"><svg class="ico"><use href="#i-heart"/></svg></a>
+  <a class="cut-btn block" href="cart.html"><svg class="ico"><use href="#i-bag"/></svg>加入购物袋 · ¥ 1,680</a>
+</footer>
+</body>
+</html>

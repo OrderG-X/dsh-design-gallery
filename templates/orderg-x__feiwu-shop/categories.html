@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>分类目录 · 绯物集</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .menu-stage {
+    padding: 18px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--cocoa-600);
+  }
+  .menu-item.is-on {
+    color: var(--cocoa-900);
+    font-weight: 700;
+  }
+  .menu-tri {
+    width: 26px;
+    height: 4px;
+    background: var(--terracotta);
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  }
+  .menu-sep {
+    width: 44px;
+    height: 1px;
+    background: rgba(68, 43, 45, 0.22);
+    margin: 4px 0;
+  }
+  .front-sheet {
+    margin-top: 8px;
+    background: var(--bg);
+    padding: 20px var(--gutter) calc(var(--tab-h) + var(--home-bar) + 28px);
+    clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px);
+    box-shadow: 0 -8px 24px rgba(68, 43, 45, 0.08);
+  }
+  .sheet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .sheet-head h2 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .sheet-head span {
+    font-size: var(--fs-xs);
+    color: var(--cocoa-400);
+  }
+  .mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .mini-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  }
+  .mini-thumb {
+    aspect-ratio: 4 / 3;
+    background: var(--pink-50);
+    overflow: hidden;
+  }
+  .mini-thumb svg { width: 100%; height: 100%; }
+  .mini-card strong { font-size: var(--fs-sm); font-weight: 700; }
+  .mini-card span { font-size: var(--fs-xs); color: var(--cocoa-600); }
+</style>
+</head>
+<body class="is-blush">
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h14v15H5z"/><path d="M9 4.5v15M12.5 9h3.5M12.5 13h3.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c1.1-3.5 3.6-5.2 6.5-5.2s5.4 1.7 6.5 5.2"/></symbol>
+</svg>
+
+<header class="status blush" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="shrine-bar blush">
+  <a class="bar-btn" href="home.html" aria-label="收起分类"><svg class="ico"><use href="#i-close"/></svg></a>
+  <span class="brand-mark"><span class="brand-diamond" aria-hidden="true"><i></i></span>商品目录</span>
+  <a class="bar-btn" href="cart.html" aria-label="查看购物袋"><svg class="ico"><use href="#i-bag"/></svg></a>
+</header>
+
+<section class="menu-stage" aria-label="全部分类导航">
+  <a class="menu-item is-on" href="home.html">
+    <span>外套与风衣</span>
+    <span class="menu-tri" aria-hidden="true"></span>
+  </a>
+  <a class="menu-item" href="home.html">针织与衬衫</a>
+  <a class="menu-item" href="home.html">半裙与长裤</a>
+  <a class="menu-item" href="home.html">手袋与鞋履</a>
+  <a class="menu-item" href="home.html">器物与香氛</a>
+  <span class="menu-sep" aria-hidden="true"></span>
+  <a class="menu-item" href="lookbook.html">当季穿搭画册</a>
+</section>
+
+<main class="front-sheet">
+  <div class="sheet-head">
+    <h2>外套与风衣精选</h2>
+    <span class="tnum">共 12 件在售</span>
+  </div>
+  <div class="mini-grid">
+    <a class="mini-card" href="product.html">
+      <div class="mini-thumb">
+        <svg viewBox="0 0 160 120" aria-hidden="true">
+          <rect width="160" height="120" fill="#F8E7E1"/>
+          <path d="M56 18 L80 26 L104 18 L124 44 L110 56 L102 48 L108 108 H52 L58 48 L50 56 L36 44 Z" fill="#7D4F52"/>
+          <path d="M64 21 L80 54 L96 21" fill="#442B2D"/>
+        </svg>
+      </div>
+      <strong>焙褐束腰长风衣</strong>
+      <span class="tnum">¥ 1,680</span>
+    </a>
+
+    <a class="mini-card" href="product.html">
+      <div class="mini-thumb">
+        <svg viewBox="0 0 160 120" aria-hidden="true">
+          <rect width="160" height="120" fill="#F4EAE4"/>
+          <path d="M54 22 H106 L124 46 L112 58 L104 50 V106 H56 V50 L48 58 L36 46 Z" fill="#C49A87"/>
+          <line x1="80" y1="22" x2="80" y2="106" stroke="#442B2D" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <strong>陶土短款羊绒茄克</strong>
+      <span class="tnum">¥ 1,290</span>
+    </a>
+
+    <a class="mini-card" href="product.html">
+      <div class="mini-thumb">
+        <svg viewBox="0 0 160 120" aria-hidden="true">
+          <rect width="160" height="120" fill="#FBF0EC"/>
+          <path d="M50 20 L80 28 L110 20 L128 52 L114 60 L108 46 L112 106 H48 L52 46 L46 60 L32 52 Z" fill="#442B2D"/>
+          <rect x="64" y="66" width="12" height="12" fill="#E8C2B9"/>
+          <rect x="84" y="66" width="12" height="12" fill="#E8C2B9"/>
+        </svg>
+      </div>
+      <strong>炭墨廓形西装大衣</strong>
+      <span class="tnum">¥ 1,860</span>
+    </a>
+
+    <a class="mini-card" href="product.html">
+      <div class="mini-thumb">
+        <svg viewBox="0 0 160 120" aria-hidden="true">
+          <rect width="160" height="120" fill="#F7EAE5"/>
+          <path d="M46 28 H114 L126 102 H34 Z" fill="#DFB6A9"/>
+          <path d="M62 28 C68 44 92 44 98 28" fill="none" stroke="#442B2D" stroke-width="2"/>
+        </svg>
+      </div>
+      <strong>浅杏羊毛斗篷披肩</strong>
+      <span class="tnum">¥ 890</span>
+    </a>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="底部导航">
+  <a class="tab" href="home.html"><svg class="ico"><use href="#i-home"/></svg>精选</a>
+  <a class="tab is-on" href="categories.html" aria-current="page"><svg class="ico"><use href="#i-grid"/></svg>分类</a>
+  <a class="tab" href="lookbook.html"><svg class="ico"><use href="#i-book"/></svg>画册</a>
+  <a class="tab" href="profile.html"><svg class="ico"><use href="#i-user"/></svg>衣橱</a>
+</nav>
+</body>
+</html>
