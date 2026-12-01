@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>日程 · 云桥大会</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .day-pills {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .day-pill {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 11px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+  .day-pill.is-on {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+  .day-pill span { font-weight: 500; font-size: var(--fs-xs); color: var(--muted); }
+  .day-pill.is-on span { color: #FFFFFF; }
+
+  .tracks-row {
+    display: flex;
+    gap: 7px;
+    overflow: hidden;
+    margin: 10px 0 14px;
+  }
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+  .filter-chip.is-on {
+    background: var(--text);
+    border-color: var(--text);
+    color: #FFFFFF;
+  }
+  .filter-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+
+  .live-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    margin-bottom: 16px;
+    border-radius: var(--r-md);
+    background: linear-gradient(135deg, #0A389E 0%, #0B5FFF 62%, #1D78FF 100%);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(11, 95, 255, 0.24);
+  }
+  .live-body { flex: 1; min-width: 0; }
+  .live-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: #E0ECFF;
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ADE80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
+  }
+  .live-banner h2 {
+    margin-top: 3px;
+    font-size: var(--fs-body);
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .live-banner p {
+    margin-top: 2px;
+    font-size: var(--fs-sm);
+    color: #E0ECFF;
+  }
+  .live-go {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+  .live-go .ico { width: 17px; height: 17px; color: #FFFFFF; }
+
+  .time-slot { margin-bottom: 16px; }
+  .time-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px 7px;
+  }
+  .time-head time {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text);
+  }
+  .time-head span { font-size: var(--fs-sm); color: var(--muted); }
+
+  .session-list {
+    background: var(--surface);
+    border-radius: var(--r-md);
+    border: 1px solid rgba(226, 230, 239, 0.85);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .session-item {
+    display: flex;
+    align-items: stretch;
+    gap: 11px;
+    padding: 13px 14px 13px 12px;
+    position: relative;
+  }
+  .session-item + .session-item::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .track-bar { width: 3.5px; border-radius: 4px; flex: 0 0 3.5px; }
+  .bar-arch { background: var(--track-arch); }
+  .bar-frontend { background: var(--track-frontend); }
+  .bar-tooling { background: var(--track-tooling); }
+  .bar-cloud { background: var(--track-cloud); }
+  .bar-design { background: var(--track-design); }
+  .bar-workshop { background: var(--track-workshop); }
+  .bar-ai { background: var(--track-ai); }
+  .bar-food { background: var(--track-food); }
+
+  .session-info { flex: 1; min-width: 0; }
+  .session-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .session-info h3 {
+    font-size: var(--fs-body);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .session-meta {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .session-foot {
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .session-speaker { font-size: var(--fs-sm); font-weight: 500; color: var(--text-2); }
+  .star-mark { width: 18px; height: 18px; color: #C27803; flex: 0 0 auto; margin-top: 1px; }
+  .star-mark.off { color: #CBD5E1; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3.2v3.2M16 3.2v3.2"/><path d="M8 13.5h3M8 17h6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.2" cy="8.5" r="3.3"/><path d="M3.5 19.2c.8-3.2 3-5 5.7-5s4.9 1.8 5.7 5"/><circle cx="16.8" cy="9.4" r="2.5"/><path d="M16 14.2c2.2.1 3.9 1.6 4.5 4.2"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 20.5s-6.2-5.4-6.2-10.6a6.2 6.2 0 1 1 12.4 0c0 5.2-6.2 10.6-6.2 10.6z"/><circle cx="12" cy="9.9" r="2.3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.4 5 5.5.8-4 3.8.9 5.5-4.8-2.6-4.8 2.6.9-5.5-4-3.8 5.5-.8z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="navbar no-border">
+  <a class="acct-btn" href="account.html" aria-label="个人账户"><span class="acct-pill">屿</span></a>
+  <div class="segmented" role="tablist" aria-label="议程视图">
+    <a class="is-on" href="schedule.html" aria-current="page">全部议程</a>
+    <a href="account.html">我的收藏</a>
+  </div>
+  <a class="nav-link end" href="#tracks" aria-label="专题筛选">筛选</a>
+</header>
+
+<main class="page">
+  <div class="large-head">
+    <h1 class="large-title">大会日程</h1>
+    <span class="head-count tnum">共 14 场</span>
+  </div>
+
+  <div class="day-pills" aria-label="会议日期">
+    <a class="day-pill is-on" href="schedule.html">11 月 14 日 <span>周六</span></a>
+    <a class="day-pill" href="#">11 月 15 日 <span>周日</span></a>
+  </div>
+
+  <label class="searchbar">
+    <svg class="ico"><use href="#i-search"/></svg>
+    <input type="search" placeholder="搜索议题、讲者或会场" aria-label="搜索议程">
+  </label>
+
+  <div class="tracks-row" id="tracks" aria-label="专题筛选">
+    <span class="filter-chip is-on">全部</span>
+    <span class="filter-chip"><i class="filter-dot" style="background:var(--track-arch)"></i>架构</span>
+    <span class="filter-chip"><i class="filter-dot" style="background:var(--track-frontend)"></i>前端</span>
+    <span class="filter-chip"><i class="filter-dot" style="background:var(--track-tooling)"></i>工程化</span>
+    <span class="filter-chip"><i class="filter-dot" style="background:var(--track-design)"></i>设计</span>
+  </div>
+
+  <a class="live-banner" href="session.html">
+    <div class="live-body">
+      <span class="live-tag"><i class="live-dot"></i>主会场进行中 · 余座 18%</span>
+      <h2>面向百万级并发的轻量边缘运行时演进</h2>
+      <p class="tnum">09:30 – 10:15 · 海湾厅 A · 林砚舟</p>
+    </div>
+    <span class="live-go" aria-hidden="true"><svg class="ico"><use href="#i-right"/></svg></span>
+  </a>
+
+  <section class="time-slot" aria-label="08:30 场次">
+    <div class="time-head">
+      <time>08:30</time>
+      <span>签到与早餐</span>
+    </div>
+    <div class="session-list">
+      <a class="session-item" href="map.html">
+        <span class="track-bar bar-food" aria-hidden="true"></span>
+        <div class="session-info">
+          <div class="session-top">
+            <h3>大会签到领取胸牌与晨间咖啡</h3>
+          </div>
+          <div class="session-meta tnum">
+            <span>08:30 – 09:20</span>
+            <span>·</span>
+            <span>中庭签到台 / 餐饮茶歇廊</span>
+          </div>
+          <div class="session-foot">
+            <span class="track-pill t-food">茶歇餐叙</span>
+            <span class="session-speaker">凭电子编号入场</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="time-slot" aria-label="09:30 场次">
+    <div class="time-head">
+      <time>09:30</time>
+      <span>上午主题演讲</span>
+    </div>
+    <div class="session-list">
+      <a class="session-item" href="session.html">
+        <span class="track-bar bar-arch" aria-hidden="true"></span>
+        <div class="session-info">
+          <div class="session-top">
+            <h3>面向百万级并发的轻量边缘运行时演进</h3>
+            <svg class="ico fill star-mark" aria-label="已收藏"><use href="#i-star"/></svg>
+          </div>
+          <div class="session-meta tnum">
+            <span>09:30 – 10:15</span>
+            <span>·</span>
+            <span>海湾厅 A · 主会场</span>
+          </div>
+          <div class="session-foot">
+            <span class="track-pill t-arch">架构</span>
+            <span class="session-speaker">林砚舟</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="session-item" href="session.html">
+        <span class="track-bar bar-frontend" aria-hidden="true"></span>
+        <div class="session-info">
+          <div class="session-top">
+            <h3>零运行时开销的声明式跨端渲染引擎实践</h3>
+            <svg class="ico star-mark off" aria-hidden="true"><use href="#i-star"/></svg>
+          </div>
+          <div class="session-meta tnum">
+            <span>09:30 – 10:15</span>
+            <span>·</span>
+            <span>珊瑚厅 B</span>
+          </div>
+          <div class="session-foot">
+            <span class="track-pill t-frontend">前端</span>
+            <span class="session-speaker">苏清和</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="session-item" href="session.html">
+        <span class="track-bar bar-tooling" aria-hidden="true"></span>
+        <div class="session-info">
+          <div class="session-top">
+            <h3>百万行单仓的增量构建与毫秒级热更新</h3>
+            <svg class="ico fill star-mark" aria-label="已收藏"><use href="#i-star"/></svg>
+          </div>
+          <div class="session-meta tnum">
+            <span>10:30 – 11:15</span>
+            <span>·</span>
+            <span>海湾厅 A · 主会场</span>
+          </div>
+          <div class="session-foot">
+            <span class="track-pill t-tooling">工程化</span>
+            <span class="session-speaker">顾明川</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="time-slot" aria-label="11:30 场次">
+    <div class="time-head">
+      <time>11:30</time>
+      <span>专题分会与工作坊</span>
+    </div>
+    <div class="session-list">
+      <a class="session-item" href="session.html">
+        <span class="track-bar bar-design" aria-hidden="true"></span>
+        <div class="session-info">
+          <div class="session-top">
+            <h3>多品牌设计令牌系统与高对比度无障碍落地</h3>
+            <svg class="ico fill star-mark" aria-label="已收藏"><use href="#i-star"/></svg>
+          </div>
+          <div class="session-meta tnum">
+            <span>11:30 – 12:15</span>
+            <span>·</span>
+            <span>珊瑚厅 B</span>
+          </div>
+          <div class="session-foot">
+            <span class="track-pill t-design">设计系统</span>
+            <span class="session-speaker">沈知意</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="session-item" href="session.html">
+        <span class="track-bar bar-workshop" aria-hidden="true"></span>
+        <div class="session-info">
+          <div class="session-top">
+            <h3>动手实验：45 分钟搭建可观测分布式任务队列</h3>
+            <svg class="ico star-mark off" aria-hidden="true"><use href="#i-star"/></svg>
+          </div>
+          <div class="session-meta tnum">
+            <span>11:30 – 12:15</span>
+            <span>·</span>
+            <span>灯塔室 · 工作坊</span>
+          </div>
+          <div class="session-foot">
+            <span class="track-pill t-workshop">工作坊</span>
+            <span class="session-speaker">陆景行</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="time-slot" aria-label="14:00 场次">
+    <div class="time-head">
+      <time>14:00</time>
+      <span>下午前沿专场</span>
+    </div>
+    <div class="session-list">
+      <a class="session-item" href="session.html">
+        <span class="track-bar bar-ai" aria-hidden="true"></span>
+        <div class="session-info">
+          <div class="session-top">
+            <h3>端侧小模型与多智能体协同的工程化评测</h3>
+            <svg class="ico fill star-mark" aria-label="已收藏"><use href="#i-star"/></svg>
+          </div>
+          <div class="session-meta tnum">
+            <span>14:00 – 14:45</span>
+            <span>·</span>
+            <span>海湾厅 A · 主会场</span>
+          </div>
+          <div class="session-foot">
+            <span class="track-pill t-ai">人工智能</span>
+            <span class="session-speaker">周未央 · 林砚舟</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="session-item" href="session.html">
+        <span class="track-bar bar-cloud" aria-hidden="true"></span>
+        <div class="session-info">
+          <div class="session-top">
+            <h3>无服务器冷启动压缩至 15ms 的内核级优化</h3>
+            <svg class="ico star-mark off" aria-hidden="true"><use href="#i-star"/></svg>
+          </div>
+          <div class="session-meta tnum">
+            <span>14:55 – 15:40</span>
+            <span>·</span>
+            <span>珊瑚厅 B</span>
+          </div>
+          <div class="session-foot">
+            <span class="track-pill t-cloud">云原生</span>
+            <span class="session-speaker">陆景行</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab is-on" href="schedule.html" aria-current="page"><svg class="ico"><use href="#i-cal"/></svg>日程</a>
+  <a class="tab" href="speakers.html"><svg class="ico"><use href="#i-users"/></svg>讲者</a>
+  <a class="tab" href="map.html"><svg class="ico"><use href="#i-map"/></svg>地图</a>
+  <a class="tab" href="about.html"><svg class="ico"><use href="#i-info"/></svg>关于</a>
+</nav>
+</body>
+</html>

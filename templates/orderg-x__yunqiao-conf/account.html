@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>我的账户 · 云桥大会</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .badge-card {
+    position: relative;
+    padding: 18px 16px 16px;
+    border-radius: var(--r-lg);
+    background: linear-gradient(145deg, #0D2256 0%, #0B5FFF 70%, #2563EB 100%);
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px rgba(11, 95, 255, 0.24);
+    overflow: hidden;
+  }
+  .badge-art {
+    position: absolute;
+    right: -12px;
+    top: -12px;
+    width: 150px;
+    height: 150px;
+    pointer-events: none;
+  }
+  .badge-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .badge-top .speaker-av {
+    width: 60px;
+    height: 60px;
+    border: 2.5px solid rgba(255, 255, 255, 0.85);
+  }
+  .badge-who { flex: 1; min-width: 0; }
+  .badge-who h1 {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #FFFFFF;
+  }
+  .badge-who p {
+    margin-top: 3px;
+    font-size: var(--fs-sm);
+    color: #E0ECFF;
+  }
+  .badge-foot {
+    position: relative;
+    z-index: 2;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pass-code small { display: block; font-size: var(--fs-xs); color: #DBEAFE; }
+  .pass-code b { font-size: var(--fs-body); letter-spacing: 0.04em; color: #FFFFFF; }
+  .nfc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+  .nfc-pill .ico { width: 15px; height: 15px; }
+
+  .metrics-row {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .metric-card { padding: 12px 8px; text-align: center; }
+  .metric-card b {
+    display: block;
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .metric-card span {
+    display: block;
+    margin-top: 3px;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5.5-6.5 6.5L15 18.5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 8.5h3l1.5-2h6l1.5 2h3a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-8a1.5 1.5 0 0 1 1.5-1.5z"/><circle cx="12" cy="13.5" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c1.3-3.5 3.8-5.2 7-5.2s5.7 1.7 7 5.2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 5.5L19.5 7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.8 18.5 6v5.4c0 4.2-2.8 7.4-6.5 8.8-3.7-1.4-6.5-4.6-6.5-8.8V6z"/><path d="m9.4 12 1.8 1.8 3.6-3.6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 4.2a5.2 5.2 0 0 0-5.2 5.2v3.3L5 16.2h14l-1.8-3.5V9.4A5.2 5.2 0 0 0 12 4.2z"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3.2v3.2M16 3.2v3.2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.6-2.4 2-2.4 3.4"/><circle cx="12" cy="16.8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-nfc" viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 0 6M11 6.5a8.5 8.5 0 0 1 0 11M15 4a12 12 0 0 1 0 16"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="av-me" viewBox="0 0 80 80">
+    <defs><linearGradient id="g-me" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0F2FE"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient></defs>
+    <rect width="80" height="80" fill="url(#g-me)"/>
+    <path d="M16 80c3-15 12-23 24-23s21 8 24 23z" fill="#0F172A"/>
+    <path d="M34 57l6 8 6-8z" fill="#38BDF8"/>
+    <rect x="35" y="47" width="10" height="12" rx="4" fill="#F1C59E"/>
+    <circle cx="40" cy="34.5" r="14.5" fill="#F6D0AE"/>
+    <path d="M25 32c1-10 7-16 16-16 8 0 14 6 14 15-4-4-9-6-15-6-6 0-11 3-15 7z" fill="#1E293B"/>
+    <circle cx="34.5" cy="35" r="1.7" fill="#0F172A"/><circle cx="45.5" cy="35" r="1.7" fill="#0F172A"/>
+    <path d="M36 42.2c2.5 1.8 5.5 1.8 8 0" fill="none" stroke="#9A5B37" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="navbar">
+  <a class="nav-link" href="schedule.html"><svg class="ico"><use href="#i-back"/></svg>日程</a>
+  <span class="navbar-title">我的账户</span>
+  <a class="nav-link end" href="about.html">大会</a>
+</header>
+
+<main class="page no-tab">
+  <section class="badge-card" aria-label="参会者电子胸牌">
+    <svg class="badge-art" viewBox="0 0 150 150" aria-hidden="true">
+      <circle cx="110" cy="36" r="68" fill="#FFFFFF" opacity=".08"/>
+      <circle cx="110" cy="36" r="42" fill="none" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="1.5"/>
+    </svg>
+    <div class="badge-top">
+      <span class="speaker-av"><svg viewBox="0 0 80 80" role="img" aria-label="陈屿头像"><use href="#av-me"/></svg></span>
+      <div class="badge-who">
+        <h1>陈屿</h1>
+        <p>全通票 · 开发者代表</p>
+      </div>
+    </div>
+    <div class="badge-foot">
+      <div class="pass-code">
+        <small>电子胸牌编号</small>
+        <b class="mono">YQ-2026-0842</b>
+      </div>
+      <span class="nfc-pill"><svg class="ico"><use href="#i-nfc"/></svg>NFC 感应入场</span>
+    </div>
+  </section>
+
+  <div class="metrics-row">
+    <a class="card metric-card" href="schedule.html"><b class="tnum">4 场</b><span>已收藏议程</span></a>
+    <a class="card metric-card" href="session.html"><b class="tnum">1 场</b><span>工作坊席位</span></a>
+    <a class="card metric-card" href="speakers.html"><b class="tnum">3 位</b><span>关注讲者</span></a>
+  </div>
+
+  <p class="group-label">个人资料</p>
+  <div class="ios-group">
+    <a class="ios-row has-icon" href="#">
+      <span class="row-ico"><svg class="ico"><use href="#i-camera"/></svg></span>
+      <span class="row-main">更换头像</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+    <a class="ios-row has-icon" href="#">
+      <span class="row-ico teal"><svg class="ico"><use href="#i-user"/></svg></span>
+      <span class="row-main">修改参会昵称</span>
+      <span class="row-val">陈屿</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+    <div class="ios-row has-icon">
+      <span class="row-ico purple"><svg class="ico"><use href="#i-mail"/></svg></span>
+      <span class="row-main">参会邮箱</span>
+      <span class="row-val mono">chen.yu@example.com</span>
+    </div>
+    <a class="ios-row has-icon" href="login.html">
+      <span class="row-ico amber"><svg class="ico"><use href="#i-shield"/></svg></span>
+      <span class="row-main">修改账号安全凭证</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+  </div>
+
+  <p class="group-label">参会偏好与协助</p>
+  <div class="ios-group">
+    <div class="ios-row has-icon">
+      <span class="row-ico green"><svg class="ico"><use href="#i-bell"/></svg></span>
+      <div class="row-main">开场前 15 分钟提醒<span class="row-sub">仅提醒已收藏的演讲与工作坊</span></div>
+      <span class="ios-switch is-on" role="switch" aria-checked="true" aria-label="开场提醒已开启"><i></i></span>
+    </div>
+    <div class="ios-row has-icon">
+      <span class="row-ico"><svg class="ico"><use href="#i-cal"/></svg></span>
+      <span class="row-main">自动同步系统日历</span>
+      <span class="ios-switch" role="switch" aria-checked="false" aria-label="同步日历未开启"><i></i></span>
+    </div>
+    <a class="ios-row has-icon" href="about.html">
+      <span class="row-ico teal"><svg class="ico"><use href="#i-help"/></svg></span>
+      <span class="row-main">会务支持与常见问题</span>
+      <svg class="ico chev"><use href="#i-right"/></svg>
+    </a>
+  </div>
+
+  <p class="group-label">账号操作</p>
+  <div class="ios-group">
+    <a class="ios-row" href="login.html">
+      <span class="row-main danger">退出当前参会账号</span>
+    </a>
+  </div>
+</main>
+</body>
+</html>
