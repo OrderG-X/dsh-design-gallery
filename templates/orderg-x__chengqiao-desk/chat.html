@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop mac">
+<title>实时会话 · 澄桥客服台</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.chat-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 278px minmax(0, 1fr) 268px;
+  overflow: hidden;
+}
+.clist {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.clist-top {
+  padding: 12px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.citems { flex: 1; overflow: hidden; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.ci {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+}
+.ci:hover { background: var(--surface-2); }
+.ci.on { background: var(--primary-soft); box-shadow: inset 3px 0 0 var(--primary); }
+.ci-meta { flex: 1; min-width: 0; }
+.ci-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ci-top b { font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ci-top span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.ci-msg { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.ubadge {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cmain {
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.cmain-head {
+  height: 56px;
+  padding: 0 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+.cmain-head b { display: block; font-size: var(--fs-md); font-weight: 700; line-height: 1.25; }
+.cmain-head span { display: block; font-size: 11px; color: var(--mint); }
+
+.stream {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bwrap { display: flex; gap: 10px; max-width: 82%; align-items: flex-start; }
+.bwrap.me { margin-left: auto; flex-direction: row-reverse; }
+.bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--text);
+}
+.bwrap.me .bubble {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: #FFFFFF;
+}
+.bmeta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.bwrap.me .bmeta { text-align: right; }
+
+.note-box {
+  align-self: center;
+  width: 92%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--amber-soft);
+  border: 1px solid #F1D39C;
+  font-size: var(--fs-xs);
+  color: #6B3A0B;
+  line-height: 1.55;
+}
+.note-box b { color: #522A05; }
+
+.composer {
+  flex: none;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 12px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.quick-row { display: flex; gap: 6px; overflow: hidden; }
+.qpill {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cinput {
+  flex: 1;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.cside {
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+}
+.cprof { text-align: center; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+.cprof .av { width: 48px; height: 48px; font-size: 15px; margin: 0 auto 8px; }
+.cprof b { display: block; font-size: var(--fs-md); font-weight: 700; }
+.cprof span { display: block; font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+.csec h3 { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+.ckv { display: flex; justify-content: space-between; font-size: var(--fs-xs); padding: 5px 0; border-bottom: 1px solid var(--line-soft); }
+.ckv:last-child { border-bottom: 0; }
+.ckv span { color: var(--muted); }
+.ckv b { font-weight: 600; color: var(--text); }
+.hist-item {
+  padding: 9px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  margin-bottom: 8px;
+}
+.hist-item b { display: block; font-size: var(--fs-xs); font-weight: 600; }
+.hist-item span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="主导航">
+    <a class="rail-logo" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></a>
+    <nav class="rail-nav">
+      <a class="rail-a" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inbox"></use></svg>收件箱<span class="rail-badge">9</span></a>
+      <a class="rail-a on" href="chat.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chat"></use></svg>聊天<span class="rail-badge">4</span></a>
+      <a class="rail-a" href="tickets.html"><svg class="i" aria-hidden="true"><use href="icons.svg#ticket"></use></svg>工单</a>
+      <a class="rail-a" href="settings.html"><svg class="i" aria-hidden="true"><use href="icons.svg#gear"></use></svg>设置</a>
+    </nav>
+    <div class="rail-foot">
+      <span class="av sm solid">沈念</span>
+      <span class="status-pill"><i></i>在线</span>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <h1>实时访客会话</h1>
+      <span class="sub">当前接听 4 路对话 · 平均首次响应 38 秒</span>
+      <span class="spacer"></span>
+      <a class="btn" href="inbox.html">返回收件箱</a>
+      <a class="btn primary" href="tickets.html">转为跟踪工单</a>
+    </header>
+
+    <div class="chat-grid">
+      <aside class="clist" aria-label="会话列表">
+        <div class="clist-top">
+          <div class="search" style="width:100%;"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>搜索在线访客或公司…</div>
+        </div>
+        <div class="citems">
+          <a class="ci on" href="chat.html">
+            <span class="av coral">林语</span>
+            <div class="ci-meta">
+              <div class="ci-top"><b>林语堂 · 栖云设计</b><span>10:44</span></div>
+              <div class="ci-msg">导出高清 PDF 时一直提示字体缺失…</div>
+            </div>
+            <span class="ubadge">2</span>
+          </a>
+          <a class="ci" href="chat.html">
+            <span class="av sky">许清</span>
+            <div class="ci-meta">
+              <div class="ci-top"><b>许清欢 · 禾木文创</b><span>10:29</span></div>
+              <div class="ci-msg">新增 15 个席位怎么按部门分权限？</div>
+            </div>
+            <span class="ubadge">1</span>
+          </a>
+          <a class="ci" href="chat.html">
+            <span class="av mint">陈若</span>
+            <div class="ci-meta">
+              <div class="ci-top"><b>陈若微 · 晴昼茶室</b><span>09:54</span></div>
+              <div class="ci-msg">收到，我先按步骤刷新一下推送通道</div>
+            </div>
+          </a>
+          <a class="ci" href="chat.html">
+            <span class="av amber">陆鸣</span>
+            <div class="ci-meta">
+              <div class="ci-top"><b>陆鸣谦 · 东岸律所</b><span>09:42</span></div>
+              <div class="ci-msg">本地离线草稿默认保留 30 天对吧？</div>
+            </div>
+          </a>
+          <a class="ci" href="chat.html">
+            <span class="av">韩景</span>
+            <div class="ci-meta">
+              <div class="ci-top"><b>韩景明 · 北辰建筑</b><span>09:18</span></div>
+              <div class="ci-msg">电子发票已经收到，感谢协助！</div>
+            </div>
+          </a>
+          <a class="ci" href="chat.html">
+            <span class="av sky">宋知</span>
+            <div class="ci-meta">
+              <div class="ci-top"><b>宋知行 · 轻舟工坊</b><span>昨天</span></div>
+              <div class="ci-msg">好的，下周一升级前再联系你们</div>
+            </div>
+          </a>
+        </div>
+      </aside>
+
+      <section class="cmain" aria-label="对话流">
+        <div class="cmain-head">
+          <span class="av coral">林语</span>
+          <div>
+            <b>林语堂 · 栖云空间设计</b>
+            <span>● 网页端在线 · 企业专业版客户 · 等待 1 分钟</span>
+          </div>
+          <span class="spacer"></span>
+          <a class="btn" href="#">转派技术支持</a>
+          <a class="btn" href="tickets.html">关联工单 CQ-2084</a>
+        </div>
+
+        <div class="stream">
+          <div class="bwrap">
+            <span class="av sm coral">林语</span>
+            <div>
+              <div class="bubble">你好，我们团队今早升级到桌面端 2.4 版后，导出高清 PDF 提案时一直提示“部分中文字体嵌入失败”，之前 2.3 版一直正常。</div>
+              <div class="bmeta">林语堂 · 10:41</div>
+            </div>
+          </div>
+
+          <div class="bwrap me">
+            <span class="av sm solid">沈念</span>
+            <div>
+              <div class="bubble">林先生您好！请问导出时您选的是“保留矢量文字”还是“转为轮廓”？方便告诉我报错里的具体字体名吗？</div>
+              <div class="bmeta">沈念 · 10:42 · 已读</div>
+            </div>
+          </div>
+
+          <div class="bwrap">
+            <span class="av sm coral">林语</span>
+            <div>
+              <div class="bubble">选的是保留可编辑矢量文字，弹窗提示的是思源宋体子集化失败。我们下午两点要给客户发定稿，挺急的，有没有临时替代办法？</div>
+              <div class="bmeta">林语堂 · 10:44</div>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <b>内部协作备注（仅团队可见 · 技术支持叶明川 10:45）：</b>已定位到 2.4.0 在 macOS 15 下对 OTF 子集缓存的兼容问题，热修包 2.4.1 一小时后发布；临时方案可请客户勾选「转为矢量曲线导出」，排版清晰度完全一致。
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="quick-row">
+            <span class="qpill">快捷短语：矢量曲线导出步骤</span>
+            <span class="qpill">发送 2.4.1 热修通知</span>
+            <span class="qpill">邀请满意度评价</span>
+          </div>
+          <div class="input-row">
+            <div class="cinput">回复 林语堂：可先在导出弹窗勾选「转为矢量曲线」即可正常出稿…</div>
+            <a class="btn" href="#"><svg class="i" style="width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#clip"></use></svg></a>
+            <a class="btn primary" href="tickets.html"><svg class="i" style="width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#send"></use></svg>发送</a>
+          </div>
+        </div>
+      </section>
+
+      <aside class="cside" aria-label="访客档案">
+        <div class="cprof">
+          <span class="av coral">林语</span>
+          <b>林语堂</b>
+          <span>栖云空间设计 · 主理人</span>
+          <div style="margin-top:8px;"><span class="pill plum">企业专业版 · 32 席</span></div>
+        </div>
+
+        <div class="csec">
+          <h3>客户基本资料</h3>
+          <div class="ckv"><span>联系邮箱</span><b>yutang@example.com</b></div>
+          <div class="ckv"><span>客户端版本</span><b style="font-family:var(--mono);">macOS 2.4.0</b></div>
+          <div class="ckv"><span>专属客户经理</span><b>许嘉禾</b></div>
+          <div class="ckv"><span>SLA 级别</span><b style="color:var(--primary);">15 分钟优先响应</b></div>
+        </div>
+
+        <div class="csec">
+          <h3>历史服务记录</h3>
+          <div class="hist-item">
+            <b>CQ-2084 · PDF 导出字体异常</b>
+            <span>处理中 · 关联热修包 2.4.1</span>
+          </div>
+          <div class="hist-item">
+            <b>CQ-1932 · 增购 10 个团队席位</b>
+            <span>已解决 · 2026-11-12 · 满意 5★</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</body>
+</html>

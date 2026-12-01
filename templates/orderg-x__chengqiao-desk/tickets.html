@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop mac">
+<title>工单池 · 澄桥客服台</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.tk-body {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  flex: none;
+}
+.kbox {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kbox span { display: block; font-size: var(--fs-xs); color: var(--muted); }
+.kbox b { display: block; font-size: 21px; font-weight: 700; margin-top: 2px; line-height: 1.15; }
+
+.gcard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ghead {
+  height: 42px;
+  padding: 0 16px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ghead h2 { font-size: var(--fs-md); font-weight: 700; }
+
+.tkrow {
+  display: grid;
+  grid-template-columns: 28px 86px minmax(0, 1.8fr) 136px 110px 104px 76px 76px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-xs);
+}
+.tkrow.th {
+  height: 34px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface);
+}
+.tkrow.tr { height: 48px; }
+.tkrow.tr:last-child { border-bottom: 0; }
+.tkrow.tr:hover { background: var(--surface-2); }
+.chk { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid #C5BCD4; display: inline-block; }
+.tk-id { font: 600 12px/1 var(--mono); color: var(--plum); }
+.tk-subj { font-size: var(--fs-sm); font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tk-agent { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.sla-cnt { font: 600 11px/1 var(--mono); color: var(--mint); white-space: nowrap; }
+.sla-cnt.hot { color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="主导航">
+    <a class="rail-logo" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></a>
+    <nav class="rail-nav">
+      <a class="rail-a" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inbox"></use></svg>收件箱<span class="rail-badge">9</span></a>
+      <a class="rail-a" href="chat.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chat"></use></svg>聊天<span class="rail-badge">4</span></a>
+      <a class="rail-a on" href="tickets.html"><svg class="i" aria-hidden="true"><use href="icons.svg#ticket"></use></svg>工单</a>
+      <a class="rail-a" href="settings.html"><svg class="i" aria-hidden="true"><use href="icons.svg#gear"></use></svg>设置</a>
+    </nav>
+    <div class="rail-foot">
+      <span class="av sm solid">沈念</span>
+      <span class="status-pill"><i></i>在线</span>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <h1>工单处理池</h1>
+      <span class="sub">按 SLA 紧迫程度分组 · 与研发缺陷库双向联动</span>
+      <span class="spacer"></span>
+      <div class="search"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>按工单号、客户或坐席筛选…</div>
+      <a class="btn primary" href="chat.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg>新建工单</a>
+    </header>
+
+    <main class="tk-body">
+      <section class="kpi-strip" aria-label="工单概览">
+        <div class="kbox">
+          <div><span>当前待解决工单</span><b>18 件</b></div>
+          <span class="pill coral">3 件紧急</span>
+        </div>
+        <div class="kbox">
+          <div><span>平均首次响应</span><b>3m 42s</b></div>
+          <span class="pill mint">快于目标</span>
+        </div>
+        <div class="kbox">
+          <div><span>本月 SLA 达标率</span><b>98.4%</b></div>
+          <span class="pill plum">目标 ≥ 96%</span>
+        </div>
+        <div class="kbox">
+          <div><span>今日已闭环关闭</span><b>41 件</b></div>
+          <span class="pill sky">好评 99%</span>
+        </div>
+      </section>
+
+      <section class="gcard" aria-label="紧急与高优处理队列">
+        <div class="ghead">
+          <h2>紧急处理队列</h2>
+          <span class="pill coral">3 件需在 1 小时内处理</span>
+          <span class="spacer"></span>
+          <a class="btn" style="height:26px;" href="chat.html">进入会话协作</a>
+        </div>
+        <div class="tkrow th">
+          <span></span><span>工单号</span><span>问题主题</span><span>提交客户</span><span>处理坐席</span><span>SLA 倒计时</span><span>优先级</span><span style="text-align:right;">操作</span>
+        </div>
+        <a class="tkrow tr" href="chat.html">
+          <span class="chk"></span>
+          <span class="tk-id">CQ-2084</span>
+          <span class="tk-subj">macOS 2.4.0 导出高清 PDF 提示字体嵌入失败</span>
+          <span>栖云空间设计</span>
+          <span class="tk-agent"><span class="av sm solid">沈念</span>沈念</span>
+          <span class="sla-cnt hot">余 08 分钟</span>
+          <span class="pill coral">紧急</span>
+          <span style="text-align:right;color:var(--plum);font-weight:600;">处理 ›</span>
+        </a>
+        <a class="tkrow tr" href="inbox.html">
+          <span class="chk"></span>
+          <span class="tk-id">CQ-2083</span>
+          <span class="tk-subj">11 月年度账单电子专票税号更正与重开申请</span>
+          <span>蓝港贸易</span>
+          <span class="tk-agent"><span class="av sm sky">程安</span>程安</span>
+          <span class="sla-cnt hot">余 12 分钟</span>
+          <span class="pill coral">紧急</span>
+          <span style="text-align:right;color:var(--plum);font-weight:600;">处理 ›</span>
+        </a>
+        <a class="tkrow tr" href="chat.html">
+          <span class="chk"></span>
+          <span class="tk-id">CQ-2081</span>
+          <span class="tk-subj">企业版增购 15 席位后部门审批角色隔离配置</span>
+          <span>禾木文创</span>
+          <span class="tk-agent"><span class="av sm mint">林溪</span>林溪</span>
+          <span class="sla-cnt hot">余 24 分钟</span>
+          <span class="pill amber">高优</span>
+          <span style="text-align:right;color:var(--plum);font-weight:600;">处理 ›</span>
+        </a>
+      </section>
+
+      <section class="gcard" style="flex:1;" aria-label="常规跟进工单队列">
+        <div class="ghead">
+          <h2>常规跟进队列</h2>
+          <span class="pill plum">共 15 件 · 显示前 5 件</span>
+          <span class="spacer"></span>
+          <a class="btn" style="height:26px;" href="settings.html">调整分配规则</a>
+        </div>
+        <div class="tkrow th">
+          <span></span><span>工单号</span><span>问题主题</span><span>提交客户</span><span>处理坐席</span><span>SLA 倒计时</span><span>优先级</span><span style="text-align:right;">操作</span>
+        </div>
+        <a class="tkrow tr" href="inbox.html">
+          <span class="chk"></span>
+          <span class="tk-id">CQ-2079</span>
+          <span class="tk-subj">私有化部署节点定时备份脚本权限目录核对</span>
+          <span>远山建材</span>
+          <span class="tk-agent"><span class="av sm amber">陆远</span>陆远</span>
+          <span class="sla-cnt">余 46 分钟</span>
+          <span class="pill amber">高优</span>
+          <span style="text-align:right;color:var(--plum);font-weight:600;">查看 ›</span>
+        </a>
+        <a class="tkrow tr" href="chat.html">
+          <span class="chk"></span>
+          <span class="tk-id">CQ-2076</span>
+          <span class="tk-subj">门店预约高峰期消息推送偶发延迟两分钟排查</span>
+          <span>晴昼茶室</span>
+          <span class="tk-agent"><span class="av sm solid">沈念</span>沈念</span>
+          <span class="sla-cnt">余 1 小时</span>
+          <span class="pill sky">常规</span>
+          <span style="text-align:right;color:var(--plum);font-weight:600;">查看 ›</span>
+        </a>
+        <a class="tkrow tr" href="inbox.html">
+          <span class="chk"></span>
+          <span class="tk-id">CQ-2074</span>
+          <span class="tk-subj">历史项目归档包导入新工作区后附件索引重建</span>
+          <span>辰光测绘</span>
+          <span class="tk-agent"><span class="av sm sky">程安</span>程安</span>
+          <span class="sla-cnt">余 2 小时</span>
+          <span class="pill sky">常规</span>
+          <span style="text-align:right;color:var(--plum);font-weight:600;">查看 ›</span>
+        </a>
+        <a class="tkrow tr" href="inbox.html">
+          <span class="chk"></span>
+          <span class="tk-id">CQ-2071</span>
+          <span class="tk-subj">新增每周五定时汇总周报并邮件发送给团队负责人</span>
+          <span>南风咨询</span>
+          <span class="tk-agent"><span class="av sm mint">林溪</span>林溪</span>
+          <span class="sla-cnt">余 3 小时</span>
+          <span class="pill mint">建议</span>
+          <span style="text-align:right;color:var(--plum);font-weight:600;">查看 ›</span>
+        </a>
+        <a class="tkrow tr" href="inbox.html">
+          <span class="chk"></span>
+          <span class="tk-id">CQ-2068</span>
+          <span class="tk-subj">离线草稿多端同步冲突保留策略与清理周期确认</span>
+          <span>东岸律所</span>
+          <span class="tk-agent"><span class="av sm amber">陆远</span>陆远</span>
+          <span class="sla-cnt">余 4 小时</span>
+          <span class="pill mint">咨询</span>
+          <span style="text-align:right;color:var(--plum);font-weight:600;">查看 ›</span>
+        </a>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

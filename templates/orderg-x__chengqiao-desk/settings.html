@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop mac">
+<title>客服设置 · 澄桥客服台</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.set-wrap {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px;
+  display: flex;
+}
+.set-card {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  overflow: hidden;
+}
+.snav {
+  background: var(--surface-2);
+  border-right: 1px solid var(--line);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.snav h3 { font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 10px 6px; letter-spacing: 0.05em; }
+.snav-list { display: flex; flex-direction: column; gap: 3px; }
+.snav-list a {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.snav-list a:hover { background: var(--hover); }
+.snav-list a.on { background: var(--primary-soft); color: var(--primary-ink); font-weight: 600; }
+
+.sbody {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.sform {
+  flex: 1;
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+}
+.sh h2 { font-size: 16px; font-weight: 700; }
+.sh p { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+
+.sla-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.sla-tier {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sla-tier-top { display: flex; align-items: center; justify-content: space-between; }
+.sla-tier b { font: 700 18px/1.1 var(--mono); color: var(--text); }
+.sla-tier span { font-size: 11px; color: var(--muted); }
+
+.fgrid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fld label { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+.fbox {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+
+.sw-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.sw-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sw-row b { display: block; font-size: var(--fs-sm); font-weight: 600; }
+.sw-row span { display: block; font-size: var(--fs-xs); color: var(--muted); }
+.sw {
+  width: 38px;
+  height: 22px;
+  border-radius: 99px;
+  background: #D5CEE0;
+  position: relative;
+  flex: none;
+}
+.sw::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.sw.on { background: var(--primary); }
+.sw.on::after { left: 19px; }
+
+.sfoot {
+  height: 54px;
+  padding: 0 28px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex: none;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="主导航">
+    <a class="rail-logo" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></a>
+    <nav class="rail-nav">
+      <a class="rail-a" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inbox"></use></svg>收件箱<span class="rail-badge">9</span></a>
+      <a class="rail-a" href="chat.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chat"></use></svg>聊天<span class="rail-badge">4</span></a>
+      <a class="rail-a" href="tickets.html"><svg class="i" aria-hidden="true"><use href="icons.svg#ticket"></use></svg>工单</a>
+      <a class="rail-a on" href="settings.html"><svg class="i" aria-hidden="true"><use href="icons.svg#gear"></use></svg>设置</a>
+    </nav>
+    <div class="rail-foot">
+      <span class="av sm solid">沈念</span>
+      <span class="status-pill"><i></i>在线</span>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <h1>客服中心设置</h1>
+      <span class="sub">统一管理服务时间、SLA 响应标准与会话自动路由策略</span>
+      <span class="spacer"></span>
+      <a class="btn" href="inbox.html">返回收件箱</a>
+    </header>
+
+    <main class="set-wrap">
+      <section class="set-card">
+        <nav class="snav" aria-label="设置菜单">
+          <div>
+            <h3>服务策略</h3>
+            <div class="snav-list">
+              <a class="on" href="settings.html">SLA 与自动分配</a>
+              <a href="#">工作时段与节假日</a>
+              <a href="#">快捷回复短语库</a>
+              <a href="#">满意度评价模板</a>
+            </div>
+          </div>
+          <div>
+            <h3>渠道与团队</h3>
+            <div class="snav-list">
+              <a href="inbox.html">支持邮箱接入</a>
+              <a href="chat.html">网页挂件样式</a>
+              <a href="tickets.html">坐席组与权限</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="sbody">
+          <div class="sform">
+            <div class="sh">
+              <h2>分级 SLA 首次响应时限</h2>
+              <p>超时前 10 分钟将在收件箱与工单池高亮预警，并同步提醒值班组长</p>
+            </div>
+
+            <div class="sla-grid">
+              <div class="sla-tier">
+                <div class="sla-tier-top"><span class="pill coral">紧急故障</span><span>企业版优先</span></div>
+                <b>15 分钟</b>
+                <span>目标闭环时长：4 小时内</span>
+              </div>
+              <div class="sla-tier">
+                <div class="sla-tier-top"><span class="pill amber">高优账务</span><span>常规工作时间</span></div>
+                <b>30 分钟</b>
+                <span>目标闭环时长：1 个工作日</span>
+              </div>
+              <div class="sla-tier">
+                <div class="sla-tier-top"><span class="pill sky">常规咨询</span><span>全渠道适用</span></div>
+                <b>2 小时</b>
+                <span>目标闭环时长：2 个工作日</span>
+              </div>
+            </div>
+
+            <div class="fgrid2">
+              <div class="fld">
+                <label>新进会话分配模式</label>
+                <div class="fbox">按在线坐席当前负荷轮询（单人上限 6 路）</div>
+              </div>
+              <div class="fld">
+                <label>统一对外支持邮箱</label>
+                <div class="fbox" style="font-family:var(--mono);">support@example.com</div>
+              </div>
+              <div class="fld">
+                <label>常规人工服务时段</label>
+                <div class="fbox">周一至周六 09:00 – 21:00（北京时间）</div>
+              </div>
+              <div class="fld">
+                <label>非工作时间留言归档策略</label>
+                <div class="fbox">自动生成待办工单并回复预计接听时间</div>
+              </div>
+            </div>
+
+            <div class="sw-group">
+              <div class="sw-row">
+                <div>
+                  <b>熟悉客户优先路由给历史接待坐席</b>
+                  <span>同一客户 7 天内再次咨询时，优先分配给上一位服务过的坐席以减少重复沟通</span>
+                </div>
+                <span class="sw on"></span>
+              </div>
+              <div class="sw-row">
+                <div>
+                  <b>超期未认领自动升级至值班组长</b>
+                  <span>未分配队列停留超过 8 分钟的紧急会话，自动推送弹窗提醒组长介入</span>
+                </div>
+                <span class="sw on"></span>
+              </div>
+              <div class="sw-row">
+                <div>
+                  <b>会话关闭后自动发送五分制满意度问卷</b>
+                  <span>仅对持续超过 3 轮对话的人工会话触发，每日对同一访客最多发送一次</span>
+                </div>
+                <span class="sw"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sfoot">
+            <a class="btn" href="inbox.html">恢复默认配置</a>
+            <a class="btn primary" href="tickets.html">保存策略设置</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
