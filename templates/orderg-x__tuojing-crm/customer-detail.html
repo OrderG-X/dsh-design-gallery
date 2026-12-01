@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop windows">
+<title>客户详情 · 拓径 CRM</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.hero {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: none;
+}
+.hero-top { display: flex; align-items: center; gap: 14px; }
+.co-big {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1E3A8A, #2563EB);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.hero-meta h1 { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.hero-meta p { font-size: var(--fs-xs); color: var(--muted); margin-top: 3px; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.step {
+  height: 30px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.step.done { background: var(--teal-soft); border-color: rgba(13, 148, 136, 0.25); color: #0F766E; font-weight: 600; }
+.step.cur { background: var(--primary); border-color: var(--primary); color: #FFFFFF; font-weight: 600; }
+
+.grid2 {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) 360px;
+  gap: 14px;
+}
+.tl-wrap { display: flex; flex-direction: column; overflow: hidden; }
+.tl-list { padding: 14px 18px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.tl-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+}
+.tl-pin { display: flex; flex-direction: column; align-items: center; }
+.tl-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.tl-dot.teal { background: var(--teal-soft); color: var(--teal); }
+.tl-dot.amber { background: var(--amber-soft); color: var(--amber); }
+.tl-line { width: 1.5px; flex: 1; background: var(--line); margin-top: 4px; }
+.tl-box {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+}
+.tl-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.tl-h b { font-size: var(--fs-sm); font-weight: 600; }
+.tl-h span { font-size: 11px; color: var(--muted); }
+.tl-box p { font-size: var(--fs-xs); color: var(--text-2); line-height: 1.6; }
+
+.right-stack { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.kv-body { padding: 12px 16px; display: flex; flex-direction: column; gap: 9px; }
+.kv { display: flex; justify-content: space-between; font-size: var(--fs-xs); border-bottom: 1px solid var(--line-soft); padding-bottom: 7px; }
+.kv:last-child { border-bottom: 0; padding-bottom: 0; }
+.kv span { color: var(--muted); }
+.kv b { font-weight: 600; color: var(--text); }
+
+.contact-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+.contact-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.contact-row b { display: block; font-size: var(--fs-xs); font-weight: 600; }
+.contact-row span { display: block; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="系统导航">
+    <a class="brand" href="dashboard.html">
+      <span class="brand-mark"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
+      拓径 CRM
+    </a>
+
+    <div class="side-sec">销售主线</div>
+    <nav class="nav">
+      <a href="dashboard.html"><svg class="i" aria-hidden="true"><use href="icons.svg#dash"></use></svg>销售仪表盘</a>
+      <a href="customers.html"><svg class="i" aria-hidden="true"><use href="icons.svg#users"></use></svg>客户列表<span class="cnt">148</span></a>
+      <a class="on" href="customer-detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#brief"></use></svg>重点商机<span class="cnt">24</span></a>
+      <a href="invoice.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inv"></use></svg>发票与对账<span class="cnt">9</span></a>
+    </nav>
+
+    <div class="side-sec">团队配置</div>
+    <nav class="nav">
+      <a href="settings.html"><svg class="i" aria-hidden="true"><use href="icons.svg#gear"></use></svg>系统设置</a>
+    </nav>
+
+    <div class="side-foot">
+      <span class="av sm navy">韩明</span>
+      <div>
+        <b>韩明轩</b>
+        <span>华东销售总监</span>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="crumb"><a href="customers.html">客户列表</a><span>/</span><b>海岳精密制造有限公司</b></div>
+    <div class="search"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>搜索该客户历史记录…</div>
+    <span class="tb-badge"><i></i>A 级重点客户</span>
+  </header>
+
+  <main class="main">
+    <section class="card hero">
+      <div class="hero-top">
+        <span class="co-big">海岳</span>
+        <div class="hero-meta">
+          <h1>海岳精密制造有限公司 <span class="pill blue">方案报价</span></h1>
+          <p>高端精密零部件制造 · 苏州工业园区 · 预计年合同额 ¥248,000 · 负责人：林致远</p>
+        </div>
+        <span class="spacer"></span>
+        <a class="btn" href="invoice.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inv"></use></svg>查看关联发票</a>
+        <a class="btn primary" href="customers.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg>记录跟进</a>
+      </div>
+
+      <div class="steps" aria-label="商机阶段">
+        <div class="step done">1. 初步建联</div>
+        <div class="step done">2. 需求调研</div>
+        <div class="step cur">3. 方案报价</div>
+        <div class="step">4. 法务审阅</div>
+        <div class="step">5. 签约回款</div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card tl-wrap">
+        <div class="card-h">
+          <h2>商机跟进时间线</h2>
+          <span style="font-size:11px;color:var(--muted);">共 12 条活动 · 最近更新于今日 09:40</span>
+        </div>
+        <div class="tl-list">
+          <div class="tl-item">
+            <div class="tl-pin"><span class="tl-dot"><svg class="i" style="width:12px;height:12px;" aria-hidden="true"><use href="icons.svg#inv"></use></svg></span><span class="tl-line"></span></div>
+            <div class="tl-box">
+              <div class="tl-h"><b>林致远 发送了第二版正式报价单</b><span>今天 09:40</span></div>
+              <p>包含 85 个销售与售后坐席年费、私有化部署实施费及两场现场培训，总价 ¥248,000（含 6% 增值税）。客户采购部已确认预算区间。</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-pin"><span class="tl-dot teal"><svg class="i" style="width:12px;height:12px;" aria-hidden="true"><use href="icons.svg#users"></use></svg></span><span class="tl-line"></span></div>
+            <div class="tl-box">
+              <div class="tl-h"><b>售前架构师完成 ERP 订单同步演示</b><span>11月28日 15:20</span></div>
+              <p>现场演示了出库单自动回写客户回款进度的完整链路，信息部负责人对接口响应耗时和审计日志表示满意。</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-pin"><span class="tl-dot amber"><svg class="i" style="width:12px;height:12px;" aria-hidden="true"><use href="icons.svg#phone"></use></svg></span><span class="tl-line"></span></div>
+            <div class="tl-box">
+              <div class="tl-h"><b>电话回访采购总监陈景深</b><span>11月24日 11:05</span></div>
+              <p>确认下月 10 日前走完内部立项审批，希望合同签约后两周内完成首批华东区 40 名业务员账号开通。</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-pin"><span class="tl-dot"><svg class="i" style="width:12px;height:12px;" aria-hidden="true"><use href="icons.svg#brief"></use></svg></span></div>
+            <div class="tl-box">
+              <div class="tl-h"><b>苏州园区现场需求调研纪要归档</b><span>11月18日 16:30</span></div>
+              <p>梳理出三项核心痛点：跨区域代理商撞单、大额发票回款追踪滞后，以及销售漏斗手工汇总耗时。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-stack">
+        <div class="card">
+          <div class="card-h">
+            <h2>商机与金额摘要</h2>
+            <span class="pill teal">胜率 75%</span>
+          </div>
+          <div class="kv-body">
+            <div class="kv"><span>预计签约金额</span><b style="color:var(--primary);font-family:var(--mono);">¥248,000.00</b></div>
+            <div class="kv"><span>预计结单日期</span><b>2026 年 12 月 12 日</b></div>
+            <div class="kv"><span>订阅版本</span><b>企业私有部署版（85 席）</b></div>
+            <div class="kv"><span>客户来源</span><b>行业展会主动预约</b></div>
+            <div class="kv"><span>关联发票状态</span><a style="color:var(--primary-hover);font-weight:600;display:inline-flex;align-items:center;height:24px;" href="invoice.html">INV-2026-1108 ›</a></div>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1;">
+          <div class="card-h">
+            <h2>关键联系人</h2>
+            <span style="font-size:11px;color:var(--muted);">3 位决策人</span>
+          </div>
+          <div class="kv-body">
+            <div class="contact-row">
+              <span class="av sm">陈景</span>
+              <div style="flex:1;min-width:0;">
+                <b>陈景深 · 采购总监</b>
+                <span>jingshen@example.com</span>
+              </div>
+              <span class="pill blue">决策人</span>
+            </div>
+            <div class="contact-row">
+              <span class="av sm teal">陆文</span>
+              <div style="flex:1;min-width:0;">
+                <b>陆文博 · 信息部负责人</b>
+                <span>wenbo.lu@example.com</span>
+              </div>
+              <span class="pill teal">技术评估</span>
+            </div>
+            <div class="contact-row">
+              <span class="av sm amber">唐语</span>
+              <div style="flex:1;min-width:0;">
+                <b>唐语桐 · 财务经理</b>
+                <span>yutong@example.com</span>
+              </div>
+              <span class="pill gray">结算对接</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
