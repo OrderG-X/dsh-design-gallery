@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>睡眠趋势 · 星眠</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .score-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 8px 0 10px;
+  }
+  .score-num { font-size: 32px; font-weight: 800; color: var(--violet); }
+  .score-num small { font-size: 14px; color: var(--muted); margin-left: 3px; }
+  .delta-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--sage-soft);
+    color: var(--sage);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .trend-svg { width: 100%; height: 128px; }
+
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 10px;
+  }
+  .donut-svg { width: 112px; height: 112px; flex: 0 0 112px; }
+  .donut-list { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+  .dl-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+  .dl-l { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--ink); }
+  .dl-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .dl-r { font-size: 12.5px; color: var(--muted); }
+
+  .well-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .well-box {
+    padding: 12px 8px;
+    border-radius: 16px;
+    background: var(--bg);
+    text-align: center;
+  }
+  .wb-v { font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+  .wb-k { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .wb-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.3 12 20 12 20z"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l5.5-5.5 4 4L20 9"/><path d="M15 9h5v5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="topbar">
+  <span class="top-title">趋势与身心习惯</span>
+  <a class="top-link" href="settings.html">目标 23:00</a>
+</header>
+
+<main class="page">
+  <div class="range-tabs">
+    <a class="rtab" href="overview.html">本周</a>
+    <a class="rtab violet-on" href="trends.html" aria-current="page">近 30 天</a>
+    <a class="rtab" href="#">近半年</a>
+    <a class="rtab" href="#">年度</a>
+  </div>
+
+  <section class="soft-card violet" style="margin-bottom:14px">
+    <div class="card-kicker"><span>综合睡眠评分走势</span><span class="tnum">11 月 2 日 – 12 月 1 日</span></div>
+    <div class="score-head">
+      <div class="score-num tnum">86<small>平均分</small></div>
+      <span class="delta-pill">较上月 +4.2 分</span>
+    </div>
+    <svg class="trend-svg" viewBox="0 0 326 128" aria-hidden="true">
+      <defs>
+        <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5846C4" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="#5846C4" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <line x1="12" y1="26" x2="314" y2="26" stroke="#EAE4F5" stroke-dasharray="4 4"/>
+      <line x1="12" y1="68" x2="314" y2="68" stroke="#EAE4F5" stroke-dasharray="4 4"/>
+      <path d="M18 76 C54 62, 76 80, 108 58 C142 36, 174 52, 210 42 C244 32, 276 28, 308 22 L308 106 L18 106 Z" fill="url(#area)"/>
+      <path d="M18 76 C54 62, 76 80, 108 58 C142 36, 174 52, 210 42 C244 32, 276 28, 308 22" fill="none" stroke="#5846C4" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="308" cy="22" r="5" fill="#5846C4" stroke="#FFFFFF" stroke-width="2.5"/>
+      <g font-size="10.5" fill="#656078">
+        <text x="16" y="122">第 1 周</text>
+        <text x="108" y="122">第 2 周</text>
+        <text x="202" y="122">第 3 周</text>
+        <text x="282" y="122">本周</text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="soft-card amber" style="margin-bottom:14px">
+    <div class="card-kicker"><span>近 30 天睡眠结构占比</span><span class="tnum">规律度 91%</span></div>
+    <div class="donut-wrap">
+      <svg class="donut-svg" viewBox="0 0 112 112" aria-hidden="true">
+        <circle cx="56" cy="56" r="40" fill="none" stroke="#EFEAE0" stroke-width="14"/>
+        <circle cx="56" cy="56" r="40" fill="none" stroke="#5846C4" stroke-width="14" stroke-dasharray="60 192" transform="rotate(-90 56 56)"/>
+        <circle cx="56" cy="56" r="40" fill="none" stroke="#A68DF0" stroke-width="14" stroke-dasharray="123 129" stroke-dashoffset="-60" transform="rotate(-90 56 56)"/>
+        <circle cx="56" cy="56" r="40" fill="none" stroke="#F0A546" stroke-width="14" stroke-dasharray="55 197" stroke-dashoffset="-183" transform="rotate(-90 56 56)"/>
+        <text x="56" y="53" text-anchor="middle" font-size="15" font-weight="800" fill="#1F1C2E">7.5h</text>
+        <text x="56" y="68" text-anchor="middle" font-size="10" fill="#656078">日均熟睡</text>
+      </svg>
+      <div class="donut-list">
+        <div class="dl-row"><span class="dl-l"><i class="dl-dot" style="background:#5846C4"></i>深睡</span><span class="dl-r tnum">24% · 达标</span></div>
+        <div class="dl-row"><span class="dl-l"><i class="dl-dot" style="background:#A68DF0"></i>浅睡</span><span class="dl-r tnum">49% · 稳定</span></div>
+        <div class="dl-row"><span class="dl-l"><i class="dl-dot" style="background:#F0A546"></i>眼动</span><span class="dl-r tnum">22% · 良好</span></div>
+        <div class="dl-row"><span class="dl-l"><i class="dl-dot" style="background:#E6DEC8"></i>清醒</span><span class="dl-r tnum">5% · 极少</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft-card sage">
+    <div class="card-kicker"><span>身心习惯与睡眠联动</span><a href="winddown.html">去打卡 ›</a></div>
+    <div class="well-grid">
+      <div class="well-box">
+        <span class="wb-badge" style="background:var(--violet-soft);color:var(--violet)">正念</span>
+        <div class="wb-v tnum">12m</div>
+        <div class="wb-k">睡前呼吸</div>
+      </div>
+      <div class="well-box">
+        <span class="wb-badge" style="background:var(--sage-soft);color:var(--sage)">活动</span>
+        <div class="wb-v tnum">7,840</div>
+        <div class="wb-k">日均步数</div>
+      </div>
+      <div class="well-box">
+        <span class="wb-badge" style="background:var(--amber-soft);color:var(--amber)">补水</span>
+        <div class="wb-v tnum">1.8L</div>
+        <div class="wb-k">晚间减量</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="overview.html"><svg class="ico"><use href="#i-moon"/></svg><span>总览</span></a>
+  <a class="tab" href="heartrate.html"><svg class="ico"><use href="#i-heart"/></svg><span>心率</span></a>
+  <a class="tab is-on" href="trends.html" aria-current="page"><svg class="ico"><use href="#i-trend"/></svg><span>趋势</span></a>
+  <a class="tab" href="settings.html"><svg class="ico"><use href="#i-gear"/></svg><span>设置</span></a>
+</nav>
+</body>
+</html>
