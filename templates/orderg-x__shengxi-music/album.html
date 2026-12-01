@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop mac">
+<title>专辑详情 · 声汐音乐</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.album-hero {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(34, 85, 110, 0.32), rgba(27, 24, 36, 0.92) 60%);
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+  flex: none;
+}
+.sleeve-wrap {
+  position: relative;
+  width: 196px;
+  height: 168px;
+  flex: none;
+}
+.vinyl-peek {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #E8A849 0 18px, #191720 19px 22px, #121018 23px 38px, #1E1B28 39px 40px, #121018 41px 58px, #1E1B28 59px 60px, #100E16 61px 100%);
+  border: 1px solid #353046;
+}
+.sleeve-img {
+  position: relative;
+  z-index: 1;
+  width: 168px;
+  height: 168px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+.sleeve-img img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+.album-info { flex: 1; min-width: 0; }
+.album-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--primary);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.album-info h1 {
+  font: 700 28px/1.2 var(--serif);
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.album-sub { font-size: var(--fs-sm); color: var(--text-2); margin-bottom: 8px; }
+.album-desc { font-size: var(--fs-xs); color: var(--muted); line-height: 1.6; max-width: 640px; margin-bottom: 14px; }
+.album-acts { display: flex; align-items: center; gap: 10px; }
+
+.track-table {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+.tr-head, .tr-row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1.8fr) minmax(0, 1fr) 110px 72px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+}
+.tr-head {
+  height: 36px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  flex: none;
+}
+.tr-row {
+  height: 46px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.tr-row:last-child { border-bottom: 0; }
+.tr-row:hover { background: var(--hover); }
+.tr-row.playing {
+  background: linear-gradient(90deg, rgba(232, 168, 73, 0.14), transparent 65%);
+  color: var(--text);
+}
+.tr-row.playing .tr-title { color: var(--primary); font-weight: 600; }
+.tr-no { font: 12px/1 var(--mono); color: var(--muted); }
+.eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.eq-bars i { width: 3px; background: var(--primary); border-radius: 1px; display: block; }
+.tr-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr-artist { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr-fmt { font: 11px/1 var(--mono); color: var(--muted); }
+.tr-dur { font: 12px/1 var(--mono); color: var(--muted); text-align: right; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="menubar">
+    <a class="brand-name" href="listen.html"><svg class="i" aria-hidden="true"><use href="icons.svg#wave"></use></svg>声汐音乐</a>
+    <a class="mitem" href="listen.html">文件</a>
+    <a class="mitem" href="album.html">播放控制</a>
+    <a class="mitem" href="queue.html">声学视图</a>
+    <a class="mitem" href="podcasts.html">订阅管理</a>
+    <div class="mb-search"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>搜索专辑内曲目或演奏者…</div>
+    <span class="mb-badge"><i></i>24-bit / 96kHz</span>
+  </header>
+
+  <aside class="side" aria-label="音乐导航">
+    <div class="side-sec">
+      <h3>发现探索</h3>
+      <nav class="nav">
+        <a href="listen.html"><svg class="i" aria-hidden="true"><use href="icons.svg#play-c"></use></svg>立刻收听</a>
+        <a href="album.html"><svg class="i" aria-hidden="true"><use href="icons.svg#grid"></use></svg>曲库浏览</a>
+        <a href="podcasts.html"><svg class="i" aria-hidden="true"><use href="icons.svg#radio"></use></svg>播客电台<span class="cnt">12</span></a>
+      </nav>
+    </div>
+
+    <div class="side-sec">
+      <h3>我的资料库</h3>
+      <nav class="nav">
+        <a href="queue.html"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>待播队列<span class="cnt">14</span></a>
+        <a href="album.html"><svg class="i" aria-hidden="true"><use href="icons.svg#note"></use></svg>全部单曲</a>
+        <a class="on" href="album.html"><svg class="i" aria-hidden="true"><use href="icons.svg#disc"></use></svg>无损专辑<span class="cnt">68</span></a>
+        <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#heart"></use></svg>我喜欢的</a>
+      </nav>
+    </div>
+
+    <div class="side-sec">
+      <h3>自建歌单</h3>
+      <nav class="nav">
+        <a href="queue.html"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>深夜书房器乐</a>
+        <a href="album.html"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>冬日雨声与钢琴</a>
+        <a href="album.html"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>黑胶模拟母带精选</a>
+        <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>晨间咖啡爵士</a>
+        <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>长途列车窗景</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="album-hero">
+      <div class="sleeve-wrap">
+        <div class="vinyl-peek"></div>
+        <div class="sleeve-img"><img src="assets/cover-tide.svg" alt="潮汐与灯塔 专辑封面"></div>
+      </div>
+
+      <div class="album-info">
+        <div class="album-kicker">母带无损专辑 · 屿声独立唱片</div>
+        <h1>潮汐与灯塔</h1>
+        <div class="album-sub">海风室内乐团 · 2026 年 10 月发行 · 8 首曲目 · 39 分 42 秒</div>
+        <p class="album-desc">录制于北岸旧灯塔旁的木结构仓库，以大提琴、原声钢琴与轻微海浪环境声交织，呈现潮汐起落间的克制诗意。</p>
+        <div class="album-acts">
+          <a class="btn primary" href="queue.html"><svg class="i" aria-hidden="true"><use href="icons.svg#play"></use></svg>播放专辑</a>
+          <a class="btn" href="queue.html"><svg class="i" aria-hidden="true"><use href="icons.svg#shuffle"></use></svg>随机播放</a>
+          <a class="btn" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#heart"></use></svg>已收藏</a>
+          <a class="btn" href="listen.html">返回发现</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="track-table" aria-label="专辑曲目">
+      <div class="tr-head">
+        <span>#</span>
+        <span>曲目标题</span>
+        <span>演奏声部</span>
+        <span>采样规格</span>
+        <span style="text-align:right;">时长</span>
+      </div>
+
+      <a class="tr-row" href="queue.html">
+        <span class="tr-no">01</span>
+        <span class="tr-title">序曲：清晨的退潮线</span>
+        <span class="tr-artist">钢琴、单簧管</span>
+        <span class="tr-fmt">FLAC 96kHz</span>
+        <span class="tr-dur">03:46</span>
+      </a>
+      <a class="tr-row" href="queue.html">
+        <span class="tr-no">02</span>
+        <span class="tr-title">防波堤的石阶与鸥鸣</span>
+        <span class="tr-artist">大提琴、原声吉他</span>
+        <span class="tr-fmt">FLAC 96kHz</span>
+        <span class="tr-dur">05:12</span>
+      </a>
+      <a class="tr-row playing" href="queue.html">
+        <span class="eq-bars"><i style="height:8px"></i><i style="height:14px"></i><i style="height:10px"></i></span>
+        <span class="tr-title">北岸雾灯（母带版）</span>
+        <span class="tr-artist">海风室内乐团 全编制</span>
+        <span class="tr-fmt" style="color:var(--primary);">FLAC 96kHz</span>
+        <span class="tr-dur" style="color:var(--primary);">04:54</span>
+      </a>
+      <a class="tr-row" href="queue.html">
+        <span class="tr-no">04</span>
+        <span class="tr-title">渡轮鸣笛后的沉默</span>
+        <span class="tr-artist">低音提琴、颤音琴</span>
+        <span class="tr-fmt">FLAC 96kHz</span>
+        <span class="tr-dur">04:28</span>
+      </a>
+      <a class="tr-row" href="queue.html">
+        <span class="tr-no">05</span>
+        <span class="tr-title">盐雾与旧船坞手记</span>
+        <span class="tr-artist">弦乐四重奏</span>
+        <span class="tr-fmt">FLAC 96kHz</span>
+        <span class="tr-dur">06:05</span>
+      </a>
+      <a class="tr-row" href="queue.html">
+        <span class="tr-no">06</span>
+        <span class="tr-title">灯塔守夜人的八点钟</span>
+        <span class="tr-artist">钢琴独奏</span>
+        <span class="tr-fmt">FLAC 96kHz</span>
+        <span class="tr-dur">04:18</span>
+      </a>
+      <a class="tr-row" href="queue.html">
+        <span class="tr-no">07</span>
+        <span class="tr-title">子夜涨潮（现场实录）</span>
+        <span class="tr-artist">海风室内乐团</span>
+        <span class="tr-fmt">FLAC 96kHz</span>
+        <span class="tr-dur">05:39</span>
+      </a>
+      <a class="tr-row" href="queue.html">
+        <span class="tr-no">08</span>
+        <span class="tr-title">终曲：白帆驶出港湾</span>
+        <span class="tr-artist">大提琴、长笛、钢琴</span>
+        <span class="tr-fmt">FLAC 96kHz</span>
+        <span class="tr-dur">05:20</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="player">
+    <a class="now-meta" href="queue.html">
+      <span class="now-thumb"><img src="assets/cover-tide.svg" alt="正在播放封面"></span>
+      <span class="now-txt">
+        <b>北岸雾灯（母带版）</b>
+        <span>海风室内乐团 · 潮汐与灯塔</span>
+      </span>
+    </a>
+
+    <div class="ctrl-col">
+      <div class="ctrl-btns">
+        <a class="ctrl-ib" href="#" title="随机播放"><svg class="i" aria-hidden="true"><use href="icons.svg#shuffle"></use></svg></a>
+        <a class="ctrl-ib" href="#" title="上一曲"><svg class="i" aria-hidden="true"><use href="icons.svg#prev"></use></svg></a>
+        <a class="ctrl-play" href="queue.html" title="暂停"><svg class="i" aria-hidden="true"><use href="icons.svg#pause"></use></svg></a>
+        <a class="ctrl-ib" href="queue.html" title="下一曲"><svg class="i" aria-hidden="true"><use href="icons.svg#next"></use></svg></a>
+        <a class="ctrl-ib" href="#" title="列表循环"><svg class="i" aria-hidden="true"><use href="icons.svg#repeat"></use></svg></a>
+      </div>
+      <div class="prog-row">
+        <span>02:18</span>
+        <div class="bar-track"><i></i></div>
+        <span>04:54</span>
+      </div>
+    </div>
+
+    <div class="vol-col">
+      <span class="hifi-pill">FLAC 96kHz</span>
+      <a class="ctrl-ib" href="queue.html" title="队列"><svg class="i" aria-hidden="true"><use href="icons.svg#queue"></use></svg></a>
+      <svg class="i" aria-hidden="true"><use href="icons.svg#vol"></use></svg>
+      <div class="vol-bar"><i></i></div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
