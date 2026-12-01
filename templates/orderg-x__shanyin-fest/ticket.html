@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<meta name="dsh-design" content="poster 1080x1350">
+<title>早鸟票与交通 · 山音回声季</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="poster.css">
+<style>
+  .top-bar {
+    padding-top: 38px;
+  }
+
+  .page-head {
+    padding-top: 18px;
+  }
+
+  .page-title {
+    font-size: 66px;
+  }
+
+  .tiers {
+    position: relative;
+    z-index: 2;
+    padding: 22px var(--safe) 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pass {
+    display: grid;
+    grid-template-columns: 1fr 248px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #23113E;
+    border: 1.5px solid rgba(196, 181, 253, 0.24);
+  }
+
+  .pass.featured {
+    background: linear-gradient(125deg, #3A1038 0%, #241042 100%);
+    border-color: var(--color-primary-bright);
+    box-shadow: 0 14px 36px rgba(225, 29, 72, 0.24);
+  }
+
+  .pass-main {
+    padding: 22px 30px;
+    border-right: 3px dashed rgba(245, 158, 11, 0.42);
+    position: relative;
+  }
+
+  .pass-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-accent);
+  }
+
+  .pass-badge {
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: #C81940;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .pass-main h2 {
+    margin-top: 6px;
+    font-size: 35px;
+    font-weight: 900;
+    color: #FFFFFF;
+  }
+
+  .pass-main p {
+    margin-top: 7px;
+    font-size: 20px;
+    color: #DFD5F2;
+  }
+
+  .pass-stub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 16px;
+    background: rgba(13, 5, 26, 0.4);
+  }
+
+  .pass.featured .pass-stub {
+    background: #B8153B;
+  }
+
+  .pass-price {
+    font-family: var(--font-mono);
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pass-price small {
+    font-size: 26px;
+    margin-right: 4px;
+  }
+
+  .pass-orig {
+    margin-top: 8px;
+    font-size: 19px;
+    color: #DFD5F2;
+    text-decoration: line-through;
+  }
+
+  .pass.featured .pass-orig {
+    color: #FFFFFF;
+  }
+
+  .pass-note {
+    margin-top: 8px;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .info-split {
+    position: relative;
+    z-index: 2;
+    margin: 22px var(--safe) 0;
+    display: grid;
+    grid-template-columns: 1fr 292px;
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  .transit-card {
+    background: rgba(33, 16, 59, 0.86);
+    border: 1.5px solid rgba(196, 181, 253, 0.22);
+    border-radius: 20px;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .transit-card h3 {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--color-accent);
+  }
+
+  .transit-row {
+    display: grid;
+    grid-template-columns: 94px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 20px;
+    line-height: 1.44;
+  }
+
+  .transit-row b {
+    color: var(--color-cyan);
+    font-weight: 800;
+  }
+
+  .transit-row span {
+    color: #EAE2FA;
+  }
+
+  .scan-card {
+    background: var(--color-accent);
+    color: var(--color-on-amber);
+    border-radius: 20px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .scan-box {
+    width: 158px;
+    height: 158px;
+    border: 3px dashed rgba(26, 11, 46, 0.56);
+    border-radius: 16px;
+    background: rgba(255, 248, 240, 0.62);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .scan-box b {
+    font-size: 24px;
+    font-weight: 900;
+  }
+
+  .scan-box span {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .scan-title {
+    margin-top: 10px;
+    font-size: 26px;
+    font-weight: 900;
+  }
+
+  .scan-note {
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2B1348;
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+  <div class="frame-border"></div>
+
+  <header class="top-bar">
+    <span class="top-tag"><span class="top-dot"></span>TICKETS · 票务与入场</span>
+    <span>早鸟截止 10 月 10 日 24:00</span>
+  </header>
+
+  <section class="page-head">
+    <div>
+      <p class="eyebrow">EARLY BIRD · LIMITED 2,000 PASSES</p>
+      <h1 class="page-title">通票<span>早鸟开售</span></h1>
+      <p class="page-sub">电子腕带实名核验入场，所有票种均含市集区与放映区权益</p>
+    </div>
+    <div class="badge-stamp">学生再减 ¥20</div>
+  </section>
+
+  <section class="tiers">
+    <article class="pass">
+      <div class="pass-main">
+        <p class="pass-kicker">PASS 01 · SINGLE DAY</p>
+        <h2>早鸟单日票（周六 / 周日任选）</h2>
+        <p>单日全时段双舞台演出 + 市集漫游 + 定制金属纪念徽章 1 枚</p>
+      </div>
+      <div class="pass-stub">
+        <p class="pass-price"><small>¥</small>168</p>
+        <p class="pass-orig">现场原价 ¥210</p>
+      </div>
+    </article>
+
+    <article class="pass featured">
+      <div class="pass-main">
+        <p class="pass-kicker">PASS 02 · WEEKEND ALL ACCESS <span class="pass-badge">最受欢迎</span></p>
+        <h2>两日全通早鸟票</h2>
+        <p>两日不限次进出 + 晚间草坪放映优先坐垫 + 限量帆布袋</p>
+      </div>
+      <div class="pass-stub">
+        <p class="pass-price"><small>¥</small>298</p>
+        <p class="pass-orig">现场原价 ¥380</p>
+      </div>
+    </article>
+
+    <article class="pass">
+      <div class="pass-main">
+        <p class="pass-kicker">PASS 03 · CAMPING BUNDLE</p>
+        <h2>湖畔露营双日联票（含帐篷位）</h2>
+        <p>两日通票 1 张 + 湖岸草坪标准营位 + 次日清晨手冲咖啡</p>
+      </div>
+      <div class="pass-stub">
+        <p class="pass-price"><small>¥</small>398</p>
+        <p class="pass-note">限量 180 席</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="info-split">
+    <div class="transit-card">
+      <h3>交通与入场须知</h3>
+      <div class="transit-row">
+        <b>地铁直达</b>
+        <span>4 号线「船厂路站」B 口出，沿翠湖绿道步行 6 分钟即达东门</span>
+      </div>
+      <div class="transit-row">
+        <b>散场接驳</b>
+        <span>每晚 21:30–23:00 东门每 10 分钟发车，直达市中心轨道枢纽</span>
+      </div>
+      <div class="transit-row">
+        <b>携带提示</b>
+        <span>夜间湖风微凉建议备外套；可带折叠椅与空水壶，禁带玻璃瓶</span>
+      </div>
+    </div>
+
+    <div class="scan-card">
+      <div class="scan-box">
+        <b>购票码占位</b>
+        <span>TICKET CODE</span>
+      </div>
+      <div>
+        <p class="scan-title">线上选座购票</p>
+        <p class="scan-note">开演前 48 小时可免费退换</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot-bar">
+    <span><strong>翠湖旧船厂草坪</strong> · 10.17 – 10.18</span>
+    <span>票务热线 138 0000 0000 · tickets@example.com</span>
+  </footer>
+</main>
+</body>
+</html>
