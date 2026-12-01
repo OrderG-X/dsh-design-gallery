@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop windows">
+<title>迭代燃尽 · 行序任务</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  flex: none;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.kpi span { display: block; font-size: var(--fs-xs); color: var(--muted); }
+.kpi b { display: block; font-size: 24px; font-weight: 700; margin-top: 4px; line-height: 1.15; }
+.kpi small { display: block; font-size: 11px; color: var(--primary); margin-top: 5px; }
+.kpi small.warn { color: var(--bug); }
+
+.mid-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) 390px;
+  gap: 14px;
+  flex: none;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ph { display: flex; align-items: center; justify-content: space-between; }
+.ph h2 { font-size: var(--fs-md); font-weight: 700; }
+.legend { display: flex; align-items: center; gap: 14px; font-size: 11px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 12px; height: 2.5px; display: inline-block; }
+
+.load-list { display: flex; flex-direction: column; gap: 11px; margin-top: 4px; }
+.lrow { display: grid; grid-template-columns: 78px minmax(0, 1fr) 68px; align-items: center; gap: 10px; font-size: var(--fs-xs); }
+.lwho { display: flex; align-items: center; gap: 7px; font-weight: 500; }
+.lbar { height: 8px; border-radius: 99px; background: var(--line-soft); overflow: hidden; }
+.lbar i { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
+.lbar i.over { background: var(--bug); }
+.lval { text-align: right; font: 12px/1 var(--mono); color: var(--muted); }
+
+.risk-card {
+  flex: 1;
+  min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+.rtable { display: flex; flex-direction: column; }
+.rrow {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 120px 104px 86px;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-xs);
+}
+.rrow:last-child { border-bottom: 0; }
+.rrow b { font-size: var(--fs-sm); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="titlebar">
+    <a class="brand" href="list.html">
+      <span class="brand-box"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
+      行序任务
+    </a>
+    <span class="ws-pill"><i></i>云杉引擎 · Sprint 24</span>
+    <nav class="top-nav" aria-label="主视图">
+      <a href="list.html"><svg class="i" aria-hidden="true"><use href="icons.svg#table"></use></svg>任务清单</a>
+      <a href="board.html"><svg class="i" aria-hidden="true"><use href="icons.svg#board"></use></svg>看板视图</a>
+      <a href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#doc"></use></svg>任务详情</a>
+      <a class="on" href="sprint.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chart"></use></svg>迭代燃尽</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="user-chip"><span class="av">周砚</span>周砚 · 研发负责</span>
+  </header>
+
+  <main class="workspace">
+    <div class="page-head">
+      <div>
+        <h1>Sprint 24 · 冬季稳定版燃尽分析</h1>
+        <p>周期：2026-11-24 至 2026-12-05（第 6 个工作日，整体进度领先基线 4 个故事点）</p>
+      </div>
+      <span class="spacer"></span>
+      <a class="btn" href="list.html">导出迭代周报</a>
+      <a class="btn primary" href="board.html">处理阻塞任务</a>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <span>迭代总工作量</span>
+        <b>120 pts</b>
+        <small>共 48 项任务 · 较上期 +8%</small>
+      </div>
+      <div class="kpi">
+        <span>已交付故事点</span>
+        <b style="color:var(--primary);">84 pts</b>
+        <small>完成率 70.0% · 领先基线 4 pts</small>
+      </div>
+      <div class="kpi">
+        <span>待评审 / 回归项</span>
+        <b>18 pts</b>
+        <small>含 3 项高优缺陷待签收</small>
+      </div>
+      <div class="kpi">
+        <span>风险与阻塞项</span>
+        <b style="color:var(--bug);">2 项</b>
+        <small class="warn">需在 12-03 封版前清零</small>
+      </div>
+    </div>
+
+    <div class="mid-grid">
+      <section class="panel">
+        <div class="ph">
+          <h2>故事点燃尽曲线（剩余工作量）</h2>
+          <div class="legend">
+            <span><i style="background:#94A3B8;"></i>理想参考线</span>
+            <span><i style="background:var(--primary);"></i>实际剩余点数</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 640 200" style="width:100%;height:196px;display:block;" aria-label="燃尽折线图">
+          <g stroke="#E5ECE8" stroke-width="1">
+            <line x1="42" y1="18" x2="620" y2="18"/>
+            <line x1="42" y1="60" x2="620" y2="60"/>
+            <line x1="42" y1="102" x2="620" y2="102"/>
+            <line x1="42" y1="144" x2="620" y2="144"/>
+            <line x1="42" y1="176" x2="620" y2="176" stroke="#CBD5D0"/>
+          </g>
+          <g fill="#56635C" font-size="11" font-family="ui-monospace, Menlo, monospace" text-anchor="end">
+            <text x="34" y="22">120</text>
+            <text x="34" y="64">90</text>
+            <text x="34" y="106">60</text>
+            <text x="34" y="148">30</text>
+            <text x="34" y="180">0</text>
+          </g>
+          <line x1="42" y1="18" x2="620" y2="176" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <path d="M42 18 L106 38 L170 58 L234 74 L298 94 L362 112 L426 129 L426 176 L42 176 Z" fill="rgba(22,101,52,0.10)"/>
+          <polyline points="42,18 106,38 170,58 234,74 298,94 362,112 426,129" fill="none" stroke="#166534" stroke-width="2.6" stroke-linejoin="round"/>
+          <line x1="426" y1="18" x2="426" y2="176" stroke="#B45309" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <rect x="404" y="6" width="44" height="16" rx="4" fill="#FEF3C7"/>
+          <text x="426" y="17" text-anchor="middle" fill="#B45309" font-size="10" font-weight="600">今天</text>
+          <g fill="#FFFFFF" stroke="#166534" stroke-width="2.2">
+            <circle cx="42" cy="18" r="4"/><circle cx="106" cy="38" r="4"/><circle cx="170" cy="58" r="4"/>
+            <circle cx="234" cy="74" r="4"/><circle cx="298" cy="94" r="4"/><circle cx="362" cy="112" r="4"/>
+            <circle cx="426" cy="129" r="4.5" fill="#166534"/>
+          </g>
+          <g fill="#56635C" font-size="10" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
+            <text x="42" y="193">11-24</text><text x="170" y="193">11-26</text><text x="298" y="193">11-29</text>
+            <text x="426" y="193">12-01</text><text x="554" y="193">12-04</text><text x="614" y="193">12-05</text>
+          </g>
+        </svg>
+      </section>
+
+      <section class="panel">
+        <div class="ph">
+          <h2>成员工作负载分布</h2>
+          <span style="font-size:11px;color:var(--muted);">已分配 / 个人容量</span>
+        </div>
+        <div class="load-list">
+          <div class="lrow">
+            <span class="lwho"><span class="av xs">周砚</span>周砚</span>
+            <div class="lbar"><i class="over" style="width:94%;"></i></div>
+            <span class="lval" style="color:var(--bug);font-weight:600;">28 / 30</span>
+          </div>
+          <div class="lrow">
+            <span class="lwho"><span class="av xs blue">苏禾</span>苏禾</span>
+            <div class="lbar"><i style="width:82%;"></i></div>
+            <span class="lval">24 / 28</span>
+          </div>
+          <div class="lrow">
+            <span class="lwho"><span class="av xs amber">陆川</span>陆川</span>
+            <div class="lbar"><i style="width:76%;"></i></div>
+            <span class="lval">22 / 28</span>
+          </div>
+          <div class="lrow">
+            <span class="lwho"><span class="av xs slate">顾明</span>顾明</span>
+            <div class="lbar"><i style="width:68%;"></i></div>
+            <span class="lval">18 / 26</span>
+          </div>
+          <div class="lrow">
+            <span class="lwho"><span class="av xs plum">陈汐</span>陈汐</span>
+            <div class="lbar"><i style="width:62%;"></i></div>
+            <span class="lval">15 / 24</span>
+          </div>
+        </div>
+        <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--line-soft);font-size:11px;color:var(--muted);">
+          建议：周砚负载接近上限，可将 <b style="color:var(--text);">XX-4009</b> 回归测试分派给顾明协助。
+        </div>
+      </section>
+    </div>
+
+    <section class="risk-card">
+      <div class="ph">
+        <h2>封版前需重点关注的高优任务</h2>
+        <a style="font-size:var(--fs-xs);color:var(--primary);display:inline-flex;align-items:center;height:26px;" href="list.html">查看完整列表 ›</a>
+      </div>
+      <div class="rtable">
+        <a class="rrow" href="detail.html">
+          <span class="code">XX-4021</span>
+          <b>修复高分屏切换缩放比例后侧栏文字模糊与偏移问题</b>
+          <span class="tag warn">依赖双屏真机回归</span>
+          <span class="owner"><span class="av xs">周砚</span>周砚</span>
+          <span class="due soon" style="text-align:right;">明日截止</span>
+        </a>
+        <a class="rrow" href="detail.html">
+          <span class="code">XX-4019</span>
+          <b>支持导出批量任务清单为 CSV 并保留中文列名编码</b>
+          <span class="tag feat">等待代码评审合并</span>
+          <span class="owner"><span class="av xs blue">苏禾</span>苏禾</span>
+          <span class="due" style="text-align:right;">12-03</span>
+        </a>
+        <a class="rrow" href="detail.html">
+          <span class="code">XX-4018</span>
+          <b>将离线缓存数据库索引查询耗时压缩至 30 毫秒内</b>
+          <span class="tag opt">压测结果待归档</span>
+          <span class="owner"><span class="av xs amber">陆川</span>陆川</span>
+          <span class="due" style="text-align:right;">12-04</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span class="ok"><i></i>燃尽数据实时计算</span>
+    <span>速度均值：11.3 pts / 工作日</span>
+    <span class="spacer"></span>
+    <span>预计封版时间：2026-12-05 18:00</span>
+  </footer>
+</div>
+</body>
+</html>
