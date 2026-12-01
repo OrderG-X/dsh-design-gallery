@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="miniprogram">
+<meta name="dsh-capsule" content="white">
+<title>院区与时段 · 安澜体检</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+body { background: #1B2C2E; }
+.dim-top { position: sticky; top: 0; z-index: 10; background: #213638; color: #FFFFFF; }
+.dim-band { height: 64px; background: linear-gradient(180deg, #274042 0%, #1B2C2E 100%); padding: 10px 16px; display: flex; gap: 8px; align-items: flex-start; opacity: .75; }
+.dim-tag { padding: 5px 10px; border-radius: 7px; background: rgba(255, 255, 255, .14); font-size: 12px; color: #E3F3F3; }
+.hs { position: relative; z-index: 12; margin-top: -16px; min-height: calc(812px - 136px); border-radius: 18px 18px 0 0; background: var(--surface); padding: 16px 16px 116px; }
+.hs-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line-light); }
+.hs-hd h2 { font-size: 17px; font-weight: 700; }
+.hs-hd p { margin-top: 2px; font-size: 12px; color: var(--muted); }
+.hs-x { width: 44px; height: 44px; border-radius: 50%; background: var(--bg); color: var(--ink-2); display: grid; place-items: center; flex-shrink: 0; }
+.sub-t { margin: 12px 0 7px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.br-list { display: flex; flex-direction: column; gap: 7px; }
+.br-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px; background: var(--surface-tint); border: 1.5px solid transparent; }
+.br-item.on { background: var(--primary-soft); border-color: var(--primary); }
+.br-item.off { background: #EDF1F1; }
+.br-item.off b { color: var(--muted); }
+.br-item.off small { color: var(--muted); }
+.br-item b { display: block; font-size: 14px; color: var(--ink); }
+.br-item.on b { color: var(--primary-deep); }
+.br-item small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.d-box { padding: 9px 4px; border-radius: 10px; background: var(--surface-tint); border: 1.5px solid transparent; text-align: center; }
+.d-box.on { background: var(--primary-soft); border-color: var(--primary); }
+.d-box small { display: block; font-size: 11px; color: var(--muted); }
+.d-box b { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); }
+.d-box.on b, .d-box.on small { color: var(--primary); }
+.slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sl { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; border-radius: 10px; background: var(--surface-tint); border: 1.5px solid transparent; }
+.sl.on { background: var(--primary-soft); border-color: var(--primary); }
+.sl b { font-size: 14px; color: var(--ink); }
+.sl.on b { color: var(--primary); }
+.sl small { font-size: 12px; color: var(--primary); font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="dim-top">
+  <div class="mp-status"><span>9:41</span><span class="mp-sys"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2z"/><path d="M8 5.8c1.5 0 2.9.6 3.9 1.5l1.2-1.3A7.4 7.4 0 0 0 8 4a7.4 7.4 0 0 0-5.1 2l1.2 1.3c1-.9 2.4-1.5 3.9-1.5z"/><path d="M8 9.3c.6 0 1.2.2 1.6.6L8 11.6 6.4 9.9c.4-.4 1-.6 1.6-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" opacity=".5"/></svg></span></div>
+  <div class="mp-nav"><a class="mp-back" href="book.html" aria-label="返回预约"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>填写体检预约</h1></div>
+</header>
+
+<div class="dim-band" aria-hidden="true">
+  <span class="dim-tag">青年职场全面套餐</span>
+  <span class="dim-tag">顾晨曦</span>
+</div>
+
+<main class="hs">
+  <div class="hs-hd">
+    <div>
+      <h2>选择体检分院与到院时段</h2>
+      <p>建议选早间时段，空腹抽血后无需久等</p>
+    </div>
+    <a class="hs-x" href="book.html" aria-label="关闭"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  </div>
+
+  <p class="sub-t">1. 选择分院</p>
+  <div class="br-list">
+    <div class="br-item on">
+      <div><b>滨江旗舰分院（距您 1.8km）</b><small>江南大道 518 号安澜楼 2 层 · 免费停车</small></div>
+      <span class="tag teal">余 18 位</span>
+    </div>
+    <div class="br-item">
+      <div><b>西溪康养分院（距您 4.2km）</b><small>文二西路 612 号健康中心 B 座 3 层</small></div>
+      <span class="tag slate">余 9 位</span>
+    </div>
+    <div class="br-item off">
+      <div><b>城北园区门诊（距您 6.5km）</b><small>莫干山路 820 号 1 层体检部</small></div>
+      <span class="tag slate">本周约满</span>
+    </div>
+  </div>
+
+  <p class="sub-t">2. 选择日期</p>
+  <div class="days">
+    <div class="d-box"><small>周五</small><b class="num">12/04</b></div>
+    <div class="d-box"><small>周六</small><b class="num">12/05</b></div>
+    <div class="d-box on"><small>周日</small><b class="num">12/06</b></div>
+    <div class="d-box"><small>周一</small><b class="num">12/07</b></div>
+  </div>
+
+  <p class="sub-t">3. 选择报到时段</p>
+  <div class="slots">
+    <div class="sl"><b class="num">07:30–08:00</b><small style="color:var(--amber);">仅余 2 位</small></div>
+    <div class="sl on"><b class="num">08:00–08:30</b><small>已选</small></div>
+    <div class="sl"><b class="num">08:30–09:00</b><small>余 7 位</small></div>
+    <div class="sl"><b class="num">09:00–09:30</b><small>余 12 位</small></div>
+  </div>
+</main>
+
+<div class="mp-actionbar">
+  <a class="btn-primary btn-block" href="book.html">确认：滨江分院 · 12/06 08:00</a>
+</div>
+</body>
+</html>
