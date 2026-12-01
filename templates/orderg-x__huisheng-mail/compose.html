@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>写新邮件 · 回声邮</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .send-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: var(--amber-500);
+    color: var(--slate-800);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+  }
+  .compose-form {
+    padding-bottom: calc(64px + var(--home-bar));
+  }
+  .c-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-sm);
+  }
+  .c-lbl {
+    width: 48px;
+    color: var(--muted);
+    flex: 0 0 48px;
+  }
+  .rcpt-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1;
+  }
+  .rcpt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px 0 4px;
+    border-radius: 999px;
+    background: var(--slate-50);
+    border: 1px solid var(--line);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--slate-800);
+  }
+  .rcpt-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--slate-700);
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+  }
+  .c-input {
+    width: 100%;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    background: transparent;
+    outline: none;
+  }
+  .c-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: var(--fs-body);
+    line-height: 1.72;
+    color: var(--text);
+  }
+  .att-pill {
+    margin: 4px 16px 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--slate-50);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--fs-xs);
+  }
+  .att-pill strong { color: var(--text); font-size: var(--fs-sm); }
+  .fmt-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 8px 16px calc(var(--home-bar) + 6px);
+    background: var(--slate-50);
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--slate-700);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+  }
+  .fmt-tools { display: flex; align-items: center; gap: 18px; }
+</style>
+</head>
+<body class="is-white">
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m14.5 6.5-6.8 6.8a2.5 2.5 0 0 0 3.5 3.5l7.4-7.4a4 4 0 0 0-5.7-5.7L5.5 11a5.5 5.5 0 0 0 7.8 7.8l6.2-6.2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.5 11.5 20.5 4l-4 16-4.5-5.5z"/><path d="M12 14.5 20.5 4"/></symbol>
+</svg>
+
+<header class="status white" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="top-bar">
+  <a class="bar-btn" href="inbox.html" aria-label="取消撰写"><svg class="ico"><use href="#i-close"/></svg></a>
+  <strong style="font-size:16px">回复邮件</strong>
+  <a class="send-pill" href="inbox.html"><svg class="ico" style="width:16px;height:16px"><use href="#i-send"/></svg>发送</a>
+</header>
+
+<main class="compose-form">
+  <form aria-label="撰写邮件内容">
+    <div class="c-line">
+      <span class="c-lbl">发件人</span>
+      <span class="mono" style="color:var(--text-2)">shen.mo@example.com</span>
+    </div>
+    <div class="c-line">
+      <span class="c-lbl">收件人</span>
+      <div class="rcpt-chips">
+        <span class="rcpt-chip"><i class="rcpt-dot">顾</i>顾知遥</span>
+        <span class="rcpt-chip"><i class="rcpt-dot" style="background:#5B7482">林</i>林嘉禾</span>
+      </div>
+    </div>
+    <div class="c-line">
+      <span class="c-lbl">主题</span>
+      <input class="c-input" type="text" value="回复：冬季改版走查稿件与两版首屏对比" aria-label="邮件主题">
+    </div>
+  </form>
+
+  <div class="c-body">
+    <p>知遥、嘉禾你们好，</p>
+    <p>两版方案我都仔细看过了，我更倾向 B 案的石板蓝底栏配色，主操作按钮层次清楚很多。有两点细节建议在下午会上同步确认：</p>
+    <p>1. 附件缩略图高度可略微收窄到 76px，让一屏内能看到至少四封邮件；<br>2. 星标切换建议用暖琥珀实心色，与未读左边框保持视觉呼应。</p>
+    <p>我把标尺批注导出附在下面了，下午三点会议室见。</p>
+  </div>
+
+  <div class="att-pill">
+    <div>
+      <strong>首屏批注意见_沈墨.pdf</strong>
+      <div class="tnum" style="color:var(--muted)">412 KB · 已就绪</div>
+    </div>
+    <svg class="ico" style="color:var(--slate-600)"><use href="#i-clip"/></svg>
+  </div>
+</main>
+
+<footer class="fmt-bar" aria-label="格式工具栏">
+  <div class="fmt-tools">
+    <span>B</span>
+    <span style="font-style:italic">I</span>
+    <span style="text-decoration:underline">U</span>
+    <span>列表</span>
+  </div>
+  <span style="font-size:12px;font-weight:500;color:var(--muted)">草稿已于 09:40 自动保存</span>
+</footer>
+</body>
+</html>
