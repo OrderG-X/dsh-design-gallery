@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop windows">
+<title>任务详情 · 行序任务</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 336px minmax(0, 1fr);
+  gap: 16px;
+}
+.mini-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ml-head {
+  height: 44px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.ml-body { padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+.mi {
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mi.on {
+  background: var(--primary-soft);
+  border-color: rgba(22, 101, 52, 0.35);
+}
+.mi-top { display: flex; align-items: center; justify-content: space-between; }
+.mi b { font-size: var(--fs-sm); font-weight: 600; line-height: 1.4; }
+.mi-sub { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+
+.detail-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.d-top {
+  padding: 16px 22px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.d-top-main { flex: 1; min-width: 0; }
+.d-crumb { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.d-top h1 { font-size: 19px; font-weight: 700; line-height: 1.3; }
+
+.props-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px 22px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.prop .plbl { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.prop div { font-size: var(--fs-xs); font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; }
+
+.d-body {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 310px;
+  gap: 20px;
+  overflow: hidden;
+}
+.sec-t { font-size: var(--fs-xs); font-weight: 700; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 8px; }
+.desc { font-size: var(--fs-sm); color: var(--text-2); line-height: 1.7; margin-bottom: 16px; }
+.chk-list { display: flex; flex-direction: column; gap: 7px; }
+.chk-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  font-size: var(--fs-xs);
+}
+.chk-row.done span { text-decoration: line-through; color: var(--muted); }
+.cbox {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1.5px solid #B5C2BB;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.chk-row.done .cbox { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.cbox svg.i { width: 10px; height: 10px; stroke-width: 2.6; }
+
+.act-col {
+  border-left: 1px solid var(--line-soft);
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cmt {
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cmt-h { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); }
+.cmt-h b { font-weight: 600; }
+.cmt-h .ctm { margin-left: auto; font-size: 11px; color: var(--muted); }
+.cmt p { font-size: var(--fs-xs); color: var(--text-2); line-height: 1.55; }
+.cmt-box {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="titlebar">
+    <a class="brand" href="list.html">
+      <span class="brand-box"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
+      行序任务
+    </a>
+    <span class="ws-pill"><i></i>云杉引擎 · Sprint 24</span>
+    <nav class="top-nav" aria-label="主视图">
+      <a href="list.html"><svg class="i" aria-hidden="true"><use href="icons.svg#table"></use></svg>任务清单</a>
+      <a href="board.html"><svg class="i" aria-hidden="true"><use href="icons.svg#board"></use></svg>看板视图</a>
+      <a class="on" href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#doc"></use></svg>任务详情</a>
+      <a href="sprint.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chart"></use></svg>迭代燃尽</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="user-chip"><span class="av">周砚</span>周砚 · 研发负责</span>
+  </header>
+
+  <main class="workspace">
+    <div class="split">
+      <aside class="mini-list" aria-label="待办队列">
+        <div class="ml-head">
+          <span>当前迭代高优任务</span>
+          <a style="color:var(--primary);display:inline-flex;align-items:center;height:26px;" href="list.html">全部 48 ›</a>
+        </div>
+        <div class="ml-body">
+          <a class="mi on" href="detail.html">
+            <div class="mi-top"><span class="code">XX-4021</span><span class="tag bug">缺陷</span></div>
+            <b>修复高分屏缩放切换后侧栏模糊与偏移</b>
+            <div class="mi-sub"><span class="pri high">高优</span><span>·</span><span>周砚</span><span>·</span><span>3/4 子项</span></div>
+          </a>
+          <a class="mi" href="detail.html">
+            <div class="mi-top"><span class="code">XX-4019</span><span class="tag feat">功能</span></div>
+            <b>支持批量导出 CSV 并保留中文列名</b>
+            <div class="mi-sub"><span class="pri high">高优</span><span>·</span><span>苏禾</span><span>·</span><span>待评审</span></div>
+          </a>
+          <a class="mi" href="detail.html">
+            <div class="mi-top"><span class="code">XX-4009</span><span class="tag bug">缺陷</span></div>
+            <b>解决连续快速拖拽泳道卡片时偶发序号错乱的问题</b>
+            <div class="mi-sub"><span class="pri high">高优</span><span>·</span><span>周砚</span><span>·</span><span>待评审</span></div>
+          </a>
+          <a class="mi" href="detail.html">
+            <div class="mi-top"><span class="code">XX-4018</span><span class="tag opt">优化</span></div>
+            <b>将离线缓存数据库索引查询耗时压缩至 30 毫秒内</b>
+            <div class="mi-sub"><span class="pri med">中优</span><span>·</span><span>陆川</span><span>·</span><span>进行中</span></div>
+          </a>
+          <a class="mi" href="detail.html">
+            <div class="mi-top"><span class="code">XX-4012</span><span class="tag feat">功能</span></div>
+            <b>新增周期性重复任务模板与节假日自动顺延规则</b>
+            <div class="mi-sub"><span class="pri med">中优</span><span>·</span><span>顾明</span><span>·</span><span>进行中</span></div>
+          </a>
+        </div>
+      </aside>
+
+      <section class="detail-card" aria-label="任务详细内容">
+        <div class="d-top">
+          <div class="d-top-main">
+            <div class="d-crumb">
+              <span class="code">XX-4021</span>
+              <span class="tag bug">缺陷</span>
+              <span class="tag opt">桌面端渲染</span>
+            </div>
+            <h1>修复高分屏切换缩放比例后侧栏文字模糊与偏移问题</h1>
+          </div>
+          <a class="btn" href="board.html">移至待评审</a>
+          <a class="btn primary" href="list.html">标记已完成</a>
+        </div>
+
+        <div class="props-grid">
+          <div class="prop"><span class="plbl">当前状态</span><div><span class="st prog"><svg class="i" aria-hidden="true"><use href="icons.svg#st-prog"></use></svg>进行中</span></div></div>
+          <div class="prop"><span class="plbl">优先级</span><div><span class="pri high"><svg class="i" aria-hidden="true"><use href="icons.svg#p-high"></use></svg>高优先级</span></div></div>
+          <div class="prop"><span class="plbl">负责人</span><div><span class="av xs">周砚</span>周砚</div></div>
+          <div class="prop"><span class="plbl">截止日期</span><div><svg class="i" style="color:var(--bug);" aria-hidden="true"><use href="icons.svg#cal"></use></svg><span style="color:var(--bug);">2026-12-02</span></div></div>
+        </div>
+
+        <div class="d-body">
+          <div>
+            <div class="sec-t">问题描述与复现路径</div>
+            <p class="desc">在 Windows 11 双屏环境（主屏 150% 缩放，副屏 100% 缩放）下，将应用窗口从主屏拖拽至副屏后，左侧导航栏因亚像素缓存未刷新，会出现 1px 竖线偏移与汉字边缘发虚，需要重新触发一次布局重算。</p>
+
+            <div class="sec-t">子任务检查清单（已完成 3 / 4）</div>
+            <div class="chk-list">
+              <div class="chk-row done">
+                <span class="cbox"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
+                <span>复现 125% / 150% / 200% 三档缩放切换并录制帧率日志</span>
+              </div>
+              <div class="chk-row done">
+                <span class="cbox"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
+                <span>移除侧栏容器多余的浮点位移变换，改为整数像素网格对齐</span>
+              </div>
+              <div class="chk-row done">
+                <span class="cbox"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
+                <span>在 DPI 变更事件回调中主动失效旧字形缓存纹理</span>
+              </div>
+              <div class="chk-row">
+                <span class="cbox"></span>
+                <span>补齐双屏热插拔回归测试用例并交由测试同事验证签收</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="act-col">
+            <div class="sec-t">讨论与流转记录</div>
+            <div class="cmt">
+              <div class="cmt-h"><span class="av xs blue">苏禾</span><b>苏禾</b><span class="ctm">昨天 17:40</span></div>
+              <p>实测 150% 切 100% 后发虚已经消失，不过副屏切回主屏时顶栏阴影还闪了一下，可以顺手清掉过渡动画。</p>
+            </div>
+            <div class="cmt">
+              <div class="cmt-h"><span class="av xs">周砚</span><b>周砚</b><span class="ctm">今天 09:25</span></div>
+              <p>已收到，刚才提交了修订补丁 #418，移除了窗口缩放期间的阴影过渡，正在跑最后一组回归测试。</p>
+            </div>
+            <div class="cmt">
+              <div class="cmt-h"><span class="av xs plum">陈汐</span><b>陈汐</b><span class="ctm">今天 10:05</span></div>
+              <p>确认通过后我把修复说明同步写进 2.4 冬季稳定版更新日志里。</p>
+            </div>
+            <div class="cmt-box">输入评论或 @提及成员（按 Ctrl+Enter 发送）…</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="statusbar">
+    <span class="ok"><i></i>关联分支：fix/dpi-sidebar-4021</span>
+    <span>故事点：5 pts · 耗时：6.5 小时</span>
+    <span class="spacer"></span>
+    <span>最后更新：2026-12-01 10:05</span>
+  </footer>
+</div>
+</body>
+</html>

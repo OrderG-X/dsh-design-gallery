@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop windows">
+<title>任务清单 · 行序任务</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.tbl-card {
+  flex: 1;
+  min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.trow {
+  display: grid;
+  grid-template-columns: 38px 94px minmax(0, 1fr) 114px 86px 110px 92px 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.trow.head {
+  height: 38px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  flex: none;
+}
+.trow.item { height: 47px; }
+.trow.item:last-child { border-bottom: 0; }
+.trow.item:hover { background: var(--hover); }
+.trow.item.sel { background: rgba(22, 101, 52, 0.05); }
+
+.chk {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1.5px solid #B5C2BB;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+}
+.chk.on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.chk svg.i { width: 11px; height: 11px; stroke-width: 2.5; }
+
+.t-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.t-title b {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.owner {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.due { font: 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.due.soon { color: var(--bug); font-weight: 600; }
+
+.pager {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.pbtns { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.pbtn {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xs);
+}
+.pbtn.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="titlebar">
+    <a class="brand" href="list.html">
+      <span class="brand-box"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
+      行序任务
+    </a>
+    <span class="ws-pill"><i></i>云杉引擎 · Sprint 24</span>
+    <nav class="top-nav" aria-label="主视图">
+      <a class="on" href="list.html"><svg class="i" aria-hidden="true"><use href="icons.svg#table"></use></svg>任务清单</a>
+      <a href="board.html"><svg class="i" aria-hidden="true"><use href="icons.svg#board"></use></svg>看板视图</a>
+      <a href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#doc"></use></svg>任务详情</a>
+      <a href="sprint.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chart"></use></svg>迭代燃尽</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="user-chip"><span class="av">周砚</span>周砚 · 研发负责</span>
+  </header>
+
+  <main class="workspace">
+    <div class="page-head">
+      <div>
+        <h1>欢迎回来，周砚</h1>
+        <p>本月 Sprint 24 共 48 项任务，当前已完成 23 项，剩余 4 个工作日封版</p>
+      </div>
+      <span class="spacer"></span>
+      <a class="btn" href="sprint.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chart"></use></svg>查看燃尽图</a>
+      <a class="btn primary" href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg>新建任务</a>
+    </div>
+
+    <div class="filter-bar">
+      <div class="finput"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>筛选任务标题或编号…</div>
+      <a class="facet" href="board.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus-c"></use></svg>状态<span class="facet-sep"></span><span class="facet-val">进行中</span><span class="facet-val">待评审</span></a>
+      <a class="facet" href="list.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus-c"></use></svg>优先级<span class="facet-sep"></span><span class="facet-val">高</span><span class="facet-val">中</span></a>
+      <a class="btn" style="border-color:transparent;background:transparent;color:var(--muted);" href="list.html">重置<svg class="i" aria-hidden="true"><use href="icons.svg#x"></use></svg></a>
+      <span class="spacer"></span>
+      <a class="btn" href="board.html"><svg class="i" aria-hidden="true"><use href="icons.svg#sliders"></use></svg>视图列 (7/8)</a>
+    </div>
+
+    <section class="tbl-card" aria-label="任务数据表">
+      <div class="trow head">
+        <span class="chk"></span>
+        <span>任务编号</span>
+        <span>类型与标题</span>
+        <span>状态</span>
+        <span>优先级</span>
+        <span>负责人</span>
+        <span>截止日期</span>
+        <span></span>
+      </div>
+
+      <a class="trow item sel" href="detail.html">
+        <span class="chk on"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
+        <span class="code">XX-4021</span>
+        <span class="t-title"><span class="tag bug">缺陷</span><b>修复高分屏切换缩放比例后侧栏文字模糊与偏移问题</b></span>
+        <span class="st prog"><svg class="i" aria-hidden="true"><use href="icons.svg#st-prog"></use></svg>进行中</span>
+        <span class="pri high"><svg class="i" aria-hidden="true"><use href="icons.svg#p-high"></use></svg>高</span>
+        <span class="owner"><span class="av xs">周砚</span>周砚</span>
+        <span class="due soon">12-02</span>
+        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
+      </a>
+
+      <a class="trow item sel" href="detail.html">
+        <span class="chk on"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
+        <span class="code">XX-4019</span>
+        <span class="t-title"><span class="tag feat">功能</span><b>支持导出批量任务清单为 CSV 并保留中文列名编码</b></span>
+        <span class="st rev"><svg class="i" aria-hidden="true"><use href="icons.svg#st-rev"></use></svg>待评审</span>
+        <span class="pri high"><svg class="i" aria-hidden="true"><use href="icons.svg#p-high"></use></svg>高</span>
+        <span class="owner"><span class="av xs blue">苏禾</span>苏禾</span>
+        <span class="due soon">12-03</span>
+        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
+      </a>
+
+      <a class="trow item" href="detail.html">
+        <span class="chk"></span>
+        <span class="code">XX-4018</span>
+        <span class="t-title"><span class="tag opt">优化</span><b>将离线缓存数据库索引查询耗时压缩至 30 毫秒内</b></span>
+        <span class="st prog"><svg class="i" aria-hidden="true"><use href="icons.svg#st-prog"></use></svg>进行中</span>
+        <span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span>
+        <span class="owner"><span class="av xs amber">陆川</span>陆川</span>
+        <span class="due">12-04</span>
+        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
+      </a>
+
+      <a class="trow item" href="detail.html">
+        <span class="chk"></span>
+        <span class="code">XX-4015</span>
+        <span class="t-title"><span class="tag doc">文档</span><b>补充桌面端快捷键冲突排查手册与插件接入示例</b></span>
+        <span class="st done"><svg class="i" aria-hidden="true"><use href="icons.svg#st-done"></use></svg>已完成</span>
+        <span class="pri low"><svg class="i" aria-hidden="true"><use href="icons.svg#p-low"></use></svg>低</span>
+        <span class="owner"><span class="av xs plum">陈汐</span>陈汐</span>
+        <span class="due">12-01</span>
+        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
+      </a>
+
+      <a class="trow item" href="detail.html">
+        <span class="chk"></span>
+        <span class="code">XX-4012</span>
+        <span class="t-title"><span class="tag feat">功能</span><b>新增周期性重复任务模板与节假日自动顺延规则</b></span>
+        <span class="st prog"><svg class="i" aria-hidden="true"><use href="icons.svg#st-prog"></use></svg>进行中</span>
+        <span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span>
+        <span class="owner"><span class="av xs slate">顾明</span>顾明</span>
+        <span class="due">12-05</span>
+        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
+      </a>
+
+      <a class="trow item" href="detail.html">
+        <span class="chk"></span>
+        <span class="code">XX-4009</span>
+        <span class="t-title"><span class="tag bug">缺陷</span><b>解决连续快速拖拽泳道卡片时偶发序号错乱的问题</b></span>
+        <span class="st rev"><svg class="i" aria-hidden="true"><use href="icons.svg#st-rev"></use></svg>待评审</span>
+        <span class="pri high"><svg class="i" aria-hidden="true"><use href="icons.svg#p-high"></use></svg>高</span>
+        <span class="owner"><span class="av xs">周砚</span>周砚</span>
+        <span class="due">12-03</span>
+        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
+      </a>
+
+      <a class="trow item" href="detail.html">
+        <span class="chk"></span>
+        <span class="code">XX-4006</span>
+        <span class="t-title"><span class="tag opt">优化</span><b>重构看板列虚拟滚动容器以降低万条记录内存占用</b></span>
+        <span class="st todo"><svg class="i" aria-hidden="true"><use href="icons.svg#st-todo"></use></svg>待排期</span>
+        <span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span>
+        <span class="owner"><span class="av xs amber">陆川</span>陆川</span>
+        <span class="due">12-08</span>
+        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
+      </a>
+
+      <a class="trow item" href="detail.html">
+        <span class="chk"></span>
+        <span class="code">XX-4003</span>
+        <span class="t-title"><span class="tag feat">功能</span><b>集成提交记录自动关联任务编号与状态流转回写</b></span>
+        <span class="st done"><svg class="i" aria-hidden="true"><use href="icons.svg#st-done"></use></svg>已完成</span>
+        <span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span>
+        <span class="owner"><span class="av xs blue">苏禾</span>苏禾</span>
+        <span class="due">11-29</span>
+        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
+      </a>
+
+      <a class="trow item" href="detail.html">
+        <span class="chk"></span>
+        <span class="code">XX-3998</span>
+        <span class="t-title"><span class="tag doc">文档</span><b>整理冬季稳定版变更日志与旧版数据迁移注意事项</b></span>
+        <span class="st todo"><svg class="i" aria-hidden="true"><use href="icons.svg#st-todo"></use></svg>待排期</span>
+        <span class="pri low"><svg class="i" aria-hidden="true"><use href="icons.svg#p-low"></use></svg>低</span>
+        <span class="owner"><span class="av xs plum">陈汐</span>陈汐</span>
+        <span class="due">12-09</span>
+        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
+      </a>
+
+      <a class="trow item" href="detail.html">
+        <span class="chk"></span>
+        <span class="code">XX-3994</span>
+        <span class="t-title"><span class="tag opt">优化</span><b>统一通知栏桌面弹窗样式并支持免打扰时段配置</b></span>
+        <span class="st done"><svg class="i" aria-hidden="true"><use href="icons.svg#st-done"></use></svg>已完成</span>
+        <span class="pri low"><svg class="i" aria-hidden="true"><use href="icons.svg#p-low"></use></svg>低</span>
+        <span class="owner"><span class="av xs slate">顾明</span>顾明</span>
+        <span class="due">11-28</span>
+        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
+      </a>
+    </section>
+
+    <div class="pager">
+      <span>已选中 2 / 48 项任务</span>
+      <span>·</span>
+      <span>每页显示 10 条</span>
+      <div class="pbtns">
+        <span style="margin-right:8px;">第 1 页，共 5 页</span>
+        <a class="pbtn" href="#">上一页</a>
+        <a class="pbtn on" href="list.html">1</a>
+        <a class="pbtn" href="#">2</a>
+        <a class="pbtn" href="#">3</a>
+        <a class="pbtn" href="#">下一页</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="statusbar">
+    <span class="ok"><i></i>本地工作区已同步</span>
+    <span>当前迭代：Sprint 24（11月24日 – 12月5日）</span>
+    <span class="spacer"></span>
+    <span>快捷键：N 新建任务 · F 筛选 · V 切换看板</span>
+  </footer>
+</div>
+</body>
+</html>

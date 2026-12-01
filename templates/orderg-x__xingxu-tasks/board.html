@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop windows">
+<title>看板视图 · 行序任务</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.lanes {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.lane {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 10px;
+  min-height: 0;
+  overflow: hidden;
+}
+.lane-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+  flex: none;
+}
+.lane-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.lane-h h2 { font-size: var(--fs-sm); font-weight: 700; }
+.lane-cnt {
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+}
+.lane-add { margin-left: auto; color: var(--muted); width: 24px; height: 24px; display: grid; place-items: center; border-radius: 5px; }
+
+.kcard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.kcard:hover { border-color: var(--primary); }
+.kcard-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.kcard b {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+}
+.kprog { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+.kbar { flex: 1; height: 5px; border-radius: 99px; background: var(--line-soft); overflow: hidden; }
+.kbar i { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
+.kcard-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+  color: var(--muted);
+}
+.kcard-foot .av { margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="titlebar">
+    <a class="brand" href="list.html">
+      <span class="brand-box"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
+      行序任务
+    </a>
+    <span class="ws-pill"><i></i>云杉引擎 · Sprint 24</span>
+    <nav class="top-nav" aria-label="主视图">
+      <a href="list.html"><svg class="i" aria-hidden="true"><use href="icons.svg#table"></use></svg>任务清单</a>
+      <a class="on" href="board.html"><svg class="i" aria-hidden="true"><use href="icons.svg#board"></use></svg>看板视图</a>
+      <a href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#doc"></use></svg>任务详情</a>
+      <a href="sprint.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chart"></use></svg>迭代燃尽</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="user-chip"><span class="av">周砚</span>周砚 · 研发负责</span>
+  </header>
+
+  <main class="workspace">
+    <div class="page-head">
+      <div>
+        <h1>迭代泳道看板</h1>
+        <p>按流转状态分组展示 Sprint 24 重点交付项，共 4 列泳道</p>
+      </div>
+      <span class="spacer"></span>
+      <a class="btn" href="list.html"><svg class="i" aria-hidden="true"><use href="icons.svg#table"></use></svg>切换表格</a>
+      <a class="btn primary" href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg>新建任务</a>
+    </div>
+
+    <div class="filter-bar">
+      <div class="finput"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>按成员或标签过滤卡片…</div>
+      <span class="facet">负责人<span class="facet-sep"></span><span class="facet-val">全体 5 人</span></span>
+      <span class="facet">类型<span class="facet-sep"></span><span class="facet-val">缺陷 · 功能 · 优化</span></span>
+      <span class="spacer"></span>
+      <span style="font-size:var(--fs-xs);color:var(--muted);">在制品上限提示：进行中 8 / 10</span>
+    </div>
+
+    <section class="lanes" aria-label="状态泳道">
+      <div class="lane">
+        <div class="lane-h">
+          <i class="lane-dot" style="background:#64748B;"></i>
+          <h2>待排期</h2>
+          <span class="lane-cnt">12</span>
+          <a class="lane-add" href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg></a>
+        </div>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-4006</span><span class="tag opt">优化</span></div>
+          <b>重构看板列虚拟滚动容器以降低万条记录内存占用</b>
+          <div class="kprog"><div class="kbar"><i style="width:0%;"></i></div><span>0/4</span></div>
+          <div class="kcard-foot"><span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span><span>12-08</span><span class="av xs amber">陆川</span></div>
+        </a>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-3998</span><span class="tag doc">文档</span></div>
+          <b>整理冬季稳定版变更日志与旧版数据迁移注意事项</b>
+          <div class="kprog"><div class="kbar"><i style="width:25%;"></i></div><span>1/4</span></div>
+          <div class="kcard-foot"><span class="pri low"><svg class="i" aria-hidden="true"><use href="icons.svg#p-low"></use></svg>低</span><span>12-09</span><span class="av xs plum">陈汐</span></div>
+        </a>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-4025</span><span class="tag feat">功能</span></div>
+          <b>支持通过命令行导入历史迭代排期表</b>
+          <div class="kprog"><div class="kbar"><i style="width:0%;"></i></div><span>0/3</span></div>
+          <div class="kcard-foot"><span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span><span>12-10</span><span class="av xs slate">顾明</span></div>
+        </a>
+      </div>
+
+      <div class="lane">
+        <div class="lane-h">
+          <i class="lane-dot" style="background:#1D4ED8;"></i>
+          <h2>进行中</h2>
+          <span class="lane-cnt">8</span>
+          <a class="lane-add" href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg></a>
+        </div>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-4021</span><span class="tag bug">缺陷</span></div>
+          <b>修复高分屏切换缩放比例后侧栏文字模糊与偏移问题</b>
+          <div class="kprog"><div class="kbar"><i style="width:75%;"></i></div><span>3/4</span></div>
+          <div class="kcard-foot"><span class="pri high"><svg class="i" aria-hidden="true"><use href="icons.svg#p-high"></use></svg>高</span><span style="color:var(--bug);font-weight:600;">12-02</span><span class="av xs">周砚</span></div>
+        </a>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-4018</span><span class="tag opt">优化</span></div>
+          <b>将离线缓存数据库索引查询耗时压缩至 30 毫秒内</b>
+          <div class="kprog"><div class="kbar"><i style="width:50%;"></i></div><span>2/4</span></div>
+          <div class="kcard-foot"><span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span><span>12-04</span><span class="av xs amber">陆川</span></div>
+        </a>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-4012</span><span class="tag feat">功能</span></div>
+          <b>新增周期性重复任务模板与节假日自动顺延规则</b>
+          <div class="kprog"><div class="kbar"><i style="width:40%;"></i></div><span>2/5</span></div>
+          <div class="kcard-foot"><span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span><span>12-05</span><span class="av xs slate">顾明</span></div>
+        </a>
+      </div>
+
+      <div class="lane">
+        <div class="lane-h">
+          <i class="lane-dot" style="background:#B45309;"></i>
+          <h2>待评审</h2>
+          <span class="lane-cnt">5</span>
+          <a class="lane-add" href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg></a>
+        </div>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-4019</span><span class="tag feat">功能</span></div>
+          <b>支持导出批量任务清单为 CSV 并保留中文列名编码</b>
+          <div class="kprog"><div class="kbar"><i style="width:100%;"></i></div><span>4/4</span></div>
+          <div class="kcard-foot"><span class="pri high"><svg class="i" aria-hidden="true"><use href="icons.svg#p-high"></use></svg>高</span><span style="color:var(--bug);font-weight:600;">12-03</span><span class="av xs blue">苏禾</span></div>
+        </a>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-4009</span><span class="tag bug">缺陷</span></div>
+          <b>解决连续快速拖拽泳道卡片时偶发序号错乱的问题</b>
+          <div class="kprog"><div class="kbar"><i style="width:100%;"></i></div><span>3/3</span></div>
+          <div class="kcard-foot"><span class="pri high"><svg class="i" aria-hidden="true"><use href="icons.svg#p-high"></use></svg>高</span><span>12-03</span><span class="av xs">周砚</span></div>
+        </a>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-4001</span><span class="tag opt">优化</span></div>
+          <b>弱网断线重连后自动合并本地未同步的评论草稿</b>
+          <div class="kprog"><div class="kbar"><i style="width:80%;"></i></div><span>4/5</span></div>
+          <div class="kcard-foot"><span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span><span>12-04</span><span class="av xs blue">苏禾</span></div>
+        </a>
+      </div>
+
+      <div class="lane">
+        <div class="lane-h">
+          <i class="lane-dot" style="background:var(--primary);"></i>
+          <h2>已完成</h2>
+          <span class="lane-cnt">23</span>
+          <a class="lane-add" href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg></a>
+        </div>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-4015</span><span class="tag doc">文档</span></div>
+          <b>补充桌面端快捷键冲突排查手册与插件接入示例</b>
+          <div class="kprog"><div class="kbar"><i style="width:100%;"></i></div><span>3/3</span></div>
+          <div class="kcard-foot"><span class="pri low"><svg class="i" aria-hidden="true"><use href="icons.svg#p-low"></use></svg>低</span><span>12-01</span><span class="av xs plum">陈汐</span></div>
+        </a>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-4003</span><span class="tag feat">功能</span></div>
+          <b>集成提交记录自动关联任务编号与状态流转回写</b>
+          <div class="kprog"><div class="kbar"><i style="width:100%;"></i></div><span>5/5</span></div>
+          <div class="kcard-foot"><span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span><span>11-29</span><span class="av xs blue">苏禾</span></div>
+        </a>
+
+        <a class="kcard" href="detail.html">
+          <div class="kcard-top"><span class="code">XX-3994</span><span class="tag opt">优化</span></div>
+          <b>统一通知栏桌面弹窗样式并支持免打扰时段配置</b>
+          <div class="kprog"><div class="kbar"><i style="width:100%;"></i></div><span>2/2</span></div>
+          <div class="kcard-foot"><span class="pri low"><svg class="i" aria-hidden="true"><use href="icons.svg#p-low"></use></svg>低</span><span>11-28</span><span class="av xs slate">顾明</span></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span class="ok"><i></i>本地工作区已同步</span>
+    <span>泳道共 48 项任务 · 已完成 47.9%</span>
+    <span class="spacer"></span>
+    <span>快捷键：N 新建任务 · 1–4 快速筛选泳道</span>
+  </footer>
+</div>
+</body>
+</html>
