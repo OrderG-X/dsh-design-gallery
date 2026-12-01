@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>账单 · 青账</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15 14h2.5"/></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2.5-1.6L13 20.5l-2.5-1.6L8 20.5 6 19z"/><path d="M9 8.5h6M9 12.5h6M9 16h3.5"/></symbol>
+  <symbol id="i-budget" viewBox="0 0 24 24"><path d="M4 18.5h16"/><rect x="6" y="10" width="3" height="8.5" rx="1"/><rect x="10.5" y="6" width="3" height="12.5" rx="1"/><rect x="15" y="12.5" width="3" height="6" rx="1"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.4 1z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<nav class="rally-tabs" aria-label="主导航">
+  <a class="rally-tab" href="overview.html" aria-label="总览"><svg class="ico"><use href="#i-pie"/></svg></a>
+  <a class="rally-tab" href="accounts.html" aria-label="账户"><svg class="ico"><use href="#i-wallet"/></svg></a>
+  <a class="rally-tab is-on" href="bills.html" aria-current="page"><svg class="ico"><use href="#i-bill"/></svg>账单</a>
+  <a class="rally-tab" href="budgets.html" aria-label="预算"><svg class="ico"><use href="#i-budget"/></svg></a>
+  <a class="rally-tab" href="settings.html" aria-label="设置"><svg class="ico"><use href="#i-gear"/></svg></a>
+</nav>
+
+<main class="page">
+  <section class="donut-hero" aria-label="待付账单环形图">
+    <div class="donut-wrap">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="88" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"/>
+        <circle cx="110" cy="110" r="88" fill="none" stroke="#FFDC78" stroke-width="7" stroke-dasharray="326 553" stroke-dashoffset="0"/>
+        <circle cx="110" cy="110" r="88" fill="none" stroke="#FF6951" stroke-width="7" stroke-dasharray="96 553" stroke-dashoffset="-332"/>
+        <circle cx="110" cy="110" r="88" fill="none" stroke="#FFD7D0" stroke-width="7" stroke-dasharray="60 553" stroke-dashoffset="-434"/>
+        <circle cx="110" cy="110" r="88" fill="none" stroke="#FFAC12" stroke-width="7" stroke-dasharray="47 553" stroke-dashoffset="-500"/>
+      </svg>
+      <div class="donut-center">
+        <span class="donut-label">本月待付总额</span>
+        <strong class="donut-value num">¥ 8,640</strong>
+        <span class="donut-delta warn tnum">4 笔固定周期</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="r-card" aria-label="账单列表">
+    <div class="entity-list">
+      <a class="entity-row" href="account-detail.html">
+        <span class="vbar"><i style="height:100%;background:var(--bill-1)"></i></span>
+        <div class="entity-info">
+          <div class="entity-name">梧桐里公寓月租</div>
+          <div class="entity-meta tnum">12 月 05 日 · 自动划扣</div>
+        </div>
+        <div class="entity-right">
+          <span class="entity-amt num">¥ 5,200.00</span>
+          <svg class="ico chev"><use href="#i-right"/></svg>
+        </div>
+      </a>
+      <a class="entity-row" href="account-detail.html">
+        <span class="vbar"><i style="height:100%;background:var(--bill-2)"></i></span>
+        <div class="entity-info">
+          <div class="entity-name">星禾消费卡分期</div>
+          <div class="entity-meta tnum">12 月 09 日 · 第 4/6 期</div>
+        </div>
+        <div class="entity-right">
+          <span class="entity-amt num">¥ 1,580.00</span>
+          <svg class="ico chev"><use href="#i-right"/></svg>
+        </div>
+      </a>
+      <a class="entity-row" href="account-detail.html">
+        <span class="vbar"><i style="height:100%;background:var(--bill-3)"></i></span>
+        <div class="entity-info">
+          <div class="entity-name">水电燃气及光纤</div>
+          <div class="entity-meta tnum">12 月 15 日 · 待确认</div>
+        </div>
+        <div class="entity-right">
+          <span class="entity-amt num">¥ 1,040.00</span>
+          <svg class="ico chev"><use href="#i-right"/></svg>
+        </div>
+      </a>
+      <a class="entity-row" href="account-detail.html">
+        <span class="vbar"><i style="height:100%;background:var(--bill-4)"></i></span>
+        <div class="entity-info">
+          <div class="entity-name">安禾年度医疗保障</div>
+          <div class="entity-meta tnum">12 月 22 日 · 按月缴付</div>
+        </div>
+        <div class="entity-right">
+          <span class="entity-amt num">¥ 820.00</span>
+          <svg class="ico chev"><use href="#i-right"/></svg>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <div class="stat-grid">
+    <div class="stat-box">
+      <span>本期已结清</span>
+      <strong class="num" style="color:var(--primary-bright)">¥ 2,950.00</strong>
+    </div>
+    <div class="stat-box">
+      <span>下笔到期倒计时</span>
+      <strong class="num" style="color:var(--warn)">4 天后</strong>
+    </div>
+  </div>
+</main>
+</body>
+</html>

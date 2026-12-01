@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>设置 · 青账</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .profile-strip {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .avatar-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #005D57, #1EB980);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF;
+    flex: 0 0 48px;
+  }
+  .profile-info { flex: 1; min-width: 0; }
+  .profile-info strong { display: block; font-size: 16px; font-weight: 700; }
+  .profile-info span { display: block; margin-top: 2px; font-size: var(--fs-xs); color: var(--muted); }
+  .set-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 54px;
+    padding: 13px 16px;
+    position: relative;
+  }
+  .set-row + .set-row::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .set-label {
+    font-size: var(--fs-body);
+    font-weight: 500;
+    color: var(--text);
+  }
+  .set-sub {
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .set-val {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .ver-foot {
+    text-align: center;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    padding-top: 6px;
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15 14h2.5"/></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2.5-1.6L13 20.5l-2.5-1.6L8 20.5 6 19z"/><path d="M9 8.5h6M9 12.5h6M9 16h3.5"/></symbol>
+  <symbol id="i-budget" viewBox="0 0 24 24"><path d="M4 18.5h16"/><rect x="6" y="10" width="3" height="8.5" rx="1"/><rect x="10.5" y="6" width="3" height="12.5" rx="1"/><rect x="15" y="12.5" width="3" height="6" rx="1"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.4 1z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<nav class="rally-tabs" aria-label="主导航">
+  <a class="rally-tab" href="overview.html" aria-label="总览"><svg class="ico"><use href="#i-pie"/></svg></a>
+  <a class="rally-tab" href="accounts.html" aria-label="账户"><svg class="ico"><use href="#i-wallet"/></svg></a>
+  <a class="rally-tab" href="bills.html" aria-label="账单"><svg class="ico"><use href="#i-bill"/></svg></a>
+  <a class="rally-tab" href="budgets.html" aria-label="预算"><svg class="ico"><use href="#i-budget"/></svg></a>
+  <a class="rally-tab is-on" href="settings.html" aria-current="page"><svg class="ico"><use href="#i-gear"/></svg>设置</a>
+</nav>
+
+<main class="page">
+  <section class="profile-strip" aria-label="个人账本资料">
+    <div class="avatar-badge" aria-hidden="true">许</div>
+    <div class="profile-info">
+      <strong>许清和的账本</strong>
+      <span class="num">xu.qinghe@example.com</span>
+    </div>
+    <span class="r-card-link">个人版</span>
+  </section>
+
+  <div class="sec-label">记账与周期</div>
+  <section class="r-card" aria-label="记账偏好">
+    <a class="set-row" href="accounts.html">
+      <div>
+        <span class="set-label">管理已关联账户</span>
+        <span class="set-sub">当前已开启 4 个资金户同步</span>
+      </div>
+      <span class="set-val">4 个<svg class="ico chev"><use href="#i-right"/></svg></span>
+    </a>
+    <a class="set-row" href="budgets.html">
+      <div>
+        <span class="set-label">月度预算结转日</span>
+        <span class="set-sub">每月发薪日自动重置周期</span>
+      </div>
+      <span class="set-val tnum">每月 28 日<svg class="ico chev"><use href="#i-right"/></svg></span>
+    </a>
+    <a class="set-row" href="overview.html">
+      <div>
+        <span class="set-label">本位币种</span>
+      </div>
+      <span class="set-val">人民币 CNY<svg class="ico chev"><use href="#i-right"/></svg></span>
+    </a>
+  </section>
+
+  <div class="sec-label">通知与隐私</div>
+  <section class="r-card" aria-label="通知与安全">
+    <div class="set-row">
+      <div>
+        <span class="set-label">预算超支预警</span>
+        <span class="set-sub">单项使用达 80% 时推送提醒</span>
+      </div>
+      <span class="r-switch is-on" aria-hidden="true"><i></i></span>
+    </div>
+    <div class="set-row">
+      <div>
+        <span class="set-label">账单到期前三日提醒</span>
+      </div>
+      <span class="r-switch is-on" aria-hidden="true"><i></i></span>
+    </div>
+    <div class="set-row">
+      <div>
+        <span class="set-label">首页金额脱敏隐藏</span>
+      </div>
+      <span class="r-switch" aria-hidden="true"><i></i></span>
+    </div>
+    <a class="set-row" href="alerts.html">
+      <div>
+        <span class="set-label">导出月度财务报表</span>
+        <span class="set-sub">支持本地 CSV 与年度汇总</span>
+      </div>
+      <span class="set-val"><svg class="ico chev"><use href="#i-right"/></svg></span>
+    </a>
+  </section>
+
+  <p class="ver-foot num">青账 v2.4.0 · 数据仅保存在本地加密空间</p>
+</main>
+</body>
+</html>
