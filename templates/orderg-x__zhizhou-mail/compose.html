@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop mac">
+<title>撰写邮件 · 纸舟邮</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.compose-fields {
+  flex: none;
+  padding: 6px 24px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.frow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.frow:last-child { border-bottom: 0; }
+.flbl { width: 52px; font-size: var(--fs-xs); color: var(--muted); flex: none; }
+.chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px 0 6px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  color: var(--text);
+}
+.chip i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-style: normal;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+}
+.chip.terra i { background: var(--accent); }
+.chip.sage i { background: var(--sage); }
+.chip svg.i { width: 12px; height: 12px; color: var(--muted); }
+.subj-val {
+  flex: 1;
+  font: 700 18px/1.35 var(--serif);
+  color: var(--text);
+}
+.fmt-bar {
+  height: 40px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--pane-list);
+}
+.fmt-bar .ib { width: 28px; height: 28px; }
+.fmt-bar .saved { margin-left: auto; font-size: var(--fs-xs); color: var(--sage); display: inline-flex; align-items: center; gap: 6px; }
+.fmt-bar .saved i { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
+
+.editor-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 20px 24px;
+  font-size: var(--fs-md);
+  line-height: 1.8;
+  color: var(--text-2);
+}
+.editor-body p + p { margin-top: 12px; }
+.editor-list {
+  margin: 12px 0;
+  padding-left: 18px;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  background: var(--accent);
+  vertical-align: -3px;
+  margin-left: 2px;
+}
+
+.compose-foot {
+  flex: none;
+  padding: 14px 24px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--pane-list);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.draft-atts { display: flex; gap: 10px; flex-wrap: wrap; }
+.att-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: var(--fs-xs);
+}
+.att-chip svg.i { width: 14px; height: 14px; color: var(--primary); }
+.att-chip span { color: var(--muted); }
+.send-row { display: flex; align-items: center; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="win">
+  <aside class="side" aria-label="邮件目录">
+    <a class="acct-btn" href="inbox.html">
+      <span class="acct-mark"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
+      <span class="acct-meta">
+        <b>林知微 · 纸舟邮</b>
+        <span>zhiwei@example.com</span>
+      </span>
+      <svg class="i chev" aria-hidden="true"><use href="icons.svg#chev-ud"></use></svg>
+    </a>
+
+    <a class="compose-cta on" href="compose.html"><svg class="i" aria-hidden="true"><use href="icons.svg#pen"></use></svg>正在撰写草稿</a>
+
+    <nav class="nav-group" aria-label="主文件夹">
+      <a class="nav-item" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inbox"></use></svg>收件箱<span class="cnt">18</span></a>
+      <a class="nav-item on" href="compose.html"><svg class="i" aria-hidden="true"><use href="icons.svg#file"></use></svg>草稿箱<span class="cnt">4</span></a>
+      <a class="nav-item" href="thread.html"><svg class="i" aria-hidden="true"><use href="icons.svg#send"></use></svg>已发送</a>
+      <a class="nav-item" href="search.html"><svg class="i" aria-hidden="true"><use href="icons.svg#star"></use></svg>星标邮件<span class="cnt">6</span></a>
+      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#archive"></use></svg>已归档</a>
+      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#junk"></use></svg>垃圾箱<span class="cnt">3</span></a>
+      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#trash"></use></svg>废纸篓</a>
+    </nav>
+
+    <div class="nav-div"></div>
+    <div class="nav-sec">邮件标签</div>
+    <nav class="nav-group" aria-label="邮件标签">
+      <a class="nav-item" href="search.html"><i class="dot indigo"></i>项目推进<span class="cnt">24</span></a>
+      <a class="nav-item" href="thread.html"><i class="dot terra"></i>设计评审<span class="cnt">9</span></a>
+      <a class="nav-item" href="#"><i class="dot sage"></i>合作洽谈<span class="cnt">11</span></a>
+      <a class="nav-item" href="#"><i class="dot ochre"></i>财务对账<span class="cnt">5</span></a>
+      <a class="nav-item" href="#"><i class="dot plum"></i>系统通知<span class="cnt">32</span></a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="quota-row"><span>云端邮箱容量</span><span>5.7 GB / 15 GB</span></div>
+      <div class="quota-bar"><i></i></div>
+    </div>
+  </aside>
+
+  <section class="list-pane" aria-label="草稿列表">
+    <header class="pane-head">
+      <h1>草稿箱</h1>
+      <span class="cnt-badge">4 封</span>
+    </header>
+
+    <div class="search-wrap">
+      <a class="search-box" href="search.html">
+        <svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>
+        <span>在草稿箱中筛选…</span>
+        <kbd>⌘K</kbd>
+      </a>
+    </div>
+
+    <div class="mail-list">
+      <a class="mcard on" href="compose.html">
+        <div class="mcard-top">
+          <span class="mcard-name">致：许宁远、宋清禾</span>
+          <span class="mcard-time">刚刚保存</span>
+        </div>
+        <div class="mcard-sub">秋禾工作坊冬季开放日策展方案与预算确认</div>
+        <div class="mcard-snip">宁远、清禾好，综合上周两次场地踏勘记录，我将冬季开放日的动线布置与物料清单整理成了正式提案。</div>
+        <div class="mcard-tags">
+          <span class="pill accent">草稿</span>
+          <span class="pill sage">合作洽谈</span>
+        </div>
+      </a>
+
+      <a class="mcard" href="#">
+        <div class="mcard-top">
+          <span class="mcard-name">致：程远山</span>
+          <span class="mcard-time">昨天 19:20</span>
+        </div>
+        <div class="mcard-sub">关于新季度设计规范组件库的迁移建议</div>
+        <div class="mcard-snip">建议先冻结旧版表单控件的视觉迭代，把精力集中到表格筛选和空状态组件的重构上。</div>
+        <div class="mcard-tags">
+          <span class="pill accent">草稿</span>
+          <span class="pill primary">项目推进</span>
+        </div>
+      </a>
+
+      <a class="mcard" href="#">
+        <div class="mcard-top">
+          <span class="mcard-name">致：全体设计部同事</span>
+          <span class="mcard-time">11月28日</span>
+        </div>
+        <div class="mcard-sub">十二月双周设计分享会主题征集通知</div>
+        <div class="mcard-snip">下周四下午三点在四楼茶室举行本年度最后一次内部交流，欢迎大家提前提交想聊的案例。</div>
+        <div class="mcard-tags">
+          <span class="pill accent">草稿</span>
+        </div>
+      </a>
+
+      <a class="mcard" href="#">
+        <div class="mcard-top">
+          <span class="mcard-name">致：周叙白 · 财务部</span>
+          <span class="mcard-time">11月25日</span>
+        </div>
+        <div class="mcard-sub">印刷打样备用金申请说明</div>
+        <div class="mcard-snip">附件为两家印厂的纸张打样报价单，预计总金额在四千六百元左右，麻烦协助走审批流程。</div>
+        <div class="mcard-tags">
+          <span class="pill accent">草稿</span>
+          <span class="pill ochre">财务对账</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <main class="read-pane" aria-label="邮件编辑器">
+    <header class="toolbar">
+      <span style="font-weight:600;color:var(--text);">撰写新邮件</span>
+      <span class="pill accent" style="margin-left:6px;">自动存稿</span>
+      <span class="spacer"></span>
+      <a class="ib" href="#" title="定时发送"><svg class="i" aria-hidden="true"><use href="icons.svg#clock"></use></svg></a>
+      <a class="ib" href="inbox.html" title="舍弃草稿"><svg class="i" aria-hidden="true"><use href="icons.svg#trash"></use></svg></a>
+    </header>
+
+    <div class="compose-fields">
+      <div class="frow">
+        <span class="flbl">收件人</span>
+        <div class="chips">
+          <span class="chip"><i>许</i>许宁远 &lt;ningyuan@example.com&gt;<svg class="i" aria-hidden="true"><use href="icons.svg#x"></use></svg></span>
+          <span class="chip terra"><i>宋</i>宋清禾 &lt;qinghe@example.com&gt;<svg class="i" aria-hidden="true"><use href="icons.svg#x"></use></svg></span>
+        </div>
+      </div>
+      <div class="frow">
+        <span class="flbl">抄送</span>
+        <div class="chips">
+          <span class="chip sage"><i>叶</i>叶明川 &lt;mingchuan@example.com&gt;<svg class="i" aria-hidden="true"><use href="icons.svg#x"></use></svg></span>
+        </div>
+      </div>
+      <div class="frow">
+        <span class="flbl">主题</span>
+        <div class="subj-val">秋禾工作坊冬季开放日策展方案与预算确认</div>
+      </div>
+    </div>
+
+    <div class="fmt-bar">
+      <a class="ib" href="#" title="加粗"><svg class="i" aria-hidden="true"><use href="icons.svg#bold"></use></svg></a>
+      <a class="ib" href="#" title="斜体"><svg class="i" aria-hidden="true"><use href="icons.svg#italic"></use></svg></a>
+      <a class="ib" href="#" title="列表"><svg class="i" aria-hidden="true"><use href="icons.svg#list"></use></svg></a>
+      <a class="ib" href="#" title="引用"><svg class="i" aria-hidden="true"><use href="icons.svg#quote"></use></svg></a>
+      <span class="tb-sep"></span>
+      <a class="ib" href="#" title="插入附件"><svg class="i" aria-hidden="true"><use href="icons.svg#clip"></use></svg></a>
+      <a class="ib" href="#" title="添加标签"><svg class="i" aria-hidden="true"><use href="icons.svg#tag"></use></svg></a>
+      <span class="saved"><i></i>已于 10:45 自动保存到草稿箱</span>
+    </div>
+
+    <div class="editor-body">
+      <p>宁远、清禾好：</p>
+      <p>综合上周两次场地踏勘记录，我将冬季开放日的动线布置、物料工艺与现场分工整理成了正式提案，烦请两位审阅以下三项核心事项：</p>
+      <ul class="editor-list">
+        <li><b>空间动线：</b>入口处保留 6 米过渡展廊，采用亚麻布垂挂导视牌，避免遮挡南侧自然采光。</li>
+        <li><b>物料打样：</b>纪念册封面确定使用 280 克棉质特种纸，本周四下午由清禾前往印厂核对专色。</li>
+        <li><b>嘉宾日程：</b>四场对谈控制在每场 45 分钟，预留 15 分钟现场问答与手工装帧体验环节。</li>
+      </ul>
+      <p>附件包含完整的平面尺寸图和分项预算表，如无异议，我们明早十点就同步发给施工与供应方备料。<span class="caret"></span></p>
+    </div>
+
+    <div class="compose-foot">
+      <div class="draft-atts">
+        <span class="att-chip"><svg class="i" aria-hidden="true"><use href="icons.svg#file"></use></svg>冬季开放日动线平面图.pdf <span>3.4 MB</span></span>
+        <span class="att-chip"><svg class="i" aria-hidden="true"><use href="icons.svg#clip"></use></svg>物料与搭建分项预算.xlsx <span>412 KB</span></span>
+      </div>
+      <div class="send-row">
+        <a class="tb-btn" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#clip"></use></svg>添加附件</a>
+        <a class="tb-btn" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#clock"></use></svg>定时发送</a>
+        <span class="spacer"></span>
+        <a class="tb-btn" href="inbox.html">存入草稿</a>
+        <a class="tb-btn primary" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#send"></use></svg>立即发送</a>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
