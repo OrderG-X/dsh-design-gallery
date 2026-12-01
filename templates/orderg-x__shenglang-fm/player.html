@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>播放器 · 声浪电台</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  body {
+    background: radial-gradient(circle at 50% 18%, #1C5668 0%, #11232B 42%, #0E0F13 80%);
+  }
+  .pl-wrap {
+    min-height: 100vh;
+    padding: calc(var(--status-h) + 6px) 22px calc(var(--home-bar) + 18px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .pl-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pl-from {
+    text-align: center;
+    min-height: 44px;
+    min-width: 88px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pl-kicker { font-size: 11px; color: #A6D6DF; letter-spacing: 0.08em; }
+  .pl-show { font-size: 14px; font-weight: 700; color: #FFFFFF; margin-top: 2px; }
+
+  .art-stage {
+    margin: 18px auto 16px;
+    width: 264px;
+    height: 264px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.56);
+  }
+  .art-stage svg { width: 100%; height: 100%; }
+
+  .track-info { text-align: center; margin-bottom: 18px; }
+  .track-title { font-size: 20px; font-weight: 800; line-height: 1.35; color: #FFFFFF; }
+  .track-sub { font-size: 13.5px; color: #B4C8D0; margin-top: 5px; }
+
+  .wave-box { margin-bottom: 18px; }
+  .wave-svg { width: 100%; height: 42px; }
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .time-row .cur { color: var(--gold); font-weight: 700; }
+
+  .transport {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    margin-bottom: 22px;
+  }
+  .tr-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: #F4F5F8;
+    display: inline-grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .tr-play {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--on-gold);
+    display: inline-grid;
+    place-items: center;
+    box-shadow: 0 10px 26px rgba(244, 186, 78, 0.35);
+  }
+  .tr-play .ico { width: 28px; height: 28px; }
+
+  .pl-tools {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .pt-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 48px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #C7D0DC;
+  }
+  .pt-btn.on { color: var(--gold); }
+  .pt-val { font-family: var(--font-mono); font-size: 13px; font-weight: 800; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 6v12M18 6l-9 6 9 6z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 6v12M6 6l9 6-9 6z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></symbol>
+  <symbol id="i-eq" viewBox="0 0 24 24"><path d="M6 17V9M12 19V5M18 15v-5"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 7h12M4 12h10M4 17h7M17 13v6l4.5-3z"/></symbol>
+</svg>
+
+<header class="status transparent" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<main class="pl-wrap">
+  <div class="pl-top">
+    <a class="icon-btn" href="discover.html" aria-label="收起播放器"><svg class="ico"><use href="#i-down"/></svg></a>
+    <a class="pl-from" href="podcast.html">
+      <div class="pl-kicker">正在播放</div>
+      <div class="pl-show">海风与城市</div>
+    </a>
+    <a class="icon-btn" href="episode.html" aria-label="单集笔记"><svg class="ico"><use href="#i-note"/></svg></a>
+  </div>
+
+  <div class="art-stage">
+    <svg viewBox="0 0 264 264" aria-hidden="true">
+      <rect width="264" height="264" fill="#0D303D"/>
+      <circle cx="192" cy="70" r="42" fill="#F4BA4E"/>
+      <circle cx="192" cy="70" r="58" fill="none" stroke="#F4BA4E" stroke-opacity=".28" stroke-width="2"/>
+      <path d="M0 168q66-36 132 0t132 0v96H0z" fill="#1A6170"/>
+      <path d="M0 202q66-26 132 0t132 0v62H0z" fill="#3CC6AD"/>
+      <rect x="54" y="78" width="28" height="104" fill="#F4F5F8"/>
+      <rect x="54" y="106" width="28" height="16" fill="#ED6A82"/>
+      <rect x="54" y="138" width="28" height="16" fill="#ED6A82"/>
+      <path d="M48 78l20-26 20 26z" fill="#ED6A82"/>
+      <path d="M88 64l82-18v34z" fill="#F4BA4E" opacity=".24"/>
+      <circle cx="132" cy="132" r="108" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div>
+    <div class="track-info">
+      <h1 class="track-title">EP.48 滨海旧码头的凌晨五点</h1>
+      <div class="track-sub">林屿 · 季声 · 第 2 章 老码头卸冰与鱼市</div>
+    </div>
+
+    <div class="wave-box">
+      <svg class="wave-svg" viewBox="0 0 346 42" aria-hidden="true">
+        <g fill="#F4BA4E">
+          <rect x="2" y="15" width="4" height="12" rx="2"/><rect x="11" y="10" width="4" height="22" rx="2"/>
+          <rect x="20" y="6" width="4" height="30" rx="2"/><rect x="29" y="13" width="4" height="16" rx="2"/>
+          <rect x="38" y="4" width="4" height="34" rx="2"/><rect x="47" y="11" width="4" height="20" rx="2"/>
+          <rect x="56" y="16" width="4" height="10" rx="2"/><rect x="65" y="8" width="4" height="26" rx="2"/>
+          <rect x="74" y="5" width="4" height="32" rx="2"/><rect x="83" y="12" width="4" height="18" rx="2"/>
+          <rect x="92" y="15" width="4" height="12" rx="2"/><rect x="101" y="7" width="4" height="28" rx="2"/>
+          <rect x="110" y="3" width="4" height="36" rx="2"/><rect x="119" y="11" width="4" height="20" rx="2"/>
+          <rect x="128" y="14" width="4" height="14" rx="2"/><rect x="137" y="8" width="4" height="26" rx="2"/>
+        </g>
+        <g fill="rgba(255,255,255,0.24)">
+          <rect x="146" y="12" width="4" height="18" rx="2"/><rect x="155" y="6" width="4" height="30" rx="2"/>
+          <rect x="164" y="15" width="4" height="12" rx="2"/><rect x="173" y="9" width="4" height="24" rx="2"/>
+          <rect x="182" y="4" width="4" height="34" rx="2"/><rect x="191" y="13" width="4" height="16" rx="2"/>
+          <rect x="200" y="10" width="4" height="22" rx="2"/><rect x="209" y="16" width="4" height="10" rx="2"/>
+          <rect x="218" y="7" width="4" height="28" rx="2"/><rect x="227" y="12" width="4" height="18" rx="2"/>
+          <rect x="236" y="5" width="4" height="32" rx="2"/><rect x="245" y="14" width="4" height="14" rx="2"/>
+          <rect x="254" y="8" width="4" height="26" rx="2"/><rect x="263" y="11" width="4" height="20" rx="2"/>
+          <rect x="272" y="15" width="4" height="12" rx="2"/><rect x="281" y="6" width="4" height="30" rx="2"/>
+          <rect x="290" y="10" width="4" height="22" rx="2"/><rect x="299" y="14" width="4" height="14" rx="2"/>
+          <rect x="308" y="9" width="4" height="24" rx="2"/><rect x="317" y="13" width="4" height="16" rx="2"/>
+          <rect x="326" y="16" width="4" height="10" rx="2"/><rect x="335" y="12" width="4" height="18" rx="2"/>
+        </g>
+        <circle cx="143" cy="21" r="6" fill="#FFFFFF"/>
+      </svg>
+      <div class="time-row">
+        <span class="cur">18:42</span>
+        <span>−27:33</span>
+      </div>
+    </div>
+
+    <div class="transport">
+      <a class="tr-btn" href="queue.html" aria-label="上一集"><svg class="ico fill"><use href="#i-prev"/></svg></a>
+      <button class="tr-btn mono" type="button" aria-label="后退 15 秒">−15s</button>
+      <button class="tr-play" type="button" aria-label="暂停"><svg class="ico fill"><use href="#i-pause"/></svg></button>
+      <button class="tr-btn mono" type="button" aria-label="前进 30 秒">+30s</button>
+      <a class="tr-btn" href="queue.html" aria-label="下一集"><svg class="ico fill"><use href="#i-next"/></svg></a>
+    </div>
+
+    <div class="pl-tools">
+      <button class="pt-btn on" type="button"><span class="pt-val">1.25×</span><span>倍速</span></button>
+      <button class="pt-btn" type="button"><svg class="ico"><use href="#i-moon"/></svg><span>定时</span></button>
+      <button class="pt-btn on" type="button"><svg class="ico"><use href="#i-eq"/></svg><span>人声</span></button>
+      <a class="pt-btn" href="queue.html"><svg class="ico"><use href="#i-queue"/></svg><span>队列</span></a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

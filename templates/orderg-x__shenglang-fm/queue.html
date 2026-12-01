@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>待播队列 · 声浪电台</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .now-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: linear-gradient(135deg, #173440 0%, #1B202C 100%);
+    border: 1px solid rgba(244, 186, 78, 0.36);
+    border-radius: 16px;
+  }
+  .now-art { width: 54px; height: 54px; border-radius: 11px; overflow: hidden; flex: 0 0 54px; }
+  .now-art svg { width: 100%; height: 100%; }
+  .now-main { flex: 1; min-width: 0; }
+  .now-kicker { font-size: 11px; font-weight: 700; color: var(--gold); }
+  .now-title { font-size: 15px; font-weight: 700; color: #FFFFFF; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .now-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .q-list { overflow: hidden; }
+  .q-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 13px;
+    border-bottom: 1px solid var(--line);
+  }
+  .q-row:last-child { border-bottom: 0; }
+  .q-art { width: 46px; height: 46px; border-radius: 10px; overflow: hidden; flex: 0 0 46px; }
+  .q-art svg { width: 100%; height: 100%; }
+  .q-main { flex: 1; min-width: 0; }
+  .q-title { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .q-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .drag-mark {
+    width: 32px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    flex: 0 0 32px;
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 5.3-5.3 2.2 2.2-5.3z"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><rect x="4" y="5" width="4.5" height="14" rx="1"/><rect x="10" y="5" width="4.5" height="14" rx="1"/><path d="m16.5 6 3.5 12.5"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 7h12M4 12h10M4 17h7M17 13v6l4.5-3z"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="M6 9h12M6 15h12"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="topbar">
+  <span class="top-title">待播队列</span>
+  <a class="sec-link" href="discover.html">添加单集</a>
+</header>
+
+<main class="page no-mini">
+  <div class="sec-head" style="margin-top:4px">
+    <h2>正在播放</h2>
+    <span class="tnum" style="font-size:12px;color:var(--muted)">总剩余 3 小时 02 分</span>
+  </div>
+
+  <a class="now-card" href="player.html">
+    <div class="now-art"><svg viewBox="0 0 54 54"><rect width="54" height="54" fill="#0F3542"/><circle cx="38" cy="15" r="9" fill="#F4BA4E"/><path d="M0 36q14-8 27 0t27 0v18H0z" fill="#3CC6AD"/></svg></div>
+    <div class="now-main">
+      <div class="now-kicker">播放中 · 1.25×</div>
+      <div class="now-title">EP.48 滨海旧码头的凌晨五点</div>
+      <div class="now-sub tnum">海风与城市 · 剩 27 分钟</div>
+    </div>
+  </a>
+
+  <div class="sec-head">
+    <h2>接下来播放（4）</h2>
+    <span style="font-size:12px;color:var(--muted)">拖动调整顺序</span>
+  </div>
+
+  <div class="card q-list">
+    <a class="q-row" href="episode.html">
+      <div class="q-art"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#1F2233"/><path d="M18 16l-6 7 6 7M28 16l6 7-6 7" stroke="#F4BA4E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <div class="q-main">
+        <div class="q-title">EP.112 一个人做离线优先工具软件的三年账本</div>
+        <div class="q-meta tnum">代码之外 · 58 分钟</div>
+      </div>
+      <span class="drag-mark" aria-hidden="true"><svg class="ico"><use href="#i-drag"/></svg></span>
+    </a>
+
+    <a class="q-row" href="episode.html">
+      <div class="q-art"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#293823"/><circle cx="23" cy="25" r="11" fill="#B2C97D"/><circle cx="23" cy="25" r="5" fill="#293823"/></svg></div>
+      <div class="q-main">
+        <div class="q-title">EP.67 街角茶室如何靠八张木桌撑过十年租金潮</div>
+        <div class="q-meta tnum">茶桌经济学 · 39 分钟</div>
+      </div>
+      <span class="drag-mark" aria-hidden="true"><svg class="ico"><use href="#i-drag"/></svg></span>
+    </a>
+
+    <a class="q-row" href="episode.html">
+      <div class="q-art"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#5A1628"/><circle cx="23" cy="23" r="13" fill="#151014" stroke="#ED6A82" stroke-width="2.2"/><circle cx="23" cy="23" r="4" fill="#F4BA4E"/></svg></div>
+      <div class="q-main">
+        <div class="q-title">EP.29 弦乐与雨声：亚洲小成本悬疑片配乐拆解</div>
+        <div class="q-meta tnum">午夜胶片馆 · 44 分钟</div>
+      </div>
+      <span class="drag-mark" aria-hidden="true"><svg class="ico"><use href="#i-drag"/></svg></span>
+    </a>
+
+    <a class="q-row" href="episode.html">
+      <div class="q-art"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#1A1740"/><circle cx="23" cy="23" r="8" fill="#7C88FF"/><ellipse cx="23" cy="23" rx="18" ry="6" fill="none" stroke="#F4BA4E" stroke-width="2" transform="rotate(-22 23 23)"/></svg></div>
+      <div class="q-main">
+        <div class="q-title">EP.19 为什么木卫二冰层下的暗海让天文学家着迷</div>
+        <div class="q-meta tnum">星轨笔记 · 34 分钟</div>
+      </div>
+      <span class="drag-mark" aria-hidden="true"><svg class="ico"><use href="#i-drag"/></svg></span>
+    </a>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="discover.html"><svg class="ico"><use href="#i-compass"/></svg><span>发现</span></a>
+  <a class="tab" href="library.html"><svg class="ico"><use href="#i-lib"/></svg><span>订阅库</span></a>
+  <a class="tab is-on" href="queue.html" aria-current="page"><svg class="ico"><use href="#i-queue"/></svg><span>队列</span></a>
+</nav>
+</body>
+</html>
