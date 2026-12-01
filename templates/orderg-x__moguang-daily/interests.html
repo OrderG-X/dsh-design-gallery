@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>兴趣 · 墨光日报</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .group-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    padding: 14px 0 8px;
+    border-bottom: 1.5px solid var(--rule-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .group-title span {
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .topic-list { margin-bottom: 10px; }
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .topic-row:last-child { border-bottom: 0; }
+  .topic-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-sm);
+    overflow: hidden;
+    flex: 0 0 48px;
+    border: 1px solid rgba(22, 21, 19, 0.1);
+  }
+  .topic-icon svg { width: 100%; height: 100%; }
+  .topic-info { flex: 1; min-width: 0; }
+  .topic-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .topic-desc { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+  .topic-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 72px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--r-sm);
+    border: 1.5px solid var(--rule-strong);
+    background: var(--surface);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--ink);
+    flex: 0 0 auto;
+  }
+  .topic-toggle.is-on {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on);
+  }
+  .summary-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    margin-bottom: 8px;
+    font-size: var(--fs-xs);
+    color: var(--ink-2);
+  }
+  .summary-bar strong { color: var(--primary); font-size: var(--fs-sm); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></symbol>
+  <symbol id="i-bm" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14.8l-6.5-3.8-6.5 3.8V5.5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M7 8.5h10M7 12h6M7 15.5h8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 19.2c1.2-3.5 4-5.2 7-5.2s5.8 1.7 7 5.2"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="masthead thin">
+  <a class="nav-btn" href="drawer.html" aria-label="版面目录"><svg class="ico"><use href="#i-menu"/></svg></a>
+  <span class="masthead-title">兴趣订阅</span>
+  <a class="nav-btn" href="search.html" aria-label="搜索议题"><svg class="ico"><use href="#i-search"/></svg></a>
+</header>
+
+<main class="page">
+  <div class="tabs-line" role="tablist" aria-label="兴趣分类">
+    <a class="tab-line-item is-on" href="interests.html" aria-current="page">议题</a>
+    <a class="tab-line-item" href="drawer.html">专栏作者</a>
+    <a class="tab-line-item" href="bookmarks.html">出品刊物</a>
+  </div>
+
+  <div class="summary-bar">
+    <span>已定制 <strong>6 个</strong> 议题，每日早刊优先编排</span>
+    <span class="mono">排序</span>
+  </div>
+
+  <h2 class="group-title">工程与科技 <span>每周约更新 18 篇</span></h2>
+  <ul class="topic-list">
+    <li class="topic-row">
+      <div class="topic-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" fill="#1E467A"/>
+          <rect x="13" y="13" width="22" height="22" fill="none" stroke="#FFFDF9" stroke-width="2.2"/>
+          <rect x="19" y="19" width="10" height="10" fill="#BD2C22"/>
+        </svg>
+      </div>
+      <div class="topic-info">
+        <div class="topic-name">芯片与硬件工程</div>
+        <div class="topic-desc">端侧算力、低功耗架构与精密制造</div>
+      </div>
+      <a class="topic-toggle is-on" href="#">已订阅</a>
+    </li>
+    <li class="topic-row">
+      <div class="topic-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" fill="#23201B"/>
+          <path d="M12 18l8 6-8 6M24 30h12" stroke="#F6F3EC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="topic-info">
+        <div class="topic-name">系统软件与开源</div>
+        <div class="topic-desc">编译器演进、内核调试与开发者工具</div>
+      </div>
+      <a class="topic-toggle is-on" href="#">已订阅</a>
+    </li>
+    <li class="topic-row">
+      <div class="topic-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" fill="#FBE9E7"/>
+          <circle cx="24" cy="24" r="11" fill="none" stroke="#BD2C22" stroke-width="2.5"/>
+          <circle cx="24" cy="24" r="4" fill="#161513"/>
+        </svg>
+      </div>
+      <div class="topic-info">
+        <div class="topic-name">人机交互与排版</div>
+        <div class="topic-desc">阅读器体验、中文字体与信息架构</div>
+      </div>
+      <a class="topic-toggle" href="#">+ 订阅</a>
+    </li>
+  </ul>
+
+  <h2 class="group-title">城市与自然 <span>每周约更新 12 篇</span></h2>
+  <ul class="topic-list">
+    <li class="topic-row">
+      <div class="topic-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" fill="#F9EFE0"/>
+          <path d="M10 36V20l14-9 14 9v16z" fill="#8A5212"/>
+          <rect x="20" y="24" width="8" height="12" fill="#FFFDF9"/>
+        </svg>
+      </div>
+      <div class="topic-info">
+        <div class="topic-name">城市建筑与更新</div>
+        <div class="topic-desc">街区改造、公共图书馆与轨道交通</div>
+      </div>
+      <a class="topic-toggle is-on" href="#">已订阅</a>
+    </li>
+    <li class="topic-row">
+      <div class="topic-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" fill="#E6F3EE"/>
+          <circle cx="24" cy="24" r="13" fill="#1E5D46"/>
+          <path d="M24 14v20M24 22l7-5M24 28l-7-5" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="topic-info">
+        <div class="topic-name">气候与绿色能源</div>
+        <div class="topic-desc">海岛微电网、储能网络与生态调查</div>
+      </div>
+      <a class="topic-toggle is-on" href="#">已订阅</a>
+    </li>
+    <li class="topic-row">
+      <div class="topic-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" fill="#E8EFF8"/>
+          <path d="M8 31q8-8 16 0t16 0" fill="none" stroke="#1E467A" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="31" cy="17" r="5" fill="#BD2C22"/>
+        </svg>
+      </div>
+      <div class="topic-info">
+        <div class="topic-name">地理与长途漫游</div>
+        <div class="topic-desc">旧铁路沿线纪行、河谷村落与手绘地图</div>
+      </div>
+      <a class="topic-toggle" href="#">+ 订阅</a>
+    </li>
+  </ul>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="home.html"><svg class="ico"><use href="#i-news"/></svg><span>头条</span></a>
+  <a class="tab is-on" href="interests.html" aria-current="page"><svg class="ico"><use href="#i-grid"/></svg><span>兴趣</span></a>
+  <a class="tab" href="bookmarks.html"><svg class="ico"><use href="#i-bm"/></svg><span>收藏</span></a>
+  <a class="tab" href="profile.html"><svg class="ico"><use href="#i-user"/></svg><span>我的</span></a>
+</nav>
+</body>
+</html>

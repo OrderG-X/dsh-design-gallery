@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>收藏 · 墨光日报</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .fp {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .fp.is-on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--surface);
+  }
+  .bm-card {
+    display: block;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    margin-bottom: 12px;
+  }
+  .bm-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .bm-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+  .bm-quote {
+    margin-top: 9px;
+    padding: 8px 11px;
+    background: var(--bg);
+    border-left: 3px solid var(--primary);
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .prog-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 11px;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .prog-track {
+    flex: 1;
+    height: 4px;
+    background: var(--surface-2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: var(--primary);
+  }
+  .bm-done { color: var(--pine); font-weight: 600; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></symbol>
+  <symbol id="i-bm" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14.8l-6.5-3.8-6.5 3.8V5.5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M7 8.5h10M7 12h6M7 15.5h8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 19.2c1.2-3.5 4-5.2 7-5.2s5.8 1.7 7 5.2"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<header class="masthead thin">
+  <a class="nav-btn" href="drawer.html" aria-label="版面目录"><svg class="ico"><use href="#i-menu"/></svg></a>
+  <span class="masthead-title">我的收藏</span>
+  <a class="nav-btn" href="search.html" aria-label="搜索收藏"><svg class="ico"><use href="#i-search"/></svg></a>
+</header>
+
+<main class="page">
+  <div class="filter-pills">
+    <a class="fp is-on" href="bookmarks.html">全部 · 12</a>
+    <a class="fp" href="#">稍后精读</a>
+    <a class="fp" href="#">划线摘录</a>
+  </div>
+
+  <a class="bm-card" href="article.html">
+    <div class="bm-top">
+      <span class="kicker">深度特稿 · 城市建筑</span>
+      <span class="tnum">今天收藏</span>
+    </div>
+    <h2 class="bm-title">把旧船坞改成市民图书馆：一场历时六年的空间更新实验</h2>
+    <div class="bm-quote">「好的公共空间不必抹平时间痕迹，当孩子们在龙门吊下翻开绘本，历史就留在日常里。」</div>
+    <div class="prog-row">
+      <div class="prog-track"><div class="prog-fill" style="width:68%"></div></div>
+      <span class="tnum">已读 68%</span>
+    </div>
+  </a>
+
+  <a class="bm-card" href="article.html">
+    <div class="bm-top">
+      <span class="kicker cobalt">芯片工程</span>
+      <span class="tnum">11 月 29 日</span>
+    </div>
+    <h2 class="bm-title">低功耗传感器架构演进：为什么微瓦级待机决定穿戴体验</h2>
+    <div class="prog-row">
+      <div class="prog-track"><div class="prog-fill" style="width:24%"></div></div>
+      <span class="tnum">还剩 4 分钟</span>
+    </div>
+  </a>
+
+  <a class="bm-card" href="article.html">
+    <div class="bm-top">
+      <span class="kicker pine">气候能源</span>
+      <span class="tnum">11 月 26 日</span>
+    </div>
+    <h2 class="bm-title">海岛微电网实录：台风过境后，十二小时如何实现自愈供电</h2>
+    <div class="bm-quote">「分布式储能节点在主网失压瞬间切换为构网模式，优先保障渔村冷链与卫生院电力。」</div>
+    <div class="prog-row">
+      <span class="bm-done">已读完 · 2 条划线</span>
+      <span class="tnum" style="margin-left:auto">离线可用</span>
+    </div>
+  </a>
+
+  <a class="bm-card" href="article.html">
+    <div class="bm-top">
+      <span class="kicker ochre">字体排版</span>
+      <span class="tnum">11 月 22 日</span>
+    </div>
+    <h2 class="bm-title">手机小屏读长文：中文宋体字重与行距的十年试错笔记</h2>
+    <div class="prog-row">
+      <span class="bm-done">已读完</span>
+      <span class="tnum" style="margin-left:auto">4 分钟</span>
+    </div>
+  </a>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="home.html"><svg class="ico"><use href="#i-news"/></svg><span>头条</span></a>
+  <a class="tab" href="interests.html"><svg class="ico"><use href="#i-grid"/></svg><span>兴趣</span></a>
+  <a class="tab is-on" href="bookmarks.html" aria-current="page"><svg class="ico fill"><use href="#i-bm"/></svg><span>收藏</span></a>
+  <a class="tab" href="profile.html"><svg class="ico"><use href="#i-user"/></svg><span>我的</span></a>
+</nav>
+</body>
+</html>
