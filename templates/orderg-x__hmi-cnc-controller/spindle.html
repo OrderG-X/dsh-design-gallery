@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800,initial-scale=1">
+<meta name="dsh-design" content="embedded 800x480">
+<title>锐锋数控 RF-800 · 主轴监控</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="hmi">
+    <header class="bar">
+      <div class="bar-l">
+        <span class="brand">锐锋 RF-800</span>
+        <span class="mode">AUTO</span>
+        <span class="prog"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-file"/></svg>程序 <b>O1024 叶轮粗铣</b></span>
+      </div>
+      <div class="bar-c"><i class="lamp ok"></i><span class="st-ok">自动运行中</span></div>
+      <div class="bar-r">
+        <span class="cnt warn num"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-bell"/></svg>1</span>
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#ic-network"/></svg>
+        <span class="who"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-user"/></svg>操作员 · 2 级</span>
+        <b class="clock num" data-var="clock">14:26:08</b>
+      </div>
+    </header>
+    <main class="main spindle">
+      <section class="panel axes">
+        <div class="ph"><span><b>工件坐标</b> · G54</span><span class="r">mm / °</span></div>
+        <div class="cols"><span>轴</span><span>位置</span><span>剩余</span></div>
+          <div class="row"><span class="ax">X</span><b class="v num" data-var="pos_x">-125.380</b><span class="dtg num">12.400</span></div>
+          <div class="row"><span class="ax">Y</span><b class="v num" data-var="pos_y">48.215</b><span class="dtg num">0.000</span></div>
+          <div class="row"><span class="ax">Z</span><b class="v num" data-var="pos_z">-12.006</b><span class="dtg num">3.500</span></div>
+          <div class="row"><span class="ax">A</span><b class="v num" data-var="pos_a">-15.000</b><span class="dtg num">0.000</span></div>
+          <div class="row"><span class="ax">C</span><b class="v num" data-var="pos_c">137.250</b><span class="dtg num">22.750</span></div>
+      </section>
+      <section class="panel">
+        <div class="ph"><span><b>主轴 S1</b> · T05 φ10 立铣</span><span class="r"><i class="lamp ok"></i><span class="st-ok">M03 顺时针</span></span></div>
+        <div class="sp-top">
+          <div class="gauge">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <g transform="rotate(135 60 60)" fill="none" stroke-width="10">
+                <circle cx="60" cy="60" r="50" stroke="#2C3540" stroke-dasharray="235.6 314.2" stroke-dashoffset="-0.0"/>
+                <circle cx="60" cy="60" r="50" stroke="#F2A93B" stroke-dasharray="39.3 314.2" stroke-dashoffset="-196.3"/>
+                <circle cx="60" cy="60" r="50" stroke="#3FA2F7" stroke-dasharray="121.7 314.2" stroke-dashoffset="-0.0"/>
+              </g>
+            </svg>
+            <div class="in"><b class="num" data-var="spindle_load">62</b><span>% 负载</span></div>
+          </div>
+          <div class="rpm">
+            <div class="lb">转速 rpm</div>
+            <div class="big num" data-var="spindle_rpm">12 000</div>
+            <div class="muted num">指令 12 000 rpm</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="lb">进给 F</span><span class="v num" data-var="feed">2 400<span class="u">mm/min</span></span></div>
+          <div class="stat"><span class="lb">主轴温度</span><span class="v num" data-var="spindle_temp">38.6<span class="u">°C</span></span></div>
+          <div class="stat"><span class="lb">进给倍率</span><span class="v num" data-var="feed_ovr">100<span class="u">%</span></span><div class="meter"><i style="width: 66.7%"></i></div></div>
+          <div class="stat"><span class="lb">主轴倍率</span><span class="v num" data-var="spindle_ovr">110<span class="u">%</span></span><div class="meter"><i class="warn" style="width: 73.3%"></i></div></div>
+        </div>
+      </section>
+      <section class="panel state">
+        <div class="ph"><b>机床状态</b></div>
+        <div class="row"><i class="lamp ok"></i>冷却液<span class="v st-ok">开</span></div>
+        <div class="row"><i class="lamp warn"></i>润滑<span class="v st-warn">油位低</span></div>
+        <div class="row"><i class="lamp ok"></i>防护门<span class="v st-ok">锁定</span></div>
+        <div class="row"><i class="lamp ok"></i>气压<span class="v num">0.62<span class="u">MPa</span></span></div>
+        <div class="row"><i class="lamp off"></i>排屑器<span class="v muted">停</span></div>
+      </section>
+      <section class="panel progbar">
+        <div class="blk">
+          <div class="line num"><span class="n">N0420</span><span data-var="block">G01 X-125.380 Y48.215 Z-12.006 F2400</span></div>
+          <div class="track num"><div class="bar2"><i style="width: 68%"></i></div><span data-var="progress">68 %</span><span>剩余 00:14:32</span></div>
+        </div>
+        <button class="btn hold" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-pause"/></svg>进给保持</button>
+        <button class="btn primary" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-play"/></svg>循环启动</button>
+      </section>
+    </main>
+    <nav class="keys" aria-label="软键">
+      <a class="key on" href="spindle.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-gauge"/></svg>主轴监控</a>
+      <a class="key" href="alarms.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-alert"/></svg>报警诊断<span class="badge warn num" data-var="alarm_count">1</span></a>
+      <a class="key" href="params.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-adjust"/></svg>加工参数</a>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-tool"/></svg>刀具表</button>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-file"/></svg>程序管理</button>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-settings"/></svg>系统设置</button>
+    </nav>
+  </div>
+</body>
+</html>

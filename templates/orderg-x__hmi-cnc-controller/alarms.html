@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800,initial-scale=1">
+<meta name="dsh-design" content="embedded 800x480">
+<title>锐锋数控 RF-800 · 报警诊断</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="hmi">
+    <header class="bar">
+      <div class="bar-l">
+        <span class="brand">锐锋 RF-800</span>
+        <span class="mode">AUTO</span>
+        <span class="prog"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-file"/></svg>程序 <b>O1024 叶轮粗铣</b></span>
+      </div>
+      <div class="bar-c"><i class="lamp warn"></i><span class="st-warn">进给保持</span></div>
+      <div class="bar-r">
+        <span class="cnt alarm num"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-bell"/></svg>2</span>
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#ic-network"/></svg>
+        <span class="who"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-user"/></svg>操作员 · 2 级</span>
+        <b class="clock num" data-var="clock">14:32:05</b>
+      </div>
+    </header>
+    <main class="main alarms">
+      <div class="banner" role="alert">
+        <svg class="ic s24" aria-hidden="true"><use href="icons.svg#ic-alert"/></svg>
+        <span class="code num">2041</span>
+        <span class="msg">主轴过载：负载 118 % 超过上限 110 %，已进给保持</span>
+        <span class="t num">14:31:52</span>
+        <button class="btn sm" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-check"/></svg>确认</button>
+      </div>
+      <section class="panel tbl">
+        <div class="ph"><span><b>报警记录</b> · 当前 2 条</span><span class="r">按时间倒序</span></div>
+        <div class="thead"><span>级别</span><span>代码</span><span>内容</span><span>时间</span><span>状态</span></div>
+          <div class="tr sel"><span class="lv"><i class="lamp alarm"></i><span class="st-alarm">报警</span></span><span class="num">2041</span><span>主轴过载</span><span class="num">14:31:52</span><span class="st-alarm">未确认</span></div>
+          <div class="tr "><span class="lv"><i class="lamp warn"></i><span class="st-warn">警告</span></span><span class="num">2110</span><span>润滑油位低</span><span class="num">14:02:17</span><span class="">已确认</span></div>
+          <div class="tr "><span class="lv"><i class="lamp ok"></i><span class="">提示</span></span><span class="num">3005</span><span>T05 寿命剩余 8 %</span><span class="num">13:47:40</span><span class="">已确认</span></div>
+          <div class="tr past"><span class="lv"><i class="lamp off"></i><span class="">报警</span></span><span class="num">1503</span><span>X 轴跟随误差过大</span><span class="num">12-03 18:20</span><span class="">已清除</span></div>
+          <div class="tr past"><span class="lv"><i class="lamp off"></i><span class="">警告</span></span><span class="num">2207</span><span>冷却液温度高</span><span class="num">12-03 16:05</span><span class="">已清除</span></div>
+        <div class="tfoot num">历史 128 条 · 第 1 / 26 页</div>
+      </section>
+      <section class="panel diag">
+        <div class="ph"><span><b>诊断</b> · 2041 主轴过载</span></div>
+        <div class="body">
+          <div class="sig">
+            <div><div class="lb">主轴负载</div><div class="v num st-alarm" data-var="spindle_load">118<span class="u">%</span></div></div>
+            <div><div class="lb">转速</div><div class="v num" data-var="spindle_rpm">9 860<span class="u">rpm</span></div></div>
+          </div>
+          <div class="sig2 num"><span>进给倍率 <b>100 %</b></span><span>切削深度 <b>2.50 mm</b></span></div>
+          <div class="steps">
+            <div class="lb">处理建议</div>
+            <ol>
+              <li><b class="num">1</b>把切削深度降到 1.50 mm 以内</li>
+              <li><b class="num">2</b>检查刀具 T05 是否磨损、崩刃</li>
+              <li><b class="num">3</b>确认后按「复位」继续加工</li>
+            </ol>
+          </div>
+          <div class="actions">
+            <button class="btn sm" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-refresh"/></svg>复位</button>
+            <a class="btn sm primary" href="params.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-adjust"/></svg>调参数</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <nav class="keys" aria-label="软键">
+      <a class="key" href="spindle.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-gauge"/></svg>主轴监控</a>
+      <a class="key on" href="alarms.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-alert"/></svg>报警诊断<span class="badge alarm num" data-var="alarm_count">2</span></a>
+      <a class="key" href="params.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-adjust"/></svg>加工参数</a>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-tool"/></svg>刀具表</button>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-file"/></svg>程序管理</button>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-settings"/></svg>系统设置</button>
+    </nav>
+  </div>
+</body>
+</html>
