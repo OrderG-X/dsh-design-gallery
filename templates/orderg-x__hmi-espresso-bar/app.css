@@ -1,0 +1,432 @@
+/* 醇萃 Barista M3 · 嵌入式咖啡机 HMI · 版式与控件 */
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: var(--fs-2)/1.3 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 38px minmax(0, 1fr) 48px;
+}
+
+.i {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.i-sm { width: 13px; height: 13px; }
+.i-lg { width: 22px; height: 22px; }
+
+/* ── 顶栏 ─────────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--primary);
+}
+
+.brand-txt {
+  font: 700 var(--fs-2)/1 var(--font-sans);
+  color: var(--text);
+  letter-spacing: .02em;
+}
+
+.top-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  white-space: nowrap;
+  font: 700 var(--fs-1)/1 var(--font-sans);
+  color: var(--muted);
+}
+
+.chip-ok { color: var(--primary); border-color: var(--primary); }
+.chip-warn { color: var(--amber); border-color: var(--amber); }
+
+.tm {
+  font: 700 var(--fs-3)/1 var(--font-mono);
+  color: var(--cream);
+}
+
+/* ── 主区 ─────────────────────────────────────────────── */
+.stage {
+  min-height: 0;
+  padding: 8px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: var(--fs-1)/1 var(--font-sans);
+  letter-spacing: .16em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sec-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: var(--fs-1)/1 var(--font-mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ── 饮品网格 ─────────────────────────────────────────── */
+.drinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+}
+
+.drink {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 9px;
+  min-height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r);
+  text-decoration: none;
+  color: var(--text);
+}
+
+.drink.is-on {
+  background: var(--surface-2);
+  border-color: var(--primary);
+}
+
+.drink-name {
+  font: 700 var(--fs-3)/1 var(--font-sans);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.drink.is-on .drink-name { color: var(--cream); }
+
+.drink-meta {
+  font: var(--fs-1)/1 var(--font-mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.drink-tag {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  color: var(--primary);
+}
+
+/* ── 大按钮 ───────────────────────────────────────────── */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  height: 44px;
+  border-radius: var(--r);
+  text-decoration: none;
+  white-space: nowrap;
+  font: 700 var(--fs-2)/1 var(--font-sans);
+}
+
+.btn .i { width: 18px; height: 18px; }
+
+.btn-go {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+}
+
+.btn-stop {
+  background: transparent;
+  color: var(--rust);
+  border: 1px solid var(--rust);
+}
+
+.btn-pause {
+  background: transparent;
+  color: var(--amber);
+  border: 1px solid var(--amber);
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.btn-row.is-one { grid-template-columns: minmax(0, 1fr); }
+
+/* ── 底部导航 ─────────────────────────────────────────── */
+.navbar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  font: 700 var(--fs-2)/1 var(--font-sans);
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 2px solid transparent;
+}
+
+.nav-item:last-child { border-right: 0; }
+
+.nav-item.is-active {
+  color: var(--primary);
+  background: var(--surface-2);
+  border-bottom-color: var(--primary);
+}
+
+/* ── 萃取屏 ───────────────────────────────────────────── */
+.readouts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+.readout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r);
+  min-height: 44px;
+}
+
+.hero {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.hero .n {
+  font: 700 var(--fs-4)/1 var(--font-mono);
+  letter-spacing: -.03em;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.hero .u {
+  font: 700 var(--fs-2)/1 var(--font-sans);
+  color: var(--muted);
+}
+
+.bar {
+  height: 12px;
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+
+.bar-fill.is-warm { background: var(--amber); }
+
+.zone {
+  position: relative;
+  height: 12px;
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.zone-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--cream);
+}
+
+.zone-fill {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-row .bar { flex: 1; }
+
+.progress-row .pct {
+  font: 700 var(--fs-2)/1 var(--font-mono);
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+/* ── 清洁屏 ───────────────────────────────────────────── */
+.stage.is-clean {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: 10px;
+}
+
+.stage.is-clean .sec-head { grid-column: 1 / -1; }
+.stage.is-clean .progs { grid-column: 1; grid-row: 2; }
+.stage.is-clean .clean-actions { grid-column: 2; grid-row: 2; }
+
+.clean-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.progs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+}
+
+.prog {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  min-height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--line);
+  border-radius: var(--r);
+}
+
+.prog.is-run { border-left-color: var(--primary); }
+.prog.is-done { border-left-color: var(--cream); }
+
+.prog-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--primary);
+}
+
+.prog-name {
+  font: 700 var(--fs-2)/1 var(--font-sans);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.prog-note {
+  font: var(--fs-1)/1 var(--font-mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.prog-state {
+  margin-left: auto;
+  font: 700 var(--fs-1)/1 var(--font-sans);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.prog.is-run .prog-state { color: var(--primary); }
+.prog.is-done .prog-state { color: var(--cream); }
+
+.step-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.step-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.step-dots i.on { background: var(--primary); }

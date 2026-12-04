@@ -1,0 +1,94 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+* { box-sizing: border-box; }
+body { font-family: var(--font); font-size: var(--fs-1); font-weight: var(--w-regular); line-height: 1.3; color: var(--text); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+.num { font-variant-numeric: tabular-nums; }
+.ic { width: 24px; height: 24px; flex: none; display: block; }
+.ic.s20 { width: 20px; height: 20px; }
+.ic.s16 { width: 16px; height: 16px; }
+.ic.s32 { width: 32px; height: 32px; }
+.muted { color: var(--muted); }
+
+/* 整屏 480×480：顶栏 40 + 主角 + 底部四键坞 64 */
+.panel { width: 480px; height: 480px; padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 12px; }
+.top { height: 40px; flex: none; display: flex; align-items: center; justify-content: space-between; }
+.top .t { display: flex; align-items: baseline; gap: 10px; }
+.top .t b { font-size: var(--fs-2); font-weight: var(--w-bold); }
+.top .r { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+.top .r .clock { color: var(--text); font-size: var(--fs-2); }
+.top .hum { display: flex; align-items: center; gap: 4px; }
+
+/* 底部四键坞：一整条实体按键，选中的抬起一档、图标换实心 */
+.dock { height: 64px; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); }
+.dock a, .dock button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--muted); border-radius: 16px; }
+.dock a:active, .dock button:active { background: var(--raised); }
+.dock .on { background: var(--raised); color: var(--text); }
+.dock .on .ic { color: var(--primary); }
+
+/* ── 温控主盘 ── */
+.dial { flex: 1; position: relative; min-height: 0; }
+.dial svg.arc { position: absolute; left: 50%; top: 0; width: 268px; height: 268px; margin-left: -134px; }
+.dial .core { position: absolute; left: 0; right: 0; top: 70px; display: flex; flex-direction: column; align-items: center; }
+.dial .mode { display: flex; align-items: center; gap: 6px; color: var(--primary); }
+.dial .temp { display: flex; align-items: flex-start; font-size: var(--fs-4); font-weight: var(--w-regular); line-height: 1.15; letter-spacing: -.02em; margin: 4px 0 6px; }
+.dial .temp sup { font-size: var(--fs-3); color: var(--muted); margin: 6px 0 0 4px; letter-spacing: 0; }
+.dial .end { position: absolute; top: 226px; color: var(--muted); }
+.dial .end.lo { left: 126px; }
+.dial .end.hi { right: 126px; }
+.step { position: absolute; top: 102px; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--line-2); }
+.step:active { background: var(--raised); }
+.step.minus { left: 0; }
+.step.plus { right: 0; }
+.ctl { height: 56px; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ctl button { display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); text-align: left; }
+.ctl button:active { background: var(--raised); }
+.ctl .lb { display: block; color: var(--muted); }
+.ctl .v { display: block; font-size: var(--fs-2); font-weight: var(--w-bold); }
+.ctl .heat { color: var(--primary); }
+.ctl .chev { margin-left: auto; color: var(--muted); font-size: var(--fs-2); }
+
+/* ── 场景 ── */
+.grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 12px; min-height: 0; }
+.scene { display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); text-align: left; }
+.scene:active { background: var(--raised); }
+.scene .ic { color: var(--muted); }
+.scene b { display: block; font-size: var(--fs-2); font-weight: var(--w-bold); }
+.scene span { display: block; color: var(--muted); margin-top: 2px; }
+.scene.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.scene.on .ic, .scene.on span { color: var(--on-primary-2); }
+
+/* ── 空气新风 ── */
+.hero { height: 120px; flex: none; display: grid; grid-template-columns: 1fr 200px; }
+.pm { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: end; column-gap: 12px; row-gap: 10px; align-content: center; }
+.pm .lb { grid-column: 1 / -1; }
+.pm .lb { color: var(--muted); }
+.pm .big { display: flex; align-items: baseline; gap: 6px; font-size: var(--fs-4); line-height: 1.2; }
+.pm .big b { font-weight: var(--w-regular); }
+.pm .big span { font-size: var(--fs-1); color: var(--muted); }
+.pm .q { display: flex; align-items: center; gap: 8px; font-size: var(--fs-2); color: var(--ok); padding-bottom: 14px; }
+.lamp { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); }
+.list { border-left: 1px solid var(--line); padding-left: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+.list div { display: flex; align-items: baseline; justify-content: space-between; }
+.list .lb { color: var(--muted); }
+.list .v { font-size: var(--fs-3); font-weight: var(--w-regular); }
+.list .v span { font-size: var(--fs-1); color: var(--muted); margin-left: 4px; }
+.chart { height: 80px; flex: none; padding: 10px 12px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); display: flex; flex-direction: column; }
+.chart .h { display: flex; justify-content: space-between; color: var(--muted); }
+.bars { flex: 1; display: flex; align-items: flex-end; gap: 6px; margin-top: 8px; }
+.bars i { flex: 1; background: var(--ok); border-radius: 2px 2px 0 0; min-height: 2px; }
+.bars i.mid { background: var(--primary); }
+.bars i.now { background: var(--text); }
+.fan { height: 48px; flex: none; display: flex; align-items: center; gap: 12px; }
+.fan .lb { width: 52px; display: flex; flex-direction: column; color: var(--muted); }
+.seg { flex: 1; height: 48px; display: grid; grid-template-columns: repeat(5, 1fr); padding: 4px; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); }
+.seg button { border-radius: 10px; font-size: var(--fs-2); color: var(--muted); }
+.seg button:active { background: var(--raised); }
+.seg .on { background: var(--primary); color: var(--on-primary); font-weight: var(--w-bold); }
+.sw-row { height: 40px; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sw-row button { display: flex; align-items: center; gap: 10px; padding: 0 6px 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); font-size: var(--fs-2); }
+.sw-row .ic { color: var(--muted); }
+.sw { margin-left: auto; width: 52px; height: 32px; border-radius: 16px; background: var(--line-2); position: relative; flex: none; }
+.sw::after { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--muted); }
+.sw.on { background: var(--primary); }
+.sw.on::after { left: 24px; background: var(--on-primary); }
