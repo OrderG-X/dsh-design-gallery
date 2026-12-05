@@ -1,0 +1,261 @@
+/* 设计系统「素纸 Folio」的设计变量：美术馆策展、建筑事务所官网、双语图录出版、艺术空间档期、设计年鉴。
+   暖档案棉纸做底，纯白图版面放图，深墨炭黑写字，只用一种建筑陶红标编号刻度、当前展期和核心交互。
+   宋体（衬线）只管展名和导语，黑体管界面和正文，等宽字体只管图版号、展览编号和尺寸。
+   复制到设计目录，每页 <link rel="stylesheet" href="tokens.css">，再 link components.css。
+   两套主题：默认「日间图录」（就是下面的 :root；也可以写 data-theme="light"，用来在深色里嵌一块浅色）；
+   <html data-theme="dark"> 或者给任何一块加 data-theme="dark" 就是「展厅暗夜画册」。
+   全部圆角为 0，没有渐变，没有阴影。 */
+
+:root {
+  color-scheme: light;
+
+  /* ── 颜色：按角色定义（换主题只改这一段）──────────────────────────── */
+  --color-bg: #F5F2EB;              /* 页面背景：暖档案棉纸（墨字对它 16.47:1） */
+  --color-surface: #FCFBF8;         /* 图版面：画框、表格、版权页、弹层（墨字对它 17.79:1） */
+  --color-surface-2: #ECE7DB;       /* 次表面：表头、分组、只读输入框（次级字对它 6.18:1） */
+  --color-text: #151412;            /* 正文与展示字：深墨炭黑（对纸 16.47:1） */
+  --color-muted: #57534E;           /* 次级文字：石板灰（对纸 6.82:1，对图版面 7.37:1，对次表面 6.18:1，别再浅） */
+  --color-line: #D6D0C4;            /* 发丝线：行间分隔、画框边（装饰用，不单独承担信息） */
+  --color-line-strong: #857E72;     /* 控件边：输入框、勾选框、图例框（对纸 3.60:1，对图版面 3.88:1，对次表面 3.26:1） */
+  --color-rule: #151412;            /* 主分隔线：2px，开栏、收合计、压报头 */
+  --color-primary: #151412;         /* 主色就是墨：实心按钮、选中、当前项 */
+  --color-primary-hover: #2B2824;   /* 墨的悬停：略松一点，不跳色 */
+  --color-primary-soft: #E9E5DC;    /* 墨的浅底：选中行、当前导航（墨字对它 14.65:1） */
+  --color-primary-ink: #F5F2EB;     /* 墨底上的字（16.47:1） */
+  --color-accent: #A6341B;          /* 唯一点缀：建筑陶红。只做编号刻度、当前展期标记、核心交互（对纸 6.00:1，对图版面 6.49:1） */
+  --color-accent-hover: #8C2B15;    /* 陶红悬停 */
+  --color-accent-deep: #A6341B;     /* 陶红的小字（和 accent 同值，留给需要更深一步的场合） */
+  --color-accent-soft: #F3E3DC;     /* 陶红的浅底：当前展期行、焦点行（陶红字对它 5.38:1） */
+  --color-accent-ink: #FCFBF8;      /* 陶红底上的字（对陶红 6.49:1） */
+  --color-link: #151412;            /* 链接：墨字 + 陶红下划线 */
+  --color-link-line: rgb(166 52 27 / 0.7);
+  --color-success: #2D6A4F;         /* 松绿：已确认、开放中（对纸 5.72:1） */
+  --color-success-soft: #E1EBE4;
+  --color-success-ink: #FCFBF8;
+  --color-warning: #855C0A;         /* 赭黄：提醒、临近闭馆（对纸 5.32:1，对浅底 4.98:1） */
+  --color-warning-soft: #F5EAD2;
+  --color-warning-fill: #A9780E;    /* 赭黄的点、进度条（对纸 3.49:1，对图版面 3.77:1；只做图形，不放字） */
+  --color-warning-ink: #FCFBF8;
+  --color-danger: #A51D33;          /* 茜红：出错、取消、闭馆公告；一定配图标和一句说明（对纸 6.65:1） */
+  --color-danger-soft: #F6E1E4;
+  --color-danger-ink: #FCFBF8;
+  --color-info: #2F5578;            /* 石板蓝：一般通知、新展预告（对纸 6.98:1） */
+  --color-info-soft: #E2E9F0;
+  --color-info-ink: #FCFBF8;
+  --color-inverse: #151412;         /* 反色底：轻提示、浮动工具条 */
+  --color-inverse-ink: #F3EFE6;
+  --color-overlay: rgb(21 20 18 / 0.55);
+  --color-focus: #A6341B;           /* 焦点框：2px 陶红描边，离开元素 2px */
+  --color-line-subtle: rgb(21 20 18 / 0.07);
+
+  /* 印刷灰阶：五级，给图版底纹、骨架屏、导览余位条和灰度图表用（换主题会跟着反过来） */
+  --ink-1: #E9E5DA;                 /* 淡 */
+  --ink-2: #CFC8B9;
+  --ink-3: #A39C8C;                 /* 重（对纸 2.44:1，只做图形） */
+  --ink-4: #6B655C;                 /* 浓（对纸 5.16:1，灰阶里唯一能放字的一级） */
+  --ink-5: #151412;                 /* 焦 */
+
+  /* ── 字体：三种字体三种职务 ──────────────────────────────────────── */
+  --font-serif: "Didot", "Bodoni 72", "Bodoni MT", Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", SimSun, serif;
+  --font-sans: "Helvetica Neue", system-ui, -apple-system, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace;
+  --font-display: var(--font-serif);
+  --numeric: tabular-nums lining-nums;   /* 所有日期、尺寸、页数、印数、票价都带上它 */
+
+  /* ── 字号阶梯：正文 16 为基准；往上每步 5:4，往下 14 和 12 留给界面与图注 ──
+     最小 12px，没有 11、13、15。行高写死成对：成段的字 3:2，界面 10:7，图注 4:3，25px 起的展示字行高 = 字号 + 4px。 */
+  --text-xs: 12px;    /* 图注、刻度、栏目眉 */
+  --text-sm: 14px;    /* 界面、表格、按钮、说明 */
+  --text-md: 16px;    /* 正文基准 */
+  --text-lg: 20px;    /* 导语、卡片标题 */
+  --text-xl: 25px;    /* 小标题 */
+  --text-2xl: 31px;   /* 标题 */
+  --text-3xl: 39px;   /* 大标题 */
+  --text-4xl: 49px;   /* 展名 */
+  --text-5xl: 61px;   /* 版面大字 */
+  --text-6xl: 76px;   /* 卷标、封面 */
+  --lh-xs: 16px;      /* 12 : 16 = 3 : 4 */
+  --lh-sm: 20px;      /* 14 : 20 = 7 : 10 */
+  --lh-md: 24px;      /* 16 : 24 = 2 : 3 */
+  --lh-lg: 30px;      /* 20 : 30 = 2 : 3，导语成段 */
+  --lh-xl: 29px;      /* 25 : 29 */
+  --lh-2xl: 35px;     /* 31 : 35 */
+  --lh-3xl: 43px;     /* 39 : 43 */
+  --lh-4xl: 53px;     /* 49 : 53 */
+  --lh-5xl: 65px;     /* 61 : 65 */
+  --lh-6xl: 80px;     /* 76 : 80 */
+
+  /* 字重：衬线只用 400 / 700，黑体 400 / 500 / 600，等宽 400 / 500 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* 行高别名 */
+  --leading-display: var(--lh-4xl);
+  --leading-tight: var(--lh-xl);
+  --leading-snug: var(--lh-sm);
+  --leading-normal: var(--lh-md);
+  --leading-loose: 2;
+
+  /* 字距 */
+  --tracking-ui: 0.01em;      /* 中文界面 */
+  --tracking-cjk: 0.08em;     /* 中文小标签：略放开 */
+  --tracking-caps: 0.14em;    /* 拉丁小型大写、等宽编号 */
+  --tracking-tight: -0.01em;  /* 大号衬线拉丁 */
+
+  /* ── 网格：12 栏，1280 宽时栏宽正好 84 ─────────────────────────────
+     1280 = 48 + 12 × 84 + 11 × 16 + 48 */
+  --container: 1280px;
+  --margin: 48px;             /* 页边 */
+  --gutter: 16px;             /* 栏间距 */
+  --columns: 12;
+  --baseline: 8px;            /* 基线网格 */
+  --measure: 38em;            /* 成段文字一行不超过 38 个字 */
+
+  /* ── 间距：4px 起步，8 的倍数排版 ───────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;            /* 半步：只给图标和行内微调 */
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* ── 线：2px 主分隔，1px 发丝线；双线 = 上面 2px、隔 4px、下面 1px ── */
+  --rule-thin: 1px;
+  --rule-mid: 2px;
+  --rule-thick: 3px;
+  --rule-gap: 4px;
+
+  /* ── 控件高、表格行高 ──────────────────────────────────────────── */
+  --tap-min: 24px;            /* 任何可点的东西不小于这个数 */
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 48px;
+  --row-compact: 32px;
+  --row: 48px;
+  --row-loose: 56px;
+
+  /* ── 圆角：全部是 0。--radius-cut 只给位图图版的极微切角 ─────────── */
+  --radius: 0px;
+  --radius-cut: 2px;
+
+  /* ── 层叠 ──────────────────────────────────────────────────────── */
+  --z-sticky: 10;
+  --z-dialog: 1000;
+
+  /* ── 动效：安静、干脆，不弹不跳 ────────────────────────────────── */
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* 日间图录（显式写法）：和上面 :root 里的颜色一一对应，只用来在深色里嵌一块浅色 */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #F5F2EB;
+  --color-surface: #FCFBF8;
+  --color-surface-2: #ECE7DB;
+  --color-text: #151412;
+  --color-muted: #57534E;
+  --color-line: #D6D0C4;
+  --color-line-strong: #857E72;
+  --color-rule: #151412;
+  --color-primary: #151412;
+  --color-primary-hover: #2B2824;
+  --color-primary-soft: #E9E5DC;
+  --color-primary-ink: #F5F2EB;
+  --color-accent: #A6341B;
+  --color-accent-hover: #8C2B15;
+  --color-accent-deep: #A6341B;
+  --color-accent-soft: #F3E3DC;
+  --color-accent-ink: #FCFBF8;
+  --color-link: #151412;
+  --color-link-line: rgb(166 52 27 / 0.7);
+  --color-success: #2D6A4F;
+  --color-success-soft: #E1EBE4;
+  --color-success-ink: #FCFBF8;
+  --color-warning: #855C0A;
+  --color-warning-soft: #F5EAD2;
+  --color-warning-fill: #A9780E;
+  --color-warning-ink: #FCFBF8;
+  --color-danger: #A51D33;
+  --color-danger-soft: #F6E1E4;
+  --color-danger-ink: #FCFBF8;
+  --color-info: #2F5578;
+  --color-info-soft: #E2E9F0;
+  --color-info-ink: #FCFBF8;
+  --color-inverse: #151412;
+  --color-inverse-ink: #F3EFE6;
+  --color-overlay: rgb(21 20 18 / 0.55);
+  --color-focus: #A6341B;
+  --color-line-subtle: rgb(21 20 18 / 0.07);
+  --ink-1: #E9E5DA;
+  --ink-2: #CFC8B9;
+  --ink-3: #A39C8C;
+  --ink-4: #6B655C;
+  --ink-5: #151412;
+}
+
+/* 展厅暗夜画册：哑光黑曜石纸做底，暗灰展台放图版，象牙白写字，陶红调柔。
+   主色在这里反过来：象牙色的实心按钮、黑曜石的底。不用纯黑纯白。
+   <html data-theme="dark">，或者给任何一块加 data-theme="dark"。
+   网页要跟随系统时，把选择器换成 @media (prefers-color-scheme: dark) { :root { … } } */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #141311;              /* 哑光黑曜石纸（象牙字对它 16.18:1） */
+  --color-surface: #1D1B18;         /* 暗灰展台（14.97:1） */
+  --color-surface-2: #272420;       /* 更高一层的展台（13.46:1） */
+  --color-text: #F3EFE6;            /* 象牙白正文 */
+  --color-muted: #B0A99C;           /* 暖石板灰（对底 7.96:1，对展台 7.36:1） */
+  --color-line: #38342E;            /* 发丝线 */
+  --color-line-strong: #857D71;     /* 控件边（对底 4.57:1，对展台 4.23:1，对高展台 3.80:1） */
+  --color-rule: #F3EFE6;
+  --color-primary: #F3EFE6;
+  --color-primary-hover: #FBF8F1;
+  --color-primary-soft: #2A2723;    /* 象牙字对它 12.95:1 */
+  --color-primary-ink: #141311;
+  --color-accent: #E06D53;          /* 柔陶红（对底 5.73:1，对展台 5.30:1） */
+  --color-accent-hover: #EC8069;
+  --color-accent-deep: #E06D53;
+  --color-accent-soft: #33211C;     /* 陶红字对它 4.71:1，全套最低的一对 */
+  --color-accent-ink: #141311;
+  --color-link: #F3EFE6;
+  --color-link-line: rgb(224 109 83 / 0.8);
+  --color-success: #8FCBA6;
+  --color-success-soft: #18271F;
+  --color-success-ink: #141311;
+  --color-warning: #E5B86A;
+  --color-warning-soft: #2C2415;
+  --color-warning-fill: #C9994A;
+  --color-warning-ink: #141311;
+  --color-danger: #F08E9A;
+  --color-danger-soft: #30191D;
+  --color-danger-ink: #141311;
+  --color-info: #9BBBE0;
+  --color-info-soft: #18222E;
+  --color-info-ink: #141311;
+  --color-inverse: #F3EFE6;
+  --color-inverse-ink: #141311;
+  --color-overlay: rgb(0 0 0 / 0.66);
+  --color-focus: #E06D53;
+  --color-line-subtle: rgb(243 239 230 / 0.08);
+  --ink-1: #1F1D19;
+  --ink-2: #2E2A25;
+  --ink-3: #57514A;                 /* 对底 2.37:1，只做图形 */
+  --ink-4: #B0A99C;                 /* 对底 7.96:1 */
+  --ink-5: #F3EFE6;
+}
+
+/* 窄屏：页边收到 32、24、16，其余不变 */
+@media (max-width: 1100px) { :root { --margin: 32px; } }
+@media (max-width: 720px) { :root { --margin: 24px; } }
+@media (max-width: 480px) { :root { --margin: 16px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; }
+}

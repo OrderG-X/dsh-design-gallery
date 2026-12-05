@@ -1,0 +1,210 @@
+/* 星枢 StarMesh 架构评审图谱 · 画幅 1600×1000 · 版式与部件 */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 1600px; height: 1000px; overflow: hidden; background: var(--bg); }
+body { font-family: var(--font-sans); font-size: var(--fs-s); line-height: 22px; color: var(--ink); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+b { font-weight: 700; }
+em { font-style: normal; }
+.mono { font-family: var(--font-mono); letter-spacing: -0.01em; }
+.num { font-variant-numeric: tabular-nums; letter-spacing: 0; }
+
+.page {
+  position: relative; width: 1600px; height: 1000px; overflow: hidden;
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px; background-position: 20px 24px;
+}
+
+/* 定位：所有部件按画布像素落位，连线与框边严丝合缝；坐标变量不向下继承 */
+@property --x { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --y { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --w { syntax: '*'; inherits: false; }
+@property --h { syntax: '*'; inherits: false; }
+.p { position: absolute; left: var(--x, 0); top: var(--y, 0); width: var(--w, auto); height: var(--h, auto); }
+
+/* 三色层次编码 + 全局墨色 */
+.c-blue { --c: var(--blue); --c50: var(--blue-50); --c200: var(--blue-200); }
+.c-teal { --c: var(--teal); --c50: var(--teal-50); --c200: var(--teal-200); }
+.c-amber { --c: var(--amber); --c50: var(--amber-50); --c200: var(--amber-200); }
+.c-slate { --c: var(--slate); --c50: var(--slate-50); --c200: var(--slate-200); }
+
+/* 顶栏 */
+.top {
+  position: absolute; left: 0; top: 0; width: 1600px; height: 88px; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--card); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.mark { display: block; width: 44px; height: 44px; flex: none; }
+.kicker { font-size: var(--fs-s); line-height: 22px; font-weight: 600; color: var(--blue); white-space: nowrap; }
+.kicker em { color: var(--muted); font-weight: 500; }
+.top h1 { margin-top: 2px; font-size: var(--fs-xl); line-height: 36px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+.tabs { display: flex; gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 22px; }
+.tab {
+  display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 18px; border-radius: 18px;
+  font-size: var(--fs-s); line-height: 22px; font-weight: 600; color: var(--ink-2); text-decoration: none; white-space: nowrap;
+}
+.tab b { font-family: var(--font-mono); color: var(--muted); }
+.tab.on { background: var(--ink); color: #FFFFFF; }
+.tab.on b { color: #BCCDF7; }
+
+/* 页脚 */
+.foot {
+  position: absolute; left: 20px; top: 960px; width: 1560px; height: 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg); border-top: 1px solid var(--line);
+  font-size: var(--fs-s); line-height: 22px; color: var(--muted); white-space: nowrap;
+}
+.foot b { color: var(--ink-2); font-weight: 600; }
+
+/* 层卡 / 轨道卡 */
+.layer, .band { z-index: 1; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); }
+.lab {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 132px;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 12px 0 14px;
+  background: var(--c50); border-left: 4px solid var(--c); border-right: 1px solid var(--c200); border-radius: 7px 0 0 7px;
+}
+.band .lab { width: 144px; }
+.lab b { font-family: var(--font-mono); font-size: var(--fs-l); line-height: 28px; color: var(--c); }
+.lab em { font-size: var(--fs-s); line-height: 22px; font-weight: 600; color: var(--muted); }
+.lab span { font-size: var(--fs-m); line-height: 24px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+/* 业务单元容器 */
+.cell { z-index: 2; background: var(--c50); border: 1px solid var(--c200); border-radius: var(--r-m); }
+.cell-hd { position: absolute; left: 14px; right: 14px; top: 0; height: 46px; display: flex; align-items: center; justify-content: space-between; }
+.cell-hd b { font-size: var(--fs-m); line-height: 24px; color: var(--c); white-space: nowrap; }
+.chip {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 13px;
+  background: var(--card); border: 1px solid var(--c200); color: var(--c);
+  font-size: var(--fs-s); line-height: 22px; font-weight: 600; white-space: nowrap;
+}
+
+/* 矢量连线层 */
+.wires { position: absolute; left: 0; top: 0; z-index: 3; overflow: visible; pointer-events: none; }
+.w { fill: none; stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
+.w.d { stroke-dasharray: 6 5; }
+.w.g { stroke-width: 1; }
+.w.b, .w.blue { stroke: var(--blue); }
+.w.t { stroke: var(--teal); }
+.w.a { stroke: var(--amber); }
+.w.s { stroke: var(--slate); }
+.w.l { stroke: var(--line); }
+.dot.b { fill: var(--blue); }
+
+/* 节点 */
+.n {
+  z-index: 4; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 14px;
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: var(--r-s);
+}
+.n b { font-size: var(--fs-m); line-height: 24px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.n span { font-size: var(--fs-s); line-height: 22px; color: var(--muted); white-space: nowrap; }
+.n em { font-size: var(--fs-s); line-height: 22px; font-weight: 700; color: var(--c); white-space: nowrap; }
+.n .mono, .n .hl { color: var(--c); font-weight: 600; }
+.n b.mono { color: var(--ink); font-weight: 700; }
+.n.key { background: var(--c); border-color: var(--c); }
+.n.key b, .n.key span { color: #FFFFFF; }
+.n.dash { border: 1px dashed var(--c); border-left: 4px solid var(--c); }
+.n.ctr { align-items: center; text-align: center; padding: 0 8px; border: 1px solid var(--c200); border-top: 4px solid var(--c); }
+.n.ctr.dash { border: 1px dashed var(--c); border-top: 4px solid var(--c); }
+.n.tint { background: var(--c50); border-color: var(--c200); border-left-color: var(--c); }
+.n.row { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; }
+.n.row.mid { justify-content: center; }
+
+/* 连线标注胶囊 */
+.pill {
+  position: absolute; z-index: 5; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  height: 28px; padding: 0 10px; display: flex; align-items: center;
+  background: var(--card); border: 1px solid var(--c); border-radius: 14px;
+  color: var(--c); font-size: var(--fs-s); line-height: 22px; font-weight: 700; white-space: nowrap;
+}
+.flow-tag {
+  position: absolute; z-index: 5; left: var(--x); top: var(--y); transform: translateX(-50%);
+  font-size: var(--fs-s); line-height: 22px; font-weight: 600; color: var(--ink-2); white-space: nowrap;
+}
+
+/* 右侧约束栏 */
+.side { z-index: 1; display: flex; flex-direction: column; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); }
+.side h2 { font-size: var(--fs-l); line-height: 30px; font-weight: 700; }
+.side .sub { font-size: var(--fs-s); line-height: 22px; color: var(--muted); }
+.side h3 { font-size: var(--fs-m); line-height: 26px; font-weight: 700; }
+.slo { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.slo li { padding: 9px 14px; border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: var(--r-s); }
+.slo .row { display: flex; justify-content: space-between; font-size: var(--fs-s); line-height: 22px; color: var(--muted); white-space: nowrap; }
+.slo .row em { color: var(--c); font-weight: 700; }
+.slo b { display: block; font-size: var(--fs-xl); line-height: 36px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.side .sec { margin-top: 24px; }
+.rules { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.rules li { display: flex; align-items: center; gap: 10px; font-size: var(--fs-s); line-height: 22px; color: var(--ink-2); white-space: nowrap; }
+.rules li b { flex: none; width: 24px; height: 24px; border-radius: 12px; background: var(--ink); color: #FFFFFF; font-family: var(--font-mono); font-size: var(--fs-s); line-height: 24px; text-align: center; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; margin-top: 12px; }
+.legend li { display: flex; align-items: center; gap: 8px; font-size: var(--fs-s); line-height: 22px; color: var(--ink-2); white-space: nowrap; }
+.sw { flex: none; width: 16px; height: 16px; border-radius: 4px; background: var(--c50); border: 2px solid var(--c); }
+.legend svg { display: block; flex: none; }
+.side .push { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+
+/* 技术路线：阶段头、攻关框、验收门禁 */
+.tlab {
+  z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 12px 0 14px;
+  background: var(--c50); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: var(--r-m);
+}
+.tlab em { font-size: var(--fs-s); line-height: 22px; font-weight: 600; color: var(--muted); }
+.tlab span { font-size: var(--fs-m); line-height: 24px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.stg { z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: 0 18px; background: var(--c); border-radius: var(--r-m); color: #FFFFFF; }
+.stg em { font-size: var(--fs-s); line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stg b { font-size: var(--fs-l); line-height: 30px; white-space: nowrap; }
+.gate {
+  z-index: 4; display: flex; flex-direction: column; padding: 14px 16px;
+  background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--r-s);
+}
+.gate h4 { font-size: var(--fs-s); line-height: 22px; font-weight: 600; color: var(--muted); }
+.gate ul { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.gate li { display: flex; align-items: center; gap: 10px; font-size: var(--fs-m); line-height: 24px; color: var(--ink); white-space: nowrap; }
+.gate li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+.gate .g { margin-top: auto; padding: 10px 14px; background: var(--c50); border: 1px solid var(--c200); border-radius: var(--r-s); }
+.gate .g .row { display: flex; justify-content: space-between; font-size: var(--fs-s); line-height: 22px; white-space: nowrap; }
+.gate .g em { color: var(--c); font-weight: 700; }
+.gate .g span { color: var(--ink-2); }
+.gate .g b { display: block; margin-top: 4px; font-size: var(--fs-xl); line-height: 36px; color: var(--c); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.slo-cell { z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; border-left: 1px solid var(--line-soft); }
+.slo-cell span { display: flex; align-items: center; gap: 10px; font-size: var(--fs-s); line-height: 22px; color: var(--muted); white-space: nowrap; }
+.slo-cell span::before { content: ""; width: 10px; height: 10px; border-radius: 5px; background: var(--c); }
+.slo-cell b { font-size: var(--fs-l); line-height: 30px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 年度路线：泳道、横条、里程碑 */
+.grid-card, .kpi-card { z-index: 1; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); }
+.qh { z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+.qh .q { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.qh b { font-family: var(--font-mono); font-size: var(--fs-m); line-height: 24px; color: var(--ink); }
+.qh span { font-size: var(--fs-s); line-height: 22px; color: var(--muted); }
+.corner { z-index: 2; display: flex; align-items: center; padding: 0 16px; font-size: var(--fs-s); line-height: 22px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.lane {
+  z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 12px 0 16px;
+  background: var(--c50); border-left: 4px solid var(--c); border-radius: var(--r-s);
+}
+.lane b { font-size: var(--fs-l); line-height: 30px; color: var(--ink); white-space: nowrap; }
+.lane span { font-size: var(--fs-s); line-height: 22px; color: var(--muted); white-space: nowrap; }
+.lane em { font-family: var(--font-mono); font-size: var(--fs-s); line-height: 22px; font-weight: 700; color: var(--c); }
+.bar {
+  z-index: 4; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 14px;
+  background: var(--c50); border: 1px solid var(--c200); border-left: 4px solid var(--c); border-radius: var(--r-s);
+}
+.bar .t { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bar b { font-size: var(--fs-m); line-height: 24px; color: var(--ink); white-space: nowrap; }
+.bar span { font-size: var(--fs-s); line-height: 22px; color: var(--muted); white-space: nowrap; }
+.bar .st { color: var(--c); font-weight: 700; }
+.bar.prog { background: var(--card); border: 1px dashed var(--c); border-left: 4px solid var(--c); }
+.ms {
+  position: absolute; z-index: 5; left: var(--x); top: var(--y); height: 28px; padding: 0 12px;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--card); border: 1px solid var(--c200); border-radius: 14px;
+  font-size: var(--fs-s); line-height: 22px; color: var(--ink-2); white-space: nowrap;
+}
+.ms b { font-family: var(--font-mono); color: var(--c); }
+.ms.l { transform: translateX(-100%); }
+.kq { z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 20px; border-left: 1px solid var(--line-soft); }
+.kq .row { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-s); line-height: 22px; white-space: nowrap; }
+.kq .row em { color: var(--c); font-weight: 700; }
+.kq .row i { font-style: normal; color: var(--muted); }
+.kq b { font-size: var(--fs-xl); line-height: 36px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kq span { font-size: var(--fs-s); line-height: 22px; color: var(--muted); white-space: nowrap; }
