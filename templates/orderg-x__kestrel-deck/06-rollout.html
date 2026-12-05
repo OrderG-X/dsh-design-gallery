@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="slides">
+<title>容错机制与灰度发布 · 隼翼分布式推理引擎架构路演</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="deck.css">
+<style>
+  .stages {
+    margin-top: 24px;
+    height: 197px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .stage { padding: 18px 18px 0; }
+  .s-top { display: flex; align-items: center; justify-content: space-between; }
+  .s-top .no { font-family: var(--font-mono); font-size: var(--fs-14); line-height: 1.4; font-weight: 600; color: var(--cyan); }
+  .s-top .wk { font-family: var(--font-mono); font-size: var(--fs-14); line-height: 1.4; color: var(--ink-3); }
+  .stage h2 { margin-top: 4px; font-size: var(--fs-28); line-height: 1.3; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .s-flow { margin-top: 2px; font-family: var(--font-mono); font-size: var(--fs-20); line-height: 1.4; font-weight: 600; color: var(--cyan); white-space: nowrap; }
+  .stage ul { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .stage li { font-size: var(--fs-16); line-height: 1.5; color: var(--ink-3); white-space: nowrap; }
+
+  .rail { margin-top: 4px; }
+
+  .slas {
+    margin-top: 24px;
+    height: 200px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .sla { padding: 20px; }
+  .sla-head { display: flex; align-items: center; gap: 10px; }
+  .sla-head h2 { font-size: var(--fs-20); line-height: 1.4; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .sla-head .chip { margin-left: auto; }
+  .metric { margin-top: 10px; display: flex; align-items: baseline; gap: 12px; }
+  .metric .v { font-family: var(--font-mono); font-size: var(--fs-44); line-height: 1.2; font-weight: 700; color: var(--cyan); white-space: nowrap; }
+  .metric .k { font-size: var(--fs-16); line-height: 1.4; color: var(--ink-3); white-space: nowrap; }
+  .sla p { margin-top: 6px; font-size: var(--fs-16); line-height: 1.5; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<main class="slide">
+  <div class="pad">
+    <header class="head">
+      <div>
+        <p class="crumb"><b>06</b><span>发布与容错 · ROLLOUT</span></p>
+        <h1 class="h1">容错机制与灰度发布</h1>
+      </div>
+      <p class="scope">月度可用性目标 99.95% ≈ 21.6 分钟 / 月</p>
+    </header>
+
+    <div class="stages">
+      <section class="card stage">
+        <div class="s-top"><span class="no">01</span><span class="wk">W1 – W2</span></div>
+        <h2>单机压测</h2>
+        <p class="s-flow">流量 0%</p>
+        <ul>
+          <li>8 卡单机 72 h 稳定性压测</li>
+          <li>通过线：P99 达标、零显存溢出</li>
+        </ul>
+      </section>
+      <section class="card stage">
+        <div class="s-top"><span class="no">02</span><span class="wk">W3</span></div>
+        <h2>影子流量</h2>
+        <p class="s-flow">流量 5%</p>
+        <ul>
+          <li>影子池只读旁路承接真实请求</li>
+          <li>输出逐词元比对，偏差 &lt; 0.3 pt</li>
+        </ul>
+      </section>
+      <section class="card stage">
+        <div class="s-top"><span class="no">03</span><span class="wk">W4 – W5</span></div>
+        <h2>灰度切流</h2>
+        <p class="s-flow">流量 30%</p>
+        <ul>
+          <li>按租户分批切流，1 h 观察窗</li>
+          <li>指标越界 60 s 内自动回滚</li>
+        </ul>
+      </section>
+      <section class="card stage">
+        <div class="s-top"><span class="no">04</span><span class="wk">W6</span></div>
+        <h2>全量托管</h2>
+        <p class="s-flow">流量 100%</p>
+        <ul>
+          <li>旧池转冷备并保留 7 天</li>
+          <li>支持一键回切，双写审计日志</li>
+        </ul>
+      </section>
+    </div>
+
+    <svg class="rail" viewBox="0 0 1168 76" width="1168" height="76" role="img" aria-label="四阶段发布时间轴：流量占比从 0% 到 5%、30%，再到 100%">
+      <defs>
+        <marker id="rah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M0 0L8 4L0 8Z" fill="#38BDF8" />
+        </marker>
+      </defs>
+      <path d="M140 24.5H1160" class="ln-c" fill="none" stroke-width="1.5" marker-end="url(#rah)" />
+      <circle cx="140" cy="24" r="6" class="fl-bg ln-c" stroke-width="1.5" />
+      <circle cx="436" cy="24" r="9" class="fl-bg ln-c" stroke-width="1.5" />
+      <circle cx="732" cy="24" r="14" class="fl-bg ln-c" stroke-width="1.5" />
+      <circle cx="1028" cy="24" r="20" class="fl-c" />
+      <text class="sm s16 f2 mid" x="140" y="66">0%</text>
+      <text class="sm s16 f2 mid" x="436" y="66">5%</text>
+      <text class="sm s16 f2 mid" x="732" y="66">30%</text>
+      <text class="sm s16 fc w6 mid" x="1028" y="66">100%</text>
+    </svg>
+
+    <div class="slas">
+      <section class="card sla">
+        <div class="sla-head">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h4M17 16h4M8.5 15.5l7-7" fill="none" stroke="#C7D0DC" stroke-width="1.5" stroke-linecap="round" /><circle cx="8" cy="16" r="1.5" fill="#38BDF8" /><circle cx="17" cy="16" r="1.5" fill="#38BDF8" /></svg>
+          <h2>熔断降级</h2>
+          <span class="chip gr"><span>切换 &lt; 2 s</span></span>
+        </div>
+        <div class="metric"><span class="v">30 s</span><span class="k">触发窗口</span></div>
+        <p>P99 连续 30 s 超阈值即触发熔断，长请求自动降级到 32K 上下文。</p>
+      </section>
+      <section class="card sla">
+        <div class="sla-head">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="8" height="10" rx="2" fill="none" stroke="#C7D0DC" stroke-width="1.5" /><path d="M11 12h3M17 9l4 6M21 9l-4 6" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <h2>节点摘除</h2>
+          <span class="chip gr"><span>请求零丢失</span></span>
+        </div>
+        <div class="metric"><span class="v">1.5 s</span><span class="k">摘除耗时</span></div>
+        <p>心跳连续 3 次丢失即摘除节点，KV 副本由同池节点无损接管。</p>
+      </section>
+      <section class="card sla">
+        <div class="sla-head">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 13.5-3.5L20 8M20 3.5V8h-4.5M20 15a8 8 0 0 1-13.5 3.5L4 16M4 20.5V16h4.5" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <h2>热升级</h2>
+          <span class="chip gr"><span>P99 抖动 &lt; 8 ms</span></span>
+        </div>
+        <div class="metric"><span class="v">0 次</span><span class="k">升级中断</span></div>
+        <p>双缓冲权重原地切换，升级期间长连接与批内请求全程保持。</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <svg class="ruler" width="1168" height="8" viewBox="0 0 1168 8" aria-hidden="true">
+      <defs>
+        <pattern id="ticks" width="64" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0.5 8V0M8.5 8V4M16.5 8V4M24.5 8V4M32.5 8V4M40.5 8V4M48.5 8V4M56.5 8V4" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1168" height="8" fill="url(#ticks)" />
+    </svg>
+    <span class="foot-brand">KESTREL ENGINE v2.4 · 架构技术评审</span>
+    <span class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></span>
+    <span class="foot-right">
+      <span class="foot-page">06 / 08</span>
+      <span class="foot-nav">
+        <a href="05-benchmark.html" aria-label="上一页"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8L10 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+        <a href="07-cost.html" aria-label="下一页"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3L11 8L6 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      </span>
+    </span>
+  </footer>
+</main>
+</body>
+</html>

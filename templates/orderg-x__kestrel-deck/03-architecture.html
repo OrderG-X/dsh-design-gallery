@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="slides">
+<title>三层解耦架构 · 隼翼分布式推理引擎架构路演</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="deck.css">
+<style>
+  .arch { margin-top: 28px; }
+</style>
+</head>
+<body>
+<main class="slide">
+  <div class="pad">
+    <header class="head">
+      <div>
+        <p class="crumb"><b>03</b><span>系统架构 · ARCHITECTURE</span></p>
+        <h1 class="h1 md">三层解耦架构</h1>
+      </div>
+      <p class="scope">8 节点集群（2 预填充 + 4 解码 + 2 热备）</p>
+    </header>
+
+    <svg class="arch" viewBox="0 0 1168 512" width="1168" height="512" role="img" aria-label="接入调度层、预填充集群层、解码集群层与分布式 KV 池的三层架构图，底部为首字延迟预算">
+      <defs>
+        <marker id="ahc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M0 0L8 4L0 8Z" fill="#38BDF8" />
+        </marker>
+        <marker id="ahg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M0 0L8 4L0 8Z" fill="#94A3B8" />
+        </marker>
+        <marker id="ahgs" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M8 0L0 4L8 8Z" fill="#94A3B8" />
+        </marker>
+      </defs>
+
+      <rect x="0.5" y="0.5" width="1167" height="79" rx="8" class="fl-s ln" />
+      <path d="M160.5 16V64" class="ln-f" fill="none" stroke-dasharray="2 4" />
+      <text class="sm s14 fc w6" x="16" y="31">L1</text>
+      <text class="sm s14 fa end" x="144" y="31">≤ 20 ms</text>
+      <text class="s20 fi w6" x="16" y="61">接入调度层</text>
+
+      <rect x="180.5" y="12.5" width="312" height="55" rx="6" class="fl-bg ln" />
+      <text class="s16 fi w6" x="196" y="36">前缀感知路由</text>
+      <text class="sm s14 f3 end" x="477" y="36">决策 ≤ 0.3 ms</text>
+      <text class="s14 f3" x="196" y="57">前缀树索引 · 命中率 92%</text>
+
+      <rect x="509.5" y="12.5" width="312" height="55" rx="6" class="fl-bg ln" />
+      <text class="s16 fi w6" x="525" y="36">动态批处理</text>
+      <text class="sm s14 f3 end" x="806" y="36">连续组装</text>
+      <text class="s14 f3" x="525" y="57">按卡组批 · 长短请求分队列</text>
+
+      <rect x="839.5" y="12.5" width="312" height="55" rx="6" class="fl-bg ln" />
+      <text class="s16 fi w6" x="855" y="36">SLA 队列</text>
+      <text class="sm s14 fa end" x="1136" y="36">排队 ≤ 120 ms</text>
+      <text class="s14 f3" x="855" y="57">优先级 ×3 · 超时自动降级</text>
+
+      <path d="M312 81V103" class="ln-c" fill="none" stroke-width="1.5" marker-end="url(#ahc)" />
+      <text class="sm s14 f3" x="324" y="101">HTTP/2 长连接</text>
+      <path d="M992 107V85" class="ln-d" fill="none" marker-end="url(#ahg)" />
+      <text class="sm s14 f3 end" x="980" y="101">SSE 流式回传</text>
+
+      <rect x="0.5" y="108.5" width="431" height="191" rx="8" class="fl-s ln" />
+      <path d="M160.5 124V284" class="ln-f" fill="none" stroke-dasharray="2 4" />
+      <text class="sm s14 fc w6" x="16" y="139">L2</text>
+      <text class="sm s14 fa end" x="144" y="139">≤ 240 ms</text>
+      <text class="s20 fi w6" x="16" y="167">预填充集群层</text>
+      <text class="sm s14 f3" x="16" y="191">PREFILL · 2 节点</text>
+
+      <rect x="180.5" y="124.5" width="235" height="63" rx="6" class="fl-bg ln" />
+      <text class="sm s14 fc w6" x="194" y="147">P-01</text>
+      <text class="sm s14 f3 end" x="402" y="147">PREFILL</text>
+      <text class="s16 fi" x="194" y="171">分块预填充</text>
+      <text class="sm s14 f3 end" x="402" y="171">chunk 8K</text>
+
+      <rect x="180.5" y="204.5" width="235" height="63" rx="6" class="fl-bg ln" />
+      <text class="sm s14 fc w6" x="194" y="227">P-02</text>
+      <text class="sm s14 f3 end" x="402" y="227">PREFILL</text>
+      <text class="s16 fi" x="194" y="251">分块预填充</text>
+      <text class="sm s14 f3 end" x="402" y="251">chunk 8K</text>
+      <text class="s14 f3" x="180" y="290">独占算力 · 不与解码抢占</text>
+
+      <text class="s14 f3 mid" x="492" y="180">RDMA 零拷贝</text>
+      <text class="s16 fi w6 mid" x="492" y="202">KV 块交接</text>
+      <path d="M432 216H546" class="ln-c" fill="none" stroke-width="1.5" marker-end="url(#ahc)" />
+      <text class="sm s14 fc mid" x="492" y="242">≤ 35 ms</text>
+
+      <rect x="552.5" y="108.5" width="615" height="191" rx="8" class="fl-s ln" />
+      <path d="M712.5 124V284" class="ln-f" fill="none" stroke-dasharray="2 4" />
+      <text class="sm s14 fc w6" x="568" y="139">L3</text>
+      <text class="sm s14 fa end" x="696" y="139">≤ 45 ms</text>
+      <text class="s20 fi w6" x="568" y="167">解码集群层</text>
+      <text class="sm s14 f3" x="568" y="191">DECODE · 4 节点</text>
+
+      <rect x="732.5" y="124.5" width="201" height="63" rx="6" class="fl-bg ln" />
+      <text class="sm s14 fc w6" x="746" y="147">D-01</text>
+      <text class="sm s14 f3 end" x="920" y="147">DECODE</text>
+      <text class="s16 fi" x="746" y="171">连续批处理</text>
+      <text class="sm s14 f3 end" x="920" y="171">36 路</text>
+
+      <rect x="950.5" y="124.5" width="201" height="63" rx="6" class="fl-bg ln" />
+      <text class="sm s14 fc w6" x="964" y="147">D-02</text>
+      <text class="sm s14 f3 end" x="1138" y="147">DECODE</text>
+      <text class="s16 fi" x="964" y="171">连续批处理</text>
+      <text class="sm s14 f3 end" x="1138" y="171">36 路</text>
+
+      <rect x="732.5" y="204.5" width="201" height="63" rx="6" class="fl-bg ln" />
+      <text class="sm s14 fc w6" x="746" y="227">D-03</text>
+      <text class="sm s14 f3 end" x="920" y="227">DECODE</text>
+      <text class="s16 fi" x="746" y="251">连续批处理</text>
+      <text class="sm s14 f3 end" x="920" y="251">36 路</text>
+
+      <rect x="950.5" y="204.5" width="201" height="63" rx="6" class="fl-bg ln" />
+      <text class="sm s14 fc w6" x="964" y="227">D-04</text>
+      <text class="sm s14 f3 end" x="1138" y="227">DECODE</text>
+      <text class="s16 fi" x="964" y="251">连续批处理</text>
+      <text class="sm s14 f3 end" x="1138" y="251">36 路</text>
+      <text class="s14 f3" x="732" y="290">首步预算 ≤ 45 ms · 36 路 / 卡</text>
+
+      <path d="M232 301V326" class="ln-d" fill="none" marker-start="url(#ahgs)" marker-end="url(#ahg)" />
+      <text class="sm s14 f3" x="246" y="320">写入 · 淘汰</text>
+      <path d="M940 301V326" class="ln-d" fill="none" marker-start="url(#ahgs)" marker-end="url(#ahg)" />
+      <text class="sm s14 f3" x="954" y="320">读取 · 前缀命中 92%</text>
+
+      <rect x="0.5" y="328.5" width="1167" height="71" rx="8" class="fl-s ln" />
+      <path d="M160.5 344V384" class="ln-f" fill="none" stroke-dasharray="2 4" />
+      <text class="sm s14 fc w6" x="16" y="353">KV</text>
+      <text class="s16 fi w6" x="16" y="377">分布式 KV 池</text>
+
+      <rect x="180.5" y="340.5" width="184" height="47" rx="6" class="fl-bg ln" />
+      <text class="s16 fi" x="194" y="361">前缀块索引</text>
+      <text class="sm s14 fc end" x="350" y="381">命中 92%</text>
+
+      <rect x="376.5" y="340.5" width="184" height="47" rx="6" class="fl-bg ln" />
+      <text class="s16 fi" x="390" y="361">热块 · FP16</text>
+      <text class="sm s14 fc end" x="546" y="381">12%</text>
+
+      <rect x="573.5" y="340.5" width="184" height="47" rx="6" class="fl-bg ln" />
+      <text class="s16 fi" x="587" y="361">温块 · INT8</text>
+      <text class="sm s14 fc end" x="743" y="381">36%</text>
+
+      <rect x="770.5" y="340.5" width="184" height="47" rx="6" class="fl-bg ln" />
+      <text class="s16 fi" x="784" y="361">冷块 · INT4</text>
+      <text class="sm s14 fc end" x="940" y="381">32%</text>
+
+      <rect x="967.5" y="340.5" width="184" height="47" rx="6" class="fl-bg ln" />
+      <text class="s16 fi" x="981" y="361">块副本</text>
+      <text class="sm s14 fc end" x="1137" y="381">×2</text>
+
+      <text x="0" y="438"><tspan class="s16 fi w6">首字延迟预算</tspan><tspan class="s14 f3" dx="10">P99 · 128K 上下文 · 单位 ms</tspan></text>
+      <text class="end" x="1168" y="438"><tspan class="s14 f3">合计 </tspan><tspan class="sm s16 fc w6">460 ms</tspan></text>
+      <rect x="0" y="448" width="50.8" height="16" rx="3" class="fl-w" />
+      <rect x="50.8" y="448" width="304.7" height="16" class="fl-a" />
+      <rect x="355.5" y="448" width="609.4" height="16" class="fl-c" />
+      <rect x="964.9" y="448" width="88.9" height="16" class="fl-c50" />
+      <rect x="1053.8" y="448" width="114.2" height="16" rx="3" class="fl-c32" />
+      <text class="sm s14 f2 mid" x="25.4" y="460">20</text>
+      <text class="sm s14 fd mid" x="203.2" y="460">120</text>
+      <text class="sm s14 fd mid" x="660.2" y="460">240</text>
+      <text class="sm s14 fi mid" x="1009.4" y="460">35</text>
+      <text class="sm s14 fi mid" x="1110.9" y="460">45</text>
+      <path d="M25.4 464V470M660.2 464V470M1110.9 464V470M203.2 464V490M1009.4 464V490" class="ln-f" fill="none" />
+      <text x="0" y="486"><tspan class="s14 f2">调度 </tspan><tspan class="sm s14 f3">20 ms</tspan></text>
+      <text class="mid" x="660.2" y="486"><tspan class="s14 f2">预填充 </tspan><tspan class="sm s14 f3">240 ms</tspan></text>
+      <text class="end" x="1168" y="486"><tspan class="s14 f2">首步解码 </tspan><tspan class="sm s14 f3">45 ms</tspan></text>
+      <text class="mid" x="203.2" y="506"><tspan class="s14 f2">排队 </tspan><tspan class="sm s14 f3">120 ms</tspan></text>
+      <text class="mid" x="1009.4" y="506"><tspan class="s14 f2">KV 交接 </tspan><tspan class="sm s14 f3">35 ms</tspan></text>
+    </svg>
+  </div>
+
+  <footer class="foot">
+    <svg class="ruler" width="1168" height="8" viewBox="0 0 1168 8" aria-hidden="true">
+      <defs>
+        <pattern id="ticks" width="64" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0.5 8V0M8.5 8V4M16.5 8V4M24.5 8V4M32.5 8V4M40.5 8V4M48.5 8V4M56.5 8V4" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1168" height="8" fill="url(#ticks)" />
+    </svg>
+    <span class="foot-brand">KESTREL ENGINE v2.4 · 架构技术评审</span>
+    <span class="prog" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="foot-right">
+      <span class="foot-page">03 / 08</span>
+      <span class="foot-nav">
+        <a href="02-problem.html" aria-label="上一页"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8L10 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+        <a href="04-sparse-kv.html" aria-label="下一页"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3L11 8L6 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      </span>
+    </span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="slides">
+<title>封面 · 隼翼分布式推理引擎架构路演</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="deck.css">
+<style>
+  .art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 480px;
+    height: 672px;
+    border-left: 1px solid var(--line);
+    background: var(--sunken);
+  }
+  .art-cap { position: absolute; left: 32px; top: 40px; }
+  .wing { position: absolute; left: 0; top: 80px; }
+  .art-legend {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    top: 592px;
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--fs-14);
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+  .art-legend li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .art-legend svg { flex: none; }
+
+  .cover { position: absolute; left: 64px; top: 56px; width: 688px; }
+  .badges { display: flex; gap: 12px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid var(--cyan-line);
+    border-radius: var(--r-sm);
+    background: var(--cyan-soft);
+    font-family: var(--font-mono);
+    font-size: var(--fs-14);
+    line-height: 1.4;
+    color: var(--cyan);
+    white-space: nowrap;
+  }
+  .badge.ghost { border-color: var(--line-2); background: none; color: var(--ink-3); }
+  .cover-title {
+    margin-top: 86px;
+    font-size: var(--fs-72);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .cover-sub {
+    margin-top: 18px;
+    font-size: var(--fs-44);
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .cover-sub em { font-style: normal; color: var(--cyan); }
+  .cover-rule { margin-top: 32px; width: 64px; height: 2px; background: var(--cyan); }
+  .cover-lead { margin-top: 22px; font-size: var(--fs-20); line-height: 1.6; color: var(--ink-3); }
+  .cover-stats {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .cover-stats .v {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--fs-28);
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .cover-stats .k { display: block; font-size: var(--fs-14); line-height: 1.5; color: var(--ink-3); white-space: nowrap; }
+  .cover-meta {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 280px 200px 1fr;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .cover-meta .m { display: flex; align-items: baseline; gap: 12px; }
+  .cover-meta .k { font-family: var(--font-mono); font-size: var(--fs-14); line-height: 1.4; color: var(--ink-3); white-space: nowrap; }
+  .cover-meta .v { font-size: var(--fs-20); line-height: 1.4; color: var(--ink-2); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="slide">
+  <div class="cover">
+    <div class="badges">
+      <span class="badge"><span>v2.4 · 2026 Q4</span></span>
+      <span class="badge ghost"><span>架构技术评审</span></span>
+    </div>
+    <h1 class="cover-title">隼翼 Kestrel</h1>
+    <p class="cover-sub">长上下文<em>低延迟</em>分布式推理引擎</p>
+    <div class="cover-rule"></div>
+    <p class="cover-lead">预填充与解码分离调度，块级稀疏 + 混合精度 KV 缓存。<br>单机 8 卡承载 70B 密集模型，128K 上下文下吞吐提升 2.6×。</p>
+    <div class="cover-stats">
+      <div><span class="v">2.6×</span><span class="k">128K 吞吐提升</span></div>
+      <div><span class="v">−62%</span><span class="k">KV 显存压缩</span></div>
+      <div><span class="v">460 ms</span><span class="k">首字延迟 P99</span></div>
+    </div>
+    <div class="cover-meta">
+      <div class="m"><span class="k">主讲</span><span class="v">架构组 · 陆明远</span></div>
+      <div class="m"><span class="k">日期</span><span class="v">2026-12-18</span></div>
+      <div class="m"><span class="k">编号</span><span class="v">KEST-ARCH-024</span></div>
+    </div>
+  </div>
+
+  <aside class="art">
+    <p class="art-cap label">FIG. 01 · 三层解耦拓扑</p>
+    <svg class="wing" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="调度网关、预填充节点与解码节点的扇形拓扑线框图">
+      <defs>
+        <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="1" fill="rgba(255,255,255,0.09)" />
+        </pattern>
+        <marker id="arw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M0 0L8 4L0 8Z" fill="#38BDF8" />
+        </marker>
+      </defs>
+      <rect width="480" height="480" fill="url(#dots)" />
+
+      <polygon points="96,396 160.8,274.2 173.9,83.6 294.2,142.3 385.4,254.8 418,396" fill="rgba(56,189,248,0.035)" />
+
+      <path d="M458 434A364 364 0 0 0 58 34" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1" />
+      <path d="M458.5 434L471.9 435.5M460.5 396L466 396M458.5 358L464 357.3M452.5 320.3L457.9 319.1M442.5 283.5L447.9 281.7M428.5 247.9L441.3 242.3M411.5 214L416.4 211M390.5 182L395.3 178.5M366.5 152.4L371 148.4M339.5 125.5L343.6 121M310.5 101.5L318.2 90.2M278.5 80.8L281 75.6M244.5 63.5L246.5 58M208.5 49.8L210.3 44.1M171.5 40L172.9 34.1M134.5 34L135.5 20.1M96.5 32L96.5 26M58.5 34L57.3 28" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="1" />
+
+      <path d="M418 396A322 322 0 0 0 173.9 83.6" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="2 6" />
+      <path d="M234 396A138 138 0 0 0 160.8 274.2" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="2 6" />
+
+      <path d="M96 396L160.8 274.2M160.8 274.2L173.9 83.6M160.8 274.2L294.2 142.3M234 396L385.4 254.8M160.8 274.2L385.4 254.8M173.9 83.6L294.2 142.3M294.2 142.3L385.4 254.8M385.4 254.8L418 396" fill="none" stroke="rgba(255,255,255,0.17)" stroke-width="1" />
+      <path d="M96 396L294.2 142.3M96 396L385.4 254.8" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1" stroke-dasharray="3 5" />
+
+      <path d="M96 396H403" fill="none" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arw)" />
+      <path d="M72 396H84M96 372V384M96 408V420" fill="none" stroke="#C7D0DC" stroke-width="1" />
+
+      <circle cx="160.8" cy="274.2" r="16" fill="#12151C" stroke="#C7D0DC" stroke-width="1.2" />
+      <circle cx="160.8" cy="274.2" r="5" fill="#F1F5F9" />
+      <circle cx="234" cy="396" r="16" fill="#12151C" stroke="#38BDF8" stroke-width="1.5" />
+      <circle cx="234" cy="396" r="5" fill="#38BDF8" />
+
+      <rect x="161.9" y="71.6" width="24" height="24" rx="4" fill="#12151C" stroke="#C7D0DC" stroke-width="1.2" />
+      <rect x="167.9" y="78.1" width="12" height="3" rx="1" fill="#94A3B8" />
+      <rect x="167.9" y="84.1" width="8" height="3" rx="1" fill="#94A3B8" />
+      <rect x="282.2" y="130.3" width="24" height="24" rx="4" fill="#12151C" stroke="#C7D0DC" stroke-width="1.2" />
+      <rect x="288.2" y="136.8" width="12" height="3" rx="1" fill="#94A3B8" />
+      <rect x="288.2" y="142.8" width="9" height="3" rx="1" fill="#94A3B8" />
+      <rect x="373.4" y="242.8" width="24" height="24" rx="4" fill="#12151C" stroke="#C7D0DC" stroke-width="1.2" />
+      <rect x="379.4" y="249.3" width="12" height="3" rx="1" fill="#94A3B8" />
+      <rect x="379.4" y="255.3" width="10" height="3" rx="1" fill="#94A3B8" />
+      <rect x="406" y="384" width="24" height="24" rx="4" fill="#38BDF8" />
+      <rect x="412" y="390.5" width="12" height="3" rx="1" fill="#0A0B0E" />
+      <rect x="412" y="396.5" width="7" height="3" rx="1" fill="#0A0B0E" />
+
+      <rect x="89" y="389" width="14" height="14" transform="rotate(45 96 396)" fill="#38BDF8" />
+
+      <text class="sm s14 f3 mid" x="96" y="444">GW · 调度</text>
+      <text class="sm s14 f2 end" x="134" y="279">P-01</text>
+      <text class="sm s14 fc mid" x="234" y="432">P-02</text>
+      <text class="sm s14 fc" x="264" y="386">KV 交接 ≤ 35 ms</text>
+      <text class="sm s14 f2 mid" x="173.9" y="58">D-01</text>
+      <text class="sm s14 f2 mid" x="318" y="118">D-02</text>
+      <text class="sm s14 f2 mid" x="404" y="236">D-03</text>
+      <text class="sm s14 fc mid" x="418" y="432">D-04</text>
+    </svg>
+    <ul class="art-legend">
+      <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.8" y="1.8" width="6.4" height="6.4" transform="rotate(45 5 5)" fill="#38BDF8" /></svg>调度网关</li>
+      <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#C7D0DC" stroke-width="1.2" /></svg>预填充 ×2</li>
+      <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1.5" fill="none" stroke="#C7D0DC" stroke-width="1.2" /></svg>解码 ×4</li>
+    </ul>
+  </aside>
+
+  <footer class="foot">
+    <svg class="ruler" width="1168" height="8" viewBox="0 0 1168 8" aria-hidden="true">
+      <defs>
+        <pattern id="ticks" width="64" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0.5 8V0M8.5 8V4M16.5 8V4M24.5 8V4M32.5 8V4M40.5 8V4M48.5 8V4M56.5 8V4" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1168" height="8" fill="url(#ticks)" />
+    </svg>
+    <span class="foot-brand">KESTREL ENGINE v2.4 · 架构技术评审</span>
+    <span class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="foot-right">
+      <span class="foot-page">01 / 08</span>
+      <span class="foot-nav">
+        <a href="02-problem.html" aria-label="下一页"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3L11 8L6 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      </span>
+    </span>
+  </footer>
+</main>
+</body>
+</html>

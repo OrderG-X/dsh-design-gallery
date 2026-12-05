@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="slides">
+<title>长上下文推理瓶颈 · 隼翼分布式推理引擎架构路演</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="deck.css">
+<style>
+  .body {
+    margin-top: 20px;
+    height: 465px;
+    display: grid;
+    grid-template-columns: 560px 584px;
+    justify-content: space-between;
+  }
+  .kpis { display: flex; flex-direction: column; justify-content: space-between; }
+  .kpi { padding-left: 20px; border-left: 2px solid var(--amber); }
+  .kpi .big .u { color: var(--amber); }
+  .kpi h2 { margin-top: 6px; font-size: var(--fs-20); line-height: 1.4; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .kpi p { margin-top: 2px; font-size: var(--fs-16); line-height: 1.5; color: var(--ink-3); white-space: nowrap; }
+
+  .mem { padding: 24px; }
+  .mem-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .mem .legend { margin-top: 12px; }
+  .mem-chart { margin-top: 12px; }
+  .sw-w { background: var(--steel); }
+  .sw-b { background: var(--steel-2); }
+  .sw-k { background: var(--amber); }
+  .legend svg { flex: none; }
+  .note { margin-top: 10px; font-size: var(--fs-14); line-height: 1.5; color: var(--ink-3); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="slide">
+  <div class="pad">
+    <header class="head">
+      <div>
+        <p class="crumb"><b>02</b><span>问题定义 · PROBLEM</span></p>
+        <h1 class="h1">长上下文推理瓶颈</h1>
+      </div>
+      <p class="scope">传统引擎 · 128K 负载 · 单卡 80 GB</p>
+    </header>
+    <p class="lead">上下文每翻一倍，KV 缓存跟着翻一倍。传统引擎把一张卡的显存几乎全喂给缓存，并发与延迟双双触顶。</p>
+
+    <div class="body">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="big"><span class="n">68</span><span class="u">%</span></div>
+          <h2>KV 缓存显存占比</h2>
+          <p>128K 上下文下，单卡 80 GB 中有 54.4 GB 被 KV 缓存占走。</p>
+        </div>
+        <div class="kpi">
+          <div class="big"><span class="n">1,840</span><span class="u">ms</span></div>
+          <h2>首字延迟 P99</h2>
+          <p>预填充与解码抢占同一批卡，长请求把队列越推越长。</p>
+        </div>
+        <div class="kpi">
+          <div class="big"><span class="n">14</span><span class="u">路</span></div>
+          <h2>单卡并发上限</h2>
+          <p>显存触顶后第 15 路只能排队，扩容只能继续堆卡。</p>
+        </div>
+      </div>
+
+      <section class="card mem">
+        <div class="mem-head">
+          <h2 class="card-title">单卡 80 GB 显存构成</h2>
+          <span class="label">传统引擎 · 14 路并发 · 单位 GB</span>
+        </div>
+        <ul class="legend">
+          <li><i class="sw-w"></i>模型权重</li>
+          <li><i class="sw-b"></i>激活与缓冲</li>
+          <li><i class="sw-k"></i>KV 缓存</li>
+          <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M-2 6L6 -2M0 14L14 0M6 14L14 6" fill="none" stroke="rgba(148,163,184,0.45)" stroke-width="1" /><rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="rgba(148,163,184,0.36)" /></svg>剩余显存</li>
+        </ul>
+        <svg class="mem-chart" viewBox="0 0 536 292" width="536" height="292" role="img" aria-label="8K、32K、64K、128K 四种上下文长度下，传统引擎单卡 80 GB 显存的堆叠构成">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 0V6" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <text class="sm s14 f3" x="460" y="16">KV 占比</text>
+
+          <text class="sm s16 f2 end" x="40" y="48">8K</text>
+          <rect x="56" y="26" width="85.8" height="34" class="fl-w" />
+          <rect x="141.8" y="26" width="39.7" height="34" class="fl-b" />
+          <rect x="181.5" y="26" width="16.7" height="34" class="fl-a" />
+          <rect x="198.2" y="26" width="249.8" height="34" fill="url(#hatch)" stroke="rgba(148,163,184,0.28)" stroke-width="1" />
+          <text class="sm s14 f2 mid" x="98.9" y="48">17.5</text>
+          <text class="sm s14 f2 mid" x="161.7" y="48">8.1</text>
+          <text class="sm s14 f3 mid" x="323.1" y="48">51.0</text>
+          <text class="sm s16 fa" x="460" y="48">4.3%</text>
+
+          <text class="sm s16 f2 end" x="40" y="112">32K</text>
+          <rect x="56" y="90" width="85.8" height="34" class="fl-w" />
+          <rect x="141.8" y="90" width="39.7" height="34" class="fl-b" />
+          <rect x="181.5" y="90" width="66.6" height="34" class="fl-a" />
+          <rect x="248.1" y="90" width="199.9" height="34" fill="url(#hatch)" stroke="rgba(148,163,184,0.28)" stroke-width="1" />
+          <text class="sm s14 f2 mid" x="98.9" y="112">17.5</text>
+          <text class="sm s14 f2 mid" x="161.7" y="112">8.1</text>
+          <text class="sm s14 fd mid" x="214.8" y="112">13.6</text>
+          <text class="sm s14 f3 mid" x="348.1" y="112">40.8</text>
+          <text class="sm s16 fa" x="460" y="112">17%</text>
+
+          <text class="sm s16 f2 end" x="40" y="176">64K</text>
+          <rect x="56" y="154" width="85.8" height="34" class="fl-w" />
+          <rect x="141.8" y="154" width="39.7" height="34" class="fl-b" />
+          <rect x="181.5" y="154" width="133.3" height="34" class="fl-a" />
+          <rect x="314.8" y="154" width="133.2" height="34" fill="url(#hatch)" stroke="rgba(148,163,184,0.28)" stroke-width="1" />
+          <text class="sm s14 f2 mid" x="98.9" y="176">17.5</text>
+          <text class="sm s14 f2 mid" x="161.7" y="176">8.1</text>
+          <text class="sm s14 fd mid" x="248.2" y="176">27.2</text>
+          <text class="sm s14 f3 mid" x="381.4" y="176">27.2</text>
+          <text class="sm s16 fa" x="460" y="176">34%</text>
+
+          <text class="sm s16 f2 end" x="40" y="240">128K</text>
+          <rect x="56" y="218" width="85.8" height="34" class="fl-w" />
+          <rect x="141.8" y="218" width="39.7" height="34" class="fl-b" />
+          <rect x="181.5" y="218" width="266.5" height="34" class="fl-a" />
+          <text class="sm s14 f2 mid" x="98.9" y="240">17.5</text>
+          <text class="sm s14 f2 mid" x="161.7" y="240">8.1</text>
+          <text class="sm s14 fd mid" x="314.8" y="240">54.4</text>
+          <text class="sm s16 fa" x="460" y="240">68%</text>
+
+          <path d="M56 258H448M56.5 258V263M154.5 258V263M252.5 258V263M350.5 258V263M448.5 258V263" class="ln" fill="none" />
+          <text class="sm s14 f3 mid" x="56" y="282">0</text>
+          <text class="sm s14 f3 mid" x="154" y="282">20</text>
+          <text class="sm s14 f3 mid" x="252" y="282">40</text>
+          <text class="sm s14 f3 mid" x="350" y="282">60</text>
+          <text class="sm s14 f3 mid" x="448" y="282">80 GB</text>
+        </svg>
+        <p class="note">128K 时显存刚好用尽：第 15 路请求只能排队，首字延迟随之被推高。</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <svg class="ruler" width="1168" height="8" viewBox="0 0 1168 8" aria-hidden="true">
+      <defs>
+        <pattern id="ticks" width="64" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0.5 8V0M8.5 8V4M16.5 8V4M24.5 8V4M32.5 8V4M40.5 8V4M48.5 8V4M56.5 8V4" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1168" height="8" fill="url(#ticks)" />
+    </svg>
+    <span class="foot-brand">KESTREL ENGINE v2.4 · 架构技术评审</span>
+    <span class="prog" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="foot-right">
+      <span class="foot-page">02 / 08</span>
+      <span class="foot-nav">
+        <a href="01-cover.html" aria-label="上一页"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8L10 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+        <a href="03-architecture.html" aria-label="下一页"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3L11 8L6 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      </span>
+    </span>
+  </footer>
+</main>
+</body>
+</html>
