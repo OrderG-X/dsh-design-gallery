@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="slides">
+<title>下季度路线图与致谢 · 隼翼分布式推理引擎架构路演</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="deck.css">
+<style>
+  .close {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 600px 1fr;
+    column-gap: 72px;
+  }
+  .road { position: relative; display: grid; gap: 32px; }
+  .road::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 54px; width: 1px; background: var(--line-2); }
+  .road li { position: relative; padding-left: 40px; }
+  .road li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid var(--cyan);
+    background: var(--bg);
+  }
+  .road li:first-child::before { background: var(--cyan); }
+  .r-top { display: flex; align-items: baseline; gap: 12px; }
+  .r-top .q { font-family: var(--font-mono); font-size: var(--fs-14); line-height: 1.4; font-weight: 600; color: var(--cyan); }
+  .r-top .when { font-family: var(--font-mono); font-size: var(--fs-14); line-height: 1.4; color: var(--ink-3); }
+  .road h2 { margin-top: 4px; font-size: var(--fs-28); line-height: 1.3; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .road p { margin-top: 4px; font-size: var(--fs-16); line-height: 1.5; color: var(--ink-3); white-space: nowrap; }
+
+  .thanks { height: 512px; display: flex; flex-direction: column; }
+  .thanks-big { margin-top: 14px; font-size: var(--fs-72); line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+  .thanks-big .dim { color: var(--ink-3); }
+  .contact { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+  .contact div { display: flex; align-items: baseline; gap: 12px; }
+  .contact .k { font-family: var(--font-mono); font-size: var(--fs-14); line-height: 1.4; color: var(--ink-3); }
+  .contact .v { font-size: var(--fs-20); line-height: 1.4; color: var(--ink-2); white-space: nowrap; }
+  .contact .v.cy { font-family: var(--font-mono); color: var(--cyan); }
+  .sign { margin-top: auto; display: flex; align-items: center; gap: 12px; }
+</style>
+</head>
+<body>
+<main class="slide">
+  <div class="pad">
+    <header class="head">
+      <div>
+        <p class="crumb"><b>08</b><span>演进规划 · ROADMAP</span></p>
+        <h1 class="h1 md">演进路线图</h1>
+      </div>
+      <p class="scope">下季度起 · 2027 Q1 – Q3</p>
+    </header>
+
+    <div class="close">
+      <ol class="road">
+        <li>
+          <div class="r-top"><span class="q">Q1</span><span class="when">1 – 3 月</span></div>
+          <h2>多模态 KV 共享</h2>
+          <p>视觉与语音词元纳入同一 KV 池，跨模态前缀直接复用。</p>
+        </li>
+        <li>
+          <div class="r-top"><span class="q">Q2</span><span class="when">4 – 6 月</span></div>
+          <h2>跨机房流水并行</h2>
+          <p>预填充与解码跨机房编排，KV 块异步复制、就近解码。</p>
+        </li>
+        <li>
+          <div class="r-top"><span class="q">Q3</span><span class="when">7 – 9 月</span></div>
+          <h2>自适应投机解码</h2>
+          <p>按负载动态调节草稿长度，目标单路解码再提速 1.5×。</p>
+        </li>
+      </ol>
+
+      <div class="thanks">
+        <span class="label f-cy">Q &amp; A · 问答</span>
+        <p class="thanks-big">感谢评审<br><span class="dim">欢迎提问</span></p>
+        <div class="contact">
+          <div><span class="k">主讲</span><span class="v">架构组 · 陆明远</span></div>
+          <div><span class="k">邮箱</span><span class="v cy">arch@example.com</span></div>
+        </div>
+        <p class="sign">
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24L24 4M4 24L24 13.5M4 24L13.5 4" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" /><path d="M24 4L24 13.5L13.5 4Z" fill="rgba(56,189,248,0.16)" /><rect x="0.5" y="20.5" width="7" height="7" transform="rotate(45 4 24)" fill="#38BDF8" /></svg>
+          <span class="label">KESTREL ENGINE v2.4 · 2026 Q4</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <svg class="ruler" width="1168" height="8" viewBox="0 0 1168 8" aria-hidden="true">
+      <defs>
+        <pattern id="ticks" width="64" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0.5 8V0M8.5 8V4M16.5 8V4M24.5 8V4M32.5 8V4M40.5 8V4M48.5 8V4M56.5 8V4" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1168" height="8" fill="url(#ticks)" />
+    </svg>
+    <span class="foot-brand">KESTREL ENGINE v2.4 · 架构技术评审</span>
+    <span class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span>
+    <span class="foot-right">
+      <span class="foot-page">08 / 08</span>
+      <span class="foot-nav">
+        <a href="07-cost.html" aria-label="上一页"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8L10 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      </span>
+    </span>
+  </footer>
+</main>
+</body>
+</html>

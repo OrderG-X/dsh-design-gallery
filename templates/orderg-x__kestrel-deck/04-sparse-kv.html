@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="slides">
+<title>块级稀疏与混合精度 · 隼翼分布式推理引擎架构路演</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="deck.css">
+<style>
+  .mirror {
+    position: relative;
+    margin-top: 20px;
+    height: 312px;
+    display: grid;
+    grid-template-columns: 560px 560px;
+    justify-content: space-between;
+  }
+  .panel { padding: 20px 24px; }
+  .panel.b { border-color: var(--cyan-line); }
+  .p-head { display: flex; align-items: center; gap: 12px; }
+  .p-head .chip { margin-left: auto; }
+  .strip-label { margin-top: 10px; }
+  .strip { margin-top: 8px; }
+  .strip-row { margin-top: 6px; height: 20px; display: flex; align-items: center; font-size: var(--fs-14); line-height: 1.4; color: var(--ink-3); white-space: nowrap; }
+  .strip-row .lg { display: flex; align-items: center; gap: 16px; }
+  .strip-row .lg li { display: flex; align-items: center; gap: 6px; }
+  .strip-row i { display: block; flex: none; width: 10px; height: 10px; border-radius: 2px; }
+  .sw-p { background: var(--ink); }
+  .sw-m { background: rgba(56, 189, 248, 0.5); }
+  .sw-q { background: var(--cyan); }
+  .sw-x { border: 1px solid rgba(255, 255, 255, 0.2); }
+  .tiles {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .tiles .v { display: block; font-family: var(--font-mono); font-size: var(--fs-20); line-height: 1.4; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .tiles .k { display: block; font-size: var(--fs-14); line-height: 1.3; color: var(--ink-3); white-space: nowrap; }
+  .panel.b .tiles .v { color: var(--cyan); }
+  .panel.b .tiles .ok .v { color: var(--green); }
+  .math { margin-top: 10px; font-family: var(--font-mono); font-size: var(--fs-14); line-height: 1.4; color: var(--ink-3); white-space: nowrap; }
+  .panel.b .math { color: var(--cyan); }
+  .vs {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--fs-14);
+    line-height: 1;
+    color: var(--ink-3);
+  }
+
+  .gain {
+    margin-top: 24px;
+    height: 108px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+  }
+  .g { display: flex; align-items: center; gap: 24px; padding: 0 32px; }
+  .g + .g { border-left: 1px solid var(--line); }
+  .g .big .n { color: var(--cyan); }
+  .g.gr .big .n, .g.gr .big .u { color: var(--green); }
+  .gt .t { display: block; font-size: var(--fs-20); line-height: 1.4; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .gt .s { display: block; font-family: var(--font-mono); font-size: var(--fs-14); line-height: 1.4; color: var(--ink-3); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="slide">
+  <div class="pad">
+    <header class="head">
+      <div>
+        <p class="crumb"><b>04</b><span>核心技术 · SPARSE KV</span></p>
+        <h1 class="h1">块级稀疏与混合精度</h1>
+      </div>
+      <p class="scope">70B 密集模型 · 128K 上下文 · 单卡口径</p>
+    </header>
+    <p class="lead">同一批 KV 块按冷热分级驻留：每 100 块只占 38 块的显存，精度损失控制在 0.3 pt 以内。</p>
+
+    <div class="mirror">
+      <section class="card panel a">
+        <div class="p-head">
+          <span class="label">A · 传统引擎</span>
+          <h2 class="card-title">全量 FP16 KV</h2>
+          <span class="chip"><span>基线</span></span>
+        </div>
+        <p class="label strip-label">KV 内存布局 · 每 100 块</p>
+        <svg class="strip" viewBox="0 0 512 68" width="512" height="68" role="img" aria-label="传统引擎：100 个 KV 块全部以 FP16 驻留显存">
+          <defs>
+            <pattern id="cSteel" width="5.12" height="28" patternUnits="userSpaceOnUse">
+              <rect width="4.52" height="28" fill="#3A4759" />
+            </pattern>
+          </defs>
+          <rect x="0" y="4" width="512" height="28" fill="url(#cSteel)" />
+          <path d="M0 36V40M512 36V40M0 38H512" class="ln-d" fill="none" />
+          <path d="M0 46.5H512M0.5 46V51M128.5 46V51M256.5 46V51M384.5 46V51M511.5 46V51" class="ln" fill="none" />
+          <text class="sm s14 f3" x="0" y="63">0</text>
+          <text class="sm s14 f3 mid" x="128" y="63">25</text>
+          <text class="sm s14 f3 mid" x="256" y="63">50</text>
+          <text class="sm s14 f3 mid" x="384" y="63">75</text>
+          <text class="sm s14 f3 end" x="512" y="63">100 块</text>
+        </svg>
+        <p class="strip-row">100 块全部驻留 · 占用 100 块当量</p>
+        <ul class="tiles">
+          <li><span class="v">16 bit</span><span class="k">等效位宽</span></li>
+          <li><span class="v">3.89 GB</span><span class="k">单路 128K KV</span></li>
+          <li><span class="v">14 路</span><span class="k">单卡并发</span></li>
+          <li><span class="v">0 pt</span><span class="k">精度损失</span></li>
+        </ul>
+        <p class="math">100 块 × 16 bit = 1,600</p>
+      </section>
+
+      <div class="vs" aria-hidden="true"><span>VS</span></div>
+
+      <section class="card panel b">
+        <div class="p-head">
+          <span class="label f-cy">B · 隼翼 v2.4</span>
+          <h2 class="card-title">块级稀疏 + 混合精度 KV</h2>
+          <span class="chip cy"><span>块粒度 256 词元</span></span>
+        </div>
+        <p class="label strip-label">KV 内存布局 · 同样的 100 块</p>
+        <svg class="strip" viewBox="0 0 512 68" width="512" height="68" role="img" aria-label="隼翼：12 块保持 FP16、36 块转 INT8、32 块转 INT4、20 块淘汰，只占 38 块当量">
+          <defs>
+            <pattern id="cInk" width="5.12" height="28" patternUnits="userSpaceOnUse">
+              <rect width="4.52" height="28" fill="#F1F5F9" />
+            </pattern>
+            <pattern id="cMid" width="5.12" height="28" patternUnits="userSpaceOnUse">
+              <rect width="4.52" height="28" fill="rgba(56,189,248,0.5)" />
+            </pattern>
+            <pattern id="cCy" width="5.12" height="28" patternUnits="userSpaceOnUse">
+              <rect width="4.52" height="28" fill="#38BDF8" />
+            </pattern>
+            <pattern id="cOff" width="5.12" height="28" patternUnits="userSpaceOnUse">
+              <rect x="0.5" y="0.5" width="3.52" height="27" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect x="0" y="4" width="61.44" height="28" fill="url(#cInk)" />
+          <rect x="61.44" y="4" width="184.32" height="28" fill="url(#cMid)" />
+          <rect x="245.76" y="4" width="163.84" height="28" fill="url(#cCy)" />
+          <rect x="409.6" y="4" width="102.4" height="28" fill="url(#cOff)" />
+          <path d="M0 36V40M194.56 36V40M0 38H194.56" class="ln-c" fill="none" />
+          <path d="M194.56 38H512M512 36V40" class="ln-f" fill="none" stroke-dasharray="2 3" />
+          <path d="M0 46.5H512M0.5 46V51M128.5 46V51M256.5 46V51M384.5 46V51M511.5 46V51" class="ln" fill="none" />
+          <text class="sm s14 f3" x="0" y="63">0</text>
+          <text class="sm s14 f3 mid" x="128" y="63">25</text>
+          <text class="sm s14 f3 mid" x="256" y="63">50</text>
+          <text class="sm s14 f3 mid" x="384" y="63">75</text>
+          <text class="sm s14 f3 end" x="512" y="63">100 块</text>
+        </svg>
+        <div class="strip-row">
+          <ul class="lg">
+            <li><i class="sw-p"></i>FP16 ×12</li>
+            <li><i class="sw-m"></i>INT8 ×36</li>
+            <li><i class="sw-q"></i>INT4 ×32</li>
+            <li><i class="sw-x"></i>淘汰 ×20</li>
+          </ul>
+        </div>
+        <ul class="tiles">
+          <li><span class="v">6.08 bit</span><span class="k">等效位宽</span></li>
+          <li><span class="v">1.48 GB</span><span class="k">单路 128K KV</span></li>
+          <li><span class="v">36 路</span><span class="k">单卡并发</span></li>
+          <li class="ok"><span class="v">&lt; 0.3 pt</span><span class="k">精度损失</span></li>
+        </ul>
+        <p class="math">12×16 + 36×8 + 32×4 = 608 ÷ 1,600 → 38%</p>
+      </section>
+    </div>
+
+    <div class="gain">
+      <div class="g">
+        <div class="big"><span class="n">−62%</span></div>
+        <div class="gt"><span class="t">KV 显存压缩</span><span class="s">每卡 54.4 GB → 20.7 GB</span></div>
+      </div>
+      <div class="g gr">
+        <div class="big"><span class="n">&lt; 0.3</span><span class="u">pt</span></div>
+        <div class="gt"><span class="t">精度损失</span><span class="s">5 项长文本基准均值</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <svg class="ruler" width="1168" height="8" viewBox="0 0 1168 8" aria-hidden="true">
+      <defs>
+        <pattern id="ticks" width="64" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0.5 8V0M8.5 8V4M16.5 8V4M24.5 8V4M32.5 8V4M40.5 8V4M48.5 8V4M56.5 8V4" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1168" height="8" fill="url(#ticks)" />
+    </svg>
+    <span class="foot-brand">KESTREL ENGINE v2.4 · 架构技术评审</span>
+    <span class="prog" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+    <span class="foot-right">
+      <span class="foot-page">04 / 08</span>
+      <span class="foot-nav">
+        <a href="03-architecture.html" aria-label="上一页"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8L10 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+        <a href="05-benchmark.html" aria-label="下一页"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3L11 8L6 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      </span>
+    </span>
+  </footer>
+</main>
+</body>
+</html>
