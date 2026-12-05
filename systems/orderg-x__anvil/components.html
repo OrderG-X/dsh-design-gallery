@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="web">
+<title>组件 · 玄钢 Anvil</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .sym { display: none; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 var(--space-6); }
+
+  .page-bar { position: sticky; top: 0; padding: 0; }
+  .page-bar > .wrap { flex: 1 1 auto; width: 100%; min-width: 0; }
+  .bar-inner { display: flex; align-items: center; gap: var(--space-5); min-height: 60px; }
+  .bar-inner .appbar-meta { flex: none; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); align-items: center; padding: var(--space-8) 0; }
+  .hero-title { margin-top: var(--space-4); font: var(--weight-bold) var(--text-5xl) / 1.12 var(--font-sans); letter-spacing: 0.02em; }
+  .hero-lead { margin-top: var(--space-5); max-width: 30em; font: var(--weight-regular) var(--text-lg) / 1.75 var(--font-sans); color: var(--color-muted); }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-6); border-top: var(--rule-mid) solid var(--color-line-strong); }
+  .facts > div { padding: var(--space-3) var(--space-3) var(--space-3) 0; }
+  .facts dt { font: var(--weight-medium) var(--text-xs) / 1.3 var(--font-sans); letter-spacing: var(--tracking-wide); color: var(--color-muted); }
+  .facts dd { margin-top: 4px; font: var(--weight-bold) var(--text-xl) / 1.1 var(--font-num); font-variant-numeric: var(--numeric); }
+  .hero-actions { margin-top: var(--space-6); }
+  .hero-files { margin-top: var(--space-5); font: var(--weight-regular) var(--text-sm) / 1.6 var(--font-sans); color: var(--color-muted); }
+
+  .console { display: grid; gap: var(--space-3); }
+  .console-bar { display: flex; align-items: center; gap: var(--space-4); min-height: 44px; padding: 0 var(--space-4); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); box-shadow: var(--shadow-raise); }
+  .console-site { font: var(--weight-semibold) var(--text-md) / 1.3 var(--font-sans); }
+  .console-shift { font: var(--weight-medium) var(--text-sm) / 1.3 var(--font-sans); color: var(--color-muted); }
+  .console-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .console-slots .slot { min-width: 0; }
+  .console-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-5); padding: var(--space-4); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); box-shadow: var(--shadow-raise); }
+  .console-row .label { margin-bottom: var(--space-2); }
+  .console-load { display: flex; align-items: baseline; gap: 6px; font: var(--weight-bold) var(--text-3xl) / 1 var(--font-num); font-variant-numeric: var(--numeric); }
+  .console-keys { display: flex; align-items: center; gap: var(--tap-gap); padding: var(--space-4) var(--space-5) var(--space-4) var(--space-4); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); box-shadow: var(--shadow-raise); }
+  .console-keys .estop-unit { margin-left: auto; }
+  .console-strip { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; padding: 0 var(--space-4); border: var(--rule-thin) solid var(--color-warning-fill); border-radius: var(--radius-sm); background: var(--color-warning-soft); font: var(--weight-medium) var(--text-md) / 1.4 var(--font-sans); }
+  .console-strip time { margin-left: auto; font: var(--weight-medium) var(--text-sm) / 1.3 var(--font-mono); color: var(--color-muted); }
+
+  .sec { padding-top: var(--space-9); scroll-margin-top: 76px; }
+  .sec-head { display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 440px); align-items: end; gap: var(--space-5); padding-top: var(--space-4); border-top: var(--rule-mid) solid var(--color-line-strong); margin-bottom: var(--space-6); }
+  .sec-no { font: var(--weight-bold) var(--text-3xl) / 1 var(--font-num); font-variant-numeric: var(--numeric); color: var(--color-primary-text); }
+  .sec-head h2 { font: var(--weight-bold) var(--text-2xl) / 1.25 var(--font-sans); letter-spacing: var(--tracking-wide); }
+  .sec-head p { max-width: 56em; font: var(--weight-regular) var(--text-md) / 1.7 var(--font-sans); color: var(--color-muted); }
+  .sub { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-7) 0 var(--space-4); font: var(--weight-semibold) var(--text-xs) / 1 var(--font-sans); letter-spacing: var(--tracking-label); color: var(--color-muted); }
+  .sub::after { content: ""; flex: 1; height: 1px; background: var(--color-line); }
+  .sub:first-child, .sec-head + .sub { margin-top: 0; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .grid-84 { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-5); align-items: start; margin-top: var(--space-5); }
+  .demo { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-5); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-raise); }
+  .demo-flat { padding: 0; border: 0; background: transparent; box-shadow: none; }
+  .lab { font: var(--weight-medium) var(--text-xs) / 1.4 var(--font-sans); letter-spacing: var(--tracking-wide); color: var(--color-muted); }
+  .lab code, .tg { font: var(--weight-semibold) 12px / 1.5 var(--font-mono); color: var(--color-primary-text); }
+  .lab-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+
+  .sws { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); }
+  .sws-sem { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sw { margin: 0; border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-raise); overflow: hidden; }
+  .sw-chip { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2); height: 112px; padding: var(--space-3); background: var(--c); color: var(--ink, var(--color-text)); }
+  .sws-sem .sw-chip { height: 136px; }
+  .sw-chip-edge { box-shadow: inset 0 0 0 3px var(--color-line-strong); }
+  .sw-chip > .mono { font: var(--weight-semibold) 12px / 1.4 var(--font-mono); }
+  .sw-demo { font: var(--weight-bold) var(--text-2xl) / 1 var(--font-num); font-variant-numeric: var(--numeric); }
+  .sw figcaption { display: grid; gap: 3px; padding: var(--space-3); font: var(--weight-regular) 12px / 1.55 var(--font-sans); color: var(--color-muted); }
+  .sw figcaption b { font: var(--weight-semibold) var(--text-sm) / 1.4 var(--font-sans); color: var(--color-text); }
+  .sw figcaption code { font: var(--weight-medium) 12px / 1.5 var(--font-mono); }
+  .ramp { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-line); gap: 1px; overflow: hidden; }
+  .ramp > div { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; height: 76px; padding: var(--space-2); font: var(--weight-semibold) var(--text-xs) / 1.3 var(--font-mono); }
+
+  .font-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .font-card { padding: var(--space-5); border: var(--rule-thin) solid var(--color-line); border-top: var(--rule-mid) solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-raise); }
+  .font-card .glyphs { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); height: 88px; font-size: var(--text-4xl); line-height: 1; white-space: nowrap; }
+  .font-card .glyphs small { flex: none; width: 8em; font: var(--weight-medium) var(--text-xs) / 1.5 var(--font-sans); color: var(--color-muted); white-space: normal; text-align: right; }
+  .font-card .say { margin-top: var(--space-4); font-size: var(--text-lg); line-height: 1.6; }
+  .font-card .note { margin-top: var(--space-3); font: var(--weight-regular) var(--text-sm) / 1.65 var(--font-sans); color: var(--color-muted); }
+  .scale { border-top: var(--rule-mid) solid var(--color-line-strong); }
+  .scale-row { display: grid; grid-template-columns: 200px 56px minmax(0, 1fr); align-items: baseline; gap: var(--space-4); padding: 11px 0; border-bottom: var(--rule-thin) solid var(--color-line); }
+  .scale-row code { font: var(--weight-medium) 12px / 1.3 var(--font-mono); color: var(--color-muted); }
+  .scale-row .px { font: var(--weight-medium) 12px / 1 var(--font-sans); font-variant-numeric: var(--numeric); color: var(--color-muted); }
+
+  .spaces { display: grid; gap: 10px; }
+  .space-row { display: grid; grid-template-columns: 88px 44px minmax(0, 1fr); align-items: center; gap: var(--space-3); font: var(--weight-medium) var(--text-xs) / 1 var(--font-mono); color: var(--color-muted); }
+  .space-row i { display: block; height: 10px; background: var(--color-primary); }
+  .heights { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-5); }
+  .hcell { display: grid; justify-items: center; gap: var(--space-2); font: var(--weight-medium) var(--text-xs) / 1.3 var(--font-mono); color: var(--color-muted); text-align: center; }
+  .radii { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+  .radii .hcell i { display: block; width: 64px; height: 64px; border: var(--rule-thin) solid var(--color-line-strong); background: var(--color-surface-3); box-shadow: var(--shadow-raise); }
+  .r-sm { border-radius: var(--radius-sm); }
+  .r-md { border-radius: var(--radius-md); }
+  .r-full { border-radius: var(--radius-full); background: var(--color-success-fill) !important; }
+  .rules-demo { display: grid; gap: var(--space-3); }
+  .rules-demo hr { width: 100%; margin: 0; border: 0; background: var(--color-line-strong); }
+  .rule-line { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: var(--space-3); }
+  .relief-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .relief { display: grid; align-content: center; justify-items: center; gap: 4px; height: 96px; border: var(--rule-thin) solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-surface); font: var(--weight-medium) var(--text-sm) / 1.3 var(--font-sans); }
+  .relief span { font: var(--weight-medium) var(--text-xs) / 1.3 var(--font-mono); color: var(--color-muted); }
+  .relief-raise { box-shadow: var(--shadow-raise); }
+  .relief-key { background: linear-gradient(180deg, var(--color-surface-3), var(--color-surface-2)); box-shadow: var(--shadow-key); }
+  .relief-recess { border-color: var(--color-edge-deep); background: var(--color-window); box-shadow: var(--shadow-recess); }
+  .relief-press { box-shadow: var(--shadow-press); }
+  .tick-scale { display: flex; justify-content: space-between; margin-top: 6px; font: var(--weight-medium) var(--text-xs) / 1 var(--font-mono); color: var(--color-muted); }
+
+  .spec-slots { display: grid; gap: var(--space-3); }
+  .spec-slots .slot { min-width: 0; }
+  .chart-box { padding: var(--space-4) var(--space-4) var(--space-3); }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0 var(--space-4) var(--space-4); font: var(--weight-medium) var(--text-sm) / 1.4 var(--font-sans); color: var(--color-muted); }
+  .chart-legend i { display: inline-block; width: 18px; height: 0; margin-right: 6px; border-top: 2px solid var(--color-primary); vertical-align: middle; }
+  .chart-legend .lg-band { height: 10px; border: 0; background: var(--color-success-soft); border-inline: 1px solid var(--color-success-fill); vertical-align: -1px; }
+  .chart-legend .lg-limit { border-top: 2px dashed var(--color-warning-fill); }
+  .chart-legend .lg-trip { border-top: 2px dotted var(--color-danger-fill); }
+
+  .meter { display: grid; gap: var(--space-3); }
+  .meter-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .meter-val { display: flex; align-items: baseline; gap: 6px; font: var(--weight-bold) var(--text-3xl) / 1 var(--font-num); font-variant-numeric: var(--numeric); }
+  .meter-val.is-warn { color: var(--color-warning-text); }
+  .meter-val.is-danger { color: var(--color-danger-text); }
+  .phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .phase { display: flex; justify-content: center; align-items: stretch; gap: var(--space-3); }
+  .phase-side { display: grid; gap: 4px; align-content: space-between; align-self: stretch; padding: 2px 0; font: var(--weight-semibold) var(--text-xs) / 1.2 var(--font-mono); color: var(--color-muted); }
+  .phase-side .num { color: var(--color-text); }
+  .phase .ledbar-v { width: 44px; height: 196px; }
+  .sw-fill { align-self: flex-start; padding: 7px 12px; border-radius: var(--radius-sm); font: var(--weight-semibold) var(--text-sm) / 1 var(--font-sans); }
+  .sw-fill-lg { padding: 7px 14px; font-size: var(--text-xl); font-weight: var(--weight-bold); }
+
+  .panel-sec { padding: var(--space-4) var(--space-5) var(--space-5); border-top: var(--rule-thin) solid var(--color-line); }
+  .panel-sec:first-child { border-top: 0; }
+  .panel-sec > .lab { margin-bottom: var(--space-3); }
+  .ctl-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-4); align-items: start; }
+  .ctl-keys { display: flex; align-items: center; gap: var(--tap-gap); flex-wrap: wrap; }
+  .alarms-scroll { overflow-x: auto; }
+  .alarms-scroll .alarm { min-width: 820px; }
+
+  .stage-dialog { position: relative; display: grid; place-items: center; height: 364px; padding: var(--space-4); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface-2); overflow: hidden; }
+  .stage-dialog .dialog-scrim { position: absolute; inset: 0; }
+  .stage-toast { display: grid; gap: var(--space-3); justify-items: center; padding: var(--space-6) var(--space-4); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-bg); }
+
+  .themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+  .stage { display: grid; gap: var(--space-4); padding: var(--space-5); border: var(--rule-thin) solid var(--color-line-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-pop); }
+  .stage-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+  .stage-title { font: var(--weight-bold) var(--text-lg) / 1.3 var(--font-sans); }
+  .stage-title small { display: block; margin-top: 4px; font: var(--weight-medium) var(--text-xs) / 1.5 var(--font-sans); color: var(--color-muted); }
+  .stage-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .stage .slot { min-width: 0; padding: var(--space-2) var(--space-3); }
+  .stage .readout { font-size: var(--read-sm); }
+  .mini-alarm { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: var(--rule-thin) solid var(--color-danger-fill); border-radius: var(--radius-sm); background: var(--color-danger-soft); font: var(--weight-medium) var(--text-sm) / 1.4 var(--font-sans); }
+  .stage-lamps { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); padding: var(--space-3) var(--space-4); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); }
+
+  .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .rule { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4); border: var(--rule-thin) solid var(--color-line); border-top: var(--rule-thick) solid var(--color-success-fill); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-raise); }
+  .rule.dont { border-top-color: var(--color-danger-fill); }
+  .rule > i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-sm); background: var(--color-success-soft); color: var(--color-success-text); }
+  .rule.dont > i { background: var(--color-danger-soft); color: var(--color-danger-text); }
+  .rule b { display: block; font: var(--weight-semibold) var(--text-md) / 1.4 var(--font-sans); }
+  .rule p { margin-top: 3px; font: var(--weight-regular) var(--text-sm) / 1.65 var(--font-sans); color: var(--color-muted); }
+
+  .colophon { margin-top: var(--space-10); border-top: var(--rule-mid) solid var(--color-line-strong); }
+  .colophon-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); padding: var(--space-7) 0 var(--space-8); }
+  .colophon h4 { margin: 0 0 var(--space-2); font: var(--weight-semibold) var(--text-xs) / 1.3 var(--font-sans); letter-spacing: var(--tracking-label); color: var(--color-muted); }
+  .colophon p, .colophon li { font: var(--weight-regular) var(--text-sm) / 1.75 var(--font-sans); color: var(--color-muted); }
+  .colophon li code { font: var(--weight-semibold) 12px / 1.5 var(--font-mono); color: var(--color-text); }
+  .colophon .brand { margin-bottom: var(--space-3); }
+
+  @media (max-width: 1120px) {
+    .bar-inner .appbar-meta { display: none; }
+    .sec-head p { max-width: 40em; }
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-84 { grid-template-columns: minmax(0, 1fr); }
+    .sws { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sec-head { grid-template-columns: 56px minmax(0, 1fr); }
+    .sec-head p { grid-column: 2; }
+    .font-cards, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+    .lampgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .themes, .field-grid, .ctl-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 var(--space-4); }
+    .grid-2, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+    .sws, .sws-sem { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-title { font-size: var(--text-4xl); }
+    .console-slots { grid-template-columns: minmax(0, 1fr); }
+    .console-row { grid-template-columns: minmax(0, 1fr); }
+    .console-keys { flex-wrap: wrap; }
+    .ramp { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lampgrid, .rules, .phases { grid-template-columns: minmax(0, 1fr); }
+    .relief-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stage-slots { grid-template-columns: minmax(0, 1fr); }
+    .scale-row { grid-template-columns: 120px 44px minmax(0, 1fr); }
+    .colophon-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body class="hmi">
+<svg class="sym" aria-hidden="true">
+  <symbol id="i-anvil" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3.2 6.5h15.3v3.7c-2.4.3-4 1.4-4.6 3.1l-.5 1.6h3.1v2.3h-8v-2.3h3.1l-.5-1.6C10.5 11.6 8.7 10.7 6 10.7L2.6 9.2z"/><path d="M6.2 18.4h11.6v2.3H6.2z"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5V12"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5v13M15 5.5v13"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5v5h5"/><path d="M5.2 14a7.5 7.5 0 1 0 .9-6.6L4.5 10"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 4.6 3 17.4a1.9 1.9 0 0 0 1.7 2.9h14.6a1.9 1.9 0 0 0 1.7-2.9L13.6 4.6a1.9 1.9 0 0 0-3.2 0z"/><path d="M12 10v4.2M12 17.2v.3"/></symbol>
+  <symbol id="i-octagon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 3.5h7.2l4.9 4.9v7.2l-4.9 4.9H8.4l-4.9-4.9V8.4z"/><path d="M12 8.4v4.2M12 15.6v.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 4.3 4.3 8.7-9.6"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.4 2.5 2.5 5-5.6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5.3M12 7.6v.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12H19M13.5 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5.5M6.5 10.5 12 5l5.5 5.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13.5M6.5 13.5 12 19l5.5-5.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.2 2"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5a8.5 8.5 0 1 1 16 0"/><path d="m12 14 3.6-5.2"/><circle cx="12" cy="14.5" r="1.3"/><path d="M12 5.6v1.6M5.4 9.4l1.4.8M18.6 9.4l-1.4.8"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 13.4V5.6a1.8 1.8 0 1 1 3.6 0v7.8a3.8 3.8 0 1 1-3.6 0z"/><path d="M12 10.5v5.6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 3.5 5.5 13.6h5.2l-1.1 6.9 7.9-10.6h-5.3z"/></symbol>
+  <symbol id="i-pump" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="6.3"/><circle cx="12" cy="13.5" r="1.5"/><path d="M12 7.2v4.8M17.4 16.6l-4.1-2.4M6.6 16.6l4.1-2.4M14.5 7.2h4.8"/></symbol>
+  <symbol id="i-valve" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 8 8 4.5L4 17zM20 8l-8 4.5L20 17z"/><path d="M12 12.5v-7M9.5 5.5h5"/></symbol>
+  <symbol id="i-fan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2c-.2-3.6.9-5.7 2.8-5.7 2.5 0 2.7 4.3-1.2 5.8M13.6 12.9c3.2-1.7 5.5-1.5 6.4.2 1.1 2.2-2.7 4.6-5.8 2M10.6 13.3c.2 3.6-.9 5.6-2.8 5.6-2.5 0-2.7-4.2 1.2-5.7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 13.8a3.8 3.8 0 0 0 5.4.2l2.9-2.9a3.8 3.8 0 0 0-5.4-5.4l-1.2 1.2"/><path d="M13.8 10.2a3.8 3.8 0 0 0-5.4-.2l-2.9 2.9a3.8 3.8 0 0 0 5.4 5.4l1.2-1.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5.2 6v5.9c0 4.1 2.8 7.4 6.8 8.4 4-1 6.8-4.3 6.8-8.4V6z"/><path d="m9 12 2.2 2.2 4-4.6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7H8M11 7h8.5M4.5 12h8M15.5 12h4M4.5 17H6M9 17h10.5"/><rect x="8" y="4.6" width="3" height="4.8" rx=".8"/><rect x="12.5" y="9.6" width="3" height="4.8" rx=".8"/><rect x="6" y="14.6" width="3" height="4.8" rx=".8"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c1.35 0 1.35-4.5 2.7-4.5S7.05 16.5 8.4 16.5 9.75 7.5 11.1 7.5s1.35 9 2.7 9 1.35-9 2.7-9 1.35 9 2.7 9 1.35-4.5 2.7-4.5"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5a12 12 0 0 1 16 0M7 13a7.5 7.5 0 0 1 10 0M10 16.3a3 3 0 0 1 4 0"/><circle cx="12" cy="19.3" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></symbol>
+</svg>
+
+<header class="appbar page-bar" id="top">
+<div class="wrap bar-inner">
+<a class="brand" href="#top"><span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-anvil"/></svg></span>玄钢<small>ANVIL</small></a>
+<nav class="appbar-nav" aria-label="目录">
+<a href="#sec-color">颜色</a>
+<a href="#sec-type">字体版式</a>
+<a href="#sec-gauge">遥测读数</a>
+<a href="#sec-ledbar">柱状刻度</a>
+<a href="#sec-controls">控制</a>
+<a href="#sec-alarm">告警</a>
+<a href="#sec-lamps">灯阵·表格</a>
+<a href="#sec-form">表单·提示</a>
+<a href="#sec-theme">双主题</a>
+</nav>
+<div class="appbar-meta"><span class="label">设计系统 · REV 1.0</span><span class="clock"><svg class="ico-sm" aria-hidden="true"><use href="#i-clock"/></svg>14:32:07</span></div>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="hero" aria-label="概览">
+<div class="hero-text">
+<p class="label">设计系统<span class="muted">·</span>工业 HMI 与仪器仪表</p>
+<h1 class="hero-title">深钢为底，<br>安全四色。</h1>
+<p class="hero-lead">玄钢 Anvil 给工控触摸屏、精密仪器仪表、能源集控中心和智能设备面板用：防误触、远距易读、硬朗精密。深锻钢炭底配精铣铝灰边线，翠绿、冷青、琥珀、警示红四色只按安全语义出现，另带一套户外强光浅色主题。</p>
+<dl class="facts">
+<div><dt>正文对比度</dt><dd>16.8:1</dd></div>
+<div><dt>默认按键</dt><dd>48<span class="unit">px</span></dd></div>
+<div><dt>最大读数</dt><dd>56<span class="unit">px</span></dd></div>
+<div><dt>圆角</dt><dd>2 · 4<span class="unit">px</span></dd></div>
+</dl>
+<div class="btn-row hero-actions">
+<a class="btn btn-start btn-lg" href="#sec-gauge"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg>看遥测读数</a>
+<a class="btn btn-lg" href="#sec-theme"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>双主题对比</a>
+</div>
+<p class="hero-files">文件：<code class="tg">tokens.css</code> 设计变量 · <code class="tg">components.css</code> 组件 · 本页是样张。</p>
+</div>
+
+<div class="bezel console" aria-label="集控画面示例">
+<i class="screw screw-tl"></i><i class="screw screw-tr"></i><i class="screw screw-bl"></i><i class="screw screw-br"></i>
+<div class="console-bar">
+<span class="lamp is-on is-run">系统运行</span>
+<span class="console-site">北岭泵站 · 集控单元 02</span>
+<span class="grow"></span>
+<span class="console-shift">白班 · 甲组</span>
+<span class="clock"><svg class="ico-sm" aria-hidden="true"><use href="#i-clock"/></svg>14:32:07</span>
+</div>
+<div class="console-slots">
+<div class="window slot"><span class="label">有功功率</span><p class="readout is-danger">346.2<span class="unit">kW</span></p></div>
+<div class="window slot"><span class="label">缓冲罐压力</span><p class="readout is-warn">1.28<span class="unit">MPa</span></p></div>
+<div class="window slot"><span class="label">主泵转速</span><p class="readout">1480<span class="unit">RPM</span></p></div>
+</div>
+<div class="console-row">
+<div>
+<div class="label">变压器负载</div>
+<div class="ledbar" role="img" aria-label="变压器负载 68%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i class="on warn"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="ledbar-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 %</span></div>
+</div>
+<p class="console-load">68<span class="unit">%</span></p>
+</div>
+<div class="console-keys">
+<button class="btn btn-start" type="button" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-power"/></svg>启动</button>
+<button class="btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg>保持</button>
+<button class="btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>复位</button>
+<div class="estop-unit"><span class="estop-wrap"><button class="estop" type="button" aria-label="急停"><svg class="ico" aria-hidden="true"><use href="#i-octagon"/></svg>急停</button></span></div>
+</div>
+<div class="console-strip">
+<span class="lamp is-on is-danger is-blink">1 条联锁</span>
+<span>PE-301 功率 346.2 kW 越限；PT-201 压力超 1.20 MPa 预警</span>
+<time>14:32:07</time>
+</div>
+</div>
+</section>
+
+<section class="sec" id="sec-color" aria-labelledby="h-color">
+<div class="sec-head"><span class="sec-no">01</span><h2 id="h-color">颜色</h2><p>底色全是钢阶、不带色相；彩色只出现在四个安全语义上。每一组对比度都按 WCAG 公式实算，深底上的小字一律过 4.5:1，控件边界线过 3:1。</p></div>
+
+<div class="sub">底色 · 六阶</div>
+<div class="sws">
+<figure class="sw" style="--c: var(--color-bg)"><div class="sw-chip"><span class="mono">#0D1116</span></div><figcaption><b>深锻钢炭底</b><code>--color-bg</code><span>页面背景 · 白字 16.8:1</span></figcaption></figure>
+<figure class="sw" style="--c: var(--color-surface)"><div class="sw-chip"><span class="mono">#151B22</span></div><figcaption><b>仪器面板</b><code>--color-surface</code><span>卡片、按键底 · 白字 15.4:1</span></figcaption></figure>
+<figure class="sw" style="--c: var(--color-surface-2)"><div class="sw-chip"><span class="mono">#1C242D</span></div><figcaption><b>浮起面板</b><code>--color-surface-2</code><span>表头、按键面 · 次灰字 6.1:1</span></figcaption></figure>
+<figure class="sw" style="--c: var(--color-window)"><div class="sw-chip"><span class="mono">#090C10</span></div><figcaption><b>凹槽仪器窗</b><code>--color-window</code><span>读数、输入框 · 白字 17.4:1</span></figcaption></figure>
+<figure class="sw" style="--c: var(--color-surface)"><div class="sw-chip sw-chip-edge"><span class="mono">#64748B</span></div><figcaption><b>精铣铝灰边线</b><code>--color-line-strong</code><span>控件边 · 对面板 3.6:1；装饰细线用 <code>--color-line</code></span></figcaption></figure>
+<figure class="sw" style="--c: var(--color-text)"><div class="sw-chip" style="--ink: var(--color-bg)"><span class="mono">#EDF2F7</span></div><figcaption><b>清晰高亮白字</b><code>--color-text</code><span>正文、读数 · 不用纯白纯黑</span></figcaption></figure>
+</div>
+
+<div class="sub">安全语义色 · 四色</div>
+<div class="sws sws-sem">
+<figure class="sw" style="--c: var(--color-bg)"><div class="sw-chip" style="color: var(--color-success-text)"><span class="lamp is-on is-run">运行</span><span class="sw-fill" style="background: var(--color-success-fill); color: var(--color-success-ink)">运行中 · 13px</span><b class="sw-demo">8.3:1</b></div><figcaption><b>运行 · 工业翠绿</b><code>--color-success</code><span>#22C55E · 正常运行、在线</span><span>小字对 bg 8.3:1；实底配深字 8.3:1</span></figcaption></figure>
+<figure class="sw" style="--c: var(--color-bg)"><div class="sw-chip" style="color: var(--color-primary-text)"><span class="lamp is-on is-ctrl">控制</span><span class="sw-fill" style="background: var(--color-primary); color: var(--color-primary-ink)">启动键 · 13px</span><b class="sw-demo">8.8:1</b></div><figcaption><b>控制 · 精密冷青</b><code>--color-primary</code><span>#0EA5E9 · 主控制、选中、设定点</span><span>填充与线条用 #0EA5E9；小字用 #38BDF8，对 bg 8.8:1</span></figcaption></figure>
+<figure class="sw" style="--c: var(--color-bg)"><div class="sw-chip" style="color: var(--color-warning-text)"><span class="lamp is-on is-warn">预警</span><span class="sw-fill" style="background: var(--color-warning-fill); color: var(--color-warning-ink)">手动接管 · 13px</span><b class="sw-demo">8.8:1</b></div><figcaption><b>预警 · 安全琥珀</b><code>--color-warning</code><span>#F59E0B · 预警、手动接管、待检</span><span>小字对 bg 8.8:1；实底只配黑字 8.8:1</span></figcaption></figure>
+<figure class="sw" style="--c: var(--color-bg)"><div class="sw-chip" style="color: var(--color-danger-text)"><span class="lamp is-on is-danger is-blink">停机</span><span class="sw-fill sw-fill-lg" style="background: var(--color-danger-fill); color: var(--color-danger-ink)">急停 · 20px 粗体</span><b class="sw-demo">6.8:1</b></div><figcaption><b>停机 · 警示红</b><code>--color-danger</code><span>#EF4444 · 停机、联锁故障、急停</span><span>小字用 #F87171；急停面上的白字 3.76:1，只给大字</span></figcaption></figure>
+</div>
+
+<div class="sub">状态标签与指示灯</div>
+<div class="demo">
+<div class="lab-row"><span class="lab">徽章 <code>.badge</code>：浅底 + 同色字，小字也够 4.5:1</span><span class="lab">实底只有琥珀一种</span></div>
+<div class="btn-row">
+<span class="badge badge-ok">正常</span>
+<span class="badge badge-warn">预警</span>
+<span class="badge badge-danger">联锁故障</span>
+<span class="badge badge-ctrl">自动</span>
+<span class="badge">检修</span>
+<span class="badge badge-solid">手动接管</span>
+</div>
+<div class="btn-row">
+<span class="lamp is-on is-run">运行</span>
+<span class="lamp is-on is-ctrl">选中</span>
+<span class="lamp is-on is-warn">预警</span>
+<span class="lamp is-on is-danger is-blink">故障</span>
+<span class="lamp is-idle">待机</span>
+<span class="lamp is-off">离线</span>
+<span class="lamp lamp-lg is-on is-run">大号 14px</span>
+<span class="lamp lamp-xl is-on is-danger">特大 22px</span>
+</div>
+</div>
+
+<div class="sub">钢阶 · 九阶</div>
+<div class="ramp">
+<div style="background: var(--steel-1); color: var(--steel-9)"><span>1</span><span>#090C10</span></div>
+<div style="background: var(--steel-2); color: var(--steel-9)"><span>2</span><span>#0D1116</span></div>
+<div style="background: var(--steel-3); color: var(--steel-9)"><span>3</span><span>#151B22</span></div>
+<div style="background: var(--steel-4); color: var(--steel-9)"><span>4</span><span>#1C242D</span></div>
+<div style="background: var(--steel-5); color: var(--steel-9)"><span>5</span><span>#2B3542</span></div>
+<div style="background: var(--steel-6); color: var(--steel-1)"><span>6</span><span>#70819A</span></div>
+<div style="background: var(--steel-7); color: var(--steel-1)"><span>7</span><span>#94A3B8</span></div>
+<div style="background: var(--steel-8); color: var(--steel-1)"><span>8</span><span>#CBD5E1</span></div>
+<div style="background: var(--steel-9); color: var(--steel-1)"><span>9</span><span>#EDF2F7</span></div>
+</div>
+</section>
+
+<section class="sec" id="sec-type" aria-labelledby="h-type">
+<div class="sec-head"><span class="sec-no">02</span><h2 id="h-type">字体与版式</h2><p>界面用系统黑体，读数用 DIN 形的窄体数字，编号用等宽。全部是系统自带字体，不联网；数字一律等宽对齐，刷新时小数点不抖。</p></div>
+
+<div class="font-cards">
+<div class="font-card" style="font-family: var(--font-sans)">
+<div class="glyphs">玄钢 Anvil<small>system-ui<br>苹方 / 微软雅黑</small></div>
+<p class="say">给工控触摸屏和集控中心用的设计系统。</p>
+<p class="note">界面黑体 <code class="tg">--font-sans</code>：标签、按键、表格、说明。字重 400 / 500 / 600 / 700。</p>
+</div>
+<div class="font-card" style="font-family: var(--font-num)">
+<div class="glyphs">0123456789<small>DIN Alternate<br>Bahnschrift</small></div>
+<p class="say" style="font-weight: var(--weight-bold)">1480 RPM · 62.4 ℃</p>
+<p class="note">读数数字 <code class="tg">--font-num</code>：大数字读数、刻度值。只用 700，36 / 44 / 56px。</p>
+</div>
+<div class="font-card" style="font-family: var(--font-mono)">
+<div class="glyphs">14:32:07<small>ui-monospace<br>SF Mono / Consolas</small></div>
+<p class="say">CH-01 · E-214 · EV-4417</p>
+<p class="note">等宽 <code class="tg">--font-mono</code>：通道号、告警编号、时间戳、量程。</p>
+</div>
+</div>
+
+<div class="sub">字号阶梯</div>
+<div class="scale">
+<div class="scale-row"><code>--text-xs</code><span class="px">12px</span><span style="font: 400 12px/1.4 var(--font-sans)">12px 远看的最小字号：单位角标、刻度、表头</span></div>
+<div class="scale-row"><code>--text-sm</code><span class="px">13px</span><span style="font: 400 13px/1.4 var(--font-sans)">13px 标签、时间戳、辅助说明</span></div>
+<div class="scale-row"><code>--text-md</code><span class="px">14px</span><span style="font: 400 14px/1.4 var(--font-sans)">14px 界面正文：表格、告警文本</span></div>
+<div class="scale-row"><code>--text-lg</code><span class="px">16px</span><span style="font: 600 16px/1.4 var(--font-sans)">16px 按键字、提示标题</span></div>
+<div class="scale-row"><code>--text-xl</code><span class="px">20px</span><span style="font: 600 20px/1.3 var(--font-sans)">20px 卡片标题</span></div>
+<div class="scale-row"><code>--text-2xl</code><span class="px">24px</span><span style="font: 700 24px/1.25 var(--font-sans)">24px 分区标题</span></div>
+<div class="scale-row"><code>--text-3xl</code><span class="px">32px</span><span style="font: 700 32px/1.2 var(--font-sans)">32px 页面标题</span></div>
+<div class="scale-row"><code>--read-lg</code><span class="px">56px</span><span style="font: 700 56px/1 var(--font-num); font-variant-numeric: var(--numeric)">1480<span class="unit" style="font-size: 14px">RPM</span></span></div>
+</div>
+</section>
+
+<section class="sec" id="sec-layout" aria-labelledby="h-layout">
+<div class="sec-head"><span class="sec-no">03</span><h2 id="h-layout">版式与机械细节</h2><p>4px 起步的间距，1 / 2 / 3px 三档线，2 / 4px 圆角。凹凸全靠内阴影压出来：面板浮起、按键有厚度、仪器窗凹进去，不用外投影做层次。</p></div>
+
+<div class="grid-3">
+<div class="demo">
+<div class="lab">间距 <code>--space-1 … 8</code></div>
+<div class="spaces">
+<div class="space-row"><span>--space-1</span><span>4</span><i style="width: 4px"></i></div>
+<div class="space-row"><span>--space-2</span><span>8</span><i style="width: 8px"></i></div>
+<div class="space-row"><span>--space-3</span><span>12</span><i style="width: 12px"></i></div>
+<div class="space-row"><span>--space-4</span><span>16</span><i style="width: 16px"></i></div>
+<div class="space-row"><span>--space-5</span><span>24</span><i style="width: 24px"></i></div>
+<div class="space-row"><span>--space-6</span><span>32</span><i style="width: 32px"></i></div>
+<div class="space-row"><span>--space-7</span><span>48</span><i style="width: 48px"></i></div>
+<div class="space-row"><span>--space-8</span><span>64</span><i style="width: 64px"></i></div>
+</div>
+</div>
+<div class="demo">
+<div class="lab">控件高 <code>--control-*</code></div>
+<div class="heights">
+<div class="hcell"><button class="btn btn-sm" type="button">40</button><span>--control-sm</span></div>
+<div class="hcell"><button class="btn" type="button">48</button><span>--control</span></div>
+<div class="hcell"><button class="btn btn-lg btn-start" type="button">56</button><span>--control-lg</span></div>
+<div class="hcell"><button class="estop" type="button" aria-label="急停">72</button><span>--control-xl</span></div>
+</div>
+<div class="lab">默认 48，关键执行键 56；可点控件之间留 <code>--tap-gap</code> 12px。</div>
+</div>
+<div class="demo">
+<div class="lab">圆角 <code>--radius-*</code></div>
+<div class="radii">
+<div class="hcell"><i class="r-sm"></i><span>2px 按键</span></div>
+<div class="hcell"><i class="r-md"></i><span>4px 面板</span></div>
+<div class="hcell"><i class="r-full"></i><span>圆形只给灯</span></div>
+</div>
+<div class="lab">线 <code>--rule-*</code></div>
+<div class="rules-demo">
+<div class="rule-line"><span class="lab">1px 分行、卡片边</span><hr style="height: 1px; background: var(--color-line)"></div>
+<div class="rule-line"><span class="lab">2px 开分区</span><hr style="height: 2px"></div>
+<div class="rule-line"><span class="lab">3px 联锁故障</span><hr style="height: 3px; background: var(--color-danger-fill)"></div>
+</div>
+</div>
+</div>
+
+<div class="sub">凹凸与刻度</div>
+<div class="grid-84">
+<div class="demo">
+<div class="lab">四种面：浮起、按键、凹槽、按下</div>
+<div class="relief-grid">
+<div class="relief relief-raise">面板浮起<span>--shadow-raise</span></div>
+<div class="relief relief-key">按键厚度<span>--shadow-key</span></div>
+<div class="relief relief-recess">凹槽仪器窗<span>--shadow-recess</span></div>
+<div class="relief relief-press">按下<span>--shadow-press</span></div>
+</div>
+</div>
+<div class="demo">
+<div class="lab">刻度尺 <code>.ticks</code>：每 5% 一格，每 25% 一道主刻度</div>
+<div class="ticks" aria-hidden="true"></div>
+<div class="tick-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 %</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="sec-gauge" aria-labelledby="h-gauge">
+<div class="sec-head"><span class="sec-no">04</span><h2 id="h-gauge">遥测读数卡</h2><p>一张卡说清一个测点：当前值、设定点、安全阈值区间条，和近 30 分钟的趋势微折线。数值超限时时，读数、指针和边框一起换成语义色，灯同步闪。</p></div>
+
+<div class="grid-4">
+<article class="gauge" aria-label="轴承温度遥测">
+<div class="gauge-head"><h3 class="gauge-title">轴承温度</h3><span class="gauge-code">TE-104</span><span class="lamp is-on is-run">正常</span></div>
+<div class="gauge-value"><p class="readout">62.4<span class="unit">℃</span></p><dl class="gauge-set"><div><dt>设定</dt><dd>65.0</dd></div><div><dt>高限</dt><dd>85.0</dd></div></dl></div>
+<div class="range" style="--lo: 20%; --hi: 70.8%; --sp: 54.2%; --v: 52%"><i></i><b></b><em></em></div>
+<div class="range-scale"><span>0</span><span>30</span><span>60</span><span>90</span><span>120 ℃</span></div>
+<svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><line class="spark-limit" x1="0" y1="8" x2="200" y2="8" vector-effect="non-scaling-stroke"/><polygon class="spark-area" points="0,30 18,31 36,29 54,30 72,27 90,28 108,25 126,24 144,22 162,20 180,17 200,14 200,44 0,44"/><polyline class="spark-line" points="0,30 18,31 36,29 54,30 72,27 90,28 108,25 126,24 144,22 162,20 180,17 200,14" vector-effect="non-scaling-stroke"/></svg>
+<dl class="gauge-foot"><div><dt>最低</dt><dd>58.1</dd></div><div><dt>最高</dt><dd>62.9</dd></div><div><dt>趋势</dt><dd class="up"><svg class="ico-sm" aria-hidden="true"><use href="#i-up"/></svg>+2.4</dd></div></dl>
+</article>
+
+<article class="gauge is-warn" aria-label="缓冲罐压力遥测">
+<div class="gauge-head"><h3 class="gauge-title">缓冲罐压力</h3><span class="gauge-code">PT-201</span><span class="lamp is-on is-warn">预警</span></div>
+<div class="gauge-value"><p class="readout is-warn">1.28<span class="unit">MPa</span></p><dl class="gauge-set"><div><dt>设定</dt><dd>1.10</dd></div><div><dt>预警</dt><dd>1.20</dd></div></dl></div>
+<div class="range" style="--lo: 25%; --hi: 75%; --sp: 68.8%; --v: 80%"><i></i><b></b><em></em></div>
+<div class="range-scale"><span>0</span><span>0.4</span><span>0.8</span><span>1.2</span><span>1.6 MPa</span></div>
+<svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><line class="spark-limit" x1="0" y1="12" x2="200" y2="12" vector-effect="non-scaling-stroke"/><polygon class="spark-area" points="0,26 20,27 40,25 60,26 80,24 100,22 120,20 140,15 160,12 180,9 200,7 200,44 0,44"/><polyline class="spark-line" points="0,26 20,27 40,25 60,26 80,24 100,22 120,20 140,15 160,12 180,9 200,7" vector-effect="non-scaling-stroke"/></svg>
+<dl class="gauge-foot"><div><dt>最低</dt><dd>1.02</dd></div><div><dt>最高</dt><dd>1.28</dd></div><div><dt>趋势</dt><dd class="up"><svg class="ico-sm" aria-hidden="true"><use href="#i-up"/></svg>+0.14</dd></div></dl>
+</article>
+
+<article class="gauge" aria-label="主泵转速遥测">
+<div class="gauge-head"><h3 class="gauge-title">主泵转速</h3><span class="gauge-code">SE-101</span><span class="lamp is-on is-run">正常</span></div>
+<div class="gauge-value"><p class="readout">1480<span class="unit">RPM</span></p><dl class="gauge-set"><div><dt>设定</dt><dd>1480</dd></div><div><dt>高限</dt><dd>1650</dd></div></dl></div>
+<div class="range" style="--lo: 27.8%; --hi: 91.7%; --sp: 82.2%; --v: 82.2%"><i></i><b></b><em></em></div>
+<div class="range-scale"><span>0</span><span>450</span><span>900</span><span>1350</span><span>1800 RPM</span></div>
+<svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><line class="spark-limit" x1="0" y1="6" x2="200" y2="6" vector-effect="non-scaling-stroke"/><polygon class="spark-area" points="0,22 20,23 40,21 60,22 80,23 100,21 120,22 140,23 160,21 180,22 200,22 200,44 0,44"/><polyline class="spark-line" points="0,22 20,23 40,21 60,22 80,23 100,21 120,22 140,23 160,21 180,22 200,22" vector-effect="non-scaling-stroke"/></svg>
+<dl class="gauge-foot"><div><dt>最低</dt><dd>1476</dd></div><div><dt>最高</dt><dd>1484</dd></div><div><dt>趋势</dt><dd class="flat"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg>0</dd></div></dl>
+</article>
+
+<article class="gauge is-danger" aria-label="有功功率遥测">
+<div class="gauge-head"><h3 class="gauge-title">有功功率</h3><span class="gauge-code">PE-301</span><span class="lamp is-on is-danger is-blink">联锁</span></div>
+<div class="gauge-value"><p class="readout is-danger">346.2<span class="unit">kW</span></p><dl class="gauge-set"><div><dt>设定</dt><dd>260.0</dd></div><div><dt>跳闸</dt><dd>340.0</dd></div></dl></div>
+<div class="range" style="--lo: 25%; --hi: 85%; --sp: 65%; --v: 86.6%"><i></i><b></b><em></em></div>
+<div class="range-scale"><span>0</span><span>100</span><span>200</span><span>300</span><span>400 kW</span></div>
+<svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><line class="spark-limit" x1="0" y1="14" x2="200" y2="14" vector-effect="non-scaling-stroke"/><polygon class="spark-area" points="0,28 20,28 40,27 60,26 80,27 100,25 120,24 140,19 160,11 180,7 200,5 200,44 0,44"/><polyline class="spark-line" points="0,28 20,28 40,27 60,26 80,27 100,25 120,24 140,19 160,11 180,7 200,5" vector-effect="non-scaling-stroke"/></svg>
+<dl class="gauge-foot"><div><dt>最低</dt><dd>262</dd></div><div><dt>最高</dt><dd>346.2</dd></div><div><dt>趋势</dt><dd class="up-warn"><svg class="ico-sm" aria-hidden="true"><use href="#i-up"/></svg>+84.2</dd></div></dl>
+</article>
+</div>
+
+<div class="grid-84">
+<div class="panel">
+<div class="panel-head"><h3 class="panel-title">有功功率趋势 · PE-301</h3><span class="grow"></span><span class="badge badge-danger">联锁动作</span></div>
+<div class="chart-box">
+<svg class="chart" viewBox="0 0 700 220" role="img" aria-label="有功功率近两小时趋势，已超过跳闸值 340 千瓦">
+<rect class="chart-band" x="44" y="41.2" width="580" height="100.8"/>
+<line class="chart-grid" x1="44" y1="16" x2="624" y2="16"/>
+<line class="chart-grid" x1="44" y1="58" x2="624" y2="58"/>
+<line class="chart-grid" x1="44" y1="100" x2="624" y2="100"/>
+<line class="chart-grid" x1="44" y1="142" x2="624" y2="142"/>
+<line class="chart-grid" x1="44" y1="184" x2="624" y2="184"/>
+<line class="chart-grid" x1="44" y1="16" x2="44" y2="184"/>
+<line class="chart-set" x1="44" y1="74.8" x2="624" y2="74.8"/>
+<line class="chart-limit" x1="44" y1="58" x2="624" y2="58"/>
+<line class="chart-trip" x1="44" y1="41.2" x2="624" y2="41.2"/>
+<polygon class="chart-area" points="44,74 92.3,73.1 140.7,72.3 189,73.5 237.3,71.4 285.7,70.2 334,68.5 382.3,64.7 430.7,59.7 479,53.4 527.3,46.2 575.7,41.2 624,38.6 624,184 44,184"/>
+<polyline class="chart-line" points="44,74 92.3,73.1 140.7,72.3 189,73.5 237.3,71.4 285.7,70.2 334,68.5 382.3,64.7 430.7,59.7 479,53.4 527.3,46.2 575.7,41.2 624,38.6"/>
+<circle class="chart-dot" cx="624" cy="38.6" r="4.5"/>
+<text x="612" y="29" text-anchor="end" class="chart-val">346.2</text>
+<text x="36" y="20" text-anchor="end">400</text>
+<text x="36" y="62" text-anchor="end">300</text>
+<text x="36" y="104" text-anchor="end">200</text>
+<text x="36" y="146" text-anchor="end">100</text>
+<text x="36" y="188" text-anchor="end">0 kW</text>
+<text x="632" y="45" class="chart-danger">跳闸 340</text>
+<text x="632" y="62" class="chart-warn">预警 300</text>
+<text x="632" y="79">设定 260</text>
+<text x="44" y="208">12:30</text>
+<text x="189" y="208" text-anchor="middle">12:50</text>
+<text x="334" y="208" text-anchor="middle">13:10</text>
+<text x="479" y="208" text-anchor="middle">13:30</text>
+<text x="624" y="208" text-anchor="end">14:32</text>
+</svg>
+</div>
+<div class="chart-legend">
+<span><i></i>实际值</span>
+<span><i class="lg-band"></i>安全区间 100 – 340</span>
+<span><i class="lg-limit"></i>预警 300</span>
+<span><i class="lg-trip"></i>跳闸 340</span>
+<span>设定点 260（细虚线）</span>
+</div>
+</div>
+<div class="panel">
+<div class="panel-head"><h3 class="panel-title">读数规格</h3><span class="grow"></span><span class="label">tabular-nums</span></div>
+<div class="panel-body">
+<div class="spec-slots">
+<div class="window slot"><span class="label">远距读数 <code class="tg">readout-lg</code> · 56px</span><p class="readout readout-lg">412.8<span class="unit">kW</span></p></div>
+<div class="window slot"><span class="label">标准读数 <code class="tg">readout-md</code> · 44px</span><p class="readout">1.28<span class="unit">MPa</span></p></div>
+<div class="window slot"><span class="label">紧凑读数 <code class="tg">readout-sm</code> · 36px</span><p class="readout readout-sm">62.4<span class="unit">℃</span></p></div>
+</div>
+<ul class="stack" style="margin-top: var(--space-4)">
+<li class="lab">单位用 <code>.unit</code> 做角标，贴着数字顶部，13px 以内不缩小</li>
+<li class="lab">小数位数固定：同一测点全页面统一，刷新时不跳动</li>
+<li class="lab">超过 4 位整数改用 k / M 前缀，读数区不换行</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="sec-ledbar" aria-labelledby="h-ledbar">
+<div class="sec-head"><span class="sec-no">05</span><h2 id="h-ledbar">分段 LED 柱状刻度表</h2><p>一根柱子说清负载：前 60% 翠绿、到 85% 琥珀、再往上警示红，段位本身就是阈值，不用读数也知道离限值多远。</p></div>
+
+<div class="grid-3">
+<div class="demo meter">
+<div class="meter-head"><div><div class="label">变压器负载 · T-401</div><div class="lab" style="margin-top: 4px">14 段点亮：12 绿 + 2 琥珀</div></div><p class="meter-val">68<span class="unit">%</span></p></div>
+<div class="ledbar" role="img" aria-label="变压器负载 68%，进入琥珀区"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i class="on warn"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="ledbar-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 %</span></div>
+</div>
+<div class="demo meter">
+<div class="meter-head"><div><div class="label">母线电压 · VT-210</div><div class="lab" style="margin-top: 4px">19 段点亮：含 2 段红，读数同步变红</div></div><p class="meter-val is-danger">94<span class="unit">%</span></p></div>
+<div class="ledbar" role="img" aria-label="母线电压 94%，进入红色区"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i class="on warn"></i><i class="on warn"></i><i class="on warn"></i><i class="on warn"></i><i class="on danger"></i><i class="on danger"></i><i></i></div>
+<div class="ledbar-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 %</span></div>
+</div>
+<div class="demo meter">
+<div class="meter-head"><div><div class="label">缓冲罐液位 · LT-105</div><div class="lab" style="margin-top: 4px">8 段点亮：全在绿区</div></div><p class="meter-val">42<span class="unit">%</span></p></div>
+<div class="ledbar" role="img" aria-label="缓冲罐液位 42%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="ledbar-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 %</span></div>
+</div>
+</div>
+
+<div class="grid-84">
+<div class="demo">
+<div class="lab">三相电流 · 竖向柱 <code>.ledbar-v</code>，16 段：10 绿 / 4 琥珀 / 2 红</div>
+<div class="phases">
+<div class="phase"><div class="phase-side"><span class="num">72%</span><span>A</span></div><div class="ledbar ledbar-v" role="img" aria-label="A 相电流 72%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i class="on warn"></i><i></i><i></i><i></i><i></i></div></div>
+<div class="phase"><div class="phase-side"><span class="num">81%</span><span>B</span></div><div class="ledbar ledbar-v" role="img" aria-label="B 相电流 81%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i class="on warn"></i><i class="on warn"></i><i></i><i></i><i></i></div></div>
+<div class="phase"><div class="phase-side"><span class="num">46%</span><span>C</span></div><div class="ledbar ledbar-v" role="img" aria-label="C 相电流 46%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+</div>
+<div class="demo">
+<div class="lab">细条 <code>.ledbar.thin</code>：嵌在表格和列表里</div>
+<div class="stack">
+<div><div class="ledbar thin" role="img" aria-label="负载 52%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><div class="ledbar-scale"><span>轴承温度 52%</span></div></div>
+<div><div class="ledbar thin" role="img" aria-label="负载 80%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i class="on warn"></i><i></i><i></i></div><div class="ledbar-scale"><span>缓冲罐压力 80%</span></div></div>
+<div><div class="ledbar thin" role="img" aria-label="负载 100%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i class="on warn"></i><i class="on warn"></i><i class="on danger"></i></div><div class="ledbar-scale"><span>有功功率 100%</span></div></div>
+</div>
+<div class="btn-row" style="margin-top: var(--space-2)"><span class="lamp is-on is-run">绿 0 – 60%</span><span class="lamp is-on is-warn">琥珀 60 – 85%</span><span class="lamp is-on is-danger">红 85 – 100%</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="sec-controls" aria-labelledby="h-controls">
+<div class="sec-head"><span class="sec-no">06</span><h2 id="h-controls">控制按键</h2><p>默认钢键 48px，关键执行键 56px，急停 72px 的蘑菇头坐在斜纹警示圈里。按下去有行程：键面陷进面板，像真的按到了。双态互锁切换器两个状态只能开一个，互锁由单选结构保证。</p></div>
+
+<div class="panel">
+<div class="panel-sec">
+<div class="lab">执行键 <code>.btn</code>：启动 / 停止 / 保持 / 复位 / 手动接管</div>
+<div class="ctl-grid">
+<div class="ctl-keys">
+<button class="btn btn-start btn-lg" type="button" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-power"/></svg>启动</button>
+<button class="btn btn-lg" type="button"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg>停止</button>
+<button class="btn" type="button" aria-pressed="true"><span class="btn-led"></span>保持</button>
+<button class="btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>复位</button>
+<button class="btn btn-warn" type="button">手动接管</button>
+<button class="btn btn-ghost" type="button">整定</button>
+<button class="btn btn-icon" type="button" aria-label="参数设置"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+<button class="btn btn-icon" type="button" aria-label="更多操作"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button>
+<button class="btn" type="button" disabled>旁路投入</button>
+</div>
+<div class="estop-unit"><span class="estop-wrap"><button class="estop" type="button" aria-label="急停"><svg class="ico" aria-hidden="true"><use href="#i-octagon"/></svg>急停</button></span><span class="estop-label">急停 · EMERGENCY</span></div>
+</div>
+<ul class="stack" style="margin-top: var(--space-4)">
+<li class="lab">启动 <code>.btn-start</code>：冷青实底配深字，6.8:1；运行中写 <code>aria-pressed="true"</code></li>
+<li class="lab">保持 <code>.btn-led</code>：自锁键，<code>aria-pressed="true"</code> 时指示灯点亮</li>
+<li class="lab">手动接管 <code>.btn-warn</code>：琥珀实底配黑字，8.8:1，一屏最多一个</li>
+</ul>
+</div>
+<div class="panel-sec">
+<div class="lab">双态互锁切换器 <code>.interlock</code>：单选结构，两个状态只能开一个</div>
+<div class="btn-row">
+<div class="interlock" role="radiogroup" aria-label="控制模式">
+<input type="radio" name="mode" id="mode-auto"><label for="mode-auto">自动</label>
+<input type="radio" name="mode" id="mode-man" checked><label for="mode-man" class="is-manual">手动</label>
+</div>
+<div class="interlock" role="radiogroup" aria-label="联锁">
+<input type="radio" name="lock" id="lock-on" checked><label for="lock-on">联锁投入</label>
+<input type="radio" name="lock" id="lock-byp"><label for="lock-byp" class="is-manual">联锁旁路</label>
+</div>
+<div class="selector" role="radiogroup" aria-label="操作位置">
+<input type="radio" name="pos" id="pos-local"><label for="pos-local">就地</label>
+<input type="radio" name="pos" id="pos-remote" checked><label for="pos-remote">远程</label>
+<input type="radio" name="pos" id="pos-maint"><label for="pos-maint">检修</label>
+</div>
+</div>
+<div class="lab" style="margin-top: var(--space-4)">第二档是「手动 / 旁路」时亮琥珀；<code>.selector</code> 是三档位选择器，档位之间有卡点。</div>
+</div>
+<div class="panel-sec">
+<div class="lab">数值步进微调器 <code>.stepper</code> 与拨动开关 <code>.toggle</code></div>
+<div class="btn-row">
+<div class="stepper" aria-label="设定值步进">
+<button class="btn btn-icon" type="button" aria-label="减小设定值"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+<span class="stepper-val">72.0<span class="unit">℃</span></span>
+<button class="btn btn-icon" type="button" aria-label="增大设定值"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+</div>
+<div class="stepper is-warn" aria-label="采样周期步进">
+<button class="btn btn-icon" type="button" aria-label="减小采样周期"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+<span class="stepper-val">0.50<span class="unit">s</span></span>
+<button class="btn btn-icon" type="button" aria-label="增大采样周期"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+</div>
+</div>
+<div class="btn-row" style="margin-top: var(--space-4)">
+<label class="toggle"><input type="checkbox" checked><i></i><span>声光报警</span></label>
+<label class="toggle"><input type="checkbox" checked><i></i><span>联锁投入</span></label>
+<label class="toggle"><input type="checkbox"><i></i><span>趋势录波</span></label>
+<label class="toggle"><input type="checkbox"><i></i><span>远程写入</span></label>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="sec-alarm" aria-labelledby="h-alarm">
+<div class="sec-head"><span class="sec-no">07</span><h2 id="h-alarm">联锁告警</h2><p>最严重的一条固定在画面顶部：严重等级、编号、时间、通道、确认状态一眼看完。列表按时间倒序，未确认的闪，已确认的常亮，已复位的退成次灰。</p></div>
+
+<div class="stack" style="gap: var(--space-4)">
+<div class="banner" role="alert">
+<span class="banner-icon"><svg class="ico" aria-hidden="true"><use href="#i-octagon"/></svg></span>
+<div class="banner-main">
+<div class="banner-line"><span class="badge badge-danger">联锁故障</span><span class="banner-code">E-214</span><b class="banner-title">有功功率超跳闸值 340 kW（当前 346.2 kW），联锁动作保护</b></div>
+<p class="banner-meta">14:32:07.185 · PE-301 · 确认人：未确认</p>
+</div>
+<div class="banner-actions">
+<button class="btn btn-sm" type="button">确认</button>
+<a class="btn btn-sm btn-ghost" href="#sec-lamps">查看回路</a>
+</div>
+</div>
+<div class="banner banner-warn" role="status">
+<span class="banner-icon"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg></span>
+<div class="banner-main">
+<div class="banner-line"><span class="badge badge-warn">预警</span><span class="banner-code">W-108</span><b class="banner-title">缓冲罐压力已超预警线 1.20 MPa（当前 1.28 MPa）</b></div>
+<p class="banner-meta">14:31:52.410 · PT-201 · 请检查减压阀</p>
+</div>
+<div class="banner-actions">
+<button class="btn btn-sm" type="button">确认</button>
+<a class="btn btn-sm btn-ghost" href="#sec-gauge">查看趋势</a>
+</div>
+</div>
+</div>
+
+<div class="panel" style="margin-top: var(--space-5)">
+<div class="alarm-head"><span>联锁告警列表</span><span class="grow"></span><span class="lamp is-on is-danger is-blink">1 条未确认联锁</span><span>按时间倒序</span></div>
+<div class="alarms-scroll">
+<ul class="alarms">
+<li class="alarm alarm-crit"><span class="lamp is-on is-danger is-blink"></span><span class="badge badge-danger">联锁</span><time class="alarm-time">14:32:07</time><span class="alarm-code">E-214</span><span class="alarm-ch">PE-301</span><span class="alarm-text">有功功率超跳闸值 340 kW（当前 346.2 kW），联锁动作保护</span><span class="alarm-state">未确认</span><button class="btn btn-sm" type="button">确认</button></li>
+<li class="alarm alarm-crit is-ack"><span class="lamp is-on is-danger"></span><span class="badge badge-danger">联锁</span><time class="alarm-time">14:31:58</time><span class="alarm-code">E-209</span><span class="alarm-ch">VFD-02</span><span class="alarm-text">2# 循环泵变频器通讯超时，已切到备用回路</span><span class="alarm-state">已确认</span><button class="btn btn-sm" type="button">复位</button></li>
+<li class="alarm alarm-warn"><span class="lamp is-on is-warn"></span><span class="badge badge-warn">预警</span><time class="alarm-time">14:31:52</time><span class="alarm-code">W-108</span><span class="alarm-ch">PT-201</span><span class="alarm-text">缓冲罐压力已超预警线 1.20 MPa（当前 1.28 MPa），请检查减压阀</span><span class="alarm-state">未确认</span><button class="btn btn-sm" type="button">确认</button></li>
+<li class="alarm alarm-warn is-cleared"><span class="lamp is-off"></span><span class="badge badge-warn">预警</span><time class="alarm-time">13:47:20</time><span class="alarm-code">W-094</span><span class="alarm-ch">CT-301</span><span class="alarm-text">冷却塔风机振动偏高，已自动恢复</span><span class="alarm-state">已复位</span><button class="btn btn-sm btn-ghost" type="button">归档</button></li>
+<li class="alarm alarm-info is-ack"><span class="lamp is-on is-ctrl"></span><span class="badge badge-ctrl">提示</span><time class="alarm-time">06:00:00</time><span class="alarm-code">I-032</span><span class="alarm-ch">PLAN-07</span><span class="alarm-text">计划检修：P-103 本周五 09:00 停机检查</span><span class="alarm-state">已确认</span><button class="btn btn-sm btn-ghost" type="button">详情</button></li>
+</ul>
+</div>
+<div class="panel-foot"><span class="lab">未确认：灯闪 + 红字 · 已确认：灯常亮、文字退灰 · 已复位：灯灭、整行退灰</span><span class="grow"></span><button class="btn btn-sm" type="button">全部确认</button></div>
+</div>
+</section>
+
+<section class="sec" id="sec-lamps" aria-labelledby="h-lamps">
+<div class="sec-head"><span class="sec-no">08</span><h2 id="h-lamps">状态灯阵与通道参数表</h2><p>一格一台设备，灯旁边永远跟着文字状态和读数，色弱操作员和强光环境都分得清。参数表数字右对齐、单位角标、量程用等宽字，一眼能对齐比较。</p></div>
+
+<div class="lampgrid">
+<div class="lampcell"><div class="lampcell-head"><span class="lamp is-on is-run">运行</span><span class="lampcell-code">P-101</span></div><b class="lampcell-name">1# 主泵</b><div class="lampcell-reading"><span class="num">1480</span><span class="unit">RPM</span></div></div>
+<div class="lampcell"><div class="lampcell-head"><span class="lamp is-on is-run">运行</span><span class="lampcell-code">P-102</span></div><b class="lampcell-name">2# 循环泵</b><div class="lampcell-reading"><span class="num">960</span><span class="unit">RPM</span></div></div>
+<div class="lampcell is-danger"><div class="lampcell-head"><span class="lamp is-on is-danger">通讯故障</span><span class="lampcell-code">VFD-02</span></div><b class="lampcell-name">2# 泵变频器</b><div class="lampcell-reading"><span class="muted">—</span><span class="unit">E-209</span></div></div>
+<div class="lampcell is-warn"><div class="lampcell-head"><span class="lamp is-on is-warn">预警</span><span class="lampcell-code">PT-201</span></div><b class="lampcell-name">缓冲罐压力</b><div class="lampcell-reading"><span class="num">1.28</span><span class="unit">MPa</span></div></div>
+<div class="lampcell"><div class="lampcell-head"><span class="lamp is-on is-run">运行</span><span class="lampcell-code">F-301</span></div><b class="lampcell-name">冷却塔风机</b><div class="lampcell-reading"><span class="num">420</span><span class="unit">RPM</span></div></div>
+<div class="lampcell"><div class="lampcell-head"><span class="lamp is-idle">待机</span><span class="lampcell-code">V-114</span></div><b class="lampcell-name">出口电动阀</b><div class="lampcell-reading"><span class="num">0</span><span class="unit">%</span></div></div>
+<div class="lampcell"><div class="lampcell-head"><span class="lamp is-off">离线</span><span class="lampcell-code">RTU-03</span></div><b class="lampcell-name">备用泵控制器</b><div class="lampcell-reading"><span class="muted">—</span><span class="unit">12 s 前</span></div></div>
+<div class="lampcell is-warn"><div class="lampcell-head"><span class="lamp is-on is-warn">待检</span><span class="lampcell-code">UV-03</span></div><b class="lampcell-name">紫外消毒单元</b><div class="lampcell-reading"><span class="num">3</span><span class="unit">天后到期</span></div></div>
+</div>
+
+<div class="sub" id="sec-table">通道参数表 <code>.table</code></div>
+<div class="table-wrap">
+<table class="table">
+<caption>通道参数 · 回路 R-01 至 R-08 · 刷新周期 1 s</caption>
+<thead>
+<tr><th scope="col">通道</th><th scope="col">测点</th><th scope="col" class="num">实际值</th><th scope="col" class="num">设定值</th><th scope="col">单位</th><th scope="col">量程</th><th scope="col">负载</th><th scope="col">状态</th><th scope="col">操作</th></tr>
+</thead>
+<tbody>
+<tr><td class="mono">CH-01</td><td>1# 主泵轴承温度</td><td class="num">62.4</td><td class="num">65.0</td><td><span class="unit">℃</span></td><td class="mono">0 – 120</td><td><div class="ledbar thin" role="img" aria-label="负载 52%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></td><td><span class="badge badge-ok">正常</span></td><td><button class="btn btn-sm btn-ghost" type="button">整定</button></td></tr>
+<tr><td class="mono">CH-02</td><td>2# 主泵轴承温度</td><td class="num">58.9</td><td class="num">65.0</td><td><span class="unit">℃</span></td><td class="mono">0 – 120</td><td><div class="ledbar thin" role="img" aria-label="负载 49%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></td><td><span class="badge badge-ok">正常</span></td><td><button class="btn btn-sm btn-ghost" type="button">整定</button></td></tr>
+<tr class="is-warn"><td class="mono">CH-03</td><td>缓冲罐压力</td><td class="num">1.28</td><td class="num">1.10</td><td><span class="unit">MPa</span></td><td class="mono">0 – 1.6</td><td><div class="ledbar thin" role="img" aria-label="负载 80%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i class="on warn"></i><i></i><i></i></div></td><td><span class="badge badge-warn">预警</span></td><td><button class="btn btn-sm btn-ghost" type="button">整定</button></td></tr>
+<tr><td class="mono">CH-04</td><td>母线压力</td><td class="num">0.84</td><td class="num">0.80</td><td><span class="unit">MPa</span></td><td class="mono">0 – 1.6</td><td><div class="ledbar thin" role="img" aria-label="负载 52%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></td><td><span class="badge badge-ok">正常</span></td><td><button class="btn btn-sm btn-ghost" type="button">整定</button></td></tr>
+<tr><td class="mono">CH-05</td><td>主泵转速</td><td class="num">1480</td><td class="num">1480</td><td><span class="unit">RPM</span></td><td class="mono">0 – 1800</td><td><div class="ledbar thin" role="img" aria-label="转速正常 82%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></td><td><span class="badge badge-ok">正常</span></td><td><button class="btn btn-sm btn-ghost" type="button">整定</button></td></tr>
+<tr class="is-danger"><td class="mono">CH-06</td><td>有功功率</td><td class="num">346.2</td><td class="num">260.0</td><td><span class="unit">kW</span></td><td class="mono">0 – 400</td><td><div class="ledbar thin" role="img" aria-label="负载 87%，越过跳闸线"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i class="on danger"></i><i class="on danger"></i><i></i></div></td><td><span class="badge badge-danger">联锁</span></td><td><button class="btn btn-sm" type="button">复位</button></td></tr>
+<tr><td class="mono">CH-07</td><td>冷却水温</td><td class="num">24.6</td><td class="num">25.0</td><td><span class="unit">℃</span></td><td class="mono">0 – 60</td><td><div class="ledbar thin" role="img" aria-label="负载 41%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td><td><span class="badge badge-ok">正常</span></td><td><button class="btn btn-sm btn-ghost" type="button">整定</button></td></tr>
+<tr><td class="mono">CH-08</td><td>出口阀开度</td><td class="num">72</td><td class="num">70</td><td><span class="unit">%</span></td><td class="mono">0 – 100</td><td><div class="ledbar thin" role="img" aria-label="负载 72%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i></i><i></i><i></i></div></td><td><span class="badge badge-solid">手动</span></td><td><button class="btn btn-sm btn-ghost" type="button">整定</button></td></tr>
+</tbody>
+</table>
+<div class="table-note">状态与读数每秒刷新；量程以外的值显示 <span class="mono">—</span> 并保持上一次颜色。</div>
+</div>
+</section>
+
+<section class="sec" id="sec-form" aria-labelledby="h-form">
+<div class="sec-head"><span class="sec-no">09</span><h2 id="h-form">表单与提示</h2><p>参数下发表单：标签在上、单位在输入框右侧、说明在下。出错时边框和说明一起变红，并写清可设范围。提示条分四级，确认框只问一个问题、按钮写后果。</p></div>
+
+<div class="grid-2">
+<div class="panel">
+<div class="panel-head"><h3 class="panel-title">回路参数下发 · R-01</h3><span class="grow"></span><span class="badge badge-ctrl">远程</span></div>
+<form class="panel-body field-grid">
+<div class="field">
+<label for="f-loop">控制回路</label>
+<div class="select-wrap"><select class="select" id="f-loop"><option>R-01 · 1# 主泵流量</option><option>R-02 · 缓冲罐压力</option><option>R-03 · 冷却水温</option></select><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></div>
+<p class="hint">写入前先校验量程和联锁条件。</p>
+</div>
+<div class="field">
+<label for="f-gain">比例增益 <span class="opt">0.1 – 10.0</span></label>
+<div class="input-group"><input class="input" id="f-gain" type="text" inputmode="decimal" value="2.40"><span class="input-suffix">倍</span></div>
+</div>
+<div class="field">
+<label for="f-ti">积分时间 <span class="opt">0.1 – 120 s</span></label>
+<div class="input-group"><input class="input" id="f-ti" type="text" inputmode="decimal" value="8.0"><span class="input-suffix">s</span></div>
+<p class="hint">上次调整：14:05，操作员周工。</p>
+</div>
+<div class="field">
+<label for="f-td">微分时间 <span class="opt">0 – 60.0 s</span></label>
+<input class="input is-error" id="f-td" type="text" inputmode="decimal" value="120" aria-invalid="true" aria-describedby="h-td">
+<p class="hint is-error" id="h-td">超出量程：可设 0 – 60.0 s。</p>
+</div>
+<div class="field">
+<label for="f-mail">告警通知邮箱</label>
+<input class="input is-ok" id="f-mail" type="email" value="ops@example.com" aria-describedby="h-mail">
+<p class="hint is-ok" id="h-mail">格式正确。</p>
+</div>
+<div class="field">
+<label for="f-note">备注 <span class="opt">选填</span></label>
+<textarea class="textarea" id="f-note" rows="3" placeholder="写上本次调整的原因，方便交接班核对"></textarea>
+</div>
+<div class="field span-2">
+<span class="label">超限策略</span>
+<div class="btn-row">
+<label class="radio"><input type="radio" name="trip" checked><i></i><span>超限即停机</span></label>
+<label class="radio"><input type="radio" name="trip"><i></i><span>超限先降速，30 s 后停机</span></label>
+<label class="radio"><input type="radio" name="trip" disabled><i></i><span>仅告警（需授权）</span></label>
+</div>
+</div>
+<div class="field span-2">
+<span class="label">写入后</span>
+<div class="btn-row">
+<label class="check"><input type="checkbox" checked><i></i><span>自动生成事件记录</span></label>
+<label class="check"><input type="checkbox"><i></i><span>通知下一班班组</span></label>
+</div>
+</div>
+<div class="btn-row span-2">
+<button class="btn btn-start btn-lg" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>写入设定点</button>
+<button class="btn btn-lg" type="button">预览差异</button>
+<button class="btn btn-ghost btn-lg" type="button">恢复出厂值</button>
+</div>
+</form>
+</div>
+
+<div class="stack">
+<div class="demo">
+<div class="lab">提示条 <code>.notice</code></div>
+<div class="stack">
+<div class="notice notice-success" role="status"><span class="notice-icon"><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg></span><div><p class="notice-title">设定点已写入</p><p class="notice-text">R-01 比例增益 2.40，事件记录 EV-4417。</p></div></div>
+<div class="notice" role="status"><span class="notice-icon"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg></span><div><p class="notice-title">通讯已恢复</p><p class="notice-text">与集控中心的心跳在 2 个周期内恢复正常。</p></div></div>
+<div class="notice notice-warning" role="status"><span class="notice-icon"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg></span><div><p class="notice-title">手动接管中</p><p class="notice-text">操作员周工于 14:20 接管 R-01，自动调节已暂停。</p></div><button class="btn btn-sm" type="button">交还自动</button></div>
+<div class="notice notice-danger" role="alert"><span class="notice-icon"><svg class="ico" aria-hidden="true"><use href="#i-octagon"/></svg></span><div><p class="notice-title">联锁动作</p><p class="notice-text">PE-301 有功功率超过跳闸值，1# 主泵已停机。</p></div><button class="btn btn-sm" type="button">确认</button></div>
+</div>
+</div>
+<div class="demo">
+<div class="lab">进度 <code>.progress</code></div>
+<div class="progress-row"><div class="progress" role="progressbar" aria-label="开机自检进度" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="--p: 72%"><i></i></div><span class="num">72<span class="unit">%</span></span></div>
+<div class="lab">开机自检：8 个回路已通过 6 个</div>
+</div>
+</div>
+</div>
+
+<div class="grid-2" style="margin-top: var(--space-5)">
+<div class="stage-dialog">
+<div class="dialog-scrim"></div>
+<div class="dialog" role="dialog" aria-labelledby="dlg-title">
+<div class="dialog-head"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg><h3 class="dialog-title" id="dlg-title">确认下发设定点？</h3></div>
+<div class="dialog-body">
+将向 R-01 写入 4 项参数，写入后立即生效。当前还有 1 条未确认的联锁告警。
+<dl class="kv window"><div><dt>回路</dt><dd>R-01</dd></div><div><dt>变更</dt><dd>4 项</dd></div><div><dt>生效</dt><dd>立即</dd></div></dl>
+</div>
+<div class="dialog-foot"><button class="btn" type="button">取消</button><button class="btn btn-warn" type="button">确认下发</button></div>
+</div>
+</div>
+<div class="stage-toast">
+<div class="toast" role="status"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>设定点已写入 R-01</div>
+<div class="toast toast-danger" role="alert"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>通讯超时，写入未完成</div>
+<div class="empty" style="width: 100%">
+<svg class="ico-lg empty-art" aria-hidden="true"><use href="#i-signal"/></svg>
+<p class="empty-title">与 RTU-03 的通讯中断</p>
+<p class="empty-text">最近一次有效数据 14:28:10。请检查串口链路和供电，恢复后数据会自动补齐。</p>
+<button class="btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>重新连接</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="sec-theme" aria-labelledby="h-theme">
+<div class="sec-head"><span class="sec-no">10</span><h2 id="h-theme">双主题</h2><p>同一套变量换值，组件一行不用改。控制室用深钢暗黑，户外强光用浅色工业纸：深字、粗边，语义色压深到小字也过 4.5:1。</p></div>
+
+<div class="themes">
+<div class="stage" data-theme="dark" aria-label="深钢暗黑主题示例">
+<div class="stage-head"><p class="stage-title">深钢暗黑<small>控制室 · 默认 · data-theme="dark"</small></p><span class="lamp is-on is-run">运行</span></div>
+<div class="stage-slots">
+<div class="window slot"><span class="label">轴承温度</span><p class="readout">62.4<span class="unit">℃</span></p></div>
+<div class="window slot"><span class="label">缓冲罐压力</span><p class="readout is-warn">1.28<span class="unit">MPa</span></p></div>
+<div class="window slot"><span class="label">有功功率</span><p class="readout is-danger">346.2<span class="unit">kW</span></p></div>
+</div>
+<div class="ledbar" role="img" aria-label="负载 68%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i class="on warn"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="btn-row">
+<button class="btn btn-start" type="button" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-power"/></svg>启动</button>
+<button class="btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg>停止</button>
+<button class="btn btn-warn" type="button">手动接管</button>
+</div>
+<div class="mini-alarm"><span class="lamp is-on is-danger is-blink"></span><span class="badge badge-danger">联锁</span><span>E-214 · 14:32:07 · PE-301 有功功率越限，联锁保护</span></div>
+<div class="stage-lamps"><span class="lamp is-on is-run">运行</span><span class="lamp is-idle">待机</span><span class="lamp is-on is-warn">预警</span><span class="lamp is-on is-danger">故障</span><span class="lamp is-off">离线</span></div>
+</div>
+
+<div class="stage" data-theme="light" aria-label="户外强光浅色主题示例">
+<div class="stage-head"><p class="stage-title">户外强光<small>工业纸 · data-theme="light"</small></p><span class="lamp is-on is-run">运行</span></div>
+<div class="stage-slots">
+<div class="window slot"><span class="label">轴承温度</span><p class="readout">62.4<span class="unit">℃</span></p></div>
+<div class="window slot"><span class="label">缓冲罐压力</span><p class="readout is-warn">1.28<span class="unit">MPa</span></p></div>
+<div class="window slot"><span class="label">有功功率</span><p class="readout is-danger">346.2<span class="unit">kW</span></p></div>
+</div>
+<div class="ledbar" role="img" aria-label="负载 68%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on warn"></i><i class="on warn"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="btn-row">
+<button class="btn btn-start" type="button" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-power"/></svg>启动</button>
+<button class="btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg>停止</button>
+<button class="btn btn-warn" type="button">手动接管</button>
+</div>
+<div class="mini-alarm"><span class="lamp is-on is-danger is-blink"></span><span class="badge badge-danger">联锁</span><span>E-214 · 14:32:07 · PE-301 有功功率越限，联锁保护</span></div>
+<div class="stage-lamps"><span class="lamp is-on is-run">运行</span><span class="lamp is-idle">待机</span><span class="lamp is-on is-warn">预警</span><span class="lamp is-on is-danger">故障</span><span class="lamp is-off">离线</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="sec-rules" aria-labelledby="h-rules">
+<div class="sec-head"><span class="sec-no">11</span><h2 id="h-rules">宜与忌</h2><p>几条最要紧的：颜色只说安全，灯永远配文字，按键为手套留出空间。</p></div>
+<div class="rules">
+<div class="rule"><i><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></i><div><b>状态颜色永远配文字和形状</b><p>灯 + 文字 + 图标三样一起出现，色弱操作员、强光和旧屏幕都分得清。</p></div></div>
+<div class="rule dont"><i><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></i><div><b>别把语义色当装饰色</b><p>翠绿只表示运行，警示红只表示停机和急停，不拿来点缀标题、边框或图标。</p></div></div>
+<div class="rule"><i><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></i><div><b>读数用等宽数字、单位用角标</b><p>数字每秒刷新时小数点不抖，单位不抢数字的视线。</p></div></div>
+<div class="rule dont"><i><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></i><div><b>别只用颜色区分状态</b><p>没有文字的灯阵在强光下等于没有信息；离线用空圈、待机用灰点，形状也要不同。</p></div></div>
+<div class="rule"><i><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></i><div><b>关键执行键 56px、间距 12px</b><p>启动、停止、急停戴着手套也能一次按准；急停独立成组，不和常规键挤在一起。</p></div></div>
+<div class="rule dont"><i><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></i><div><b>别在急停旁边放常规键</b><p>急停外围留一圈斜纹警示带和至少 24px 空档，误触比慢一点更危险。</p></div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="colophon">
+<div class="wrap colophon-grid">
+<div>
+<a class="brand" href="#top"><span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-anvil"/></svg></span>玄钢<small>ANVIL</small></a>
+<p>玄钢精工 · Anvil Control 是一套虚构的设计体系，给工业 HMI、仪器仪表、能源集控与智能设备面板的设计参考。颜色、间距、控件高度都可以直接取用。</p>
+</div>
+<div>
+<h4>文件</h4>
+<ul>
+<li><code>tokens.css</code> 设计变量，深钢暗黑 + 户外强光两套主题</li>
+<li><code>components.css</code> 组件样式，全部取变量</li>
+<li><code>DESIGN.md</code> 原则、色彩对比度、触控与安全规范</li>
+</ul>
+</div>
+<div>
+<h4>用法</h4>
+<ul>
+<li>先 link <code>tokens.css</code>，再 link <code>components.css</code></li>
+<li>给 body 加 <code>class="hmi"</code></li>
+<li>切换主题：<code>&lt;html data-theme="light"&gt;</code></li>
+</ul>
+</div>
+</div>
+</footer>
+
+</body>
+</html>

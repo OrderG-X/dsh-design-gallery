@@ -1,0 +1,212 @@
+/* 设计系统「素瓷 Alabaster」的设计变量：消费电子、精密硬件展示、个人效率软件、极简现代官网。
+   大面积纯白留白，素瓷雾灰做材质分层，深炭字，一种精密海蓝只给可交互的东西。
+   用法：每屏先 <link rel="stylesheet" href="tokens.css">，再 link components.css；<body class="canvas"> 铺底色和默认字体。
+   两套主题：默认「素瓷」（浅色，也可写 data-theme="light"，用来在深色里嵌一块浅色）；<html data-theme="dark">「深空炭灰」。
+   给某一块加 data-theme 就只换那一块，组件不用改。 */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 颜色：按角色定义（换主题只改这里） */
+  --color-bg: #FFFFFF;              /* 画布：纯白，大面积留白的底 */
+  --color-surface: #F5F5F7;         /* 素瓷雾灰：卡片、分组清单的槽、展示台 */
+  --color-surface-2: #EAEAEF;       /* 次表面：分段控件槽、表头、按下态 */
+  --color-elevated: #FFFFFF;        /* 浮起：雾灰槽里的白卡、弹窗、菜单 */
+  --color-text: #1D1D1F;            /* 深炭 · 主文字（对 bg 16.8:1，对 surface 15.5:1） */
+  --color-muted: #5E5E66;           /* 冷静次文字（对 bg 6.4:1，对 surface 5.9:1，对 surface-2 5.4:1） */
+  --color-subtle: #86868E;          /* 第三级：占位字、禁用、图标（对 bg 3.6:1，只给 ≥ 15px 的辅助字和图标，不排正文） */
+  --color-line: #E3E3E8;            /* 发丝线：行间分隔、卡片描边 */
+  --color-line-strong: #A4A4AC;     /* 控件边：输入框、复选框（对 bg 2.5:1；聚焦后换成 1.5px 海蓝 + 4px 光晕） */
+  --color-primary: #0066CC;         /* 精密海蓝：唯一的交互色——主按钮、链接、选中、开关（白字 5.6:1） */
+  --color-primary-hover: #004FA3;   /* 悬停 / 按下（白字 7.9:1） */
+  --color-primary-soft: #EAF3FC;    /* 海蓝浅底：选中行、推荐列、信息提示（海蓝字 5.0:1） */
+  --color-primary-ink: #FFFFFF;     /* 海蓝底上的字 */
+  --color-primary-text: #0066CC;    /* 海蓝作文字：链接、文字按钮（对 bg 5.6:1） */
+  --color-success: #1E7B3E;         /* 苔绿：已完成、已连接（对 bg 5.3:1） */
+  --color-success-soft: #E9F5EC;
+  --color-warning: #8C5A00;         /* 琥珀：待处理、电量低（对 bg 5.9:1） */
+  --color-warning-soft: #FCF3E1;
+  --color-warning-fill: #E8A21A;    /* 琥珀实心：电量条、点（不放字） */
+  --color-danger: #C4262E;          /* 珊瑚红：出错、抹掉、移除（对 bg 5.7:1，白字 5.7:1） */
+  --color-danger-soft: #FCEBEC;
+  --color-danger-ink: #FFFFFF;
+  --color-inverse: #1D1D1F;         /* 反色：轻提示、工具提示 */
+  --color-inverse-ink: #F5F5F7;
+  --color-overlay: rgb(29 29 31 / 0.36);          /* 遮罩：弹窗后面，轻，不压黑 */
+  --color-nav: rgb(255 255 255 / 0.72);           /* 雾面导航底：配 backdrop-filter 用 */
+  --color-glass: rgb(255 255 255 / 0.78);         /* 雾面浮层：轻提示、悬浮工具条 */
+  --color-focus: rgb(0 102 204 / 0.38);           /* 焦点环：3px 海蓝晕，离元素 0 */
+  --color-track: #E3E3E8;           /* 滑块、进度、开关关闭时的轨道 */
+  --color-knob: #FFFFFF;            /* 开关、滑块的圆钮 */
+
+  /* 硬件插画：机身、屏幕、高光。插画只用这几个变量画，深色下自己会换 */
+  --device-body: #E4E4E9;          /* 机身 · 阳极铝 */
+  --device-body-2: #CFCFD6;        /* 机身暗面、转轴 */
+  --device-edge: #B7B7C0;           /* 倒角线 */
+  --device-glass: #121214;          /* 屏幕玻璃、黑边 */
+  --device-wall: #DDE9F7;           /* 屏幕壁纸底 */
+  --device-wall-2: #B9D3F0;         /* 壁纸层次 */
+  --device-wall-3: #0066CC;         /* 壁纸里的一笔海蓝 */
+  --device-ui: rgb(255 255 255 / 0.86);  /* 屏幕里的窗口 */
+  --device-shine: rgb(255 255 255 / 0.7); /* 倒角高光 */
+  --device-floor: rgb(29 29 31 / 0.10);   /* 落地投影 */
+
+  /* 阴影：极轻、多层、弥散；只给浮起来的东西（卡片悬停、弹窗、菜单、轻提示） */
+  --shadow-xs: 0 1px 1px rgb(0 0 0 / 0.03), 0 1px 3px rgb(0 0 0 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px -2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -6px rgb(0 0 0 / 0.08), 0 2px 6px -2px rgb(0 0 0 / 0.03);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.04), 0 24px 56px -16px rgb(0 0 0 / 0.16), 0 8px 20px -8px rgb(0 0 0 / 0.06);
+  --ring-hairline: inset 0 0 0 1px rgb(0 0 0 / 0.06);   /* 白卡放在白底上时的一圈发丝边 */
+}
+
+:root {
+  /* 字体：一律系统黑体，拉丁字母走系统界面字体；数字等宽对齐 */
+  --font-sans: system-ui, "Inter", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, Menlo, Consolas, "Roboto Mono", monospace;
+  --numeric: tabular-nums;
+
+  /* 字号阶梯：界面 15，正文 17，标题从 21 一路到 80 */
+  --text-2xs: 11px;
+  --text-xs: 12px;    /* 角标、表格单位 */
+  --text-sm: 13px;    /* 说明、脚注 */
+  --text-md: 15px;    /* 界面、按钮、清单 */
+  --text-lg: 17px;    /* 正文 */
+  --text-xl: 21px;    /* 导语、卡片标题 */
+  --text-2xl: 24px;
+  --text-3xl: 28px;   /* 小节标题 */
+  --text-4xl: 34px;
+  --text-5xl: 40px;   /* 区块标题 */
+  --text-6xl: 48px;
+  --text-7xl: 56px;   /* 产品名 */
+  --text-8xl: 80px;   /* 首屏大标题 */
+
+  /* 字重：大标题 600/700，界面 500，正文 400 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* 行高 */
+  --leading-display: 1.06;  /* 首屏、产品名 */
+  --leading-tight: 1.18;    /* 区块标题 */
+  --leading-snug: 1.4;      /* 界面、清单 */
+  --leading-normal: 1.6;    /* 说明 */
+  --leading-relaxed: 1.75;  /* 中文正文 */
+
+  /* 字距：标题收紧，正文不动，小号大写字母放开 */
+  --tracking-display: -0.025em;
+  --tracking-title: -0.015em;
+  --tracking-body: 0;
+  --tracking-eyebrow: 0.06em;
+
+  /* 版心 */
+  --measure: 34em;
+  --container: 1200px;
+  --gutter: 40px;
+
+  /* 间距：4px 起步；区块之间 48–80，首屏和区块之间可到 96–128 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+  --space-13: 128px;
+
+  /* 控件高度 */
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 48px;
+  --control-xl: 56px;
+
+  /* 圆角：按钮全胶囊或 10px 规整圆角，控件 10，卡片 18，展示台 28 */
+  --radius-xs: 6px;      /* 角标、小色块 */
+  --radius-sm: 8px;      /* 小按钮、标签、菜单项 */
+  --radius-md: 10px;     /* 控件：输入框、分段、10px 规整按钮 */
+  --radius-lg: 14px;     /* 弹出菜单、轻提示 */
+  --radius-xl: 18px;     /* 卡片、分组清单、模态框 */
+  --radius-2xl: 28px;    /* 首屏展示台、大号 Bento */
+  --radius-full: 999px;  /* 胶囊按钮、开关、角标 */
+
+  /* 线 */
+  --hairline: 1px;
+  --rule: 2px;
+
+  /* 雾面：导航条、轻提示、浮动工具条 */
+  --blur-nav: 16px;
+  --saturate-nav: 180%;
+
+  /* 层级 */
+  --z-nav: 50;
+  --z-overlay: 80;
+  --z-modal: 90;
+  --z-toast: 100;
+
+  /* 动效：顺、短、不弹 */
+  --ease: cubic-bezier(.32, .72, 0, 1);
+  --ease-standard: cubic-bezier(.4, 0, .2, 1);
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 420ms;
+}
+
+/* 深空炭灰：冷调炭灰底、雾白字，不用纯黑纯白；海蓝调亮一档做文字，实心按钮另取一档保证白字对比。
+   <html data-theme="dark">（或给某一块加）。网页要跟随系统时，把选择器换成 @media (prefers-color-scheme: dark) { :root { … } } */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #111113;              /* 深空炭灰画布 */
+  --color-surface: #1C1C1F;         /* 卡片、分组清单槽 */
+  --color-surface-2: #2A2A2F;       /* 分段槽、表头、按下态 */
+  --color-elevated: #232327;        /* 浮起：槽里的卡、弹窗、菜单（深色里靠亮一档表达高度） */
+  --color-text: #F5F5F7;            /* 雾白主文字（对 bg 17.3:1，对 surface 15.6:1） */
+  --color-muted: #A1A1AA;           /* 次文字（对 bg 7.4:1，对 surface 6.6:1，对 surface-2 5.6:1） */
+  --color-subtle: #75757F;          /* 第三级（对 bg 4.2:1，对 surface 3.7:1） */
+  --color-line: #2E2E33;
+  --color-line-strong: #5C5C64;     /* 控件边（对 surface 2.6:1） */
+  --color-primary: #1F6FD6;         /* 实心海蓝：主按钮、开关、选中（白字 4.9:1） */
+  --color-primary-hover: #185FBF;
+  --color-primary-soft: #132A44;    /* 海蓝深底：推荐列、选中行（亮海蓝字 5.2:1） */
+  --color-primary-ink: #FFFFFF;
+  --color-primary-text: #4C9EF7;    /* 海蓝作文字：链接、文字按钮（对 bg 6.8:1） */
+  --color-success: #5FC47E;
+  --color-success-soft: #15291C;
+  --color-warning: #E5A846;
+  --color-warning-soft: #2E2412;
+  --color-warning-fill: #E5A846;
+  --color-danger: #FF7A72;
+  --color-danger-soft: #3A1A1A;
+  --color-danger-ink: #111113;
+  --color-inverse: #F5F5F7;
+  --color-inverse-ink: #1D1D1F;
+  --color-overlay: rgb(0 0 0 / 0.56);
+  --color-nav: rgb(22 22 24 / 0.72);
+  --color-glass: rgb(40 40 44 / 0.78);
+  --color-focus: rgb(76 158 247 / 0.5);
+  --color-track: #3A3A40;
+  --color-knob: #F5F5F7;
+
+  --device-body: #3B3C42;
+  --device-body-2: #2B2C31;
+  --device-edge: #55565E;
+  --device-glass: #050506;
+  --device-wall: #14243A;
+  --device-wall-2: #1E3A5F;
+  --device-wall-3: #4C9EF7;
+  --device-ui: rgb(44 44 48 / 0.9);
+  --device-shine: rgb(255 255 255 / 0.16);
+  --device-floor: rgb(0 0 0 / 0.5);
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 12px -2px rgb(0 0 0 / 0.36);
+  --shadow-md: 0 0 0 1px rgb(255 255 255 / 0.05), 0 8px 24px -6px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 56px -12px rgb(0 0 0 / 0.72);
+  --ring-hairline: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
