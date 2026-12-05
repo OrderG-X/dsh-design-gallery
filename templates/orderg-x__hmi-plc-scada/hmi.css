@@ -1,0 +1,995 @@
+/* 智控 GridCore P10 · 三屏共用骨架 + 各屏样式
+   整屏 1280×800 锁死不滚动：顶栏 52 + 主区 684 + 底栏 64 */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+body {
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-1);
+  font-weight: var(--w-regular);
+  line-height: var(--lh-1);
+}
+
+b,
+strong { font-weight: var(--w-bold); }
+
+button { font-family: inherit; }
+
+.num { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.is-warn { color: var(--warn); }
+
+.mid {
+  font-size: var(--fs-3);
+  line-height: var(--lh-3);
+  font-weight: var(--w-bold);
+}
+
+.big {
+  font-size: var(--fs-4);
+  line-height: var(--lh-4);
+}
+
+.unit {
+  color: var(--muted);
+  font-family: var(--mono);
+  line-height: var(--lh-1);
+}
+
+.hmi {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* ── 顶栏 52px ───────────────────────────────────────────── */
+.top {
+  flex: none;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.top-l,
+.top-r {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-l > *,
+.top-r > * { flex: none; }
+
+.mark {
+  width: 4px;
+  height: 20px;
+  background: var(--run);
+  border-radius: 2px;
+}
+
+.brand,
+.station {
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+  white-space: nowrap;
+}
+
+.divv {
+  width: 1px;
+  height: 24px;
+  background: var(--line);
+}
+
+.plc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.lamp {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--steel);
+}
+
+.lamp.ok { background: var(--ok); }
+.lamp.warn { background: var(--warn); }
+
+.st-ok {
+  color: var(--ok);
+  font-weight: var(--w-bold);
+  line-height: var(--lh-1);
+}
+
+.scan { color: var(--muted); line-height: var(--lh-1); }
+.scan .num { color: var(--text); font-weight: var(--w-bold); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--raised);
+  color: var(--muted);
+  font-size: var(--fs-1);
+  font-weight: var(--w-bold);
+  line-height: var(--lh-1);
+  white-space: nowrap;
+}
+
+.chip-run {
+  color: var(--run);
+  border-color: var(--run);
+  background: var(--run-dim);
+}
+
+.chip-warn {
+  color: var(--warn);
+  border-color: var(--warn);
+  background: var(--warn-dim);
+}
+
+.clock {
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+  white-space: nowrap;
+}
+
+/* ── 主区 684px ───────────────────────────────────────────── */
+.main {
+  flex: none;
+  height: 684px;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.ph {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.ph-t {
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+}
+
+.ph-s,
+.ph-r {
+  color: var(--muted);
+  line-height: var(--lh-1);
+}
+
+.ph-r { margin-left: auto; }
+
+/* 状态小标：运行绿 / 待机灰 / 预警琥珀 */
+.st {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--raised);
+  color: var(--muted);
+  font-size: var(--fs-1);
+  font-weight: var(--w-bold);
+  line-height: var(--lh-1);
+  white-space: nowrap;
+}
+
+.st-run {
+  color: var(--ok);
+  border-color: var(--ok);
+  background: var(--ok-dim);
+}
+
+.st-idle {
+  color: var(--muted);
+  border-color: var(--steel);
+  background: var(--dim);
+}
+
+.st-warn {
+  color: var(--warn);
+  border-color: var(--warn);
+  background: var(--warn-dim);
+}
+
+/* 工业操作键：高度 ≥ 48，宽度 ≥ 48 */
+.op {
+  width: 100%;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--raised);
+  color: var(--text);
+  font-size: var(--fs-2);
+  font-weight: var(--w-bold);
+  line-height: var(--lh-2);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.op-cyan {
+  color: var(--run);
+  border-color: var(--run);
+  background: var(--run-dim);
+}
+
+.op-red {
+  color: var(--on-alarm);
+  border-color: var(--alarm-line);
+  background: var(--alarm);
+}
+
+.op-amber {
+  color: var(--warn);
+  border-color: var(--warn);
+  background: var(--warn-dim);
+}
+
+.op-plain { background: var(--panel); }
+
+.op-mode {
+  justify-content: space-between;
+  padding: 0 12px 0 14px;
+}
+
+.ic {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── 底栏 64px：3 枚软键 188×48 + 状态摘要 ─────────────────── */
+.bottom {
+  flex: none;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+
+.keys {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.key {
+  position: relative;
+  width: 188px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: var(--fs-2);
+  font-weight: var(--w-bold);
+  line-height: var(--lh-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.key.is-on {
+  background: var(--raised);
+  border-color: var(--steel);
+  color: var(--text);
+}
+
+.key.is-on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--run);
+  border-radius: var(--r) var(--r) 0 0;
+}
+
+.sum {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.sum-i {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: var(--lh-1);
+}
+
+.sum-i .lb { color: var(--muted); line-height: var(--lh-1); }
+.sum-i b { font-size: var(--fs-1); line-height: var(--lh-1); }
+
+.sum-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--line);
+}
+
+/* ── 01 工艺组态 ───────────────────────────────────────────── */
+.pid-p {
+  flex: none;
+  width: 980px;
+  height: 660px;
+  background: var(--bg);
+}
+
+.mimic {
+  position: relative;
+  width: 978px;
+  height: 618px;
+}
+
+.mm {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+
+.mm text {
+  font-family: var(--font);
+  font-size: var(--fs-1);
+  font-weight: var(--w-bold);
+}
+
+.mm .zt {
+  fill: var(--muted);
+  font-weight: var(--w-regular);
+}
+
+.mm .bt1 { fill: var(--muted); }
+
+.mm .bt2,
+.mm .pct {
+  fill: var(--text);
+  font-family: var(--mono);
+}
+
+.mm .pct { font-size: var(--fs-3); }
+
+.mm .lbl { fill: var(--muted); font-weight: var(--w-regular); }
+
+/* 位号盒 */
+.tb {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.tb-run {
+  background: var(--raised);
+  border-color: var(--steel);
+}
+
+.tb-idle { background: var(--dim); }
+
+.tb-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: var(--lh-1);
+}
+
+.tb-id,
+.tb-nm { line-height: var(--lh-1); }
+
+.tb-nm { color: var(--muted); }
+
+.tb-st {
+  margin-left: auto;
+  font-weight: var(--w-bold);
+  line-height: var(--lh-1);
+}
+
+.tb-st.ok { color: var(--ok); }
+.tb-st.idle { color: var(--muted); }
+
+.tb-v {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: var(--lh-2);
+}
+
+.tb-v .val {
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+}
+
+.tb-idle .tb-v .val { color: var(--muted); }
+
+.tb-v .u {
+  flex: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  line-height: var(--lh-1);
+}
+
+.tb-sub {
+  margin-left: auto;
+  color: var(--muted);
+  line-height: var(--lh-1);
+}
+
+.tb-f {
+  color: var(--muted);
+  line-height: var(--lh-1);
+}
+
+.b-p101,
+.b-p102 {
+  left: 166px;
+  width: 170px;
+  height: 64px;
+}
+
+.b-p101 { top: 104px; }
+.b-p102 { top: 386px; }
+
+.b-v101,
+.b-v102 {
+  left: 344px;
+  width: 132px;
+  height: 64px;
+}
+
+.b-v101 { top: 104px; }
+.b-v102 { top: 386px; }
+
+.b-at {
+  left: 668px;
+  top: 130px;
+  width: 152px;
+  height: 94px;
+}
+
+.b-ft {
+  left: 646px;
+  top: 374px;
+  width: 136px;
+  height: 64px;
+}
+
+.b-tk101 {
+  left: 22px;
+  top: 470px;
+  width: 192px;
+  height: 100px;
+}
+
+.b-tk301 {
+  left: 766px;
+  top: 470px;
+  width: 192px;
+  height: 100px;
+}
+
+/* 超滤膜组仪表条：PT-201 / PT-202 / ΔP */
+.strip {
+  position: absolute;
+  left: 324px;
+  top: 476px;
+  width: 372px;
+  height: 94px;
+  display: flex;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.cell {
+  width: 124px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 10px;
+  border-right: 1px solid var(--line);
+}
+
+.cell:last-child { border-right: 0; }
+
+.cell .lb {
+  color: var(--muted);
+  line-height: var(--lh-1);
+}
+
+.cell .val {
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+}
+
+.cell .f {
+  color: var(--muted);
+  line-height: var(--lh-1);
+}
+
+.cell-dp { background: var(--raised); }
+
+.cell-dp .val { color: var(--warn); }
+
+/* 设备标题行 */
+.ttl {
+  position: absolute;
+  left: 480px;
+  top: 62px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: var(--lh-1);
+  white-space: nowrap;
+}
+
+.ttl .id { line-height: var(--lh-1); }
+.ttl .nm { color: var(--muted); line-height: var(--lh-1); }
+
+/* 图例 */
+.lgd {
+  position: absolute;
+  left: 30px;
+  top: 580px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: var(--muted);
+  line-height: var(--lh-1);
+  white-space: nowrap;
+}
+
+.lgd-i {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: var(--lh-1);
+}
+
+.sws {
+  display: block;
+  flex: none;
+}
+
+/* 右侧工况栏 */
+.side {
+  flex: none;
+  width: 264px;
+  height: 660px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kpi {
+  height: 109px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.kpi-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: var(--lh-1);
+}
+
+.kpi-h .tag {
+  color: var(--muted);
+  line-height: var(--lh-1);
+}
+
+.kpi-v {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.kpi-f {
+  margin-top: 4px;
+  color: var(--muted);
+  line-height: var(--lh-1);
+}
+
+.ops {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── 02 泵阀趋势 ───────────────────────────────────────────── */
+.trend {
+  flex-direction: column;
+  padding: 10px 12px;
+}
+
+.chart { height: 316px; }
+.dev { height: 336px; }
+
+.plot {
+  display: block;
+  width: 1254px;
+  height: 274px;
+}
+
+.plot text {
+  font-family: var(--font);
+  font-size: var(--fs-1);
+  fill: var(--muted);
+}
+
+.plot .ax { font-family: var(--mono); font-weight: var(--w-bold); }
+.plot .ev { font-family: var(--mono); font-weight: var(--w-bold); }
+.plot .ev-run { fill: var(--run); }
+.plot .ev-warn { fill: var(--warn); }
+.plot .th { fill: var(--warn); font-weight: var(--w-bold); }
+
+.lg {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.lg-i {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: var(--lh-1);
+}
+
+.lg-i b { line-height: var(--lh-1); }
+
+/* 参数表 */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  white-space: nowrap;
+}
+
+.tbl th {
+  height: 34px;
+  padding: 0 16px;
+  background: var(--raised);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-1);
+  font-weight: var(--w-bold);
+  line-height: var(--lh-1);
+  text-align: left;
+}
+
+.tbl td {
+  height: 65px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+  vertical-align: middle;
+}
+
+.tbl tr:last-child td { border-bottom: 0; }
+
+.tbl .r { text-align: right; }
+
+.tbl .id { line-height: var(--lh-2); }
+
+.tbl .nm {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+}
+
+.tbl .diag,
+.tbl .cum {
+  color: var(--muted);
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+}
+
+.tbl .pre {
+  margin-right: 8px;
+  color: var(--muted);
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+}
+
+.tbl .v { font-weight: var(--w-bold); }
+.tbl tr.is-run .v { color: var(--run); }
+.tbl tr.is-idle td { color: var(--muted); }
+
+.tbl .dash { color: var(--steel); }
+
+.c-dev { width: 220px; }
+.c-st { width: 120px; }
+.c-hz { width: 120px; }
+.c-v { width: 110px; }
+.c-a { width: 120px; }
+.c-kw { width: 130px; }
+.c-cum { width: 150px; }
+
+/* ── 03 报警联锁 ───────────────────────────────────────────── */
+.alarms { flex-direction: column; }
+
+.arow {
+  flex: none;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat {
+  flex: none;
+  width: 276px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px 0 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  white-space: nowrap;
+}
+
+.stat .big { flex: none; }
+
+.stat-t {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-t b {
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+}
+
+.stat-t span {
+  color: var(--muted);
+  line-height: var(--lh-1);
+}
+
+.is-ok {
+  border-left-color: var(--ok);
+}
+
+.is-ok .big { color: var(--ok); }
+
+.is-warn-t {
+  border-left-color: var(--warn);
+}
+
+.is-warn-t .big { color: var(--warn); }
+
+.is-mut {
+  border-left-color: var(--steel);
+}
+
+.is-mut .big { color: var(--muted); }
+
+.arow-ops {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arow-ops .op {
+  width: 188px;
+  height: 48px;
+}
+
+/* 报警表 */
+.alist { height: 340px; }
+
+.atbl th { height: 34px; }
+.atbl td { height: 88px; }
+
+.atbl .t-code { font-weight: var(--w-bold); }
+
+.atbl .al-t {
+  display: block;
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+}
+
+.atbl .al-s {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+}
+
+.atbl tr.un .t-time,
+.atbl tr.un .al-t { color: var(--warn); }
+
+.atbl tr.un .al-t { font-weight: var(--w-bold); }
+
+.c-time { width: 136px; }
+.c-code { width: 120px; }
+.c-lvl { width: 110px; }
+.c-ack { width: 130px; }
+
+/* 联锁诊断卡 */
+.ilist {
+  flex: none;
+  height: 216px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ilk {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.ilk-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: var(--lh-1);
+}
+
+.ilk-h .lb {
+  color: var(--muted);
+  line-height: var(--lh-1);
+}
+
+.ilk-t {
+  margin-top: 8px;
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+}
+
+.ilk-c {
+  margin-top: 12px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+}
+
+.ilk-c .cond {
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+}
+
+.ilk-cur {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ilk-cur .lb {
+  color: var(--muted);
+  line-height: var(--lh-1);
+}
+
+.ilk-cur .mid { color: var(--run); }
+
+.bar {
+  position: relative;
+  margin-top: 16px;
+  height: 12px;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+}
+
+.bar i {
+  position: absolute;
+  display: block;
+}
+
+.bar .zone {
+  top: 0;
+  bottom: 0;
+  background: var(--alarm-dim);
+}
+
+.bar .mk {
+  top: -5px;
+  bottom: -5px;
+  width: 3px;
+  background: var(--run);
+}
+
+.loop {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-top: 16px;
+}
+
+.scale {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  line-height: var(--lh-1);
+}
+
+.scale .on {
+  color: var(--ok);
+  font-weight: var(--w-bold);
+}

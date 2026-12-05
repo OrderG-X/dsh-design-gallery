@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,initial-scale=1">
+<meta name="dsh-design" content="embedded 1280x800">
+<title>报警联锁 · 智控 GridCore P10</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="hmi.css">
+</head>
+<body>
+<div class="hmi">
+
+  <header class="top">
+    <div class="top-l">
+      <i class="mark" aria-hidden="true"></i>
+      <b class="brand">GridCore P10</b>
+      <span class="divv" aria-hidden="true"></span>
+      <span class="station">2 号超滤水站</span>
+      <span class="divv" aria-hidden="true"></span>
+      <span class="plc">
+        <i class="lamp ok" aria-hidden="true"></i>
+        <span class="st-ok">PLC 运行</span>
+        <span class="scan">· 扫描 <span class="num" data-var="plc_scan_ms">12</span> ms</span>
+      </span>
+      <span class="chip chip-run">AUTO 自动</span>
+    </div>
+    <div class="top-r">
+      <span class="chip chip-warn">预警 <b class="num" data-var="alm_warn">1</b></span>
+      <b class="clock num" data-var="clock">14:40:22</b>
+    </div>
+  </header>
+
+  <main class="main alarms">
+
+    <div class="arow">
+      <div class="stat is-ok">
+        <b class="num big" data-var="alm_crit">0</b>
+        <div class="stat-t"><b>紧急报警</b><span>ISA-18.2 · 需立即处理</span></div>
+      </div>
+      <div class="stat is-warn-t">
+        <b class="num big" data-var="alm_warn">1</b>
+        <div class="stat-t"><b>运行预警</b><span>未确认 · 1 条待处理</span></div>
+      </div>
+      <div class="stat is-mut">
+        <b class="num big" data-var="alm_ack">2</b>
+        <div class="stat-t"><b>已确认记录</b><span>今日提示事件</span></div>
+      </div>
+      <div class="arow-ops">
+        <button type="button" class="op op-amber">
+          <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5L8 14.5L16 5.5"/></svg>
+          全部确认
+        </button>
+        <button type="button" class="op op-plain">
+          <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8H7L11 5V15L7 12H4Z"/><path d="M14 8L18 12"/><path d="M18 8L14 12"/></svg>
+          蜂鸣消音
+        </button>
+      </div>
+    </div>
+
+    <section class="panel alist">
+      <div class="ph">
+        <b class="ph-t">报警与事件记录</b>
+        <span class="ph-s">ISA-18.2 · 按时间倒序</span>
+        <span class="ph-r">未确认 1 · 已确认 2</span>
+      </div>
+      <table class="tbl atbl">
+        <thead>
+          <tr>
+            <th class="c-time">时间</th>
+            <th class="c-code">位号</th>
+            <th class="c-lvl">等级</th>
+            <th class="c-ack">状态</th>
+            <th>报警内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="un">
+            <td class="c-time num t-time" data-var="alm204_time">14:32:10</td>
+            <td class="c-code num t-code" data-var="alm204_code">AL-204</td>
+            <td class="c-lvl"><span class="st st-warn">预警</span></td>
+            <td class="c-ack"><span class="st st-warn">未确认</span></td>
+            <td>
+              <b class="al-t">UF-201 跨膜压差升至 0.06 MPa（计划 18:00 定时反洗，达 0.12 提前触发）</b>
+              <span class="al-s">触发值 0.060 MPa · 预警阈值 0.060 · 反洗阈值 0.120 MPa</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="c-time num t-time" data-var="alm112_time">11:05:44</td>
+            <td class="c-code num t-code" data-var="alm112_code">AL-112</td>
+            <td class="c-lvl"><span class="st">提示</span></td>
+            <td class="c-ack"><span class="st st-idle">已确认</span></td>
+            <td>
+              <span class="al-t">次氯酸钠加药箱液位 28%（低于 30% 补液提醒）</span>
+              <span class="al-s">触发值 28% · 提醒阈值 30% · 已确认 11:12:05</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="c-time num t-time" data-var="alm108_time">08:15:02</td>
+            <td class="c-code num t-code" data-var="alm108_code">AL-108</td>
+            <td class="c-lvl"><span class="st">提示</span></td>
+            <td class="c-ack"><span class="st st-idle">已确认</span></td>
+            <td>
+              <span class="al-t">P-101 累计运行满 1,200 h（建议计划切换 P-102 轮换）</span>
+              <span class="al-s">触发值 1,200 h · 轮换周期 1,200 h · 已确认 08:30:41</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="ilist">
+      <div class="ilk">
+        <div class="ilk-h"><span class="lb">联锁 I-01</span><span class="st st-run">正常</span></div>
+        <b class="ilk-t">原水低液位停泵</b>
+        <div class="ilk-c">
+          <span class="cond num">LT-101 &lt; 15%</span>
+          <span class="ilk-cur"><span class="lb">当前</span><b class="mid num" data-var="tk101_lvl">74%</b></span>
+        </div>
+        <div class="bar"><i class="zone" style="left: 0; width: 15%"></i><i class="mk" style="left: 74%"></i></div>
+        <div class="scale"><span>0%</span><span>阈值 15%</span><span>100%</span></div>
+      </div>
+
+      <div class="ilk">
+        <div class="ilk-h"><span class="lb">联锁 I-02</span><span class="st st-run">正常</span></div>
+        <b class="ilk-t">产水高液位停机</b>
+        <div class="ilk-c">
+          <span class="cond num">LT-301 &gt; 92%</span>
+          <span class="ilk-cur"><span class="lb">当前</span><b class="mid num" data-var="tk301_lvl">62%</b></span>
+        </div>
+        <div class="bar"><i class="zone" style="left: 92%; width: 8%"></i><i class="mk" style="left: 62%"></i></div>
+        <div class="scale"><span>0%</span><span>阈值 92%</span><span>100%</span></div>
+      </div>
+
+      <div class="ilk">
+        <div class="ilk-h"><span class="lb">联锁 I-03</span><span class="st st-run">正常</span></div>
+        <b class="ilk-t">跨膜超压保护</b>
+        <div class="ilk-c">
+          <span class="cond num">ΔP &gt; 0.18</span>
+          <span class="ilk-cur"><span class="lb">当前</span><b class="mid num" data-var="dp_201">0.06</b><span class="unit">MPa</span></span>
+        </div>
+        <div class="bar"><i class="zone" style="left: 90%; width: 10%"></i><i class="mk" style="left: 30%"></i></div>
+        <div class="scale"><span>0</span><span>阈值 0.18</span><span>0.20 MPa</span></div>
+      </div>
+
+      <div class="ilk">
+        <div class="ilk-h"><span class="lb">联锁 I-04</span><span class="st st-run">正常</span></div>
+        <b class="ilk-t">硬件急停安全回路</b>
+        <div class="ilk-c">
+          <span class="cond num">DI-01 · 常闭</span>
+          <span class="ilk-cur"><span class="lb">当前</span><b class="mid">闭合</b></span>
+        </div>
+        <svg class="loop" viewBox="0 0 271 12" aria-hidden="true">
+          <rect x="0" y="1" width="6" height="10" fill="#6E8094"/>
+          <rect x="265" y="1" width="6" height="10" fill="#6E8094"/>
+          <path d="M6 6H128M143 6H265" fill="none" stroke="#31C97E" stroke-width="2"/>
+          <circle cx="131" cy="6" r="3" fill="#0B1016" stroke="#31C97E" stroke-width="1.5"/>
+          <circle cx="140" cy="6" r="3" fill="#0B1016" stroke="#31C97E" stroke-width="1.5"/>
+          <path d="M131 6H140" fill="none" stroke="#31C97E" stroke-width="2"/>
+        </svg>
+        <div class="scale"><span>急停按钮 · 常闭触点</span><span class="on">回路导通</span></div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bottom">
+    <nav class="keys">
+      <a class="key" href="01-pid.html">
+        <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5H8V15H15"/><path d="M12 12L15 15L12 18"/></svg>
+        <span class="key-t">工艺组态</span>
+      </a>
+      <a class="key" href="02-pumps.html">
+        <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17H17"/><path d="M3 13L7 9L10 11L17 4"/></svg>
+        <span class="key-t">泵阀趋势</span>
+      </a>
+      <a class="key is-on" href="03-alarms.html" aria-current="page">
+        <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5L17.5 16.5H2.5Z"/><path d="M10 8.5V12.5"/><path d="M10 14.6V14.7"/></svg>
+        <span class="key-t">报警联锁</span>
+      </a>
+    </nav>
+    <div class="sum">
+      <span class="sum-i"><span class="lb">产水</span><b class="num" data-var="ft301_flow">120.0</b><span class="unit">m³/h</span></span>
+      <span class="sum-sep" aria-hidden="true"></span>
+      <span class="sum-i"><span class="lb">跨膜压差</span><b class="num" data-var="dp_201">0.06</b><span class="unit">MPa</span></span>
+      <span class="sum-sep" aria-hidden="true"></span>
+      <span class="sum-i"><span class="lb">浊度</span><b class="num" data-var="at301_ntu">0.08</b><span class="unit">NTU</span></span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
