@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="miniprogram">
+<title>凭证 · 拾光静谧空间</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mini.css">
+<style>
+.pass { position: relative; overflow: hidden; padding: 16px 18px 18px; border-radius: 22px; background: var(--ink); color: var(--on-dark); text-align: center; box-shadow: 0 18px 36px rgba(28, 25, 23, .2), 0 2px 6px rgba(28, 25, 23, .12); }
+.pass-grain { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.pass-body { position: relative; }
+.pass-status { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 11px 0 9px; border-radius: var(--r-full); background: rgba(181, 214, 197, .14); color: var(--on-dark-moss); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pass-status i { width: 6px; height: 6px; border-radius: 50%; background: var(--on-dark-moss); }
+.pass-order { margin-top: 8px; font-size: 12px; line-height: 18px; color: var(--on-dark-2); white-space: nowrap; }
+.pass-order b { font-weight: 600; color: var(--on-dark); }
+.pass-title { margin-top: 12px; font-size: 15px; line-height: 22px; font-weight: 600; letter-spacing: .3px; white-space: nowrap; }
+.pass-time { margin-top: 4px; font-size: 13px; line-height: 20px; color: var(--on-dark-2); white-space: nowrap; }
+.pass-paid { margin-top: 2px; font-size: 13px; line-height: 20px; color: var(--on-dark-2); white-space: nowrap; }
+.pass-paid b { font-weight: 700; color: var(--on-dark); }
+.pass-tear { position: relative; height: 0; margin: 14px -18px; border-top: 1px dashed rgba(250, 249, 245, .26); }
+.pass-tear i { position: absolute; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); }
+.pass-tear .l { left: -8px; }
+.pass-tear .r { right: -8px; }
+.gate-label { margin-top: 2px; font-size: 12px; line-height: 18px; letter-spacing: 4px; color: var(--on-dark-2); white-space: nowrap; }
+.gate { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 2px; }
+.gate-code { display: block; font-family: var(--font-mono); font-size: 32px; line-height: 46px; font-weight: 600; letter-spacing: 5px; color: var(--on-dark); white-space: nowrap; }
+.gate-nfc { width: 54px; height: 54px; fill: none; stroke: var(--amber-light); stroke-width: 3; stroke-linecap: round; }
+.gate-nfc .nd { fill: var(--amber-light); stroke: none; }
+.gate-hint { margin-top: 6px; font-size: 12px; line-height: 18px; color: var(--on-dark-2); white-space: nowrap; }
+
+.block { margin-top: 14px; }
+.history li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+.history li + li { border-top: 1px solid var(--line); }
+.h-date { width: 44px; }
+.h-date b { display: block; font-size: 15px; line-height: 20px; font-weight: 700; }
+.h-date span { display: block; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.h-body { flex: 1; min-width: 0; }
+.h-body b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+.h-body span { display: block; font-size: 12px; line-height: 16px; color: var(--ink-2); white-space: nowrap; }
+.h-state { flex-shrink: 0; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--r-full); background: var(--linen); font-size: 12px; color: var(--ink-2); }
+
+.fac { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.fac-item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-card); }
+.fac-item .ico { color: var(--moss); }
+.fac-item span { font-size: 13px; line-height: 18px; white-space: nowrap; }
+
+.foot { margin-top: 14px; text-align: center; font-size: 12px; line-height: 18px; color: var(--ink-3); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header class="mp-top">
+  <div class="mp-status"><span>13:26</span><span class="mp-sys"><svg class="sf" width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.6" y="4.7" width="3" height="6.3" rx="1"/><rect x="9.2" y="2.3" width="3" height="8.7" rx="1"/><rect x="13.7" y="0" width="3" height="11" rx="1"/></svg><svg class="sl" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4 6.9a6 6 0 0 1 8 0"/><path d="M6.5 9.4a2.6 2.6 0 0 1 3 0"/><circle cx="8" cy="10.9" r=".8" fill="currentColor" stroke="none"/></svg><svg class="sf" width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4z" fill-opacity=".45"/></svg></span></div>
+  <div class="mp-nav">
+    <h1>入场凭证</h1>
+    <span class="store">静安梧桐馆</span>
+  </div>
+</header>
+
+<main class="mp-page">
+  <section class="pass" aria-label="入场电子通行凭证">
+    <svg class="pass-grain" viewBox="0 0 343 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#FAF9F5" stroke-opacity=".055" stroke-width="1.1"><path d="M-8 38C62 24 118 54 192 40S304 22 351 40"/><path d="M-8 92C70 78 128 108 200 94S312 74 351 94"/><path d="M-8 150C58 138 126 166 196 152S310 132 351 152"/><path d="M-8 212C66 198 122 230 198 214S308 196 351 214"/><path d="M-8 268C60 256 124 284 194 270S310 250 351 270"/></g></svg>
+    <div class="pass-body">
+      <span class="pass-status"><i></i>已预约 · 待入场</span>
+      <p class="pass-order">订单号 <b class="num">SG-261206-084</b></p>
+      <h2 class="pass-title">静安梧桐馆 · A-06 沉浸单人舱</h2>
+      <p class="pass-time num">2026-12-06 周日 14:00 – 18:00（4 小时）</p>
+      <p class="pass-paid">实付 <b class="num">¥60.00</b></p>
+      <div class="pass-tear"><i class="l"></i><i class="r"></i></div>
+      <p class="gate-label">门禁通行码</p>
+      <div class="gate">
+        <strong class="gate-code">849 206</strong>
+        <svg class="gate-nfc" viewBox="0 0 64 64" aria-hidden="true"><circle class="nd" cx="19" cy="32" r="4.5"/><path d="M28.5 22.5A13.5 13.5 0 0 1 28.5 41.5"/><path d="M36.5 15A24.5 24.5 0 0 1 36.5 49" stroke-opacity=".72"/><path d="M44.5 8A35 35 0 0 1 44.5 56" stroke-opacity=".45"/></svg>
+      </div>
+      <p class="gate-hint">入场时贴近门禁感应区 · 也可向门店前台出示</p>
+    </div>
+  </section>
+
+  <section class="block" aria-label="近期预约">
+    <header class="sec-head"><h2>近期预约</h2><span>2 条已完成</span></header>
+    <ul class="card history">
+      <li>
+        <div class="h-date"><b class="num">11-28</b><span>周六</span></div>
+        <div class="h-body"><b>A-03 沉浸单人舱</b><span class="num">14:00 – 17:00 · 3 小时</span></div>
+        <span class="h-state">已完成</span>
+      </li>
+      <li>
+        <div class="h-date"><b class="num">11-21</b><span>周六</span></div>
+        <div class="h-body"><b>A-11 沉浸单人舱</b><span class="num">09:00 – 11:00 · 2 小时</span></div>
+        <span class="h-state">已完成</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block" aria-label="门店设施">
+    <header class="sec-head"><h2>门店设施</h2><span>到店免费使用</span></header>
+    <div class="fac">
+      <div class="fac-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v3.2a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11.2h1.1a2.3 2.3 0 0 1 0 4.6h-1.5"/><path d="M8.6 3.5v2.4M11.8 3.5v2.4"/></svg><span>免费现泡热茶</span></div>
+      <div class="fac-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 11.6L10.2 6h6.6l1.6 5.6z"/><path d="M13.5 11.6v7.4"/><path d="M9.6 20.4h7.8"/></svg><span>护眼台灯</span></div>
+      <div class="fac-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M12 4v16"/><path d="M9.6 11v2.6M14.4 11v2.6"/></svg><span>前台存物柜</span></div>
+    </div>
+  </section>
+
+  <p class="foot">拾光静谧空间 · 静安梧桐馆 · 营业 08:00–23:00</p>
+</main>
+
+<nav class="mp-tabbar" aria-label="底部导航">
+  <a href="01-seats.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="4" y="4" width="6.6" height="6.6" rx="2.1"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="2.1"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="2.1"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="2.1"/></svg><span>选座</span></a>
+  <a href="02-booking.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg><span>时段</span></a>
+  <a class="on" href="03-pass.html" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 9.5V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 7.5v9" stroke-dasharray="2 2.4"/></svg><span>凭证</span></a>
+</nav>
+</body>
+</html>

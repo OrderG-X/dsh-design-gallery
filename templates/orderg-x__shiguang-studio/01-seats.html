@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="miniprogram">
+<title>选座 · 拾光静谧空间</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mini.css">
+<style>
+.live { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-card); }
+.live-cell { padding: 11px 10px 12px 14px; }
+.live-cell + .live-cell { border-left: 1px solid var(--line); }
+.live-label { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--ink-2); white-space: nowrap; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--moss); }
+.live-val { display: flex; align-items: baseline; gap: 4px; margin-top: 4px; white-space: nowrap; }
+.live-val b { font-size: 20px; line-height: 24px; font-weight: 700; color: var(--ink); }
+.live-val.hot b { color: var(--moss); }
+.live-val span { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+
+.zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.zone { display: flex; align-items: center; min-height: 44px; }
+.pill { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; height: 38px; padding: 0 8px; border-radius: var(--r-full); background: var(--white); border: 1px solid var(--line); white-space: nowrap; }
+.pill b { font-size: 13px; font-weight: 700; color: var(--ink); }
+.pill span { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.pill em { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.zone.on .pill { background: var(--moss); border-color: var(--moss); box-shadow: 0 6px 14px rgba(47, 94, 78, .22); }
+.zone.on .pill b, .zone.on .pill span { color: var(--white); }
+.zone.on .pill em { color: rgba(255, 255, 255, .84); }
+
+.map { margin-top: 10px; overflow: hidden; }
+.map-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 13px 16px 8px; }
+.map-head h2 { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.open { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--moss); white-space: nowrap; }
+.plan { display: block; width: 100%; height: auto; }
+.legend { display: flex; gap: 18px; padding: 8px 16px 12px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.legend span { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sw { width: 12px; height: 12px; border-radius: 4px; }
+.sw.free { background: var(--white); border: 1.4px solid var(--moss); }
+.sw.sel { background: var(--moss); box-shadow: 0 0 0 1.5px var(--amber); }
+.sw.busy { background: #DFD9CE; }
+
+.plan text { font-family: var(--font-sans); font-size: 12px; text-anchor: middle; dominant-baseline: central; }
+.plan .start { text-anchor: start; }
+.plan .note { fill: var(--ink-2); }
+.plan .wall { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-opacity: .82; }
+.plan .glass { fill: none; stroke: #A3AFA8; stroke-width: 1.1; stroke-linecap: round; }
+.plan .light { fill: none; stroke: var(--amber); stroke-width: 1; stroke-linecap: round; }
+.plan .shelf { fill: #EDE6D9; stroke: #CBBFA9; stroke-width: 1; }
+.plan .board { fill: none; stroke: #CBBFA9; stroke-width: .8; }
+.plan .books { fill: none; stroke-width: 2.2; }
+.plan .b-moss { stroke: var(--moss); stroke-opacity: .5; }
+.plan .b-amber { stroke: var(--amber); stroke-opacity: .55; }
+.plan .b-stone { stroke: #8C8175; stroke-opacity: .6; }
+.plan .door { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
+.plan .swing { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2.2 2.6; }
+.plan .reader { fill: var(--amber); }
+.plan .mark { fill: none; stroke: var(--amber); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.plan .lead { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 1.6 2.8; stroke-linecap: round; }
+.plan .glyph { fill: none; stroke: var(--ink-2); stroke-width: .9; }
+.plan .plant { fill: var(--moss-soft); stroke: var(--moss); stroke-width: 1.2; }
+.plan .leaf { fill: none; stroke: var(--moss); stroke-width: 1.1; stroke-linecap: round; }
+.plan .ring { fill: none; stroke: var(--amber); stroke-width: 1.5; }
+.plan .desk { fill: #DFD9CE; stroke: #CBC3B5; stroke-width: .8; }
+.plan .pod text { font-weight: 600; font-variant-numeric: tabular-nums; fill: #5C5751; }
+.plan .chair { fill: #CBC3B5; }
+.plan .lip { fill: none; stroke: #5C5751; stroke-width: 1; stroke-linecap: round; stroke-opacity: 0; }
+.plan .free .desk { fill: var(--white); stroke: var(--moss); stroke-width: 1.4; }
+.plan .free text { fill: var(--moss); }
+.plan .free .chair { fill: var(--moss); }
+.plan .free .lip { stroke: var(--moss); stroke-opacity: .45; }
+.plan .sel .desk { fill: var(--moss); stroke: var(--moss-deep); stroke-width: 1.4; }
+.plan .sel text { fill: var(--white); }
+.plan .sel .chair { fill: var(--moss-deep); }
+.plan .sel .lip { stroke: var(--white); stroke-opacity: .55; }
+
+.pick { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 14px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-float); }
+.pick-ico { width: 20px; height: 20px; margin-top: 1px; color: var(--moss); }
+.pick-body { flex: 1; min-width: 0; }
+.pick-body h2 { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.pick-body h2 b { font-size: 17px; line-height: 22px; font-weight: 700; }
+.pick-body h2 span { font-size: 15px; line-height: 22px; font-weight: 600; }
+.pick-body p { margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--ink-2); white-space: nowrap; }
+.pick-body p b { color: var(--moss); font-weight: 700; }
+.btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<header class="mp-top">
+  <div class="mp-status"><span>13:26</span><span class="mp-sys"><svg class="sf" width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.6" y="4.7" width="3" height="6.3" rx="1"/><rect x="9.2" y="2.3" width="3" height="8.7" rx="1"/><rect x="13.7" y="0" width="3" height="11" rx="1"/></svg><svg class="sl" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4 6.9a6 6 0 0 1 8 0"/><path d="M6.5 9.4a2.6 2.6 0 0 1 3 0"/><circle cx="8" cy="10.9" r=".8" fill="currentColor" stroke="none"/></svg><svg class="sf" width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4z" fill-opacity=".45"/></svg></span></div>
+  <div class="mp-nav">
+    <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8.4" r="3.1"/><path d="M8 1.6v1.5M1.4 8.4h1.5M13.1 8.4h1.5M3.4 3.8l1 1M11.6 4.8l1-1M2.4 13.4h11.2"/></svg></span>
+    <h1 class="serif">拾光静谧空间</h1>
+    <span class="store">静安梧桐馆</span>
+  </div>
+</header>
+
+<main class="mp-page">
+  <section class="live" aria-label="门店实况">
+    <div class="live-cell">
+      <span class="live-label"><i class="dot"></i>当前空位</span>
+      <span class="live-val hot"><b class="num">11</b><span class="num">/ 36 席</span></span>
+    </div>
+    <div class="live-cell">
+      <span class="live-label">环境噪音</span>
+      <span class="live-val"><b class="num">34</b><span>dB</span></span>
+    </div>
+    <div class="live-cell">
+      <span class="live-label">室温</span>
+      <span class="live-val"><b class="num">22</b><span>℃</span></span>
+    </div>
+  </section>
+
+  <nav class="zones" aria-label="座位分区">
+    <a class="zone on" href="01-seats.html" aria-current="true"><span class="pill"><b>A</b><span>沉浸舱</span><em class="num">5/16</em></span></a>
+    <a class="zone" href="01-seats.html"><span class="pill"><b>B</b><span>临窗桌</span><em class="num">4/12</em></span></a>
+    <a class="zone" href="01-seats.html"><span class="pill"><b>C</b><span>研讨间</span><em class="num">2/8</em></span></a>
+  </nav>
+
+  <section class="card map" aria-label="A 区平面图">
+    <header class="map-head">
+      <h2>A 区 · 沉浸单人舱</h2>
+      <span class="open"><i class="dot"></i>营业中 · 08:00–23:00</span>
+    </header>
+    <svg class="plan" viewBox="0 0 341 312" role="img" aria-label="A 区平面图：16 席，其中可选 4 席、已选 1 席、已占 11 席">
+      <rect x="10" y="26" width="321" height="260" rx="4" fill="#F3F0EA"/>
+      <g class="light"><path d="M44 38H297" stroke-opacity=".22"/><path d="M48 45H293" stroke-opacity=".13"/><path d="M52 52H289" stroke-opacity=".07"/></g>
+      <path class="wall" d="M38 26H10V286H162"/>
+      <path class="wall" d="M303 26H331V286H182"/>
+      <rect x="38" y="23.6" width="265" height="6" fill="#DCE6E1"/>
+      <g class="glass"><path d="M38 23.6H303M38 29.6H303"/><path d="M38 23.6V29.6M64.5 23.6V29.6M91 23.6V29.6M117.5 23.6V29.6M144 23.6V29.6M170.5 23.6V29.6M197 23.6V29.6M223.5 23.6V29.6M250 23.6V29.6M276.5 23.6V29.6M303 23.6V29.6"/></g>
+      <rect class="shelf" x="10" y="46" width="22" height="222" rx="2"/>
+      <path class="board" d="M11 83H31M11 120H31M11 157H31M11 194H31M11 231H31"/>
+      <path class="books b-moss" d="M19.2 79V62M28.5 79V57M19.2 116V92M28.5 116V95M19.2 153V133M28.5 153V134M19.2 190V168M28.5 190V173M19.2 227V208M28.5 227V203M19.2 264V241M28.5 264V246"/>
+      <path class="books b-amber" d="M13.6 79V60M25.5 79V59M13.6 116V94M25.5 116V99M13.6 153V135M25.5 153V130M13.6 190V166M25.5 190V169M13.6 227V210M25.5 227V207M13.6 264V243M25.5 264V240"/>
+      <path class="books b-stone" d="M16.4 79V56M22.3 79V54M16.4 116V98M22.3 116V96M16.4 153V128M22.3 153V131M16.4 190V170M22.3 190V172M16.4 227V205M22.3 227V204M16.4 264V245M22.3 264V244"/>
+      <path class="swing" d="M162 266A20 20 0 0 1 182 286"/>
+      <path class="door" d="M162 286V266"/>
+      <rect class="reader" x="185.5" y="278.5" width="4.5" height="9" rx="1.5"/>
+      <path class="mark" d="M172 283V275M168.6 278.2L172 274.8L175.4 278.2"/>
+      <rect class="ring" x="118" y="117.5" width="61" height="48" rx="14"/>
+      <g class="pod busy" transform="translate(56,72)"><rect class="desk" width="52" height="30" rx="8"/><text x="26" y="16.5">A-01</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod busy" transform="translate(122.5,72)"><rect class="desk" width="52" height="30" rx="8"/><text x="26" y="16.5">A-02</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod free" transform="translate(189,72)"><rect class="desk" width="52" height="30" rx="8"/><path class="lip" d="M15 6.5H37"/><text x="26" y="16.5">A-03</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod busy" transform="translate(255.5,72)"><rect class="desk" width="52" height="30" rx="8"/><text x="26" y="16.5">A-04</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod busy" transform="translate(56,122)"><rect class="desk" width="52" height="30" rx="8"/><text x="26" y="16.5">A-05</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod sel" transform="translate(122.5,122)"><rect class="desk" width="52" height="30" rx="8"/><path class="lip" d="M15 6.5H37"/><text x="26" y="16.5">A-06</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod busy" transform="translate(189,122)"><rect class="desk" width="52" height="30" rx="8"/><text x="26" y="16.5">A-07</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod free" transform="translate(255.5,122)"><rect class="desk" width="52" height="30" rx="8"/><path class="lip" d="M15 6.5H37"/><text x="26" y="16.5">A-08</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod busy" transform="translate(56,172)"><rect class="desk" width="52" height="30" rx="8"/><text x="26" y="16.5">A-09</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod busy" transform="translate(122.5,172)"><rect class="desk" width="52" height="30" rx="8"/><text x="26" y="16.5">A-10</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod free" transform="translate(189,172)"><rect class="desk" width="52" height="30" rx="8"/><path class="lip" d="M15 6.5H37"/><text x="26" y="16.5">A-11</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod busy" transform="translate(255.5,172)"><rect class="desk" width="52" height="30" rx="8"/><text x="26" y="16.5">A-12</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod busy" transform="translate(56,222)"><rect class="desk" width="52" height="30" rx="8"/><text x="26" y="16.5">A-13</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod busy" transform="translate(122.5,222)"><rect class="desk" width="52" height="30" rx="8"/><text x="26" y="16.5">A-14</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod free" transform="translate(189,222)"><rect class="desk" width="52" height="30" rx="8"/><path class="lip" d="M15 6.5H37"/><text x="26" y="16.5">A-15</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <g class="pod busy" transform="translate(255.5,222)"><rect class="desk" width="52" height="30" rx="8"/><text x="26" y="16.5">A-16</text><rect class="chair" x="18" y="33" width="16" height="6" rx="3"/></g>
+      <circle class="plant" cx="45" cy="274" r="7"/>
+      <path class="leaf" d="M45 279V267.5M45 272.5Q41.6 270.6 40.6 266.4M45 272.5Q48.4 270.6 49.4 266.4M45 275.5Q42.2 274.6 41.2 271.4M45 275.5Q47.8 274.6 48.8 271.4"/>
+      <path class="lead" d="M22 270V293"/>
+      <g class="glyph"><rect x="16" y="296" width="12" height="11" rx="1.5"/><path d="M16 301.5H28M20 296V301.5M24.5 301.5V307"/></g>
+      <path class="mark" d="M26 18V7.5M22.6 10.8L26 7.4L29.4 10.8"/>
+      <text class="note start" x="36" y="16.5">北 · 落地窗</text>
+      <text class="note start" x="33" y="301.5">中庭书架墙</text>
+      <text class="note" x="172" y="301.5">门禁入口</text>
+    </svg>
+    <footer class="legend">
+      <span><i class="sw free"></i>可选 4</span>
+      <span><i class="sw sel"></i>已选 1</span>
+      <span><i class="sw busy"></i>已占 11</span>
+    </footer>
+  </section>
+
+  <section class="pick" aria-label="已选座位">
+    <svg class="ico pick-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11.5V6.8A2.8 2.8 0 0 1 10.3 4h3.4a2.8 2.8 0 0 1 2.8 2.8v4.7"/><path d="M5.5 14.2a1.7 1.7 0 0 1 1.7-1.7h9.6a1.7 1.7 0 0 1 1.7 1.7v1.3a3.5 3.5 0 0 1-3.5 3.5H9a3.5 3.5 0 0 1-3.5-3.5z"/><path d="M8 19v1.2M16 19v1.2"/></svg>
+    <div class="pick-body">
+      <h2><b class="num">A-06</b><span>沉浸单人舱</span></h2>
+      <p>配台灯插座 · <b class="num">¥18 / 小时</b></p>
+    </div>
+    <a class="btn" href="02-booking.html">去选时段<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></a>
+  </section>
+</main>
+
+<nav class="mp-tabbar" aria-label="底部导航">
+  <a class="on" href="01-seats.html" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="4" y="4" width="6.6" height="6.6" rx="2.1"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="2.1"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="2.1"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="2.1"/></svg><span>选座</span></a>
+  <a href="02-booking.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg><span>时段</span></a>
+  <a href="03-pass.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 7.5v9" stroke-dasharray="2 2.4"/></svg><span>凭证</span></a>
+</nav>
+</body>
+</html>
