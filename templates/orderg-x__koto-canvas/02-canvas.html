@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop">
+<title>推演白板 · 构图 KotoCanvas</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="desk.css">
+<style>
+.body {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 左侧窄工具条 */
+.tools {
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+}
+.tool {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r);
+  color: var(--muted);
+}
+.tool svg.i { width: 18px; height: 18px; }
+.tool:hover { background: var(--side-2); color: var(--ink); }
+.tool.on {
+  background: var(--bg);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(20 20 19 / 0.06);
+}
+.tools hr { width: 24px; margin: 6px 0; border: 0; border-top: 1px solid var(--line-2); }
+.tools .tool.end { margin-top: auto; }
+
+/* 点阵白板 */
+.board {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.3px);
+  background-size: 20px 20px;
+  background-position: 10px 10px;
+}
+.links { position: absolute; inset: 0; width: 100%; height: 100%; }
+.float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: var(--lift);
+  white-space: nowrap;
+}
+.bhead { left: 16px; top: 14px; height: 40px; padding: 0 14px 0 12px; }
+.bhead svg.i { color: var(--accent); }
+.bhead h1 { color: var(--ink); font-size: var(--fs-18); font-weight: 600; letter-spacing: -0.01em; }
+.bhead .meta { color: var(--muted); font-size: var(--fs-12); }
+.legend { right: 16px; top: 14px; height: 40px; padding: 0 14px; color: var(--muted); font-size: var(--fs-12); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* 分组框 */
+.grp {
+  position: absolute;
+  border: 1.5px dashed var(--line-3);
+  border-radius: 16px;
+  background: rgb(246 246 243 / 0.55);
+}
+.grp-tag {
+  position: absolute;
+  left: 16px;
+  top: -14px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 7px;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.grp-tag svg.i { color: var(--faint); }
+.grp-tag .n { color: var(--faint); font-size: var(--fs-12); font-weight: 400; }
+
+/* 卡片 */
+.card {
+  position: absolute;
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: var(--lift);
+}
+.card.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 6px 18px rgb(29 78 216 / 0.10); }
+.hd {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1.5px solid var(--accent);
+  background: var(--bg);
+}
+.kick {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+.kick b { color: var(--ink); font-weight: 600; }
+.kick .dot { width: 7px; height: 7px; border-radius: 2px; }
+.kick .fd { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--faint); }
+.card h3 {
+  margin: 6px 0 8px;
+  color: var(--ink);
+  font-size: var(--fs-15);
+  line-height: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.card p { color: var(--text); font-size: var(--fs-13); line-height: 20px; }
+.foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.note-s { color: var(--faint); font-size: var(--fs-12); white-space: nowrap; }
+
+.infer {
+  margin-top: 10px;
+  padding: 6px 10px;
+  display: grid;
+  gap: 1px;
+  border-radius: var(--r-sm);
+  background: var(--side);
+  color: var(--ink);
+  font-size: var(--fs-12);
+  line-height: 18px;
+  white-space: nowrap;
+}
+.infer span { color: var(--faint); }
+
+/* 曲线卡 */
+.chart { display: block; width: 264px; height: 164px; }
+.chart text { font: 400 12px var(--font-mono); fill: var(--faint); }
+.chart text.end { font-weight: 600; }
+.lg { margin: 6px 0 4px; display: flex; gap: 14px; font-size: var(--fs-12); color: var(--muted); white-space: nowrap; }
+.lg span { display: inline-flex; align-items: center; gap: 6px; }
+.lg i { width: 14px; height: 2px; border-radius: 1px; display: inline-block; }
+
+/* 文献数据卡 */
+.dt { display: grid; grid-template-columns: 1fr 64px 84px; }
+.dt span { height: 28px; display: flex; align-items: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.dt .h { height: 24px; color: var(--faint); font-size: var(--fs-12); }
+.dt .r { justify-content: flex-end; font-family: var(--font-mono); color: var(--ink); }
+.dt .h.r { font-family: var(--font-sans); color: var(--faint); }
+.dt .s { color: var(--ink); font-weight: 500; }
+.dt .last { border-bottom: 0; }
+
+/* 方案卡 */
+.opt {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+}
+.opt:first-of-type { border-top: 0; }
+.opt div { display: grid; line-height: 18px; }
+.opt b { color: var(--ink); font-weight: 500; white-space: nowrap; }
+.opt small { color: var(--faint); font-size: var(--fs-12); white-space: nowrap; }
+.opt .chip { margin-left: auto; }
+.goal {
+  height: 30px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--r-sm);
+  background: var(--accent-tint);
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+
+/* 清单卡 */
+.todo { display: grid; gap: 2px; }
+.todo li { min-height: 30px; display: flex; align-items: center; gap: 10px; color: var(--ink); white-space: nowrap; }
+.todo li.done { color: var(--muted); }
+.box {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  border: 1.5px solid var(--line-3);
+  background: var(--bg);
+}
+.done .box { border-color: var(--green); background: var(--green); color: #FFFFFF; }
+.done .box svg.i { width: 12px; height: 12px; stroke-width: 2.2; }
+.prog { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: var(--fs-12); white-space: nowrap; }
+.prog .track { flex: 1; height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; }
+.prog .track i { display: block; width: 33.3%; height: 100%; background: var(--green); }
+
+/* 结论卡 */
+.big { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.big strong { color: var(--ink); font-size: var(--fs-24); line-height: 30px; font-weight: 650; letter-spacing: -0.02em; }
+.big span { color: var(--muted); font-size: var(--fs-12); }
+.from { margin: 2px 0 12px; color: var(--ink); font-family: var(--font-mono); font-size: var(--fs-13); white-space: nowrap; }
+.split { height: 8px; display: flex; gap: 2px; border-radius: 4px; overflow: hidden; }
+.split i:first-child { width: 72%; background: var(--accent); }
+.split i:last-child { width: 28%; background: var(--amber); }
+.share { margin: 8px 0 10px; display: grid; gap: 2px; font-size: var(--fs-12); color: var(--muted); }
+.share span { height: 20px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.share .dot { width: 6px; height: 6px; }
+.share b { margin-left: auto; color: var(--ink); font-family: var(--font-mono); font-weight: 500; }
+
+/* 连线标签 */
+.tag {
+  position: absolute;
+  height: 22px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 11px;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+.tag.hot { border-color: var(--accent-line); color: var(--accent-ink); }
+
+/* 底部缩放胶囊与小地图 */
+.zoom { left: 50%; bottom: 16px; height: 40px; padding: 0 12px 0 6px; gap: 4px; transform: translateX(-50%); }
+.zoom .ib { width: 28px; height: 28px; }
+.zoom .pct { width: 48px; text-align: center; color: var(--ink); font-family: var(--font-mono); font-size: var(--fs-12); font-weight: 500; }
+.zoom .vr { width: 1px; height: 18px; margin: 0 6px; background: var(--line); }
+.zoom .meta { color: var(--muted); font-size: var(--fs-12); }
+.map { right: 16px; bottom: 16px; width: 176px; height: 112px; padding: 0; overflow: hidden; }
+.map svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="6.5" height="6.5" rx="1.6"/><rect x="7" y="7" width="6.5" height="6.5" rx="1.6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 16 16"><path d="M8 2.5v7.5M5.2 5.2L8 2.5l2.8 2.7M3.5 9v3.5a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V9"/></symbol>
+  <symbol id="i-more" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M10 3v10"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M2 5a1.5 1.5 0 0 1 1.5-1.5h2.6L7.5 5h5A1.5 1.5 0 0 1 14 6.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4.5 2h5L12.5 5v8a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M6 8h4.5M6 10.5h3"/></symbol>
+  <symbol id="i-board" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="2"/><rect x="4.3" y="4.8" width="3.2" height="2.6" rx=".6"/><rect x="8.5" y="8.6" width="3.2" height="2.6" rx=".6"/><path d="M7.5 6.1h2.6v2.5"/></symbol>
+  <symbol id="i-graph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><circle cx="3.2" cy="3.8" r="1.3"/><circle cx="12.8" cy="4.3" r="1.3"/><circle cx="3.8" cy="12.6" r="1.3"/><circle cx="12.4" cy="12.4" r="1.3"/><path d="M6.5 6.7L4.2 4.7M9.7 7l2.1-1.8M6.6 9.4l-2 2.2M9.5 9.5l2 1.9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 2.5l1.7 3.4 3.8.6-2.8 2.6.7 3.8L8 11.1l-3.4 1.8.7-3.8-2.8-2.6 3.8-.6z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.1 1.3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 16 16"><path d="M10.4 3.1l2.5 2.5-7 7H3.4v-2.5z"/><path d="M9 4.5l2.5 2.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><path d="M7 9a2.4 2.4 0 0 0 3.4 0l2-2A2.4 2.4 0 0 0 9 3.6l-.7.7"/><path d="M9 7a2.4 2.4 0 0 0-3.4 0l-2 2A2.4 2.4 0 0 0 7 12.4l.7-.7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.6"/><path d="M2.5 6.8h11M5.5 2v3M10.5 2v3"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 16 16"><path d="M6 2.5l-1 11M11 2.5l-1 11M2.8 6h10.4M2.3 10h10.4"/></symbol>
+  <symbol id="i-status" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3.5 8h9"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 16 16"><path d="M2.5 6V3.5a1 1 0 0 1 1-1H6M10 2.5h2.5a1 1 0 0 1 1 1V6M13.5 10v2.5a1 1 0 0 1-1 1H10M6 13.5H3.5a1 1 0 0 1-1-1V10"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 16 16"><path d="M3.5 2.5l9 4.7-3.9 1.3-1.4 3.9z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M4.6 6.5h5M4.6 9.5h6.8"/></symbol>
+  <symbol id="i-connect" viewBox="0 0 16 16"><circle cx="3.6" cy="12.4" r="1.6"/><circle cx="12.4" cy="3.6" r="1.6"/><path d="M5 11.2c3.3-.2 2.6-6.2 6-6.4"/></symbol>
+  <symbol id="i-group" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5" stroke-dasharray="2.4 2.1"/><rect x="5.2" y="5.2" width="5.6" height="5.6" rx="1.1"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3M5.3 7h3.4M7 5.3v3.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.8 8.4l2.8 2.8 5.6-6.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 16 16"><path d="M3 4.5h10M5 8h6M7 11.5h2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2.4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M6 3.5L3 6.5l3 3"/><path d="M3 6.5h6.5a3 3 0 0 1 0 6H8"/></symbol>
+  <symbol id="i-outline" viewBox="0 0 16 16"><path d="M3 4h10M5.5 8H13M5.5 12H13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 16 16"><path d="M5.5 8.5V4a1 1 0 0 1 2 0v3.5M7.5 7V3a1 1 0 0 1 2 0v4M9.5 7V4a1 1 0 0 1 2 0v5c0 2.8-1.8 4.5-4.2 4.5-1.6 0-2.7-.8-3.6-2.2L2.4 9.2a1 1 0 0 1 1.6-1.1l1.5 1.4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 16 16"><path d="M2.5 3.5h11l-4.2 5v4l-2.6 1.2V8.5z"/></symbol>
+</svg>
+<header class="top">
+  <nav class="crumb" aria-label="当前路径">
+    <span class="ws"><svg class="i"><use href="#i-mark"/></svg></span>
+    <a href="01-note.html">固态电池电解质研究</a>
+    <svg class="i xs sep"><use href="#i-chev"/></svg>
+    <a href="02-canvas.html">白板</a>
+    <svg class="i xs sep"><use href="#i-chev"/></svg>
+    <span class="cur">界面阻抗衰减推演画布</span>
+  </nav>
+  <nav class="views" aria-label="视图">
+    <a href="01-note.html"><span class="no">01</span>文献笔记</a>
+    <a class="on" href="02-canvas.html"><span class="no">02</span>推演白板</a>
+    <a href="03-graph.html"><span class="no">03</span>知识图谱</a>
+  </nav>
+  <div class="acts">
+    <span class="saved"><span class="dot"></span>本地已保存</span>
+    <button class="ib" aria-label="演示"><svg class="i"><use href="#i-play"/></svg></button>
+    <button class="ib" aria-label="分享"><svg class="i"><use href="#i-share"/></svg></button>
+    <button class="ib" aria-label="更多"><svg class="i"><use href="#i-more"/></svg></button>
+  </div>
+</header>
+
+<div class="body">
+  <nav class="tools" aria-label="白板工具">
+    <button class="tool on" aria-label="选择"><svg class="i"><use href="#i-cursor"/></svg></button>
+    <button class="tool" aria-label="卡片"><svg class="i"><use href="#i-card"/></svg></button>
+    <button class="tool" aria-label="连线"><svg class="i"><use href="#i-connect"/></svg></button>
+    <button class="tool" aria-label="分组"><svg class="i"><use href="#i-group"/></svg></button>
+    <hr>
+    <button class="tool" aria-label="缩放"><svg class="i"><use href="#i-zoom"/></svg></button>
+    <button class="tool" aria-label="平移"><svg class="i"><use href="#i-hand"/></svg></button>
+    <button class="tool end" aria-label="大纲"><svg class="i"><use href="#i-outline"/></svg></button>
+  </nav>
+
+  <main class="board">
+    <div class="grp" style="left:32px;top:84px;width:680px;height:616px">
+      <span class="grp-tag"><svg class="i sm"><use href="#i-group"/></svg>失效路径<span class="n">3 张</span></span>
+    </div>
+    <div class="grp" style="left:744px;top:84px;width:336px;height:616px">
+      <span class="grp-tag"><svg class="i sm"><use href="#i-group"/></svg>改性方案<span class="n">2 张</span></span>
+    </div>
+
+    <svg class="links" viewBox="0 0 1384 852" aria-hidden="true">
+      <g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#A3A39B">
+          <path d="M680 470C724 470 724 540 768 540"/>
+          <path d="M761 535.5L767 540 761 544.5"/>
+          <path d="M912 396V452"/>
+          <path d="M907.5 445L912 451 916.5 445"/>
+          <path d="M1056 264C1084 264 1084 380 1112 380"/>
+          <path d="M1105 375.5L1111 380 1105 384.5"/>
+          <path d="M1056 566C1084 566 1084 468 1112 468"/>
+          <path d="M1105 463.5L1111 468 1105 472.5"/>
+        </g>
+        <g stroke="#1D4ED8">
+          <path d="M328 232C356 232 356 300 384 300"/>
+          <path d="M377 295.5L383 300 377 304.5"/>
+          <path d="M196 432V372"/>
+          <path d="M191.5 379L196 373 200.5 379"/>
+          <path d="M328 168C548 168 548 188 768 188"/>
+          <path d="M761 183.5L767 188 761 192.5"/>
+        </g>
+      </g>
+      <g fill="#FFFFFF" stroke-width="1.6">
+        <circle cx="680" cy="470" r="3" stroke="#A3A39B"/>
+        <circle cx="912" cy="396" r="3" stroke="#A3A39B"/>
+        <circle cx="1056" cy="264" r="3" stroke="#A3A39B"/>
+        <circle cx="1056" cy="566" r="3" stroke="#A3A39B"/>
+        <circle cx="328" cy="232" r="3" stroke="#1D4ED8"/>
+        <circle cx="196" cy="432" r="3" stroke="#1D4ED8"/>
+        <circle cx="328" cy="168" r="3" stroke="#1D4ED8"/>
+      </g>
+    </svg>
+
+    <span class="tag hot" style="left:196px;top:402px">数据对照</span>
+    <span class="tag hot" style="left:548px;top:178px">改性对策</span>
+    <span class="tag" style="left:912px;top:424px">落地验证</span>
+
+    <article class="card sel" style="left:64px;top:132px;width:264px;height:240px">
+      <span class="hd" style="left:-5px;top:-5px"></span><span class="hd" style="right:-5px;top:-5px"></span><span class="hd" style="left:-5px;bottom:-5px"></span><span class="hd" style="right:-5px;bottom:-5px"></span>
+      <div class="kick"><span class="dot m"></span><b>核心假设</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>材料机理</span></div>
+      <h3>固态电解质界面阻抗衰减机制</h3>
+      <p>循环中正极侧持续生成 P₂Sₓ、Li₂S 等副产物层，叠加体积变化导致点接触失效，阻抗随圈数近似线性抬升。</p>
+      <div class="infer"><span>可证伪推论 · 若副反应主导</span>包覆后 100 圈增幅应 ≤ 1.5×</div>
+      <div class="foot"><span class="chip warn"><span class="dot l"></span>评审中</span><span class="chip">证据 3 条</span><span class="chip">一跳 6</span></div>
+    </article>
+
+    <article class="card" style="left:384px;top:232px;width:296px;height:304px">
+      <div class="kick"><span class="dot e"></span><b>实验曲线</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>实验记录</span></div>
+      <h3>循环阻抗增长曲线</h3>
+      <svg class="chart" viewBox="0 0 264 164" aria-label="100 圈内界面电阻变化曲线">
+        <g stroke="#ECECE7" stroke-width="1" stroke-dasharray="3 3">
+          <line x1="30" y1="103.4" x2="230" y2="103.4"/>
+          <line x1="30" y1="66.9" x2="230" y2="66.9"/>
+          <line x1="30" y1="30.3" x2="230" y2="30.3"/>
+        </g>
+        <line x1="30" y1="140" x2="230" y2="140" stroke="#D6D6D0"/>
+        <text x="24" y="34.3" text-anchor="end">120</text>
+        <text x="24" y="70.9" text-anchor="end">80</text>
+        <text x="24" y="107.4" text-anchor="end">40</text>
+        <text x="30" y="157" text-anchor="middle">0</text>
+        <text x="130" y="157" text-anchor="middle">50</text>
+        <text x="230" y="157" text-anchor="end">100 圈</text>
+        <polygon points="30,105.3 50,99.8 70,92.5 90,86.1 110,78.7 130,70.5 150,63.2 170,55.9 190,47.7 210,40.3 230,32.1 230,140 30,140" fill="#1D4ED8" fill-opacity=".06"/>
+        <polyline points="30,105.3 50,99.8 70,92.5 90,86.1 110,78.7 130,70.5 150,63.2 170,55.9 190,47.7 210,40.3 230,32.1" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <polyline points="30,107.1 50,105.3 70,103.4 90,102.5 110,100.7 130,98.9 150,97.9 170,96.1 190,95.2 210,93.4 230,92.5" fill="none" stroke="#15803D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="230" cy="32.1" r="3.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+        <circle cx="230" cy="92.5" r="3.5" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/>
+        <text class="end" x="238" y="36.3" style="fill:#1E40AF">118</text>
+        <text class="end" x="238" y="96.7" style="fill:#166534">52</text>
+      </svg>
+      <div class="lg"><span><i style="background:#1D4ED8"></i>未包覆 38→118</span><span><i style="background:#15803D"></i>LiNbO₃ 包覆 36→52</span></div>
+      <div class="foot"><span class="note-s">R_int · Ω·cm² · 25 °C · 0.1 C · 6 只电池均值</span></div>
+    </article>
+
+    <article class="card" style="left:64px;top:432px;width:264px;height:236px">
+      <div class="kick"><span class="dot l"></span><b>文献对照</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>文献摘录</span></div>
+      <h3>三类电解质电导率对照</h3>
+      <div class="dt">
+        <span class="h">体系</span><span class="h r">σ mS/cm</span><span class="h r">R_int Ω·cm²</span>
+        <span class="s">硫化物</span><span class="r">2.5</span><span class="r">38</span>
+        <span class="s">氧化物</span><span class="r">0.6</span><span class="r">420</span>
+        <span class="s last">卤化物</span><span class="r last">1.1</span><span class="r last">86</span>
+      </div>
+      <div class="foot"><span class="note-s">摘自 3 篇综述 · 25 °C 文献中位值</span></div>
+    </article>
+
+    <article class="card" style="left:768px;top:132px;width:288px;height:264px">
+      <div class="kick"><span class="dot m"></span><b>改性方案</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>材料机理</span></div>
+      <h3>缓冲层改性方案</h3>
+      <div class="opt"><div><b>LiNbO₃ 包覆</b><small>湿化学 · 5 nm · 正极侧</small></div><span class="chip ok">推荐</span></div>
+      <div class="opt"><div><b>Li₃PO₄ 原子层沉积</b><small>3 nm · 均匀但成本高</small></div><span class="chip">备选</span></div>
+      <div class="opt"><div><b>Li₃InCl₆ 卤化物夹层</b><small>20 μm · 隔离高压正极</small></div><span class="chip">备选</span></div>
+      <div class="foot"><span class="goal"><svg class="i sm"><use href="#i-target"/></svg>目标：100 圈 R_int 增幅 ≤ 1.5×</span></div>
+    </article>
+
+    <article class="card" style="left:768px;top:452px;width:288px;height:228px">
+      <div class="kick"><span class="dot e"></span><b>待验证</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>实验记录</span></div>
+      <h3>包覆对照实验计划</h3>
+      <ul class="todo">
+        <li class="done"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>5 nm 与 10 nm 包覆的初始阻抗对比</li>
+        <li><span class="box"></span>4.3 V 截止下 200 圈 EIS 复测</li>
+        <li><span class="box"></span>截面 XPS 确认副产物层厚度</li>
+      </ul>
+      <div class="foot"><div class="prog" style="width:100%"><span>1 / 3 已完成</span><span class="track"><i></i></span><span>预计 12-12</span></div></div>
+    </article>
+
+    <article class="card" style="left:1112px;top:268px;width:248px;height:312px">
+      <div class="kick"><span class="dot e"></span><b>阶段结论</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>实验记录</span></div>
+      <h3>EIS 等效电路拟合</h3>
+      <div class="big"><strong>3.1×</strong><span>100 圈 R_int 增幅</span></div>
+      <div class="from">38 → 118 Ω·cm²</div>
+      <div class="split"><i></i><i></i></div>
+      <div class="share">
+        <span><span class="dot m"></span>副反应层 R_SEI<b>72%</b></span>
+        <span><span class="dot l"></span>接触损失 R_ct<b>28%</b></span>
+      </div>
+      <p>优先推进 LiNbO₃ 包覆；接触损失用冷压与堆压补偿。</p>
+      <div class="foot"><span class="chip warn"><span class="dot l"></span>评审中</span><span class="note-s">更新 12-05</span></div>
+    </article>
+
+    <div class="float bhead">
+      <svg class="i"><use href="#i-board"/></svg>
+      <h1>界面阻抗衰减推演画布</h1>
+      <span class="meta">关联 6 篇笔记 · 更新 2026-12-05</span>
+    </div>
+    <div class="float legend">
+      <span><span class="dot m"></span>材料机理</span>
+      <span><span class="dot e"></span>实验记录</span>
+      <span><span class="dot l"></span>文献摘录</span>
+    </div>
+
+    <div class="float zoom">
+      <button class="ib" aria-label="缩小"><svg class="i"><use href="#i-minus"/></svg></button>
+      <span class="pct">100%</span>
+      <button class="ib" aria-label="放大"><svg class="i"><use href="#i-plus"/></svg></button>
+      <button class="ib" aria-label="适应窗口"><svg class="i"><use href="#i-fit"/></svg></button>
+      <span class="vr"></span>
+      <span class="meta">6 张卡片 · 7 条连线</span>
+    </div>
+    <div class="float map" aria-label="小地图">
+      <svg viewBox="0 0 1384 852">
+        <rect width="1384" height="852" fill="#FAFAF8"/>
+        <g fill="none" stroke="#C4C4BD" stroke-width="7" stroke-dasharray="22 18">
+          <rect x="32" y="84" width="680" height="616" rx="16"/>
+          <rect x="744" y="84" width="336" height="616" rx="16"/>
+        </g>
+        <g fill="#E8E8E3" stroke="#D6D6D0" stroke-width="6">
+          <rect x="384" y="232" width="296" height="304" rx="12"/>
+          <rect x="64" y="432" width="264" height="236" rx="12"/>
+          <rect x="768" y="132" width="288" height="264" rx="12"/>
+          <rect x="768" y="452" width="288" height="228" rx="12"/>
+          <rect x="1112" y="268" width="248" height="312" rx="12"/>
+        </g>
+        <rect x="64" y="132" width="264" height="240" rx="12" fill="#DCE5FB" stroke="#1D4ED8" stroke-width="8"/>
+        <rect x="10" y="10" width="1364" height="832" rx="24" fill="none" stroke="#1D4ED8" stroke-opacity=".55" stroke-width="9"/>
+      </svg>
+    </div>
+  </main>
+</div>
+</body>
+</html>

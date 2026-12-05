@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>备赛计划 · 步频</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .goal { background: var(--ink); color: var(--on-ink); }
+  .goal .eyebrow-d { font-size: var(--fs-xs); color: var(--on-ink-muted); font-weight: 500; white-space: nowrap; }
+  .goal .tag-dark { background: var(--ink-raise); color: var(--orange); }
+  .goal-title { margin-top: var(--sp-3); font-size: var(--fs-lg); font-weight: 600; line-height: 1.35; white-space: nowrap; }
+  .goal-main { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); margin-top: var(--sp-4); }
+  .count { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+  .count b { font-size: var(--fs-hero); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+  .count span { font-size: var(--fs-sm); color: var(--on-ink-muted); }
+  .goal-race { text-align: right; font-size: var(--fs-xs); color: var(--on-ink-muted); line-height: 1.6; white-space: nowrap; }
+  .goal-race b { display: block; color: var(--on-ink); font-size: var(--fs-sm); font-weight: 600; }
+  .wks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: var(--sp-5); }
+  .wks i { position: relative; height: 8px; border-radius: 2px; background: #3A3F47; overflow: hidden; }
+  .wks .done { background: var(--orange); }
+  .wks .now::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 74.9%; background: var(--orange); }
+  .phases { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+  .phases span { font-size: var(--fs-xs); color: var(--on-ink-muted); white-space: nowrap; }
+  .phases .p1 { grid-column: 1 / span 4; }
+  .phases .p2 { grid-column: 5 / span 4; color: var(--orange); font-weight: 600; }
+  .phases .p3 { grid-column: 9 / span 2; }
+  .phases .p4 { grid-column: 11 / span 2; }
+  .goal-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid #2C3038; }
+  .goal-stats div + div { padding-left: var(--sp-3); border-left: 1px solid #2C3038; }
+  .goal-stats span { display: block; font-size: var(--fs-xs); color: var(--on-ink-muted); white-space: nowrap; }
+  .goal-stats b { display: block; margin-top: 2px; font-size: var(--fs-md); font-weight: 600; white-space: nowrap; }
+  .goal-stats small { font-size: var(--fs-xs); color: var(--on-ink-muted); font-weight: 500; }
+
+  .vol svg { width: 318px; height: 162px; margin-top: var(--sp-3); }
+  .vol-key { display: flex; flex-wrap: wrap; gap: 6px var(--sp-4); margin-top: var(--sp-3); }
+  .vol-key span { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .vol-key i { width: 10px; height: 10px; border-radius: 3px; }
+
+  .days { margin-top: var(--sp-2); }
+  .day { display: grid; grid-template-columns: 38px 28px 1fr auto; align-items: center; gap: 10px; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .day:last-child { border-bottom: 0; }
+  .day .dw { font-size: var(--fs-sm); font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  .day .dw small { display: block; font-size: var(--fs-xs); color: var(--muted); font-weight: 500; }
+  .st { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
+  .st svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .st-done { background: var(--teal); color: var(--on-ink); }
+  .st-rest { background: var(--stone-2); color: var(--muted); }
+  .st-now { box-shadow: inset 0 0 0 2px var(--orange); }
+  .st-now i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
+  .day .tt { min-width: 0; }
+  .day .tt b { display: block; font-size: var(--fs-md); font-weight: 600; line-height: 1.35; white-space: nowrap; }
+  .day .tt span { display: block; font-size: var(--fs-xs); color: var(--muted); line-height: 1.4; white-space: nowrap; }
+  .day .km { display: flex; align-items: center; gap: 2px; font-size: var(--fs-md); font-weight: 600; white-space: nowrap; }
+  .day .km small { font-size: var(--fs-xs); color: var(--muted); font-weight: 500; margin-left: 2px; }
+  .day .km .ico { width: 14px; height: 14px; margin-right: -4px; color: var(--muted); }
+  .day-link { margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 14px; background: var(--bg); border-bottom-color: transparent; }
+  .day-link .tt span { color: var(--orange-text); font-weight: 600; }
+  .day-now .dw, .day-now .tt b { color: var(--orange-text); }
+  .wk-sum { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+  .wk-sum div + div { padding-left: var(--sp-4); border-left: 1px solid var(--line); }
+  .wk-sum span { display: block; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .wk-sum b { display: block; font-size: var(--fs-lg); font-weight: 700; white-space: nowrap; }
+  .wk-sum b small { font-size: var(--fs-xs); color: var(--muted); font-weight: 500; margin-left: 2px; }
+  .wk-sum .hl b { color: var(--orange-text); }
+
+  .shoe { display: grid; grid-template-columns: 48px 1fr; gap: var(--sp-3); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+  .shoe:last-child { border-bottom: 0; padding-bottom: 0; }
+  .shoe-ic { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bg); }
+  .shoe-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); }
+  .shoe-top b { font-size: var(--fs-md); font-weight: 600; white-space: nowrap; }
+  .shoe-top span { font-size: var(--fs-sm); white-space: nowrap; }
+  .shoe-top span small { font-size: var(--fs-xs); color: var(--muted); }
+  .shoe-sub { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .life { position: relative; height: 8px; margin-top: 10px; border-radius: 4px; background: var(--stone-2); }
+  .life i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+  .life s { position: absolute; top: -3px; bottom: -3px; left: 80%; width: 1.5px; background: var(--muted); }
+  .shoe-foot { display: flex; justify-content: space-between; margin-top: 6px; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .shoe-foot b { color: var(--ink); font-weight: 600; }
+  .warn { color: var(--orange-text); font-weight: 600; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><path d="M3 12.5h4l2.2-5.5 4.2 10.5 2.3-5H21"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4M8 14.5h3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.3 6.6 11.2 12.5 4.8"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 16 16"><path d="M4.5 8h7"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">08:16</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<main class="page">
+  <header class="head">
+    <div>
+      <p class="eyebrow">全程马拉松 · 目标 3:05:00</p>
+      <h1>备赛计划</h1>
+    </div>
+    <span class="chip"><i></i>12 周周期</span>
+  </header>
+
+  <section class="card goal">
+    <div class="card-head">
+      <span class="eyebrow-d">冬马破 3:05 备赛</span>
+      <span class="tag tag-dark num">本周 74.9%</span>
+    </div>
+    <h2 class="goal-title">第 8 / 12 周 · 强化期</h2>
+    <div class="goal-main">
+      <p class="count num"><b>28</b><span>天后比赛</span></p>
+      <p class="goal-race"><b class="num">01-03 周日</b>第 12 周 · 全程 42.195 km</p>
+    </div>
+    <div class="wks" aria-hidden="true">
+      <i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="phases"><span class="p1">基础期 1–4</span><span class="p2">强化期 5–8</span><span class="p3">专项期</span><span class="p4">减量期</span></div>
+    <div class="goal-stats">
+      <div><span>周期累计</span><b class="num">438.4<small> / 652 km</small></b></div>
+      <div><span>目标配速</span><b class="num">4'23"<small> /km</small></b></div>
+      <div><span>本周</span><b class="num">52.4<small> / 70 km</small></b></div>
+    </div>
+  </section>
+
+  <section class="card vol">
+    <div class="card-head">
+      <h2 class="card-title">12 周周跑量</h2>
+      <span class="meta-xs num">第 8 周峰值 70.0 km</span>
+    </div>
+    <svg viewBox="0 0 318 162" fill="none" aria-hidden="true">
+      <path d="M0 136H318" stroke="#C9CED6" stroke-width="1"/>
+      <path d="M0 40H318M0 88H318" stroke="#E3E5EA" stroke-width="1" stroke-dasharray="3 4"/>
+      <rect x="5.25" y="70.17" width="16" height="65.83" rx="3" fill="#3A3F47"/>
+      <rect x="31.75" y="64.69" width="16" height="71.31" rx="3" fill="#3A3F47"/>
+      <rect x="58.25" y="59.20" width="16" height="76.80" rx="3" fill="#3A3F47"/>
+      <rect x="84.75" y="75.66" width="16" height="60.34" rx="3" fill="#3A3F47"/>
+      <rect x="111.25" y="56.46" width="16" height="79.54" rx="3" fill="#3A3F47"/>
+      <rect x="137.75" y="50.97" width="16" height="85.03" rx="3" fill="#3A3F47"/>
+      <rect x="164.25" y="45.49" width="16" height="90.51" rx="3" fill="#3A3F47"/>
+      <rect x="191.50" y="40.75" width="14.5" height="95.25" rx="3" fill="#FFF1E8" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <rect x="190.75" y="64.14" width="16" height="71.86" rx="3" fill="#EA580C"/>
+      <rect x="217.25" y="48.23" width="16" height="87.77" rx="3" fill="#D5D9E0"/>
+      <rect x="243.75" y="56.46" width="16" height="79.54" rx="3" fill="#D5D9E0"/>
+      <rect x="270.25" y="72.91" width="16" height="63.09" rx="3" fill="#9FD3CB"/>
+      <rect x="296.75" y="97.60" width="16" height="38.40" rx="3" fill="#9FD3CB"/>
+      <path d="M0.00 70.17 H26.50 V64.69 H53.00 V59.20 H79.50 V75.66 H106.00 V56.46 H132.50 V50.97 H159.00 V45.49 H185.50 V40.00 H212.00 V48.23 H238.50 V56.46 H265.00 V72.91 H291.50 V97.60 H318.00" stroke="#111317" stroke-opacity=".28" stroke-width="1"/>
+      <path d="M268 30V25H315V30" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g font-family="-apple-system, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#5B6170">
+        <text x="13.25" y="64.17">48</text>
+        <text x="39.75" y="58.69">52</text>
+        <text x="66.25" y="53.20">56</text>
+        <text x="92.75" y="69.66">44</text>
+        <text x="119.25" y="50.46">58</text>
+        <text x="145.75" y="44.97">62</text>
+        <text x="172.25" y="39.49">66</text>
+        <text x="198.75" y="34" fill="#C2410C" font-weight="700">70</text>
+        <text x="198.75" y="18" fill="#C2410C" font-weight="600">目标峰</text>
+        <text x="225.25" y="42.23">64</text>
+        <text x="251.75" y="50.46">58</text>
+        <text x="278.25" y="66.91">46</text>
+        <text x="304.75" y="91.60">28</text>
+        <text x="291.5" y="18" fill="#0F766E" font-weight="600">减量</text>
+        <text x="13.25" y="156">1</text>
+        <text x="39.75" y="156">2</text>
+        <text x="66.25" y="156">3</text>
+        <text x="92.75" y="156">4</text>
+        <text x="119.25" y="156">5</text>
+        <text x="145.75" y="156">6</text>
+        <text x="172.25" y="156">7</text>
+        <text x="198.75" y="156" fill="#111317" font-weight="700">8</text>
+        <text x="225.25" y="156">9</text>
+        <text x="251.75" y="156">10</text>
+        <text x="278.25" y="156">11</text>
+        <text x="304.75" y="156">12</text>
+      </g>
+    </svg>
+    <div class="vol-key">
+      <span><i style="background:#3A3F47"></i>已完成</span>
+      <span><i style="background:#EA580C"></i>本周 52.4 km</span>
+      <span><i style="background:#9FD3CB"></i>减量周</span>
+      <span>第 12 周不含比赛</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">本周训练 · 第 8 周</h2>
+      <span class="meta-xs num">11-30 — 12-06</span>
+    </div>
+    <ol class="days">
+      <li class="day"><span class="dw">周一<small class="num">11-30</small></span><span class="st st-rest"><svg><use href="#i-dash"/></svg></span><span class="tt"><b>休息日</b><span>已完成 · 拉伸放松 20 min</span></span><span class="km num">0<small>km</small></span></li>
+      <li class="day"><span class="dw">周二<small class="num">12-01</small></span><span class="st st-done"><svg><use href="#i-check"/></svg></span><span class="tt"><b>有氧跑</b><span class="num">已完成 · 5'05"/km</span></span><span class="km num">10.0<small>km</small></span></li>
+      <li class="day"><span class="dw">周三<small class="num">12-02</small></span><span class="st st-done"><svg><use href="#i-check"/></svg></span><span class="tt"><b>乳酸阈间歇 6 × 1 km</b><span class="num">已完成 · 间歇 4'02"/km</span></span><span class="km num">12.4<small>km</small></span></li>
+      <li class="day"><span class="dw">周四<small class="num">12-03</small></span><span class="st st-done"><svg><use href="#i-check"/></svg></span><span class="tt"><b>恢复跑</b><span class="num">已完成 · 5'30"/km</span></span><span class="km num">6.0<small>km</small></span></li>
+      <li class="day"><span class="dw">周五<small class="num">12-04</small></span><span class="st st-done"><svg><use href="#i-check"/></svg></span><span class="tt"><b>轻松跑</b><span class="num">已完成 · 5'12"/km</span></span><span class="km num">8.0<small>km</small></span></li>
+      <li><a class="day day-link" href="02-run.html"><span class="dw">周六<small class="num">12-05</small></span><span class="st st-done"><svg><use href="#i-check"/></svg></span><span class="tt"><b>滨江节奏跑</b><span class="num">已完成 · 16.0 km · 4'19"/km</span></span><span class="km num">16.0<small>km</small><svg class="ico"><use href="#i-chev"/></svg></span></a></li>
+      <li class="day day-now"><span class="dw">周日<small class="num">12-06</small></span><span class="st st-now"><i></i></span><span class="tt"><b>长距离有氧跑</b><span class="num">今日待完成 · 目标 5'00"/km</span></span><span class="km num">17.6<small>km</small></span></li>
+    </ol>
+    <div class="wk-sum">
+      <div class="hl"><span>已完成 6 天</span><b class="num">52.4<small>km</small></b></div>
+      <div><span>全周 7 天</span><b class="num">70.0<small>km</small></b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">跑鞋寿命</h2>
+      <span class="meta-xs">竖线为 80% 换鞋提醒</span>
+    </div>
+    <div class="shoe">
+      <span class="shoe-ic" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M3 21.5c0-2 1-3.5 2.6-4.2l5.4-2.3 2.6-4.5c.4-.7 1.3-.9 1.9-.4l1.6 1.2c1.7 1.3 3.8 2 6 2 2.3 0 4.4 1.7 4.9 4l.5 2.7c.2 1-.6 1.9-1.6 1.9H5.2C4 22.9 3 22.3 3 21.5z" fill="#EA580C"/><path d="M3.4 24.6h25.4" stroke="#111317" stroke-width="2" stroke-linecap="round"/><path d="M13.5 13.6l2 1.4M11.8 16.1l2 1.3" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <div>
+        <div class="shoe-top"><b>轻羽 Carbon-3</b><span class="num">186.0<small> / 400 km</small></span></div>
+        <p class="shoe-sub num">竞速 · 节奏 / 间歇 · 上次 12-05</p>
+        <div class="life" aria-hidden="true"><i style="width:46.5%;background:#EA580C"></i><s></s></div>
+        <p class="shoe-foot"><span class="num">已用 46.5%</span><span>剩余 <b class="num">214 km</b></span></p>
+      </div>
+    </div>
+    <div class="shoe">
+      <span class="shoe-ic" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M3 21c0-2 1-3.4 2.6-4.1l5-2.1 2.4-4.4c.4-.7 1.3-.9 1.9-.4l1.5 1.1c1.6 1.2 3.6 1.9 5.7 1.9 2.6 0 4.8 1.9 5.3 4.4l.4 2.4c.2 1.1-.6 2.1-1.7 2.1H5.3C4 21.9 3 21.6 3 21z" fill="#3A3F47"/><path d="M3.2 22.4c0 1.4 1 2.4 2.4 2.4h21.6c1 0 1.8-.6 2-1.5" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round"/><path d="M13.2 13.2l2 1.4M11.5 15.7l2 1.3" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <div>
+        <div class="shoe-top"><b>稳步 Tempo-5</b><span class="num">620.0<small> / 800 km</small></span></div>
+        <p class="shoe-sub">日常 · 有氧 / 恢复 / 长距离</p>
+        <div class="life" aria-hidden="true"><i style="width:77.5%;background:#3A3F47"></i><s></s></div>
+        <p class="shoe-foot"><span class="num">已用 77.5%</span><span class="warn">剩余 <b class="num warn">180 km</b> · 约 4 周</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="01-today.html"><svg class="ico"><use href="#i-today"/></svg>今日</a>
+  <a class="tab" href="02-run.html"><svg class="ico"><use href="#i-run"/></svg>复盘</a>
+  <a class="tab on" href="03-plan.html" aria-current="page"><svg class="ico"><use href="#i-plan"/></svg>计划</a>
+</nav>
+</body>
+</html>

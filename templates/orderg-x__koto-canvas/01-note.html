@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="desktop">
+<title>文献笔记 · 构图 KotoCanvas</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="desk.css">
+<style>
+.body {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 280px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 左栏：知识库目录 */
+.side {
+  min-height: 0;
+  padding: 12px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+}
+.find {
+  height: 32px;
+  margin-bottom: 8px;
+  padding: 0 6px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--faint);
+}
+.find .kbd { margin-left: auto; }
+.nav {
+  height: 28px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--r-sm);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.nav:hover { background: var(--side-2); color: var(--ink); }
+.nav .n { margin-left: auto; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--faint); }
+.sec {
+  height: 28px;
+  margin-top: 10px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fold {
+  height: 28px;
+  padding: 0 8px 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.fold:hover { background: var(--side-2); }
+.fold > svg.i.xs { color: var(--faint); }
+.fold .f.m { color: var(--accent); }
+.fold .f.e { color: var(--green); }
+.fold .f.l { color: var(--amber); }
+.fold .n { margin-left: auto; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--faint); font-weight: 400; }
+.notes { display: grid; gap: 1px; margin-bottom: 2px; }
+.note {
+  height: 28px;
+  padding: 0 8px 0 26px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--r-sm);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.note svg.i { color: var(--faint); }
+.note:hover { background: var(--side-2); color: var(--ink); }
+.note.on {
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(20 20 19 / 0.05);
+}
+.note.on svg.i { color: var(--accent); }
+.side-foot {
+  margin-top: auto;
+  height: 32px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+.side-foot .dot { width: 6px; height: 6px; background: var(--green); }
+.side-foot .mono { margin-left: auto; color: var(--faint); }
+
+/* 中栏：笔记正文 */
+.doc {
+  min-height: 0;
+  padding: 26px 0 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg);
+}
+.page { width: 728px; }
+.eyebrow {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--faint);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+.eyebrow .dot { width: 6px; height: 6px; }
+h1 {
+  margin: 6px 0 14px;
+  color: var(--ink);
+  font-size: var(--fs-28);
+  line-height: 36px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.props {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.prop {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.prop .k {
+  width: 84px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--faint);
+}
+.prop .v { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.prop a.v {
+  height: 24px;
+  padding: 0 8px;
+  margin-left: -8px;
+  border-radius: var(--r-sm);
+  color: var(--accent);
+  font-weight: 500;
+}
+.prop a.v:hover { background: var(--accent-tint); }
+.prop .v .mono { font-size: var(--fs-13); }
+
+h2 {
+  margin: 18px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: var(--fs-16);
+  line-height: 24px;
+  font-weight: 600;
+}
+h2 .no { color: var(--faint); font-family: var(--font-mono); font-size: var(--fs-12); font-weight: 500; }
+.prose p {
+  color: var(--text);
+  font-size: var(--fs-14);
+  line-height: 24px;
+}
+.prose p + p { margin-top: 8px; }
+.callout {
+  padding: 10px 16px 10px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--r) var(--r) 0;
+  background: var(--accent-tint);
+}
+.prose .callout p { color: var(--ink); }
+.callout b { color: var(--accent-ink); font-weight: 600; margin-right: 6px; }
+
+.tbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  font-size: var(--fs-13);
+}
+.tbl th {
+  height: 32px;
+  padding: 0 12px;
+  background: var(--sunk);
+  border-bottom: 1px solid var(--line);
+  color: var(--faint);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+.tbl td {
+  height: 38px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  white-space: nowrap;
+}
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl tr.cur td { background: #F7F9FE; }
+.tbl .sys { color: var(--ink); font-weight: 600; }
+.tbl .num { font-family: var(--font-mono); color: var(--ink); }
+.tbl .u { color: var(--faint); font-size: var(--fs-12); margin-left: 3px; }
+.bar {
+  width: 56px;
+  height: 4px;
+  margin-left: 10px;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: var(--track);
+  overflow: hidden;
+}
+.bar i { display: block; height: 100%; border-radius: 2px; background: var(--accent); }
+.tbl-cap {
+  margin-top: 6px;
+  color: var(--faint);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+/* 右栏：大纲、反向链接、局部图谱 */
+.aside {
+  min-height: 0;
+  padding: 16px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+}
+.ahead {
+  height: 24px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ahead .cap { display: inline-flex; align-items: center; gap: 6px; }
+.ahead .n { margin-left: auto; color: var(--faint); font-family: var(--font-mono); font-size: var(--fs-12); }
+.ol { display: grid; gap: 1px; }
+.ol a {
+  height: 28px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--r-sm);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ol a .mono { color: var(--faint); }
+.ol a:hover { background: var(--side); color: var(--ink); }
+.ol a.on { background: var(--side); color: var(--ink); font-weight: 500; box-shadow: inset 2px 0 0 var(--accent); }
+.bls { display: grid; gap: 8px; }
+.bl {
+  display: block;
+  padding: 9px 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg);
+}
+.bl:hover { border-color: var(--line-2); background: var(--sunk); }
+.bl-h {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.bl-h .dot { width: 6px; height: 6px; }
+.bl-h .fd { margin-left: auto; color: var(--faint); font-size: var(--fs-12); font-weight: 400; }
+.bl p { margin-top: 3px; color: var(--muted); font-size: var(--fs-13); line-height: 20px; }
+.mini {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--sunk);
+}
+.mini svg { display: block; width: 100%; height: 132px; }
+.mini-foot {
+  height: 34px;
+  padding: 0 4px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+.mini-foot span { display: inline-flex; align-items: center; gap: 5px; }
+.mini-foot .dot { width: 6px; height: 6px; }
+.mini-foot a {
+  height: 28px;
+  margin-left: auto;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--r-sm);
+  color: var(--accent);
+  font-weight: 500;
+}
+.mini-foot a:hover { background: var(--accent-tint); }
+.wb {
+  height: 56px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg);
+}
+.wb:hover { border-color: var(--line-2); background: var(--sunk); }
+.wb .ico { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--accent-tint); color: var(--accent); }
+.wb div { display: grid; line-height: 18px; white-space: nowrap; }
+.wb b { color: var(--ink); font-weight: 500; }
+.wb small { color: var(--faint); font-size: var(--fs-12); }
+.wb > svg.i { margin-left: auto; color: var(--faint); }
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="6.5" height="6.5" rx="1.6"/><rect x="7" y="7" width="6.5" height="6.5" rx="1.6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 16 16"><path d="M8 2.5v7.5M5.2 5.2L8 2.5l2.8 2.7M3.5 9v3.5a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V9"/></symbol>
+  <symbol id="i-more" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M10 3v10"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M2 5a1.5 1.5 0 0 1 1.5-1.5h2.6L7.5 5h5A1.5 1.5 0 0 1 14 6.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4.5 2h5L12.5 5v8a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M6 8h4.5M6 10.5h3"/></symbol>
+  <symbol id="i-board" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="2"/><rect x="4.3" y="4.8" width="3.2" height="2.6" rx=".6"/><rect x="8.5" y="8.6" width="3.2" height="2.6" rx=".6"/><path d="M7.5 6.1h2.6v2.5"/></symbol>
+  <symbol id="i-graph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><circle cx="3.2" cy="3.8" r="1.3"/><circle cx="12.8" cy="4.3" r="1.3"/><circle cx="3.8" cy="12.6" r="1.3"/><circle cx="12.4" cy="12.4" r="1.3"/><path d="M6.5 6.7L4.2 4.7M9.7 7l2.1-1.8M6.6 9.4l-2 2.2M9.5 9.5l2 1.9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 2.5l1.7 3.4 3.8.6-2.8 2.6.7 3.8L8 11.1l-3.4 1.8.7-3.8-2.8-2.6 3.8-.6z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.1 1.3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 16 16"><path d="M10.4 3.1l2.5 2.5-7 7H3.4v-2.5z"/><path d="M9 4.5l2.5 2.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><path d="M7 9a2.4 2.4 0 0 0 3.4 0l2-2A2.4 2.4 0 0 0 9 3.6l-.7.7"/><path d="M9 7a2.4 2.4 0 0 0-3.4 0l-2 2A2.4 2.4 0 0 0 7 12.4l.7-.7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.6"/><path d="M2.5 6.8h11M5.5 2v3M10.5 2v3"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 16 16"><path d="M6 2.5l-1 11M11 2.5l-1 11M2.8 6h10.4M2.3 10h10.4"/></symbol>
+  <symbol id="i-status" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3.5 8h9"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 16 16"><path d="M2.5 6V3.5a1 1 0 0 1 1-1H6M10 2.5h2.5a1 1 0 0 1 1 1V6M13.5 10v2.5a1 1 0 0 1-1 1H10M6 13.5H3.5a1 1 0 0 1-1-1V10"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 16 16"><path d="M3.5 2.5l9 4.7-3.9 1.3-1.4 3.9z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M4.6 6.5h5M4.6 9.5h6.8"/></symbol>
+  <symbol id="i-connect" viewBox="0 0 16 16"><circle cx="3.6" cy="12.4" r="1.6"/><circle cx="12.4" cy="3.6" r="1.6"/><path d="M5 11.2c3.3-.2 2.6-6.2 6-6.4"/></symbol>
+  <symbol id="i-group" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5" stroke-dasharray="2.4 2.1"/><rect x="5.2" y="5.2" width="5.6" height="5.6" rx="1.1"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3M5.3 7h3.4M7 5.3v3.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.8 8.4l2.8 2.8 5.6-6.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 16 16"><path d="M3 4.5h10M5 8h6M7 11.5h2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2.4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M6 3.5L3 6.5l3 3"/><path d="M3 6.5h6.5a3 3 0 0 1 0 6H8"/></symbol>
+  <symbol id="i-outline" viewBox="0 0 16 16"><path d="M3 4h10M5.5 8H13M5.5 12H13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 16 16"><path d="M5.5 8.5V4a1 1 0 0 1 2 0v3.5M7.5 7V3a1 1 0 0 1 2 0v4M9.5 7V4a1 1 0 0 1 2 0v5c0 2.8-1.8 4.5-4.2 4.5-1.6 0-2.7-.8-3.6-2.2L2.4 9.2a1 1 0 0 1 1.6-1.1l1.5 1.4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 16 16"><path d="M2.5 3.5h11l-4.2 5v4l-2.6 1.2V8.5z"/></symbol>
+</svg>
+<header class="top">
+  <nav class="crumb" aria-label="当前路径">
+    <span class="ws"><svg class="i"><use href="#i-mark"/></svg></span>
+    <a href="01-note.html">固态电池电解质研究</a>
+    <svg class="i xs sep"><use href="#i-chev"/></svg>
+    <a href="01-note.html">材料机理</a>
+    <svg class="i xs sep"><use href="#i-chev"/></svg>
+    <span class="cur">固态电解质界面阻抗衰减机制</span>
+  </nav>
+  <nav class="views" aria-label="视图">
+    <a class="on" href="01-note.html"><span class="no">01</span>文献笔记</a>
+    <a href="02-canvas.html"><span class="no">02</span>推演白板</a>
+    <a href="03-graph.html"><span class="no">03</span>知识图谱</a>
+  </nav>
+  <div class="acts">
+    <span class="saved"><span class="dot"></span>本地已保存</span>
+    <button class="ib" aria-label="搜索"><svg class="i"><use href="#i-search"/></svg></button>
+    <button class="ib" aria-label="分享"><svg class="i"><use href="#i-share"/></svg></button>
+    <button class="ib" aria-label="右栏"><svg class="i"><use href="#i-panel"/></svg></button>
+    <button class="ib" aria-label="更多"><svg class="i"><use href="#i-more"/></svg></button>
+  </div>
+</header>
+
+<div class="body">
+  <aside class="side">
+    <div class="find"><svg class="i sm"><use href="#i-search"/></svg>搜索笔记与白板<span class="kbd">⌘K</span></div>
+    <a class="nav" href="01-note.html"><svg class="i sm"><use href="#i-pen"/></svg>今日速记</a>
+    <a class="nav" href="01-note.html"><svg class="i sm"><use href="#i-star"/></svg>收藏<span class="n">3</span></a>
+    <a class="nav" href="01-note.html"><svg class="i sm"><use href="#i-clock"/></svg>最近编辑</a>
+
+    <div class="sec"><span class="cap">知识库</span><span class="cap">12 篇</span></div>
+    <a class="fold" href="01-note.html"><svg class="i xs"><use href="#i-down"/></svg><svg class="i sm f m"><use href="#i-folder"/></svg>材料机理<span class="n">5</span></a>
+    <div class="notes">
+      <a class="note on" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>固态电解质界面阻抗衰减机制</a>
+      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>空间电荷层效应</a>
+      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>界面副反应与分解产物</a>
+      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>锂枝晶与临界电流密度</a>
+      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>缓冲层改性方案</a>
+    </div>
+    <a class="fold" href="01-note.html"><svg class="i xs"><use href="#i-down"/></svg><svg class="i sm f e"><use href="#i-folder"/></svg>实验记录<span class="n">4</span></a>
+    <div class="notes">
+      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>EIS 等效电路拟合</a>
+      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>循环阻抗增长曲线</a>
+      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>冷压致密度对照</a>
+      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>包覆对照实验计划</a>
+    </div>
+    <a class="fold" href="01-note.html"><svg class="i xs"><use href="#i-down"/></svg><svg class="i sm f l"><use href="#i-folder"/></svg>文献摘录<span class="n">3</span></a>
+    <div class="notes">
+      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>三类电解质电导率对照</a>
+      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>卤化物高压稳定性摘录</a>
+      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>LLZO 界面润湿摘录</a>
+    </div>
+
+    <div class="sec"><span class="cap">白板</span><span class="cap">1 张</span></div>
+    <a class="nav" href="02-canvas.html"><svg class="i sm"><use href="#i-board"/></svg>界面阻抗衰减推演画布</a>
+
+    <div class="side-foot"><span class="dot"></span>本地库 · 离线可用<span class="mono">12 / 12</span></div>
+  </aside>
+
+  <main class="doc">
+    <article class="page">
+      <div class="eyebrow"><span class="dot m"></span>材料机理 · 创建于 2026-11-18 · 摘要视图 · 约 520 字</div>
+      <h1>固态电解质界面阻抗衰减机制</h1>
+      <div class="props">
+        <div class="prop"><span class="k"><svg class="i sm"><use href="#i-status"/></svg>状态</span><span class="v"><span class="chip warn"><span class="dot l"></span>评审中</span></span></div>
+        <div class="prop"><span class="k"><svg class="i sm"><use href="#i-graph"/></svg>关联图谱</span><a class="v" href="03-graph.html">6 节点<svg class="i xs"><use href="#i-chev"/></svg></a></div>
+        <div class="prop"><span class="k"><svg class="i sm"><use href="#i-cal"/></svg>更新</span><span class="v"><span class="mono">2026-12-05</span></span></div>
+        <div class="prop"><span class="k"><svg class="i sm"><use href="#i-hash"/></svg>标签</span><span class="v"><span class="chip">硫化物</span><span class="chip">EIS</span><span class="chip">缓冲层</span></span></div>
+      </div>
+
+      <div class="prose">
+        <h2 id="s1"><span class="no">01</span>观察</h2>
+        <p>第 12 批 Li₆PS₅Cl / NCM811 全固态电池在 25 °C、0.1 C 下循环，100 圈后界面阻抗由 38 升至 118 Ω·cm²（3.1×），而电解质本体电导率几乎不变。原始曲线见 <a class="wl" href="01-note.html">[[循环阻抗增长曲线]]</a>，分解方法见 <a class="wl" href="01-note.html">[[EIS 等效电路拟合]]</a>。</p>
+
+        <h2 id="s2"><span class="no">02</span>核心假设</h2>
+        <div class="callout"><p><b>重点</b>衰减主要由正极侧副反应层持续增厚驱动（约 72%），点接触失效为次要因素（约 28%）。机理依据见 <a class="wl" href="01-note.html">[[界面副反应与分解产物]]</a> 与 <a class="wl" href="01-note.html">[[空间电荷层效应]]</a>。</p></div>
+
+        <h2 id="s3"><span class="no">03</span>三类体系对比</h2>
+        <table class="tbl">
+          <thead><tr><th style="width:84px">体系</th><th style="width:128px">代表材料</th><th style="width:170px">室温电导率</th><th style="width:118px">初始 R_int</th><th>主要衰减诱因</th></tr></thead>
+          <tbody>
+            <tr class="cur"><td class="sys">硫化物</td><td>Li₆PS₅Cl</td><td><span class="num">2.5</span><span class="u">mS/cm</span><span class="bar"><i style="width:100%"></i></span></td><td><span class="num">38</span><span class="u">Ω·cm²</span></td><td>高压正极侧氧化分解</td></tr>
+            <tr><td class="sys">氧化物</td><td>LLZO（Ta 掺杂）</td><td><span class="num">0.6</span><span class="u">mS/cm</span><span class="bar"><i style="width:24%"></i></span></td><td><span class="num">420</span><span class="u">Ω·cm²</span></td><td>刚性点接触、表面 Li₂CO₃ 层</td></tr>
+            <tr><td class="sys">卤化物</td><td>Li₃InCl₆</td><td><span class="num">1.1</span><span class="u">mS/cm</span><span class="bar"><i style="width:44%"></i></span></td><td><span class="num">86</span><span class="u">Ω·cm²</span></td><td>负极侧还原、对锂不稳定</td></tr>
+          </tbody>
+        </table>
+        <p class="tbl-cap">数据整理自 <a class="wl" href="01-note.html">[[三类电解质电导率对照]]</a>，均为 25 °C 文献中位值；蓝底为本课题体系。</p>
+        <p style="margin-top:8px">硫化物体系初始界面阻抗最低，但衰减最快；氧化物的问题在初始接触而非循环增长，卤化物则受限于负极侧稳定性。</p>
+
+        <h2 id="s4"><span class="no">04</span>推演与下一步</h2>
+        <p>已在 <a class="wl" href="02-canvas.html">[[界面阻抗衰减推演画布]]</a> 上把失效路径与改性方案并排推演：优先尝试 5 nm LiNbO₃ 包覆，目标是 100 圈增幅压到 1.5× 以内，方案与对照实验见 <a class="wl" href="01-note.html">[[缓冲层改性方案]]</a>。</p>
+      </div>
+    </article>
+  </main>
+
+  <aside class="aside">
+    <section>
+      <div class="ahead"><span class="cap"><svg class="i sm"><use href="#i-outline"/></svg>大纲</span><span class="n">4</span></div>
+      <nav class="ol">
+        <a href="#s1"><span class="mono">01</span>观察</a>
+        <a class="on" href="#s2"><span class="mono">02</span>核心假设</a>
+        <a href="#s3"><span class="mono">03</span>三类体系对比</a>
+        <a href="#s4"><span class="mono">04</span>推演与下一步</a>
+      </nav>
+    </section>
+
+    <section>
+      <div class="ahead"><span class="cap"><svg class="i sm"><use href="#i-back"/></svg>反向链接</span><span class="n">3 处</span></div>
+      <div class="bls">
+        <a class="bl" href="01-note.html">
+          <div class="bl-h"><span class="dot m"></span>缓冲层改性方案<span class="fd">材料机理</span></div>
+          <p>选材依据见 <mark>[[固态电解质界面阻抗衰减机制]]</mark> 中的副反应分析。</p>
+        </a>
+        <a class="bl" href="01-note.html">
+          <div class="bl-h"><span class="dot e"></span>EIS 等效电路拟合<span class="fd">实验记录</span></div>
+          <p>拟合结果用于验证 <mark>[[固态电解质界面阻抗衰减机制]]</mark> 的核心假设。</p>
+        </a>
+        <a class="bl" href="01-note.html">
+          <div class="bl-h"><span class="dot e"></span>循环阻抗增长曲线<span class="fd">实验记录</span></div>
+          <p>曲线趋势与 <mark>[[固态电解质界面阻抗衰减机制]]</mark> 的预测一致。</p>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="ahead"><span class="cap"><svg class="i sm"><use href="#i-graph"/></svg>局部图谱</span><span class="n">一跳 6</span></div>
+      <div class="mini">
+        <svg viewBox="0 0 246 132" aria-label="局部图谱：本笔记与 6 个一跳节点">
+          <g stroke="#1D4ED8" stroke-opacity=".45" stroke-width="1.4">
+            <line x1="123" y1="66" x2="58" y2="34"/>
+            <line x1="123" y1="66" x2="120" y2="18"/>
+            <line x1="123" y1="66" x2="186" y2="30"/>
+            <line x1="123" y1="66" x2="206" y2="78"/>
+            <line x1="123" y1="66" x2="160" y2="114"/>
+            <line x1="123" y1="66" x2="52" y2="102"/>
+          </g>
+          <circle cx="123" cy="66" r="17" fill="#1D4ED8" fill-opacity=".12"/>
+          <circle cx="123" cy="66" r="10" fill="#1D4ED8"/>
+          <circle cx="123" cy="66" r="3.5" fill="#FFFFFF"/>
+          <g stroke-width="2" fill="#FFFFFF">
+            <circle cx="58" cy="34" r="6" stroke="#1D4ED8"/>
+            <circle cx="120" cy="18" r="6" stroke="#1D4ED8"/>
+            <circle cx="186" cy="30" r="6" stroke="#1D4ED8"/>
+            <circle cx="206" cy="78" r="6" stroke="#15803D"/>
+            <circle cx="160" cy="114" r="6" stroke="#15803D"/>
+            <circle cx="52" cy="102" r="6" stroke="#B45309"/>
+          </g>
+        </svg>
+        <div class="mini-foot">
+          <span><span class="dot m"></span>3</span>
+          <span><span class="dot e"></span>2</span>
+          <span><span class="dot l"></span>1</span>
+          <a href="03-graph.html">打开知识图谱<svg class="i xs"><use href="#i-chev"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="ahead"><span class="cap"><svg class="i sm"><use href="#i-board"/></svg>出现在白板</span><span class="n">1</span></div>
+      <a class="wb" href="02-canvas.html"><span class="ico"><svg class="i"><use href="#i-board"/></svg></span><div><b>界面阻抗衰减推演画布</b><small>6 张卡片 · 7 条连线</small></div><svg class="i sm"><use href="#i-chev"/></svg></a>
+    </section>
+  </aside>
+</div>
+</body>
+</html>
