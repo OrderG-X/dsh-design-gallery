@@ -1,0 +1,430 @@
+/* 声鉴 R2R-900 · 解码耳放条屏 HMI · 骨架与控件 */
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 1280px;
+  height: 400px;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 500 var(--fs-1)/18px var(--font-sans);
+}
+
+button {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+}
+
+svg { display: block; }
+
+/* 整屏 1280×400：顶栏 44 + 主区 308 + 底栏 48 */
+.hmi {
+  display: grid;
+  grid-template-rows: 44px 308px 48px;
+  width: 1280px;
+  height: 400px;
+  overflow: hidden;
+}
+
+/* ── 文字（四档字号 · 两个字重） ───────────────────────── */
+.lb     { font: 500 var(--fs-1)/18px var(--font-sans); color: var(--muted); white-space: nowrap; }
+.lbx    { font: 700 var(--fs-1)/18px var(--font-sans); color: var(--text); white-space: nowrap; }
+.ok     { font: 700 var(--fs-1)/18px var(--font-sans); color: var(--green); white-space: nowrap; }
+.m      { font: 500 var(--fs-1)/18px var(--font-mono); color: var(--muted); white-space: nowrap; }
+.mbw    { font: 700 var(--fs-1)/18px var(--font-mono); color: var(--text); white-space: nowrap; }
+.mb     { font: 700 var(--fs-1)/18px var(--font-mono); color: var(--amber); white-space: nowrap; }
+.mg     { font: 700 var(--fs-1)/18px var(--font-mono); color: var(--green); white-space: nowrap; }
+.ttl    { margin: 0; font: 700 var(--fs-2)/24px var(--font-sans); color: var(--text); white-space: nowrap; }
+.v18    { font: 700 var(--fs-2)/24px var(--font-sans); color: var(--text); white-space: nowrap; }
+.num24  { font: 700 var(--fs-3)/30px var(--font-mono); color: var(--text); white-space: nowrap; }
+.num24g { font: 500 var(--fs-3)/30px var(--font-mono); color: var(--muted); white-space: nowrap; }
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--green);
+}
+
+/* ── 顶栏 ───────────────────────────────────────────────── */
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.top-l, .top-r, .brand, .lock, .fmt { display: flex; align-items: center; }
+.top-l { justify-self: start; gap: 16px; }
+.top-c { justify-self: center; }
+.top-r { justify-self: end; gap: 8px; }
+
+.brand { gap: 10px; }
+.brand-t {
+  font: 700 var(--fs-2)/24px var(--font-sans);
+  letter-spacing: 1px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.logo { width: 20px; height: 20px; flex: none; }
+.vsep { width: 1px; height: 20px; background: var(--line); }
+.lock { gap: 8px; }
+
+.fmt {
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+/* ── 底栏 ───────────────────────────────────────────────── */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.tabs { display: flex; gap: 10px; flex: none; }
+
+.tab {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 140px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg);
+  color: var(--muted);
+  text-decoration: none;
+}
+.tab-row { display: flex; align-items: center; gap: 8px; height: 24px; }
+.tab-t { font: 700 var(--fs-2)/24px var(--font-sans); white-space: nowrap; }
+.led { width: 40px; height: 3px; border-radius: 2px; background: transparent; }
+.tab.is-active { color: var(--amber); background: var(--surface-2); }
+.tab.is-active .led { background: var(--amber); }
+
+.tp { display: flex; gap: 10px; flex: none; margin: 0 auto; }
+
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg);
+  color: var(--text);
+}
+.key-go { background: var(--amber); border-color: var(--amber); color: var(--bg); }
+
+.bar-r { display: flex; align-items: center; gap: 24px; flex: none; }
+.mini { display: flex; align-items: center; gap: 10px; }
+.hint { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+
+.ic {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icf { flex: none; width: 18px; height: 18px; fill: currentColor; }
+
+/* ── 主区与面板 ─────────────────────────────────────────── */
+.stage {
+  display: flex;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 16px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.cap {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 34px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.cap-l, .cap-r { display: flex; align-items: center; gap: 8px; }
+.tick { flex: none; width: 3px; height: 14px; border-radius: 2px; background: var(--amber); }
+
+.body { flex: 1; min-height: 0; min-width: 0; }
+
+/* ── 01 双表播放 ────────────────────────────────────────── */
+.p-play { flex: none; width: 360px; }
+.p-vu   { flex: none; width: 600px; }
+.p-vol  { flex: none; width: 260px; }
+
+.play-body { display: flex; flex-direction: column; padding: 20px 19px; }
+.trk { display: flex; flex: none; gap: 12px; height: 112px; }
+.cover { flex: none; width: 112px; height: 112px; }
+.trk-info { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; }
+.state { display: flex; align-items: center; gap: 8px; }
+
+.prog-lb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 16px;
+  margin-top: 24px;
+}
+.prog-lb .lb, .prog-lb .mb { line-height: 16px; }
+
+.prog { display: flex; height: 8px; margin-top: 8px; background: var(--surface-2); border-radius: 4px; }
+.prog-fill {
+  /* 40% = 320px 轨道上的 128px：对应 LVGL 的 LV_PCT(40) */
+  display: flex;
+  justify-content: flex-end;
+  width: 40%;
+  height: 8px;
+  background: var(--amber);
+  border-radius: 4px 0 0 4px;
+}
+.prog-ph { width: 2px; height: 14px; margin-top: -3px; border-radius: 1px; background: var(--text); }
+
+.times { display: flex; align-items: baseline; margin-top: 10px; }
+.slash { margin: 0 6px; }
+.rate { display: flex; align-items: baseline; gap: 4px; margin-left: auto; }
+
+.vu { flex: none; width: 598px; height: 248px; }
+
+.vol-body { display: flex; flex-direction: column; padding: 14px 13px 12px; }
+.gauge { flex: none; width: 232px; height: 170px; }
+.vol-rows { margin-top: 12px; }
+.vol-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 20px;
+  border-top: 1px solid var(--line);
+}
+.vol-row .v18 { line-height: 20px; }
+
+/* ── 02 参量均衡 ────────────────────────────────────────── */
+.stage-eq { gap: 28px; }
+.p-eq { flex: none; width: 830px; }
+.p-flt { flex: 1; }
+.eq { width: 828px; height: 248px; }
+
+.sw {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: none;
+  width: 28px;
+  height: 16px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--amber);
+}
+.sw i { display: block; width: 12px; height: 12px; border-radius: 6px; background: var(--bg); }
+
+/* 键盘 / 外接旋钮编码器的焦点：琥珀描边（对应 LVGL 的 FOCUSED 轮廓） */
+.tab:focus-visible, .key:focus-visible, .opt:focus-visible, .port:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.flt-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 14px; }
+
+.opt {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg);
+  text-align: left;
+}
+.radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--muted);
+  border-radius: 9px;
+}
+.opt.is-on .radio { border-color: var(--amber); background: var(--amber); }
+.opt.is-on .radio i { display: block; width: 6px; height: 6px; border-radius: 3px; background: var(--bg); }
+.opt-t { font: 700 var(--fs-2)/24px var(--font-sans); color: var(--text); white-space: nowrap; }
+.opt.is-on .opt-t { color: var(--amber); }
+/* 旋钮光标：2px 琥珀焦点框（每屏只落在一个配置项上） */
+.opt.is-focus {
+  padding: 0 13px;
+  border: 2px solid var(--amber);
+  background: var(--focus-bg);
+}
+
+.opt-n { margin-left: auto; font: 500 var(--fs-1)/18px var(--font-sans); color: var(--muted); white-space: nowrap; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  margin-left: auto;
+  padding: 0 8px;
+  border: 1px solid var(--amber);
+  border-radius: 4px;
+  font: 700 var(--fs-1)/22px var(--font-sans);
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+/* ── 03 信号路由 ────────────────────────────────────────── */
+.stage-route { flex-direction: column; gap: 16px; }
+.p-chain { flex: none; width: 1248px; }
+
+.chain-body { display: flex; align-items: center; height: 150px; padding: 0 13px; }
+.mod {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 220px;
+  height: 150px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg);
+}
+.mod.is-focus {
+  padding: 12px 13px;
+  border: 2px solid var(--amber);
+  background: var(--focus-bg);
+}
+.mod-hd { display: flex; align-items: center; gap: 8px; height: 24px; }
+.mod-main { display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; margin-top: 6px; }
+.mod-sub { display: flex; gap: 8px; height: 44px; margin-top: 6px; }
+
+.strip {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.port {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 44px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  font: 500 var(--fs-1)/18px var(--font-sans);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.port.is-on {
+  flex: 1;
+  border-color: var(--amber);
+  font: 700 var(--fs-2)/24px var(--font-sans);
+  color: var(--amber);
+}
+.port-sub { flex: 1; min-width: 0; }
+.port-sub.is-wide { flex: 1.4; }
+
+.link { flex: none; width: 30px; height: 24px; margin-top: -20px; }
+
+.health { display: flex; flex: none; gap: 16px; height: 82px; }
+.hcard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 16px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.hcard-hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 18px; }
+.hcard-v { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
+
+/* ── 矢量图形配色 ───────────────────────────────────────── */
+.nf { fill: none; }
+.fa { fill: var(--amber); }
+.fc { fill: var(--text); }
+.fd { fill: var(--dial); }
+.fs { fill: var(--surface); }
+.sk { fill: none; stroke: var(--bg); }
+.fk { fill: var(--bg); }
+.fr { fill: var(--red); }
+.sa { fill: none; stroke: var(--amber); }
+.sc { fill: none; stroke: var(--text); }
+.sl { fill: none; stroke: var(--line); }
+.s2c { fill: none; stroke: var(--line-2); }
+.sm { fill: none; stroke: var(--muted); }
+.sr { fill: none; stroke: var(--red); }
+.s1 { stroke-width: 1; }
+.s2 { stroke-width: 2; }
+.s3 { stroke-width: 3; }
+.s6 { stroke-width: 6; }
+.s15 { stroke-width: 1.5; }
+.s18 { stroke-width: 1.8; }
+.sbz { stroke: var(--bezel); }
+.round { stroke-linecap: round; stroke-linejoin: round; }
+.dash { stroke-dasharray: 4 4; }
+
+.sv-s5 { font: 500 var(--fs-1)/18px var(--font-sans); fill: var(--muted); }
+.sv-m  { font: 500 var(--fs-1)/18px var(--font-mono); fill: var(--muted); }
+.sv-mb { font: 700 var(--fs-1)/18px var(--font-mono); fill: var(--text); }
+.sv-ma { font: 700 var(--fs-1)/18px var(--font-mono); fill: var(--amber); }
+.sv-mr { font: 700 var(--fs-1)/18px var(--font-mono); fill: var(--red); }
+.sv-b  { font: 700 var(--fs-1)/18px var(--font-sans); letter-spacing: 3px; fill: var(--amber); }
+.sv-vu { font: 700 var(--fs-4)/48px var(--font-sans); fill: var(--text); }
+.sv-24a { font: 700 var(--fs-3)/30px var(--font-mono); fill: var(--amber); }
+.sv-40 { font: 700 var(--fs-4)/48px var(--font-mono); fill: var(--text); }

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, height=400, initial-scale=1">
+<meta name="dsh-design" content="embedded 1280x400">
+<title>信号路由 · 声鉴 R2R-900</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="hmi.css">
+</head>
+<body>
+<div class="hmi">
+
+  <header class="top">
+    <div class="top-l">
+      <span class="brand">
+        <svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect class="fa" width="20" height="20" rx="4"/><path class="sk s18 round" d="M3.5 13.5h3.25V10h3.25v3.5h3.25V6.5h3.5v7"/></svg>
+        <span class="brand-t">AURALIS R2R-900</span>
+      </span>
+      <i class="vsep"></i>
+      <span class="lock">
+        <i class="dot"></i>
+        <span class="lb" data-var="clock_lock">时钟已锁</span>
+        <b class="mg" data-var="clock_freq">49.152 MHz</b>
+      </span>
+    </div>
+    <div class="top-c">
+      <span class="fmt">
+        <b class="lbx" data-var="input_name">USB-C 输入</b>
+        <span class="lb">·</span>
+        <b class="mb" data-var="sample_rate">PCM 384 kHz</b>
+        <span class="m">/</span>
+        <b class="mb" data-var="bit_depth">32-bit</b>
+      </span>
+    </div>
+    <div class="top-r">
+      <b class="lbx" data-var="output_name">XLR 平衡</b>
+      <span class="lb">·</span>
+      <b class="lbx" data-var="gain_mode">高增益</b>
+      <span class="lb">·</span>
+      <b class="mb" data-var="volume_db">-18.5 dB</b>
+    </div>
+  </header>
+
+  <main class="stage stage-route">
+
+    <section class="panel p-chain">
+      <div class="cap">
+        <span class="cap-l"><i class="tick"></i><span class="lb">信号链路</span></span>
+        <span class="cap-r">
+          <span class="lb" data-var="route_mode">8× 过采样 · 线性快滚降</span>
+          <span class="lb">·</span>
+          <span class="lb">零负反馈</span>
+        </span>
+      </div>
+      <div class="body chain-body">
+
+        <div class="mod is-focus">
+          <div class="mod-hd"><b class="mb">01</b><span class="v18">数字输入</span></div>
+          <div class="mod-main">
+            <button type="button" class="port is-on" aria-pressed="true" data-var="input_active">USB-C 异步</button>
+          </div>
+          <div class="mod-sub">
+            <button type="button" class="port port-sub" aria-pressed="false">同轴</button>
+            <button type="button" class="port port-sub" aria-pressed="false">光纤</button>
+            <button type="button" class="port port-sub" aria-pressed="false">I²S</button>
+          </div>
+        </div>
+
+        <svg class="link" viewBox="0 0 30 24" aria-hidden="true"><path class="sa s2 round" d="M2 12h20M16 5l7 7-7 7"/></svg>
+
+        <div class="mod">
+          <div class="mod-hd"><b class="mb">02</b><span class="v18">飞秒时钟</span></div>
+          <div class="mod-main">
+            <div class="strip"><b class="num24" data-var="clock_freq">49.152 MHz</b></div>
+          </div>
+          <div class="mod-sub">
+            <div class="strip">
+              <i class="dot"></i>
+              <span class="lb">抖动</span>
+              <b class="mbw" data-var="clock_jitter">38 fs</b>
+              <span class="lb">·</span>
+              <b class="mg" data-var="clock_state">已锁定</b>
+            </div>
+          </div>
+        </div>
+
+        <svg class="link" viewBox="0 0 30 24" aria-hidden="true"><path class="sa s2 round" d="M2 12h20M16 5l7 7-7 7"/></svg>
+
+        <div class="mod">
+          <div class="mod-hd"><b class="mb">03</b><span class="v18">双 R2R 解码</span></div>
+          <div class="mod-main">
+            <div class="strip">
+              <b class="num24" data-var="r2r_tol">0.01%</b>
+              <span class="lb">精密电阻阵列</span>
+            </div>
+          </div>
+          <div class="mod-sub">
+            <div class="strip"><span class="lb">左右独立单声道</span></div>
+          </div>
+        </div>
+
+        <svg class="link" viewBox="0 0 30 24" aria-hidden="true"><path class="sa s2 round" d="M2 12h20M16 5l7 7-7 7"/></svg>
+
+        <div class="mod">
+          <div class="mod-hd"><b class="mb">04</b><span class="v18">继电器前级</span></div>
+          <div class="mod-main">
+            <div class="strip"><b class="num24" data-var="volume_db">-18.5 dB</b></div>
+          </div>
+          <div class="mod-sub">
+            <div class="strip">
+              <b class="mbw" data-var="vol_steps">256</b>
+              <span class="lb">级步进</span>
+            </div>
+          </div>
+        </div>
+
+        <svg class="link" viewBox="0 0 30 24" aria-hidden="true"><path class="sa s2 round" d="M2 12h20M16 5l7 7-7 7"/></svg>
+
+        <div class="mod">
+          <div class="mod-hd"><b class="mb">05</b><span class="v18">模拟输出</span></div>
+          <div class="mod-main">
+            <button type="button" class="port is-on" aria-pressed="true" data-var="output_active">XLR 平衡 +4 dBu</button>
+          </div>
+          <div class="mod-sub">
+            <button type="button" class="port port-sub is-wide" aria-pressed="false">4.4 mm 耳放</button>
+            <button type="button" class="port port-sub" aria-pressed="false">RCA</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="health">
+      <div class="hcard">
+        <div class="hcard-hd">
+          <span class="lb">左声道温漂</span>
+          <span class="state"><i class="dot"></i><span class="ok">正常</span></span>
+        </div>
+        <div class="hcard-v"><b class="num24" data-var="temp_l">36.2</b><span class="lb">℃</span></div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-hd">
+          <span class="lb">右声道温漂</span>
+          <span class="state"><i class="dot"></i><span class="ok">正常</span></span>
+        </div>
+        <div class="hcard-v"><b class="num24" data-var="temp_r">36.4</b><span class="lb">℃</span></div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-hd">
+          <span class="lb">系统底噪</span>
+          <span class="state"><i class="dot"></i><span class="ok">优秀</span></span>
+        </div>
+        <div class="hcard-v"><b class="num24" data-var="noise_floor">-128</b><span class="lb">dBV</span></div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-hd">
+          <span class="lb">动态范围</span>
+          <span class="state"><i class="dot"></i><span class="ok">优秀</span></span>
+        </div>
+        <div class="hcard-v"><b class="num24" data-var="dynamic_range">126</b><span class="lb">dB</span></div>
+      </div>
+    </div>
+
+  </main>
+
+  <nav class="bar">
+    <div class="tabs">
+      <a class="tab" href="01-play.html">
+        <span class="tab-row">
+          <svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 13.5a6.5 6.5 0 0 1 13 0M9 13.5l3.6-7"/></svg>
+          <span class="tab-t">双表播放</span>
+        </span>
+        <i class="led"></i>
+      </a>
+      <a class="tab" href="02-eq.html">
+        <span class="tab-row">
+          <svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3v12M9 3v12M14 3v12M2 10h4M7 6h4M12 12h4"/></svg>
+          <span class="tab-t">参量均衡</span>
+        </span>
+        <i class="led"></i>
+      </a>
+      <a class="tab is-active" href="03-route.html" aria-current="page">
+        <span class="tab-row">
+          <svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 11h4M10 11V6h2"/><circle cx="4" cy="11" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="14" cy="14" r="2"/></svg>
+          <span class="tab-t">信号路由</span>
+        </span>
+        <i class="led"></i>
+      </a>
+    </div>
+
+    <div class="tp">
+      <button type="button" class="key" aria-label="上一曲">
+        <svg class="icf" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5h1.6v11H5zM14.5 4.2v9.6L7.2 9z"/></svg>
+      </button>
+      <button type="button" class="key key-go" aria-label="暂停播放">
+        <svg class="icf" viewBox="0 0 18 18" aria-hidden="true"><rect x="4.6" y="3.6" width="3.1" height="10.8" rx="1"/><rect x="10.3" y="3.6" width="3.1" height="10.8" rx="1"/></svg>
+      </button>
+      <button type="button" class="key" aria-label="下一曲">
+        <svg class="icf" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.4 3.5H13v11h-1.6zM3.5 4.2v9.6L10.8 9z"/></svg>
+      </button>
+    </div>
+
+    <div class="bar-r">
+      <span class="mini">
+        <b class="lbx" data-var="track_title">月光夜曲 · 第一乐章</b>
+        <b class="m" data-var="time_elapsed">02:18</b>
+      </span>
+      <span class="hint">
+        <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 8V3.4"/></svg>
+        <span class="lb">旋钮按压确认</span>
+        <span class="lb">·</span>
+        <span class="lb">滤波：</span>
+        <b class="mb" data-var="dac_mode">线性快滚降</b>
+      </span>
+    </div>
+  </nav>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800,initial-scale=1">
+<meta name="dsh-design" content="embedded 800x480">
+<title>航线规划 · 巡穹 GCS-7</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="hmi.css">
+</head>
+<body>
+<div class="hmi">
+  <header class="sb">
+    <div class="sb-l"><span class="brand">巡穹 GCS-7</span><span class="badge">自主巡航</span></div>
+    <div class="sb-m">
+      <span class="sb-it"><i class="led"></i>RTK <b class="ok" data-var="rtkState">固定</b> · <b data-var="satCount">19</b> 星</span>
+      <span class="sep"></span>
+      <span class="sb-it">图传 <b data-var="linkRssi">-62</b> dBm</span>
+      <span class="sep"></span>
+      <span class="sb-it">风速 <b data-var="wind">4.2</b> m/s</span>
+    </div>
+    <div class="sb-r">
+      <svg class="batt" width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" fill="none" stroke="#9EB0C4"/><rect x="2.5" y="2.5" width="13.7" height="7" rx="1" fill="#2EE58D"/><rect x="24" y="3.5" width="2" height="5" rx="1" fill="#9EB0C4"/></svg>
+      <span class="sb-it"><b data-var="cellCount">6S</b> <b data-var="packVolt">23.4</b> V · <b data-var="soc">76%</b> · <b data-var="flightTime">18</b> min</span>
+    </div>
+  </header>
+
+  <main class="main mission">
+    <section class="pn map" aria-label="巡检航线图">
+      <svg class="sv" width="482" height="354" viewBox="0 0 482 354" role="img" aria-label="巡检航线图：从起飞点 H 经 6 个航点巡检三座铁塔，无人机位于 2 号与 3 号航点之间，已飞 42%">
+        <rect width="482" height="354" class="f-bg"/>
+        <g class="n k-panel" shape-rendering="crispEdges"><path d="M21.5 0V354M76.5 0V354M131.5 0V354M186.5 0V354M241.5 0V354M296.5 0V354M351.5 0V354M406.5 0V354M461.5 0V354M0 25.5H482M0 80.5H482M0 135.5H482M0 190.5H482M0 245.5H482M0 300.5H482"/></g>
+        <g class="n k-panel-2">
+          <path d="M112 334C112 308 150 296 192 298C236 300 268 312 266 330C264 348 224 356 184 354C146 352 112 350 112 334Z"/>
+          <path d="M138 332C138 316 164 308 192 310C222 312 244 320 242 330C240 342 214 346 186 344C160 342 138 342 138 332Z"/>
+          <path d="M164 328C164 320 178 316 192 318C208 320 220 324 218 330C216 336 200 338 186 336C174 334 164 334 164 328Z"/>
+          <path d="M420 232C420 214 434 206 450 208C466 210 478 220 476 234C474 248 460 256 444 254C430 252 420 246 420 232Z"/>
+          <path d="M434 232C434 222 442 218 452 219C462 220 468 226 466 234C464 242 454 246 446 244C438 242 434 238 434 232Z"/>
+          <path d="M446 231C446 227 450 226 454 227C458 228 460 231 458 234C456 237 450 238 448 235C446 233 446 232 446 231Z"/>
+          <path d="M78 66C78 38 108 24 140 26C172 28 198 42 196 64C194 84 164 96 132 94C102 92 78 88 78 66Z"/>
+          <path d="M100 64C100 48 120 40 140 42C162 44 178 52 176 66C174 78 152 86 130 84C112 82 100 76 100 64Z"/>
+          <path d="M122 62C122 54 132 51 142 52C154 54 160 59 158 66C156 73 142 76 132 74C124 72 122 68 122 62Z"/>
+        </g>
+        <path d="M34 30H222V64L168 116L96 162L34 130Z" class="f-red k-red" fill-opacity="0.08" stroke-width="1.5" stroke-dasharray="7 5" stroke-linejoin="round"/>
+        <g class="t1 mid">
+          <text class="tb f-red" x="62" y="116">禁飞区</text>
+          <text class="f-mut" x="62" y="136">机场净空</text>
+        </g>
+
+        <defs>
+          <g id="tower">
+            <path class="f-bg k-mut" stroke-width="1.5" stroke-linejoin="round" d="M-2.6 -10H2.6L8 12H-8Z"/>
+            <path class="n k-mut" stroke-width="1.3" d="M-9 -5H9M-6 -0.5H6M-7 5H7M-8.6 -5L6 -0.5M8.6 -5L-6 -0.5M-6.5 -0.5L7.5 5M6.5 -0.5L-7.5 5M-7.3 5L8 12M7.3 5L-8 12M0 -10V-13"/>
+          </g>
+        </defs>
+        <g class="n k-line2" stroke-width="1.5"><path d="M32 344L376 0"/><path d="M276.13 81.83L437.14 174.78"/></g>
+
+        <path d="M366.64 192.69L76 300" class="n k-grn" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+        <path d="M232.73 143.27L287.57 88.43L348.53 123.63L428.56 169.83L366.64 192.69" class="n k-cyn" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" opacity="0.8"/>
+        <path d="M76 300L132 244L200.45 175.55L232.73 143.27" class="n k-cyn" stroke-width="2.5" stroke-linejoin="round"/>
+
+        <use href="#tower" x="200.45" y="175.55"/>
+        <use href="#tower" x="287.57" y="88.43"/>
+        <use href="#tower" x="428.56" y="169.83"/>
+
+        <rect x="67" y="291" width="18" height="18" rx="3" class="f-grn"/>
+        <text class="t1 mid am tb f-bg" x="76" y="300">H</text>
+        <circle cx="132" cy="244" r="5" class="f-cyn k-bg" stroke-width="2"/>
+        <circle cx="348.53" cy="123.63" r="5" class="f-bg k-cyn" stroke-width="1.5"/>
+        <circle cx="366.64" cy="192.69" r="5" class="f-bg k-cyn" stroke-width="1.5"/>
+        <circle cx="287.57" cy="88.43" r="15" class="n k-cyn" stroke-width="2" stroke-dasharray="5 3"/>
+        <circle cx="287.57" cy="88.43" r="2.5" class="f-cyn"/>
+
+        <circle cx="232.73" cy="143.27" r="13" class="n k-grn" stroke-width="1" opacity="0.7"/>
+        <path transform="translate(232.73 143.27) rotate(45)" d="M0 -10L7 8L0 4L-7 8Z" class="f-text k-bg" stroke-width="1.5" stroke-linejoin="round"/>
+
+        <g class="t1 mid">
+          <text class="ae" x="120" y="236">WP1</text>
+          <text class="ae" x="186" y="168">WP2</text>
+          <text class="ae" x="216" y="143">机位 <tspan class="f-cyn tb" data-var="progress">42%</tspan></text>
+          <text class="ae" x="268" y="82">WP3</text>
+          <text class="ae" x="338" y="133">WP4</text>
+          <text x="442" y="164">WP5</text>
+          <text class="ae" x="356" y="183">WP6</text>
+          <text x="90" y="300">起飞点</text>
+          <text class="f-grn am" x="236" y="233">返航线</text>
+        </g>
+
+        <path d="M458 16L466 42L458 37L450 42Z" class="f-text"/>
+        <text class="t1 mid am tb" x="458" y="54">N</text>
+        <g class="n">
+          <path d="M392 84H418" class="k-cyn" stroke-width="2.5"/>
+          <path d="M392 104H418" class="k-cyn" stroke-width="2" stroke-dasharray="7 5"/>
+          <path d="M392 124H418" class="k-red" stroke-width="1.5" stroke-dasharray="5 4"/>
+        </g>
+        <g class="t1 mid f-mut">
+          <text x="426" y="84">已飞</text>
+          <text x="426" y="104">待飞</text>
+          <text x="426" y="124">禁飞区</text>
+        </g>
+        <rect x="384" y="318" width="22" height="5" class="f-cyn"/>
+        <path d="M406.5 318.5H427.5V322.5H406.5Z" class="n k-cyn" shape-rendering="crispEdges"/>
+        <g class="t1 mid f-mut">
+          <text class="am" x="384" y="309">0</text>
+          <text class="am" x="406" y="309">100</text>
+          <text x="432" y="309">200 m</text>
+          <text x="8" y="342">格网 250 m</text>
+        </g>
+      </svg>
+    </section>
+
+    <section class="pn" aria-label="任务统计与航点">
+      <div class="stats">
+        <div class="st"><span class="lb">巡检航程</span><span class="sv2"><b data-var="missionDist">2,400</b><span class="u">m</span></span></div>
+        <div class="st"><span class="lb">已飞</span><span class="sv2"><b class="v-cyn" data-var="flown">1,008</b><span class="u">m</span><span class="chip"><b data-var="progress">42%</b></span></span></div>
+        <div class="st"><span class="lb">余程</span><span class="sv2"><b data-var="remain">1,392</b><span class="u">m</span></span></div>
+        <div class="st"><span class="lb">预计剩余</span><span class="sv2"><b class="eta" data-var="eta">2 min 04 s</b></span></div>
+      </div>
+      <svg class="prog" width="258" height="14" viewBox="0 0 258 14" role="img" aria-label="航线进度条：已飞 42%，刻度为各航点累计里程">
+        <rect x="0" y="4" width="258" height="6" rx="3" fill="#1B2430"/>
+        <rect x="0" y="4" width="108.4" height="6" rx="3" fill="#38C6FF"/>
+        <g fill="#0B0F14"><rect x="38" y="5" width="1" height="4"/><rect x="86" y="5" width="1" height="4"/></g>
+        <g fill="#9EB0C4"><rect x="146" y="1" width="1" height="12"/><rect x="180" y="1" width="1" height="12"/><rect x="225" y="1" width="1" height="12"/><rect x="257" y="1" width="1" height="12"/></g>
+        <rect x="107" y="0" width="3" height="14" fill="#F0F5FA"/>
+      </svg>
+      <div class="wps">
+        <div class="wp hd"><span>航点</span><span>高度</span><span>动作</span><span>状态</span></div>
+        <div class="wp"><b>WP1</b><span data-var="wp1Alt">68.4 m</span><span>起升</span><span class="stt done"><i class="led"></i>已完成</span></div>
+        <div class="wp"><b>WP2</b><span data-var="wp2Alt">68.4 m</span><span>塔顶拍</span><span class="stt done"><i class="led"></i>已完成</span></div>
+        <div class="wp now"><b>WP3</b><span data-var="wp3Alt">68.4 m</span><span>红外扫</span><span class="stt now"><i class="led"></i>执行中</span></div>
+        <div class="wp"><b>WP4</b><span data-var="wp4Alt">68.4 m</span><span>悬停</span><span class="stt wait"><i class="led"></i>待飞</span></div>
+        <div class="wp"><b>WP5</b><span data-var="wp5Alt">68.4 m</span><span>塔身拍</span><span class="stt wait"><i class="led"></i>待飞</span></div>
+        <div class="wp"><b>WP6</b><span data-var="wp6Alt">68.4 m</span><span>返航点</span><span class="stt wait"><i class="led"></i>待飞</span></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="屏幕切换与飞行安全操作">
+    <a class="dk" href="01-flight.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h5M15.5 12h5M12 9.5v5"/></svg>飞行姿态</a>
+    <a class="dk on" href="02-mission.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19h6a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h6"/></svg>航线规划</a>
+    <a class="dk" href="03-payload.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2.5v4.5M12 17v4.5M2.5 12H7M17 12h4.5"/></svg>载荷自检</a>
+    <div class="keys">
+      <button type="button" class="key">悬停 HOLD</button>
+      <button type="button" class="key rtl">一键返航</button>
+    </div>
+  </nav>
+</div>
+</body>
+</html>
