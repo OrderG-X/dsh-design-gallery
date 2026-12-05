@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>实时语音 · 回响 Echo</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .timer { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 68px; height: 44px; font-size: var(--fs-md); font-weight: 600; white-space: nowrap; }
+  .timer i { width: 8px; height: 8px; border-radius: 50%; background: var(--ember); }
+
+  .field { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: var(--sp-2); }
+  .field svg { width: 200px; height: 200px; }
+  .live { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); margin-top: var(--sp-2); font-size: var(--fs-sm); font-weight: 500; white-space: nowrap; }
+  .live b { font-weight: 600; }
+  .live .sep { color: var(--muted); }
+  .lang { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--stone); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-2); }
+  .lang.to { background: var(--indigo-tint); color: var(--indigo-text); }
+
+  .sub { margin-top: var(--sp-4); padding: 14px 16px; border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+  .sub + .sub { margin-top: var(--sp-2); }
+  .who { display: flex; align-items: center; gap: var(--sp-2); }
+  .who-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--ink); color: var(--on-ink); font-size: var(--fs-xs); font-weight: 600; }
+  .who-tag.ai { background: var(--indigo); }
+  .who .label { margin-left: auto; }
+  .en { margin-top: var(--sp-2); font-size: var(--fs-md); line-height: 1.5; color: var(--ink); }
+  .zh { margin-top: 4px; font-size: var(--fs-sm); color: var(--muted); line-height: 1.5; }
+
+  .pts { margin-top: var(--sp-2); }
+  .pts li { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 12px; }
+  .pts li + li { margin-top: 2px; }
+  .pts .n { flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-2); font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+  .pts p { flex: 1; min-width: 0; font-size: var(--fs-sm); line-height: 1.6; color: var(--muted); }
+  .pts .done .n { background: var(--ink); box-shadow: none; color: var(--on-ink); }
+  .pts .done p { color: var(--ink-2); }
+  .pts .now { background: var(--indigo-tint); }
+  .pts .now .n { background: var(--indigo); box-shadow: none; color: var(--on-ink); }
+  .pts .now p { color: var(--ink); font-weight: 600; }
+  .pts .bar { position: absolute; left: 42px; right: 10px; bottom: 5px; height: 2px; border-radius: 1px; background: var(--indigo-line); }
+  .pts .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 58%; border-radius: 1px; background: var(--indigo); }
+  .pts .now { padding-bottom: 14px; }
+
+  .page { padding-bottom: calc(var(--tab-h) + var(--home-bar) + 128px); }
+  .field { padding-top: 0; }
+  .ctrls {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--tab-h) + var(--home-bar));
+    z-index: 25;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    padding: 10px 40px 10px;
+    background: var(--bg);
+  }
+  .ctrls::before { content: ""; position: absolute; left: 0; right: 0; top: -20px; height: 20px; background: linear-gradient(rgba(250, 249, 247, 0), var(--bg)); pointer-events: none; }
+  .ctl { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 500; color: var(--ink-2); }
+  .ctl-btn { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
+  .ctl-btn.stop { width: 64px; height: 64px; background: var(--ember); box-shadow: none; color: var(--on-ink); }
+  .ctl .ember { color: var(--ember); font-weight: 600; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 6.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H11l-4.5 4v-4h0a3 3 0 0 1-2-2.8z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><path d="M3.5 12h1.5M7.5 8.5v7M11 5v14M14.5 8v8M18 10.5v3M20.5 12h0"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/><path d="M12 8v4.2l2.8 1.8"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M9 9V6.5a3 3 0 0 1 6 0v5"/><path d="M15 14.5A3 3 0 0 1 9 12v-.5"/><path d="M5.5 11.5a6.5 6.5 0 0 0 10.6 5M18.5 11.5a6.4 6.4 0 0 1-.6 2.7M12 18v2.5M4 4l16 16"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">09:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<main class="page">
+  <header class="topbar">
+    <a class="icon-btn" href="01-chat.html" aria-label="返回对话"><svg class="ico"><use href="#i-back"/></svg></a>
+    <span class="capsule"><span class="dot"></span>实时语音 · 中英自动识别</span>
+    <span class="timer mono" aria-label="通话时长"><i></i>01:42</span>
+  </header>
+
+  <figure class="field" aria-label="实时声场">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#CFCBC2" stroke-width="5" pathLength="72" stroke-dasharray="0.12 0.88"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#3D3B37" stroke-width="9" pathLength="4" stroke-dasharray="0.012 0.988" transform="rotate(-90.3 100 100)"/>
+      <circle cx="100" cy="100" r="95" fill="none" stroke="#E3E0D8" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="95" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="53 47" transform="rotate(-90 100 100)"/>
+      <circle cx="100" cy="100" r="42" fill="none" stroke="#E3E0D8" stroke-width="1"/>
+      <g stroke-width="3" stroke-linecap="round">
+        <line x1="100" y1="58" x2="100" y2="46" stroke="#2563EB" transform="rotate(0 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="38" stroke="#2563EB" transform="rotate(15 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="30" stroke="#2563EB" transform="rotate(30 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="40" stroke="#2563EB" transform="rotate(45 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="24" stroke="#2563EB" transform="rotate(60 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="34" stroke="#2563EB" transform="rotate(75 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="20" stroke="#2563EB" transform="rotate(90 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="28" stroke="#2563EB" transform="rotate(105 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="36" stroke="#2563EB" transform="rotate(120 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="22" stroke="#2563EB" transform="rotate(135 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="32" stroke="#2563EB" transform="rotate(150 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="42" stroke="#2563EB" transform="rotate(165 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="36" stroke="#2563EB" transform="rotate(180 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="26" stroke="#141413" transform="rotate(195 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="38" stroke="#141413" transform="rotate(210 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="22" stroke="#141413" transform="rotate(225 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="34" stroke="#141413" transform="rotate(240 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="44" stroke="#141413" transform="rotate(255 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="38" stroke="#141413" transform="rotate(270 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="30" stroke="#141413" transform="rotate(285 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="40" stroke="#141413" transform="rotate(300 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="46" stroke="#141413" transform="rotate(315 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="42" stroke="#141413" transform="rotate(330 100 100)"/>
+        <line x1="100" y1="58" x2="100" y2="48" stroke="#141413" transform="rotate(345 100 100)"/>
+      </g>
+      <circle cx="100" cy="100" r="30" fill="#141413"/>
+      <g fill="#FFFFFF">
+        <rect x="88.8" y="96" width="2.4" height="8" rx="1.2"/>
+        <rect x="94.8" y="93" width="2.4" height="14" rx="1.2"/>
+        <rect x="98.8" y="90" width="2.4" height="20" rx="1.2"/>
+        <rect x="102.8" y="93" width="2.4" height="14" rx="1.2"/>
+        <rect x="108.8" y="96" width="2.4" height="8" rx="1.2"/>
+      </g>
+    </svg>
+    <figcaption class="live"><span><b>Echo</b> 正在播报 · 要点 2 / 3</span><span class="sep">|</span><span class="lang">EN</span><span class="sep">→</span><span class="lang to">中文</span></figcaption>
+  </figure>
+
+  <section class="sub" aria-label="你的原话">
+    <div class="who"><span class="who-tag">你</span><span class="label">英文原话 · 00:06</span></div>
+    <p class="en">“Recap today’s architecture review: what did we decide on the event bus, and who owns the migration?”</p>
+    <p class="zh">总结今天的架构评审：事件总线定了什么方案，迁移由谁负责？</p>
+  </section>
+
+  <section class="sub" aria-label="Echo 播报要点">
+    <div class="who"><span class="who-tag ai">Echo</span><span class="label">中文播报 · 3 条要点</span></div>
+    <ol class="pts">
+      <li class="done"><span class="n mono">1</span><p>事件总线改用分区队列，接口下周三冻结</p></li>
+      <li class="now"><span class="n mono">2</span><p>迁移由平台组牵头，分 3 批灰度，首批 <span class="nowrap">12 月 15 日</span>上线</p><span class="bar" aria-hidden="true"><i></i></span></li>
+      <li><span class="n mono">3</span><p>旧版回调保留 30 天兼容窗口，月底复盘</p></li>
+    </ol>
+  </section>
+
+</main>
+
+<div class="ctrls">
+  <span class="ctl"><span class="ctl-btn" aria-label="静音"><svg class="ico"><use href="#i-mute"/></svg></span>静音</span>
+  <a class="ctl" href="03-history.html" aria-label="结束并保存到记录"><span class="ctl-btn stop"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="4" width="14" height="14" rx="3" fill="#FFFFFF"/></svg></span><span class="ember">结束速记</span></a>
+  <a class="ctl" href="01-chat.html"><span class="ctl-btn"><svg class="ico"><use href="#i-chat"/></svg></span>切回对话</a>
+</div>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="01-chat.html"><svg class="ico"><use href="#i-chat"/></svg>对话</a>
+  <a class="tab on" href="02-voice.html" aria-current="page"><svg class="ico"><use href="#i-voice"/></svg>语音</a>
+  <a class="tab" href="03-history.html"><svg class="ico"><use href="#i-history"/></svg>记录</a>
+</nav>
+</body>
+</html>
