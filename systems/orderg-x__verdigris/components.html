@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="web">
+<title>组件 · 青瓷 Verdigris</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; }
+  .sym { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .ico { width: 20px; height: 20px; flex: none; }
+  .wrap { width: min(100% - 64px, 1200px); margin-inline: auto; }
+
+  .hero { padding-top: 64px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 48px; align-items: center; }
+  .hero-title { margin: 14px 0 0; font: var(--weight-bold) 64px/1.05 var(--font-sans); letter-spacing: -0.025em; }
+  .hero-title .en { display: block; margin-top: 6px; font-weight: var(--weight-semibold); font-size: 40px; letter-spacing: -0.02em; color: var(--color-muted); }
+  .hero .lead { margin-top: 20px; max-width: 32em; font-size: 18px; }
+  .hero-actions { margin-top: 28px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 36px 0 0; padding: 20px 0 0; border-top: 1px solid var(--color-line); }
+  .facts div { padding: 0 16px; border-left: 1px solid var(--color-line); }
+  .facts div:first-child { padding-left: 0; border-left: 0; }
+  .facts dt { font: var(--weight-medium) 12px/1.4 var(--font-sans); color: var(--color-muted); }
+  .facts dd { margin: 6px 0 0; font: var(--weight-bold) 28px/1.1 var(--font-sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .facts dd small { margin-left: 3px; font: var(--weight-medium) 13px/1 var(--font-sans); letter-spacing: 0; color: var(--color-muted); }
+
+  .hero-stack { display: grid; gap: 16px; }
+  .mini { padding: 18px 20px; border: 1px solid var(--color-line); border-radius: var(--radius-xl); background: var(--color-bg); box-shadow: var(--shadow-sm); }
+  .mini-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .mini-tag { display: inline-flex; align-items: center; gap: 8px; font: var(--weight-semibold) 14px/1.3 var(--font-sans); }
+  .mini-tag svg { width: 18px; height: 18px; color: var(--color-muted); }
+  .mini-tag small { font: var(--weight-regular) 12px/1 var(--font-sans); color: var(--color-muted); }
+  .mini-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: end; margin-top: 14px; }
+  .mini-body .vital-value { font-size: 48px; }
+  .mini-keys { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-line); font: var(--weight-medium) 12px/1.4 var(--font-sans); color: var(--color-muted); }
+  .mini-keys span { display: inline-flex; align-items: center; gap: 6px; }
+  .mini-keys i { width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--color-line-strong); }
+  .mini-keys code { font: 12px/1.4 var(--font-mono); color: var(--color-text); }
+
+  .strip { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: 56px; border: 1px solid var(--color-line); border-radius: 17px; }
+  .strip > div { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; min-height: 108px; padding: 12px; }
+  .strip > div:first-child { border-radius: 16px 0 0 16px; }
+  .strip > div:last-child { border-radius: 0 16px 16px 0; }
+  .strip b { font: var(--weight-semibold) 13px/1.3 var(--font-sans); }
+  .strip code { font: 12px/1.3 var(--font-mono); }
+  .strip-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 12px; font: 12px/1.5 var(--font-sans); color: var(--color-muted); }
+
+  .sec { padding-top: 96px; scroll-margin-top: 56px; }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 40px; align-items: end; margin-bottom: 32px; padding-top: 40px; border-top: 1px solid var(--color-line); }
+  .sec-no { font: var(--weight-semibold) 13px/1.4 var(--font-mono); color: var(--color-muted); }
+  .sec-head h2 { margin: 8px 0 0; font: var(--weight-bold) 36px/1.2 var(--font-sans); letter-spacing: -0.015em; }
+  .sec-head p code { white-space: nowrap; }
+  .sec-head p { max-width: 40em; margin: 0; font: 14px/1.75 var(--font-sans); color: var(--color-muted); }
+  .sub { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 48px 0 16px; }
+  .sub h3 { margin: 0; font: var(--weight-semibold) 18px/1.4 var(--font-sans); }
+  .sub p { margin: 0; font: 13px/1.5 var(--font-sans); color: var(--color-muted); text-align: right; }
+  .sub.first { margin-top: 0; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-75 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; align-items: start; }
+  .panel { min-width: 0; padding: 24px; border-radius: var(--radius-xl); background: var(--color-surface); }
+  .panel-dark { background: var(--color-bg); border: 1px solid var(--color-line); }
+  .demo-label { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 14px; font: var(--weight-semibold) 12px/1.4 var(--font-sans); letter-spacing: 0.04em; color: var(--color-muted); }
+  .demo-label code { font: 12px/1.4 var(--font-mono); letter-spacing: 0; }
+  .gap-t { margin-top: 24px; }
+  .stack { display: grid; gap: 16px; align-content: start; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .sw-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .sw-grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sw { min-width: 0; margin: 0; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-elevated); }
+  .sw-chip { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; height: 108px; padding: 14px 16px; border-radius: 11px 11px 0 0; font: var(--weight-bold) 21px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .sw-chip span { font: var(--weight-semibold) 12px/1.3 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .sw-chip.ring-sample { justify-content: center; }
+  .sw-chip .fake-input { display: flex; align-items: center; height: 36px; padding: 0 10px; border: 1px solid #6B8781; border-radius: 8px; background: #FFFFFF; color: #0F1F1D; font: 13px/1 var(--font-sans); }
+  .sw figcaption { display: grid; gap: 2px; padding: 12px 16px 14px; font: 12px/1.5 var(--font-sans); color: var(--color-muted); }
+  .sw figcaption b { font: var(--weight-semibold) 14px/1.4 var(--font-sans); color: var(--color-text); }
+  .sw figcaption code { font: 12px/1.5 var(--font-mono); color: var(--color-muted); }
+
+  .tri-card { display: grid; align-content: start; gap: 10px; min-width: 0; padding: 16px; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-elevated); }
+  .tri-solid, .tri-soft { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 10px 14px; border-radius: 10px; font: var(--weight-bold) 16px/1.3 var(--font-sans); }
+  .tri-solid span, .tri-soft span { display: inline-flex; align-items: center; gap: 8px; }
+  .tri-solid svg, .tri-soft svg { width: 18px; height: 18px; }
+  .tri-solid b, .tri-soft b { font: var(--weight-bold) 14px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .tri-soft { min-height: 44px; font-size: 13px; font-weight: var(--weight-semibold); }
+  .tri-meta { display: grid; gap: 2px; margin: 4px 0 0; font: 12px/1.6 var(--font-sans); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .tri-meta code { font: 12px/1.6 var(--font-mono); color: var(--color-text); }
+  .tri-use { margin: 0; padding-top: 10px; border-top: 1px solid var(--color-line); font: 13px/1.6 var(--font-sans); color: var(--color-text); }
+
+  .matrix { width: 100%; border-collapse: separate; border-spacing: 4px; font-variant-numeric: tabular-nums; }
+  .matrix th { padding: 6px 8px; text-align: left; vertical-align: bottom; font: var(--weight-semibold) 12px/1.4 var(--font-sans); color: var(--color-muted); }
+  .matrix th code { display: block; font: 12px/1.4 var(--font-mono); font-weight: 400; }
+  .matrix tbody th { vertical-align: middle; color: var(--color-text); font-size: 13px; }
+  .matrix tbody th code { color: var(--color-muted); }
+  .matrix td { padding: 9px 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgb(127 150 145 / 0.28); }
+  .matrix td b { display: block; font: var(--weight-bold) 18px/1.2 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .matrix td span { font: var(--weight-semibold) 12px/1.3 var(--font-sans); }
+  .pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .pair { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 8px; font: var(--weight-semibold) 12px/1.3 var(--font-sans); }
+  .pair b { font: var(--weight-bold) 16px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .matrix-note { margin: 14px 0 0; font: 12px/1.6 var(--font-sans); color: var(--color-muted); }
+
+  .type-row { display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--color-line); }
+  .type-row:first-child { border-top: 0; padding-top: 0; }
+  .type-meta b { display: block; font: var(--weight-semibold) 13px/1.4 var(--font-sans); }
+  .type-meta span { font: 12px/1.5 var(--font-mono); color: var(--color-muted); }
+  .type-sample { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  .numspec-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font: var(--weight-bold) 56px/1 var(--font-sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .numspec-big small { font: var(--weight-medium) 16px/1 var(--font-sans); letter-spacing: 0; color: var(--color-muted); }
+  .numcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+  .numcol { margin: 0; padding: 12px 16px; border-radius: 10px; background: var(--color-surface); font: var(--weight-semibold) 21px/1.6 var(--font-sans); text-align: right; }
+  .numcol .caption { display: block; margin-bottom: 4px; text-align: left; }
+  .numcol.prop span { font-variant-numeric: proportional-nums; }
+  .numcol.tab span { font-variant-numeric: tabular-nums; }
+  .numcol span { display: block; }
+  .rule-list { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .rule-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font: 13px/1.6 var(--font-sans); }
+  .rule-list svg { width: 18px; height: 18px; margin-top: 2px; color: var(--color-muted); }
+  .rule-list b { font-weight: var(--weight-semibold); }
+
+  .ctl-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--color-line); }
+  .ctl-row:first-of-type { border-top: 0; padding-top: 0; }
+  .ctl-row > span { font: var(--weight-semibold) 12px/1.4 var(--font-sans); color: var(--color-muted); }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+  .clin-gap { margin-top: 20px; }
+  .orders-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+
+  .theme-card { min-width: 0; border: 1px solid var(--color-line); border-radius: var(--radius-xl); background: var(--color-bg); box-shadow: var(--shadow-sm); }
+  .theme-card > .topbar { border-radius: 15px 15px 0 0; }
+  .theme-body { display: grid; gap: 14px; padding: 18px; }
+  .theme-who { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+  .theme-who b { font: var(--weight-bold) 17px/1.3 var(--font-sans); }
+  .theme-who span { font: 12px/1.5 var(--font-sans); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .theme-vitals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tv { display: grid; gap: 8px; min-width: 0; padding: 14px 16px; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-elevated); }
+  .tv .vital-value { font-size: 36px; }
+  .theme-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 14px 18px; border-top: 1px solid var(--color-line); font: 12px/1.5 var(--font-sans); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .theme-cap b { color: var(--color-text); font-weight: var(--weight-semibold); }
+  .code { margin: 20px 0 0; padding: 16px 20px; border-radius: var(--radius-lg); background: var(--color-surface); font: 13px/1.7 var(--font-mono); color: var(--color-muted); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .code .k { color: var(--color-text); font-weight: var(--weight-semibold); }
+
+  .sec-head p, .tri-use, .rule-list li, .matrix-note, .strip-cap { text-wrap: pretty; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 96px; padding: 28px 0 48px; border-top: 1px solid var(--color-line); font: 13px/1.6 var(--font-sans); color: var(--color-muted); }
+
+  @media (max-width: 1100px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .strip > div:first-child, .strip > div:last-child { border-radius: 0; }
+    .monitor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .monitor-grid .vital:nth-child(3) { border-left: 0; }
+    .monitor-grid .vital:nth-child(n+3) { border-top: 1px solid var(--color-line); }
+    .grid-75 { grid-template-columns: minmax(0, 1fr); }
+    .sw-grid.five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .topbar-links, .topbar-actions .pill { display: none; }
+    .grid-2, .grid-3, .fields, .sec-head { grid-template-columns: minmax(0, 1fr); }
+    .sw-grid, .sw-grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+    .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .hero-title { font-size: 48px; }
+    .type-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .lab { grid-template-columns: minmax(0, 1fr) auto; }
+    .lab > :last-child { grid-column: 1 / -1; }
+    .patient { grid-template-columns: auto minmax(0, 1fr); }
+    .patient-flags { grid-column: 1 / -1; justify-content: flex-start; }
+    .table-scroll { overflow-x: auto; }
+  }
+  @media (max-width: 560px) {
+    .monitor-grid, .theme-vitals, .pairs { grid-template-columns: minmax(0, 1fr); }
+    .monitor-grid .vital { border-left: 0; }
+    .monitor-grid .vital:nth-child(n+2) { border-top: 1px solid var(--color-line); }
+    .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sec-head h2 { font-size: 28px; }
+    .sub { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .sub p { text-align: left; }
+    .sw-grid, .sw-grid.five { grid-template-columns: minmax(0, 1fr); }
+    .panel { padding: 16px; }
+    .matrix { border-spacing: 3px; }
+    .matrix th { padding: 4px; white-space: nowrap; }
+    .matrix td { padding: 8px 6px; }
+    .matrix td b { font-size: 16px; }
+  }
+</style>
+</head>
+<body class="canvas">
+
+<svg class="sym" aria-hidden="true" focusable="false">
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.5 12.5h4l2-5 3.5 11 3-8 1.6 2.5h4.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.3"/><path d="M5.2 8.2l1.9 1.9 3.7-4"/></g></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.9l6.4 11.3H1.6z"/><path d="M8 6.2v3.1M8 11.3h.01"/></g></symbol>
+  <symbol id="i-crit" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.3 1.6h5.4l3.7 3.7v5.4l-3.7 3.7H5.3l-3.7-3.7V5.3z"/><path d="M8 4.7v3.9M8 11.2h.01"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.3v3.6M8 5h.01"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2l3.6 3.6"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-print" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 7V3h8v4"/><rect x="3" y="7" width="14" height="7" rx="1.6"/><path d="M6 12h8v5H6z"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13.5V9a5 5 0 0 1 10 0v4.5l1.5 1.5h-13z"/><path d="M8.3 17.2a1.9 1.9 0 0 0 3.4 0"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 2.8v3.2M13 2.8v3.2"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3L6 14M14 6l1.3-1.3"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 20 20"><path d="M15.8 12.6A6.6 6.6 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4.5 10.4l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 20 20"><path d="M3.5 5h13M6 10h8M8.5 15h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="ecg" viewBox="0 0 240 48"><polyline vector-effect="non-scaling-stroke" points="0,30 12,30 16,26 20,30 27,30 29,34 32,6 35,40 38,30 48,30 54,23 60,30 80,30 92,30 96,26 100,30 107,30 109,34 112,6 115,40 118,30 128,30 134,23 140,30 160,30 172,30 176,26 180,30 187,30 189,34 192,6 195,40 198,30 208,30 214,23 220,30 240,30"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#overview"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-pulse"/></svg></span>青瓷 Verdigris <small>v1.0</small></a>
+    <nav class="topbar-links" aria-label="样张目录">
+      <a href="#overview" aria-current="page">概览</a>
+      <a href="#colors">色彩与对比度</a>
+      <a href="#type">排版</a>
+      <a href="#controls">基础控件</a>
+      <a href="#clinical">临床组件</a>
+      <a href="#themes">主题对比</a>
+    </nav>
+    <div class="topbar-actions">
+      <span class="pill pill-outline pill-plain">CC0-1.0</span>
+      <a class="btn btn-primary btn-sm" href="#colors">查看令牌</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="overview">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Clinical Design System · 临床精密设计系统</span>
+        <h1 class="hero-title">青瓷<span class="en">Verdigris</span></h1>
+        <p class="lead">给精准临床、数字医疗、生命科学和个人健康管理用的冷静精密设计系统：医用瓷白画布、薄荷石面分层、深翠墨文字。青瓷绿只留给可以操作的东西；正常、关注、危急三种分诊色只出现在体征、检验判读和告警里。</p>
+        <div class="btn-row hero-actions">
+          <a class="btn btn-primary btn-lg" href="#clinical">看临床组件</a>
+          <a class="btn btn-secondary btn-lg" href="#colors">对比度矩阵</a>
+        </div>
+        <dl class="facts">
+          <div><dt>正文对比度</dt><dd>16.62<small>: 1</small></dd></div>
+          <div><dt>次级文字</dt><dd>6.63<small>: 1</small></dd></div>
+          <div><dt>最小字号</dt><dd>12<small>px</small></dd></div>
+          <div><dt>点击目标</dt><dd>≥ 24<small>px</small></dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-stack">
+        <article class="mini" data-theme="light">
+          <div class="mini-top">
+            <span class="mini-tag"><svg aria-hidden="true"><use href="#i-sun"/></svg>日间门诊 <small>浅色 · 默认</small></span>
+            <span class="triage triage-sm triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span>
+          </div>
+          <div class="mini-body">
+            <div>
+              <div class="vital-label">心率 HR</div>
+              <div class="vital-value">72<span class="vital-unit">bpm</span></div>
+            </div>
+            <svg class="vital-wave" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+              <path class="grid" d="M0 12H240M0 24H240M0 36H240" vector-effect="non-scaling-stroke"/>
+              <use class="trace" href="#ecg" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="mini-keys">
+            <span><i style="background:#FAFDFC"></i>瓷白 <code>#FAFDFC</code></span>
+            <span><i style="background:#0F766E"></i>青瓷 <code>#0F766E</code></span>
+            <span><i style="background:#0F1F1D"></i>深翠墨 <code>#0F1F1D</code></span>
+          </div>
+        </article>
+        <article class="mini" data-theme="dark">
+          <div class="mini-top">
+            <span class="mini-tag"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜班病房 <small>深色 · 低眩光</small></span>
+            <span class="triage triage-sm triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span>
+          </div>
+          <div class="mini-body">
+            <div>
+              <div class="vital-label">心率 HR</div>
+              <div class="vital-value">72<span class="vital-unit">bpm</span></div>
+            </div>
+            <svg class="vital-wave" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+              <path class="grid" d="M0 12H240M0 24H240M0 36H240" vector-effect="non-scaling-stroke"/>
+              <use class="trace" href="#ecg" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="mini-keys">
+            <span><i style="background:#0C1514"></i>深松墨 <code>#0C1514</code></span>
+            <span><i style="background:#2DD4BF"></i>青瓷亮 <code>#2DD4BF</code></span>
+            <span><i style="background:#E6F0EE"></i>正文 <code>#E6F0EE</code></span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="strip" role="list" aria-label="色板条">
+      <div role="listitem" style="background:#FAFDFC;color:#0F1F1D"><b>医用瓷白</b><code>#FAFDFC</code></div>
+      <div role="listitem" style="background:#EFF5F3;color:#0F1F1D"><b>薄荷石面</b><code>#EFF5F3</code></div>
+      <div role="listitem" style="background:#D5E2DE;color:#0F1F1D"><b>轻边线</b><code>#D5E2DE</code></div>
+      <div role="listitem" style="background:#47605B;color:#FFFFFF"><b>次级文字</b><code>#47605B</code></div>
+      <div role="listitem" style="background:#0F1F1D;color:#FFFFFF"><b>深翠墨</b><code>#0F1F1D</code></div>
+      <div role="listitem" style="background:#0F766E;color:#FFFFFF"><b>青瓷绿</b><code>#0F766E</code></div>
+      <div role="listitem" style="background:#115E59;color:#FFFFFF"><b>青瓷悬停</b><code>#115E59</code></div>
+      <div role="listitem" style="background:#15803D;color:#FFFFFF"><b>正常</b><code>#15803D</code></div>
+      <div role="listitem" style="background:#B45309;color:#FFFFFF"><b>关注</b><code>#B45309</code></div>
+      <div role="listitem" style="background:#B91C1C;color:#FFFFFF"><b>危急</b><code>#B91C1C</code></div>
+      <div role="listitem" style="background:#0C1514;color:#E6F0EE"><b>深松墨</b><code>#0C1514</code></div>
+      <div role="listitem" style="background:#2DD4BF;color:#0C1514"><b>青瓷亮</b><code>#2DD4BF</code></div>
+    </div>
+    <div class="strip-cap"><span>前 10 色属于「日间门诊」浅色主题，后 2 色属于「夜班病房」深色主题</span><span>色块上的字全部 ≥ 4.5 : 1</span></div>
+  </section>
+
+  <section class="sec wrap" id="colors">
+    <div class="sec-head">
+      <div><span class="sec-no">01</span><h2>色彩令牌与对比度矩阵</h2></div>
+      <p>颜色按角色取名，换主题只换值。所有数值按 WCAG 2.x 相对亮度公式计算，取两位小数后舍去；样张里每一处文字和底色的组合都在 4.5 : 1 以上。</p>
+    </div>
+
+    <div class="sub first"><h3>中性与交互</h3><p>画布 · 表面 · 线 · 字 · 青瓷绿</p></div>
+    <div class="sw-grid">
+      <figure class="sw"><div class="sw-chip" style="background:#FAFDFC;color:#0F1F1D">Aa 72<span>深翠墨字 16.62 : 1</span></div><figcaption><b>医用瓷白</b><code>--color-bg · #FAFDFC</code>整页画布</figcaption></figure>
+      <figure class="sw"><div class="sw-chip" style="background:#EFF5F3;color:#0F1F1D">Aa 72<span>深翠墨字 15.41 : 1</span></div><figcaption><b>薄荷石面</b><code>--color-surface · #EFF5F3</code>卡片槽、分组、侧栏</figcaption></figure>
+      <figure class="sw"><div class="sw-chip" style="background:#E3EDEA;color:#0F1F1D">Aa 72<span>深翠墨字 14.23 : 1</span></div><figcaption><b>次表面</b><code>--color-surface-2 · #E3EDEA</code>表头、分段槽、按下</figcaption></figure>
+      <figure class="sw"><div class="sw-chip" style="background:#FFFFFF;color:#0F1F1D">Aa 72<span>深翠墨字 17.01 : 1</span></div><figcaption><b>浮起纯白</b><code>--color-elevated · #FFFFFF</code>监护卡、弹层</figcaption></figure>
+      <figure class="sw"><div class="sw-chip" style="background:#D5E2DE;color:#0F1F1D">Aa 72<span>深翠墨字 12.77 : 1</span></div><figcaption><b>轻边线</b><code>--color-line · #D5E2DE</code>分隔、描边、刻度底</figcaption></figure>
+      <figure class="sw"><div class="sw-chip ring-sample" style="background:#FFFFFF;color:#0F1F1D"><span class="fake-input">住院号 MR-260418</span><span>控件边对白 3.88 : 1</span></div><figcaption><b>控件边</b><code>--color-line-strong · #6B8781</code>输入框、单选；非文字 ≥ 3 : 1</figcaption></figure>
+      <figure class="sw"><div class="sw-chip" style="background:#47605B;color:#FFFFFF">Aa 72<span>对瓷白 6.63 · 对石面 6.15</span></div><figcaption><b>次级文字</b><code>--color-muted · #47605B</code>单位、说明、表头</figcaption></figure>
+      <figure class="sw"><div class="sw-chip" style="background:#0F1F1D;color:#FFFFFF">Aa 72<span>对瓷白 16.62 : 1</span></div><figcaption><b>深翠墨</b><code>--color-text · #0F1F1D</code>标题、正文、体征数值</figcaption></figure>
+      <figure class="sw"><div class="sw-chip" style="background:#0F766E;color:#FFFFFF">Aa 72<span>白字 5.47 : 1</span></div><figcaption><b>青瓷绿 · 主交互</b><code>--color-primary · #0F766E</code>主按钮、开关、选中</figcaption></figure>
+      <figure class="sw"><div class="sw-chip" style="background:#115E59;color:#FFFFFF">Aa 72<span>白字 7.58 : 1</span></div><figcaption><b>青瓷悬停</b><code>--color-primary-hover · #115E59</code>悬停、按下</figcaption></figure>
+      <figure class="sw"><div class="sw-chip" style="background:#E1F1EE;color:#0F766E">Aa 72<span>青瓷字 4.69 : 1</span></div><figcaption><b>青瓷浅底</b><code>--color-primary-soft · #E1F1EE</code>选中行、当前导航</figcaption></figure>
+      <figure class="sw"><div class="sw-chip" style="background:#FAFDFC;color:#0F766E">Aa 72<span>对瓷白 5.34 : 1</span></div><figcaption><b>青瓷作文字</b><code>--color-primary-text · #0F766E</code>链接、幽灵按钮</figcaption></figure>
+    </div>
+
+    <div class="sub"><h3>分诊语义</h3><p>只给体征、检验判读、告警；颜色 + 形状 + 文字三重编码</p></div>
+    <div class="grid-3">
+      <div class="tri-card">
+        <div class="tri-solid" style="background:#15803D;color:#FFFFFF"><span><svg aria-hidden="true"><use href="#i-ok"/></svg>正常 Normal</span><b>白字 5.01 : 1</b></div>
+        <div class="tri-soft" style="background:#E7F4EB;color:#166534"><span>浅底 · 深一档字</span><b>6.29 : 1</b></div>
+        <p class="tri-meta"><span><code>--color-normal #15803D</code></span><span><code>-strong #166534 · -soft #E7F4EB</code></span><span>作文字：对瓷白 4.90 · 对白 5.01 · 对石面 4.54</span></p>
+        <p class="tri-use">体征在参考范围、检验正常、告警解除。圆形 + 对勾。</p>
+      </div>
+      <div class="tri-card">
+        <div class="tri-solid" style="background:#B45309;color:#FFFFFF"><span><svg aria-hidden="true"><use href="#i-warn"/></svg>关注 Caution</span><b>白字 5.02 : 1</b></div>
+        <div class="tri-soft" style="background:#FBF0E1;color:#92400E"><span>浅底 · 深一档字</span><b>6.29 : 1</b></div>
+        <p class="tri-meta"><span><code>--color-caution #B45309</code></span><span><code>-strong #92400E · -soft #FBF0E1</code></span><span>作文字：对瓷白 4.90 · 对白 5.02 · 对石面 4.54</span></p>
+        <p class="tri-use">轻度偏离参考范围、需要复查或观察。三角形 + 感叹号。</p>
+      </div>
+      <div class="tri-card">
+        <div class="tri-solid" style="background:#B91C1C;color:#FFFFFF"><span><svg aria-hidden="true"><use href="#i-crit"/></svg>危急 Critical</span><b>白字 6.47 : 1</b></div>
+        <div class="tri-soft" style="background:#FBEBEB;color:#991B1B"><span>浅底 · 深一档字</span><b>7.19 : 1</b></div>
+        <p class="tri-meta"><span><code>--color-critical #B91C1C</code></span><span><code>-strong #991B1B · -soft #FBEBEB</code></span><span>作文字：对瓷白 6.32 · 对白 6.47 · 对石面 5.86</span></p>
+        <p class="tri-use">危急值、需立即处置、过敏和隔离警示。八边形 + 感叹号。</p>
+      </div>
+    </div>
+
+    <div class="sub"><h3>夜班病房 · 深色对照</h3><p><code class="mono">data-theme="dark"</code> 下的同名令牌</p></div>
+    <div class="panel panel-dark" data-theme="dark">
+      <div class="sw-grid five">
+        <figure class="sw"><div class="sw-chip" style="background:#0C1514;color:#E6F0EE">Aa 72<span>正文 15.94 : 1</span></div><figcaption><b>深松墨</b><code>--color-bg</code><code>#0C1514</code></figcaption></figure>
+        <figure class="sw"><div class="sw-chip" style="background:#13211F;color:#E6F0EE">Aa 72<span>正文 14.27 : 1</span></div><figcaption><b>面板</b><code>--color-surface</code><code>#13211F</code></figcaption></figure>
+        <figure class="sw"><div class="sw-chip" style="background:#182826;color:#E6F0EE">Aa 72<span>正文 13.18 : 1</span></div><figcaption><b>浮起</b><code>--color-elevated</code><code>#182826</code></figcaption></figure>
+        <figure class="sw"><div class="sw-chip" style="background:#E6F0EE;color:#0C1514">Aa 72<span>对深松墨 15.94 : 1</span></div><figcaption><b>正文</b><code>--color-text</code><code>#E6F0EE</code></figcaption></figure>
+        <figure class="sw"><div class="sw-chip" style="background:#9DB5B0;color:#0C1514">Aa 72<span>对深松墨 8.53 : 1</span></div><figcaption><b>次级文字</b><code>--color-muted</code><code>#9DB5B0</code></figcaption></figure>
+        <figure class="sw"><div class="sw-chip" style="background:#2DD4BF;color:#0C1514">Aa 72<span>深墨字 9.95 : 1</span></div><figcaption><b>青瓷亮</b><code>--color-primary</code><code>#2DD4BF</code></figcaption></figure>
+        <figure class="sw"><div class="sw-chip" style="background:#0F2E2A;color:#2DD4BF">Aa 72<span>青瓷亮字 7.80 : 1</span></div><figcaption><b>青瓷深底</b><code>--color-primary-soft</code><code>#0F2E2A</code></figcaption></figure>
+        <figure class="sw"><div class="sw-chip" style="background:#4ADE80;color:#0C1514">Aa 72<span>深墨字 10.63 : 1</span></div><figcaption><b>正常</b><code>--color-normal</code><code>#4ADE80</code></figcaption></figure>
+        <figure class="sw"><div class="sw-chip" style="background:#FBBF24;color:#0C1514">Aa 72<span>深墨字 11.10 : 1</span></div><figcaption><b>关注</b><code>--color-caution</code><code>#FBBF24</code></figcaption></figure>
+        <figure class="sw"><div class="sw-chip" style="background:#F87171;color:#0C1514">Aa 72<span>深墨字 6.70 : 1</span></div><figcaption><b>危急</b><code>--color-critical</code><code>#F87171</code></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sub"><h3>对比度矩阵</h3><p>格子本身就是这对颜色；≥ 7 标 AAA，≥ 4.5 标 AA</p></div>
+    <div class="grid-2">
+      <div class="panel">
+        <p class="demo-label"><span>日间门诊 · 文字 × 底色</span><code>:root</code></p>
+        <table class="matrix">
+          <thead><tr><th>前景 ＼ 背景</th><th>医用瓷白<code>#FAFDFC</code></th><th>薄荷石面<code>#EFF5F3</code></th><th>浮起纯白<code>#FFFFFF</code></th></tr></thead>
+          <tbody>
+            <tr><th>深翠墨<code>#0F1F1D</code></th><td style="background:#FAFDFC;color:#0F1F1D"><b>16.62</b><span>AAA</span></td><td style="background:#EFF5F3;color:#0F1F1D"><b>15.41</b><span>AAA</span></td><td style="background:#FFFFFF;color:#0F1F1D"><b>17.01</b><span>AAA</span></td></tr>
+            <tr><th>次级文字<code>#47605B</code></th><td style="background:#FAFDFC;color:#47605B"><b>6.63</b><span>AA</span></td><td style="background:#EFF5F3;color:#47605B"><b>6.15</b><span>AA</span></td><td style="background:#FFFFFF;color:#47605B"><b>6.79</b><span>AA</span></td></tr>
+            <tr><th>青瓷绿<code>#0F766E</code></th><td style="background:#FAFDFC;color:#0F766E"><b>5.34</b><span>AA</span></td><td style="background:#EFF5F3;color:#0F766E"><b>4.95</b><span>AA</span></td><td style="background:#FFFFFF;color:#0F766E"><b>5.47</b><span>AA</span></td></tr>
+            <tr><th>青瓷悬停<code>#115E59</code></th><td style="background:#FAFDFC;color:#115E59"><b>7.41</b><span>AAA</span></td><td style="background:#EFF5F3;color:#115E59"><b>6.87</b><span>AA</span></td><td style="background:#FFFFFF;color:#115E59"><b>7.58</b><span>AAA</span></td></tr>
+            <tr><th>正常<code>#15803D</code></th><td style="background:#FAFDFC;color:#15803D"><b>4.90</b><span>AA</span></td><td style="background:#EFF5F3;color:#15803D"><b>4.54</b><span>AA</span></td><td style="background:#FFFFFF;color:#15803D"><b>5.01</b><span>AA</span></td></tr>
+            <tr><th>关注<code>#B45309</code></th><td style="background:#FAFDFC;color:#B45309"><b>4.90</b><span>AA</span></td><td style="background:#EFF5F3;color:#B45309"><b>4.54</b><span>AA</span></td><td style="background:#FFFFFF;color:#B45309"><b>5.02</b><span>AA</span></td></tr>
+            <tr><th>危急<code>#B91C1C</code></th><td style="background:#FAFDFC;color:#B91C1C"><b>6.32</b><span>AA</span></td><td style="background:#EFF5F3;color:#B91C1C"><b>5.86</b><span>AA</span></td><td style="background:#FFFFFF;color:#B91C1C"><b>6.47</b><span>AA</span></td></tr>
+          </tbody>
+        </table>
+        <div class="pairs">
+          <span class="pair" style="background:#0F766E;color:#FFFFFF">白字 · 青瓷<b>5.47</b></span>
+          <span class="pair" style="background:#115E59;color:#FFFFFF">白字 · 悬停<b>7.58</b></span>
+          <span class="pair" style="background:#E1F1EE;color:#0F766E">青瓷 · 浅底<b>4.69</b></span>
+          <span class="pair" style="background:#15803D;color:#FFFFFF">白字 · 正常<b>5.01</b></span>
+          <span class="pair" style="background:#B45309;color:#FFFFFF">白字 · 关注<b>5.02</b></span>
+          <span class="pair" style="background:#B91C1C;color:#FFFFFF">白字 · 危急<b>6.47</b></span>
+          <span class="pair" style="background:#E7F4EB;color:#166534">正常深 · 浅底<b>6.29</b></span>
+          <span class="pair" style="background:#FBF0E1;color:#92400E">关注深 · 浅底<b>6.29</b></span>
+          <span class="pair" style="background:#FBEBEB;color:#991B1B">危急深 · 浅底<b>7.19</b></span>
+        </div>
+      </div>
+      <div class="panel panel-dark" data-theme="dark">
+        <p class="demo-label"><span>夜班病房 · 文字 × 底色</span><code>data-theme="dark"</code></p>
+        <table class="matrix">
+          <thead><tr><th>前景 ＼ 背景</th><th>深松墨<code>#0C1514</code></th><th>面板<code>#13211F</code></th><th>浮起<code>#182826</code></th></tr></thead>
+          <tbody>
+            <tr><th>正文<code>#E6F0EE</code></th><td style="background:#0C1514;color:#E6F0EE"><b>15.94</b><span>AAA</span></td><td style="background:#13211F;color:#E6F0EE"><b>14.27</b><span>AAA</span></td><td style="background:#182826;color:#E6F0EE"><b>13.18</b><span>AAA</span></td></tr>
+            <tr><th>次级文字<code>#9DB5B0</code></th><td style="background:#0C1514;color:#9DB5B0"><b>8.53</b><span>AAA</span></td><td style="background:#13211F;color:#9DB5B0"><b>7.64</b><span>AAA</span></td><td style="background:#182826;color:#9DB5B0"><b>7.05</b><span>AAA</span></td></tr>
+            <tr><th>青瓷亮<code>#2DD4BF</code></th><td style="background:#0C1514;color:#2DD4BF"><b>9.95</b><span>AAA</span></td><td style="background:#13211F;color:#2DD4BF"><b>8.91</b><span>AAA</span></td><td style="background:#182826;color:#2DD4BF"><b>8.23</b><span>AAA</span></td></tr>
+            <tr><th>正常<code>#4ADE80</code></th><td style="background:#0C1514;color:#4ADE80"><b>10.63</b><span>AAA</span></td><td style="background:#13211F;color:#4ADE80"><b>9.52</b><span>AAA</span></td><td style="background:#182826;color:#4ADE80"><b>8.79</b><span>AAA</span></td></tr>
+            <tr><th>关注<code>#FBBF24</code></th><td style="background:#0C1514;color:#FBBF24"><b>11.10</b><span>AAA</span></td><td style="background:#13211F;color:#FBBF24"><b>9.94</b><span>AAA</span></td><td style="background:#182826;color:#FBBF24"><b>9.17</b><span>AAA</span></td></tr>
+            <tr><th>危急<code>#F87171</code></th><td style="background:#0C1514;color:#F87171"><b>6.70</b><span>AA</span></td><td style="background:#13211F;color:#F87171"><b>6.00</b><span>AA</span></td><td style="background:#182826;color:#F87171"><b>5.54</b><span>AA</span></td></tr>
+          </tbody>
+        </table>
+        <div class="pairs">
+          <span class="pair" style="background:#2DD4BF;color:#0C1514">深墨 · 青瓷亮<b>9.95</b></span>
+          <span class="pair" style="background:#5EEAD4;color:#0C1514">深墨 · 悬停<b>12.52</b></span>
+          <span class="pair" style="background:#0F2E2A;color:#2DD4BF">青瓷亮 · 深底<b>7.80</b></span>
+          <span class="pair" style="background:#4ADE80;color:#0C1514">深墨 · 正常<b>10.63</b></span>
+          <span class="pair" style="background:#FBBF24;color:#0C1514">深墨 · 关注<b>11.10</b></span>
+          <span class="pair" style="background:#F87171;color:#0C1514">深墨 · 危急<b>6.70</b></span>
+          <span class="pair" style="background:#10291B;color:#86EFAC">正常亮 · 深底<b>11.03</b></span>
+          <span class="pair" style="background:#2B2210;color:#FCD34D">关注亮 · 深底<b>10.87</b></span>
+          <span class="pair" style="background:#311718;color:#FCA5A5">危急亮 · 深底<b>8.73</b></span>
+        </div>
+      </div>
+    </div>
+    <p class="matrix-note">夜班病房里实心按钮和分诊实心底一律配深墨字 <code class="mono">#0C1514</code>，不用白字；浅底换成同色深底，字换亮一档的 <code class="mono">-strong</code>。</p>
+  </section>
+
+  <section class="sec wrap" id="type">
+    <div class="sec-head">
+      <div><span class="sec-no">02</span><h2>排版标尺</h2></div>
+      <p>只用系统字体，没有网络字体。界面 14、正文 16，最小 12 不再往下。所有数字等宽，体征、剂量、时间上下对齐，一眼能比。</p>
+    </div>
+    <div class="grid-75">
+      <div class="panel" style="background:var(--color-elevated);border:1px solid var(--color-line)">
+        <div class="type-row"><div class="type-meta"><b>首屏</b><span>--text-5xl · 48/1.15 · 700</span></div><p class="type-sample title-display">青瓷 Verdigris</p></div>
+        <div class="type-row"><div class="type-meta"><b>页面标题</b><span>--text-4xl · 36/1.2 · 700</span></div><p class="type-sample title-1">林致远 · 住院概览</p></div>
+        <div class="type-row"><div class="type-meta"><b>区块标题</b><span>--text-3xl · 28/1.25 · 700</span></div><p class="type-sample title-2">生命体征</p></div>
+        <div class="type-row"><div class="type-meta"><b>小节</b><span>--text-2xl · 21/1.35 · 600</span></div><p class="type-sample title-3">检验参考区间</p></div>
+        <div class="type-row"><div class="type-meta"><b>卡片标题</b><span>--text-xl · 18/1.4 · 600</span></div><p class="type-sample headline">医嘱与随访排程</p></div>
+        <div class="type-row"><div class="type-meta"><b>正文</b><span>--text-lg · 16/1.75 · 400</span></div><p class="type-sample body">入院第 5 天，生命体征平稳，计划 12-07 出院，12-31 空腹复查血脂四项和肝功能。</p></div>
+        <div class="type-row"><div class="type-meta"><b>界面</b><span>--text-md · 14/1.6 · 400</span></div><p class="type-sample callout num">阿托伐他汀钙片 20 mg · 口服 · 每晚 1 次 · 21:00</p></div>
+        <div class="type-row"><div class="type-meta"><b>说明</b><span>--text-sm · 13/1.6 · 400</span></div><p class="type-sample footnote num">参考范围 3.9–6.1 mmol/L · 采样 12-03 07:30</p></div>
+        <div class="type-row"><div class="type-meta"><b>单位 · 刻度</b><span>--text-xs · 12/1.4 · 500</span></div><p class="type-sample caption">bpm · mmHg · ℃ · % · mmol/L · μmol/L</p></div>
+      </div>
+      <div class="panel">
+        <p class="demo-label"><span>等宽体征数值规范</span><code>tabular-nums</code></p>
+        <div class="vital-label">无创血压 NIBP</div>
+        <div class="numspec-big">118/76<small>mmHg</small></div>
+        <div class="numcols">
+          <p class="numcol prop"><span class="caption">比例数字（不要用）</span><span>111.1</span><span>98.8</span><span>36.6</span></p>
+          <p class="numcol tab"><span class="caption">等宽数字（统一用）</span><span>111.1</span><span>98.8</span><span>36.6</span></p>
+        </div>
+        <ul class="rule-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>数值与单位隔一个空格</b>，单位降两档、用次级色：72 bpm。</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>小数位固定</b>：体温、HbA1c 一位；血糖、血脂一位；肌酐整数。</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>区间用短横</b>「3.9–6.1」，上限写「&lt; 3.4」，不写「~」。</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>异常不只靠颜色</b>：同时给箭头 ↑↓ 和文字「偏高」。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="controls">
+    <div class="sec-head">
+      <div><span class="sec-no">03</span><h2>核心基础控件</h2></div>
+      <p>按钮 8px 规整圆角、常规 40px 高；所有可点的东西最小 24×24。流程状态用中性和青瓷胶囊，分诊色只留给临床判读。</p>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <p class="demo-label"><span>按钮</span><code>.btn</code></p>
+        <div class="ctl-row"><span>层级</span><div class="btn-row">
+          <button class="btn btn-primary" type="button">确认医嘱</button>
+          <button class="btn btn-secondary" type="button">暂存草稿</button>
+          <button class="btn btn-ghost" type="button">查看历史</button>
+          <button class="btn btn-critical" type="button"><svg aria-hidden="true"><use href="#i-bell"/></svg>危急值上报</button>
+        </div></div>
+        <div class="ctl-row"><span>尺寸</span><div class="btn-row">
+          <button class="btn btn-primary btn-sm" type="button">小 32</button>
+          <button class="btn btn-primary" type="button">常规 40</button>
+          <button class="btn btn-primary btn-lg" type="button">大 48</button>
+        </div></div>
+        <div class="ctl-row"><span>图标 · 状态</span><div class="btn-row">
+          <button class="btn btn-secondary btn-icon" type="button" aria-label="打印"><svg aria-hidden="true"><use href="#i-print"/></svg></button>
+          <button class="btn btn-secondary btn-icon" type="button" aria-label="筛选"><svg aria-hidden="true"><use href="#i-filter"/></svg></button>
+          <button class="btn btn-secondary" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg>新增随访</button>
+          <button class="btn btn-critical-soft" type="button">撤回医嘱</button>
+          <button class="btn" type="button" aria-disabled="true">已签署</button>
+        </div></div>
+      </div>
+      <div class="panel">
+        <p class="demo-label"><span>状态胶囊 · 临床分诊徽标</span><code>.pill · .triage</code></p>
+        <div class="ctl-row"><span>流程状态</span><div class="row">
+          <span class="pill pill-primary">在院</span>
+          <span class="pill pill-primary">执行中</span>
+          <span class="pill pill-outline">待确认</span>
+          <span class="pill">已预约</span>
+          <span class="pill">已出院</span>
+        </div></div>
+        <div class="ctl-row"><span>分诊 · 实心</span><div class="row">
+          <span class="triage triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span>
+          <span class="triage triage-caution"><svg aria-hidden="true"><use href="#i-warn"/></svg>关注</span>
+          <span class="triage triage-critical"><svg aria-hidden="true"><use href="#i-crit"/></svg>危急</span>
+        </div></div>
+        <div class="ctl-row"><span>分诊 · 浅底</span><div class="row">
+          <span class="triage triage-soft triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>在参考范围</span>
+          <span class="triage triage-soft triage-caution"><svg aria-hidden="true"><use href="#i-warn"/></svg>偏高 ↑</span>
+          <span class="triage triage-soft triage-critical"><svg aria-hidden="true"><use href="#i-crit"/></svg>危急值</span>
+        </div></div>
+        <div class="ctl-row"><span>临床提醒</span><div class="row">
+          <span class="pill pill-critical">过敏：青霉素</span>
+          <span class="pill pill-caution">跌倒风险 中</span>
+          <span class="pill pill-normal">已宣教</span>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="grid-2 gap-t">
+      <div class="panel">
+        <p class="demo-label"><span>输入 · 选择 · 校验</span><code>.field</code></p>
+        <div class="fields">
+          <div class="field">
+            <label class="label" for="f-search">住院号 <small>必填</small></label>
+            <div class="input-group">
+              <span class="affix affix-start"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
+              <input class="input" id="f-search" type="search" placeholder="例：MR-260418" value="MR-260418">
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="f-ward">病区</label>
+            <span class="select-wrap"><select class="select" id="f-ward"><option>心内科 3 病区</option><option>心内科 2 病区</option><option>CCU 监护室</option></select></span>
+          </div>
+          <div class="field">
+            <label class="label" for="f-temp">体温 <small>腋温</small></label>
+            <div class="input-group">
+              <input class="input" id="f-temp" type="text" inputmode="decimal" value="36.6">
+              <span class="affix">℃</span>
+            </div>
+            <p class="hint">保留一位小数，参考 36.1–37.2</p>
+          </div>
+          <div class="field is-invalid">
+            <label class="label" for="f-sbp">收缩压 <small>mmHg</small></label>
+            <div class="input-group">
+              <input class="input" id="f-sbp" type="text" inputmode="numeric" value="320" aria-invalid="true" aria-describedby="f-sbp-err">
+              <span class="affix">mmHg</span>
+            </div>
+            <p class="error-text" id="f-sbp-err"><svg aria-hidden="true"><use href="#i-crit"/></svg>超出可录入范围 40–300，请核对后重测</p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-date">复查日期 <small>空腹</small></label>
+            <div class="input-group">
+              <input class="input" id="f-date" type="text" value="2026-12-31 08:00">
+              <span class="affix"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="f-freq">给药频次</label>
+            <span class="select-wrap"><select class="select" id="f-freq"><option>每晚 1 次 · 21:00</option><option>每日 1 次 · 08:00</option><option>每日 2 次 · 08:00 / 20:00</option></select></span>
+          </div>
+        </div>
+        <div class="field gap-t">
+          <span class="label">心率告警阈值 <small class="num">50–120 bpm</small></span>
+          <div class="range" style="--from:13.33;--to:60">
+            <div class="range-track"><div class="range-fill"></div></div>
+            <span class="range-thumb is-from" role="slider" tabindex="0" aria-label="心率下限" aria-valuemin="30" aria-valuemax="180" aria-valuenow="50"></span>
+            <span class="range-thumb is-to" role="slider" tabindex="0" aria-label="心率上限" aria-valuemin="30" aria-valuemax="180" aria-valuenow="120"></span>
+          </div>
+          <div class="range-labels"><span>30</span><span>下限 50</span><span>上限 120</span><span>180</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="demo-label"><span>开关 · 单选 · 复选 · 分段</span><code>.switch · .choice</code></p>
+        <div class="card" style="padding:4px 16px">
+          <div class="toggle-row"><div><b>危急值即时推送</b><span>推送到主治医师和责任护士</span></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="危急值即时推送"></button></div>
+          <div class="toggle-row"><div><b>夜间静音非危急提醒</b><span>22:00–07:00，危急值不受影响</span></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="夜间静音非危急提醒"></button></div>
+          <div class="toggle-row"><div><b>每 30 秒自动刷新</b><span>关闭后手动下拉刷新</span></div><button class="switch" type="button" role="switch" aria-checked="false" aria-label="每 30 秒自动刷新"></button></div>
+        </div>
+        <fieldset class="choice-group gap-t">
+          <legend>体温测量部位</legend>
+          <label class="choice"><input type="radio" name="site" checked>腋温</label>
+          <label class="choice"><input type="radio" name="site">口温</label>
+          <label class="choice"><input type="radio" name="site">耳温</label>
+        </fieldset>
+        <fieldset class="choice-group gap-t">
+          <legend>告警通知对象</legend>
+          <label class="choice"><input type="checkbox" checked>主治医师</label>
+          <label class="choice"><input type="checkbox" checked>责任护士</label>
+          <label class="choice"><input type="checkbox">患者家属</label>
+        </fieldset>
+        <div class="gap-t">
+          <span class="label" style="margin-bottom:8px">趋势时间范围</span>
+          <div class="segmented" role="group" aria-label="趋势时间范围">
+            <button type="button" aria-pressed="false">6 小时</button>
+            <button type="button" aria-pressed="true">24 小时</button>
+            <button type="button" aria-pressed="false">7 天</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub"><h3>告警条</h3><p>浅底 + 左侧色条 + 形状图标 + 一句「怎么办」</p></div>
+    <div class="grid-3">
+      <div class="alert alert-normal" role="status"><svg class="alert-ico" aria-hidden="true"><use href="#i-ok"/></svg><div><p class="alert-title">血氧已恢复正常</p><p class="alert-text">SpO₂ 连续 15 分钟 ≥ 95%，提醒已自动解除。</p></div></div>
+      <div class="alert alert-caution" role="status"><svg class="alert-ico" aria-hidden="true"><use href="#i-warn"/></svg><div><p class="alert-title">LDL-C 3.6 mmol/L 偏高</p><p class="alert-text">参考 &lt; 3.4；已加用他汀，12-31 空腹复查。</p></div></div>
+      <div class="alert alert-critical" role="alert"><svg class="alert-ico" aria-hidden="true"><use href="#i-crit"/></svg><div><p class="alert-title">危急值样式示例</p><p class="alert-text">只在需立即处置时出现，须配「已知悉」确认。</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="clinical">
+    <div class="sec-head">
+      <div><span class="sec-no">04</span><h2>临床行业组件</h2></div>
+      <p>同一位虚构患者贯穿全部组件：数值、时间、剂量彼此对得上。数值等宽大字，单位次级色，判读用分诊徽标加文字。</p>
+    </div>
+
+    <div class="patient">
+      <div class="patient-avatar" aria-hidden="true">林</div>
+      <div>
+        <p class="patient-name">林致远<small>男 · 58 岁</small></p>
+        <p class="patient-meta"><span>住院号 <b>MR-260418</b></span><span>心内科 3 病区 <b>12 床</b></span><span>入院 <b>2026-12-02</b> · 第 5 天</span><span>主治 <b>周明澜</b></span><span>诊断 <b>胸闷待查 · 血脂异常</b></span></p>
+      </div>
+      <div class="patient-flags">
+        <span class="pill pill-critical">过敏：青霉素</span>
+        <span class="pill pill-primary">在院</span>
+        <span class="pill">护理二级</span>
+      </div>
+    </div>
+
+    <div class="monitor clin-gap">
+      <div class="monitor-head">
+        <div><p class="card-title">生命体征监测</p><p class="card-meta">最近测量 2026-12-06 08:00 · 每 4 小时 · 床旁监护</p></div>
+        <div class="row">
+          <div class="segmented" role="group" aria-label="监测视图">
+            <button type="button" aria-pressed="true">实时</button>
+            <button type="button" aria-pressed="false">6 小时</button>
+            <button type="button" aria-pressed="false">24 小时</button>
+          </div>
+          <span class="pill pill-primary">监测中</span>
+        </div>
+      </div>
+      <div class="monitor-grid">
+        <div class="vital">
+          <div class="vital-head"><span class="vital-label">心率 HR</span><span class="triage triage-sm triage-soft triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span></div>
+          <div class="vital-value">72<span class="vital-unit">bpm</span></div>
+          <div class="vital-viz">
+            <svg class="vital-wave" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+              <path class="grid" d="M0 12H240M0 24H240M0 36H240" vector-effect="non-scaling-stroke"/>
+              <use class="trace" href="#ecg" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="vital-foot"><span>参考 60–100</span><span>24 h 64–81</span></div>
+        </div>
+        <div class="vital">
+          <div class="vital-head"><span class="vital-label">血氧 SpO₂</span><span class="triage triage-sm triage-soft triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span></div>
+          <div class="vital-value">98<span class="vital-unit">%</span></div>
+          <div class="vital-viz">
+            <svg class="vital-wave" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+              <path class="grid" d="M0 12H240M0 24H240M0 36H240" vector-effect="non-scaling-stroke"/>
+              <path class="trace" vector-effect="non-scaling-stroke" d="M0 40C8 40 12 10 22 10C30 10 33 24 38 26C42 27 44 22 48 23C54 24 62 40 80 40C88 40 92 10 102 10C110 10 113 24 118 26C122 27 124 22 128 23C134 24 142 40 160 40C168 40 172 10 182 10C190 10 193 24 198 26C202 27 204 22 208 23C214 24 222 40 240 40"/>
+            </svg>
+          </div>
+          <div class="vital-foot"><span>参考 ≥ 95</span><span>24 h 96–99</span></div>
+        </div>
+        <div class="vital">
+          <div class="vital-head"><span class="vital-label">血压 NIBP</span><span class="triage triage-sm triage-soft triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span></div>
+          <div class="vital-value">118/76<span class="vital-unit">mmHg</span></div>
+          <div class="vital-viz">
+            <div class="scale-row"><span class="caption">收缩</span><div class="scale" style="--lo:16.67;--hi:57.5;--pos:40"><span class="scale-band"></span><span class="scale-marker"></span></div></div>
+            <div class="scale-row"><span class="caption">舒张</span><div class="scale" style="--lo:25;--hi:61.25;--pos:45"><span class="scale-band"></span><span class="scale-marker"></span></div></div>
+          </div>
+          <div class="vital-foot"><span>参考 90–139 / 60–89</span><span>右上臂</span></div>
+        </div>
+        <div class="vital">
+          <div class="vital-head"><span class="vital-label">体温 Temp</span><span class="triage triage-sm triage-soft triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span></div>
+          <div class="vital-value">36.6<span class="vital-unit">℃</span></div>
+          <div class="vital-viz">
+            <div class="scale" style="--lo:22;--hi:44;--pos:32"><span class="scale-band"></span><span class="scale-marker"></span></div>
+            <div class="range-labels"><span>35.0</span><span>37.5</span><span>40.0</span></div>
+          </div>
+          <div class="vital-foot"><span>参考 36.1–37.2</span><span>腋温</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-75 clin-gap">
+      <div class="card">
+        <div class="card-head">
+          <div><p class="card-title">检验参考区间</p><p class="card-meta">采样 2026-12-03 07:30 · 报告 10:40 · 空腹静脉血</p></div>
+          <span class="pill pill-outline">已审核</span>
+        </div>
+        <ul class="lab-list">
+          <li class="lab">
+            <div class="lab-name">空腹血糖<small>GLU · 血浆</small></div>
+            <div class="lab-value">5.1<small>mmol/L</small></div>
+            <div><div class="scale" style="--lo:27.14;--hi:58.57;--pos:44.29"><span class="scale-band"></span><span class="scale-marker"></span></div><div class="kv"><span class="lab-ref">参考 3.9–6.1</span><span class="triage triage-sm triage-soft triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span></div></div>
+          </li>
+          <li class="lab">
+            <div class="lab-name">糖化血红蛋白<small>HbA1c</small></div>
+            <div class="lab-value">5.4<small>%</small></div>
+            <div><div class="scale" style="--lo:16.67;--hi:50;--pos:40"><span class="scale-band"></span><span class="scale-marker"></span></div><div class="kv"><span class="lab-ref">参考 4.0–6.0</span><span class="triage triage-sm triage-soft triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span></div></div>
+          </li>
+          <li class="lab">
+            <div class="lab-name">低密度脂蛋白胆固醇<small>LDL-C</small></div>
+            <div class="lab-value is-high">3.6 ↑<small>mmol/L</small></div>
+            <div><div class="scale is-caution" style="--lo:0;--hi:60;--pos:65"><span class="scale-band"></span><span class="scale-marker"></span></div><div class="kv"><span class="lab-ref">参考 &lt; 3.4</span><span class="triage triage-sm triage-caution"><svg aria-hidden="true"><use href="#i-warn"/></svg>偏高</span></div></div>
+          </li>
+          <li class="lab">
+            <div class="lab-name">肌酐<small>Cr · 男</small></div>
+            <div class="lab-value">74<small>μmol/L</small></div>
+            <div><div class="scale" style="--lo:22.5;--hi:67.5;--pos:36.67"><span class="scale-band"></span><span class="scale-marker"></span></div><div class="kv"><span class="lab-ref">参考 57–111</span><span class="triage triage-sm triage-soft triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span></div></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><p class="card-title">临床诊疗时间线</p><p class="card-meta">2026-12-02 至 12-06 · 4 个节点</p></div>
+          <span class="pill pill-primary">入院第 5 天</span>
+        </div>
+        <ol class="timeline">
+          <li class="tl">
+            <div class="tl-time">12-02<small>14:20</small></div>
+            <div class="tl-node"><span class="tl-dot is-done"></span></div>
+            <div><p class="tl-title">入院 · 心内科 3 病区 12 床</p><p class="tl-text">主诉活动后胸闷 3 天，主治周明澜接诊，开立阿司匹林肠溶片。</p></div>
+          </li>
+          <li class="tl">
+            <div class="tl-time">12-03<small>07:30</small></div>
+            <div class="tl-node"><span class="tl-dot is-caution"></span></div>
+            <div><p class="tl-title">空腹采血 <span class="triage triage-sm triage-soft triage-caution"><svg aria-hidden="true"><use href="#i-warn"/></svg>LDL-C 偏高</span></p><p class="tl-text">10:40 回报 LDL-C 3.6 mmol/L（参考 &lt; 3.4），血糖、HbA1c、肌酐均在参考范围内。</p></div>
+          </li>
+          <li class="tl">
+            <div class="tl-time">12-03<small>16:00</small></div>
+            <div class="tl-node"><span class="tl-dot is-done"></span></div>
+            <div><p class="tl-title">医嘱调整 · 加用他汀</p><p class="tl-text">阿托伐他汀钙片 20 mg 口服，每晚 1 次，当晚 21:00 首剂。</p></div>
+          </li>
+          <li class="tl">
+            <div class="tl-time">12-06<small>08:00</small></div>
+            <div class="tl-node"><span class="tl-dot"></span></div>
+            <div><p class="tl-title">晨间查房 <span class="triage triage-sm triage-soft triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>体征平稳</span></p><p class="tl-text">心率 72 bpm、血氧 98%、血压 118/76 mmHg、体温 36.6 ℃；计划 12-07 出院。</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card clin-gap">
+      <div class="orders-head">
+        <div><p class="card-title">医嘱与随访排程</p><p class="card-meta">开立 周明澜 · 4 项 · 出院后照此执行</p></div>
+        <div class="btn-row">
+          <button class="btn btn-secondary btn-sm" type="button"><svg aria-hidden="true"><use href="#i-print"/></svg>打印排程</button>
+          <button class="btn btn-primary btn-sm" type="button"><svg aria-hidden="true"><use href="#i-cal"/></svg>加入日程</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="table">
+          <thead><tr><th>项目</th><th>剂量与途径</th><th>频次与时间</th><th>开始 / 日期</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td><b>阿托伐他汀钙片</b><small>降脂 · LDL-C 偏高后加用</small></td><td>20 mg · 口服</td><td>每晚 1 次 · 21:00</td><td>2026-12-03 起<small>长期</small></td><td><span class="pill pill-primary">执行中</span></td></tr>
+            <tr><td><b>阿司匹林肠溶片</b><small>抗血小板</small></td><td>100 mg · 口服</td><td>每日 1 次 · 08:00</td><td>2026-12-02 起<small>长期</small></td><td><span class="pill pill-primary">执行中</span></td></tr>
+            <tr><td><b>复查血脂四项 + 肝功能</b><small>加用他汀满 4 周</small></td><td>空腹静脉采血</td><td>单次 · 08:00</td><td>2026-12-31<small>周四</small></td><td><span class="pill">已预约</span></td></tr>
+            <tr><td><b>心内科门诊随访</b><small>周明澜 · 带复查结果</small></td><td>门诊面诊</td><td>单次 · 09:30</td><td>2027-01-05<small>周二</small></td><td><span class="pill pill-outline">待确认</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="matrix-note">样张中的患者、医护、科室、住院号与检验结果均为虚构，只用于展示版式。</p>
+  </section>
+
+  <section class="sec wrap" id="themes">
+    <div class="sec-head">
+      <div><span class="sec-no">05</span><h2>日间门诊 × 夜班病房</h2></div>
+      <p>同一套组件、同一份结构，只换主题。卡片里的示范顶栏用 <code class="mono">.topbar-static</code>，不贴顶，不会在滚动时盖住内容。</p>
+    </div>
+    <div class="grid-2">
+      <article class="theme-card" data-theme="light">
+        <header class="topbar topbar-static">
+          <div class="topbar-inner">
+            <span class="brand"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-pulse"/></svg></span>青瓷</span>
+            <nav class="topbar-links" aria-label="日间示范导航"><a href="#themes" aria-current="page">监护</a><a href="#clinical">医嘱</a><a href="#clinical">检验</a></nav>
+            <div class="topbar-actions"><span class="pill pill-primary">日间</span></div>
+          </div>
+        </header>
+        <div class="theme-body">
+          <div class="theme-who"><b>林致远 · 12 床</b><span>MR-260418 · 12-06 08:00</span></div>
+          <div class="theme-vitals">
+            <div class="tv"><div class="vital-head"><span class="vital-label">心率</span><span class="triage triage-sm triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span></div><div class="vital-value">72<span class="vital-unit">bpm</span></div></div>
+            <div class="tv"><div class="vital-head"><span class="vital-label">血氧</span><span class="triage triage-sm triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span></div><div class="vital-value">98<span class="vital-unit">%</span></div></div>
+          </div>
+          <div class="alert alert-caution"><svg class="alert-ico" aria-hidden="true"><use href="#i-warn"/></svg><div><p class="alert-title">LDL-C 3.6 mmol/L 偏高</p><p class="alert-text">已加用他汀，12-31 空腹复查。</p></div></div>
+          <div class="btn-row"><button class="btn btn-primary" type="button">确认医嘱</button><button class="btn btn-secondary" type="button">稍后</button><button class="btn btn-ghost" type="button">查看趋势</button></div>
+        </div>
+        <footer class="theme-cap"><span><b>日间门诊</b> · 默认 :root</span><span>正文 16.62 : 1 · 次级 6.63 : 1 · 白字按钮 5.47 : 1</span></footer>
+      </article>
+
+      <article class="theme-card" data-theme="dark">
+        <header class="topbar topbar-static">
+          <div class="topbar-inner">
+            <span class="brand"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-pulse"/></svg></span>青瓷</span>
+            <nav class="topbar-links" aria-label="夜班示范导航"><a href="#themes" aria-current="page">监护</a><a href="#clinical">医嘱</a><a href="#clinical">检验</a></nav>
+            <div class="topbar-actions"><span class="pill pill-primary">夜班</span></div>
+          </div>
+        </header>
+        <div class="theme-body">
+          <div class="theme-who"><b>林致远 · 12 床</b><span>MR-260418 · 12-06 08:00</span></div>
+          <div class="theme-vitals">
+            <div class="tv"><div class="vital-head"><span class="vital-label">心率</span><span class="triage triage-sm triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span></div><div class="vital-value">72<span class="vital-unit">bpm</span></div></div>
+            <div class="tv"><div class="vital-head"><span class="vital-label">血氧</span><span class="triage triage-sm triage-normal"><svg aria-hidden="true"><use href="#i-ok"/></svg>正常</span></div><div class="vital-value">98<span class="vital-unit">%</span></div></div>
+          </div>
+          <div class="alert alert-caution"><svg class="alert-ico" aria-hidden="true"><use href="#i-warn"/></svg><div><p class="alert-title">LDL-C 3.6 mmol/L 偏高</p><p class="alert-text">已加用他汀，12-31 空腹复查。</p></div></div>
+          <div class="btn-row"><button class="btn btn-primary" type="button">确认医嘱</button><button class="btn btn-secondary" type="button">稍后</button><button class="btn btn-ghost" type="button">查看趋势</button></div>
+        </div>
+        <footer class="theme-cap"><span><b>夜班病房</b> · data-theme="dark"</span><span>正文 15.94 : 1 · 次级 8.53 : 1 · 深墨字按钮 9.95 : 1</span></footer>
+      </article>
+    </div>
+<pre class="code">&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="components.css"&gt;
+&lt;html <span class="k">data-theme="dark"</span>&gt;      整页夜班病房；只换一块就把 data-theme 加在那一块上</pre>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span>青瓷 Verdigris · 医疗健康 / 临床监测 / 生命科学设计系统 · v1.0</span>
+  <span>CC0-1.0 · 只用系统字体 · 样张数据均为虚构</span>
+</footer>
+
+</body>
+</html>

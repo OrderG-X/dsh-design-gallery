@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600,initial-scale=1">
+<meta name="dsh-design" content="diagram">
+<title>多活架构 · 星枢 StarMesh 架构评审图谱</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="diagram.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="43" height="43" rx="10" fill="#0F172A"/>
+        <path d="M22 7 L25.2 18.8 L37 22 L25.2 25.2 L22 37 L18.8 25.2 L7 22 L18.8 18.8 Z" fill="#FFFFFF"/>
+        <circle cx="22" cy="22" r="3.6" fill="#1D4ED8"/>
+        <circle cx="11" cy="11" r="2.6" fill="#2BB3A3"/>
+        <circle cx="33" cy="33" r="2.6" fill="#E59A3C"/>
+      </svg>
+      <div>
+        <p class="kicker">星枢 · StarMesh 单元化多活平台 <em>· 架构评审图谱</em></p>
+        <h1>两地三中心云原生多活系统架构</h1>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="图谱切换">
+      <a class="tab on" href="01-architecture.html" aria-current="page"><b>01</b>多活架构</a>
+      <a class="tab" href="02-research-flow.html"><b>02</b>技术路线</a>
+      <a class="tab" href="03-roadmap.html"><b>03</b>年度演进</a>
+    </nav>
+  </header>
+
+  <main class="p" style="--x:20px;--y:104px;--w:1200px;--h:848px">
+    <section class="layer p c-blue" style="--y:0;--w:1200px;--h:92px"><div class="lab"><b>L1</b><span>全局调度层</span></div></section>
+    <section class="layer p c-blue" style="--y:132px;--w:1200px;--h:86px"><div class="lab"><b>L2</b><span>边缘接入层</span></div></section>
+    <section class="layer p c-teal" style="--y:258px;--w:1200px;--h:268px"><div class="lab"><b>L3</b><span>单元化<br>业务集群</span></div></section>
+    <section class="layer p c-amber" style="--y:570px;--w:1200px;--h:278px"><div class="lab"><b>L4</b><span>数据与<br>消息底座</span></div></section>
+
+    <div class="cell p c-teal" style="--x:148px;--y:272px;--w:380px;--h:240px"><div class="cell-hd"><b>华东主单元 · Cell-A</b><em class="chip">读写 50%</em></div></div>
+    <div class="cell p c-teal" style="--x:804px;--y:272px;--w:380px;--h:240px"><div class="cell-hd"><b>华北多活单元 · Cell-B</b><em class="chip">读写 50%</em></div></div>
+
+    <svg class="wires" width="1200" height="848" viewBox="0 0 1200 848" aria-hidden="true">
+      <defs>
+        <marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1D4ED8"/></marker>
+        <marker id="at" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0F766E"/></marker>
+        <marker id="aa" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#B45309"/></marker>
+        <marker id="as" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker>
+      </defs>
+      <path class="w b" d="M528 46 H568" marker-end="url(#ab)"/>
+      <path class="w b d" d="M804 46 H764" marker-end="url(#ab)"/>
+      <path class="w b" d="M666 78 V112 H338 V144" marker-end="url(#ab)"/>
+      <path class="w b" d="M666 112 H994 V144" marker-end="url(#ab)"/>
+      <circle class="dot b" cx="666" cy="112" r="4"/>
+      <path class="w b d" d="M528 175 H804" marker-start="url(#ab)" marker-end="url(#ab)"/>
+      <path class="w b" d="M338 206 V272" marker-end="url(#ab)"/>
+      <path class="w b" d="M994 206 V272" marker-end="url(#ab)"/>
+
+      <path class="w t" d="M216 422 V446" marker-end="url(#at)"/>
+      <path class="w t" d="M338 422 V446" marker-end="url(#at)"/>
+      <path class="w t" d="M460 422 V446" marker-end="url(#at)"/>
+      <path class="w t" d="M872 422 V446" marker-end="url(#at)"/>
+      <path class="w t" d="M994 422 V446" marker-end="url(#at)"/>
+      <path class="w t" d="M1116 422 V446" marker-end="url(#at)"/>
+
+      <path class="w s d" d="M568 392 H528" marker-start="url(#as)" marker-end="url(#as)"/>
+      <path class="w s d" d="M764 392 H804" marker-start="url(#as)" marker-end="url(#as)"/>
+      <path class="w s d" d="M666 472 V615" marker-end="url(#as)"/>
+
+      <path class="w t" d="M338 512 V590" marker-end="url(#at)"/>
+      <path class="w t" d="M994 512 V590" marker-end="url(#at)"/>
+
+      <path class="w a" d="M528 629 H804" marker-start="url(#aa)" marker-end="url(#aa)"/>
+      <path class="w a d" d="M338 668 V725 H568" marker-end="url(#aa)"/>
+      <path class="w a d" d="M764 725 H994 V668" marker-end="url(#aa)"/>
+      <path class="w a" d="M666 760 V784" marker-end="url(#aa)"/>
+    </svg>
+
+    <div class="n p c-blue" style="--x:148px;--y:14px;--w:380px;--h:64px"><b>DNS 智能解析</b><span>就近解析 · 健康探测 5 s</span></div>
+    <div class="n key p c-blue" style="--x:568px;--y:14px;--w:196px;--h:64px"><b>单元路由规则引擎</b><span>号段 → 单元映射</span></div>
+    <div class="n dash p c-blue" style="--x:804px;--y:14px;--w:380px;--h:64px"><b>全局流量配比</b><span class="mono">Anycast · 50% / 50%</span></div>
+
+    <div class="n p c-blue" style="--x:148px;--y:144px;--w:380px;--h:62px"><b>华东 A 区 · 边缘安全网关</b><span>TLS 1.3 · WAF · 限流熔断</span></div>
+    <div class="n p c-blue" style="--x:804px;--y:144px;--w:380px;--h:62px"><b>华北 B 区 · 边缘安全网关</b><span>TLS 1.3 · WAF · 限流熔断</span></div>
+
+    <div class="n ctr p c-teal" style="--x:162px;--y:318px;--w:108px;--h:104px"><b>订单交易</b><span>幂等下单</span><span class="hl">12 实例</span></div>
+    <div class="n ctr p c-teal" style="--x:284px;--y:318px;--w:108px;--h:104px"><b>账户账务</b><span>强一致</span><span class="hl">RPO = 0</span></div>
+    <div class="n ctr p c-teal" style="--x:406px;--y:318px;--w:108px;--h:104px"><b>风控引擎</b><span>实时决策</span><span class="hl">P99 9 ms</span></div>
+    <div class="n row mid dash p c-teal" style="--x:162px;--y:446px;--w:352px;--h:50px"><b>服务网格</b><span>单元内闭环 · 不跨城调用</span></div>
+
+    <div class="n ctr p c-teal" style="--x:818px;--y:318px;--w:108px;--h:104px"><b>订单交易</b><span>幂等下单</span><span class="hl">12 实例</span></div>
+    <div class="n ctr p c-teal" style="--x:940px;--y:318px;--w:108px;--h:104px"><b>账户账务</b><span>强一致</span><span class="hl">RPO = 0</span></div>
+    <div class="n ctr p c-teal" style="--x:1062px;--y:318px;--w:108px;--h:104px"><b>风控引擎</b><span>实时决策</span><span class="hl">P99 9 ms</span></div>
+    <div class="n row mid dash p c-teal" style="--x:818px;--y:446px;--w:352px;--h:50px"><b>服务网格</b><span>单元内闭环 · 不跨城调用</span></div>
+
+    <div class="n ctr dash p c-slate" style="--x:568px;--y:312px;--w:196px;--h:160px"><em>第三中心</em><b>仲裁中心</b><b class="mono">Arbiter-C</b><span>防脑裂 · 多数派选主</span></div>
+
+    <div class="n p c-amber" style="--x:148px;--y:590px;--w:380px;--h:78px"><b>分布式数据库 · 主集群</b><span>华东 · 3 副本 · 64 分片</span></div>
+    <div class="n p c-amber" style="--x:804px;--y:590px;--w:380px;--h:78px"><b>分布式数据库 · 多活集群</b><span>华北 · 3 副本 · 多数派提交</span></div>
+    <div class="n ctr dash p c-amber" style="--x:568px;--y:690px;--w:196px;--h:70px"><b>Binlog 同步管道</b><span>跨城 · 双向回放</span></div>
+    <div class="n row tint p c-amber" style="--x:148px;--y:784px;--w:1036px;--h:48px"><b>分布式消息总线</b><span>领域事件广播 · 跨城有序投递 · 至少一次语义</span></div>
+
+    <span class="pill c-blue mono" style="--x:502px;--y:112px">50%</span>
+    <span class="pill c-blue mono" style="--x:830px;--y:112px">50%</span>
+    <span class="pill c-blue" style="--x:666px;--y:175px">故障互备</span>
+    <span class="pill c-blue" style="--x:338px;--y:238px">号段 00–49</span>
+    <span class="pill c-blue" style="--x:994px;--y:238px">号段 50–99</span>
+    <span class="pill c-teal mono" style="--x:338px;--y:548px">gRPC ≤ 4 ms</span>
+    <span class="pill c-teal mono" style="--x:994px;--y:548px">gRPC ≤ 4 ms</span>
+    <span class="pill c-slate" style="--x:666px;--y:548px">多数派仲裁</span>
+    <span class="pill c-amber" style="--x:666px;--y:629px">同步复制 ≤ 18 ms</span>
+    <span class="pill c-amber" style="--x:453px;--y:725px">异步日志 ≤ 180 ms</span>
+    <span class="pill c-amber" style="--x:879px;--y:725px">回放 · 冲突检测</span>
+  </main>
+
+  <aside class="side p" style="--x:1240px;--y:104px;--w:340px;--h:848px">
+    <h2>架构约束与 SLO</h2>
+    <p class="sub">01 / 02 / 03 三屏同一口径</p>
+    <ul class="slo">
+      <li class="c-slate"><div class="row"><span>可用性</span><em>年度 SLA</em></div><b>99.99%</b></li>
+      <li class="c-amber"><div class="row"><span>核心账务</span><em>多数派同步</em></div><b>RPO = 0</b></li>
+      <li class="c-blue"><div class="row"><span>单元切流</span><em>演练实测 28 s</em></div><b>RTO ≤ 30 s</b></li>
+      <li class="c-teal"><div class="row"><span>目标并发</span><em>压测峰值</em></div><b>120,000 QPS</b></li>
+    </ul>
+    <div class="sec">
+      <h3>设计约束</h3>
+      <ol class="rules">
+        <li><b>1</b>单元内调用闭环，不跨城同步调用</li>
+        <li><b>2</b>核心账务多数派同步，其余异步</li>
+        <li><b>3</b>仲裁中心只投票，不承载业务流量</li>
+        <li><b>4</b>按号段切流，故障可秒级回切</li>
+      </ol>
+    </div>
+    <div class="sec push">
+      <h3>图例</h3>
+      <ul class="legend">
+        <li><i class="sw c-blue"></i>接入调度</li>
+        <li><i class="sw c-teal"></i>核心业务</li>
+        <li><i class="sw c-amber"></i>存储同步</li>
+        <li><i class="sw c-slate"></i>仲裁 · 全局</li>
+        <li><svg width="34" height="12" viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6 H26" stroke="#334155" stroke-width="2"/><path d="M24 1 L34 6 L24 11 Z" fill="#334155"/></svg>调用 / 复制</li>
+        <li><svg width="34" height="12" viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6 H26" stroke="#334155" stroke-width="2" stroke-dasharray="6 5"/><path d="M24 1 L34 6 L24 11 Z" fill="#334155"/></svg>心跳 / 异步</li>
+      </ul>
+    </div>
+  </aside>
+
+  <footer class="foot">
+    <span><b>图 1 / 3</b> · 虚构示例系统，指标为设计演示口径 · 原创 CC0-1.0</span>
+    <span>星枢 StarMesh 架构评审 · 评审版 v2.6 · 2026-12</span>
+  </footer>
+</div>
+</body>
+</html>

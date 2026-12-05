@@ -1,0 +1,186 @@
+/* 设计系统「青瓷 Verdigris」的设计变量：精准临床、数字医疗、生命科学、个人健康管理。
+   医用瓷白画布、薄荷石面分层、深翠墨字；青瓷绿只给可以点的东西；正常 / 关注 / 危急三种分诊色只给体征和告警。
+   用法：每屏先 <link rel="stylesheet" href="tokens.css">，再 link components.css；<body class="canvas"> 铺底色和默认字体。
+   两套主题：默认「日间门诊」（浅色，也可写 data-theme="light"，在深色里嵌一块浅色）；data-theme="dark" 是「夜班病房」。
+   给某一块加 data-theme 就只换那一块，组件不用改。所有对比度按 WCAG 2.x 公式算，取两位小数后舍去。 */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 中性：画布、表面、线、字（换主题只改这里） */
+  --color-bg: #FAFDFC;              /* 医用瓷白：整页画布（深翠墨字 16.62:1） */
+  --color-surface: #EFF5F3;         /* 薄荷石面：卡片槽、分组、侧栏（深翠墨字 15.41:1） */
+  --color-surface-2: #E3EDEA;       /* 次表面：表头、分段槽、按下态（深翠墨字 14.23:1，次级字 5.68:1） */
+  --color-elevated: #FFFFFF;        /* 浮起：槽里的白卡、弹层、监护卡（深翠墨字 17.01:1） */
+  --color-line: #D5E2DE;            /* 轻边线：行间分隔、卡片描边、刻度底 */
+  --color-line-strong: #6B8781;     /* 控件边：输入框、单选、复选（对 bg 3.79:1，对 surface 3.51:1） */
+  --color-text: #0F1F1D;            /* 深翠墨 · 主文字（对 bg 16.62:1） */
+  --color-muted: #47605B;           /* 次级文字：单位、说明、表头（对 bg 6.63:1，对 surface 6.15:1，对白 6.79:1） */
+
+  /* 交互：青瓷绿，只给按钮、链接、选中、开关、焦点 */
+  --color-primary: #0F766E;         /* 青瓷绿：主按钮实心（白字 5.47:1），作文字对 bg 5.34:1 */
+  --color-primary-hover: #115E59;   /* 悬停 / 按下（白字 7.58:1） */
+  --color-primary-soft: #E1F1EE;    /* 青瓷浅底：选中行、当前导航、信息提示（青瓷字 4.69:1，悬停色字 6.50:1） */
+  --color-primary-ink: #FFFFFF;     /* 青瓷实心上的字 */
+  --color-primary-text: #0F766E;    /* 青瓷作文字：链接、文字按钮（对 bg 5.34:1，对白 5.47:1） */
+
+  /* 分诊语义：只给生命体征、检验结果、告警。实心底配白字；浅底上的字用更深一档的 -strong */
+  --color-normal: #15803D;          /* 正常翠绿（白字 5.01:1，作文字对 bg 4.90:1、对白 5.01:1、对 surface 4.54:1） */
+  --color-normal-strong: #166534;   /* 正常 · 浅底上的字（对 normal-soft 6.29:1） */
+  --color-normal-soft: #E7F4EB;
+  --color-caution: #B45309;         /* 关注琥珀（白字 5.02:1，作文字对 bg 4.90:1、对白 5.02:1、对 surface 4.54:1） */
+  --color-caution-strong: #92400E;  /* 关注 · 浅底上的字（对 caution-soft 6.29:1） */
+  --color-caution-soft: #FBF0E1;
+  --color-critical: #B91C1C;        /* 危急警示红（白字 6.47:1，作文字对 bg 6.32:1、对白 6.47:1、对 surface 5.86:1） */
+  --color-critical-strong: #991B1B; /* 危急 · 浅底上的字（对 critical-soft 7.19:1） */
+  --color-critical-soft: #FBEBEB;
+  --color-status-ink: #FFFFFF;      /* 分诊实心底上的字 */
+
+  /* 其他 */
+  --color-inverse: #0F1F1D;         /* 反色：工具提示、轻提示 */
+  --color-inverse-ink: #E6F0EE;
+  --color-overlay: rgb(15 31 29 / 0.40);          /* 遮罩：弹层后面 */
+  --color-nav: rgb(250 253 252 / 0.90);           /* 贴顶栏：九成瓷白 + 背景模糊 */
+  --color-focus: rgb(15 118 110 / 0.40);          /* 焦点环：3px 青瓷晕 */
+  --color-track: #D5E2DE;           /* 量尺、进度、开关关闭时的轨道 */
+  --color-knob: #FFFFFF;            /* 开关、拖柄的圆钮 */
+  --color-wave: #0F766E;            /* 监护波形线 */
+  --color-wave-grid: #E3EDEA;       /* 波形网格 */
+
+  /* 阴影：只给浮起来的东西；病房屏幕要平静，最多两层、透明度 ≤ 12% */
+  --shadow-xs: 0 1px 2px rgb(15 31 29 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(15 31 29 / 0.05), 0 4px 12px -4px rgb(15 31 29 / 0.08);
+  --shadow-md: 0 2px 4px rgb(15 31 29 / 0.05), 0 12px 28px -10px rgb(15 31 29 / 0.12);
+  --ring-hairline: inset 0 0 0 1px var(--color-line);
+}
+
+:root {
+  /* 字体：只用系统字体；数字一律等宽（tabular-nums），体征、剂量、时间上下对齐 */
+  --font-sans: system-ui, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
+  --numeric: tabular-nums;
+
+  /* 字号阶梯：界面 14，正文 16，体征大数字 40–56；最小 12，不再往下 */
+  --text-xs: 12px;    /* 单位、刻度、角标 */
+  --text-sm: 13px;    /* 说明、表头、时间戳 */
+  --text-md: 14px;    /* 界面、按钮、表格 */
+  --text-lg: 16px;    /* 正文 */
+  --text-xl: 18px;    /* 卡片标题 */
+  --text-2xl: 21px;   /* 小节标题 */
+  --text-3xl: 28px;   /* 区块标题 */
+  --text-4xl: 36px;   /* 页面标题 */
+  --text-5xl: 48px;   /* 首屏标题 */
+  --text-vital: 40px;     /* 体征主数值 */
+  --text-vital-lg: 56px;  /* 监护大屏主数值 */
+
+  /* 字重 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* 行高 */
+  --leading-tight: 1.15;   /* 标题、体征数字 */
+  --leading-snug: 1.4;     /* 界面、表格 */
+  --leading-normal: 1.6;   /* 说明 */
+  --leading-relaxed: 1.75; /* 中文正文 */
+
+  /* 字距 */
+  --tracking-title: -0.015em;
+  --tracking-vital: -0.02em;
+  --tracking-eyebrow: 0.08em;
+
+  /* 版心 */
+  --container: 1200px;
+  --gutter: 32px;
+  --measure: 36em;
+
+  /* 间距：4px 起步；组件内 8–20，卡片之间 16–20，区块之间 64–96 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+
+  /* 控件与点击目标：最小 24×24，常规 40 */
+  --target-min: 24px;
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 48px;
+
+  /* 圆角：克制，像仪器面板 */
+  --radius-xs: 4px;      /* 色点、刻度标记 */
+  --radius-sm: 6px;      /* 徽标、小按钮 */
+  --radius-md: 8px;      /* 控件、按钮 */
+  --radius-lg: 12px;     /* 卡片、监护格 */
+  --radius-xl: 16px;     /* 大面板、主题对比卡 */
+  --radius-full: 999px;  /* 状态胶囊、开关 */
+
+  /* 线 */
+  --hairline: 1px;
+  --rule: 2px;
+
+  /* 层级 */
+  --z-nav: 50;
+  --z-overlay: 80;
+
+  /* 动效：短、稳、不弹；病区屏幕不做闪烁动画 */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+}
+
+/* 夜班病房：低眩光深松墨底，不用纯黑；青瓷调亮成高辨识的 #2DD4BF，实心按钮配深墨字；
+   分诊色整体提亮一档，浅底改成同色深底。<html data-theme="dark">（或给某一块加）。
+   网页要跟随系统时，把选择器换成 @media (prefers-color-scheme: dark) { :root { … } } */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0C1514;              /* 深松墨画布（正文 15.94:1） */
+  --color-surface: #13211F;         /* 面板（正文 14.27:1） */
+  --color-surface-2: #1B2E2B;       /* 表头、分段槽（正文 12.26:1，次级字 6.56:1） */
+  --color-elevated: #182826;        /* 浮起：监护卡、弹层（深色里亮一档表达高度，正文 13.18:1） */
+  --color-line: #26403C;
+  --color-line-strong: #5E7D77;     /* 控件边（对 bg 4.12:1，对面板 3.69:1） */
+  --color-text: #E6F0EE;            /* 正文（对 bg 15.94:1） */
+  --color-muted: #9DB5B0;           /* 次级文字（对 bg 8.53:1，对面板 7.64:1，对浮起 7.05:1） */
+
+  --color-primary: #2DD4BF;         /* 高辨识青瓷亮色：实心按钮配深墨字 9.95:1 */
+  --color-primary-hover: #5EEAD4;   /* 悬停（深墨字 12.52:1） */
+  --color-primary-soft: #0F2E2A;    /* 青瓷深底：选中行、当前导航（亮青瓷字 7.80:1） */
+  --color-primary-ink: #0C1514;
+  --color-primary-text: #2DD4BF;    /* 作文字对 bg 9.95:1，对面板 8.91:1 */
+
+  --color-normal: #4ADE80;          /* 对 bg 10.63:1，对面板 9.52:1；实心底配深墨字 10.63:1 */
+  --color-normal-strong: #86EFAC;   /* 对 normal-soft 11.03:1 */
+  --color-normal-soft: #10291B;
+  --color-caution: #FBBF24;         /* 对 bg 11.10:1，对面板 9.94:1；实心底配深墨字 11.10:1 */
+  --color-caution-strong: #FCD34D;  /* 对 caution-soft 10.87:1 */
+  --color-caution-soft: #2B2210;
+  --color-critical: #F87171;        /* 对 bg 6.70:1，对面板 6.00:1；实心底配深墨字 6.70:1 */
+  --color-critical-strong: #FCA5A5; /* 对 critical-soft 8.73:1 */
+  --color-critical-soft: #311718;
+  --color-status-ink: #0C1514;
+
+  --color-inverse: #E6F0EE;
+  --color-inverse-ink: #0F1F1D;
+  --color-overlay: rgb(0 0 0 / 0.56);
+  --color-nav: rgb(12 21 20 / 0.90);
+  --color-focus: rgb(45 212 191 / 0.50);
+  --color-track: #26403C;
+  --color-knob: #E6F0EE;
+  --color-wave: #2DD4BF;
+  --color-wave-grid: #1B2E2B;
+
+  --shadow-xs: 0 0 0 1px rgb(230 240 238 / 0.05);
+  --shadow-sm: 0 0 0 1px rgb(230 240 238 / 0.06), 0 6px 16px -6px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 0 0 1px rgb(230 240 238 / 0.07), 0 16px 32px -12px rgb(0 0 0 / 0.6);
+  --ring-hairline: inset 0 0 0 1px var(--color-line);
+}

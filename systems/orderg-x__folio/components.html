@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="web">
+<title>组件 · 素纸 Folio</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  .sym { display: none; }
+
+  /* ── 样张自己的版面（不属于组件）──────────────────── */
+  .mast { padding-top: var(--space-5); }
+  .mast-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); padding-bottom: var(--space-2); font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+  .mast-top b { font-weight: var(--weight-medium); color: var(--color-accent); }
+  .mast-main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-6); align-items: end; padding: var(--space-7) 0; }
+  .mast-name { grid-column: span 8; min-width: 0; display: grid; gap: var(--space-5); }
+  .mast-display { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-5); row-gap: 0 var(--space-3); }
+  .mast-display .latin { font: italic var(--weight-regular) var(--text-6xl)/var(--lh-6xl) var(--font-serif); letter-spacing: var(--tracking-tight); color: var(--color-text); }
+  .mast-sub { display: grid; gap: var(--space-3); }
+  .mast-sub .lead { max-width: 22em; }
+  .mast-sub .en { margin: 0; max-width: 34em; font: italic var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-serif); color: var(--color-muted); }
+  .mast-label { grid-column: span 4; min-width: 0; display: grid; gap: var(--space-4); align-content: end; padding-left: var(--space-5); border-left: var(--rule-thin) solid var(--color-line-strong); }
+  .vol { display: grid; gap: var(--space-2); justify-items: start; }
+  .vol-label { margin: 0; font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+  .vol-no { margin: 0; display: flex; align-items: center; gap: var(--space-4); font: var(--weight-bold) var(--text-6xl)/var(--lh-6xl) var(--font-serif); letter-spacing: 0.01em; font-variant-numeric: var(--numeric); color: var(--color-text); }
+  .vol-list { margin: 0; display: grid; font-variant-numeric: var(--numeric); }
+  .vol-list div { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--space-3); padding: var(--space-2) 0; border-top: var(--rule-thin) solid var(--color-line); font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); }
+  .vol-list dt { font-family: var(--font-mono); letter-spacing: var(--tracking-cjk); color: var(--color-muted); }
+  .vol-list dd { margin: 0; color: var(--color-text); }
+
+  .creed { border-top: var(--rule-mid) solid var(--color-rule); padding-top: var(--rule-gap); }
+  .creed-inner { border-top: var(--rule-thin) solid var(--color-rule); padding: var(--space-7) 0; }
+  .creed-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-6); align-items: start; }
+  .creed-intro { grid-column: span 4; min-width: 0; display: grid; gap: var(--space-4); align-content: start; }
+  .creed-list { grid-column: span 8; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--gutter); }
+  .creed-item { min-width: 0; display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-4); border-top: var(--rule-mid) solid var(--color-rule); }
+  .creed-item h3 { margin: 0; font: var(--weight-bold) var(--text-lg)/var(--lh-md) var(--font-serif); letter-spacing: 0.01em; color: var(--color-text); }
+  .creed-item p { margin: 0; font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans); color: var(--color-muted); }
+
+  .toks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4) var(--gutter); }
+  .tok { min-width: 0; display: grid; gap: var(--space-2); align-content: start; }
+  .tok > p { margin: 0; }
+  .tok-chip { display: flex; align-items: flex-end; height: 72px; padding: var(--space-2) var(--space-3); border: var(--rule-thin) solid var(--color-line); font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: 0.02em; }
+  .tok-name { font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-mono); color: var(--color-muted); white-space: nowrap; }
+  .tok-val { font: var(--weight-medium) var(--text-sm)/var(--lh-sm) var(--font-sans); font-variant-numeric: var(--numeric); color: var(--color-text); white-space: nowrap; }
+  .tok-note { font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); color: var(--color-muted); }
+
+  .toc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: var(--rule-thin) solid var(--color-line); border-left: var(--rule-thin) solid var(--color-line); }
+  .toc a { display: grid; gap: 2px; align-content: center; min-height: var(--control-lg); padding: var(--space-2) var(--space-4); border-right: var(--rule-thin) solid var(--color-line); border-bottom: var(--rule-thin) solid var(--color-line); color: var(--color-text); text-decoration: none; transition: background-color var(--dur-fast) var(--ease); }
+  .toc a:hover { background: var(--color-primary-soft); }
+  .toc b { font: var(--weight-medium) var(--text-sm)/var(--lh-sm) var(--font-sans); color: var(--color-text); }
+  .toc span { font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: var(--tracking-cjk); text-transform: uppercase; color: var(--color-muted); white-space: nowrap; }
+
+  .sec { margin-top: var(--space-9); border-top: var(--rule-mid) solid var(--color-rule); padding-top: var(--rule-gap); }
+  .sec-inner { border-top: var(--rule-thin) solid var(--color-rule); padding-top: var(--space-5); }
+  .sec-head { display: grid; grid-template-columns: 48px minmax(0, 4fr) minmax(0, 7fr); column-gap: var(--gutter); row-gap: var(--space-3); align-items: start; margin-bottom: var(--space-6); }
+  .sec-no { display: grid; gap: var(--space-2); justify-items: start; font: var(--weight-bold) var(--text-2xl)/1 var(--font-serif); letter-spacing: 0.01em; font-variant-numeric: var(--numeric); color: var(--color-accent); }
+  .sec-title { display: grid; gap: var(--space-2); min-width: 0; }
+  .sec-title .en { margin: 0; font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+  .sec-desc { margin: 0; max-width: 34em; font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans); color: var(--color-muted); }
+  .sub { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-4); row-gap: var(--space-2); margin: var(--space-7) 0 var(--space-4); }
+  .sub:first-child { margin-top: 0; }
+  .sub::after { content: ""; flex: 1 1 0; min-width: var(--space-4); height: var(--rule-thin); background: var(--color-line); align-self: center; }
+  .sub h3 { margin: 0; font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans); color: var(--color-text); }
+  .sub .en { font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+  .sub .note { font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); color: var(--color-muted); }
+
+  .g-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+  .g-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+  .g-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+  .g-64 { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: var(--space-6); align-items: start; }
+  .g-73 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: var(--space-6); align-items: start; }
+  .g-stretch { align-items: stretch; }
+  .demo { min-width: 0; padding: var(--space-5); border: var(--rule-thin) solid var(--color-line); background: var(--color-surface); }
+  .demo-2 { background: var(--color-surface-2); }
+  .demo-paper { background: var(--color-bg); }
+  .demo-flush { padding: 0; overflow: hidden; }
+  .lab { margin: 0 0 var(--space-3); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-3); row-gap: 0 var(--space-2); font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: var(--tracking-cjk); color: var(--color-muted); }
+  .lab b { font-weight: var(--weight-medium); letter-spacing: var(--tracking-cjk); color: var(--color-text); }
+  .lab i { font-style: normal; letter-spacing: 0.02em; color: var(--color-muted); }
+  .note { margin: var(--space-3) 0 0; max-width: var(--measure); font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); color: var(--color-muted); }
+  .demo .note { max-width: none; }
+  .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+  .do, .dont { min-width: 0; padding: var(--space-3) var(--space-4); border: var(--rule-thin) solid var(--color-line); border-top: var(--rule-mid) solid var(--color-rule); background: var(--color-surface); }
+  .dont { border-top-style: dashed; }
+  .do h4, .dont h4 { margin: 0 0 var(--space-2); font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: var(--tracking-cjk); color: var(--color-muted); }
+  .do ul, .dont ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans); color: var(--color-text); }
+  .do li, .dont li { display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: var(--space-2); }
+  .do li::before, .dont li::before { content: ""; align-self: center; width: 12px; height: var(--rule-thin); background: var(--color-line-strong); }
+
+  /* 色彩矩阵 */
+  .sw-big { margin: 0; min-width: 0; display: grid; gap: var(--space-3); align-content: start; }
+  .sw-big .sw-chip { display: flex; align-items: flex-end; justify-content: space-between; height: 128px; padding: var(--space-3) var(--space-4); border: var(--rule-thin) solid var(--color-line); font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: 0.02em; }
+  .sw-big figcaption { display: grid; gap: 2px; }
+  .sw-big figcaption p { margin: 0; }
+  .sw-big .nm { font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans); color: var(--color-text); }
+  .sw-big .nm span { margin-left: var(--space-2); font: var(--weight-regular) var(--text-xs)/var(--lh-sm) var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+  .sw-big .hx { font: var(--weight-medium) var(--text-sm)/var(--lh-sm) var(--font-mono); font-variant-numeric: var(--numeric); color: var(--color-text); }
+  .sw-big figcaption .hx { margin-top: var(--space-2); }
+  .sw-big .rt { font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); font-variant-numeric: var(--numeric); color: var(--color-muted); }
+  .panel { min-width: 0; padding: var(--space-5); border: var(--rule-thin) solid var(--color-line-strong); }
+  .panel-title { margin: 0 0 var(--space-4); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans); color: var(--color-text); }
+  .panel-title span { font: var(--weight-regular) var(--text-xs)/var(--lh-sm) var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+  .ct { width: 100%; min-width: 440px; border-collapse: collapse; font-variant-numeric: var(--numeric); }
+  .ct th { padding: 0 var(--space-2) var(--space-2); border-bottom: var(--rule-mid) solid var(--color-rule); text-align: left; font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: var(--tracking-cjk); color: var(--color-muted); white-space: nowrap; }
+  .ct th.is-r, .ct .ratio { text-align: right; }
+  .ct td { padding: 6px var(--space-2); border-bottom: var(--rule-thin) solid var(--color-line); vertical-align: middle; font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); color: var(--color-text); white-space: nowrap; }
+  .ct tr:last-child td { border-bottom: 0; }
+  .ct .pair { font-family: var(--font-mono); letter-spacing: 0; }
+  .ct .pair i { font-style: normal; color: var(--color-muted); }
+  .ct .sample { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; height: 24px; padding: 0 var(--space-2); font: var(--weight-medium) var(--text-xs)/1 var(--font-sans); }
+  .ct .ratio { font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); }
+  .ct .bar { width: 112px; }
+  .cr { position: relative; display: block; height: var(--space-2); background: var(--color-line-subtle); }
+  .cr i { display: block; height: 100%; width: calc(var(--r) / 20 * 100%); background: var(--color-text); }
+  .cr::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: 22.5%; width: var(--rule-mid); background: var(--color-accent); }
+  .sample-box { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; height: 24px; border: var(--rule-thin) solid transparent; }
+  .sample-box i { display: block; width: 40px; height: 6px; }
+  .usage-key { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-2); font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); font-variant-numeric: var(--numeric); color: var(--color-muted); }
+  .usage-key span { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-2); }
+  .usage-key i { width: 12px; height: 12px; border: var(--rule-thin) solid var(--color-line); }
+  .usage-key b { font-weight: var(--weight-medium); color: var(--color-text); }
+  .ct-foot { margin: var(--space-3) 0 0; font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); color: var(--color-muted); }
+  .sem { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .sem figure { margin: 0; min-width: 0; display: grid; gap: var(--space-2); }
+  .sem .sw-chip { display: flex; align-items: center; min-width: 0; height: 56px; padding: 0 var(--space-3); border: var(--rule-thin) solid transparent; font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); white-space: nowrap; }
+  .sem figcaption { display: grid; gap: 2px; font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); color: var(--color-muted); }
+  .sem figcaption b { font: var(--weight-medium) var(--text-sm)/var(--lh-sm) var(--font-sans); color: var(--color-text); }
+  .sem figcaption span { font-variant-numeric: var(--numeric); white-space: nowrap; }
+  .ramp { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: var(--rule-thin) solid var(--color-line); }
+  .ramp div { display: flex; align-items: flex-end; height: 72px; padding: var(--space-2); font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); font-variant-numeric: var(--numeric); white-space: nowrap; }
+  .ramp-cap { margin: var(--space-2) 0 0; font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); color: var(--color-muted); }
+  .usage { display: flex; height: var(--control-md); border: var(--rule-thin) solid var(--color-text); font-variant-numeric: var(--numeric); }
+  .usage i { display: flex; align-items: center; justify-content: center; flex: var(--n) 1 0; min-width: 0; font: var(--weight-medium) var(--text-xs)/1 var(--font-mono); font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 字体与网格 */
+  .grid-demo { position: relative; height: 256px; border: var(--rule-thin) solid var(--color-line-strong); background: var(--color-surface); overflow: hidden; }
+  .grid-demo .base { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bl-ln { fill: none; stroke: var(--color-line); stroke-width: 1; }
+  .crumbs-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); padding: var(--space-3) var(--space-5); border-bottom: var(--rule-thin) solid var(--color-line); }
+  .grid-demo .cols { position: relative; height: 100%; padding: 0 var(--margin); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .grid-demo .cols span { display: flex; align-items: flex-start; justify-content: center; padding-top: var(--space-2); border-left: var(--rule-thin) solid var(--color-line-strong); border-right: var(--rule-thin) solid var(--color-line-strong); background: var(--color-line-subtle); font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); font-variant-numeric: var(--numeric); color: var(--color-muted); }
+  .ruler { display: flex; align-items: stretch; height: 40px; margin-top: var(--space-2); border-top: var(--rule-thin) solid var(--color-line-strong); font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); font-variant-numeric: var(--numeric); color: var(--color-muted); }
+  .ruler span { display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; border-right: var(--rule-thin) solid var(--color-line-strong); white-space: nowrap; overflow: hidden; }
+  .ruler span:last-child { border-right: 0; }
+  .ruler .mg { flex: 0 0 var(--margin); }
+  .ruler .col { flex: 1 1 0; min-width: 0; color: var(--color-text); }
+  .ruler .gt { flex: 0 0 var(--gutter); }
+  .face { min-width: 0; display: grid; gap: var(--space-4); align-content: start; padding-top: var(--space-4); border-top: var(--rule-mid) solid var(--color-rule); }
+  .face-show { display: grid; gap: var(--space-2); align-content: center; min-height: 136px; }
+  .face-show p { margin: 0; }
+  .face-serif .zh { font: var(--weight-bold) var(--text-4xl)/var(--lh-4xl) var(--font-serif); letter-spacing: 0.01em; color: var(--color-text); }
+  .face-serif .lt { font: italic var(--weight-regular) var(--text-2xl)/var(--lh-2xl) var(--font-serif); color: var(--color-text); }
+  .face-sans p { margin: 0; max-width: 20em; }
+  .face-mono .big { font: var(--weight-medium) var(--text-3xl)/var(--lh-3xl) var(--font-mono); letter-spacing: -0.01em; color: var(--color-text); }
+  .face-mono .row { font: var(--weight-regular) var(--text-lg)/1.5 var(--font-mono); font-variant-numeric: var(--numeric); color: var(--color-text); white-space: nowrap; }
+  .face-dl { margin: 0; display: grid; gap: var(--space-2); }
+  .face-dl div { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: var(--space-3); font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); color: var(--color-text); }
+  .face-dl dt { font-family: var(--font-mono); color: var(--color-muted); }
+  .face-dl dd { margin: 0; }
+  .scale { width: 100%; border-collapse: collapse; border-top: var(--rule-mid) solid var(--color-rule); border-bottom: var(--rule-thin) solid var(--color-rule); background: var(--color-surface); font-variant-numeric: var(--numeric); }
+  .scale th { padding: var(--space-3) var(--space-4); border-bottom: var(--rule-thin) solid var(--color-rule); background: var(--color-surface-2); text-align: left; font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: var(--tracking-cjk); color: var(--color-muted); white-space: nowrap; }
+  .scale td { padding: var(--space-3) var(--space-4); border-bottom: var(--rule-thin) solid var(--color-line); vertical-align: baseline; font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans); color: var(--color-text); white-space: nowrap; }
+  .scale tbody tr:last-child td { border-bottom: 0; }
+  .scale .show { width: 56%; }
+  .scale .show i { font-style: italic; font-weight: var(--weight-regular); }
+  .scale .mono { font-family: var(--font-mono); letter-spacing: 0; }
+  .scale .dim { color: var(--color-muted); }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--rule-mid) solid var(--color-rule); }
+  .facts div { display: grid; gap: var(--space-1); padding: var(--space-4) var(--space-4) var(--space-4) 0; }
+  .facts div + div { padding-left: var(--space-4); border-left: var(--rule-thin) solid var(--color-line); }
+  .facts dt { font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-mono); letter-spacing: var(--tracking-cjk); color: var(--color-muted); }
+  .facts dd { margin: 0; font: var(--weight-bold) var(--text-xl)/var(--lh-xl) var(--font-serif); font-variant-numeric: var(--numeric); color: var(--color-text); }
+  .facts dd small { display: block; font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans); color: var(--color-muted); }
+
+  /* 档期、图版、版权页、导览、辅助件、双主题 */
+  .tbl-wrap .program { min-width: 920px; }
+  .tbl-wrap .tour { min-width: 640px; }
+  .slots { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-4); font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans); color: var(--color-text); }
+  .slots li { display: grid; gap: var(--space-2); }
+  .slots .meta { font-size: var(--text-sm); line-height: var(--lh-sm); }
+  .themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+  .theme-panel { min-width: 0; padding: var(--space-5); border: var(--rule-thin) solid var(--color-line-strong); }
+  .theme-cap { margin: 0 0 var(--space-5); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); padding-bottom: var(--space-2); border-bottom: var(--rule-mid) solid var(--color-rule); }
+  .theme-cap b { font: var(--weight-bold) var(--text-lg)/var(--lh-md) var(--font-serif); letter-spacing: 0.01em; color: var(--color-text); }
+  .theme-cap code { font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-mono); color: var(--color-muted); white-space: nowrap; }
+  .theme-grid { display: grid; gap: var(--space-5); }
+  .theme-grid .plate { border-color: var(--color-line-strong); }
+  .theme-grid .pull-quote { text-wrap: balance; }
+
+  @media (max-width: 1100px) {
+    .sem { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .usage-key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 960px) {
+    .mast-name, .mast-label, .creed-intro, .creed-list { grid-column: span 12; }
+    .mast-label { padding-left: 0; border-left: 0; padding-top: var(--space-5); border-top: var(--rule-thin) solid var(--color-line); }
+    .creed-list { grid-template-columns: minmax(0, 1fr); }
+    .toks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .toc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g-3, .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g-64, .g-73, .g-panels { grid-template-columns: minmax(0, 1fr); }
+    .demo .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .sec-head { grid-template-columns: 48px minmax(0, 1fr); }
+    .sec-desc { grid-column: 2; }
+    .grid-demo { height: 200px; }
+    .grid-demo .cols span { visibility: hidden; }
+  }
+  @media (max-width: 640px) {
+    .g-2, .g-3, .g-4, .themes, .rules, .usage-key, .facts { grid-template-columns: minmax(0, 1fr); }
+    .toks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mast-display .latin, .display { font-size: var(--text-4xl); line-height: var(--lh-4xl); }
+    .vol-no { font-size: var(--text-5xl); line-height: var(--lh-5xl); }
+    .scale .show { width: auto; }
+    .ruler .mg, .ruler .col, .ruler .gt { visibility: hidden; }
+    .facts div + div { padding-left: 0; border-left: 0; border-top: var(--rule-thin) solid var(--color-line); }
+    .sem { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel { padding: var(--space-4); }
+    .ct .bar { width: 72px; }
+  }
+  footer.imprint { margin-top: var(--space-9); }
+</style>
+</head>
+<body class="folio">
+<svg class="sym" aria-hidden="true">
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-u" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v4.5a1.5 1.5 0 0 0 0 3V18H4v-3.5a1.5 1.5 0 0 0 0-3z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 17a2 2 0 0 1 2-2h12"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle class="ic-fill" cx="12" cy="7.6" r="1"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5 3 19.5h18z"/><path d="M12 10v4.5M12 17v.4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M10 4v16M16 4v16M4 10h16M4 16h16"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 14v-1a8 8 0 0 1 16 0v1M4 14h3v6H5.5A1.5 1.5 0 0 1 4 18.5zM20 14h-3v6h1.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7L18.5 8v12.5h-12zM13.5 3.5V8h5M9 12h6M9 15.5h6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+<main class="wrap" id="top">
+<main class="wrap" id="top">
+
+<header class="mast" id="sec-01">
+  <div class="mast-top">
+    <span><b>Folio 01</b> · 设计系统样本 Specimen</span>
+    <span>CC0-1.0 · 第 1 版 · 2026-12-06</span>
+  </div>
+  <div class="rule-double"></div>
+  <div class="mast-main">
+    <div class="mast-name">
+      <h1 class="mast-display"><span class="display">素纸</span> <span class="latin" lang="en">Folio</span></h1>
+      <div class="mast-sub">
+        <p class="lead">建筑 / 展览 / 文化出版的瑞士网格系统。</p>
+        <p class="en" lang="en">A Swiss-grid system for architecture studios, art-space programmes, bilingual catalogues and design annuals.</p>
+      </div>
+    </div>
+    <div class="mast-label">
+      <div class="vol">
+        <p class="vol-label">卷标 · Volume</p>
+        <p class="vol-no"><span class="rule-tick rule-tick-lg"></span>01</p>
+      </div>
+      <dl class="vol-list">
+        <div><dt>网格</dt><dd>12 栏 · 槽 16 · 页边 48</dd></div>
+        <div><dt>字体</dt><dd>宋体 · 黑体 · 等宽</dd></div>
+        <div><dt>主题</dt><dd>日间图录 · 展厅暗夜</dd></div>
+        <div><dt>圆角</dt><dd>0，全套没有例外</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<section class="creed" aria-labelledby="creed-h">
+  <div class="creed-inner">
+    <div class="creed-grid">
+      <div class="creed-intro">
+        <span class="fno">宣言 Manifesto</span>
+        <h2 class="h2" id="creed-h">把网页当成一本图录来排。</h2>
+        <p class="body">展墙是白的，图版是静的，字只在该出现的地方出现。素纸借用印刷图录的规矩来做屏幕：格线定位置，字号分等级，留白当墙面。</p>
+      </div>
+      <div class="creed-list">
+        <div class="creed-item"><span class="fno">01</span><h3>网格先于装饰</h3><p>12 栏、16px 栏距、8px 基线。每样东西先落到格线上，再谈好不好看。</p></div>
+        <div class="creed-item"><span class="fno">02</span><h3>字有三种职务</h3><p>宋体只管展名和导语，黑体管界面和正文，等宽字体只管编号和尺寸，互相不替班。</p></div>
+        <div class="creed-item"><span class="fno">03</span><h3>线分粗细，角不留圆</h3><p>2px 主线开栏，1px 发丝线分行。圆角是 0，没有阴影，也没有渐变。</p></div>
+        <div class="creed-item"><span class="fno">04</span><h3>陶红只做三件事</h3><p>编号刻度、当前展期、核心交互。一屏里陶红不超过 5%，其余一律是墨。</p></div>
+        <div class="creed-item"><span class="fno">05</span><h3>数字要对得上</h3><p>档期天数、页数、印数、票价的合计都要算得平；日期一律写成 2026-12-06。</p></div>
+        <div class="creed-item"><span class="fno">06</span><h3>留白就是展墙</h3><p>图版四周留 24px 内衬，分节之间留 96px。挤了就分页，不缩字，也不缩内衬。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toc" aria-label="分节索引">
+  <a href="#sec-01"><span class="fno">01</span><b>报头与宣言</b></a>
+  <a href="#sec-02"><span class="fno">02</span><b>色彩与灰阶</b><span>Colour</span></a>
+  <a href="#sec-03"><span class="fno">03</span><b>字体与网格</b><span>Type &amp; grid</span></a>
+  <a href="#sec-04"><span class="fno">04</span><b>印刷感控件</b><span>Controls</span></a>
+  <a href="#sec-05"><span class="fno">05</span><b>展览档期</b><span>Programme</span></a>
+  <a href="#sec-06"><span class="fno">06</span><b>图版画框</b><span>Plates</span></a>
+  <a href="#sec-07"><span class="fno">07</span><b>版权页</b><span>Colophon</span></a>
+  <a href="#sec-08"><span class="fno">08</span><b>导览与导语</b><span>Tours</span></a>
+  <a href="#sec-09"><span class="fno">09</span><b>策展辅助件</b><span>Curatorial</span></a>
+  <a href="#sec-10"><span class="fno">10</span><b>双主题</b><span>Two themes</span></a>
+</div>
+
+<section class="sec" id="sec-02">
+<div class="sec-inner">
+  <div class="sec-head">
+    <span class="sec-no"><span class="rule-tick"></span>02</span>
+    <div class="sec-title"><h2 class="h2">色彩与印刷灰阶</h2><p class="en">Colour &amp; print greys</p></div>
+    <p class="sec-desc">纸、图版面、墨、陶红，四样撑起整套，其余都是墨的深浅。下面每一对都是按 WCAG 公式实测的值：小字要 4.5:1 以上，控件边和图形要 3:1 以上，装饰线不单独承担信息。</p>
+  </div>
+
+  <div class="sub"><h3>主色四样</h3><span class="en">Four primaries</span><span class="note">陶红只出现在编号刻度、当前展期和核心交互上</span></div>
+  <div class="g-4">
+    <figure class="sw-big"><div class="sw-chip" style="background:#F5F2EB;color:#151412"><span>--color-bg</span><span>88%</span></div><figcaption><p class="nm">棉纸<span>Archival paper</span></p><p class="hx">#F5F2EB</p><p class="rt">墨字对它 16.47:1</p></figcaption></figure>
+    <figure class="sw-big"><div class="sw-chip" style="background:#FCFBF8;color:#151412"><span>--color-surface</span><span>图版面</span></div><figcaption><p class="nm">图版面<span>Plate white</span></p><p class="hx">#FCFBF8</p><p class="rt">墨字对它 17.79:1</p></figcaption></figure>
+    <figure class="sw-big"><div class="sw-chip" style="background:#151412;color:#F5F2EB"><span>--color-text</span><span>墨</span></div><figcaption><p class="nm">墨<span>Ink</span></p><p class="hx">#151412</p><p class="rt">对棉纸 16.47:1 · 不用纯黑</p></figcaption></figure>
+    <figure class="sw-big"><div class="sw-chip" style="background:#A6341B;color:#FCFBF8"><span>--color-accent</span><span>1%</span></div><figcaption><p class="nm">陶红<span>Terracotta</span></p><p class="hx">#A6341B</p><p class="rt">对棉纸 6.00:1 · 一屏不超过 5%</p></figcaption></figure>
+  </div>
+
+  <div class="sub"><h3>对比度实测</h3><span class="en">Measured pairs</span><span class="note">条的长短按 20:1 满格画，陶红竖线是 4.5:1 的门槛</span></div>
+  <div class="g-2 g-panels">
+    <div class="panel">
+      <p class="panel-title">日间图录<span>Light · 最低 4.98:1</span></p>
+      <div class="tbl-wrap">
+      <table class="ct">
+        <thead><tr><th scope="col">配对</th><th scope="col">样</th><th scope="col" class="is-r">对比度</th><th scope="col">20 : 1</th></tr></thead>
+        <tbody>
+          <tr><td class="pair">text<i> on </i>bg</td><td><span class="sample" style="background:#F5F2EB;color:#151412">墨 Aa</span></td><td class="ratio">16.47:1</td><td class="bar"><span class="cr" style="--r:16.47"><i></i></span></td></tr>
+          <tr><td class="pair">text<i> on </i>surface</td><td><span class="sample" style="background:#FCFBF8;color:#151412">墨 Aa</span></td><td class="ratio">17.79:1</td><td class="bar"><span class="cr" style="--r:17.79"><i></i></span></td></tr>
+          <tr><td class="pair">text<i> on </i>accent-soft</td><td><span class="sample" style="background:#F3E3DC;color:#151412">墨 Aa</span></td><td class="ratio">14.76:1</td><td class="bar"><span class="cr" style="--r:14.76"><i></i></span></td></tr>
+          <tr><td class="pair">muted<i> on </i>bg</td><td><span class="sample" style="background:#F5F2EB;color:#57534E">灰 Aa</span></td><td class="ratio">6.82:1</td><td class="bar"><span class="cr" style="--r:6.82"><i></i></span></td></tr>
+          <tr><td class="pair">muted<i> on </i>surface</td><td><span class="sample" style="background:#FCFBF8;color:#57534E">灰 Aa</span></td><td class="ratio">7.37:1</td><td class="bar"><span class="cr" style="--r:7.37"><i></i></span></td></tr>
+          <tr><td class="pair">muted<i> on </i>surface-2</td><td><span class="sample" style="background:#ECE7DB;color:#57534E">灰 Aa</span></td><td class="ratio">6.18:1</td><td class="bar"><span class="cr" style="--r:6.18"><i></i></span></td></tr>
+          <tr><td class="pair">muted<i> on </i>accent-soft</td><td><span class="sample" style="background:#F3E3DC;color:#57534E">灰 Aa</span></td><td class="ratio">6.12:1</td><td class="bar"><span class="cr" style="--r:6.12"><i></i></span></td></tr>
+          <tr><td class="pair">accent<i> on </i>bg</td><td><span class="sample" style="background:#F5F2EB;color:#A6341B">陶 Aa</span></td><td class="ratio">6.00:1</td><td class="bar"><span class="cr" style="--r:6"><i></i></span></td></tr>
+          <tr><td class="pair">accent<i> on </i>surface</td><td><span class="sample" style="background:#FCFBF8;color:#A6341B">陶 Aa</span></td><td class="ratio">6.49:1</td><td class="bar"><span class="cr" style="--r:6.49"><i></i></span></td></tr>
+          <tr><td class="pair">accent<i> on </i>surface-2</td><td><span class="sample" style="background:#ECE7DB;color:#A6341B">陶 Aa</span></td><td class="ratio">5.44:1</td><td class="bar"><span class="cr" style="--r:5.44"><i></i></span></td></tr>
+          <tr><td class="pair">accent<i> on </i>accent-soft</td><td><span class="sample" style="background:#F3E3DC;color:#A6341B">陶 Aa</span></td><td class="ratio">5.38:1</td><td class="bar"><span class="cr" style="--r:5.38"><i></i></span></td></tr>
+          <tr><td class="pair">accent-ink<i> on </i>accent</td><td><span class="sample" style="background:#A6341B;color:#FCFBF8">白 Aa</span></td><td class="ratio">6.49:1</td><td class="bar"><span class="cr" style="--r:6.49"><i></i></span></td></tr>
+          <tr><td class="pair">success<i> on </i>success-soft</td><td><span class="sample" style="background:#E1EBE4;color:#2D6A4F">绿 Aa</span></td><td class="ratio">5.24:1</td><td class="bar"><span class="cr" style="--r:5.24"><i></i></span></td></tr>
+          <tr><td class="pair">warning<i> on </i>warning-soft</td><td><span class="sample" style="background:#F5EAD2;color:#855C0A">黄 Aa</span></td><td class="ratio">4.98:1</td><td class="bar"><span class="cr" style="--r:4.98"><i></i></span></td></tr>
+          <tr><td class="pair">danger<i> on </i>danger-soft</td><td><span class="sample" style="background:#F6E1E4;color:#A51D33">红 Aa</span></td><td class="ratio">5.95:1</td><td class="bar"><span class="cr" style="--r:5.95"><i></i></span></td></tr>
+          <tr><td class="pair">info<i> on </i>info-soft</td><td><span class="sample" style="background:#E2E9F0;color:#2F5578">蓝 Aa</span></td><td class="ratio">6.37:1</td><td class="bar"><span class="cr" style="--r:6.37"><i></i></span></td></tr>
+          <tr><td class="pair">ink-4<i> on </i>bg</td><td><span class="sample" style="background:#F5F2EB;color:#6B655C">灰 Aa</span></td><td class="ratio">5.16:1</td><td class="bar"><span class="cr" style="--r:5.16"><i></i></span></td></tr>
+          <tr><td class="pair">line-strong<i> on </i>bg · 3:1</td><td><span class="sample-box" style="background:#F5F2EB;border-color:#857E72"></span></td><td class="ratio">3.60:1</td><td class="bar"><span class="cr" style="--r:3.6"><i></i></span></td></tr>
+          <tr><td class="pair">line-strong<i> on </i>surface · 3:1</td><td><span class="sample-box" style="background:#FCFBF8;border-color:#857E72"></span></td><td class="ratio">3.88:1</td><td class="bar"><span class="cr" style="--r:3.88"><i></i></span></td></tr>
+          <tr><td class="pair">warning-fill<i> on </i>surface · 3:1</td><td><span class="sample-box" style="background:#FCFBF8"><i style="background:#A9780E"></i></span></td><td class="ratio">3.77:1</td><td class="bar"><span class="cr" style="--r:3.77"><i></i></span></td></tr>
+          <tr><td class="pair">line<i> on </i>bg · 装饰</td><td><span class="sample-box" style="background:#F5F2EB;border-color:#D6D0C4"></span></td><td class="ratio">1.37:1</td><td class="bar"><span class="cr" style="--r:1.37"><i></i></span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="ct-foot">表里最低的一对是赭黄字对赭黄浅底 4.98:1。灰阶里只有 ink-4 能放字，ink-3 只做图形。</p>
+    </div>
+
+    <div class="panel" data-theme="dark">
+      <p class="panel-title">展厅暗夜画册<span>Dark · 最低 4.71:1</span></p>
+      <div class="tbl-wrap">
+      <table class="ct">
+        <thead><tr><th scope="col">配对</th><th scope="col">样</th><th scope="col" class="is-r">对比度</th><th scope="col">20 : 1</th></tr></thead>
+        <tbody>
+          <tr><td class="pair">text<i> on </i>bg</td><td><span class="sample" style="background:#141311;color:#F3EFE6">牙 Aa</span></td><td class="ratio">16.18:1</td><td class="bar"><span class="cr" style="--r:16.18"><i></i></span></td></tr>
+          <tr><td class="pair">text<i> on </i>surface</td><td><span class="sample" style="background:#1D1B18;color:#F3EFE6">牙 Aa</span></td><td class="ratio">14.97:1</td><td class="bar"><span class="cr" style="--r:14.97"><i></i></span></td></tr>
+          <tr><td class="pair">text<i> on </i>accent-soft</td><td><span class="sample" style="background:#33211C;color:#F3EFE6">牙 Aa</span></td><td class="ratio">13.31:1</td><td class="bar"><span class="cr" style="--r:13.31"><i></i></span></td></tr>
+          <tr><td class="pair">muted<i> on </i>bg</td><td><span class="sample" style="background:#141311;color:#B0A99C">灰 Aa</span></td><td class="ratio">7.96:1</td><td class="bar"><span class="cr" style="--r:7.96"><i></i></span></td></tr>
+          <tr><td class="pair">muted<i> on </i>surface</td><td><span class="sample" style="background:#1D1B18;color:#B0A99C">灰 Aa</span></td><td class="ratio">7.36:1</td><td class="bar"><span class="cr" style="--r:7.36"><i></i></span></td></tr>
+          <tr><td class="pair">muted<i> on </i>surface-2</td><td><span class="sample" style="background:#272420;color:#B0A99C">灰 Aa</span></td><td class="ratio">6.62:1</td><td class="bar"><span class="cr" style="--r:6.62"><i></i></span></td></tr>
+          <tr><td class="pair">muted<i> on </i>accent-soft</td><td><span class="sample" style="background:#33211C;color:#B0A99C">灰 Aa</span></td><td class="ratio">6.55:1</td><td class="bar"><span class="cr" style="--r:6.55"><i></i></span></td></tr>
+          <tr><td class="pair">accent<i> on </i>bg</td><td><span class="sample" style="background:#141311;color:#E06D53">陶 Aa</span></td><td class="ratio">5.73:1</td><td class="bar"><span class="cr" style="--r:5.73"><i></i></span></td></tr>
+          <tr><td class="pair">accent<i> on </i>surface</td><td><span class="sample" style="background:#1D1B18;color:#E06D53">陶 Aa</span></td><td class="ratio">5.30:1</td><td class="bar"><span class="cr" style="--r:5.3"><i></i></span></td></tr>
+          <tr><td class="pair">accent<i> on </i>surface-2</td><td><span class="sample" style="background:#272420;color:#E06D53">陶 Aa</span></td><td class="ratio">4.77:1</td><td class="bar"><span class="cr" style="--r:4.77"><i></i></span></td></tr>
+          <tr><td class="pair">accent<i> on </i>accent-soft</td><td><span class="sample" style="background:#33211C;color:#E06D53">陶 Aa</span></td><td class="ratio">4.71:1</td><td class="bar"><span class="cr" style="--r:4.71"><i></i></span></td></tr>
+          <tr><td class="pair">accent-ink<i> on </i>accent</td><td><span class="sample" style="background:#E06D53;color:#141311">墨 Aa</span></td><td class="ratio">5.73:1</td><td class="bar"><span class="cr" style="--r:5.73"><i></i></span></td></tr>
+          <tr><td class="pair">success<i> on </i>success-soft</td><td><span class="sample" style="background:#18271F;color:#8FCBA6">绿 Aa</span></td><td class="ratio">8.35:1</td><td class="bar"><span class="cr" style="--r:8.35"><i></i></span></td></tr>
+          <tr><td class="pair">warning<i> on </i>warning-soft</td><td><span class="sample" style="background:#2C2415;color:#E5B86A">黄 Aa</span></td><td class="ratio">8.32:1</td><td class="bar"><span class="cr" style="--r:8.32"><i></i></span></td></tr>
+          <tr><td class="pair">danger<i> on </i>danger-soft</td><td><span class="sample" style="background:#30191D;color:#F08E9A">红 Aa</span></td><td class="ratio">7.05:1</td><td class="bar"><span class="cr" style="--r:7.05"><i></i></span></td></tr>
+          <tr><td class="pair">info<i> on </i>info-soft</td><td><span class="sample" style="background:#18222E;color:#9BBBE0">蓝 Aa</span></td><td class="ratio">8.09:1</td><td class="bar"><span class="cr" style="--r:8.09"><i></i></span></td></tr>
+          <tr><td class="pair">ink-4<i> on </i>bg</td><td><span class="sample" style="background:#141311;color:#B0A99C">灰 Aa</span></td><td class="ratio">7.96:1</td><td class="bar"><span class="cr" style="--r:7.96"><i></i></span></td></tr>
+          <tr><td class="pair">line-strong<i> on </i>bg · 3:1</td><td><span class="sample-box" style="background:#141311;border-color:#857D71"></span></td><td class="ratio">4.57:1</td><td class="bar"><span class="cr" style="--r:4.57"><i></i></span></td></tr>
+          <tr><td class="pair">line-strong<i> on </i>surface · 3:1</td><td><span class="sample-box" style="background:#1D1B18;border-color:#857D71"></span></td><td class="ratio">4.23:1</td><td class="bar"><span class="cr" style="--r:4.23"><i></i></span></td></tr>
+          <tr><td class="pair">warning-fill<i> on </i>surface · 3:1</td><td><span class="sample-box" style="background:#1D1B18"><i style="background:#C9994A"></i></span></td><td class="ratio">6.66:1</td><td class="bar"><span class="cr" style="--r:6.66"><i></i></span></td></tr>
+          <tr><td class="pair">line<i> on </i>bg · 装饰</td><td><span class="sample-box" style="background:#141311;border-color:#38342E"></span></td><td class="ratio">1.50:1</td><td class="bar"><span class="cr" style="--r:1.5"><i></i></span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="ct-foot">表里最低的一对是柔陶红字对陶红浅底 4.71:1。控件边对底 4.57:1，线条也看得清。</p>
+    </div>
+  </div>
+
+  <div class="sub"><h3>语义色与灰阶</h3><span class="en">Semantic &amp; ink ramp</span><span class="note">状态一律浅底加同色深字，并且配形状和文字</span></div>
+  <div class="g-2 g-panels">
+    <div class="panel">
+      <p class="panel-title">日间图录的语义色<span>Four states</span></p>
+      <div class="sem">
+        <figure><div class="sw-chip" style="background:#E1EBE4;border-color:#2D6A4F;color:#2D6A4F"><span>success</span></div><figcaption><b>松绿</b><span>#2D6A4F · 5.24:1</span><span>开放、已确认</span></figcaption></figure>
+        <figure><div class="sw-chip" style="background:#F5EAD2;border-color:#855C0A;color:#855C0A"><span>warning</span></div><figcaption><b>赭黄</b><span>#855C0A · 4.98:1</span><span>提醒、临近闭馆</span></figcaption></figure>
+        <figure><div class="sw-chip" style="background:#F6E1E4;border-color:#A51D33;color:#A51D33"><span>danger</span></div><figcaption><b>茜红</b><span>#A51D33 · 5.95:1</span><span>出错、闭馆公告</span></figcaption></figure>
+        <figure><div class="sw-chip" style="background:#E2E9F0;border-color:#2F5578;color:#2F5578"><span>info</span></div><figcaption><b>石板蓝</b><span>#2F5578 · 6.37:1</span><span>通知、新展预告</span></figcaption></figure>
+      </div>
+      <div class="ramp" style="margin-top:var(--space-5)">
+        <div style="background:#E9E5DA;color:#151412">ink-1</div><div style="background:#CFC8B9;color:#151412">ink-2</div><div style="background:#A39C8C;color:#151412">ink-3</div><div style="background:#6B655C;color:#F5F2EB">ink-4</div><div style="background:#151412;color:#F5F2EB">ink-5</div>
+      </div>
+      <p class="ramp-cap">印刷灰阶五级：ink-1 淡、ink-2 中、ink-3 重、ink-4 浓、ink-5 焦。只有 ink-4（对纸 5.16:1）能放字。</p>
+    </div>
+    <div class="panel" data-theme="dark">
+      <p class="panel-title">展厅暗夜的色阶<span>Dark theme</span></p>
+      <div class="sem">
+        <figure><div class="sw-chip" style="background:#141311;border-color:#38342E;color:#F3EFE6"><span>bg</span></div><figcaption><b>黑曜石纸</b><span>#141311</span><span>象牙字对它 16.18:1</span></figcaption></figure>
+        <figure><div class="sw-chip" style="background:#1D1B18;border-color:#38342E;color:#F3EFE6"><span>surface</span></div><figcaption><b>暗灰展台</b><span>#1D1B18</span><span>象牙字对它 14.97:1</span></figcaption></figure>
+        <figure><div class="sw-chip" style="background:#F3EFE6;border-color:#F3EFE6;color:#141311"><span>text</span></div><figcaption><b>象牙白</b><span>#F3EFE6</span><span>对底 16.18:1</span></figcaption></figure>
+        <figure><div class="sw-chip" style="background:#E06D53;border-color:#E06D53;color:#141311"><span>accent</span></div><figcaption><b>柔陶红</b><span>#E06D53</span><span>对底 5.73:1</span></figcaption></figure>
+      </div>
+      <div class="sem" style="margin-top:var(--space-5)">
+        <figure><div class="sw-chip" style="background:#18271F;border-color:#8FCBA6;color:#8FCBA6"><span>success</span></div><figcaption><b>松绿</b><span>#8FCBA6 · 8.35:1</span></figcaption></figure>
+        <figure><div class="sw-chip" style="background:#2C2415;border-color:#E5B86A;color:#E5B86A"><span>warning</span></div><figcaption><b>赭黄</b><span>#E5B86A · 8.32:1</span></figcaption></figure>
+        <figure><div class="sw-chip" style="background:#30191D;border-color:#F08E9A;color:#F08E9A"><span>danger</span></div><figcaption><b>茜红</b><span>#F08E9A · 7.05:1</span></figcaption></figure>
+        <figure><div class="sw-chip" style="background:#18222E;border-color:#9BBBE0;color:#9BBBE0"><span>info</span></div><figcaption><b>石板蓝</b><span>#9BBBE0 · 8.09:1</span></figcaption></figure>
+      </div>
+      <div class="ramp" style="margin-top:var(--space-5)">
+        <div style="background:#1F1D19;color:#F3EFE6">ink-1</div><div style="background:#2E2A25;color:#F3EFE6">ink-2</div><div style="background:#57514A;color:#F3EFE6">ink-3</div><div style="background:#B0A99C;color:#141311">ink-4</div><div style="background:#F3EFE6;color:#141311">ink-5</div>
+      </div>
+      <p class="ramp-cap">暗夜里灰阶倒过来：ink-4 就是石板灰（对底 7.96:1），ink-3 只做图形。</p>
+    </div>
+  </div>
+
+  <div class="sub"><h3>用量比例</h3><span class="en">Usage</span><span class="note">四段加起来正好 100%</span></div>
+  <div class="usage" role="img" aria-label="用量比例：纸与图版面 88%，墨 8%，刻线 3%，陶红 1%">
+    <i style="--n:88;background:#F5F2EB"></i><i style="--n:8;background:#151412"></i><i style="--n:3;background:#D6D0C4"></i><i style="--n:1;background:#A6341B"></i>
+  </div>
+  <div class="usage-key">
+    <span><i style="background:#F5F2EB"></i>纸与图版面<b>88%</b></span>
+    <span><i style="background:#151412"></i>墨：字、线、实心按钮<b>8%</b></span>
+    <span><i style="background:#D6D0C4"></i>刻线：发丝线与灰阶<b>3%</b></span>
+    <span><i style="background:#A6341B"></i>陶红：刻度、当前展期、核心交互<b>1%</b></span>
+  </div>
+
+  <div class="rules">
+    <div class="do"><h4>宜</h4><ul>
+      <li>一屏九成是纸和图版面，字和线占去剩下的绝大部分</li>
+      <li>陶红只出现在编号刻度、当前展期、核心交互三处</li>
+      <li>状态用浅底加同色深字，并且配形状和文字</li>
+    </ul></div>
+    <div class="dont"><h4>忌</h4><ul>
+      <li>把陶红当装饰色铺面积，或者给标题整段染红</li>
+      <li>用比石板灰更浅的灰放字；灰阶里拿 ink-3 排正文</li>
+      <li>墨字压在陶红底上：只有 2.74:1，陶红底上要用图版面白</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section class="sec" id="sec-03">
+<div class="sec-inner">
+  <div class="sec-head">
+    <span class="sec-no"><span class="rule-tick"></span>03</span>
+    <div class="sec-title"><h2 class="h2">字体与网格标尺</h2><p class="en">Type &amp; grid ruler</p></div>
+    <p class="sec-desc">三种字体三种职务，十级字号写死行高。网格是 12 栏、16px 栏距、48px 页边，在 1280 宽时一栏正好 84px；所有东西落在 8px 基线上。</p>
+  </div>
+
+  <div class="sub"><h3>12 栏网格</h3><span class="en">12 columns · 8px baseline</span><span class="note">1280 = 48 + 12 × 84 + 11 × 16 + 48</span></div>
+  <div class="grid-demo">
+    <svg class="base" aria-hidden="true" focusable="false"><defs><pattern id="bl" width="8" height="8" patternUnits="userSpaceOnUse"><path class="bl-ln" d="M0 7.5h8"/></pattern></defs><rect width="100%" height="100%" fill="url(#bl)"/></svg>
+    <div class="cols"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  </div>
+  <div class="ruler">
+    <span class="mg">48</span><span class="col">84</span><span class="gt">16</span><span class="col">84</span><span class="gt">16</span><span class="col">84</span><span class="gt">16</span><span class="col">84</span><span class="gt">16</span><span class="col">84</span><span class="gt">16</span><span class="col">84</span><span class="gt">16</span><span class="col">84</span><span class="gt">16</span><span class="col">84</span><span class="gt">16</span><span class="col">84</span><span class="gt">16</span><span class="col">84</span><span class="gt">16</span><span class="col">84</span><span class="gt">16</span><span class="col">84</span><span class="mg">48</span>
+  </div>
+  <dl class="facts" style="margin-top:var(--space-5)">
+    <div><dt>栏数 Columns</dt><dd>12<small>栏，1280 宽时每栏 84px</small></dd></div>
+    <div><dt>栏距 Gutter</dt><dd>16<small>px，网格行距 24px</small></dd></div>
+    <div><dt>页边 Margin</dt><dd>48<small>px，窄屏收到 32 / 24 / 16</small></dd></div>
+    <div><dt>行宽 Measure</dt><dd>38<small>em，一行至多 45 字</small></dd></div>
+  </dl>
+
+  <div class="sub"><h3>三种字体</h3><span class="en">Three typefaces, three jobs</span><span class="note">全部是系统字体，不加载字体文件</span></div>
+  <div class="g-3">
+    <div class="face face-serif">
+      <span class="fno">宋体 · 衬线</span>
+      <div class="face-show"><p class="zh">纸的承重</p><p class="lt" lang="en">Load-Bearing Paper</p></div>
+      <dl class="face-dl">
+        <div><dt>职务</dt><dd>展名、卷标、导语、书名</dd></div>
+        <div><dt>字重</dt><dd>400 / 700，斜体只给拉丁字母</dd></div>
+        <div><dt>字号</dt><dd>25px 起，不排表格和说明</dd></div>
+        <div><dt>字族</dt><dd>Didot · Bodoni · 宋体</dd></div>
+      </dl>
+    </div>
+    <div class="face face-sans">
+      <span class="fno">黑体 · 正文</span>
+      <div class="face-show"><p class="body">纸不是用来承重的，可它撑住了整座大厅。九件作品按重量从轻到重排开，观众从最轻的一件走进去。</p></div>
+      <dl class="face-dl">
+        <div><dt>职务</dt><dd>正文、界面、表格、图注</dd></div>
+        <div><dt>字重</dt><dd>400 / 500 / 600，不用 700</dd></div>
+        <div><dt>行高</dt><dd>正文 16 : 24，界面 14 : 20</dd></div>
+        <div><dt>字族</dt><dd>Helvetica Neue · 苹方 · 系统黑体</dd></div>
+      </dl>
+    </div>
+    <div class="face face-mono">
+      <span class="fno">等宽 · 编号</span>
+      <div class="face-show"><p class="big num">Fig. 01</p><p class="row">EX-26-03 · 248 pp.</p><p class="row">210 × 280 mm</p><p class="row">0123456789</p></div>
+      <dl class="face-dl">
+        <div><dt>职务</dt><dd>图版号、展览编号、尺寸、日期</dd></div>
+        <div><dt>字重</dt><dd>400 / 500，字距 0.02em</dd></div>
+        <div><dt>数字</dt><dd>等宽齐线，不换行，不加字距</dd></div>
+        <div><dt>字族</dt><dd>SF Mono · Menlo · Consolas</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="sub"><h3>字号阶梯</h3><span class="en">Type scale · 5 : 4</span><span class="note">正文 16 为基准，往上每步 5 : 4，往下 14 和 12</span></div>
+  <div class="tbl-wrap">
+  <table class="scale">
+    <thead><tr><th scope="col">样</th><th scope="col">字号</th><th scope="col">行高</th><th scope="col">比例</th><th scope="col">用途</th></tr></thead>
+    <tbody>
+      <tr><td class="show" style="font:700 76px/80px var(--font-serif)">纸的承重 <i lang="en">Folio</i></td><td class="mono">76 px</td><td class="mono dim">80 px</td><td class="mono dim">5 : 4 ↑</td><td>卷标、封面</td></tr>
+      <tr><td class="show" style="font:700 61px/65px var(--font-serif)">纸的承重 <i lang="en">Folio</i></td><td class="mono">61 px</td><td class="mono dim">65 px</td><td class="mono dim">5 : 4 ↑</td><td>版面大字</td></tr>
+      <tr><td class="show" style="font:700 49px/53px var(--font-serif)">纸的承重 <i lang="en">Folio</i></td><td class="mono">49 px</td><td class="mono dim">53 px</td><td class="mono dim">5 : 4 ↑</td><td>展名</td></tr>
+      <tr><td class="show" style="font:700 39px/43px var(--font-serif)">纸的承重 <i lang="en">Folio</i></td><td class="mono">39 px</td><td class="mono dim">43 px</td><td class="mono dim">5 : 4 ↑</td><td>大标题、导语摘句</td></tr>
+      <tr><td class="show" style="font:700 31px/35px var(--font-serif)">纸的承重 <i lang="en">Folio</i></td><td class="mono">31 px</td><td class="mono dim">35 px</td><td class="mono dim">5 : 4 ↑</td><td>标题、展厅号</td></tr>
+      <tr><td class="show" style="font:700 25px/29px var(--font-serif)">纸的承重 <i lang="en">Folio</i></td><td class="mono">25 px</td><td class="mono dim">29 px</td><td class="mono dim">5 : 4 ↑</td><td>小标题、版权页书名</td></tr>
+      <tr><td class="show" style="font:600 20px/30px var(--font-sans)">纸的承重 Folio</td><td class="mono">20 px</td><td class="mono dim">30 px</td><td class="mono dim">5 : 4 ↑</td><td>导语；单行标题用 24</td></tr>
+      <tr><td class="show" style="font:400 16px/24px var(--font-sans)">纸的承重 Folio 2026</td><td class="mono">16 px</td><td class="mono dim">24 px</td><td class="mono dim">基准 3 : 2</td><td>正文</td></tr>
+      <tr><td class="show" style="font:400 14px/20px var(--font-sans)">纸的承重 Folio 2026-12-06</td><td class="mono">14 px</td><td class="mono dim">20 px</td><td class="mono dim">7 : 8 ↓</td><td>界面、表格、按钮、说明</td></tr>
+      <tr><td class="show" style="font:400 12px/16px var(--font-sans)">纸的承重 Fig. 01 · 210 × 280 mm</td><td class="mono">12 px</td><td class="mono dim">16 px</td><td class="mono dim">3 : 4 ↓</td><td>图注、刻度、栏目眉</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:var(--space-3)">25px 起的展示字行高 = 字号 + 4px；成段的字行高是字号的 1.5 倍；界面 14 : 20、图注 12 : 16。全套没有 11、13、15。</p>
+
+  <div class="rules">
+    <div class="do"><h4>宜</h4><ul>
+      <li>中文和数字之间留一个空格：210 × 280 mm、248 pp.、1,200 册</li>
+      <li>日期写成 2026-12-06；周六开幕、周日闭展</li>
+      <li>数字一律等宽齐线，尺寸带单位，数量用千分位</li>
+    </ul></div>
+    <div class="dont"><h4>忌</h4><ul>
+      <li>用斜体排中文：中文没有斜体，改用宋体或加粗</li>
+      <li>三种字体互相替班：黑体排展名、宋体排表格</li>
+      <li>给数字加字距或居中；一行超过 38 个字还硬撑</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section class="sec" id="sec-04">
+<div class="sec-inner">
+  <div class="sec-head">
+    <span class="sec-no"><span class="rule-tick"></span>04</span>
+    <div class="sec-title"><h2 class="h2">印刷感控件</h2><p class="en">Print-like controls</p></div>
+    <p class="sec-desc">方角、一道边、不漂浮。墨色实心是主按钮，描边是次按钮，陶红实心只给预约和购票；索引标签、分页器、筛选条、输入框的点击区都不小于 24 × 24px。</p>
+  </div>
+
+  <div class="sub"><h3>按钮</h3><span class="en">Buttons</span><span class="note">一块区域只有一个实心按钮</span></div>
+  <div class="g-3">
+    <div class="demo"><p class="lab"><b>层级</b><i>.btn .btn-outline .btn-quiet</i></p>
+      <div class="stack">
+        <div class="row"><button class="btn" type="button">预约导览</button><button class="btn btn-outline" type="button">查看图录</button></div>
+        <div class="row"><button class="btn btn-accent" type="button"><svg class="ic"><use href="#i-ticket"/></svg>购票入场</button><button class="btn btn-quiet" type="button">展期详情</button></div>
+        <div class="row"><button class="btn btn-outline" type="button" disabled>已约满</button><button class="btn" type="button" aria-disabled="true">已结束</button></div>
+      </div>
+      <p class="note">实心墨是主操作，描边是次操作，下划线是第三级，陶红实心（.btn-accent）只给预约、购票。禁用用浅灰底加石板灰字，不用透明度。</p>
+    </div>
+    <div class="demo"><p class="lab"><b>尺寸与图标按钮</b><i>.btn-sm .btn .btn-lg .btn-icon</i></p>
+      <div class="stack">
+        <div class="row"><button class="btn btn-sm" type="button">小 32</button><button class="btn" type="button">默认 40</button><button class="btn btn-lg" type="button">大 48</button></div>
+        <div class="row">
+          <button class="btn btn-icon btn-sm" type="button" aria-label="上一页"><svg class="ic"><use href="#i-arrow-l"/></svg></button>
+          <button class="btn btn-icon" type="button" aria-label="搜索"><svg class="ic"><use href="#i-search"/></svg></button>
+          <button class="btn btn-icon btn-outline" type="button" aria-label="下载图录"><svg class="ic"><use href="#i-down"/></svg></button>
+          <button class="btn btn-icon btn-outline" type="button" aria-label="加入日历"><svg class="ic"><use href="#i-cal"/></svg></button>
+          <button class="btn btn-icon btn-outline" type="button" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+      <p class="note">图标按钮是正方形，32 × 32 或 40 × 40，必须写 aria-label。</p>
+    </div>
+    <div class="demo"><p class="lab"><b>按钮组</b><i>.btn-group [aria-pressed]</i></p>
+      <div class="btn-group" role="group" aria-label="切换视图">
+        <button class="btn btn-outline btn-sm" type="button" aria-pressed="true"><svg class="ic"><use href="#i-grid"/></svg>图版</button>
+        <button class="btn btn-outline btn-sm" type="button" aria-pressed="false"><svg class="ic"><use href="#i-list"/></svg>列表</button>
+        <button class="btn btn-outline btn-sm" type="button" aria-pressed="false"><svg class="ic"><use href="#i-cal"/></svg>档期</button>
+      </div>
+      <p class="note" style="margin-top:var(--space-4)">按钮组首尾相接，共用一道边；按下的那个用墨底表示。</p>
+    </div>
+  </div>
+
+  <div class="sub"><h3>索引标签与分页器</h3><span class="en">Tabs &amp; pager</span><span class="note">标签带等宽编号，当前项墨线加陶红编号</span></div>
+  <div class="g-2">
+    <div class="demo"><p class="lab"><b>索引标签</b><i>.tabs .tab .tab-no .tab-count</i></p>
+      <nav class="tabs" aria-label="展览分栏">
+        <a class="tab" href="#sec-05" aria-current="true"><span class="tab-no">01</span>概览</a>
+        <a class="tab" href="#sec-05"><span class="tab-no">02</span>展品<span class="tab-count">42</span></a>
+        <a class="tab" href="#sec-05"><span class="tab-no">03</span>公共项目<span class="tab-count">18</span></a>
+        <a class="tab" href="#sec-05"><span class="tab-no">04</span>图录</a>
+        <a class="tab" href="#sec-05"><span class="tab-no">05</span>评论</a>
+        <a class="tab" href="#sec-05"><span class="tab-no">06</span>档案</a>
+      </nav>
+      <p class="note">整条标签托一道 2px 墨线，当前项用墨线压住，编号转陶红。每个标签高 40px。</p>
+    </div>
+    <div class="demo"><p class="lab"><b>分页器</b><i>.pager .page .pager-gap .pager-side</i></p>
+      <nav class="pager" aria-label="设计年鉴页码">
+        <a class="pager-side" href="#sec-04"><svg class="ic"><use href="#i-arrow-l"/></svg>上一页</a>
+        <a class="page" href="#sec-04">11</a><span class="page" aria-current="page">12</span><a class="page" href="#sec-04">13</a><a class="page" href="#sec-04">14</a><span class="pager-gap">…</span><a class="page" href="#sec-04">48</a>
+        <a class="pager-side" href="#sec-04">下一页<svg class="ic"><use href="#i-arrow-r"/></svg></a>
+      </nav>
+      <p class="note">一页一格，40 × 40，当前页墨底。年鉴 2026 年卷共 48 页，这里停在第 12 页。</p>
+    </div>
+  </div>
+
+  <div class="sub"><h3>筛选条与表单</h3><span class="en">Filters &amp; form controls</span><span class="note">标签在上、说明在下；聚焦时 2px 陶红描边</span></div>
+  <div class="g-2">
+    <div class="stack">
+      <div class="demo"><p class="lab"><b>筛选条</b><i>.filters .chip[aria-pressed] .count</i></p>
+        <div class="filters" role="group" aria-label="按类型筛选">
+          <span class="filters-label">类型 Type</span>
+          <a class="chip" href="#sec-04" aria-pressed="true">全部<span class="count">24</span></a>
+          <a class="chip" href="#sec-04" aria-pressed="false">建筑<span class="count">9</span></a>
+          <a class="chip" href="#sec-04" aria-pressed="false">展览<span class="count">8</span></a>
+          <a class="chip" href="#sec-04" aria-pressed="false">出版<span class="count">5</span></a>
+          <a class="chip" href="#sec-04" aria-pressed="false">声音<span class="count">2</span></a>
+        </div>
+        <p class="note">9 + 8 + 5 + 2 = 24，和「全部」对得上。选中的筛选项墨底，数量用等宽。</p>
+      </div>
+      <div class="demo"><p class="lab"><b>输入框、下拉、日期</b><i>.field .input .select-wrap .affix .textarea</i></p>
+        <div class="form-grid">
+          <div class="field is-full"><label class="label" for="f-q">搜索展览、艺术家或年份</label><div class="input-wrap"><svg class="ic"><use href="#i-search"/></svg><input class="input" id="f-q" type="text" placeholder="例如：纸、负空间、2026" autocomplete="off"></div><span class="hint">支持中文展名、英文展名和展览编号。</span></div>
+          <div class="field"><label class="label" for="f-year">年度</label><div class="select-wrap"><select class="select" id="f-year"><option>2026 年展期档</option><option>2025 年展期档</option><option>2024 年展期档</option></select><svg class="ic"><use href="#i-chev-d"/></svg></div></div>
+          <div class="field"><label class="label" for="f-hall">展厅</label><div class="select-wrap"><select class="select" id="f-hall"><option>全部展厅</option><option>一层 H1 · 大厅</option><option>二层 H2 · 檐厅</option><option>三层 H3 · 光井厅</option></select><svg class="ic"><use href="#i-chev-d"/></svg></div></div>
+          <div class="field"><label class="label" for="f-day">参观日期</label><input class="input num" id="f-day" type="text" inputmode="numeric" value="2026-12-07" aria-invalid="true"><span class="hint is-error">周一闭馆，请换一天。</span></div>
+          <div class="field"><label class="label" for="f-n">参观人数<span class="opt">最多 4 人</span></label><div class="affix"><input class="input num" id="f-n" type="text" inputmode="numeric" value="2"><span class="affix-item">人</span></div><span class="hint">儿童导览每单限 1 名成人。</span></div>
+          <div class="field is-full"><label class="label" for="f-note">留言备注<span class="opt">选填</span></label><textarea class="textarea" id="f-note" placeholder="无障碍需求、团体说明"></textarea></div>
+        </div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="demo"><p class="lab"><b>勾选、单选、分段</b><i>.check .radio .segmented .segment</i></p>
+        <div class="stack">
+          <div class="form-grid">
+            <div class="field"><span class="label">导览类型（可多选）</span>
+              <div class="stack-tight">
+                <label class="check"><input type="checkbox" checked><span class="check-box"></span>公众导览</label>
+                <label class="check"><input type="checkbox"><span class="check-box"></span>策展人导览</label>
+                <label class="check"><input type="checkbox"><span class="check-box"></span>手语导览</label>
+                <label class="check"><input type="checkbox" disabled><span class="check-box"></span>儿童导览（本季已满）</label>
+              </div>
+            </div>
+            <div class="field"><span class="label">入场时段（单选）</span>
+              <div class="stack-tight">
+                <label class="radio"><input type="radio" name="slot" checked><span class="radio-dot"></span>上午 10:00 – 13:00</label>
+                <label class="radio"><input type="radio" name="slot"><span class="radio-dot"></span>下午 13:00 – 18:00</label>
+                <label class="radio"><input type="radio" name="slot"><span class="radio-dot"></span>夜场 18:00 – 21:00</label>
+              </div>
+            </div>
+          </div>
+          <div class="field"><span class="label">排序</span>
+            <div class="segmented" role="group" aria-label="排序方式">
+              <label class="segment"><input type="radio" name="sort" checked><span>按展期</span></label>
+              <label class="segment"><input type="radio" name="sort"><span>按展厅</span></label>
+              <label class="segment"><input type="radio" name="sort"><span>按编号</span></label>
+            </div>
+          </div>
+        </div>
+        <p class="note">勾选是方框，单选是圆点，选中的芯子都是陶红。整行都是点击区，不小于 24px 高。</p>
+      </div>
+      <div class="demo"><p class="lab"><b>标签与状态</b><i>.tag .tag-solid .state</i></p>
+        <div class="stack">
+          <div class="row"><span class="state state-on">展出中</span><span class="state state-next">即将开幕</span><span class="state state-install">布展中</span><span class="state state-closed">已闭展</span></div>
+          <div class="row"><span class="tag">委托创作</span><span class="tag">首展<span class="count">12</span></span><span class="tag tag-solid">馆藏</span><span class="tag tag-accent">末周</span></div>
+        </div>
+        <p class="note">状态靠文字、形状、颜色三重区分，只有「展出中」用陶红。标签是描边小方框，不做成交互的样子。</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="lab" style="margin-top:var(--space-6)"><b>站点顶栏与面包屑</b><i>.topbar .brand .topbar-nav .topbar-acts .crumbs</i></p>
+  <div class="demo demo-flush demo-paper">
+    <div class="topbar">
+      <a class="brand" href="#sec-04"><span class="mark">南</span><span class="brand-name"><b>南岸当代艺术馆</b><span lang="en">Southbank Kunsthalle</span></span></a>
+      <nav class="topbar-nav" aria-label="馆内栏目">
+        <a href="#sec-05" aria-current="true"><span class="tab-no">01</span>展览</a>
+        <a href="#sec-08"><span class="tab-no">02</span>参观</a>
+        <a href="#sec-08"><span class="tab-no">03</span>公共项目</a>
+        <a href="#sec-07"><span class="tab-no">04</span>出版</a>
+        <a href="#sec-09"><span class="tab-no">05</span>关于</a>
+      </nav>
+      <div class="topbar-acts">
+        <div class="input-wrap"><svg class="ic"><use href="#i-search"/></svg><input class="input input-sm" type="text" placeholder="搜索展览、艺术家" aria-label="搜索展览、艺术家"></div>
+        <a class="btn btn-accent btn-sm" href="#sec-08"><svg class="ic"><use href="#i-ticket"/></svg>预约导览</a>
+      </div>
+    </div>
+    <div class="crumbs-bar">
+      <ol class="crumbs"><li><a href="#sec-04">首页</a></li><li><a href="#sec-05">展览</a></li><li><a href="#sec-05">纸的承重</a></li><li><span aria-current="page">公共项目</span></li></ol>
+      <span class="meta"><i class="dot dot-success"></i>今日开放至 18:00 · 更新于 2026-12-06</span>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="do"><h4>宜</h4><ul>
+      <li>链接、按钮、勾选行都不小于 24 × 24px，图标按钮写成 32 或 40 的正方形</li>
+      <li>一块区域只有一个实心按钮；陶红实心只给预约、购票</li>
+      <li>出错时红框加一句原因，比如「周一闭馆，请换一天」</li>
+    </ul></div>
+    <div class="dont"><h4>忌</h4><ul>
+      <li>胶囊按钮、圆角输入框、投影和渐变</li>
+      <li>一排三个实心按钮，或者哪一个是主操作看不出来</li>
+      <li>拿占位字当标签；图标按钮不写 aria-label；用透明度表示禁用</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section class="sec" id="sec-05">
+<div class="sec-inner">
+  <div class="sec-head">
+    <span class="sec-no"><span class="rule-tick"></span>05</span>
+    <div class="sec-title"><h2 class="h2">展览档期目录</h2><p class="en">Exhibition programme</p></div>
+    <p class="sec-desc">南岸当代艺术馆 2026 年度档期，以 2026-12-06 为基准日。四场展览的展期都含首尾两天，合计 442 天；同一展厅前后两场之间都留出了布展期。</p>
+  </div>
+
+  <div class="sub"><h3>档期目录表</h3><span class="en">.program</span><span class="note">当前展期的行是陶红浅底加左侧陶红条</span></div>
+  <div class="tbl-wrap">
+  <table class="program">
+    <thead><tr><th scope="col">编号</th><th scope="col">展览</th><th scope="col">展厅</th><th scope="col">展期</th><th scope="col" class="is-r">天数</th><th scope="col">状态</th><th scope="col" class="is-r">操作</th></tr></thead>
+    <tbody>
+      <tr class="is-closed"><td class="p-no">EX-26-01</td><td><div class="p-title"><b>叠石：以重量写诗</b><span class="bi-en" lang="en">Stacked Stone: Writing with Weight</span></div></td><td><div class="p-hall"><b>H1</b><span>一层 · 大厅</span></div></td><td><div class="p-dates"><span class="num">2026-03-07 → 2026-06-14</span><span>周六开幕 · 周日闭展</span></div></td><td class="p-days num">100</td><td><span class="state state-closed">已闭展</span></td><td class="p-act"><a class="link" href="#sec-06">图版</a></td></tr>
+      <tr class="is-closed"><td class="p-no">EX-26-02</td><td><div class="p-title"><b>檐下：雨水的建筑</b><span class="bi-en" lang="en">Under the Eave: Architecture of Rain</span></div></td><td><div class="p-hall"><b>H2</b><span>二层 · 檐厅</span></div></td><td><div class="p-dates"><span class="num">2026-07-04 → 2026-10-11</span><span>周六开幕 · 周日闭展</span></div></td><td class="p-days num">100</td><td><span class="state state-closed">已闭展</span></td><td class="p-act"><a class="link" href="#sec-06">图版</a></td></tr>
+      <tr class="is-on"><td class="p-no">EX-26-03</td><td><div class="p-title"><b>纸的承重：负空间九题</b><span class="bi-en" lang="en">Load-Bearing Paper: Nine Studies in Negative Space</span></div></td><td><div class="p-hall"><b>H1 · H3</b><span>一层大厅 · 三层光井厅</span></div></td><td><div class="p-dates"><span class="num">2026-11-14 → 2027-03-07</span><span>第 23 天 / 共 114 天</span></div></td><td class="p-days num">114</td><td><span class="state state-on">展出中</span></td><td class="p-act"><a class="link" href="#sec-07">图录</a></td></tr>
+      <tr class="is-next"><td class="p-no">EX-26-04</td><td><div class="p-title"><b>回声库：听一座房子</b><span class="bi-en" lang="en">Echo Archive: Listening to a House</span></div></td><td><div class="p-hall"><b>H2</b><span>二层 · 檐厅</span></div></td><td><div class="p-dates"><span class="num">2027-03-27 → 2027-08-01</span><span>布展期 03-08 起，共 19 天</span></div></td><td class="p-days num">128</td><td><span class="state state-next">即将开幕</span></td><td class="p-act"><a class="link" href="#sec-07">预告</a></td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="4">2026 年度 4 场 · 展期合计 442 天</td><td class="is-r num">442</td><td colspan="2">换展间隔 19 / 33 / 19 天</td></tr></tfoot>
+  </table>
+  </div>
+  <p class="note">天数由起止日期算出来：2026-03-07 到 2026-06-14 含首尾是 100 天。四场都在周六开幕、周日闭展；闭展的那场标题退成石板灰，正在展出的一场用陶红。</p>
+
+  <div class="sub"><h3>年度档期条</h3><span class="en">.season</span><span class="note">一条泳道是一个展厅，条的位置就是展期在时间轴上的位置</span></div>
+  <div class="season-scroll">
+  <div class="season">
+    <div class="season-lane season-axis">
+      <span class="season-lane-label">展厅 / 月份</span>
+      <div class="season-track">
+        <span class="season-tick" style="--x:0%">2026-01</span>
+        <span class="season-tick" style="--x:14.8%">2026-04</span>
+        <span class="season-tick" style="--x:29.77%">2026-07</span>
+        <span class="season-tick" style="--x:44.9%">2026-10</span>
+        <span class="season-tick" style="--x:60.03%">2027-01</span>
+        <span class="season-tick" style="--x:74.84%">2027-04</span>
+        <span class="season-tick" style="--x:89.8%">2027-07</span>
+        <span class="season-today-label" style="--x:55.76%">今日 12-06</span>
+      </div>
+    </div>
+    <div class="season-lane"><span class="season-lane-label"><b>H1</b>一层 · 大厅</span><div class="season-track"><span class="season-today" style="--x:55.76%"></span><span class="season-bar" style="--x:10.69%;--w:16.45%">EX-26-01 · 100 天</span><span class="season-bar is-on" style="--x:52.14%;--w:18.75%">EX-26-03 · 114 天</span></div></div>
+    <div class="season-lane"><span class="season-lane-label"><b>H2</b>二层 · 檐厅</span><div class="season-track"><span class="season-today" style="--x:55.76%"></span><span class="season-bar" style="--x:30.26%;--w:16.45%">EX-26-02 · 100 天</span><span class="season-bar is-next" style="--x:74.01%;--w:21.05%">EX-26-04 · 128 天</span></div></div>
+    <div class="season-lane"><span class="season-lane-label"><b>H3</b>三层 · 光井厅</span><div class="season-track"><span class="season-today" style="--x:55.76%"></span><span class="season-bar is-on" style="--x:52.14%;--w:18.75%">EX-26-03 · 114 天</span></div></div>
+    <div class="season-key"><span><i class="season-mark"></i>已闭展</span><span><i class="season-mark is-on"></i>展出中</span><span><i class="season-mark is-next"></i>即将开幕</span><span><i class="season-mark is-today"></i>基准日 2026-12-06</span><span>时间轴 2026-01-01 → 2027-09-01，共 608 天</span></div>
+  </div>
+  </div>
+  <p class="note">时间轴从 2026-01-01 到 2027-09-01 共 608 天。条的位置按「开幕日到轴起点」算，宽度按展期天数算：EX-26-03 从第 318 天起、宽 114 天，也就是 52.14% 和 18.75%。</p>
+
+  <div class="rules">
+    <div class="do"><h4>宜</h4><ul>
+      <li>展期写全起止两天，并注明含首尾；天数由日期算出来，不手填</li>
+      <li>同一展厅前后两场之间留出布展期；周六开幕、周日闭展</li>
+      <li>编号用等宽字体，年份在中间：EX-26-03</li>
+    </ul></div>
+    <div class="dont"><h4>忌</h4><ul>
+      <li>展期只写月份，或者起止日和天数对不上</li>
+      <li>同一天的同一展厅排两场</li>
+      <li>把「已闭展」的行排得比「展出中」还醒目</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section class="sec" id="sec-06">
+<div class="sec-inner">
+  <div class="sec-head">
+    <span class="sec-no"><span class="rule-tick"></span>06</span>
+    <div class="sec-title"><h2 class="h2">图版画框</h2><p class="en">Plates</p></div>
+    <p class="sec-desc">图版面加 24px 内衬，一道发丝线收边。线描图版的笔画和注字都取变量，换主题跟着变；比例尺画在图里，跟着图版一起缩放。图注的结构永远是：Fig. 编号、标题、媒材与比例、尺寸与来源。</p>
+  </div>
+
+  <div class="sub"><h3>图版样张</h3><span class="en">.plate .plate-frame .plate-cap .dwg</span><span class="note">两张建筑几何线描：一张平面、一张剖面</span></div>
+  <div class="g-2">
+    <figure class="plate">
+      <div class="plate-frame">
+        <svg class="dwg" viewBox="0 0 560 376" role="img" aria-label="Fig. 01：一层展厅平面图，带轴网、尺寸线和比例尺">
+          <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" fill="none" class="ln-muted"/></pattern></defs>
+          <path class="fill-soft" fill-rule="evenodd" d="M64 84H464V308H64ZM70 90H458V302H70Z"/>
+          <rect class="ln" x="64" y="84" width="400" height="224"/>
+          <rect class="ln" x="70" y="90" width="388" height="212"/>
+          <rect class="fill-paper" x="241" y="300.5" width="58" height="9"/>
+          <path class="ln" d="M240 301.5V308.5M300 301.5V308.5"/>
+          <path class="ln-hair" d="M241 305H299"/>
+          <rect class="fill-soft" x="160" y="91" width="6" height="113"/>
+          <path class="ln" d="M160 90V204M166 90V204"/>
+          <rect class="ln" x="384" y="90" width="74" height="60"/>
+          <path class="ln-hair" d="M384 90L458 150M458 90L384 150"/>
+          <rect class="ln" x="84" y="100" width="56" height="50"/>
+          <path class="ln-hair" d="M84 108H140M84 116H140M84 124H140M84 132H140M84 140H140"/>
+          <path class="ln" d="M112 146V108"/>
+          <path class="fill-ink" d="M112 102L108 109H116Z"/>
+          <g>
+            <rect class="ln stone" x="180" y="164" width="52" height="18"/><rect class="ln stone" x="236" y="164" width="34" height="18"/>
+            <rect class="ln stone" x="186" y="146" width="30" height="18"/><rect class="ln stone" x="220" y="146" width="42" height="18"/>
+            <rect class="ln stone" x="196" y="128" width="40" height="18"/><rect class="ln stone" x="240" y="128" width="20" height="18"/>
+            <rect class="ln stone" x="296" y="132" width="48" height="16"/><rect class="ln stone" x="348" y="132" width="28" height="16"/>
+            <rect class="ln stone" x="306" y="114" width="36" height="16"/>
+            <rect class="ln stone" x="350" y="262" width="60" height="18"/><rect class="ln stone" x="414" y="262" width="26" height="18"/>
+            <rect class="ln stone" x="362" y="244" width="40" height="18"/><rect class="ln stone" x="406" y="244" width="30" height="18"/>
+            <rect class="ln stone" x="376" y="226" width="44" height="18"/>
+          </g>
+          <path class="fill-ink" d="M296 200h5v5H296zM336 200h5v5H336zM376 200h5v5H376zM416 200h5v5H416z"/>
+          <path class="ln-hair" d="M64 57V84M264 57V84M464 57V84M466 84H527M466 196H527M466 308H527"/>
+          <circle class="ln fill-paper" cx="64" cy="48" r="9"/><circle class="ln fill-paper" cx="264" cy="48" r="9"/><circle class="ln fill-paper" cx="464" cy="48" r="9"/>
+          <circle class="ln fill-paper" cx="536" cy="84" r="9"/><circle class="ln fill-paper" cx="536" cy="196" r="9"/><circle class="ln fill-paper" cx="536" cy="308" r="9"/>
+          <text class="t t-ink t-b" x="64" y="52.5" text-anchor="middle">1</text><text class="t t-ink t-b" x="264" y="52.5" text-anchor="middle">2</text><text class="t t-ink t-b" x="464" y="52.5" text-anchor="middle">3</text>
+          <text class="t t-ink t-b" x="536" y="88.5" text-anchor="middle">A</text><text class="t t-ink t-b" x="536" y="200.5" text-anchor="middle">B</text><text class="t t-ink t-b" x="536" y="312.5" text-anchor="middle">C</text>
+          <path class="ln-hair" d="M50 84H62M50 308H62"/>
+          <path class="ln" d="M40 84V308M36 88L44 80M36 312L44 304"/>
+          <text class="t" x="30" y="196" text-anchor="middle" transform="rotate(-90 30 196)">22 400</text>
+          <path class="ln-hair" d="M64 312V345M464 312V345"/>
+          <path class="ln" d="M64 340H464M60 344L68 336M460 344L468 336"/>
+          <text class="t" x="264" y="334" text-anchor="middle">40 000</text>
+          <path class="ln" d="M270 322V313"/>
+          <path class="fill-ink" d="M270 309L266 315H274Z"/>
+          <text class="t t-sans t-ink" x="270" y="296" text-anchor="middle">入口 ENTRANCE</text>
+          <text class="t" x="84" y="166">STAIR</text>
+          <text class="t t-sans t-ink" x="84" y="192">前厅</text><text class="t" x="84" y="210">LOBBY</text>
+          <text class="t t-sans t-ink t-b" x="170" y="212">展厅 H1</text><text class="t" x="170" y="232">GALLERY H1</text>
+          <text class="t t-sans t-ink" x="180" y="120">叠石 1</text><text class="t t-sans t-ink" x="296" y="106">叠石 2</text><text class="t t-sans t-ink" x="350" y="296">叠石 3</text>
+          <text class="t t-sans t-ink" x="384" y="168">光井</text><text class="t" x="384" y="186">LIGHTWELL</text>
+          <circle class="ln fill-paper" cx="500" cy="44" r="16"/>
+          <path class="fill-ink" d="M500 32L494 51L500 46L506 51Z"/>
+          <text class="t t-ink t-b" x="500" y="71" text-anchor="middle">N</text>
+          <rect class="ln fill-paper" x="400" y="362" width="60" height="6"/>
+          <path class="fill-ink" d="M400 362h10v6H400zM420 362h10v6H420zM440 362h10v6H440z"/>
+          <text class="t" x="400" y="357" text-anchor="middle">0</text><text class="t" x="430" y="357" text-anchor="middle">3</text><text class="t" x="462" y="357" text-anchor="middle">6 m</text>
+          <text class="t t-sans t-ink t-b" x="64" y="366">一层展厅 H1</text><text class="t" x="150" y="366">PLAN · 1:200</text>
+        </svg>
+      </div>
+      <figcaption class="plate-cap">
+        <span class="fig-no">Fig. 01</span>
+        <p class="plate-title">一层展厅平面图<span class="bi-en" lang="en">Ground-floor gallery, plan</span></p>
+        <p class="plate-meta">《叠石：以重量写诗》展场 · H1 大厅 · 40.0 × 22.4 m · 三组叠石</p>
+        <p class="plate-meta">铅笔墨线 · 比例 1:200 · 尺寸单位 mm · 图版 560 × 376</p>
+        <p class="plate-meta">南岸当代艺术馆 提供，2026</p>
+      </figcaption>
+    </figure>
+    <figure class="plate">
+      <div class="plate-frame">
+        <svg class="dwg" viewBox="0 0 560 376" role="img" aria-label="Fig. 02：二层檐厅剖面图，带标高、尺寸线和比例尺">
+          <path class="fill-soft" d="M48 158Q300 208 552 154L552 160Q300 214 48 164Z"/>
+          <path class="ln" d="M48 158Q300 208 552 154"/>
+          <path class="ln" d="M48 164Q300 214 552 160"/>
+          <path class="ln" d="M117 176H123V300H117zM237 187H243V300H237zM357 186H363V300H357zM477 173H483V300H477z"/>
+          <path class="ln" d="M111 292H129V300H111zM231 292H249V300H231zM351 292H369V300H351zM471 292H489V300H471z"/>
+          <path class="ln-heavy" d="M24 300H536"/>
+          <path class="ln-muted" d="M28 300l-6 6M36 300l-6 6M44 300l-6 6M52 300l-6 6M60 300l-6 6M68 300l-6 6M76 300l-6 6M84 300l-6 6M92 300l-6 6M100 300l-6 6M108 300l-6 6M116 300l-6 6M124 300l-6 6M132 300l-6 6M140 300l-6 6M148 300l-6 6M156 300l-6 6M164 300l-6 6M172 300l-6 6M180 300l-6 6M188 300l-6 6M196 300l-6 6M204 300l-6 6M212 300l-6 6M220 300l-6 6M228 300l-6 6M236 300l-6 6M244 300l-6 6M252 300l-6 6M260 300l-6 6M268 300l-6 6M276 300l-6 6M284 300l-6 6M292 300l-6 6M300 300l-6 6M308 300l-6 6M316 300l-6 6M324 300l-6 6M332 300l-6 6M340 300l-6 6M348 300l-6 6M356 300l-6 6M364 300l-6 6M372 300l-6 6M380 300l-6 6M388 300l-6 6M396 300l-6 6M404 300l-6 6M412 300l-6 6M420 300l-6 6M428 300l-6 6M436 300l-6 6M444 300l-6 6M452 300l-6 6M460 300l-6 6M468 300l-6 6M476 300l-6 6M484 300l-6 6M492 300l-6 6M500 300l-6 6M508 300l-6 6M516 300l-6 6M524 300l-6 6M532 300l-6 6"/>
+          <path class="ln-muted" stroke-dasharray="3 3" d="M420 184V283"/>
+          <path class="ln" d="M404 300V286H436V300"/>
+          <path class="ln-accent" d="M407 293H433"/>
+          <circle class="ln fill-paper" cx="200" cy="232" r="7"/>
+          <path class="ln" d="M200 239V270M200 270L193 300M200 270L207 300M200 246L193 264M200 246L207 264"/>
+          <path class="ln-hair" d="M124 142L200 177"/>
+          <text class="t t-sans t-ink" x="96" y="120">檐口</text><text class="t" x="96" y="138">EAVE</text>
+          <text class="t t-sans t-ink" x="430" y="240">雨水链</text><text class="t" x="430" y="258">CHAIN</text>
+          <text class="t t-sans t-ink" x="398" y="290" text-anchor="end">石盆</text>
+          <path class="ln fill-paper" d="M494 300L500 292L506 300Z"/>
+          <text class="t" x="510" y="296">±0.000</text>
+          <path class="ln fill-paper" d="M266 200L272 192L278 200Z"/>
+          <text class="t" x="284" y="200">+2.800</text>
+          <path class="ln fill-paper" d="M42 150L54 150L48 157Z"/>
+          <text class="t" x="20" y="144">+3.550</text>
+          <path class="ln-hair" d="M120 304V358M240 304V358M360 304V358M480 304V358"/>
+          <path class="ln" d="M120 332H480M116 336L124 328M236 336L244 328M356 336L364 328M476 336L484 328"/>
+          <text class="t" x="180" y="326" text-anchor="middle">3 000</text><text class="t" x="300" y="326" text-anchor="middle">3 000</text><text class="t" x="420" y="326" text-anchor="middle">3 000</text>
+          <path class="ln" d="M120 356H480M116 360L124 352M476 360L484 352"/>
+          <text class="t" x="300" y="350" text-anchor="middle">9 000</text>
+          <rect class="ln fill-paper" x="24" y="40" width="160" height="6"/>
+          <path class="fill-ink" d="M24 40h40v6H24zM104 40h40v6H104z"/>
+          <text class="t" x="24" y="62" text-anchor="middle">0</text><text class="t" x="64" y="62" text-anchor="middle">1</text><text class="t" x="104" y="62" text-anchor="middle">2</text><text class="t" x="144" y="62" text-anchor="middle">3</text><text class="t" x="184" y="62" text-anchor="middle">4 m</text>
+          <text class="t t-sans t-ink t-b" x="24" y="28">二层檐厅 H2</text><text class="t" x="124" y="28">SECTION A–A · 1:100</text>
+        </svg>
+      </div>
+      <figcaption class="plate-cap">
+        <span class="fig-no">Fig. 02</span>
+        <p class="plate-title">二层檐厅剖面图<span class="bi-en" lang="en">Section through the eave gallery, A–A</span></p>
+        <p class="plate-meta">《檐下：雨水的建筑》展场 · H2 檐厅 · 跨度 9.0 m · 檐底净高 +2.800 m</p>
+        <p class="plate-meta">铅笔墨线 · 比例 1:100 · 尺寸单位 mm · 图版 560 × 376</p>
+        <p class="plate-meta">南岸当代艺术馆 提供，2026</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="sub"><h3>画框规范</h3><span class="en">Anatomy of a plate</span><span class="note">图、内衬、图注各管各的</span></div>
+  <div class="g-3">
+    <div class="demo"><p class="lab"><b>图版面</b><i>.plate</i></p><p class="body">图版面是 #FCFBF8，比棉纸亮半档，用 1px 发丝线收边。位图用 <span class="mono">.plate-bleed</span> 满幅贴边，图注移到线外。</p></div>
+    <div class="demo"><p class="lab"><b>内衬</b><i>.plate-frame</i></p><p class="body">图版四周留 24px 内衬；密排时用 <span class="mono">.plate-tight</span> 收到 16px，不再更小。图里的字不小于 12px。</p></div>
+    <div class="demo"><p class="lab"><b>图注</b><i>.plate-cap</i></p><p class="body">Fig. 编号（等宽加陶红刻度）、标题（宋体）、英文（衬线斜体）、媒材与比例、尺寸、来源与年份，一行一项。</p></div>
+  </div>
+
+  <div class="rules">
+    <div class="do"><h4>宜</h4><ul>
+      <li>线描图的线和字都取变量（.dwg .ln、.dwg .t），换主题不用改图</li>
+      <li>比例尺画在图里，跟着图版一起缩放；尺寸单位写在图注里</li>
+      <li>图注写全媒材、比例、尺寸和来源</li>
+    </ul></div>
+    <div class="dont"><h4>忌</h4><ul>
+      <li>给图版加圆角、投影或渐变底</li>
+      <li>把图注排到图的上面：图注永远在图下</li>
+      <li>图里的字小于 12px；窄屏时把 .dwg .t 放大一档</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section class="sec" id="sec-07">
+<div class="sec-inner">
+  <div class="sec-head">
+    <span class="sec-no"><span class="rule-tick"></span>07</span>
+    <div class="sec-title"><h2 class="h2">出版物版权页</h2><p class="en">Colophon</p></div>
+    <p class="sec-desc">图录《纸的承重》的版权页。开本、页数、用纸、印数、版次一行一项，数值等宽；每一组合计都对得上：页数 248、印数 1,200、版别占比 100%。</p>
+  </div>
+
+  <div class="sub"><h3>版权规格卡</h3><span class="en">.colophon-card .spec .spec-row .edition</span><span class="note">上面 2px、下面 1px，像一本书的最后一页</span></div>
+  <div class="colophon-card">
+    <div class="colophon-head">
+      <span class="fno">Colophon · CAT-26-03</span>
+      <p class="h3">纸的承重：负空间九题</p>
+      <p class="title-en" lang="en">Load-Bearing Paper: Nine Studies in Negative Space</p>
+      <p class="meta">展览图录 · <b>EX-26-03</b> · 南岸当代艺术馆 出版部 · 2026 年 11 月第 1 版第 1 次印刷</p>
+    </div>
+    <div class="g-73">
+      <dl class="spec">
+        <div class="spec-group">
+          <div class="spec-row"><dt>开本<span class="en">Trim size</span></dt><dd>210 × 280 mm</dd></div>
+          <div class="spec-row"><dt>页数<span class="en">Extent</span></dt><dd>248 pp.<small>前言与目录 16 + 论述 48 + 图版 168 + 年表与清单 16</small></dd></div>
+          <div class="spec-row"><dt>装帧<span class="en">Binding</span></dt><dd>裸脊锁线精装，可 180° 摊平；书口三面刷陶红</dd></div>
+        </div>
+        <div class="spec-group">
+          <div class="spec-row"><dt>用纸<span class="en">Paper</span></dt><dd>内文 115 g/m² 未涂布纸 80 pp.；图版 150 g/m² 哑光纸 168 pp.<small>80 + 168 = 248</small></dd></div>
+          <div class="spec-row"><dt>印刷<span class="en">Printing</span></dt><dd>四色 216 pp. + 专色陶红；单色 32 pp.<small>216 + 32 = 248</small></dd></div>
+          <div class="spec-row"><dt>字体<span class="en">Typefaces</span></dt><dd>宋体、系统黑体、等宽字体三种，和本系统一致</dd></div>
+        </div>
+        <div class="spec-group">
+          <div class="spec-row"><dt>版次<span class="en">Edition</span></dt><dd>2026 年 11 月第 1 版 · 第 1 次印刷</dd></div>
+          <div class="spec-row spec-total"><dt>印数<span class="en">Print run</span></dt><dd>1,200 册<small>普通版 1,000 + 编号版 200</small></dd></div>
+          <div class="spec-row"><dt>定价<span class="en">Price</span></dt><dd>¥ 280（普通版）· ¥ 680（编号版）</dd></div>
+        </div>
+      </dl>
+      <div class="edition">
+        <p class="kicker kicker-rule">版别占比 · Editions</p>
+        <div class="edition-bar"><i style="--n:1000">1,000</i><i style="--n:200">200</i></div>
+        <div class="edition-key">
+          <div><i></i><b>普通版</b><span>1,000 册 · 83.3%</span></div>
+          <div><i class="is-accent"></i><b>编号版 001 – 200</b><span>200 册 · 16.7%</span></div>
+        </div>
+        <dl class="spec">
+          <div class="spec-row"><dt>成品的量<span class="en">Weight</span></dt><dd>1,180 g · 厚 21 mm</dd></div>
+          <div class="spec-row"><dt>随书<span class="en">With</span></dt><dd>编号版附手工纸样 1 张，取自展场余料</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="g-64" style="margin-top:var(--space-5)">
+    <div>
+      <p class="lab"><b>图录目录</b><i>.index .index-no .index-title .index-meta</i></p>
+      <ol class="index">
+        <li><a href="#sec-07"><span class="index-no">01</span><span class="index-title">目录与前言</span><span class="index-meta">p. 3 – 16</span></a></li>
+        <li><a href="#sec-07"><span class="index-no">02</span><span class="index-title">论述 Essays</span><span class="index-meta">p. 17 – 64</span></a></li>
+        <li><a href="#sec-07"><span class="index-no">03</span><span class="index-title">图版 Plates · Fig. 01 – 96</span><span class="index-meta">p. 65 – 232</span></a></li>
+        <li><a href="#sec-07"><span class="index-no">04</span><span class="index-title">年表 Chronology</span><span class="index-meta">p. 233 – 240</span></a></li>
+        <li><a href="#sec-07"><span class="index-no">05</span><span class="index-title">作品清单 Checklist</span><span class="index-meta">p. 241 – 247</span></a></li>
+        <li><a href="#sec-07"><span class="index-no">06</span><span class="index-title">版权页 Colophon</span><span class="index-meta">p. 248</span></a></li>
+      </ol>
+      <p class="note">页码接着页数算：前言与目录 16 页、论述 48 页、图版 168 页、年表与清单 16 页，版权页落在第 248 页。</p>
+    </div>
+    <div class="demo demo-2">
+      <p class="lab"><b>用法</b><i>目录、清单、年鉴条目</i></p>
+      <p class="body">目录、展品清单、年鉴条目都用它：等宽编号、条目名、页码或日期三栏，一条一条发丝线，第三栏靠右。</p>
+    </div>
+  </div>
+  <p class="note">页数有三种拆法，都回到 248：按章节 16 + 48 + 168 + 16；按用纸 80 + 168；按油墨 216 + 32。印数 1,000 + 200 = 1,200，版别占比 83.3% + 16.7% = 100%。</p>
+
+  <div class="rules">
+    <div class="do"><h4>宜</h4><ul>
+      <li>页数按「分项 = 合计」拆开写，印数按版别拆开写</li>
+      <li>开本写成「宽 × 高 mm」，页数写 pp.，纸张写 g/m²</li>
+      <li>一页里只放一张版权页，上下压双线</li>
+    </ul></div>
+    <div class="dont"><h4>忌</h4><ul>
+      <li>页数、印数、定价各说各的，合计对不上</li>
+      <li>把编号版编到 200 册以外；给百分比多写小数位充精确</li>
+      <li>把版权页排成表单的样子（圆角输入框、按钮）</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section class="sec" id="sec-08">
+<div class="sec-inner">
+  <div class="sec-head">
+    <span class="sec-no"><span class="rule-tick"></span>08</span>
+    <div class="sec-title"><h2 class="h2">导览时段与导语</h2><p class="en">Tours &amp; pull quote</p></div>
+    <p class="sec-desc">《纸的承重》下周（2026-12-07 至 12-13，展期第 24 至 30 天）的导览排期。行是时段、列是星期，格子里的记号靠形状区分。周一闭馆，周五、周六延长到 21:00。</p>
+  </div>
+
+  <div class="sub"><h3>导览时段表</h3><span class="en">.tour .tour-slot .tour-cell .tour-key</span><span class="note">本周 20 场，名额 437 位（儿童导览按 12 组计）</span></div>
+  <div class="tbl-wrap">
+  <table class="tour">
+    <thead><tr>
+      <th scope="col">时段</th>
+      <th scope="col" class="is-closed">周一<small>12-07 · 闭馆</small></th>
+      <th scope="col">周二<small>12-08</small></th>
+      <th scope="col">周三<small>12-09</small></th>
+      <th scope="col">周四<small>12-10</small></th>
+      <th scope="col" class="is-night">周五<small>12-11 · 夜场</small></th>
+      <th scope="col" class="is-night">周六<small>12-12 · 夜场</small></th>
+      <th scope="col">周日<small>12-13</small></th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="tour-slot">10:30<small>策展人 · 60 分</small></td>
+        <td class="is-closed">—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+        <td><span class="tour-cell"><i class="tour-mark tour-mark-hollow"></i>策展人导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark tour-mark-hollow"></i>策展人导览</span></td>
+      </tr>
+      <tr>
+        <td class="tour-slot">13:00<small>公众 · 30 分</small></td>
+        <td class="is-closed">—</td>
+        <td><span class="tour-cell"><i class="tour-mark"></i>公众导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark"></i>公众导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark"></i>公众导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark"></i>公众导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark"></i>公众导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark"></i>公众导览</span></td>
+      </tr>
+      <tr>
+        <td class="tour-slot">14:30<small>手语 · 60 分</small></td>
+        <td class="is-closed">—</td><td>—</td>
+        <td><span class="tour-cell"><i class="tour-mark tour-mark-round"></i>手语导览</span></td>
+        <td>—</td><td>—</td>
+        <td><span class="tour-cell"><i class="tour-mark tour-mark-round"></i>手语导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark tour-mark-round"></i>手语导览</span></td>
+      </tr>
+      <tr>
+        <td class="tour-slot">16:00<small>公众 30 · 儿童 45 分</small></td>
+        <td class="is-closed">—</td>
+        <td><span class="tour-cell"><i class="tour-mark"></i>公众导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark"></i>公众导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark"></i>公众导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark"></i>公众导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark"></i>公众导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark tour-mark-tri"></i>儿童导览</span></td>
+      </tr>
+      <tr>
+        <td class="tour-slot">18:30<small>夜场 · 60 分</small></td>
+        <td class="is-closed">—</td><td>—</td><td>—</td><td>—</td>
+        <td><span class="tour-cell"><i class="tour-mark tour-mark-half"></i>夜场导览</span></td>
+        <td><span class="tour-cell"><i class="tour-mark tour-mark-half"></i>夜场导览</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td class="tour-slot">19:30<small>夜场 · 60 分</small></td>
+        <td class="is-closed">—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+        <td><span class="tour-cell"><i class="tour-mark tour-mark-half"></i>夜场导览</span></td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tour-sum"><span>本周 <b>20</b> 场</span><span>公众导览 <b>11</b> 场 × 25 位</span><span>策展人导览 <b>2</b> 场 × 15 位</span><span>手语导览 <b>3</b> 场 × 20 位</span><span>儿童导览 <b>1</b> 场 × 12 组</span><span>夜场导览 <b>3</b> 场 × 20 位</span><span>合计名额 <b>437</b></span></div>
+  <ul class="tour-key" style="margin-top:var(--space-4)">
+    <li><i class="tour-mark"></i><b>公众导览</b>30 分钟 · 限 25 位 · 免费</li>
+    <li><i class="tour-mark tour-mark-hollow"></i><b>策展人导览</b>60 分钟 · 限 15 位</li>
+    <li><i class="tour-mark tour-mark-round"></i><b>手语导览</b>60 分钟 · 限 20 位</li>
+    <li><i class="tour-mark tour-mark-tri"></i><b>儿童导览</b>45 分钟 · 限 12 组</li>
+    <li><i class="tour-mark tour-mark-half"></i><b>夜场导览</b>60 分钟 · 限 20 位</li>
+  </ul>
+  <p class="note">名额算得平：公众 11 × 25 = 275，策展人 2 × 15 = 30，手语 3 × 20 = 60，儿童 1 × 12 = 12，夜场 3 × 20 = 60，合计 437。</p>
+
+  <div class="g-2" style="margin-top:var(--space-6)">
+    <div class="demo demo-paper">
+      <p class="lab"><b>开放时间</b><i>.hours</i></p>
+      <dl class="hours">
+        <div><dt>周二至周四</dt><dd><span class="num">10:00 – 18:00</span>，17:30 停止入场</dd></div>
+        <div><dt>周五、周六</dt><dd><span class="num">10:00 – 21:00</span>，20:30 停止入场</dd></div>
+        <div><dt>周日</dt><dd><span class="num">10:00 – 18:00</span>，17:30 停止入场</dd></div>
+        <div class="is-closed"><dt>周一</dt><dd>闭馆，法定节假日除外</dd></div>
+      </dl>
+      <p class="note">所有场次都落在开放时段里：最后一场夜场导览 19:30 开始，20:30 结束，正好赶上停止入场。</p>
+    </div>
+    <div class="demo">
+      <p class="lab"><b>预约进度与提醒</b><i>.progress .notice</i></p>
+      <div class="stack">
+        <ul class="slots">
+          <li><div class="row-between"><span>周六 10:30 · 策展人导览</span><span class="meta">已约 <b>11</b> / 15 · 余 4</span></div><div class="progress" role="img" aria-label="策展人导览已约 11 位，共 15 位"><i style="--p:73.3"></i></div></li>
+          <li><div class="row-between"><span>周六 18:30 · 夜场导览</span><span class="meta">已约 <b>17</b> / 20 · 余 3</span></div><div class="progress progress-warning" role="img" aria-label="夜场导览已约 17 位，共 20 位"><i style="--p:85"></i></div></li>
+          <li><div class="row-between"><span>周日 14:30 · 手语导览</span><span class="meta">已约 <b>6</b> / 20 · 余 14</span></div><div class="progress" role="img" aria-label="手语导览已约 6 位，共 20 位"><i style="--p:30"></i></div></li>
+        </ul>
+        <div class="notice notice-warning"><svg class="ic"><use href="#i-alert"/></svg><div class="notice-main"><p class="notice-title">只剩 3 位</p><p class="notice-text">周六 18:30 的夜场导览已约 17 / 20，约满后只在现场放号。</p></div><div class="notice-acts"><a class="link" href="#sec-08">预约这一场</a></div></div>
+        <div class="row"><span class="toast"><svg class="ic"><use href="#i-check"/></svg>已加入日历</span><span class="caption">轻提示 .toast：墨底象牙字，3 秒消失</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub"><h3>导语摘句</h3><span class="en">.pull</span><span class="note">宋体大字，上面 2px 墨线；陶红只给出处那一道刻度</span></div>
+  <div class="g-64">
+    <blockquote class="pull">
+      <p class="pull-quote">纸不是用来承重的，可它撑住了整座大厅。</p>
+      <p class="pull-en" lang="en">Paper was never meant to bear weight, and yet it holds up the hall.</p>
+      <footer class="pull-cite"><b>顾清和</b><span>图录序《轻的重量》，2026，第 9 页</span></footer>
+    </blockquote>
+    <div class="demo demo-2">
+      <p class="lab"><b>用法</b><i>.pull-quote-accent</i></p>
+      <div class="stack">
+        <p class="body">摘句放在展名下面、正文前面，一条只放一句。要强调的半句用 <span class="mono">.pull-quote-accent</span> 染陶红，一句里只染一次。</p>
+        <blockquote class="pull" style="padding-top:var(--space-4)"><p class="pull-quote" style="font-size:var(--text-2xl)">墙越空，<span class="pull-quote-accent">纸越重。</span></p><footer class="pull-cite"><b>沈叙白</b><span>艺术家手记，2026</span></footer></blockquote>
+      </div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="do"><h4>宜</h4><ul>
+      <li>场次落在开放时段里，最后一场不晚于停止入场时间结束</li>
+      <li>每种导览用不同形状的记号，再配文字；闭馆日整列浅底</li>
+      <li>余位写数字：已约 17 / 20 · 余 3</li>
+    </ul></div>
+    <div class="dont"><h4>忌</h4><ul>
+      <li>只靠颜色区分导览类型</li>
+      <li>排一个 21:00 才开始的夜场</li>
+      <li>把余位写成「紧张」却不给数字；摘句一句里染两处陶红</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section class="sec" id="sec-09">
+<div class="sec-inner">
+  <div class="sec-head">
+    <span class="sec-no"><span class="rule-tick"></span>09</span>
+    <div class="sec-title"><h2 class="h2">策展辅助件</h2><p class="en">Curatorial aids</p></div>
+    <p class="sec-desc">导视、作品标签、价目、年表、提示，都按同一个规矩做：一道 2px 墨线起头，发丝线分行，数字等宽，状态不靠颜色单独说话。</p>
+  </div>
+
+  <div class="sub"><h3>展厅导视索引</h3><span class="en">.halls .hall .hall-no .hall-arrow</span><span class="note">一层楼一行，右端是方框箭头</span></div>
+  <div class="halls">
+    <a class="hall is-on" href="#sec-05"><span class="hall-no">H1</span><span class="hall-name"><b>纸的承重：负空间九题</b><span>一层大厅 · 展至 2027-03-07 · 1 号电梯到 1 层</span></span><span class="hall-acts"><span class="state state-on">展出中</span><span class="hall-arrow"><svg class="ic"><use href="#i-arrow-r"/></svg></span></span></a>
+    <a class="hall is-on" href="#sec-05"><span class="hall-no">H3</span><span class="hall-name"><b>纸的承重：光井装置</b><span>三层光井厅 · 展至 2027-03-07 · 仅限预约导览进入</span></span><span class="hall-acts"><span class="state state-on">展出中</span><span class="hall-arrow"><svg class="ic"><use href="#i-arrow-u"/></svg></span></span></a>
+    <a class="hall" href="#sec-05"><span class="hall-no">H2</span><span class="hall-name"><b>回声库：听一座房子</b><span>二层檐厅 · 2027-03-27 开幕 · 布展期 03-08 起</span></span><span class="hall-acts"><span class="state state-next">即将开幕</span><span class="hall-arrow"><svg class="ic"><use href="#i-arrow-u"/></svg></span></span></a>
+  </div>
+
+  <div class="sub"><h3>作品标签</h3><span class="en">.object-label</span><span class="note">左边一道 2px 墨线；英文跟在后面，小一号</span></div>
+  <div class="row-top">
+    <div class="object-label">
+      <span class="fig-no">Cat. 07</span>
+      <p class="obj-artist">沈叙白 <span>生于 1984，杭州</span></p>
+      <p class="obj-title">《负空间九题 · 之七》<span class="num">2026</span></p>
+      <p class="obj-medium">手工纸、蜂蜡、钢架</p>
+      <p class="obj-dims">420 × 300 × 280 cm</p>
+      <p class="obj-credit">委托创作，南岸当代艺术馆藏</p>
+      <p class="obj-en" lang="en"><b>Shen Xubai</b> (b. 1984, Hangzhou)<br><i>Nine Studies in Negative Space VII</i>, 2026<br>Handmade paper, beeswax, steel frame, 420 × 300 × 280 cm<br>Commissioned; Collection of Southbank Kunsthalle</p>
+    </div>
+    <div class="object-label">
+      <span class="fig-no">Cat. 12</span>
+      <p class="obj-artist">裴远山 <span>生于 1979，泉州</span></p>
+      <p class="obj-title">《光井 No. 3》<span class="num">2026</span></p>
+      <p class="obj-medium">镜面不锈钢、砂浆、日光</p>
+      <p class="obj-dims">尺寸可变 · 占 H3 光井 7.4 × 6.0 m</p>
+      <p class="obj-credit">艺术家提供</p>
+      <p class="obj-en" lang="en"><b>Pei Yuanshan</b> (b. 1979, Quanzhou)<br><i>Lightwell No. 3</i>, 2026<br>Mirror stainless steel, mortar, daylight. Dimensions variable<br>Courtesy of the artist</p>
+    </div>
+  </div>
+
+  <div class="sub"><h3>入场价目与年表</h3><span class="en">.admission .chrono</span><span class="note">票与票、年与年，都要算得平</span></div>
+  <div class="g-2">
+    <div class="demo demo-flush">
+      <table class="admission">
+        <thead><tr><th scope="col">票种</th><th scope="col">适用</th><th scope="col" class="is-r">票价</th></tr></thead>
+        <tbody>
+          <tr><td>常规票</td><td>成人<span class="fare-note">含语音导览设备</span></td><td class="price num">¥ 60</td></tr>
+          <tr><td>优惠票</td><td>学生、65 岁及以上长者<span class="fare-note">凭证件</span></td><td class="price num">¥ 30</td></tr>
+          <tr><td>团体票</td><td>20 人起，须提前 3 天预约<span class="fare-note">每人</span></td><td class="price num">¥ 48</td></tr>
+          <tr><td>家庭票</td><td>2 位成人 + 1 位儿童<span class="fare-note">儿童须 6 – 17 岁</span></td><td class="price num">¥ 120</td></tr>
+          <tr><td>导览套票</td><td>常规票 + 任一场策展人 / 夜场导览<span class="fare-note">导览单价 ¥ 20</span></td><td class="price num">¥ 80</td></tr>
+          <tr><td>年度通行证</td><td>全年不限次<span class="fare-note">另赠图录 1 册</span></td><td class="price num">¥ 360</td></tr>
+          <tr class="is-free"><td>免票</td><td>6 岁以下儿童（须成人陪同）、会员<span class="fare-note">每月第一个周日全体免票</span></td><td class="price">免费</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3">票价之间算得平：团体 48 = 60 × 0.8，家庭 120 = 60 × 2，套票 80 = 60 + 20，年票 360 = 60 × 6。</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="demo demo-flush">
+      <ol class="chrono">
+        <li><span class="chrono-year">1972</span><span class="chrono-body"><b>南岸纺织仓库建成</b><span>12 跨排架屋，建筑面积 4,800 m²</span></span><span class="chrono-where">南岸旧港 7 号仓</span></li>
+        <li><span class="chrono-year">2016</span><span class="chrono-body"><b>仓库停用</b><span>整体移交南岸文化发展基金</span></span><span class="chrono-where">—</span></li>
+        <li><span class="chrono-year">2021</span><span class="chrono-body"><b>改造设计启动</b><span>保留全部排架，植入 3 个光井</span></span><span class="chrono-where">竞赛方案 07 号</span></li>
+        <li><span class="chrono-year">2023</span><span class="chrono-body"><b>一期开馆</b><span>H1 大厅、H2 檐厅开放，首展「仓」</span></span><span class="chrono-where">EX-23-01</span></li>
+        <li><span class="chrono-year">2025</span><span class="chrono-body"><b>二期开放</b><span>H3 光井厅、教育中心；年观展量 42 万人次</span></span><span class="chrono-where">—</span></li>
+        <li class="is-on"><span class="chrono-year">2026</span><span class="chrono-body"><b>入编设计年鉴</b><span>本页即年鉴条目，档期见第 05 节</span></span><span class="chrono-where">NA-26</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sub"><h3>提示、空状态与弹窗</h3><span class="en">.notice .empty .dialog</span><span class="note">一句话说清是什么、要做什么</span></div>
+  <div class="g-2 g-stretch">
+    <div class="stack">
+      <div class="notice notice-info"><svg class="ic"><use href="#i-info"/></svg><div class="notice-main"><p class="notice-title">新展预告</p><p class="notice-text">「回声库：听一座房子」2027-03-27 开幕，3 月 1 日起开放预约。</p></div></div>
+      <div class="notice notice-success"><svg class="ic"><use href="#i-check"/></svg><div class="notice-main"><p class="notice-title">预约成功</p><p class="notice-text">已保留周六 10:30 策展人导览 2 位，开场前 15 分钟在一层前厅集合。</p></div><div class="notice-acts"><a class="link" href="#sec-08">加入日历</a><a class="link link-quiet" href="#sec-08">查看预约单</a></div></div>
+      <div class="notice notice-danger"><svg class="ic"><use href="#i-close"/></svg><div class="notice-main"><p class="notice-title">临时闭馆</p><p class="notice-text">12-16（周三）设备检修，全天闭馆；已预约的导览自动顺延一周。</p></div></div>
+      <div class="empty"><span class="empty-ic"><svg class="ic"><use href="#i-search"/></svg></span><p class="empty-title">没有找到「雨水花园」</p><p class="empty-text">2026 年的档期里没有这个展名。换个关键词试试，或者看看正在展出的「纸的承重」。</p><a class="btn btn-outline btn-sm" href="#sec-05">看全部展期</a></div>
+    </div>
+    <div class="dialog-stage"><div class="dialog" role="dialog" aria-labelledby="dlg-t">
+        <div class="dialog-head"><h3 class="dialog-title" id="dlg-t">取消这场导览的预约？</h3></div>
+        <div class="dialog-body"><p>周六 10:30 策展人导览 2 位。开场前 24 小时以内取消，名额会让给现场观众。</p><p class="meta">导览编号 <b>T-26-1205-02</b> · 预约于 2026-12-05</p></div>
+        <div class="dialog-foot"><button class="btn btn-quiet" type="button">保留预约</button><button class="btn btn-outline" type="button">确认取消</button></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="do"><h4>宜</h4><ul>
+      <li>作品标签写全艺术家、作品名、年代、媒材、尺寸、来源</li>
+      <li>导视一行一个展厅，右端给箭头；正在展出的那行才用陶红</li>
+      <li>取消类动作放右边，用描边，不做成实心，也不设成默认焦点</li>
+    </ul></div>
+    <div class="dont"><h4>忌</h4><ul>
+      <li>价目里出现对不上的优惠（写着 8 折，却标 45 而不是 48）</li>
+      <li>空状态只写「暂无数据」；提示只报错不给下一步</li>
+      <li>在真实馆名、真人作品上套用这些虚构条目</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<section class="sec" id="sec-10">
+<div class="sec-inner">
+  <div class="sec-head">
+    <span class="sec-no"><span class="rule-tick"></span>10</span>
+    <div class="sec-title"><h2 class="h2">双主题并排</h2><p class="en">Two themes, side by side</p></div>
+    <p class="sec-desc">同一套变量换值，组件一行不改。左边是默认的日间图录，右边给外层加 data-theme="dark" 就是展厅暗夜画册。两块卡里是同一份标记，连图版里的线描都跟着变。</p>
+  </div>
+  <div class="themes">
+    <div class="theme-panel" data-theme="light">
+      <div class="theme-cap"><b>日间图录</b><code>data-theme="light"</code></div>
+      <div class="theme-grid">
+        <div class="row-between"><span class="fno">EX-26-03</span><span class="state state-on">展出中</span></div>
+        <div><h3 class="h3">纸的承重</h3><p class="title-en" lang="en">Load-Bearing Paper: Nine Studies in Negative Space</p></div>
+        <figure class="plate plate-tight">
+          <div class="plate-frame"><svg class="dwg" viewBox="0 0 520 200" aria-hidden="true" focusable="false">
+            <path class="fill-soft" d="M28 70Q260 108 492 66L492 72Q260 114 28 76Z"/>
+            <path class="ln" d="M28 70Q260 108 492 66"/>
+            <path class="ln" d="M28 76Q260 114 492 72"/>
+            <path class="ln" d="M77 77.5H83V170H77zM197 87.2H203V170H197zM317 86.1H323V170H317zM437 74.4H443V170H437z"/>
+            <path class="ln" d="M71 162H89V170H71zM191 162H209V170H191zM311 162H329V170H311zM431 162H449V170H431z"/>
+            <path class="ln-heavy" d="M16 170H504"/>
+            <path class="ln-muted" d="M22 170l-6 6M30 170l-6 6M38 170l-6 6M46 170l-6 6M54 170l-6 6M62 170l-6 6M70 170l-6 6M78 170l-6 6M86 170l-6 6M94 170l-6 6M102 170l-6 6M110 170l-6 6M118 170l-6 6M126 170l-6 6M134 170l-6 6M142 170l-6 6M150 170l-6 6M158 170l-6 6M166 170l-6 6M174 170l-6 6M182 170l-6 6M190 170l-6 6M198 170l-6 6M206 170l-6 6M214 170l-6 6M222 170l-6 6M230 170l-6 6M238 170l-6 6M246 170l-6 6M254 170l-6 6M262 170l-6 6M270 170l-6 6M278 170l-6 6M286 170l-6 6M294 170l-6 6M302 170l-6 6M310 170l-6 6M318 170l-6 6M326 170l-6 6M334 170l-6 6M342 170l-6 6M350 170l-6 6M358 170l-6 6M366 170l-6 6M374 170l-6 6M382 170l-6 6M390 170l-6 6M398 170l-6 6M406 170l-6 6M414 170l-6 6M422 170l-6 6M430 170l-6 6M438 170l-6 6M446 170l-6 6M454 170l-6 6M462 170l-6 6M470 170l-6 6M478 170l-6 6M486 170l-6 6M494 170l-6 6"/>
+            <rect class="ln" x="96" y="150" width="40" height="10"/><rect class="ln" x="104" y="138" width="26" height="10"/><rect class="ln" x="140" y="150" width="22" height="10"/>
+            <circle class="ln fill-paper" cx="236" cy="134" r="6"/>
+            <path class="ln" d="M236 140V156M236 156L231 170M236 156L241 170M236 145L230 156M236 145L242 156"/>
+            <path class="ln-muted" stroke-dasharray="3 3" d="M380 84V151"/>
+            <path class="ln" d="M368 170V156H392V170"/>
+            <path class="ln-accent" d="M370 163H390"/>
+          </svg></div>
+          <figcaption class="plate-cap"><span class="fig-no">Fig. 02</span><p class="plate-title">二层檐厅剖面<span class="bi-en" lang="en">Gallery H2 section</span></p><p class="plate-meta">比例 1:100 · 跨度 9.0 m</p></figcaption>
+        </figure>
+        <dl class="spec">
+          <div class="spec-row"><dt>开本<span class="en">Trim</span></dt><dd>210 × 280 mm</dd></div>
+          <div class="spec-row"><dt>页数<span class="en">Extent</span></dt><dd>248 pp.</dd></div>
+          <div class="spec-row spec-total"><dt>图录<span class="en">Catalogue</span></dt><dd>CAT-26-03 · 1,200 册</dd></div>
+        </dl>
+        <div class="row"><button class="btn" type="button">预约导览</button><button class="btn btn-outline" type="button">查看图录</button><button class="btn btn-accent btn-sm" type="button"><svg class="ic"><use href="#i-ticket"/></svg>购票</button><span class="tag tag-solid">馆藏</span></div>
+        <div class="field"><label class="label" for="th-q-l">搜索</label><div class="input-wrap"><svg class="ic"><use href="#i-search"/></svg><input class="input input-sm" id="th-q-l" type="text" placeholder="展览、艺术家或年份"></div></div>
+        <label class="check"><input type="checkbox" name="th-tour-l" checked><span class="check-box"></span>周六 10:30 策展人导览</label>
+        <div class="notice notice-info"><svg class="ic"><use href="#i-info"/></svg><div class="notice-main"><p class="notice-title">展至 2027-03-07</p><p class="notice-text">周一闭馆；周五、周六开放到 21:00。</p></div></div>
+        <blockquote class="pull"><p class="pull-quote" style="font-size:var(--text-2xl)">纸不是用来承重的，<span class="pull-quote-accent">可它撑住了整座大厅。</span></p></blockquote>
+      </div>
+    </div>
+
+    <div class="theme-panel" data-theme="dark">
+      <div class="theme-cap"><b>展厅暗夜画册</b><code>data-theme="dark"</code></div>
+      <div class="theme-grid">
+        <div class="row-between"><span class="fno">EX-26-03</span><span class="state state-on">展出中</span></div>
+        <div><h3 class="h3">纸的承重</h3><p class="title-en" lang="en">Load-Bearing Paper: Nine Studies in Negative Space</p></div>
+        <figure class="plate plate-tight">
+          <div class="plate-frame"><svg class="dwg" viewBox="0 0 520 200" aria-hidden="true" focusable="false">
+            <path class="fill-soft" d="M28 70Q260 108 492 66L492 72Q260 114 28 76Z"/>
+            <path class="ln" d="M28 70Q260 108 492 66"/>
+            <path class="ln" d="M28 76Q260 114 492 72"/>
+            <path class="ln" d="M77 77.5H83V170H77zM197 87.2H203V170H197zM317 86.1H323V170H317zM437 74.4H443V170H437z"/>
+            <path class="ln" d="M71 162H89V170H71zM191 162H209V170H191zM311 162H329V170H311zM431 162H449V170H431z"/>
+            <path class="ln-heavy" d="M16 170H504"/>
+            <path class="ln-muted" d="M22 170l-6 6M30 170l-6 6M38 170l-6 6M46 170l-6 6M54 170l-6 6M62 170l-6 6M70 170l-6 6M78 170l-6 6M86 170l-6 6M94 170l-6 6M102 170l-6 6M110 170l-6 6M118 170l-6 6M126 170l-6 6M134 170l-6 6M142 170l-6 6M150 170l-6 6M158 170l-6 6M166 170l-6 6M174 170l-6 6M182 170l-6 6M190 170l-6 6M198 170l-6 6M206 170l-6 6M214 170l-6 6M222 170l-6 6M230 170l-6 6M238 170l-6 6M246 170l-6 6M254 170l-6 6M262 170l-6 6M270 170l-6 6M278 170l-6 6M286 170l-6 6M294 170l-6 6M302 170l-6 6M310 170l-6 6M318 170l-6 6M326 170l-6 6M334 170l-6 6M342 170l-6 6M350 170l-6 6M358 170l-6 6M366 170l-6 6M374 170l-6 6M382 170l-6 6M390 170l-6 6M398 170l-6 6M406 170l-6 6M414 170l-6 6M422 170l-6 6M430 170l-6 6M438 170l-6 6M446 170l-6 6M454 170l-6 6M462 170l-6 6M470 170l-6 6M478 170l-6 6M486 170l-6 6M494 170l-6 6"/>
+            <rect class="ln" x="96" y="150" width="40" height="10"/><rect class="ln" x="104" y="138" width="26" height="10"/><rect class="ln" x="140" y="150" width="22" height="10"/>
+            <circle class="ln fill-paper" cx="236" cy="134" r="6"/>
+            <path class="ln" d="M236 140V156M236 156L231 170M236 156L241 170M236 145L230 156M236 145L242 156"/>
+            <path class="ln-muted" stroke-dasharray="3 3" d="M380 84V151"/>
+            <path class="ln" d="M368 170V156H392V170"/>
+            <path class="ln-accent" d="M370 163H390"/>
+          </svg></div>
+          <figcaption class="plate-cap"><span class="fig-no">Fig. 02</span><p class="plate-title">二层檐厅剖面<span class="bi-en" lang="en">Gallery H2 section</span></p><p class="plate-meta">比例 1:100 · 跨度 9.0 m</p></figcaption>
+        </figure>
+        <dl class="spec">
+          <div class="spec-row"><dt>开本<span class="en">Trim</span></dt><dd>210 × 280 mm</dd></div>
+          <div class="spec-row"><dt>页数<span class="en">Extent</span></dt><dd>248 pp.</dd></div>
+          <div class="spec-row spec-total"><dt>图录<span class="en">Catalogue</span></dt><dd>CAT-26-03 · 1,200 册</dd></div>
+        </dl>
+        <div class="row"><button class="btn" type="button">预约导览</button><button class="btn btn-outline" type="button">查看图录</button><button class="btn btn-accent btn-sm" type="button"><svg class="ic"><use href="#i-ticket"/></svg>购票</button><span class="tag tag-solid">馆藏</span></div>
+        <div class="field"><label class="label" for="th-q-d">搜索</label><div class="input-wrap"><svg class="ic"><use href="#i-search"/></svg><input class="input input-sm" id="th-q-d" type="text" placeholder="展览、艺术家或年份"></div></div>
+        <label class="check"><input type="checkbox" name="th-tour-d" checked><span class="check-box"></span>周六 10:30 策展人导览</label>
+        <div class="notice notice-info"><svg class="ic"><use href="#i-info"/></svg><div class="notice-main"><p class="notice-title">展至 2027-03-07</p><p class="notice-text">周一闭馆；周五、周六开放到 21:00。</p></div></div>
+        <blockquote class="pull"><p class="pull-quote" style="font-size:var(--text-2xl)">纸不是用来承重的，<span class="pull-quote-accent">可它撑住了整座大厅。</span></p></blockquote>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:var(--space-4)">暗夜里主色反过来：实心按钮是象牙色、字是黑曜石色；陶红调成柔陶红 #E06D53，组件用到的最低一对（柔陶红字对陶红浅底）仍有 4.71:1。两块卡里都不用粘性定位，滚到哪都对得齐。</p>
+
+  <div class="rules">
+    <div class="do"><h4>宜</h4><ul>
+      <li>先在日间下调好，再切到暗夜看一遍，两个主题各查一次对比度</li>
+      <li>暗夜里陶红用柔陶红、字用象牙白，不用纯白</li>
+      <li>给 html 或任何一块加 data-theme，组件一行不改</li>
+    </ul></div>
+    <div class="dont"><h4>忌</h4><ul>
+      <li>把日间的色值直接抄进暗夜（陶红 #A6341B 对黑曜石纸只有 2.77:1）</li>
+      <li>在深色里再用纯黑 #000 做底、纯白 #FFF 做字</li>
+      <li>在并排对比卡里用粘性定位，滚起来两块卡会错位</li>
+    </ul></div>
+  </div>
+</div>
+</section>
+
+<footer class="imprint">
+  <div class="imprint-inner">
+    <div class="row-between">
+      <div class="stack-tight"><span class="fno">Colophon · 素纸 Folio</span><p class="display" style="font-size:var(--text-4xl)">纸要留白，数要算平。</p></div>
+      <a class="btn" href="#top">回到卷首</a>
+    </div>
+    <div class="imprint-grid">
+      <div class="imprint-col"><a class="brand" href="#top"><span class="mark">素</span><span class="brand-name"><b>素纸</b><span lang="en">Folio</span></span></a><p>给美术馆策展、建筑事务所官网、双语图录出版和设计年鉴用的瑞士网格系统。棉纸、图版面、墨，一点建筑陶红。</p></div>
+      <div class="imprint-col"><p class="kicker">文件 Files</p><ul>
+        <li><a class="link" href="tokens.css">tokens.css</a> 设计变量</li>
+        <li><a class="link" href="components.css">components.css</a> 组件</li>
+        <li><a class="link" href="components.html">components.html</a> 样张（本页）</li>
+        <li><a class="link" href="DESIGN.md">DESIGN.md</a> 规范</li>
+      </ul></div>
+      <div class="imprint-col"><p class="kicker">怎么用 Use</p><ul>
+        <li>先 link tokens.css，再 link components.css</li>
+        <li>给 body 加 class="folio"</li>
+        <li>12 栏用 .grid 和 .c-1 到 .c-12</li>
+        <li>暗夜主题：html 加 data-theme="dark"</li>
+      </ul></div>
+      <div class="imprint-col"><p class="kicker">许可 License</p><ul>
+        <li>CC0-1.0，随便用，不用署名</li>
+        <li>馆名、展名、人名、作品和数字全是虚构</li>
+        <li>第 1 版 · 2026-12-06</li>
+      </ul></div>
+    </div>
+    <div class="folio-foot"><span class="pg">Folio 01</span><span class="mid">素纸 Folio · 设计系统样本</span><span>2026-12-06</span></div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
