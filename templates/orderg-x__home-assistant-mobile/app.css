@@ -1,0 +1,498 @@
+/* 青岚小筑 · 组件样式
+   照 Home Assistant 手机端的 Lovelace 卡片拆：顶栏、Mushroom 标题卡和状态芯片、场景按钮、
+   Mushroom 灯光卡（调光条）、实体开关列表、温控圆弧表盘、传感器小卡（贴边 24 小时折线）、
+   媒体卡、多房间音量、自动化列表、底部导航。颜色全部取 tokens.css 的变量。 */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body { margin: 0; }
+html { background: var(--primary-background-color); }
+
+body {
+  min-height: 100vh;
+  background: var(--primary-background-color);
+  color: var(--primary-text-color);
+  font-family: var(--ha-font-family-body);
+  font-size: var(--ha-font-size-m);
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, p { margin: 0; font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: none; }
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.ic { display: block; flex: none; width: 24px; height: 24px; }
+.ic.s16 { width: 16px; height: 16px; }
+.ic.s18 { width: 18px; height: 18px; }
+.ic.s20 { width: 20px; height: 20px; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--secondary-text-color); }
+
+/* ── 整屏：顶上让出状态栏 54，底下让出导航 + 横条 ─────────────── */
+.screen {
+  min-height: 100vh;
+  padding: var(--safe-top) 0 calc(var(--navbar-height) + var(--safe-bottom) + 28px);
+}
+
+.appbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--appbar-height);
+  padding: 0 6px 0 var(--page-gutter);
+  background: var(--app-header-background-color);
+}
+.appbar .grow { flex: 1; }
+.appbar-title { font-size: var(--ha-font-size-xl); font-weight: var(--ha-font-weight-medium); line-height: 28px; white-space: nowrap; }
+.dash-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-right: 6px;
+  font-size: var(--ha-font-size-xl);
+  font-weight: var(--ha-font-weight-medium);
+  white-space: nowrap;
+}
+.dash-switch .home { color: var(--primary-color); }
+.dash-switch .chev { width: 20px; height: 20px; color: var(--secondary-text-color); }
+.icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--secondary-text-color);
+  transition: background-color 160ms var(--ease-out);
+}
+.icon-btn:active { background: var(--control-background-color); }
+.icon-btn .dot {
+  position: absolute;
+  top: 10px;
+  right: 11px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--badge-dot-color);
+  box-shadow: 0 0 0 2px var(--app-header-background-color);
+}
+.avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.avatar span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--avatar-background-color);
+  color: var(--avatar-text-color);
+  font-weight: var(--ha-font-weight-medium);
+}
+
+.view { display: flex; flex-direction: column; gap: 16px; padding: 4px var(--page-gutter) 0; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+
+/* 分区标题（heading card）：没有底，左标题、右边一个次要动作 */
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 28px; padding: 0 2px 0 4px; }
+.heading h2 { font-size: var(--ha-font-size-l); font-weight: var(--ha-font-weight-medium); white-space: nowrap; }
+.heading .meta { color: var(--secondary-text-color); font-size: var(--ha-font-size-s); white-space: nowrap; }
+.heading .more {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 44px;
+  margin-right: -6px;
+  padding: 0 4px 0 10px;
+  color: var(--primary-color);
+  font-weight: var(--ha-font-weight-medium);
+  white-space: nowrap;
+}
+.heading .more .ic { width: 18px; height: 18px; }
+
+/* ha-card */
+.card {
+  background: var(--ha-card-background);
+  border: var(--ha-card-border-width) solid var(--ha-card-border-color);
+  border-radius: var(--ha-card-border-radius);
+  box-shadow: var(--ha-card-box-shadow);
+}
+
+/* ── Mushroom 的形状图标：状态色的淡底 + 状态色图标；关着就是灰 ─────── */
+.shape {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--mush-icon-size);
+  height: var(--mush-icon-size);
+  border-radius: var(--mush-icon-border-radius);
+  background: var(--control-background-color);
+  color: var(--state-inactive-color);
+}
+.shape .ic { width: 22px; height: 22px; }
+.shape.sm { width: 36px; height: 36px; border-radius: 18px; }
+.shape.sm .ic { width: 20px; height: 20px; }
+.on .shape,
+.shape.on {
+  background: color-mix(in srgb, var(--state-color) var(--mush-icon-opacity), transparent);
+  color: var(--state-color);
+}
+
+/* 标题卡：问候 + 一句话家里现在怎样，右边天气 */
+.greet { display: flex; align-items: center; gap: 12px; padding: 0 2px; }
+.greet .txt { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.greet h1 { font-size: var(--ha-font-size-2xl); font-weight: var(--ha-font-weight-medium); line-height: 36px; letter-spacing: -0.01em; white-space: nowrap; }
+.greet p { overflow: hidden; color: var(--secondary-text-color); white-space: nowrap; text-overflow: ellipsis; }
+.weather { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+.weather .now { display: flex; align-items: center; gap: 6px; font-size: var(--ha-font-size-2xl); line-height: 36px; font-weight: var(--ha-font-weight-normal); }
+.weather .now .ic { width: 30px; height: 30px; color: var(--weather-color); }
+.weather .sub { color: var(--secondary-text-color); font-size: var(--ha-font-size-s); line-height: 16px; white-space: nowrap; }
+
+/* 状态芯片（Mushroom chips）：可点区 44 高，看得见的胶囊 36 高 */
+.chips { display: flex; justify-content: space-between; gap: 6px; margin: -4px 0; }
+.chip { display: flex; align-items: center; flex: none; height: 44px; }
+.chip > span {
+  --chip-color: var(--state-icon-color);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--mush-chip-height);
+  padding: 0 12px 0 10px;
+  border: var(--ha-card-border-width) solid var(--ha-card-border-color);
+  border-radius: var(--mush-chip-border-radius);
+  background: var(--ha-card-background);
+  font-weight: var(--ha-font-weight-medium);
+  white-space: nowrap;
+}
+.chip .ic { width: 18px; height: 18px; color: var(--chip-color); }
+
+/* 快捷场景：四个圆角方钮，正在用的那个描状态色边 */
+.scenes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.scene {
+  --state-color: var(--state-icon-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 88px;
+  border: var(--ha-card-border-width) solid var(--ha-card-border-color);
+  border-radius: var(--ha-card-border-radius);
+  background: var(--ha-card-background);
+  font-weight: var(--ha-font-weight-medium);
+  white-space: nowrap;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.scene .shape { background: color-mix(in srgb, var(--state-color) var(--mush-icon-opacity), transparent); color: var(--state-color); }
+.scene[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--state-color) 60%, var(--ha-card-border-color));
+  background: color-mix(in srgb, var(--state-color) 7%, var(--ha-card-background));
+}
+.scene:active { background: var(--control-background-color); }
+
+/* ── Mushroom 实体卡 ─────────────────────────────────── */
+.cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mcard {
+  --state-color: var(--state-inactive-color);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--ha-card-background);
+  border: var(--ha-card-border-width) solid var(--ha-card-border-color);
+  border-radius: var(--ha-card-border-radius);
+}
+.mrow { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; min-height: 44px; }
+.minfo { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.mname { overflow: hidden; font-weight: var(--ha-font-weight-medium); white-space: nowrap; text-overflow: ellipsis; }
+.mstate { overflow: hidden; color: var(--secondary-text-color); font-size: var(--ha-font-size-s); line-height: 16px; white-space: nowrap; text-overflow: ellipsis; }
+
+/* 调光条：填充是状态色，末端一道白色细竖线 */
+.mslider {
+  position: relative;
+  height: var(--mush-control-height);
+  overflow: hidden;
+  border-radius: var(--mush-control-border-radius);
+  background: color-mix(in srgb, var(--state-color) 20%, var(--control-background-color));
+}
+.mslider::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--value, 0%); background: var(--state-color); }
+.mslider::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: max(6px, calc(var(--value, 0%) - 10px));
+  width: 4px;
+  border-radius: 2px;
+  background: var(--switch-thumb-color);
+  opacity: 0.92;
+}
+
+/* 实体开关列表（entities card）：行间分隔线从文字那里开始 */
+.elist { padding: 4px 0; }
+.erow {
+  --state-color: var(--state-inactive-color);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 4px 0 12px;
+}
+.erow + .erow {
+  background-image: linear-gradient(var(--divider-color), var(--divider-color));
+  background-position: 64px 0;
+  background-size: calc(100% - 64px) 1px;
+  background-repeat: no-repeat;
+}
+.erow .val { color: var(--secondary-text-color); white-space: nowrap; }
+
+.switch { display: grid; place-items: center; flex: none; width: 52px; height: 44px; }
+.switch::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 36px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--switch-unchecked-track-color);
+  transition: background-color 160ms var(--ease-out);
+}
+.switch::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--switch-thumb-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transform: translateX(-9px);
+  transition: transform 180ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.switch[aria-checked="true"]::before { background: color-mix(in srgb, var(--switch-checked-color) 45%, transparent); }
+.switch[aria-checked="true"]::after { background: var(--switch-checked-color); transform: translateX(9px); }
+
+/* ── 温控卡：圆弧表盘 ────────────────────────────────── */
+.thermo { --state-color: var(--state-climate-cool-color); display: flex; flex-direction: column; gap: 6px; padding: 12px; }
+.thermo-head { display: flex; align-items: center; gap: 12px; }
+.dial { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+.dial > svg { position: absolute; inset: 0; width: 200px; height: 200px; }
+.dial .track { fill: none; stroke: var(--control-background-color); stroke-width: 16; stroke-linecap: round; }
+.dial .active { fill: none; stroke: var(--state-color); stroke-width: 16; stroke-linecap: round; }
+.dial .knob { fill: var(--switch-thumb-color); stroke: var(--state-color); stroke-width: 4; }
+.dial .now { fill: var(--primary-text-color); }
+.dial .center { position: absolute; inset: 38px 0 auto; display: flex; flex-direction: column; align-items: center; }
+.dial .action { color: var(--secondary-text-color); font-weight: var(--ha-font-weight-medium); }
+.dial .target { display: flex; align-items: flex-start; font-size: var(--ha-font-size-4xl); line-height: 52px; letter-spacing: -0.02em; }
+.dial .target .dec { margin-top: 6px; font-size: var(--ha-font-size-2xl); line-height: 32px; letter-spacing: 0; }
+.dial .target .u { margin: 7px 0 0 3px; color: var(--secondary-text-color); font-size: var(--ha-font-size-l); line-height: 20px; letter-spacing: 0; }
+.dial .current { display: flex; align-items: center; gap: 4px; color: var(--secondary-text-color); }
+.dial .current .ic { width: 16px; height: 16px; }
+.dial .steps { position: absolute; left: 50%; bottom: 0; display: flex; gap: 12px; transform: translateX(-50%); }
+.round-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--ha-card-border-width) solid var(--ha-card-border-color);
+  border-radius: 50%;
+  background: var(--ha-card-background);
+  color: var(--primary-text-color);
+}
+.round-btn:active { background: var(--control-background-color); }
+
+.modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.mode {
+  --mode-color: var(--secondary-text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  border-radius: var(--mush-control-border-radius);
+  background: var(--control-background-color);
+  font-weight: var(--ha-font-weight-medium);
+  white-space: nowrap;
+}
+.mode .ic { width: 20px; height: 20px; color: var(--mode-color); }
+.mode[aria-pressed="true"] { background: color-mix(in srgb, var(--mode-color) 18%, var(--control-background-color)); }
+
+/* 新风 / 地暖 / 除湿：一排三个切换小卡 */
+.aux { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.aux-tile {
+  --state-color: var(--state-inactive-color);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 60px;
+  padding: 0 10px;
+  border: var(--ha-card-border-width) solid var(--ha-card-border-color);
+  border-radius: var(--ha-card-border-radius);
+  background: var(--ha-card-background);
+}
+.aux-tile.on { border-color: color-mix(in srgb, var(--state-color) 45%, var(--ha-card-border-color)); }
+
+/* 传感器小卡：读数 + 贴着卡底的 24 小时折线 */
+.sensor {
+  --state-color: var(--aq-good-color);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 78px;
+  overflow: hidden;
+  padding: 10px 12px 0;
+  border: var(--ha-card-border-width) solid var(--ha-card-border-color);
+  border-radius: var(--ha-card-border-radius);
+  background: var(--ha-card-background);
+}
+.sensor .top { display: flex; align-items: center; gap: 6px; }
+.sensor .top .ic { width: 18px; height: 18px; color: var(--state-icon-color); }
+.sensor .room { font-weight: var(--ha-font-weight-medium); white-space: nowrap; }
+.sensor .aq { display: flex; align-items: center; gap: 5px; margin-left: auto; color: var(--secondary-text-color); font-size: var(--ha-font-size-s); white-space: nowrap; }
+.sensor .aq i { width: 8px; height: 8px; border-radius: 50%; background: var(--state-color); }
+.sensor .aq b { color: var(--primary-text-color); font-weight: var(--ha-font-weight-medium); }
+.sensor .val { display: flex; align-items: baseline; gap: 2px; }
+.sensor .val b { font-size: var(--ha-font-size-xl); font-weight: var(--ha-font-weight-medium); line-height: 26px; }
+.sensor .val .u { color: var(--secondary-text-color); font-size: var(--ha-font-size-s); }
+.sensor .val .hum { display: flex; align-items: center; gap: 2px; margin-left: auto; color: var(--secondary-text-color); font-size: var(--ha-font-size-s); white-space: nowrap; }
+.sensor .val .hum .ic { width: 14px; height: 14px; }
+.spark { position: absolute; left: 0; right: 0; bottom: 0; display: block; width: 100%; height: 26px; }
+.spark .line { fill: none; stroke: var(--state-color); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.spark .area { fill: var(--state-color); opacity: 0.14; }
+
+/* ── 媒体卡 ──────────────────────────────────────────── */
+.view.tight { gap: 14px; }
+.player { --state-color: var(--state-media-active-color); display: flex; flex-direction: column; gap: 8px; padding: 12px 12px 6px; }
+.player-top { display: flex; align-items: center; gap: 14px; }
+.art { flex: none; width: 88px; height: 88px; overflow: hidden; border-radius: 12px; }
+.art svg { display: block; width: 100%; height: 100%; }
+.pmeta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.psrc { display: flex; align-items: center; gap: 4px; color: var(--secondary-text-color); font-size: var(--ha-font-size-s); line-height: 16px; white-space: nowrap; }
+.psrc .ic { width: 16px; height: 16px; color: var(--state-color); }
+.psong { font-size: var(--ha-font-size-xl); font-weight: var(--ha-font-weight-medium); line-height: 28px; white-space: nowrap; }
+.partist { color: var(--secondary-text-color); white-space: nowrap; }
+.progress { display: flex; flex-direction: column; gap: 4px; }
+.bar { position: relative; height: 4px; overflow: hidden; border-radius: 2px; background: var(--control-background-color); }
+.bar i { position: absolute; inset: 0 auto 0 0; width: var(--value); border-radius: 2px; background: var(--state-color); }
+.times { display: flex; justify-content: space-between; color: var(--secondary-text-color); font-size: var(--ha-font-size-s); line-height: 16px; }
+.controls { display: flex; align-items: center; justify-content: space-between; }
+.controls .icon-btn { color: var(--primary-text-color); }
+.controls .icon-btn.dim { color: var(--secondary-text-color); }
+.controls .icon-btn.lit { color: var(--state-color); }
+.play {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--state-color);
+  color: var(--text-primary-color);
+}
+.play .ic { width: 28px; height: 28px; }
+
+/* 多房间音量：每台音箱一行，勾上就和正在播的那台编成一组 */
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px 0 12px; }
+.card-head h2 { font-size: var(--ha-font-size-l); font-weight: var(--ha-font-weight-medium); white-space: nowrap; }
+.card-head span { color: var(--secondary-text-color); font-size: var(--ha-font-size-s); white-space: nowrap; }
+.vlist { padding: 0 0 6px; }
+.vrow { --state-color: var(--state-media-active-color); display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 4px 0 12px; }
+.vrow .minfo { flex: none; width: 76px; }
+.vslide {
+  position: relative;
+  flex: 1;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--state-color) 18%, var(--control-background-color));
+}
+.vslide::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--value, 0%); background: var(--state-color); }
+.vslide::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: max(5px, calc(var(--value, 0%) - 8px));
+  width: 3px;
+  border-radius: 2px;
+  background: var(--switch-thumb-color);
+  opacity: 0.92;
+}
+.vrow.off .vslide { background: var(--control-background-color); }
+.vrow.off .vslide::before { background: var(--state-inactive-color); opacity: 0.45; }
+.vrow.off .vslide::after { background: var(--state-inactive-color); }
+.check { display: grid; place-items: center; flex: none; width: 44px; height: 44px; }
+.check span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--state-inactive-color);
+  border-radius: 6px;
+  color: var(--text-primary-color);
+}
+.check span .ic { width: 16px; height: 16px; opacity: 0; }
+.check[aria-checked="true"] span { border-color: var(--primary-color); background: var(--primary-color); }
+.check[aria-checked="true"] span .ic { opacity: 1; }
+
+/* 自动化：启用开关 + 立即运行 */
+.arow { --state-color: var(--state-automation-active-color); display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 2px 0 12px; }
+.arow + .arow {
+  background-image: linear-gradient(var(--divider-color), var(--divider-color));
+  background-position: 58px 0;
+  background-size: calc(100% - 58px) 1px;
+  background-repeat: no-repeat;
+}
+.run { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; color: var(--primary-color); }
+.run .ic { width: 20px; height: 20px; }
+.run:active { background: var(--control-background-color); }
+
+/* ── 底部导航：4 项，选中的图标垫一道主色淡胶囊 ─────────── */
+.navbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 4px 8px var(--safe-bottom);
+  background: var(--navbar-background-color);
+  border-top: 1px solid var(--divider-color);
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: var(--navbar-height);
+  color: var(--secondary-text-color);
+  font-size: var(--ha-font-size-s);
+  font-weight: var(--ha-font-weight-medium);
+  line-height: 16px;
+  white-space: nowrap;
+}
+.nav-item .pill { display: grid; place-items: center; width: 56px; height: 30px; border-radius: 15px; transition: background-color 160ms var(--ease-out); }
+.nav-item[aria-current="page"] { color: var(--primary-text-color); }
+.nav-item[aria-current="page"] .pill { background: color-mix(in srgb, var(--primary-color) 16%, transparent); color: var(--primary-color); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
