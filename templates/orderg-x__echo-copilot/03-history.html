@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>对话记录 · 回响 Echo</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0 var(--sp-4); }
+  .head h1 { font-size: var(--fs-xl); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+  .head .label { display: block; margin-bottom: 4px; }
+
+  .search { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: var(--r-pill); background: var(--stone); font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
+  .search .ico { color: var(--ink-2); }
+  .search .key { margin-left: auto; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-xs); line-height: 24px; color: var(--muted); }
+
+  .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: var(--sp-3); }
+  .fc { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; border-radius: 28px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); line-height: 1.25; }
+  .fc b { font-size: var(--fs-lg); font-weight: 700; }
+  .fc span { font-size: var(--fs-xs); color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .fc.on { background: var(--ink); box-shadow: none; color: var(--on-ink); }
+  .fc.on span { color: var(--on-ink); }
+
+  .split { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: var(--sp-3); }
+  .split i { height: 6px; border-radius: 2px; background: var(--indigo); }
+  .split .v { background: var(--ink); }
+  .split .p { background: var(--line-2); }
+  .split-key { display: flex; gap: var(--sp-3); margin-top: 6px; }
+  .split-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .split-key i { width: 8px; height: 8px; border-radius: 2px; background: var(--indigo); }
+  .split-key .v { background: var(--ink); }
+  .split-key .p { background: var(--line-2); }
+
+  .grp { display: flex; align-items: baseline; justify-content: space-between; padding: var(--sp-6) 0 var(--sp-2); }
+  .grp h2 { font-size: var(--fs-sm); font-weight: 600; }
+
+  .list { border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+  .row { display: flex; align-items: center; gap: var(--sp-3); min-height: 72px; padding: 12px 12px 12px 14px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .kind { flex: 0 0 40px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--stone); color: var(--ink-2); }
+  .kind.r { background: var(--indigo-tint); color: var(--indigo-text); }
+  .row-txt { flex: 1; min-width: 0; }
+  .row-txt b { display: block; font-size: var(--fs-md); font-weight: 600; line-height: 1.4; white-space: nowrap; }
+  .row-txt .meta { display: block; margin-top: 2px; white-space: nowrap; }
+  .row-txt .t { color: var(--ink-2); font-weight: 600; }
+  .row-txt .r { color: var(--indigo-text); }
+  .row .end { flex: 0 0 20px; color: var(--muted); }
+  .row .pin { flex: 0 0 20px; color: var(--indigo); }
+
+  .tail { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); margin-top: var(--sp-4); font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .tail b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 6.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H11l-4.5 4v-4h0a3 3 0 0 1-2-2.8z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><path d="M3.5 12h1.5M7.5 8.5v7M11 5v14M14.5 8v8M18 10.5v3M20.5 12h0"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/><path d="M12 8v4.2l2.8 1.8"/></symbol>
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 4.5H7.5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V12"/><path d="M17.3 3.8a1.8 1.8 0 0 1 2.6 2.6L13 13.3l-3.3.7.7-3.3z"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M13.5 3.5v4.5H18M8.5 12.5h7M8.5 16h4.5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-3.8L6 20V5.5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5v4M12 15v4M7 12h0M17 12h0"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">09:41</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<main class="page">
+  <header class="head">
+    <div>
+      <span class="label">回响 Echo · 12 月</span>
+      <h1>对话记录</h1>
+    </div>
+    <a class="icon-btn line" href="01-chat.html" aria-label="新建会话"><svg class="ico"><use href="#i-new"/></svg></a>
+  </header>
+
+  <div class="search" role="search"><svg class="ico ico-sm"><use href="#i-scan"/></svg>搜索对话、来源与收藏<span class="key mono">全文</span></div>
+
+  <div class="filters" aria-label="按类型筛选">
+    <a class="fc on" href="03-history.html" aria-current="true"><b class="mono">12</b><span>全部</span></a>
+    <a class="fc" href="03-history.html"><b class="mono">5</b><span>深度研究</span></a>
+    <a class="fc" href="03-history.html"><b class="mono">4</b><span>语音速记</span></a>
+    <a class="fc" href="03-history.html"><b class="mono">3</b><span>识图解析</span></a>
+  </div>
+  <div class="split" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i>
+    <i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i>
+    <i class="p"></i><i class="p"></i><i class="p"></i>
+  </div>
+  <p class="split-key meta"><span><i></i>研究 5</span><span><i class="v"></i>语音 4</span><span><i class="p"></i>识图 3</span><span class="mono">5 + 4 + 3 = 12</span></p>
+
+  <div class="grp"><h2>今天</h2><span class="label">2 条</span></div>
+  <ul class="list">
+    <li><a class="row" href="02-voice.html">
+      <span class="kind"><svg class="ico ico-sm"><use href="#i-voice"/></svg></span>
+      <span class="row-txt">
+        <b>架构评审英文语音速记</b>
+        <span class="meta"><span class="t">语音速记</span> · <span class="mono">01:42</span> · <span class="mono">09:39</span> 进行中</span>
+      </span>
+      <svg class="ico ico-sm end"><use href="#i-chev"/></svg>
+    </a></li>
+    <li><a class="row" href="01-chat.html">
+      <span class="kind r"><svg class="ico ico-sm"><use href="#i-doc"/></svg></span>
+      <span class="row-txt">
+        <b>固液混合与半固态电池成本对比</b>
+        <span class="meta"><span class="r">深度研究</span> · 4 个来源 · <span class="mono">09:38</span></span>
+      </span>
+      <svg class="ico ico-sm pin" aria-label="已收藏"><use href="#i-pin"/></svg>
+    </a></li>
+  </ul>
+
+  <div class="grp"><h2>本周</h2><span class="label">4 条</span></div>
+  <ul class="list">
+    <li><a class="row" href="01-chat.html">
+      <span class="kind"><svg class="ico ico-sm"><use href="#i-image"/></svg></span>
+      <span class="row-txt">
+        <b>配电柜铭牌照片识别</b>
+        <span class="meta"><span class="t">识图解析</span> · 3 张图 · 周四 <span class="mono">16:20</span></span>
+      </span>
+      <svg class="ico ico-sm end"><use href="#i-chev"/></svg>
+    </a></li>
+    <li><a class="row" href="01-chat.html">
+      <span class="kind r"><svg class="ico ico-sm"><use href="#i-doc"/></svg></span>
+      <span class="row-txt">
+        <b>固态电解质专利布局梳理</b>
+        <span class="meta"><span class="r">深度研究</span> · 7 个来源 · 周三 <span class="mono">21:05</span></span>
+      </span>
+      <svg class="ico ico-sm pin" aria-label="已收藏"><use href="#i-pin"/></svg>
+    </a></li>
+    <li><a class="row" href="02-voice.html">
+      <span class="kind"><svg class="ico ico-sm"><use href="#i-voice"/></svg></span>
+      <span class="row-txt">
+        <b>供应商周会中文速记</b>
+        <span class="meta"><span class="t">语音速记</span> · <span class="mono">12:36</span> · 周二 <span class="mono">10:02</span></span>
+      </span>
+      <svg class="ico ico-sm end"><use href="#i-chev"/></svg>
+    </a></li>
+    <li><a class="row" href="01-chat.html">
+      <span class="kind"><svg class="ico ico-sm"><use href="#i-image"/></svg></span>
+      <span class="row-txt">
+        <b>白板公式拍照推导</b>
+        <span class="meta"><span class="t">识图解析</span> · 1 张图 · 周一 <span class="mono">14:47</span></span>
+      </span>
+      <svg class="ico ico-sm end"><use href="#i-chev"/></svg>
+    </a></li>
+  </ul>
+
+  <p class="tail"><span>已显示 <b class="mono">6 / 12 条</b></span><span>·</span><span>上滑加载更早的 6 条</span></p>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="01-chat.html"><svg class="ico"><use href="#i-chat"/></svg>对话</a>
+  <a class="tab" href="02-voice.html"><svg class="ico"><use href="#i-voice"/></svg>语音</a>
+  <a class="tab on" href="03-history.html" aria-current="page"><svg class="ico"><use href="#i-history"/></svg>记录</a>
+</nav>
+</body>
+</html>
