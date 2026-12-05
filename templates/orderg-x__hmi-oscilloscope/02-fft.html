@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800, height=480, initial-scale=1">
+<meta name="dsh-design" content="embedded 800x480">
+<title>FFT 频谱 · 示波智仪 DSO-420</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="hmi.css">
+</head>
+<body>
+<div class="hmi">
+  <header class="top">
+    <div class="top-l">
+      <span class="brand">DSO-420</span>
+      <span class="badge run" data-var="acq_state">RUN</span>
+      <span class="badge trigd" data-var="trig_state">TRIG'D</span>
+    </div>
+    <div class="acq">
+      <span class="num" data-var="fft_rate">500 kS/s</span>
+      <span class="dot">·</span>
+      <span class="num" data-var="fft_mem">64 kpts</span>
+      <span class="dot">·</span>
+      <span class="lbl">分辨</span>
+      <span class="num" data-var="fft_rbw">7.63 Hz</span>
+    </div>
+    <div class="top-r">
+      <span class="badge t">T</span>
+      <span class="trig num"><span data-var="trig_source">CH1</span> <span data-var="trig_edge">↑</span> <span data-var="trig_level">1.65 V</span></span>
+    </div>
+  </header>
+  <main class="main">
+    <div class="bar" style="grid-template-columns: 190px 190px 1fr 1fr; height: 50px;">
+      <div class="cell cw"><span class="k">光标 A</span><span class="v2 num"><span data-var="cursor_a_freq">1.00 kHz</span><span data-var="cursor_a_amp">+3.4 dBV</span></span></div>
+      <div class="cell c2"><span class="k">光标 B</span><span class="v2 num"><span data-var="cursor_b_freq">3.00 kHz</span><span data-var="cursor_b_amp">-6.1 dBV</span></span></div>
+      <div class="cell cm"><span class="k">Δf（B − A）</span><span class="v num" data-var="delta_f">2.00 kHz</span></div>
+      <div class="cell cm"><span class="k">ΔA（B − A）</span><span class="v num" data-var="delta_a">-9.5 dB</span></div>
+    </div>
+    <svg class="screen-svg" width="652" height="320" viewBox="0 0 652 320" role="img" aria-label="CH1 方波 FFT 对数幅频图，奇次谐波与双光标">
+      <rect x="0.5" y="0.5" width="651" height="319" rx="4" fill="#070A0F" stroke="#2A3546"/>
+      <g stroke="#3A475C" stroke-width="1" stroke-dasharray="1 4"><line x1="110" y1="22" x2="110" y2="292"/><line x1="168" y1="22" x2="168" y2="292"/><line x1="226" y1="22" x2="226" y2="292"/><line x1="284" y1="22" x2="284" y2="292"/><line x1="342" y1="22" x2="342" y2="292"/><line x1="400" y1="22" x2="400" y2="292"/><line x1="458" y1="22" x2="458" y2="292"/><line x1="516" y1="22" x2="516" y2="292"/><line x1="574" y1="22" x2="574" y2="292"/><line x1="52" y1="76" x2="632" y2="76"/><line x1="52" y1="130" x2="632" y2="130"/><line x1="52" y1="184" x2="632" y2="184"/><line x1="52" y1="238" x2="632" y2="238"/></g>
+      <rect x="52" y="22" width="580" height="270" fill="none" stroke="#4A5870"/>
+      <text x="46" y="26" text-anchor="end" class="svg-t" fill="#9AA8BC">+20</text><text x="46" y="80" text-anchor="end" class="svg-t" fill="#9AA8BC">0</text><text x="46" y="134" text-anchor="end" class="svg-t" fill="#9AA8BC">-20</text><text x="46" y="188" text-anchor="end" class="svg-t" fill="#9AA8BC">-40</text><text x="46" y="242" text-anchor="end" class="svg-t" fill="#9AA8BC">-60</text><text x="46" y="296" text-anchor="end" class="svg-t" fill="#9AA8BC">-80</text>
+      <text x="52" y="309" text-anchor="middle" class="svg-t" fill="#9AA8BC">0</text><text x="110" y="309" text-anchor="middle" class="svg-t" fill="#9AA8BC">1</text><text x="168" y="309" text-anchor="middle" class="svg-t" fill="#9AA8BC">2</text><text x="226" y="309" text-anchor="middle" class="svg-t" fill="#9AA8BC">3</text><text x="284" y="309" text-anchor="middle" class="svg-t" fill="#9AA8BC">4</text><text x="342" y="309" text-anchor="middle" class="svg-t" fill="#9AA8BC">5</text><text x="400" y="309" text-anchor="middle" class="svg-t" fill="#9AA8BC">6</text><text x="458" y="309" text-anchor="middle" class="svg-t" fill="#9AA8BC">7</text><text x="516" y="309" text-anchor="middle" class="svg-t" fill="#9AA8BC">8</text><text x="574" y="309" text-anchor="middle" class="svg-t" fill="#9AA8BC">9</text><text x="632" y="309" text-anchor="middle" class="svg-t" fill="#9AA8BC">10</text>
+      <text x="6" y="14" class="svg-t" fill="#9AA8BC">dBV</text>
+      <text x="6" y="309" class="svg-t" fill="#9AA8BC">kHz</text>
+      <line x1="110" y1="66.8" x2="286" y2="66.8" stroke="#55647C" stroke-dasharray="3 3"/>
+      <line x1="226" y1="92.5" x2="286" y2="92.5" stroke="#55647C" stroke-dasharray="3 3"/>
+      <path d="M52 64.3 L53 102.2 L54 133.1 L55 161.4 L56 188.6 L57 214.8 L58 239.9 L59 261.8 L60 266.4 L61 257.9 L62 259.4 L63 255.3 L64 263.6 L65 261.5 L66 260.5 L67 266.6 L68 261 L69 267.7 L70 268 L71 263.7 L72 270.8 L73 260.6 L74 259.3 L75 268.8 L76 271.2 L77 262.8 L78 260.4 L79 269.3 L80 264 L81 272.5 L82 266.8 L83 262.1 L84 265.5 L85 265.7 L86 273.2 L87 269.3 L88 272.7 L89 271.8 L90 269.5 L91 265.4 L92 264.4 L93 261.6 L94 267.3 L95 265.4 L96 261.1 L97 271.8 L98 273.8 L99 270.4 L100 261.7 L101 273.2 L102 267.3 L103 264.4 L104 240.2 L105 215.3 L106 189.6 L107 163 L108 135 L109 104.6 L110 66.8 L111 104.6 L112 135 L113 163 L114 189.6 L115 215.3 L116 240.2 L117 264.4 L118 270.8 L119 268.3 L120 274.2 L121 273.5 L122 270.3 L123 270 L124 276.7 L125 278.6 L126 276.9 L127 278.3 L128 271.9 L129 275.5 L130 280 L131 273.8 L132 276.6 L133 269.2 L134 274.1 L135 278.1 L136 270.1 L137 274.6 L138 270 L139 279.3 L140 273.7 L141 267.2 L142 273.4 L143 268.8 L144 270.8 L145 273.4 L146 272.7 L147 277.4 L148 267.4 L149 276.2 L150 272.8 L151 276.4 L152 267.3 L153 275.4 L154 269.1 L155 266.7 L156 268.9 L157 267.9 L158 274.6 L159 269.2 L160 278.8 L161 273.7 L162 269.2 L163 271.8 L164 269.3 L165 268 L166 271.7 L167 270.4 L168 277.1 L169 275.8 L170 274.7 L171 274.3 L172 272.9 L173 263.7 L174 273.2 L175 263.1 L176 262.9 L177 269.1 L178 263.7 L179 272 L180 262.9 L181 267.8 L182 266.1 L183 269.5 L184 274.3 L185 269.9 L186 265.5 L187 273.8 L188 262.4 L189 272.2 L190 260.9 L191 264.1 L192 267.4 L193 263.2 L194 264.4 L195 261.3 L196 260.8 L197 259.8 L198 262.4 L199 262.1 L200 268.2 L201 272.9 L202 260.4 L203 260.8 L204 259.9 L205 266 L206 264.8 L207 263.6 L208 267.1 L209 263.3 L210 265.1 L211 262.4 L212 273.3 L213 264 L214 261.1 L215 268.7 L216 270.5 L217 269.9 L218 274.6 L219 269.6 L220 265.8 L221 240.9 L222 215.3 L223 188.6 L224 160.6 L225 130.3 L226 92.5 L227 130.3 L228 160.6 L229 188.6 L230 215.3 L231 240.9 L232 265.8 L233 266.1 L234 269.7 L235 275 L236 278.9 L237 271.5 L238 275.3 L239 270.4 L240 271.4 L241 272.6 L242 269.4 L243 276.2 L244 275.3 L245 267.6 L246 270.6 L247 269.3 L248 275.1 L249 278.3 L250 270.5 L251 275.9 L252 270.8 L253 279.8 L254 272.9 L255 274.1 L256 272.8 L257 279.1 L258 280.5 L259 277.8 L260 270.8 L261 280.1 L262 276 L263 272.6 L264 276.4 L265 278.6 L266 277.5 L267 270.7 L268 267.5 L269 270.5 L270 268.1 L271 267.5 L272 266.8 L273 275.1 L274 272.8 L275 267.8 L276 266.9 L277 274.6 L278 278.6 L279 273.5 L280 272 L281 269.8 L282 269.3 L283 271.6 L284 273.5 L285 264.4 L286 273.9 L287 270.1 L288 269.7 L289 264.1 L290 270 L291 277 L292 262.8 L293 271.6 L294 274.7 L295 270.7 L296 273.6 L297 275.1 L298 273.1 L299 271.5 L300 268 L301 272.5 L302 274.1 L303 263.8 L304 261.3 L305 266.5 L306 264.2 L307 261.3 L308 274.8 L309 269.9 L310 272.4 L311 262 L312 268.5 L313 272.2 L314 274.2 L315 261.3 L316 274.1 L317 268.3 L318 259.8 L319 272 L320 274.3 L321 268.9 L322 267.4 L323 262.7 L324 269.9 L325 265.7 L326 272.1 L327 263.9 L328 265.7 L329 273.9 L330 263.7 L331 265.1 L332 272.6 L333 272.9 L334 262.3 L335 268.7 L336 267.9 L337 253.1 L338 227.4 L339 200.8 L340 172.8 L341 142.4 L342 104.6 L343 142.4 L344 172.8 L345 200.8 L346 227.4 L347 253.1 L348 267.8 L349 268.5 L350 266 L351 278.7 L352 269.6 L353 268.5 L354 278.9 L355 276.7 L356 271.7 L357 275.9 L358 274.3 L359 279.2 L360 276.2 L361 270.1 L362 279.3 L363 277.5 L364 272.4 L365 271.3 L366 267 L367 274.2 L368 275.8 L369 267 L370 274.6 L371 267 L372 266.9 L373 269.9 L374 273.3 L375 271 L376 275.7 L377 272 L378 268.1 L379 277.8 L380 273.5 L381 280.2 L382 267.6 L383 270.4 L384 266.9 L385 277.7 L386 269.4 L387 274.5 L388 280.2 L389 267.1 L390 266.5 L391 269.6 L392 277.8 L393 273.1 L394 265.6 L395 273.9 L396 276.9 L397 264.5 L398 276.2 L399 266 L400 273.2 L401 275 L402 270.3 L403 277.3 L404 268 L405 269.3 L406 277.4 L407 262.8 L408 266.5 L409 274.1 L410 271.1 L411 263.5 L412 272.1 L413 263.4 L414 261.9 L415 263.1 L416 268.7 L417 268.2 L418 270.4 L419 265.1 L420 265.3 L421 269.9 L422 265.5 L423 261.2 L424 272.7 L425 260.6 L426 264.2 L427 270.1 L428 264.5 L429 271.7 L430 262 L431 263.4 L432 264.2 L433 262.1 L434 273.6 L435 273.2 L436 267.6 L437 265.9 L438 270.9 L439 267.2 L440 271.4 L441 268 L442 272.6 L443 261.4 L444 262.3 L445 274.1 L446 274.2 L447 266.7 L448 261 L449 273.6 L450 273.3 L451 265.9 L452 266.1 L453 260.9 L454 235.3 L455 208.6 L456 180.6 L457 150.3 L458 112.5 L459 150.3 L460 180.6 L461 208.6 L462 235.3 L463 260.9 L464 271.3 L465 269.1 L466 264.2 L467 267.9 L468 273.6 L469 272.4 L470 267.9 L471 275.1 L472 275.6 L473 273 L474 275.2 L475 269.5 L476 271.6 L477 269.1 L478 271 L479 273.2 L480 269.8 L481 270.1 L482 276.4 L483 269.3 L484 272 L485 270.9 L486 278.8 L487 280.1 L488 279.5 L489 267.3 L490 272.7 L491 275 L492 266.9 L493 275 L494 277.2 L495 278.5 L496 270.2 L497 273.5 L498 279.8 L499 266.6 L500 268.6 L501 268.5 L502 276.1 L503 270.2 L504 279.5 L505 272.4 L506 279.2 L507 269.9 L508 266.9 L509 275.2 L510 273.9 L511 264.9 L512 272.3 L513 268.1 L514 274.2 L515 269.6 L516 276.3 L517 266.2 L518 274.4 L519 270.5 L520 276.7 L521 271 L522 267.2 L523 269.4 L524 264.4 L525 277 L526 271 L527 263.9 L528 268.5 L529 275.2 L530 273 L531 274.3 L532 265.2 L533 263.2 L534 274.3 L535 268.1 L536 269.6 L537 267 L538 274 L539 269.4 L540 267.9 L541 272.4 L542 270.2 L543 264.1 L544 262.8 L545 271 L546 266.8 L547 269 L548 261.3 L549 269.3 L550 259.9 L551 264.9 L552 263 L553 263.9 L554 264 L555 266.1 L556 261.4 L557 265.1 L558 270.9 L559 267.2 L560 268.4 L561 262 L562 266.9 L563 269.1 L564 265.7 L565 262.6 L566 273 L567 275.1 L568 262.7 L569 266.9 L570 241.2 L571 214.6 L572 186.5 L573 156.2 L574 118.4 L575 156.2 L576 186.5 L577 214.6 L578 241.2 L579 266.9 L580 266.3 L581 272.7 L582 264.6 L583 274.2 L584 272.9 L585 278.3 L586 265.5 L587 277.9 L588 278.8 L589 266.7 L590 278.9 L591 272.6 L592 266.9 L593 273.7 L594 278.4 L595 267.7 L596 275.8 L597 278.4 L598 268.3 L599 277.5 L600 272.2 L601 270 L602 270.7 L603 271.5 L604 268 L605 270 L606 279.8 L607 278.9 L608 270.1 L609 278.8 L610 279 L611 268.1 L612 276.4 L613 270.7 L614 272 L615 267.1 L616 280.4 L617 274.2 L618 275 L619 268.6 L620 276.4 L621 265.9 L622 277.7 L623 276.3 L624 269.8 L625 270 L626 267.5 L627 279.3 L628 270.7 L629 278.8 L630 279 L631 275.5 L632 265.2" fill="none" stroke="#F5C542" stroke-width="1.4" stroke-linejoin="round"/>
+      <line x1="110" y1="22" x2="110" y2="292" stroke="#EDF2F7" stroke-dasharray="5 3"/>
+      <line x1="226" y1="22" x2="226" y2="292" stroke="#38D4F5" stroke-dasharray="5 3"/>
+      <rect x="99" y="2" width="22" height="17" rx="2" fill="#EDF2F7"/>
+      <text x="110" y="15" text-anchor="middle" class="svg-t svg-b" fill="#0B0F16">A</text>
+      <rect x="215" y="2" width="22" height="17" rx="2" fill="#38D4F5"/>
+      <text x="226" y="15" text-anchor="middle" class="svg-t svg-b" fill="#0B0F16">B</text>
+      <polygon points="110,61.8 115,66.8 110,71.8 105,66.8" fill="#EDF2F7"/>
+      <polygon points="226,87.5 231,92.5 226,97.5 221,92.5" fill="#38D4F5"/>
+      <line x1="116" y1="36" x2="220" y2="36" stroke="#EDF2F7"/>
+      <polygon points="111,36 117,33 117,39" fill="#EDF2F7"/>
+      <polygon points="225,36 219,33 219,39" fill="#EDF2F7"/>
+      <rect x="126" y="27" width="84" height="18" fill="#070A0F"/>
+      <text x="168" y="40" text-anchor="middle" class="svg-t" fill="#EDF2F7">Δf 2.00kHz</text>
+      <line x1="280" y1="70.8" x2="280" y2="88.5" stroke="#EDF2F7"/>
+      <polygon points="280,67.8 277,73.8 283,73.8" fill="#EDF2F7"/>
+      <polygon points="280,91.5 277,85.5 283,85.5" fill="#EDF2F7"/>
+      <text x="290" y="83.6" class="svg-t" fill="#EDF2F7">ΔA -9.5dB</text>
+      <text x="349" y="106.6" class="svg-t" fill="#9AA8BC">f5</text><text x="349" y="120.6" class="svg-t" fill="#F5C542">-10.6</text><text x="465" y="114.5" class="svg-t" fill="#9AA8BC">f7</text><text x="465" y="128.5" class="svg-t" fill="#F5C542">-13.5</text><text x="581" y="120.4" class="svg-t" fill="#9AA8BC">f9</text><text x="581" y="134.4" class="svg-t" fill="#F5C542">-15.7</text>
+      <text x="516" y="256.4" text-anchor="middle" class="svg-s" fill="#9AA8BC">底噪 ≈ -72 dBV</text>
+    </svg>
+    <div class="info">
+      <span class="it"><span class="k">源通道</span><span class="v c1 num" data-var="fft_source">CH1</span></span>
+      <span class="it"><span class="k">窗函数</span><span class="v" data-var="fft_window">汉宁窗</span></span>
+      <span class="it"><span class="k">点数</span><span class="v num" data-var="fft_points">64 kpts</span></span>
+      <span class="it"><span class="k">刻度</span><span class="v num" data-var="fft_scale">20 dBV/div</span></span>
+      <span class="it"><span class="k">跨度</span><span class="v num" data-var="fft_span">0–10 kHz</span></span>
+    </div>
+  </main>
+  <nav class="keys" aria-label="软键菜单">
+    <a class="sk" href="01-scope.html"><span class="t">时域波形</span><span class="s">YT 主视图</span></a>
+    <a class="sk is-on" href="02-fft.html" aria-current="page"><span class="t">FFT 频谱</span><span class="s">数学 · CH1</span></a>
+    <a class="sk" href="03-decode.html"><span class="t">协议解码</span><span class="s">SPI 总线</span></a>
+    <div class="sk static"><span class="t">触发配置</span><span class="s">边沿 · CH1</span></div>
+    <button class="sk" type="button"><span class="t">自动归零</span><span class="s">偏置校准</span></button>
+  </nav>
+</div>
+</body>
+</html>

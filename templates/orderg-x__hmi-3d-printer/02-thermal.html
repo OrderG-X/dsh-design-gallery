@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=480,initial-scale=1">
+<meta name="dsh-design" content="embedded 480x320">
+<title>温控耗材 · 刻核 CoreBox X4</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="hmi.css">
+</head>
+<body>
+<div class="hmi">
+  <header class="top">
+    <div class="top-l"><b>CoreBox X4</b><span class="state"><i class="dot"></i><span data-var="print_state">打印中</span></span></div>
+    <div class="top-r"><span class="meta">喷嘴 <b class="num" data-var="nozzle_temp">220</b>℃ · 热床 <b class="num" data-var="bed_temp">60</b>℃</span><b class="num" data-var="clock">14:32</b></div>
+  </header>
+  <main class="main thermal">
+    <section class="card chart-card">
+      <div class="chart">
+        <div class="legend">
+          <span class="lg"><i class="sw hot"></i>喷嘴 <b class="num" data-var="nozzle_temp">220</b> ℃</span>
+          <span class="lg"><i class="sw cool"></i>热床 <b class="num" data-var="bed_temp">60</b> ℃</span>
+          <span>预热 0–10 min</span>
+        </div>
+        <svg class="plot" width="296" height="86" viewBox="0 0 296 86" aria-hidden="true">
+          <path d="M30 6H290M30 36H290M30 66H290" stroke="#2D3646" stroke-width="1"/>
+          <path d="M30 11H290" stroke="#FF6B2B" stroke-width="1" stroke-dasharray="4 3"/>
+          <path d="M30 51H290" stroke="#3BA6FF" stroke-width="1" stroke-dasharray="4 3"/>
+          <polyline points="30,59.5 43,48.5 56,36 69,24.75 82,16 95,12 108,10.5 121,11 290,11" fill="none" stroke="#FF6B2B" stroke-width="2" stroke-linejoin="round" data-var="nozzle_curve"/>
+          <polyline points="30,59.75 43,57.75 56,55.5 69,53.5 82,52 95,51.25 108,51 290,51" fill="none" stroke="#3BA6FF" stroke-width="2" stroke-linejoin="round" data-var="bed_curve"/>
+          <text x="24" y="10" text-anchor="end">240</text>
+          <text x="24" y="40" text-anchor="end">120</text>
+          <text x="24" y="70" text-anchor="end">0</text>
+          <text x="30" y="83" text-anchor="middle">0</text>
+          <text x="160" y="83" text-anchor="middle">5</text>
+          <text x="292" y="83" text-anchor="end">10 min</text>
+          <text class="t-hot" x="288" y="27" text-anchor="end">目标 220 ℃</text>
+          <text class="t-cool" x="288" y="46" text-anchor="end">目标 60 ℃</text>
+        </svg>
+      </div>
+      <div class="presets">
+        <span class="lbl">温度预设</span>
+        <button class="btn on" type="button">PLA <span class="num">220/60</span></button>
+        <button class="btn" type="button">待机降温</button>
+      </div>
+    </section>
+    <section class="spools">
+      <div class="spool on">
+        <div class="sp-h"><i class="cdot c-black"></i><b>A1</b><b class="num" data-var="spool_a1">78%</b></div>
+        <div class="sp-m">PLA 曜石黑</div>
+        <div class="bar thick"><i class="hot" style="width: 78%" data-var="spool_a1_bar"></i></div>
+        <div class="sp-s" data-var="spool_a1_state">供料中</div>
+      </div>
+      <div class="spool">
+        <div class="sp-h"><i class="cdot c-ti"></i><b>A2</b><b class="num" data-var="spool_a2">64%</b></div>
+        <div class="sp-m">PETG 钛灰</div>
+        <div class="bar thick"><i style="width: 64%" data-var="spool_a2_bar"></i></div>
+        <div class="sp-s" data-var="spool_a2_state">待用</div>
+      </div>
+      <div class="spool">
+        <div class="sp-h"><i class="cdot c-or"></i><b>A3</b><b class="num" data-var="spool_a3">92%</b></div>
+        <div class="sp-m">PLA 信号橙</div>
+        <div class="bar thick"><i style="width: 92%" data-var="spool_a3_bar"></i></div>
+        <div class="sp-s" data-var="spool_a3_state">待用</div>
+      </div>
+      <div class="spool">
+        <div class="sp-h"><i class="cdot c-pva"></i><b>A4</b><b class="num" data-var="spool_a4">45%</b></div>
+        <div class="sp-m">PVA 支撑</div>
+        <div class="bar thick"><i style="width: 45%" data-var="spool_a4_bar"></i></div>
+        <div class="sp-s" data-var="spool_a4_state">待用</div>
+      </div>
+    </section>
+  </main>
+  <nav class="tabs">
+    <a class="tab" href="01-print.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 4.5v7L8 14.5 2 11.5v-7zM2 4.5l6 3 6-3M8 7.5v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>打印监控</a>
+    <a class="tab on" href="02-thermal.html" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.6V3a1.5 1.5 0 0 1 3 0v6.6a3 3 0 1 1-3 0z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>温控耗材</a>
+    <a class="tab" href="03-leveling.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2zM6 2v12M10 2v12M2 6h12M2 10h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>调平移动</a>
+  </nav>
+</div>
+</body>
+</html>
