@@ -1,0 +1,1709 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="web">
+<title>组件 · 衡金 Bullion</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; }
+  .sym { display: none; }
+  .ic { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ic-fill { fill: currentColor; stroke: none; }
+  .stage-ic { display: grid; place-items: center; width: 44px; height: 44px; border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-full); color: var(--color-muted); }
+
+  .masthead { padding-top: 20px; }
+  .masthead-top { display: flex; justify-content: space-between; gap: var(--space-5); font: var(--weight-regular) var(--text-xs)/1.5 var(--font-sans); font-variant-numeric: var(--numeric); color: var(--color-muted); }
+  .masthead-title { display: inline-flex; align-items: center; gap: var(--space-3); margin-top: 18px; color: var(--color-text); text-decoration: none; font: var(--weight-bold) 40px/1 var(--font-serif); letter-spacing: 0.1em; }
+  .masthead-title .latin { margin-left: 4px; font: italic var(--weight-regular) 30px/1 var(--font-serif); letter-spacing: 0; color: var(--color-muted); }
+  .masthead-main { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-3) var(--space-6); }
+  .masthead-tag { margin: 0 0 6px; font: var(--weight-regular) var(--text-sm)/1.6 var(--font-sans); color: var(--color-muted); }
+  .fc-serif { font-family: var(--font-serif); }
+  .fc-sans { font-family: var(--font-sans); }
+  .fc-mono { font-family: var(--font-mono); }
+  .fc-mono .glyph, .fc-mono .say { font-size: 30px; }
+  .fc-mono p:last-child { font-family: var(--font-sans); }
+  .font-card p b { font-weight: var(--weight-semibold); color: var(--color-text); }
+  .glyph-pair { display: grid; gap: var(--space-3); }
+  .glyph-pair .num { font-size: var(--text-2xl); }
+  .glyph-pair p { margin: 0; }
+  .cellpad { padding: var(--space-4) var(--space-5); }
+  .stat .spark { margin-top: 6px; }
+  .voucher-foot .stamp { margin: calc(-1 * var(--space-4)) var(--space-4) 0 0; }
+  .hero-main { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .hero-main > div:first-child { text-align: left; }
+  .hero-main > div:first-child .eyebrow { text-align: left; }
+  .hero-main .overview-kpis { gap: var(--space-1) var(--space-8); }
+  .sheet .overview-total { font-size: 26px; }
+  .sheet .overview-main { padding: var(--space-4) var(--space-5); }
+  .sheet .overview-chart { padding: var(--space-3) var(--space-4) var(--space-2); }
+  .sheet .overview-foot { padding: var(--space-3) var(--space-5) var(--space-4); }
+  .sheet .overview-kpis { padding-top: 0; border-top: 0; gap: var(--space-2) var(--space-5); }
+  .masthead-nav { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 20px; padding: 8px 0; border-top: var(--rule-mid) solid var(--color-rule); border-bottom: var(--rule-thin) solid var(--color-line); }
+  .masthead-nav::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 1px; background: var(--color-accent); }
+  .masthead-nav a { padding: 6px 12px; color: var(--color-muted); text-decoration: none; font: var(--weight-medium) var(--text-md)/1.4 var(--font-sans); white-space: nowrap; transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+  .masthead-nav a:hover { color: var(--color-text); background: var(--color-line-subtle); }
+  .masthead-nav a[aria-current] { color: var(--color-text); box-shadow: inset 0 -2px 0 var(--color-primary); }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); padding-top: var(--space-8); align-items: start; }
+  .hero-text .display { margin-top: var(--space-5); font-size: var(--text-6xl); }
+  .hero-text .lead { margin-top: var(--space-5); max-width: 26em; }
+  .facts { display: grid; grid-template-columns: repeat(4, auto); margin: var(--space-6) 0 0; border-top: var(--rule-mid) solid var(--color-rule); border-bottom: var(--rule-thin) solid var(--color-line); }
+  .facts div { padding: var(--space-3) var(--space-5) var(--space-4); border-left: var(--rule-thin) solid var(--color-line); }
+  .facts div:first-child { padding-left: 0; border-left: 0; }
+  .facts dt { font: var(--weight-medium) var(--text-xs)/1.3 var(--font-sans); color: var(--color-muted); }
+  .facts dd { margin: 6px 0 0; font: var(--weight-bold) 22px/1.1 var(--font-serif); font-variant-numeric: var(--numeric); color: var(--color-text); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+  .hero-files { margin-top: var(--space-5); }
+
+  .sheet { position: relative; overflow: hidden; background: var(--color-surface); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+  .sheet .topbar { padding: 0 var(--space-4); gap: var(--space-4); }
+  .sheet .topbar-nav { display: none; }
+  .sheet-body { display: grid; gap: var(--space-4); padding: var(--space-5); }
+  .sheet .overview-total { font-size: 30px; }
+  .sheet .overview-main { padding: var(--space-5); gap: var(--space-4); }
+  .sheet .overview-chart { padding: var(--space-4) var(--space-5); }
+  .sheet .overview-foot { padding: var(--space-3) var(--space-5); grid-template-columns: minmax(0, 1fr); }
+  .sheet .stat { padding: var(--space-3) var(--space-4); }
+  .sheet .stat-value { font-size: var(--text-xl); }
+  .sheet .card { border-radius: var(--radius-sm); }
+  .sheet .card-head { padding: var(--space-3) var(--space-4); }
+  .sheet .card-title { font-size: var(--text-md); }
+  .sheet .tbl th, .sheet .tbl td { padding: 0 var(--space-3); }
+  .sheet .tbl th:first-child, .sheet .tbl td:first-child { padding-left: var(--space-4); }
+  .sheet .tbl th:last-child, .sheet .tbl td:last-child { padding-right: var(--space-4); }
+
+  .sec { padding-top: 104px; scroll-margin-top: 8px; }
+  .sec-head { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 400px); align-items: baseline; gap: var(--space-5); margin-bottom: var(--space-6); padding-top: var(--space-4); border-top: var(--rule-mid) solid var(--color-rule); }
+  .sec-no { font: var(--weight-bold) 30px/1 var(--font-serif); font-variant-numeric: var(--numeric); color: var(--color-muted); }
+  .sec-head h2 { margin: 0; font: var(--weight-bold) 32px/1.3 var(--font-serif); letter-spacing: 0.04em; }
+  .sec-head p { margin: 0; font: var(--weight-regular) var(--text-md)/1.7 var(--font-sans); color: var(--color-muted); }
+  .sub { display: flex; align-items: center; gap: var(--space-3); margin: 44px 0 18px; font: var(--weight-semibold) var(--text-xs)/1 var(--font-sans); letter-spacing: 0.12em; color: var(--color-muted); }
+  .sub::after { content: ""; flex: 1; height: 1px; background: var(--color-line); }
+  .sub:first-child, .sec-head + .sub { margin-top: 0; }
+  .sec-head + .sub { margin-top: calc(-1 * var(--space-3)); }
+  .sub b { font-weight: var(--weight-semibold); color: var(--color-text); }
+  .sub .num { color: var(--color-accent-deep); }
+  .g-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+  .g-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+  .g-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+  .g-64 { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: var(--space-6); align-items: start; }
+  .g-46 { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: var(--space-6); align-items: start; }
+  .g-73 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: var(--space-6); align-items: start; }
+  .demo { box-sizing: border-box; min-width: 0; padding: var(--space-5); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface-2); }
+  .demo.on-paper { background: var(--color-bg); }
+  .demo.on-card { background: var(--color-surface); }
+  .demo.is-tight { padding: var(--space-4); }
+  .demo.is-tight .stat-value { font-size: var(--text-xl); }
+  .demo.is-flush { padding: 0; overflow: hidden; }
+  .demo .lab:first-child, .lab-top { margin-bottom: var(--space-3); }
+  .lab { margin: 0 0 var(--space-2); font: var(--weight-medium) var(--text-xs)/1.4 var(--font-sans); letter-spacing: 0.04em; color: var(--color-muted); }
+  .lab b { color: var(--color-text); font-weight: var(--weight-semibold); }
+  .lab code, .v { font: var(--weight-regular) 11.5px/1.4 var(--font-mono); color: var(--color-muted); }
+  .note { margin: var(--space-3) 0 0; }
+  .stack-tight { display: grid; gap: var(--space-2); align-content: start; }
+  .stack-mid { display: grid; gap: var(--space-3); align-content: start; }
+  .row-24 { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); align-items: center; }
+  .row-top { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: flex-start; }
+
+  .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
+  .yi, .ji { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4) 18px; border: var(--rule-thin) solid var(--color-line); border-top: var(--rule-mid) solid var(--color-primary); background: var(--color-surface); }
+  .ji { border-top-color: var(--color-danger); }
+  .yi::before, .ji::before { content: "宜"; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px; border-radius: var(--radius-sm); background: var(--color-primary); color: var(--color-primary-ink); font: var(--weight-bold) 15px/1 var(--font-serif); }
+  .ji::before { content: "忌"; background: var(--color-danger); color: var(--color-danger-ink); }
+  .yi ul, .ji ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font: var(--weight-regular) var(--text-sm)/1.6 var(--font-sans); color: var(--color-text); }
+  .yi li::before, .ji li::before { content: ""; display: inline-block; width: 6px; height: 1px; margin: 0 8px 4px 0; background: var(--color-line-strong); }
+  .rules.is-list { grid-template-columns: minmax(0, 1fr); }
+
+  .big-sw { margin: 0; border: var(--rule-thin) solid var(--color-line); background: var(--color-surface); }
+  .big-sw .chip { box-sizing: border-box; display: flex; align-items: flex-end; justify-content: space-between; height: 168px; padding: var(--space-4) var(--space-5); }
+  .big-sw .chip b { font: var(--weight-bold) 76px/1 var(--font-serif); }
+  .big-sw .chip span { font: var(--weight-medium) var(--text-xs)/1 var(--font-sans); font-variant-numeric: var(--numeric); }
+  .big-sw figcaption { display: grid; gap: 3px; padding: var(--space-3) var(--space-5) var(--space-4); font: var(--weight-regular) var(--text-sm)/1.5 var(--font-sans); color: var(--color-muted); }
+  .big-sw figcaption strong { font: var(--weight-semibold) var(--text-md)/1.4 var(--font-sans); color: var(--color-text); }
+  .sws { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); margin-top: var(--space-4); }
+  .sw { margin: 0; }
+  .sw i { display: block; box-sizing: border-box; height: 56px; border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-sm); }
+  .sw figcaption { display: grid; gap: 2px; padding-top: 8px; font: var(--weight-regular) 12px/1.45 var(--font-sans); color: var(--color-muted); }
+  .sw code { font: var(--weight-regular) 12px/1.45 var(--font-mono); white-space: nowrap; }
+  .sw b { font: var(--weight-semibold) var(--text-sm)/1.4 var(--font-sans); color: var(--color-text); }
+  .ramp { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-sm); overflow: hidden; }
+  .ramp div { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; height: 96px; padding: var(--space-3); font: var(--weight-regular) var(--text-xs)/1.3 var(--font-sans); font-variant-numeric: var(--numeric); }
+  .ramp b { font: var(--weight-bold) 26px/1 var(--font-serif); }
+  .cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3) var(--space-4); }
+  .cat { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-2); align-items: center; font: var(--weight-regular) var(--text-xs)/1.4 var(--font-sans); color: var(--color-muted); }
+  .cat i { width: 28px; height: 14px; border-radius: var(--radius-sm); background: var(--c); }
+  .cat b { display: block; font: var(--weight-medium) var(--text-sm)/1.4 var(--font-sans); color: var(--color-text); }
+
+  .font-card { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-5); border-top: var(--rule-mid) solid var(--color-rule); background: var(--color-surface); border-left: var(--rule-thin) solid var(--color-line); border-right: var(--rule-thin) solid var(--color-line); border-bottom: var(--rule-thin) solid var(--color-line); }
+  .font-card .glyph { display: flex; align-items: flex-end; justify-content: space-between; min-height: 112px; font-size: 60px; line-height: 1.1; white-space: nowrap; }
+  .font-card .glyph small { font: var(--weight-regular) var(--text-xs)/1.4 var(--font-sans); white-space: nowrap; text-align: right; color: var(--color-muted); }
+  .font-card .say { margin: 0; font-size: var(--text-md); line-height: 1.7; }
+  .font-card p { margin: 0; font: var(--weight-regular) var(--text-sm)/1.6 var(--font-sans); color: var(--color-muted); }
+  .scale { border-top: var(--rule-mid) solid var(--color-rule); background: var(--color-surface); border-left: var(--rule-thin) solid var(--color-line); border-right: var(--rule-thin) solid var(--color-line); border-bottom: var(--rule-thin) solid var(--color-line); }
+  .scale-row { display: grid; grid-template-columns: 168px 48px minmax(0, 1fr); align-items: baseline; gap: var(--space-4); padding: 12px var(--space-5); border-bottom: var(--rule-thin) solid var(--color-line); }
+  .scale-row:last-child { border-bottom: 0; }
+  .scale-row code { font: var(--weight-regular) 11.5px/1.3 var(--font-mono); color: var(--color-muted); }
+  .scale-row .px { font: var(--weight-regular) var(--text-xs)/1 var(--font-sans); font-variant-numeric: var(--numeric); color: var(--color-muted); }
+  .scale-row .smp { overflow: hidden; color: var(--color-text); white-space: nowrap; text-overflow: ellipsis; }
+  .weights { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--text-xl); }
+  .num-demo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .num-box { padding: var(--space-4) var(--space-5); background: var(--color-surface); border: var(--rule-thin) solid var(--color-line); border-top: var(--rule-mid) solid var(--color-primary); }
+  .num-box.is-bad { border-top-color: var(--color-danger); }
+  .num-box table { width: 100%; border-collapse: collapse; font: var(--weight-regular) var(--text-md)/1.45 var(--font-sans); }
+  .num-box th { padding: 0 0 6px; font: var(--weight-medium) var(--text-xs)/1.3 var(--font-sans); color: var(--color-muted); text-align: left; }
+  .num-box td { padding: 7px 0; border-top: var(--rule-thin) solid var(--color-line); }
+  .num-box.is-bad td.n { font-variant-numeric: normal; font-family: var(--font-serif); font-feature-settings: "onum" 1; }
+  .num-box .why { margin: var(--space-3) 0 0; }
+
+  .spaces { display: grid; gap: 9px; }
+  .space { display: grid; grid-template-columns: 88px 44px minmax(0, 1fr); align-items: center; gap: var(--space-3); font: var(--weight-regular) var(--text-xs)/1 var(--font-sans); font-variant-numeric: var(--numeric); color: var(--color-muted); }
+  .space i { display: block; height: 12px; background: var(--color-primary); }
+  .line-list { display: grid; gap: var(--space-4); }
+  .line-list > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: var(--space-4); font: var(--weight-regular) var(--text-xs)/1.4 var(--font-sans); color: var(--color-muted); }
+  .line-list hr { width: 100%; }
+  .radii { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .radii div { display: grid; justify-items: center; gap: var(--space-2); font: var(--weight-regular) var(--text-xs)/1.3 var(--font-sans); color: var(--color-muted); text-align: center; }
+  .radii i { display: block; width: 56px; height: 56px; border: var(--rule-mid) solid var(--color-primary); background: var(--color-accent-soft); }
+  .shadows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .shadows div { display: grid; place-items: center; height: 88px; background: var(--color-surface); border-radius: var(--radius-md); font: var(--weight-regular) var(--text-xs)/1.5 var(--font-sans); color: var(--color-muted); text-align: center; }
+  .colgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3); height: 168px; }
+  .colgrid > i { background: var(--ink-2); border-radius: var(--radius-sm); }
+  .colgrid > .on { background: var(--color-primary-soft); box-shadow: inset 0 2px 0 var(--color-primary); }
+  .rows-demo { border-top: var(--rule-mid) solid var(--color-rule); background: var(--color-surface); }
+  .rows-demo div { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: var(--space-4); align-items: center; padding: 0 var(--space-5); border-bottom: var(--rule-thin) solid var(--color-line); font: var(--weight-regular) var(--text-sm)/1.4 var(--font-sans); color: var(--color-text); }
+
+  .theme-stage { padding: var(--space-6); border-radius: var(--radius-md); background: var(--color-bg); border: var(--rule-thin) solid var(--color-line); }
+  .theme-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+  .theme-panel { min-width: 0; padding: var(--space-5); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); }
+  .theme-cap { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin: var(--space-4) 0 0; font: var(--weight-medium) var(--text-sm)/1.4 var(--font-sans); color: var(--color-muted); }
+  .theme-cap b { font: var(--weight-bold) var(--text-lg)/1.3 var(--font-serif); color: var(--color-text); }
+  .theme-table { width: 100%; border-collapse: collapse; font: var(--weight-regular) var(--text-sm)/1.45 var(--font-sans); background: var(--color-surface); border: var(--rule-thin) solid var(--color-line); }
+  .theme-table th { padding: 10px var(--space-4); font: var(--weight-medium) var(--text-xs)/1.3 var(--font-sans); color: var(--color-muted); text-align: left; border-top: var(--rule-mid) solid var(--color-rule); border-bottom: var(--rule-thin) solid var(--color-rule); }
+  .theme-table td { padding: 8px var(--space-4); border-bottom: var(--rule-thin) solid var(--color-line); vertical-align: middle; }
+  .theme-table tr:last-child td { border-bottom: 0; }
+  .chip2 { display: inline-block; width: 40px; height: 20px; margin-right: 8px; border: var(--rule-thin) solid var(--color-line-strong); border-radius: var(--radius-sm); vertical-align: middle; }
+  .market-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+  .market-box { padding: var(--space-4) var(--space-5); background: var(--color-surface); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); }
+
+  .colophon { margin-top: 120px; padding-bottom: var(--space-8); }
+  .colophon-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: var(--space-6); padding-top: var(--space-5); border-top: var(--rule-mid) solid var(--color-rule); position: relative; }
+  .colophon-grid::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 1px; background: var(--color-accent); }
+  .colophon h4 { margin: 0 0 10px; font: var(--weight-semibold) var(--text-xs)/1 var(--font-sans); letter-spacing: 0.12em; color: var(--color-muted); }
+  .colophon p, .colophon li { margin: 0; font: var(--weight-regular) var(--text-sm)/1.7 var(--font-sans); color: var(--color-text); }
+  .colophon ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .colophon .brand { font-size: var(--text-2xl); }
+  .colophon-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .colophon-top .display { font-size: var(--text-4xl); }
+
+  @media (max-width: 1180px) {
+    .hero, .g-64, .g-46, .g-73, .market-pair { grid-template-columns: minmax(0, 1fr); }
+    .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sws { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sec-head { grid-template-columns: 48px minmax(0, 1fr); }
+    .sec-head p { grid-column: 2; }
+    .theme-panels { grid-template-columns: minmax(0, 1fr); }
+    .colophon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .masthead-top span:nth-child(2) { display: none; }
+  }
+</style>
+</head>
+<body class="ledger">
+<svg class="sym" aria-hidden="true">
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4.5v16.5M10.5 21h3M8.5 21h7M4 7.5h16M12 4.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM6 7.5 3 14h6L6 7.5zM18 7.5 15 14h6l-3-6.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 21h4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.4"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 4.6 3 17.6a2 2 0 0 0 1.7 2.9h14.6a2 2 0 0 0 1.7-2.9L13.7 4.6a2 2 0 0 0-3.4 0z"/><path d="M12 10v4M12 17v.3"/></symbol>
+  <symbol id="i-err" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.8-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.6 7 9 4-1.4 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7L18.5 8v12.5h-12z"/><path d="M13.5 3.5V8h5M9 12h6M9 15.5h6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16l-6 7v6l-4 2v-8L4 6z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V4h10v4M5 8h14v8h-3v4H8v-4H5z"/><path d="M8 16h8"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-empty" viewBox="0 0 48 48"><path d="M10 8h28v32H10zM16 16h16M16 22h10M16 30h6"/><path d="M30 34a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM36 38l-2.5-2.5"/></symbol>
+  <symbol id="stamp" viewBox="0 0 88 88">
+    <circle class="stamp-ring" cx="44" cy="44" r="42" stroke-width="2.5"/>
+    <path id="stamp-top" d="M14.4 54.77A31.5 31.5 0 1 1 73.6 54.77" fill="none"/>
+    <path id="stamp-bot" d="M17.96 65.86A34 34 0 0 0 70.04 65.86" fill="none"/>
+    <text class="stamp-text"><textPath href="#stamp-top" startOffset="50%" text-anchor="middle">衡金资管托管业务</textPath></text>
+    <text class="stamp-text" font-size="9"><textPath href="#stamp-bot" startOffset="50%" text-anchor="middle">复核专用章</textPath></text>
+    <text class="stamp-glyph" x="44" y="57" text-anchor="middle">衡</text>
+    <path class="stamp-ring" d="m20.5 40.5.9 2 2.2.3-1.6 1.5.4 2.2-1.9-1-1.9 1 .4-2.2-1.6-1.5 2.2-.3z" stroke-width="1"/>
+    <path class="stamp-ring" d="m67.5 40.5.9 2 2.2.3-1.6 1.5.4 2.2-1.9-1-1.9 1 .4-2.2-1.6-1.5 2.2-.3z" stroke-width="1"/>
+  </symbol>
+</svg>
+
+<header class="wrap masthead" id="top">
+  <div class="masthead-top"><span>设计系统 · 第 1 版</span><span>私人财富 · 机构配置 · 记账理财</span><span>CC0 · 随便用，不用署名</span></div>
+  <div class="masthead-main">
+    <a class="masthead-title" href="#top"><span class="seal seal-lg">衡</span>衡金<span class="latin">Bullion</span></a>
+    <p class="masthead-tag">秤平稳，账目清。 A quiet system for wealth, custody and ledgers.</p>
+  </div>
+  <nav class="masthead-nav" aria-label="目录">
+    <a href="#sec-color">色彩</a><a href="#sec-type">字体</a><a href="#sec-layout">版式</a><a href="#sec-overview">资产总览</a><a href="#sec-holdings">持仓明细</a><a href="#sec-voucher">凭证对账</a><a href="#sec-risk">风险合规</a><a href="#sec-flow">审批流程</a><a href="#sec-forms">表单</a><a href="#sec-buttons">按钮</a><a href="#sec-nav">导航</a><a href="#sec-feedback">标签与提示</a><a href="#sec-themes">明暗主题</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">设计系统 · 财富与资管</p>
+      <h1 class="display">先有分寸，<br>再谈收益。</h1>
+      <p class="lead">给私人财富管理、机构资产配置、专业记账理财和严肃财务报告用的设计系统：象牙纸、洁白账簿卡、深松墨绿，一点哑光古铜金。宋体标题配黑体界面，数字一律等宽右对齐，涨跌必带方向。</p>
+      <dl class="facts">
+        <div><dt>数字</dt><dd>tabular</dd></div>
+        <div><dt>圆角</dt><dd>2 / 4px</dd></div>
+        <div><dt>主色对纸</dt><dd>13.5:1</dd></div>
+      </dl>
+      <div class="hero-actions">
+        <a class="btn btn-lg" href="#sec-overview">看资产总览<svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-secondary btn-lg" href="#sec-themes"><svg class="ic"><use href="#i-scale"/></svg>深夜交易厅</a>
+      </div>
+      <p class="caption hero-files">文件：<span class="mono">tokens.css</span> 设计变量 · <span class="mono">components.css</span> 组件 · 本页是样张。</p>
+    </div>
+
+    <div class="sheet" aria-label="资产总览示例">
+      <div class="topbar">
+        <a class="brand" href="#top"><span class="seal seal-sm">衡</span>衡金资管<span class="latin">Bullion Capital</span></a>
+        <span class="grow"></span>
+        <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="搜索"><svg class="ic"><use href="#i-search"/></svg></button>
+        <a class="acct" href="#sec-nav"><span class="avatar avatar-sm">陆</span><span class="acct-txt"><b>陆守衡 · 尊享客户</b><span>席位 SH-0887-2210</span></span><svg class="ic"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="sheet-body">
+        <div class="card card-gold">
+          <div class="card-head"><div><h3 class="card-title">资产总览</h3><p class="card-sub caption">衡金·稳进六号组合 · 席位 SH-0887-2210</p></div><span class="tag tag-gold">尊享账户</span></div>
+          <div class="overview is-compact">
+            <div class="overview-main hero-main">
+              <div>
+                <p class="eyebrow">资产总额 · 截至 2026-12-04</p>
+                <p class="overview-total num"><small>¥</small>28,460,530.25</p>
+                <div class="overview-delta"><span class="delta is-up">+0.51%</span><span class="caption">较上日 <b class="num" style="font-weight:var(--weight-medium)">+¥145,591.80</b></span></div>
+              </div>
+              <dl class="overview-kpis">
+                <div><dt>单位净值</dt><dd class="num">1.1840</dd></div>
+                <div><dt>年化收益率</dt><dd class="num">+8.62%</dd></div>
+                <div><dt>最大回撤</dt><dd class="num">-6.14%</dd></div>
+                <div><dt>组合风险</dt><dd>R3 中风险</dd></div>
+              </dl>
+            </div>
+            <div class="overview-chart">
+<svg class="chart" viewBox="0 0 560 220" role="img" aria-label="近十二个月单位净值走势：从 1.000 升到 1.184，业绩比较基准升到 1.082">
+                      <g class="chart-grid"><path d="M40 163.7H548M40 132.9H548M40 102.2H548M40 71.4H548M40 40.6H548"/></g>
+                      <g class="chart-label" text-anchor="end"><text x="32" y="167.2">1.00</text><text x="32" y="136.4">1.05</text><text x="32" y="105.7">1.10</text><text x="32" y="74.9">1.15</text><text x="32" y="44.1">1.20</text></g>
+                      <g class="chart-label" text-anchor="middle"><text x="40" y="198" text-anchor="start">1月</text><text x="86.2" y="198">2月</text><text x="132.4" y="198">3月</text><text x="178.5" y="198">4月</text><text x="224.7" y="198">5月</text><text x="270.9" y="198">6月</text><text x="317.1" y="198">7月</text><text x="363.3" y="198">8月</text><text x="409.5" y="198">9月</text><text x="455.6" y="198">10月</text><text x="501.8" y="198">11月</text><text x="548" y="198" text-anchor="end">12月</text></g>
+                      <polyline class="chart-bench" points="40,163.7 86.2,158.8 132.4,154.5 178.5,150.8 224.7,145.2 270.9,141.5 317.1,136.6 363.3,131.7 409.5,128 455.6,123.1 501.8,118.2 548,113.2"/>
+                      <path class="chart-area" d="M40,163.7 L40,163.7 L 86.2,148.9 L 132.4,152 L 178.5,135.4 L 224.7,120 L 270.9,124.9 L 317.1,107.1 L 363.3,91.1 L 409.5,99.7 L 455.6,78.2 L 501.8,64 L 548,50.5 L548,176 L40,176 Z" opacity="0.08"/>
+                      <polyline class="chart-line" points="40,163.7 86.2,148.9 132.4,152 178.5,135.4 224.7,120 270.9,124.9 317.1,107.1 363.3,91.1 409.5,99.7 455.6,78.2 501.8,64 548,50.5"/>
+                      <path class="chart-cross" d="M548 50.5V176"/>
+                      <circle class="chart-dot" cx="548" cy="50.5" r="4"/>
+                      <g>
+                        <rect class="chart-tip" x="432" y="6" width="112" height="40" rx="2"/>
+                        <text class="chart-tip-text" x="442" y="23">单位净值 1.1840</text>
+                        <text class="chart-tip-sub" x="442" y="37">12月 · 本月 +1.89%</text>
+                      </g>
+                      <g class="chart-label"><path class="chart-bench" d="M40 210h18"/><text x="64" y="214">业绩比较基准</text><path class="chart-line" d="M140 210h18"/><text x="164" y="214" class="chart-label-strong">单位净值</text></g>
+                    </svg>
+            </div>
+            <div class="overview-foot">
+              <div class="stack-tight">
+                <div class="row row-between"><span class="eyebrow">资产配置</span><span class="caption">单位：人民币元</span></div>
+<div class="stack-tight"><div class="alloc"><i class="c1" style="--w:45.77"></i><i class="c2" style="--w:42.17"></i><i class="c3" style="--w:4.61"></i><i class="c4" style="--w:3.74"></i><i class="c5" style="--w:3.71"></i></div><ul class="legend"><li class="c1"><i class="sw"></i><b>权益</b><span class="num">45.77%</span></li><li class="c2"><i class="sw"></i><b>固定收益</b><span class="num">42.17%</span></li><li class="c3"><i class="sw"></i><b>另类资产</b><span class="num">4.61%</span></li><li class="c4"><i class="sw"></i><b>外汇</b><span class="num">3.74%</span></li><li class="c5"><i class="sw"></i><b>现金及等价物</b><span class="num">3.71%</span></li></ul></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="stat"><p class="stat-label eyebrow">累计收益</p><p class="stat-value num">+¥4,422,920.26</p><p class="stat-sub"><span class="delta is-up">+18.40%</span></p>
+<svg class="spark" viewBox="0 0 96 28" aria-hidden="true"><polyline points="0,16 8.7,13 17.5,15 26.2,11 34.9,13 43.6,9 52.4,11 61.1,8 69.8,10 78.5,7 87.3,9 96,5"/></svg>
+            </div>
+          <div class="stat"><p class="stat-label eyebrow">季度收益</p><p class="stat-value num">+¥1,284,630.75</p><p class="stat-sub"><span class="delta is-up">+4.73%</span><span class="caption">近 3 月</span></p></div>
+          <div class="stat"><p class="stat-label eyebrow">最大回撤</p><p class="stat-value num">-6.14%</p><p class="stat-sub"><span class="delta is-down">-1.02%</span><span class="caption">近 30 日</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-color">
+    <div class="sec-head"><span class="sec-no num">01</span><h2>色彩</h2><p>纸、墨、金三样撑起整套：象牙纸做底，洁白账簿卡放数据，深松墨绿说话，古铜金只做线和徽章。所有小字的对比都在 4.5:1 以上。</p></div>
+
+    <div class="g-4">
+      <figure class="big-sw"><div class="chip" style="background:var(--color-bg);color:var(--color-text)"><b>纸</b><span>#F7F6F2</span></div><figcaption><strong>象牙纸 · 页面背景</strong>温润，不刺眼。整页铺它，卡片浮在上面。</figcaption></figure>
+      <figure class="big-sw"><div class="chip" style="background:var(--color-surface);color:var(--color-text)"><b>卡</b><span>#FFFFFF</span></div><figcaption><strong>账簿卡 · 表面</strong>数据都放在洁白的卡片上，一道浅石线收边。</figcaption></figure>
+      <figure class="big-sw"><div class="chip" style="background:var(--color-primary);color:var(--color-primary-ink)"><b>墨</b><span>#0F2E26</span></div><figcaption><strong>深松墨绿 · 主色</strong>主按钮、选中、表头规则线；对纸 13.5:1。</figcaption></figure>
+      <figure class="big-sw"><div class="chip" style="background:var(--color-accent);color:var(--color-accent-ink)"><b>金</b><span>#9A7432</span></div><figcaption><strong>哑光古铜金 · 点缀</strong>层级徽章、重要规则线、印签；不铺大面积，金色的字用深金 #7A5A1E。</figcaption></figure>
+    </div>
+
+    <p class="sub"><b>全部变量</b><span>颜色按角色命名，换主题只改变量</span></p>
+    <div class="sws">
+<figure class="sw"><i style="background:var(--color-bg)"></i><figcaption><b>象牙纸</b><code>--color-bg</code><span>#f7f6f2</span><span>对墨 15.7:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-surface)"></i><figcaption><b>账簿卡</b><code>--color-surface</code><span>#ffffff</span><span>对墨 17.0:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-surface-2)"></i><figcaption><b>淡亚麻</b><code>--color-surface-2</code><span>#efece4</span><span>对墨 14.4:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-text)"></i><figcaption><b>松墨</b><code>--color-text</code><span>#121f1a</span><span>对纸 15.7:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-muted)"></i><figcaption><b>石灰绿灰</b><code>--color-muted</code><span>#5f6b63</span><span>对纸 5.2:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-line)"></i><figcaption><b>浅石线</b><code>--color-line</code><span>#ddd8cc</span><span>只做装饰</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-line-strong)"></i><figcaption><b>控件边</b><code>--color-line-strong</code><span>#7a827a</span><span>对纸 3.7:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-rule)"></i><figcaption><b>规则线</b><code>--color-rule</code><span>#0f2e26</span><span>对卡 14.6:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-primary)"></i><figcaption><b>深松墨绿</b><code>--color-primary</code><span>#0f2e26</span><span>对纸 13.5:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-primary-hover)"></i><figcaption><b>墨绿悬停</b><code>--color-primary-hover</code><span>#184237</span><span>象牙字 10.4:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-primary-soft)"></i><figcaption><b>墨绿浅底</b><code>--color-primary-soft</code><span>#e3eae5</span><span>墨字 13.9:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-primary-ink)"></i><figcaption><b>墨绿上的字</b><code>--color-primary-ink</code><span>#f7f6f2</span><span>对墨绿 13.5:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-accent)"></i><figcaption><b>哑光古铜金</b><code>--color-accent</code><span>#9a7432</span><span>对纸 4.0:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-accent-deep)"></i><figcaption><b>金字</b><code>--color-accent-deep</code><span>#7a5a1e</span><span>对纸 5.9:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-accent-soft)"></i><figcaption><b>金浅底</b><code>--color-accent-soft</code><span>#f3ebd9</span><span>金字 5.4:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-accent-ink)"></i><figcaption><b>金上的字</b><code>--color-accent-ink</code><span>#121f1a</span><span>对金 4.0:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-success)"></i><figcaption><b>松绿</b><code>--color-success</code><span>#1b6b47</span><span>对纸 6.0:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-warning)"></i><figcaption><b>琥珀</b><code>--color-warning</code><span>#8a5a0b</span><span>对纸 5.5:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-danger)"></i><figcaption><b>绛红</b><code>--color-danger</code><span>#a5232e</span><span>对纸 6.7:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-info)"></i><figcaption><b>靛蓝</b><code>--color-info</code><span>#2b5486</span><span>对纸 7.2:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-gain)"></i><figcaption><b>涨 · 朱红</b><code>--color-gain</code><span>#b3262a</span><span>对卡 6.5:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-loss)"></i><figcaption><b>跌 · 翠绿</b><code>--color-loss</code><span>#1e6f47</span><span>对卡 6.1:1</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-warning-fill)"></i><figcaption><b>琥珀块</b><code>--color-warning-fill</code><span>#bf7f0f</span><span>不放字</span></figcaption></figure>
+<figure class="sw"><i style="background:var(--color-inverse)"></i><figcaption><b>反色底</b><code>--color-inverse</code><span>#0f2e26</span><span>象牙字 13.5:1</span></figcaption></figure>
+    </div>
+
+    <div class="g-2" style="margin-top:var(--space-6)">
+      <div class="demo on-paper">
+        <p class="lab"><b>墨分五色</b> <span class="v">--ink-1 … --ink-5</span></p>
+        <div class="ramp">
+<div style="background:var(--ink-1);color:var(--ink-5)"><span>--ink-1</span><b>清</b><span>#E9E5DB</span></div><div style="background:var(--ink-2);color:var(--ink-5)"><span>--ink-2</span><b>淡</b><span>#CFC9BA</span></div><div style="background:var(--ink-3);color:var(--ink-5)"><span>--ink-3</span><b>重</b><span>#A39C8C</span></div><div style="background:var(--ink-4);color:var(--ink-1)"><span>--ink-4</span><b>浓</b><span>#5C665F</span></div><div style="background:var(--ink-5);color:var(--ink-1)"><span>--ink-5</span><b>焦</b><span>#121F1A</span></div>
+        </div>
+        <p class="note small">占位图、骨架屏、灰阶图表用它。换主题时五级跟着反过来，插图不用重画。</p>
+      </div>
+      <div class="demo on-paper">
+        <p class="lab"><b>图表六色</b> <span class="v">--chart-1 … --chart-6</span></p>
+        <div class="cats">
+          <div class="cat c1"><i></i><span><b>松墨绿</b>chart-1</span></div>
+          <div class="cat c2"><i></i><span><b>青玉</b>chart-2</span></div>
+          <div class="cat c3"><i></i><span><b>古铜金</b>chart-3</span></div>
+          <div class="cat c4"><i></i><span><b>石板蓝</b>chart-4</span></div>
+          <div class="cat c5"><i></i><span><b>陶土</b>chart-5</span></div>
+          <div class="cat c6"><i></i><span><b>灰紫</b>chart-6</span></div>
+        </div>
+        <p class="note small">类别色，对象牙纸都在 3:1 以上。第一条线用 chart-1，对比线用 chart-3。</p>
+      </div>
+    </div>
+
+    <p class="sub"><b>状态与涨跌</b></p>
+    <div class="g-2">
+      <div class="demo on-card">
+        <p class="lab"><b>状态标签</b> 浅底 + 同色深字</p>
+        <div class="stack-mid">
+          <div class="row"><span class="tag">待处理</span><span class="tag tag-outline">草稿</span><span class="tag tag-solid">已确认</span><span class="tag tag-gold">尊享客户</span></div>
+          <div class="row"><span class="tag tag-success">已复核</span><span class="tag tag-warning">临近上限</span><span class="tag tag-danger">已驳回</span><span class="tag tag-info">系统消息</span></div>
+          <div class="row"><span class="tier tier-gold"><i></i>金级</span><span class="tier tier-silver"><i></i>银级</span><span class="tier"><i></i>标准</span><span class="badge">3</span><span class="badge badge-quiet">12</span><i class="dot dot-success"></i><i class="dot dot-warning"></i><i class="dot dot-danger"></i><i class="dot dot-gold"></i></div>
+        </div>
+      </div>
+      <div class="demo on-card">
+        <p class="lab"><b>涨跌胶囊</b> 颜色 + 方向三角 + 正负号</p>
+        <div class="stack-mid">
+          <div class="row"><span class="delta is-up">+3.42%</span><span class="delta is-down">-0.86%</span><span class="delta is-flat">0.00%</span><span class="delta delta-lg is-up">+3.42%</span><span class="delta delta-lg is-down">-0.86%</span></div>
+          <div class="row"><span class="delta delta-plain is-up">+128.40</span><span class="delta delta-plain is-down">-12.10</span><span class="delta delta-plain is-flat">0.00</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub"><b>涨跌的两种习惯</b><span>只换四个变量，组件一行不用改</span></p>
+    <div class="market-pair">
+      <div class="market-box">
+        <p class="lab"><b>默认 · 红涨绿跌</b> 不写 data-market</p>
+        <table class="tbl tbl-compact">
+          <thead><tr><th>名称</th><th class="num">最新净值</th><th class="num">日涨跌</th></tr></thead>
+          <tbody>
+            <tr><td>衡金·红利精选</td><td class="num">2.1460</td><td class="num"><span class="delta is-up">+1.95%</span></td></tr>
+            <tr><td>衡金·蓝筹价值</td><td class="num">3.4210</td><td class="num"><span class="delta is-down">-0.84%</span></td></tr>
+            <tr><td>衡金·稳盈纯债</td><td class="num">1.0620</td><td class="num"><span class="delta is-up">+0.19%</span></td></tr>
+            <tr><td>衡金·黄金ETF联接</td><td class="num">2.8500</td><td class="num"><span class="delta is-up">+1.44%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="market-box" data-market="intl">
+        <p class="lab"><b>国际习惯 · 绿涨红跌</b> data-market="intl"</p>
+        <table class="tbl tbl-compact">
+          <thead><tr><th>名称</th><th class="num">最新净值</th><th class="num">日涨跌</th></tr></thead>
+          <tbody>
+            <tr><td>衡金·红利精选</td><td class="num">2.1460</td><td class="num"><span class="delta is-up">+1.95%</span></td></tr>
+            <tr><td>衡金·蓝筹价值</td><td class="num">3.4210</td><td class="num"><span class="delta is-down">-0.84%</span></td></tr>
+            <tr><td>衡金·稳盈纯债</td><td class="num">1.0620</td><td class="num"><span class="delta is-up">+0.19%</span></td></tr>
+            <tr><td>衡金·黄金ETF联接</td><td class="num">2.8500</td><td class="num"><span class="delta is-up">+1.44%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>一屏九成是纸和卡；墨绿只落在按钮、选中和规则线上。</li>
+        <li>金只做线、徽章、印签。金色的字用 <code class="mono">--color-accent-deep</code>，对纸 5.9:1。</li>
+        <li>状态一律浅底 + 同色深字，每个配对都在 4.5:1 以上。</li>
+        <li>涨跌色一定和方向三角、正负号一起出现。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>大面积铺金，或者给实心金底放 12px 小字（只有 4.0:1）。</li>
+        <li>只靠红绿区分涨跌：色觉障碍的人分不出来。</li>
+        <li>把涨跌的朱红和「出错」的绛红混用；出错一定带图标和一句说明。</li>
+        <li>再调浅次要文字：<code class="mono">--color-muted</code> 对淡亚麻只有 4.7:1，已经是底线。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-type">
+    <div class="sec-head"><span class="sec-no num">02</span><h2>字体</h2><p>宋体管标题和资产总额，黑体管界面，等宽字体管单号。所有金额、净值、收益率、占比都是等宽齐线数字，右对齐，不换行。</p></div>
+
+    <div class="g-3">
+      <div class="font-card fc-serif">
+        <div class="glyph">衡金资管<small>衬线 · 标题</small></div>
+        <p class="say">Bullion Capital<br><span class="num">0123456789 ¥28,460,530.25</span></p>
+        <p><b>衬线</b> <span class="v">--font-serif</span><br>拉丁字母先走 Iowan Old Style / Palatino，中文落到宋体。只用 400 和 700 两档；标题 700。</p>
+      </div>
+      <div class="font-card fc-sans">
+        <div class="glyph">托管账户<small>黑体 · 界面</small></div>
+        <p class="say">组合调仓 · 申购赎回<br><span class="num">0123456789 ¥28,460,530.25</span></p>
+        <p><b>黑体</b> <span class="v">--font-sans</span><br>系统界面字体，中文落到苹方 / 鸿蒙黑体 / MiSans / 微软雅黑。400 / 500 / 600 三档，不用 700。</p>
+      </div>
+      <div class="font-card fc-mono">
+        <div class="glyph">HX-0186<small>等宽 · 单号</small></div>
+        <p class="say">HX-VCH-2026-1204-0186</p>
+        <p><b>等宽</b> <span class="v">--font-mono</span><br>单号、席位编号、审计追踪号。SF Mono / Menlo / Consolas；只用来标识，不用来排金额。</p>
+      </div>
+    </div>
+
+    <p class="sub"><b>字号阶梯</b><span>界面 14，表格 13–14，标题 18 到 60</span></p>
+    <div class="scale">
+<div class="scale-row"><code>--text-2xs</code><span class="px">11px</span><span class="smp num" style="font-size:var(--text-2xs);font-family:var(--font-sans);font-weight:var(--weight-regular);line-height:1.25">衡金 Bullion 0123456789 ¥28,460,530.25</span></div>
+<div class="scale-row"><code>--text-xs</code><span class="px">12px</span><span class="smp num" style="font-size:var(--text-xs);font-family:var(--font-sans);font-weight:var(--weight-regular);line-height:1.25">衡金 Bullion 0123456789 ¥28,460,530.25</span></div>
+<div class="scale-row"><code>--text-sm</code><span class="px">13px</span><span class="smp num" style="font-size:var(--text-sm);font-family:var(--font-sans);font-weight:var(--weight-regular);line-height:1.25">衡金 Bullion 0123456789 ¥28,460,530.25</span></div>
+<div class="scale-row"><code>--text-md</code><span class="px">14px</span><span class="smp num" style="font-size:var(--text-md);font-family:var(--font-sans);font-weight:var(--weight-regular);line-height:1.25">衡金 Bullion 0123456789 ¥28,460,530.25</span></div>
+<div class="scale-row"><code>--text-lg</code><span class="px">16px</span><span class="smp num" style="font-size:var(--text-lg);font-family:var(--font-sans);font-weight:var(--weight-regular);line-height:1.25">衡金 Bullion 0123456789 ¥28,460,530.25</span></div>
+<div class="scale-row"><code>--text-xl</code><span class="px">18px</span><span class="smp num" style="font-size:var(--text-xl);font-family:var(--font-serif);font-weight:var(--weight-bold);line-height:1.25">衡金 Bullion 0123456789 ¥28,460,530.25</span></div>
+<div class="scale-row"><code>--text-2xl</code><span class="px">22px</span><span class="smp num" style="font-size:var(--text-2xl);font-family:var(--font-serif);font-weight:var(--weight-bold);line-height:1.25">衡金 Bullion 0123456789 ¥28,460,530.25</span></div>
+<div class="scale-row"><code>--text-3xl</code><span class="px">28px</span><span class="smp num" style="font-size:var(--text-3xl);font-family:var(--font-serif);font-weight:var(--weight-bold);line-height:1.25">衡金 Bullion 0123456789 ¥28,460,530.25</span></div>
+<div class="scale-row"><code>--text-4xl</code><span class="px">36px</span><span class="smp num" style="font-size:var(--text-4xl);font-family:var(--font-serif);font-weight:var(--weight-bold);line-height:1.25">衡金 Bullion 0123456789 ¥28,460,530.25</span></div>
+<div class="scale-row"><code>--text-5xl</code><span class="px">48px</span><span class="smp num" style="font-size:var(--text-5xl);font-family:var(--font-serif);font-weight:var(--weight-bold);line-height:1.25">衡金 Bullion 0123456789</span></div>
+<div class="scale-row"><code>--text-6xl</code><span class="px">60px</span><span class="smp num" style="font-size:var(--text-6xl);font-family:var(--font-serif);font-weight:var(--weight-bold);line-height:1.25">衡金 Bullion 0123456789</span></div>
+    </div>
+
+    <p class="sub"><b>数字规范</b><span>数字神圣不可侵犯</span></p>
+    <div class="num-demo">
+      <div class="num-box">
+        <p class="lab"><b>宜</b> 等宽齐线，右对齐，小数点对成一列</p>
+        <table>
+          <thead><tr><th>持仓</th><th class="r">市值（元）</th><th class="r">收益率</th></tr></thead>
+          <tbody>
+            <tr><td>衡金·红利精选</td><td class="r num">6,867,200.00</td><td class="r num">+1.95%</td></tr>
+            <tr><td>衡金·蓝筹价值</td><td class="r num">6,157,800.00</td><td class="r num">-0.84%</td></tr>
+            <tr><td>衡金·现金添益</td><td class="r num">1,057,255.25</td><td class="r num">+0.02%</td></tr>
+          </tbody>
+        </table>
+        <p class="why small">给数字加 <code class="mono">.num</code>：<code class="mono">tabular-nums lining-nums</code>，再配 <code class="mono">white-space: nowrap</code>。</p>
+      </div>
+      <div class="num-box is-bad">
+        <p class="lab"><b>忌</b> 旧式数字高低起伏，小数点对不上</p>
+        <table>
+          <thead><tr><th>持仓</th><th>市值（元）</th><th>收益率</th></tr></thead>
+          <tbody>
+            <tr><td>衡金·红利精选</td><td class="n">6,867,200.00</td><td class="n">+1.95%</td></tr>
+            <tr><td>衡金·蓝筹价值</td><td class="n">6,157,800.00</td><td class="n">-0.84%</td></tr>
+            <tr><td>衡金·现金添益</td><td class="n">1,057,255.25</td><td class="n">+0.02%</td></tr>
+          </tbody>
+        </table>
+        <p class="why small">高低不齐、宽窄不一，竖着比不出大小。金额不加字距、不居中、不从中间折行。</p>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>页面标题、资产总额、单据名用衬线；按钮、表格、标签、工具条用黑体。</li>
+        <li>金额、净值、收益率、占比加 <code class="mono">.num</code>，表格里右对齐。</li>
+        <li>金额写全币种符号和两位小数；涨跌一定带正负号，负号用半角连字符。</li>
+        <li>中文和数字之间留一个空格；日期写成 2026-12-04。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>用旧式数字（高低起伏的那种）排财务数据。</li>
+        <li>把一个金额从中间折行，或者省掉小数位只为了对齐。</li>
+        <li>用等宽字体排大段金额：它只管单号和流水号。</li>
+        <li>给数字加字距、做居中对齐，或者用斜体、描边。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-layout">
+    <div class="sec-head"><span class="sec-no num">03</span><h2>版式</h2><p>4px 起步、8 的倍数排版。线是硬的：1px 浅石线分行，2px 墨绿规则线开栏目和收合计。圆角只有 2px 和 4px，卡片不用阴影。</p></div>
+
+    <div class="g-64">
+      <div class="demo on-paper">
+        <p class="lab"><b>间距</b> <span class="v">--space-1 … --space-9</span></p>
+        <div class="spaces">
+<div class="space"><code>--space-1</code><span>4px</span><i style="width:4px"></i></div>
+<div class="space"><code>--space-2</code><span>8px</span><i style="width:8px"></i></div>
+<div class="space"><code>--space-3</code><span>12px</span><i style="width:12px"></i></div>
+<div class="space"><code>--space-4</code><span>16px</span><i style="width:16px"></i></div>
+<div class="space"><code>--space-5</code><span>24px</span><i style="width:24px"></i></div>
+<div class="space"><code>--space-6</code><span>32px</span><i style="width:32px"></i></div>
+<div class="space"><code>--space-7</code><span>48px</span><i style="width:48px"></i></div>
+<div class="space"><code>--space-8</code><span>64px</span><i style="width:64px"></i></div>
+<div class="space"><code>--space-9</code><span>96px</span><i style="width:96px"></i></div>
+        </div>
+        <p class="note small">表格里 12 / 16，卡片内 20 / 24，栏目之间 96。别用 13、17 这种不上网格的数。</p>
+      </div>
+      <div class="stack-mid">
+        <div class="demo on-paper">
+          <p class="lab"><b>线</b></p>
+          <div class="line-list">
+            <div><span>rule 1px</span><hr class="rule"></div>
+            <div><span>rule-mid 2px</span><hr class="rule-mid"></div>
+            <div><span>rule-double</span><hr class="rule-double"></div>
+            <div><span>rule-gold 2px</span><hr class="rule-gold"></div>
+          </div>
+        </div>
+        <div class="demo on-paper">
+          <p class="lab"><b>圆角</b></p>
+          <div class="radii">
+            <div><i style="border-radius:var(--radius-sm)"></i><span>--radius-sm<br>2px</span></div>
+            <div><i style="border-radius:var(--radius-md)"></i><span>--radius-md<br>4px</span></div>
+            <div><i style="border-radius:var(--radius-xl)"></i><span>--radius-xl<br>6px</span></div>
+            <div><i style="border-radius:var(--radius-full)"></i><span>--radius-full<br>胶囊</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub"><b>阴影与行高</b></p>
+    <div class="g-2">
+      <div class="demo on-paper">
+        <p class="lab"><b>阴影</b> 卡片不用，只给浮起来的东西</p>
+        <div class="shadows">
+          <div>卡片：无</div>
+          <div style="box-shadow:var(--shadow-sm)">--shadow-sm</div>
+          <div style="box-shadow:var(--shadow-md)">--shadow-md</div>
+          <div style="box-shadow:var(--shadow-lg)">--shadow-lg</div>
+        </div>
+      </div>
+      <div class="demo on-paper is-flush">
+        <div class="rows-demo">
+          <div style="height:var(--row-compact)"><span class="mono">--row-compact</span><span>紧凑 32px · 密表、工具条</span><span class="num">32</span></div>
+          <div style="height:var(--row)"><span class="mono">--row</span><span>标准 44px · 默认</span><span class="num">44</span></div>
+          <div style="height:var(--row-loose)"><span class="mono">--row-loose</span><span>宽松 56px · 触控、手机</span><span class="num">56</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub"><b>十二栏</b><span>版心 1200，左右各留 40</span></p>
+    <div class="demo on-paper">
+      <div class="colgrid">
+        <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+      </div>
+      <p class="note small">侧栏 4 栏，正文 8 栏；表格和图表占满 12 栏。一行的说明文字不超过 40em。</p>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>卡片靠底色差和 1px 浅石线分层，不叠阴影、不套框。</li>
+        <li>表头上面 2px 墨绿规则线，合计下面双线，这是账本的规矩。</li>
+        <li>信息密的页面用紧凑行高（32），给客户看的用标准行高（44）。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>大圆角、胶囊按钮、浮夸投影：那是消费类产品的事。</li>
+        <li>一屏里混用三种以上的卡片样式。</li>
+        <li>用底色块代替线条去分栏。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-overview">
+    <div class="sec-head"><span class="sec-no num">04</span><h2>资产总览</h2><p>一页看清三件事：总额和走势、配了几类资产、关键指标怎么样。左边总额用衬线大字，右边净值走势是纯 svg，下面一条配置占比条。</p></div>
+
+    <div class="demo on-paper">
+      <p class="lab"><b>总览卡</b> <span class="v">.card > .overview</span>　金额右对齐，涨跌带三角</p>
+      <div class="card card-gold">
+        <div class="card-head">
+          <div><h3 class="card-title">资产总览</h3><p class="card-sub caption">衡金·稳进六号组合 · 席位 SH-0887-2210 · 币种 CNY</p></div>
+          <div class="row">
+            <div class="segmented">
+              <label class="segment"><input type="radio" name="ov-range" id="ov-r1"><span>近 1 月</span></label>
+              <label class="segment"><input type="radio" name="ov-range" id="ov-r2"><span>近 1 年</span></label>
+              <label class="segment"><input type="radio" name="ov-range" id="ov-r3" checked><span>近 3 年</span></label>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button"><svg class="ic"><use href="#i-download"/></svg>导出</button>
+          </div>
+        </div>
+<div class="overview">
+              <div class="overview-main">
+                <div>
+                  <p class="eyebrow">资产总额 · 截至 2026-12-04</p>
+                  <p class="overview-total num"><small>¥</small>28,460,530.25</p>
+                  <div class="overview-delta"><span class="delta is-up">+0.51%</span><span class="caption">较上日 <b class="num" style="font-weight:var(--weight-medium)">+¥145,591.80</b></span></div>
+                </div>
+                <dl class="overview-kpis">
+                  <div><dt>单位净值</dt><dd class="num">1.1840</dd></div>
+                  <div><dt>年化收益率</dt><dd class="num">+8.62%</dd></div>
+                  <div><dt>最大回撤</dt><dd class="num">-6.14%</dd></div>
+                  <div><dt>组合风险</dt><dd>R3 中风险</dd></div>
+                </dl>
+              </div>
+              <div class="overview-chart">
+                <svg class="chart" viewBox="0 0 560 220" role="img" aria-label="近十二个月单位净值走势：从 1.000 升到 1.184，业绩比较基准升到 1.082">
+                <g class="chart-grid"><path d="M40 163.7H548M40 132.9H548M40 102.2H548M40 71.4H548M40 40.6H548"/></g>
+                <g class="chart-label" text-anchor="end"><text x="32" y="167.2">1.00</text><text x="32" y="136.4">1.05</text><text x="32" y="105.7">1.10</text><text x="32" y="74.9">1.15</text><text x="32" y="44.1">1.20</text></g>
+                <g class="chart-label" text-anchor="middle"><text x="40" y="198" text-anchor="start">1月</text><text x="86.2" y="198">2月</text><text x="132.4" y="198">3月</text><text x="178.5" y="198">4月</text><text x="224.7" y="198">5月</text><text x="270.9" y="198">6月</text><text x="317.1" y="198">7月</text><text x="363.3" y="198">8月</text><text x="409.5" y="198">9月</text><text x="455.6" y="198">10月</text><text x="501.8" y="198">11月</text><text x="548" y="198" text-anchor="end">12月</text></g>
+                <polyline class="chart-bench" points="40,163.7 86.2,158.8 132.4,154.5 178.5,150.8 224.7,145.2 270.9,141.5 317.1,136.6 363.3,131.7 409.5,128 455.6,123.1 501.8,118.2 548,113.2"/>
+                <path class="chart-area" d="M40,163.7 L40,163.7 L 86.2,148.9 L 132.4,152 L 178.5,135.4 L 224.7,120 L 270.9,124.9 L 317.1,107.1 L 363.3,91.1 L 409.5,99.7 L 455.6,78.2 L 501.8,64 L 548,50.5 L548,176 L40,176 Z" opacity="0.08"/>
+                <polyline class="chart-line" points="40,163.7 86.2,148.9 132.4,152 178.5,135.4 224.7,120 270.9,124.9 317.1,107.1 363.3,91.1 409.5,99.7 455.6,78.2 501.8,64 548,50.5"/>
+                <path class="chart-cross" d="M548 50.5V176"/>
+                <circle class="chart-dot" cx="548" cy="50.5" r="4"/>
+                <g>
+                  <rect class="chart-tip" x="432" y="6" width="112" height="40" rx="2"/>
+                  <text class="chart-tip-text" x="442" y="23">单位净值 1.1840</text>
+                  <text class="chart-tip-sub" x="442" y="37">12月 · 本月 +1.89%</text>
+                </g>
+                <g class="chart-label"><path class="chart-bench" d="M40 210h18"/><text x="64" y="214">业绩比较基准</text><path class="chart-line" d="M140 210h18"/><text x="164" y="214" class="chart-label-strong">单位净值</text></g>
+              </svg>
+              </div>
+              <div class="overview-foot">
+                <div class="stack-tight">
+                  <div class="row row-between"><span class="eyebrow">资产配置</span><span class="caption">单位：人民币元</span></div>
+                  <div class="alloc"><i class="c1" style="--w:45.77"></i><i class="c2" style="--w:42.17"></i><i class="c3" style="--w:4.61"></i><i class="c4" style="--w:3.74"></i><i class="c5" style="--w:3.71"></i></div>
+                  <ul class="legend"><li class="c1"><i class="sw"></i><b>权益</b><span class="num">45.77%</span></li><li class="c2"><i class="sw"></i><b>固定收益</b><span class="num">42.17%</span></li><li class="c3"><i class="sw"></i><b>另类资产</b><span class="num">4.61%</span></li><li class="c4"><i class="sw"></i><b>外汇</b><span class="num">3.74%</span></li><li class="c5"><i class="sw"></i><b>现金及等价物</b><span class="num">3.71%</span></li></ul>
+                </div>
+                <p class="caption r">数据截至 2026-12-04 收市<br>样张数据，仅供演示</p>
+              </div>
+            </div>
+      </div>
+    </div>
+
+    <p class="sub"><b>配置占比条</b><span>多段组合分布 + 图例，宽度写在 style="--w:46"</span></p>
+    <div class="g-3">
+      <div class="demo on-card">
+        <p class="lab"><b>占比条 + 行内图例</b> <span class="v">.alloc + .legend</span></p>
+        <div class="stack-tight">
+          <div class="alloc"><i class="c1" style="--w:45.77"></i><i class="c2" style="--w:42.17"></i><i class="c3" style="--w:4.61"></i><i class="c4" style="--w:3.74"></i><i class="c5" style="--w:3.71"></i></div>
+          <ul class="legend">
+            <li class="c1"><i class="sw"></i><b>权益</b><span class="num">45.77%</span></li>
+            <li class="c2"><i class="sw"></i><b>固定收益</b><span class="num">42.17%</span></li>
+            <li class="c3"><i class="sw"></i><b>另类资产</b><span class="num">4.61%</span></li>
+            <li class="c4"><i class="sw"></i><b>外汇</b><span class="num">3.74%</span></li>
+            <li class="c5"><i class="sw"></i><b>现金</b><span class="num">3.71%</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="demo on-card">
+        <p class="lab"><b>细条 + 带金额的图例</b> <span class="v">.alloc.is-thin + .legend.is-list</span></p>
+        <div class="stack-tight">
+          <div class="alloc is-thin"><i class="c1" style="--w:45.77"></i><i class="c2" style="--w:42.17"></i><i class="c3" style="--w:4.61"></i><i class="c4" style="--w:3.74"></i><i class="c5" style="--w:3.71"></i></div>
+<div class="stack-tight"><div class="alloc"><i class="c1" style="--w:45.77"></i><i class="c2" style="--w:42.17"></i><i class="c3" style="--w:4.61"></i><i class="c4" style="--w:3.74"></i><i class="c5" style="--w:3.71"></i></div><ul class="legend is-list"><li class="c1"><i class="sw"></i><b>权益</b><span class="num">45.77%</span><span class="num">13,025,000.00</span></li><li class="c2"><i class="sw"></i><b>固定收益</b><span class="num">42.17%</span><span class="num">12,001,900.00</span></li><li class="c3"><i class="sw"></i><b>另类资产</b><span class="num">4.61%</span><span class="num">1,311,000.00</span></li><li class="c4"><i class="sw"></i><b>外汇</b><span class="num">3.74%</span><span class="num">1,065,375.00</span></li><li class="c5"><i class="sw"></i><b>现金及等价物</b><span class="num">3.71%</span><span class="num">1,057,255.25</span></li></ul></div>
+        </div>
+      </div>
+      <div class="demo on-card">
+        <p class="lab"><b>按类别的小指标</b> <span class="v">.stat + .progress</span></p>
+        <div class="stack-tight">
+          <div class="stat"><p class="stat-label eyebrow">权益 · 45.77%</p><div class="progress"><i class="c1" style="--p:46"></i></div><p class="stat-sub"><span class="num">¥13,025,000.00</span><span class="delta is-up">+1.12%</span></p></div>
+          <div class="stat"><p class="stat-label eyebrow">固定收益 · 42.17%</p><div class="progress"><i class="c2" style="--p:42"></i></div><p class="stat-sub"><span class="num">¥12,001,900.00</span><span class="delta is-up">+0.42%</span></p></div>
+          <div class="stat"><p class="stat-label eyebrow">另类资产 · 4.61%</p><div class="progress"><i class="c3" style="--p:5"></i></div><p class="stat-sub"><span class="num">¥1,311,000.00</span><span class="delta is-up">+1.44%</span></p></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub"><b>走势、柱状、迷你线</b><span>全是内联 svg 和 css，不用脚本</span></p>
+    <div class="g-64">
+      <div class="card">
+        <div class="card-head"><div><h3 class="card-title">单位净值与业绩比较基准</h3><p class="card-sub caption">近 12 个月 · 虚线是基准</p></div><span class="tag tag-outline">成立来 +18.40%</span></div>
+        <div class="cellpad">
+<svg class="chart" viewBox="0 0 560 220" role="img" aria-label="单位净值与业绩比较基准，近十二个月">
+                  <g class="chart-grid"><path d="M40 163.7H548M40 132.9H548M40 102.2H548M40 71.4H548M40 40.6H548"/></g>
+                  <g class="chart-label" text-anchor="end"><text x="32" y="167.2">1.00</text><text x="32" y="136.4">1.05</text><text x="32" y="105.7">1.10</text><text x="32" y="74.9">1.15</text><text x="32" y="44.1">1.20</text></g>
+                  <g class="chart-label" text-anchor="middle"><text x="40" y="198" text-anchor="start">1月</text><text x="86.2" y="198">2月</text><text x="132.4" y="198">3月</text><text x="178.5" y="198">4月</text><text x="224.7" y="198">5月</text><text x="270.9" y="198">6月</text><text x="317.1" y="198">7月</text><text x="363.3" y="198">8月</text><text x="409.5" y="198">9月</text><text x="455.6" y="198">10月</text><text x="501.8" y="198">11月</text><text x="548" y="198" text-anchor="end">12月</text></g>
+                  <polyline class="chart-bench" points="40,163.7 86.2,158.8 132.4,154.5 178.5,150.8 224.7,145.2 270.9,141.5 317.1,136.6 363.3,131.7 409.5,128 455.6,123.1 501.8,118.2 548,113.2"/>
+                  <path class="chart-area" d="M40,163.7 L40,163.7 L 86.2,148.9 L 132.4,152 L 178.5,135.4 L 224.7,120 L 270.9,124.9 L 317.1,107.1 L 363.3,91.1 L 409.5,99.7 L 455.6,78.2 L 501.8,64 L 548,50.5 L548,176 L40,176 Z" opacity="0.08"/>
+                  <polyline class="chart-line" points="40,163.7 86.2,148.9 132.4,152 178.5,135.4 224.7,120 270.9,124.9 317.1,107.1 363.3,91.1 409.5,99.7 455.6,78.2 501.8,64 548,50.5"/>
+                </svg>
+        </div>
+      </div>
+      <div class="stack-mid">
+        <div class="card">
+          <div class="card-head"><div><h3 class="card-title">月度收益</h3><p class="card-sub caption">近 12 个月 · 单位 %</p></div></div>
+          <div class="cellpad">
+<div class="bars"><i class="" style="--h:22"></i><i class="" style="--h:43"></i><i class="is-down" style="--h:9"></i><i class="" style="--h:47"></i><i class="" style="--h:41"></i><i class="is-down" style="--h:14"></i><i class="" style="--h:49"></i><i class="" style="--h:43"></i><i class="is-down" style="--h:23"></i><i class="" style="--h:58"></i><i class="" style="--h:36"></i><i class="" style="--h:34"></i></div>
+                    <div class="bars-labels"><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span><span>12月</span></div>
+          </div>
+        </div>
+        <div class="demo on-card is-tight">
+          <p class="lab"><b>迷你走势</b> <span class="v">.spark</span>　放进指标块里</p>
+          <div class="grid-2">
+            <div class="stat">
+              <p class="stat-label eyebrow">累计收益</p>
+              <p class="stat-value num">+¥4,422,920.26</p>
+              <p class="stat-sub"><span class="delta is-up">+18.40%</span></p>
+<svg class="spark" viewBox="0 0 96 28" aria-hidden="true"><polyline points="0,16 8.7,13 17.5,15 26.2,11 34.9,13 43.6,9 52.4,11 61.1,8 69.8,10 78.5,7 87.3,9 96,5"/></svg>
+            </div>
+            <div class="stat">
+              <p class="stat-label eyebrow">回撤区间</p>
+              <p class="stat-value num">-6.14%</p>
+              <p class="stat-sub"><span class="delta is-down">-1.02%</span><span class="caption">近 30 日</span></p>
+<svg class="spark is-down" viewBox="0 0 96 28" aria-hidden="true"><polyline points="0,8 8.7,10 17.5,7 26.2,11 34.9,10 43.6,13 52.4,12 61.1,15 69.8,14 78.5,16 87.3,15 96,18"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>总额用衬线 36px，币种符号小一号、灰色；旁边紧跟涨跌胶囊。</li>
+        <li>配置条一段一个类别，图例写名称、占比、金额，顺序和条一致。</li>
+        <li>走势图给网格线和刻度，对比线用虚线，关键点给一个提示框。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>饼图、环形图、3D 图表：读不出精确占比，也不克制。</li>
+        <li>走势图不放刻度，或者只放一根光秃秃的线。</li>
+        <li>总览卡里塞十几项指标：四项以内，多了去明细页。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-holdings">
+    <div class="sec-head"><span class="sec-no num">05</span><h2>持仓明细表</h2><p>机构级的账表：双线表头（上 2px 墨绿、下 1px），列名分两行，数字一律右对齐，合计行下面一道双线。行高有紧凑和标准两档。</p></div>
+
+    <div class="demo on-paper is-flush">
+      <div class="card">
+        <div class="card-head">
+          <div><h3 class="card-title">持仓明细</h3><p class="card-sub caption">截至 2026-12-04 · 7 笔持仓 · 单位：人民币元</p></div>
+          <div class="row">
+            <button class="btn btn-ghost btn-sm" type="button"><svg class="ic"><use href="#i-filter"/></svg>筛选</button>
+            <button class="btn btn-secondary btn-sm" type="button"><svg class="ic"><use href="#i-download"/></svg>导出明细</button>
+            <button class="btn btn-sm" type="button"><svg class="ic"><use href="#i-swap"/></svg>组合调仓</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" aria-label="持仓明细：代码名称、类别、风险、数量、市值、本期收益额、收益率、占比">
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">代码 / 名称</th>
+                <th rowspan="2" scope="col">类别</th>
+                <th rowspan="2" scope="col">风险</th>
+                <th colspan="2" scope="colgroup" class="tbl-group num">持仓</th>
+                <th colspan="2" scope="colgroup" class="tbl-group num">本期收益</th>
+                <th rowspan="2" scope="col" class="num" aria-sort="descending">占比</th>
+              </tr>
+              <tr>
+                <th scope="col" class="num">数量</th>
+                <th scope="col" class="num">市值（元）</th>
+                <th scope="col" class="num">收益额</th>
+                <th scope="col" class="num">收益率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="name"><b>衡金·红利精选</b><span class="mono">HJ-EQ-12</span></span></td>
+                <td>权益</td>
+                <td><span class="risk-tag is-high"><b>R4</b>中高风险</span></td>
+                <td class="num">3,200,000.00</td>
+                <td class="num">6,867,200.00</td>
+                <td class="num is-up">+131,580.40</td>
+                <td class="num"><span class="delta is-up">+1.95%</span></td>
+                <td class="num">24.13%</td>
+              </tr>
+              <tr>
+                <td><span class="name"><b>衡金·稳盈纯债</b><span><span class="mono">HJ-SO-01</span> <span class="tag tag-gold tag-sm">金级</span></span></span></td>
+                <td>固定收益</td>
+                <td><span class="risk-tag is-low"><b>R2</b>中低风险</span></td>
+                <td class="num">6,200,000.00</td>
+                <td class="num">6,584,400.00</td>
+                <td class="num is-up">+12,460.25</td>
+                <td class="num"><span class="delta is-up">+0.19%</span></td>
+                <td class="num">23.14%</td>
+              </tr>
+              <tr class="is-marked">
+                <td><span class="name"><b>衡金·蓝筹价值</b><span><span class="mono">HJ-EQ-15</span> <span class="tag tag-warning tag-sm">待复核</span></span></span></td>
+                <td>权益</td>
+                <td><span class="risk-tag is-high"><b>R4</b>中高风险</span></td>
+                <td class="num">1,800,000.00</td>
+                <td class="num">6,157,800.00</td>
+                <td class="num is-down">-52,340.00</td>
+                <td class="num"><span class="delta is-down">-0.84%</span></td>
+                <td class="num">21.64%</td>
+              </tr>
+              <tr>
+                <td><span class="name"><b>衡金·国企债增强</b><span class="mono">HJ-GL-07</span></span></td>
+                <td>固定收益</td>
+                <td><span class="risk-tag is-low"><b>R2</b>中低风险</span></td>
+                <td class="num">5,000,000.00</td>
+                <td class="num">5,417,500.00</td>
+                <td class="num is-up">+38,210.60</td>
+                <td class="num"><span class="delta is-up">+0.71%</span></td>
+                <td class="num">19.04%</td>
+              </tr>
+              <tr class="is-selected">
+                <td><span class="name"><b>衡金·黄金ETF联接</b><span class="mono">HJ-AL-03</span></span></td>
+                <td>另类资产</td>
+                <td><span class="risk-tag is-high"><b>R4</b>中高风险</span></td>
+                <td class="num">460,000.00</td>
+                <td class="num">1,311,000.00</td>
+                <td class="num is-up">+18,650.00</td>
+                <td class="num"><span class="delta is-up">+1.44%</span></td>
+                <td class="num">4.61%</td>
+              </tr>
+              <tr>
+                <td><span class="name"><b>美元现汇头寸</b><span class="mono">FX-USDCNH</span></span></td>
+                <td>外汇</td>
+                <td><span class="risk-tag is-mid"><b>R3</b>中风险</span></td>
+                <td class="num">150,000.00</td>
+                <td class="num">1,065,375.00</td>
+                <td class="num is-down">-3,180.00</td>
+                <td class="num"><span class="delta is-down">-0.30%</span></td>
+                <td class="num">3.74%</td>
+              </tr>
+              <tr>
+                <td><span class="name"><b>衡金·现金添益</b><span class="mono">HJ-CASH</span></span></td>
+                <td>现金及等价物</td>
+                <td><span class="risk-tag is-low"><b>R1</b>低风险</span></td>
+                <td class="num">1,057,255.25</td>
+                <td class="num">1,057,255.25</td>
+                <td class="num is-up">+210.55</td>
+                <td class="num"><span class="delta is-up">+0.02%</span></td>
+                <td class="num">3.71%</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row" colspan="4">合计 · 7 笔持仓</th><td class="num">28,460,530.25</td><td class="num">+145,591.80</td><td class="num"><span class="delta is-up">+0.51%</span></td><td class="num">100.00%</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="tbl-note"><p class="fine">占比按各持仓市值除以资产总额计算；各项相加与 100% 的差来自四舍五入。数量单位是份；外汇头寸的数量是美元现汇。金级行是金级客户专享持仓，淡金底的行是待复核的大额异动。</p></div>
+      </div>
+    </div>
+
+    <p class="sub"><b>行的状态</b><span>选中、留意、停住、已平仓</span></p>
+    <div class="demo on-paper is-flush">
+      <table class="tbl">
+        <thead><tr><th scope="col">状态</th><th scope="col">代码 / 名称</th><th scope="col" class="num">市值（元）</th><th scope="col" class="num">日涨跌</th></tr></thead>
+        <tbody>
+          <tr><td class="muted">常规</td><td><span class="name"><b>衡金·红利精选</b><span class="mono">HJ-EQ-12</span></span></td><td class="num">6,867,200.00</td><td class="num"><span class="delta is-up">+1.95%</span></td></tr>
+          <tr class="is-hover"><td class="muted">停住 <span class="v">tr:hover</span></td><td><span class="name"><b>衡金·国企债增强</b><span class="mono">HJ-GL-07</span></span></td><td class="num">5,417,500.00</td><td class="num"><span class="delta is-up">+0.71%</span></td></tr>
+          <tr class="is-selected"><td class="muted">选中 <span class="v">.is-selected</span></td><td><span class="name"><b>衡金·黄金ETF联接</b><span class="mono">HJ-AL-03</span></span></td><td class="num">1,311,000.00</td><td class="num"><span class="delta is-up">+1.44%</span></td></tr>
+          <tr class="is-marked"><td class="muted">留意 <span class="v">.is-marked</span></td><td><span class="name"><b>衡金·蓝筹价值</b><span><span class="mono">HJ-EQ-15</span> <span class="tag tag-warning tag-sm">待复核</span></span></span></td><td class="num">6,157,800.00</td><td class="num"><span class="delta is-down">-0.84%</span></td></tr>
+          <tr class="is-muted"><td class="muted">已平仓 <span class="v">.is-muted</span></td><td><span class="name"><b>衡金·短债添益</b><span class="mono">HJ-SD-02 · 已赎回</span></span></td><td class="num">0.00</td><td class="num"><span class="delta is-flat">0.00%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sub"><b>紧凑行高与竖线</b><span>密表用 32px 行高、13px 字；列组之间加一道竖线</span></p>
+    <div class="g-2">
+      <div class="demo on-paper is-flush">
+        <table class="tbl tbl-compact">
+          <caption>交易记录 <span class="num">近 5 笔</span></caption>
+          <thead><tr><th scope="col">日期</th><th scope="col">摘要</th><th scope="col">类别</th><th scope="col" class="num">金额（元）</th><th scope="col">状态</th></tr></thead>
+          <tbody>
+            <tr><td class="num">2026-12-04</td><td>申购 衡金·红利精选</td><td>申购</td><td class="num is-down">-6,200,000.00</td><td><span class="tag tag-success tag-sm">已确认</span></td></tr>
+            <tr><td class="num">2026-12-03</td><td>存款利息入账</td><td>收益</td><td class="num is-up">+3,210.55</td><td><span class="tag tag-success tag-sm">已入账</span></td></tr>
+            <tr><td class="num">2026-12-02</td><td>托管费（四季度）</td><td>费用</td><td class="num is-down">-8,460.00</td><td><span class="tag tag-success tag-sm">已确认</span></td></tr>
+            <tr><td class="num">2026-12-01</td><td>资金划入 · 托管结算户</td><td>划拨</td><td class="num is-up">+6,200,000.00</td><td><span class="tag tag-info tag-sm">已复核</span></td></tr>
+            <tr><td class="num">2026-11-28</td><td>赎回 衡金·短债添益</td><td>赎回</td><td class="num is-up">+500,000.00</td><td><span class="tag tag-success tag-sm">已确认</span></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="3">合计</th><td class="num">+494,750.55</td><td></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="demo on-paper is-flush">
+        <table class="tbl tbl-compact tbl-lines">
+          <caption>收益归因 <span class="num">按类别</span></caption>
+          <thead><tr><th scope="col">类别 / 持仓</th><th scope="col" class="num">市值（元）</th><th scope="col" class="num">收益额</th><th scope="col" class="num">贡献</th></tr></thead>
+          <tbody>
+            <tr><td>衡金·红利精选</td><td class="num">6,867,200.00</td><td class="num is-up">+131,580.40</td><td class="num is-up">+0.46%</td></tr>
+            <tr><td>衡金·蓝筹价值</td><td class="num">6,157,800.00</td><td class="num is-down">-52,340.00</td><td class="num is-down">-0.18%</td></tr>
+            <tr class="is-subtotal"><td>权益小计</td><td class="num">13,025,000.00</td><td class="num">+79,240.40</td><td class="num">+0.28%</td></tr>
+            <tr><td>衡金·稳盈纯债</td><td class="num">6,584,400.00</td><td class="num is-up">+12,460.25</td><td class="num is-up">+0.04%</td></tr>
+            <tr><td>衡金·国企债增强</td><td class="num">5,417,500.00</td><td class="num is-up">+38,210.60</td><td class="num is-up">+0.13%</td></tr>
+            <tr class="is-subtotal"><td>固定收益小计</td><td class="num">12,001,900.00</td><td class="num">+50,670.85</td><td class="num">+0.18%</td></tr>
+            <tr><td>另类、外汇、现金</td><td class="num">3,433,630.25</td><td class="num">+15,680.55</td><td class="num is-up">+0.06%</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">合计</th><td class="num">28,460,530.25</td><td class="num">+145,591.80</td><td class="num">+0.51%</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>表头上面 2px 墨绿规则线、下面 1px；合计行上面 1px、下面双线。</li>
+        <li>金额、数量、占比的列头和单元格都右对齐，用 <code class="mono">.num</code>。</li>
+        <li>列多时分两行表头、按组加竖线；先排名称，再排数字。</li>
+        <li>表下用一行小字写口径：单位、日期、四舍五入的说明。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>斑马纹、圆角表格、单元格阴影：账本靠线，不靠底色。</li>
+        <li>把涨跌只染成红绿，不带三角和正负号。</li>
+        <li>一格里塞三个以上的数字；塞不下就拆列或者拆表。</li>
+        <li>合计行不加粗、不加线，和普通行分不出来。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-voucher">
+    <div class="sec-head"><span class="sec-no num">06</span><h2>凭证与对账</h2><p>单据要有单据的样子：单号、记账日期、币种、摘要一样不少；借贷相抵，合计双线，落款盖印签章。对账摘要把期初、入账、出账、期末排成一行。</p></div>
+
+    <div class="demo on-paper">
+      <p class="lab"><b>资金划拨凭证</b> <span class="v">.voucher</span>　下面是带骑缝线的存根和印签章</p>
+      <div class="voucher">
+        <div class="voucher-head">
+          <div><p class="eyebrow">衡金资管 · 托管业务</p><h3 class="voucher-title">资金划拨凭证</h3></div>
+          <p class="voucher-no">HX-VCH-2026-1204-0186<span>凭证单号</span></p>
+        </div>
+        <dl class="voucher-meta">
+          <div><dt>记账日期</dt><dd class="num">2026-12-01</dd></div>
+          <div><dt>币种</dt><dd>CNY 人民币</dd></div>
+          <div><dt>划出账户</dt><dd>托管结算户 ····2210</dd></div>
+          <div><dt>划入账户</dt><dd>基金申购专户 ····6304</dd></div>
+        </dl>
+        <div class="voucher-body">
+          <table class="tbl">
+            <caption class="sr-only">凭证分录：摘要、借方、贷方</caption>
+            <thead><tr><th scope="col">摘要</th><th scope="col" class="num">借方（元）</th><th scope="col" class="num">贷方（元）</th></tr></thead>
+            <tbody>
+              <tr><td>托管结算户 · 划出</td><td class="num">6,200,000.00</td><td class="num">-</td></tr>
+              <tr><td>衡金·红利精选 · 申购款</td><td class="num">-</td><td class="num">6,184,000.00</td></tr>
+              <tr><td>申购手续费</td><td class="num">-</td><td class="num">16,000.00</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">合计</th><td class="num">6,200,000.00</td><td class="num">6,200,000.00</td></tr></tfoot>
+          </table>
+        </div>
+        <div class="voucher-perf"></div>
+        <div class="voucher-foot">
+          <div class="sign-row">
+            <div class="sign"><span class="sign-plain">顾清和</span><span class="caption">经办 · 2026-12-01</span></div>
+            <div class="sign"><span class="sign-plain">沈砚秋</span><span class="caption">复核 · 2026-12-01</span></div>
+            <div class="sign"><span class="sign-plain">陆守衡</span><span class="caption">授权 · 2026-12-02</span></div>
+          </div>
+          <svg class="stamp" role="img" aria-label="衡金资管托管业务复核专用章"><use href="#stamp"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub"><b>对账摘要</b><span>期初、入账、出账、期末排成一行，期末那一格加一道金线</span></p>
+    <dl class="statement">
+      <div><dt>期初余额</dt><dd class="num">¥22,040,343.35</dd></div>
+      <div><dt>本期入账</dt><dd class="num">+¥6,640,186.90</dd></div>
+      <div><dt>本期出账</dt><dd class="num">-¥220,000.00</dd></div>
+      <div class="is-final"><dt>期末余额</dt><dd class="num">¥28,460,530.25</dd></div>
+    </dl>
+    <p class="fine" style="margin-top:var(--space-3)">期初 + 入账 − 出账 = 期末，四个数必须对得上。窄的地方给 .statement 加 .is-2，排成两行。</p>
+
+    <p class="sub"><b>对账流水</b><span>一行一笔：日期、摘要、金额、余额</span></p>
+    <ul class="rows">
+      <li class="rows-head"><span>记账日期</span><span>摘要</span><span class="r">金额（元）</span><span class="r">余额（元）</span></li>
+      <li><time datetime="2026-12-04">2026-12-04</time><span class="what"><b>申购手续费</b><span>交易费 · HJ-EQ-12</span></span><span class="amt"><span class="delta delta-plain is-down">-16,000.00</span></span><span class="bal num">7,710.55</span></li>
+      <li><time datetime="2026-12-04">2026-12-04</time><span class="what"><b>基金申购款 · 衡金·红利精选</b><span>申购 · 2,881,640.00 份</span></span><span class="amt"><span class="delta delta-plain is-down">-6,184,000.00</span></span><span class="bal num">23,710.55</span></li>
+      <li><time datetime="2026-12-03">2026-12-03</time><span class="what"><b>存款利息入账</b><span>自动入账</span></span><span class="amt"><span class="delta delta-plain is-up">+3,210.55</span></span><span class="bal num">6,207,710.55</span></li>
+      <li><time datetime="2026-12-02">2026-12-02</time><span class="what"><b>托管费（四季度）</b><span>费用</span></span><span class="amt"><span class="delta delta-plain is-down">-8,460.00</span></span><span class="bal num">6,204,500.00</span></li>
+      <li><time datetime="2026-12-01">2026-12-01</time><span class="what"><b>资金划入 · 托管结算户</b><span>划拨 · 席位 SH-0887-2210</span></span><span class="amt"><span class="delta delta-plain is-up">+6,200,000.00</span></span><span class="bal num">6,212,960.00</span></li>
+    </ul>
+
+    <p class="sub"><b>印记、印签章与落款</b></p>
+    <div class="g-2">
+      <div class="demo on-paper">
+        <p class="lab"><b>印记与印签章</b> <span class="v">.seal / .stamp</span></p>
+        <div class="row" style="gap:16px 20px">
+          <span class="seal">衡</span><span class="seal seal-sm">衡</span><span class="seal seal-lg">衡</span>
+          <svg class="stamp" role="img" aria-label="衡金资管托管业务复核专用章"><use href="#stamp"/></svg>
+          <svg class="stamp stamp-sm" role="img" aria-label="衡金资管托管业务复核专用章"><use href="#stamp"/></svg>
+        </div>
+        <p class="note small">方形印记放品牌、单据名和落款；圆形印签章只盖在复核、授权过的凭证上，一页最多两枚。</p>
+      </div>
+      <div class="demo on-paper">
+        <p class="lab"><b>落款的两种写法</b> <span class="v">.sign-line / .sign-plain</span></p>
+        <div class="sign-row">
+          <div class="sign"><span class="sign-line">顾清和</span><span class="caption">经办 · 待划线版</span></div>
+          <div class="sign"><span class="sign-plain">沈砚秋</span><span class="caption">复核 · 印刷版</span></div>
+        </div>
+        <p class="note small">纸上签字用划线版，下面留一道线；系统里打印出来的用印刷版，衬线加字距。</p>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>单号用等宽字体；记账日期写成 2026-12-01；币种写在金额前面。</li>
+        <li>借贷两栏分列，合计对得上才落印签。</li>
+        <li>骑缝线把存根和正联分开，存根上写席位编号。</li>
+        <li>期末余额那一格加一道金线，让人一眼找到。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>用手写体排金额：复制出来是乱的，也对不齐。</li>
+        <li>没有单号、没有日期的「凭证」。</li>
+        <li>把印签章盖在文字上，或者每个组件都盖一枚。</li>
+        <li>账户写全号：样张和界面里一律打码，只留后四位。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-risk">
+    <div class="sec-head"><span class="sec-no num">07</span><h2>风险与合规</h2><p>风险等级 R1 到 R5 做成刻度条和胶囊；合规、风控的提示用横幅，一句话说清是什么、要做什么。</p></div>
+
+    <p class="sub"><b>风险等级刻度</b><span>R1 低风险 到 R5 高风险，五档，别再发明第六档</span></p>
+    <div class="demo on-card">
+      <p class="lab"><b>五格刻度</b> <span class="v">.risk-scale</span>　当前等级实心，其余各带一道等级色短线</p>
+      <ul class="risk-scale">
+        <li class="risk-level is-low"><b>R1</b><span>低风险</span></li>
+        <li class="risk-level is-low"><b>R2</b><span>中低风险</span></li>
+        <li class="risk-level is-mid is-active"><b>R3</b><span>中风险 · 当前</span></li>
+        <li class="risk-level is-high"><b>R4</b><span>中高风险</span></li>
+        <li class="risk-level is-high"><b>R5</b><span>高风险</span></li>
+      </ul>
+      <div class="g-3" style="margin-top:var(--space-5)">
+        <div class="risk-gauge is-low" style="--lv:2"><span class="risk-pointer">R2</span><div class="risk-track"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><ol class="risk-labels"><li><b>R1</b>低</li><li><b>R2</b>中低</li><li><b>R3</b>中</li><li><b>R4</b>中高</li><li><b>R5</b>高</li></ol></div>
+        <div class="risk-gauge is-mid" style="--lv:3"><span class="risk-pointer">R3</span><div class="risk-track"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><ol class="risk-labels"><li><b>R1</b>低</li><li><b>R2</b>中低</li><li><b>R3</b>中</li><li><b>R4</b>中高</li><li><b>R5</b>高</li></ol></div>
+        <div class="risk-gauge is-high" style="--lv:5"><span class="risk-pointer">R5</span><div class="risk-track"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><ol class="risk-labels"><li><b>R1</b>低</li><li><b>R2</b>中低</li><li><b>R3</b>中</li><li><b>R4</b>中高</li><li><b>R5</b>高</li></ol></div>
+      </div>
+      <div class="row" style="margin-top:var(--space-5)">
+        <span class="risk-tag is-low"><b>R1</b>低风险</span><span class="risk-tag is-low"><b>R2</b>中低风险</span><span class="risk-tag is-mid"><b>R3</b>中风险</span><span class="risk-tag is-high"><b>R4</b>中高风险</span><span class="risk-tag is-high"><b>R5</b>高风险</span>
+      </div>
+    </div>
+
+    <p class="sub"><b>合规与风控横幅</b><span>左边一道粗线定性质，图标和标题一起出现</span></p>
+    <div class="stack-mid">
+      <div class="notice notice-gold"><svg class="ic"><use href="#i-shield"/></svg><div class="notice-main"><p class="notice-title">合规提示</p><p class="notice-text">衡金·稳进六号组合的风险等级是 R3（中风险）。请确认它与您的风险承受能力相匹配后再办理。</p></div><a class="btn-link btn" href="#sec-forms">查看测评</a></div>
+      <div class="notice"><svg class="ic"><use href="#i-info"/></svg><div class="notice-main"><p class="notice-title">系统消息</p><p class="notice-text">2027 年一季度预估托管费 ¥8,460.00 将于 2027-01-05 计提，四季度费用已于 12-02 结清。</p></div><a class="btn-link btn" href="#sec-voucher">看凭证</a></div>
+      <div class="notice notice-warning"><svg class="ic"><use href="#i-warn"/></svg><div class="notice-main"><p class="notice-title">临近上限</p><p class="notice-text">衡金·红利精选的占比到了 24.13%，离 25% 的单一持仓集中度上限只差 0.87 个百分点。</p></div><a class="btn-link btn" href="#sec-flow">去调仓</a></div>
+      <div class="notice notice-danger"><svg class="ic"><use href="#i-err"/></svg><div class="notice-main"><p class="notice-title">已驳回</p><p class="notice-text">这笔 ¥9,000,000.00 的划拨超过了单日授权额度 ¥8,000,000.00。请拆成两笔，或者请有权授权的人重新提交。</p></div><a class="btn-link btn" href="#sec-flow">重新提交</a></div>
+      <div class="notice notice-success"><svg class="ic"><use href="#i-ok"/></svg><div class="notice-main"><p class="notice-title">复核通过</p><p class="notice-text">凭证 HX-VCH-2026-1204-0186 已复核并归档，审计追踪号 AU-2612-0217。</p></div></div>
+    </div>
+
+    <div class="g-2" style="margin-top:var(--space-5)">
+      <div class="card"><div class="cellpad"><p class="eyebrow">免责声明</p><p class="fine" style="margin-top:var(--space-2)">本页出现的机构、产品、人名、数字都是虚构的，只用来展示设计样式，不构成任何投资建议。过往业绩不代表未来表现。样张里的净值、收益率、占比全是演示数据。</p></div></div>
+      <div class="card"><div class="cellpad"><p class="eyebrow">口径说明</p><p class="fine" style="margin-top:var(--space-2)">市值按 2026-12-04 收市价计算；收益率是本期收益额除以期初成本；年化收益率按成立至今的日历天数折算。所有金额四舍五入到分，占比保留两位小数。</p></div></div>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>风险等级永远写成「R + 数字 + 名称」三段，刻度条上标出当前位置。</li>
+        <li>合规提示用金线，一般消息用墨绿线，警示用琥珀底，驳回用绛红底。</li>
+        <li>每个横幅都有图标、一句标题、一句说明；能操作的给一个动作。</li>
+        <li>免责声明可以小（11px），但颜色必须是 <code class="mono">--color-muted</code>，不许更浅。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>用金色表示「警告」：金是身份和规则线，不是危险。</li>
+        <li>一屏堆五六个横幅，或者横幅里塞长段落。</li>
+        <li>风险等级只写一个数字，不写名称。</li>
+        <li>把合规提示做成可以一键关掉的弹窗。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-flow">
+    <div class="sec-head"><span class="sec-no num">08</span><h2>审批与复核流程</h2><p>一笔业务从提交到归档，每一步谁做的、什么时候、什么意见，都排在时间轴上。横向的审批链用来一眼看进度。</p></div>
+
+    <div class="g-2">
+      <div class="card">
+        <div class="card-head"><div><h3 class="card-title">资金划拨 · 审批进度</h3><p class="card-sub caption">凭证 HX-VCH-2026-1204-0192 · <span class="num">¥3,500,000.00</span></p></div><span class="tag tag-warning">待授权</span></div>
+        <div class="cellpad">
+          <ol class="flow">
+            <li class="flow-step is-done">
+              <span class="flow-dot"><svg class="ic"><use href="#i-check"/></svg></span>
+              <div>
+                <div class="flow-head"><p class="flow-title">提交申请</p><p class="flow-meta"><b>顾清和</b> · 经办 · <time datetime="2026-12-03T09:42">2026-12-03 09:42</time></p></div>
+                <div class="flow-body">申购衡金·稳盈纯债，附合同 1 份。<p class="fine">审计追踪号 AU-2612-0221</p></div>
+              </div>
+            </li>
+            <li class="flow-step is-done">
+              <span class="flow-dot"><svg class="ic"><use href="#i-check"/></svg></span>
+              <div>
+                <div class="flow-head"><p class="flow-title">部门复核</p><p class="flow-meta"><b>沈砚秋</b> · 复核 · <time datetime="2026-12-03T14:10">2026-12-03 14:10</time></p></div>
+                <div class="flow-body">用途与合同一致，凭证齐全，同意提交合规校验。</div>
+              </div>
+            </li>
+            <li class="flow-step is-done">
+              <span class="flow-dot"><svg class="ic"><use href="#i-check"/></svg></span>
+              <div>
+                <div class="flow-head"><p class="flow-title">合规校验</p><p class="flow-meta"><b>合规台</b> · 自动 · <time datetime="2026-12-04T08:15">2026-12-04 08:15</time></p></div>
+                <div class="flow-body">规则 R-17、R-22 全部通过。没有触发大额异动。</div>
+              </div>
+            </li>
+            <li class="flow-step is-current">
+              <span class="flow-dot">4</span>
+              <div>
+                <div class="flow-head"><p class="flow-title">授权放行</p><p class="flow-meta"><b>陆守衡</b> · 授权人 · 待处理</p></div>
+                <div class="flow-body">金额 <span class="num">¥3,500,000.00</span>，在单日授权额度以内。<div class="flow-actions"><button class="btn btn-sm" type="button"><svg class="ic"><use href="#i-check"/></svg>同意并放行</button><button class="btn btn-danger btn-secondary btn-sm" type="button">退回</button></div></div>
+              </div>
+            </li>
+            <li class="flow-step is-pending">
+              <span class="flow-dot">5</span>
+              <div><div class="flow-head"><p class="flow-title">归档</p><p class="flow-meta">系统自动 · 等上一步完成</p></div></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="stack-mid">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">审批链一览</h3><span class="caption">3 / 5 步</span></div>
+          <div class="cellpad">
+            <ol class="flow-h">
+              <li class="is-done"><span class="flow-dot"><svg class="ic"><use href="#i-check"/></svg></span><p class="flow-title">提交</p><p class="flow-meta">顾清和 · 12-03</p></li>
+              <li class="is-done"><span class="flow-dot"><svg class="ic"><use href="#i-check"/></svg></span><p class="flow-title">复核</p><p class="flow-meta">沈砚秋 · 12-03</p></li>
+              <li class="is-done"><span class="flow-dot"><svg class="ic"><use href="#i-check"/></svg></span><p class="flow-title">合规</p><p class="flow-meta">自动 · 12-04</p></li>
+              <li class="is-current"><span class="flow-dot">4</span><p class="flow-title">授权</p><p class="flow-meta">陆守衡 · 待处理</p></li>
+              <li class="is-pending"><span class="flow-dot">5</span><p class="flow-title">归档</p><p class="flow-meta">未开始</p></li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">被退回的样子</h3><span class="tag tag-danger">已退回</span></div>
+          <div class="cellpad">
+            <ol class="flow-h">
+              <li class="is-done"><span class="flow-dot"><svg class="ic"><use href="#i-check"/></svg></span><p class="flow-title">提交</p><p class="flow-meta">周见微 · 11-28</p></li>
+              <li class="is-rejected"><span class="flow-dot"><svg class="ic"><use href="#i-x"/></svg></span><p class="flow-title">复核</p><p class="flow-meta">沈砚秋 · 已退回</p></li>
+              <li class="is-pending"><span class="flow-dot">3</span><p class="flow-title">合规</p><p class="flow-meta">未开始</p></li>
+              <li class="is-pending"><span class="flow-dot">4</span><p class="flow-title">授权</p><p class="flow-meta">未开始</p></li>
+              <li class="is-pending"><span class="flow-dot">5</span><p class="flow-title">归档</p><p class="flow-meta">未开始</p></li>
+            </ol>
+            <div class="notice notice-danger" style="margin-top:var(--space-5)"><svg class="ic"><use href="#i-err"/></svg><div class="notice-main"><p class="notice-title">复核退回</p><p class="notice-text">合同编号和凭证对不上。改好后从「提交」重新走一遍。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub"><b>审计流水</b><span>谁、什么时候、动了什么</span></p>
+    <div class="card"><div class="cellpad">
+      <ul class="audit">
+        <li><time datetime="2026-12-02T08:15:36">2026-12-02 08:15:36</time><b>合规台</b><span>合规规则 R-17、R-22 校验通过</span><code>AU-2612-0217</code></li>
+        <li><time datetime="2026-12-01T14:10:02">2026-12-01 14:10:02</time><b>沈砚秋</b><span>复核通过，意见：用途与合同一致</span><code>AU-2612-0193</code></li>
+        <li><time datetime="2026-12-01T09:42:48">2026-12-01 09:42:48</time><b>顾清和</b><span>提交划拨申请，附合同 1 份</span><code>AU-2612-0186</code></li>
+        <li><time datetime="2026-12-01T09:40:10">2026-12-01 09:40:10</time><b>顾清和</b><span>新建凭证草稿</span><code>AU-2612-0185</code></li>
+      </ul>
+    </div></div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>做完的步骤实心带勾，当前一步空心加一圈浅底，没开始的用虚线感的中性色。</li>
+        <li>每一步都写清角色、名字、时间；有意见就挂在下面的小面板里。</li>
+        <li>当前一步直接给动作按钮，「退回」用绛红描边，放在右边。</li>
+        <li>所有动作都进审计流水，追踪号用等宽字体。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>把五个步骤都做成一样的实心圆点，看不出进度。</li>
+        <li>时间轴上只写「已处理」「待处理」，不写是谁。</li>
+        <li>用金色标当前步骤：金留给徽章和规则线。</li>
+        <li>退回之后不留记录，或者把之前的时间线抹掉。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-forms">
+    <div class="sec-head"><span class="sec-no num">09</span><h2>表单控件</h2><p>输入框一道控件边，聚焦时墨绿边加一圈浅底光晕。标签在上、说明在下；系统算出来的值只读；金额带币种和单位。</p></div>
+
+    <div class="g-2">
+      <div class="demo on-card">
+        <p class="lab"><b>划拨申请</b> <span class="v">.form-grid / .field / .input-group</span></p>
+        <form class="form-grid">
+          <div class="field is-full">
+            <label class="label" for="f-name">业务摘要</label>
+            <input class="input" id="f-name" type="text" value="申购衡金·红利精选">
+            <p class="hint">写清用途和对应的产品，复核的人一眼能看懂。</p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-acct">划出账户</label>
+            <div class="select-wrap"><select class="select" id="f-acct"><option>托管结算户 ····2210</option><option>基金申购专户 ····6304</option></select></div>
+          </div>
+          <div class="field">
+            <label class="label" for="f-date">记账日期</label>
+            <input class="input num" id="f-date" type="date" value="2026-12-01">
+          </div>
+          <div class="field is-full">
+            <label class="label" for="f-amt">划拨金额 <span class="opt">必填</span></label>
+            <div class="input-group">
+              <select class="select" aria-label="币种"><option>CNY</option><option>USD</option><option>HKD</option></select>
+              <input class="input input-num num" id="f-amt" type="text" inputmode="decimal" value="6,200,000.00">
+              <button class="btn btn-secondary" type="button">按可用</button>
+            </div>
+            <p class="hint">可用余额 <b class="num">¥6,212,960.00</b>，单笔上限 <b class="num">¥8,000,000.00</b>。</p>
+          </div>
+          <div class="field is-full">
+            <label class="label" for="f-note">备注 <span class="opt">选填</span></label>
+            <textarea class="textarea" id="f-note" rows="3">本季度第三次申购，按既定的定投计划执行。</textarea>
+          </div>
+          <div class="field is-full opts is-col">
+            <label class="check"><input type="checkbox" checked><span>我已核对划出账户和金额，确认无误</span></label>
+            <label class="check"><input type="checkbox"><span>同时通知客户顾问</span></label>
+          </div>
+          <div class="row is-full">
+            <button class="btn" type="button">提交申请</button><button class="btn btn-secondary" type="button">存草稿</button><button class="btn btn-link" type="button">取消</button>
+          </div>
+        </form>
+      </div>
+      <div class="stack-mid">
+        <div class="demo on-card">
+          <p class="lab"><b>输入框的六种状态</b></p>
+          <div class="form-grid">
+            <div class="field"><label class="label" for="st-1">默认</label><input class="input" id="st-1" type="text" placeholder="占位文字不是标签"></div>
+            <div class="field"><label class="label" for="st-2">聚焦</label><input class="input is-focus" id="st-2" type="text" value="聚焦时墨绿边加光晕"></div>
+            <div class="field"><label class="label" for="st-3">只读 <span class="opt">系统算的</span></label><input class="input num" id="st-3" type="text" value="1.1840" readonly></div>
+            <div class="field"><label class="label" for="st-4">禁用</label><input class="input" id="st-4" type="text" value="结算日后不可改" disabled></div>
+            <div class="field is-error"><label class="label" for="st-5">金额</label><input class="input num" id="st-5" type="text" value="9,000,000.00" aria-invalid="true" aria-describedby="st-5-hint"><p class="hint is-error" id="st-5-hint">超过单笔上限 ¥8,000,000.00，请拆成两笔。</p></div>
+            <div class="field"><label class="label" for="st-6">席位编号</label><div class="input-wrap"><svg class="ic input-icon"><use href="#i-search"/></svg><input class="input num-mono" id="st-6" type="text" value="SH-0887-2210"></div><p class="hint is-ok">席位编号有效。</p></div>
+          </div>
+        </div>
+        <div class="demo on-card">
+          <p class="lab"><b>带单位的输入框</b> <span class="v">.affix</span></p>
+          <div class="form-grid">
+            <div class="field"><label class="label" for="af-1">申购金额</label><div class="affix"><span>¥</span><input class="input num" id="af-1" type="text" inputmode="decimal" value="500,000.00"></div></div>
+            <div class="field"><label class="label" for="af-2">申购费率</label><div class="affix"><span>%</span><input class="input num" id="af-2" type="text" inputmode="decimal" value="0.15"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub"><b>勾选、单选、开关</b><span>用 label 包住 input，不用脚本</span></p>
+    <div class="g-3">
+      <div class="demo on-card">
+        <p class="lab"><b>勾选</b> <span class="v">.check</span></p>
+        <div class="opts is-col">
+          <label class="check"><input type="checkbox" checked><span>已确认</span></label>
+          <label class="check"><input type="checkbox"><span>未确认</span></label>
+          <label class="check"><input type="checkbox" disabled><span>结算日后不可改</span></label>
+        </div>
+      </div>
+      <div class="demo on-card">
+        <p class="lab"><b>单选</b> <span class="v">.radio</span></p>
+        <div class="opts is-col">
+          <label class="radio"><input type="radio" name="fee" checked><span>手续费从划出账户扣</span></label>
+          <label class="radio"><input type="radio" name="fee"><span>手续费从现金账户扣</span></label>
+          <label class="radio"><input type="radio" name="fee"><span>含在产品净值里</span></label>
+        </div>
+      </div>
+      <div class="demo on-card">
+        <p class="lab"><b>开关</b> <span class="v">.switch</span></p>
+        <div class="opts is-col">
+          <label class="switch"><input type="checkbox" checked><span>大额变动提醒我</span></label>
+          <label class="switch"><input type="checkbox"><span>月度对账单寄纸质版</span></label>
+          <label class="switch"><input type="checkbox" disabled><span>结算日后锁定</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo on-card" style="margin-top:var(--space-4)">
+      <p class="lab"><b>分段控件</b> <span class="v">.segmented</span>　切时间范围、切视图；第三条是下划线式的安静版</p>
+      <div class="row-24">
+        <div class="segmented">
+          <label class="segment"><input type="radio" name="sg-a" id="sg-a1"><span>近 1 月</span></label>
+          <label class="segment"><input type="radio" name="sg-a" id="sg-a2"><span>近 1 年</span></label>
+          <label class="segment"><input type="radio" name="sg-a" id="sg-a3"><span>近 3 年</span></label>
+          <label class="segment"><input type="radio" name="sg-a" id="sg-a4" checked><span>成立来</span></label>
+        </div>
+        <div class="segmented">
+          <label class="segment"><input type="radio" name="sg-b" id="sg-b1" checked><span>列表</span></label>
+          <label class="segment"><input type="radio" name="sg-b" id="sg-b2"><span>图表</span></label>
+        </div>
+        <div class="segmented is-quiet">
+          <label class="segment"><input type="radio" name="sg-c" id="sg-c1"><span>全部</span></label>
+          <label class="segment"><input type="radio" name="sg-c" id="sg-c2"><span>申购</span></label>
+          <label class="segment"><input type="radio" name="sg-c" id="sg-c3"><span>赎回</span></label>
+          <label class="segment"><input type="radio" name="sg-c" id="sg-c4" checked><span>收益</span></label>
+          <label class="segment"><input type="radio" name="sg-c" id="sg-c5"><span>费用</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>标签在上、说明在下；占位文字不当标签用。</li>
+        <li>系统算出来的净值、余额用只读（淡亚麻底）；不许改的用禁用。</li>
+        <li>出错时输入框变绛红，下面一句话写怎么改。</li>
+        <li>金额输入框带币种，数字右对齐、保留两位小数。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>用占位字代替标签：一开始输入就看不见了。</li>
+        <li>只用红框表示出错，不写原因。</li>
+        <li>金额用带上下箭头的数字框，容易误触。</li>
+        <li>把「提交」做成和输入框同宽的巨大按钮。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-buttons">
+    <div class="sec-head"><span class="sec-no num">10</span><h2>按钮</h2><p>方角、一道边、不漂浮。墨绿实心是主按钮，描边是次按钮，金边留给尊享通道，绛红只给驳回和删除。一块区域只有一个实心按钮。</p></div>
+
+    <div class="demo on-card">
+      <p class="lab"><b>六种按钮和三种状态</b> <span class="v">.btn / .btn-secondary / .btn-ghost / .btn-accent / .btn-danger / .btn-link</span></p>
+      <div class="stack-mid">
+        <div class="row"><button class="btn" type="button">提交申请</button><button class="btn btn-secondary" type="button">存草稿</button><button class="btn btn-ghost" type="button">取消</button><button class="btn btn-accent" type="button"><svg class="ic"><use href="#i-star"/></svg>尊享通道</button><button class="btn btn-danger" type="button">驳回</button><button class="btn btn-link" type="button" style="margin-left:var(--space-2)">查看全部记录</button></div>
+        <div class="row"><button class="btn is-hover" type="button">悬停</button><button class="btn is-focus" type="button">聚焦</button><button class="btn" type="button" disabled>禁用</button><button class="btn btn-secondary" type="button" disabled>禁用</button><button class="btn btn-accent" type="button" disabled>禁用</button><button class="btn btn-danger btn-secondary" type="button">退回（描边）</button></div>
+      </div>
+    </div>
+
+    <div class="g-3" style="margin-top:var(--space-4)">
+      <div class="demo on-card">
+        <p class="lab"><b>三个尺寸</b> <span class="v">sm 32 / md 36 / lg 44</span></p>
+        <div class="row" style="align-items:flex-end"><button class="btn btn-sm" type="button">小号</button><button class="btn" type="button">默认</button><button class="btn btn-lg" type="button">大号</button></div>
+      </div>
+      <div class="demo on-card">
+        <p class="lab"><b>图标按钮</b> <span class="v">.btn-icon</span>　必须写 aria-label</p>
+        <div class="row">
+          <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="下载"><svg class="ic"><use href="#i-download"/></svg></button>
+          <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="打印"><svg class="ic"><use href="#i-print"/></svg></button>
+          <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="更多"><svg class="ic"><use href="#i-more"/></svg></button>
+          <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="刷新"><svg class="ic"><use href="#i-clock"/></svg></button>
+        </div>
+      </div>
+      <div class="demo on-card">
+        <p class="lab"><b>按钮组</b> <span class="v">.btn-group</span>　切视图</p>
+        <div class="btn-group"><button class="btn btn-secondary btn-sm" type="button" aria-pressed="true">按日</button><button class="btn btn-secondary btn-sm" type="button">按周</button><button class="btn btn-secondary btn-sm" type="button">按月</button></div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>文案用动词开头、说清结果：「提交申请」「存草稿」「导出明细」。</li>
+        <li>一块区域一个实心按钮，其余用描边或者文字。</li>
+        <li>危险动作放右边，用绛红，并且和主按钮隔开。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>胶囊按钮、渐变按钮、带阴影的按钮。</li>
+        <li>一排三个实心按钮，分不出哪个最重要。</li>
+        <li>把「删除」「驳回」做成默认聚焦的按钮。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-nav">
+    <div class="sec-head"><span class="sec-no num">11</span><h2>导航</h2><p>顶栏放品牌、栏目和账户；标签页当前项下面一道 2px 墨绿线；侧栏当前项是墨绿浅底加一道竖线。导航上的数字（待办数、持仓数）也用等宽数字。</p></div>
+
+    <div class="demo is-flush on-card">
+      <div class="topbar">
+        <a class="brand" href="#top"><span class="seal seal-sm">衡</span>衡金资管<span class="latin">Bullion Capital</span></a>
+        <nav class="topbar-nav" aria-label="主导航">
+          <a href="#sec-overview" aria-current="page">总览</a><a href="#sec-holdings">持仓</a><a href="#sec-voucher">对账</a><a href="#sec-flow">审批</a><a href="#sec-risk">报告</a>
+        </nav>
+        <span class="grow"></span>
+        <div class="row">
+          <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="搜索"><svg class="ic"><use href="#i-search"/></svg></button>
+          <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="通知，3 条未读"><svg class="ic"><use href="#i-bell"/></svg></button>
+          <a class="acct" href="#sec-nav"><span class="avatar avatar-sm">陆</span><span class="acct-txt"><b>陆守衡 · 尊享客户</b><span>席位 SH-0887-2210</span></span><svg class="ic"><use href="#i-down"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-2" style="margin-top:var(--space-4)">
+      <div class="demo on-paper">
+        <p class="lab"><b>标签页</b> <span class="v">.tabs > .tab</span>　当前项 aria-current</p>
+        <nav class="tabs" aria-label="账户视图">
+          <a class="tab" href="#sec-holdings" aria-current="page">持仓明细</a>
+          <a class="tab" href="#sec-holdings">交易记录 <span class="badge">3</span></a>
+          <a class="tab" href="#sec-voucher">对账单</a>
+          <a class="tab" href="#sec-risk">风险测评</a>
+          <a class="tab" href="#sec-flow">审批</a>
+        </nav>
+        <div style="margin-top:var(--space-5)">
+          <p class="lab"><b>标签页按钮版</b> <span class="v">aria-selected</span></p>
+          <div class="tabs" role="tablist" aria-label="报告周期">
+            <button class="tab" type="button" role="tab" aria-selected="true">月报</button>
+            <button class="tab" type="button" role="tab" aria-selected="false">季报</button>
+            <button class="tab" type="button" role="tab" aria-selected="false">年报</button>
+          </div>
+        </div>
+      </div>
+      <div class="stack-mid">
+        <div class="demo on-paper">
+          <p class="lab"><b>面包屑</b> <span class="v">.breadcrumb</span></p>
+          <ol class="breadcrumb">
+            <li><a href="#sec-overview">总览</a></li>
+            <li><a href="#sec-holdings">持仓明细</a></li>
+            <li aria-current="page">衡金·红利精选</li>
+          </ol>
+        </div>
+        <div class="demo on-paper">
+          <p class="lab"><b>分页</b> <span class="v">.pagination > .page</span></p>
+          <nav class="pagination" aria-label="交易记录分页">
+            <a class="page" href="#sec-nav" aria-label="上一页"><svg class="ic"><use href="#i-left"/></svg></a>
+            <a class="page" href="#sec-nav">1</a><a class="page" href="#sec-nav" aria-current="page">2</a><a class="page" href="#sec-nav">3</a><span class="page is-gap">…</span><a class="page" href="#sec-nav">128</a>
+            <a class="page" href="#sec-nav" aria-label="下一页"><svg class="ic"><use href="#i-right"/></svg></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub"><b>侧栏导航</b><span>账户、产品、设置分组</span></p>
+    <div class="demo on-paper">
+      <div class="split">
+        <nav class="sidenav" aria-label="账户导航">
+          <p class="sidenav-title eyebrow">我的账户</p>
+          <a href="#sec-overview">资产总览</a>
+          <a href="#sec-holdings" aria-current="page">持仓明细 <span class="num">7</span></a>
+          <a href="#sec-holdings">交易记录 <span class="badge">3</span></a>
+          <a href="#sec-voucher">对账单</a>
+          <a href="#sec-flow">资金划拨</a>
+          <p class="sidenav-title eyebrow">服务</p>
+          <a href="#sec-nav">客户顾问</a>
+          <a href="#sec-risk">风险测评</a>
+          <a href="#sec-nav">通知偏好</a>
+        </nav>
+        <div class="card">
+          <div class="card-head"><div><h3 class="card-title">客户顾问</h3><p class="card-sub caption">一对一服务 · 工作日 9:00 – 18:00</p></div><span class="tier tier-gold"><i></i>金级服务</span></div>
+          <div class="cellpad">
+            <div class="row" style="justify-content:flex-start; gap:16px"><span class="avatar avatar-lg">周</span><div><p class="h4">周见微</p><p class="caption num">高级客户顾问 · 工号 AD-0417 · 从业 9 年</p></div></div>
+            <hr class="rule" style="margin:var(--space-4) 0">
+            <dl class="voucher-meta is-3">
+              <div><dt>最近一次联系</dt><dd class="num">2026-11-28</dd></div>
+              <div><dt>年度服务次数</dt><dd class="num">6 次</dd></div>
+              <div><dt>服务额度</dt><dd class="num">已用 32%</dd></div>
+            </dl>
+          </div>
+          <div class="card-foot"><span class="small">预约后一个工作日内回复</span><button class="btn btn-secondary btn-sm" type="button"><svg class="ic"><use href="#i-calendar"/></svg>预约沟通</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>当前项用 2px 墨绿线或者墨绿浅底标出来，同时写 aria-current。</li>
+        <li>导航上最多七个栏目；再多就收进「更多」。</li>
+        <li>待办数、记录数用等宽数字，超过 99 写「99+」。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>用金色标当前栏目：金留给徽章和规则线。</li>
+        <li>胶囊形的栏目导航和浮动的小气泡。</li>
+        <li>分页做成大大的圆按钮。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-feedback">
+    <div class="sec-head"><span class="sec-no num">12</span><h2>标签、提示与状态</h2><p>层级徽章只用金、银、标准三档；进度条一条细线；轻提示墨绿底象牙字；弹窗的标题是一个问题，按钮写后果。</p></div>
+
+    <div class="g-2">
+      <div class="demo is-flush on-paper" style="padding:0">
+        <div class="dialog-scrim" style="min-height:300px">
+          <div class="dialog" role="dialog" aria-labelledby="dlg-t" aria-modal="true">
+            <div class="dialog-head"><h3 class="dialog-title" id="dlg-t">确认放行这笔 ¥3,500,000.00 的划拨？</h3><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="关闭"><svg class="ic"><use href="#i-x"/></svg></button></div>
+            <div class="dialog-body">放行后资金立即划出，<b>不可撤回</b>。凭证 HX-VCH-2026-1204-0192 会自动归档，审计流水同步记录。</div>
+            <div class="dialog-foot"><button class="btn btn-secondary" type="button">再想想</button><button class="btn" type="button">确认放行</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="empty">
+        <svg class="ic"><use href="#i-empty"/></svg>
+        <p class="empty-title">这个区间还没有交易</p>
+        <p class="empty-text">2027 年 1 月还没有任何申购、赎回或者划拨。换一个时间范围，或者现在发起第一笔。</p>
+        <button class="btn btn-secondary" type="button">换个时间范围</button>
+      </div>
+    </div>
+
+    <div class="g-2" style="margin-top:var(--space-4)">
+      <div class="demo on-paper">
+        <p class="lab"><b>轻提示与浮动提示</b> <span class="v">.toast / .tip</span></p>
+        <div class="stack-mid" style="justify-items:start">
+          <span class="toast"><svg class="ic"><use href="#i-ok"/></svg>凭证已归档</span>
+          <span class="toast toast-danger"><svg class="ic"><use href="#i-err"/></svg>金额超过单笔上限</span>
+          <span class="tip">年化收益率按日历天数折算</span>
+        </div>
+      </div>
+      <div class="demo on-paper">
+        <p class="lab"><b>进度条</b> <span class="v">.progress</span>　超过上限变绛红</p>
+        <div class="stack-mid">
+          <div><div class="row row-between"><span class="small">年度配置目标 · 权益</span><span class="small num">68%</span></div><div class="progress progress-lg" style="margin-top:6px"><i style="--p:68"></i></div></div>
+          <div><div class="row row-between"><span class="small">权益大类占比 · 预警线 45%</span><span class="small num">45.77%（已超限）</span></div><div class="progress progress-lg is-over" style="margin-top:6px"><i style="--p:100"></i></div></div>
+          <div><div class="row row-between"><span class="small">尊享服务年度额度</span><span class="small num">32%</span></div><div class="progress progress-lg progress-gold" style="margin-top:6px"><i style="--p:32"></i></div></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub"><b>指标块与骨架</b><span>加载中的样子也要克制</span></p>
+    <div class="g-4">
+      <div class="stat"><p class="stat-label eyebrow">托管资产</p><p class="stat-value num">¥28.46M</p><p class="stat-sub"><span class="delta is-up">+0.51%</span><span class="caption">较上日</span></p></div>
+      <div class="stat"><p class="stat-label eyebrow">年化收益率</p><p class="stat-value num">8.62%</p><p class="stat-sub"><span class="caption">业绩比较基准 <b class="num" style="color:var(--color-text)">6.40%</b></span></p></div>
+      <div class="stat"><p class="stat-label eyebrow">夏普比率</p><p class="stat-value num">1.31</p><p class="stat-sub"><span class="tag tag-success tag-sm">高于同类均值</span></p></div>
+      <div class="stat" aria-busy="true"><p class="stat-label eyebrow">加载中</p><span class="sk" style="width:60%;height:26px;margin-top:4px"></span><span class="sk" style="width:40%;height:12px"></span></div>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>层级徽章固定三档：金、银、标准；别的分级用标签，不用徽章。</li>
+        <li>弹窗标题是一个问题，按钮写后果（「确认放行」而不是「确定」）。</li>
+        <li>空状态说清为什么空、下一步去哪，再给一个按钮。</li>
+        <li>轻提示 3 秒消失；要处理的错误不用轻提示。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>把「尊享」「金级」到处贴：一屏最多两处。</li>
+        <li>弹窗里放长表单，或者一次弹三个确认框。</li>
+        <li>空状态只写「暂无数据」。</li>
+        <li>加载时转圈圈、闪彩条。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-themes">
+    <div class="sec-head"><span class="sec-no num">13</span><h2>明暗双主题</h2><p>同一套变量换值，组件一行不改。象牙是默认；给 html 或者任何一块加上 data-theme="dark" 就是「深夜交易厅」：深墨绿炭底，柔金和银灰的字，金色的焦点框。</p></div>
+
+    <div class="theme-stage" data-theme="dark">
+      <div class="theme-panels">
+        <div class="theme-panel" data-theme="light">
+          <p class="theme-cap"><b>象牙</b><span>data-theme="light"</span></p>
+<div class="card card-gold">
+  <div class="cellpad">
+    <p class="eyebrow">资产总额 · 截至 2026-12-04</p>
+    <p class="overview-total num" style="font-size:var(--text-3xl)"><small>¥</small>28,460,530.25</p>
+    <div class="overview-delta"><span class="delta is-up">+0.51%</span><span class="caption">较上日 <b class="num" style="font-weight:var(--weight-medium)">+¥145,591.80</b></span></div>
+    <div class="alloc" style="margin-top:var(--space-4)"><i class="c1" style="--w:45.77"></i><i class="c2" style="--w:42.17"></i><i class="c3" style="--w:4.61"></i><i class="c4" style="--w:3.74"></i><i class="c5" style="--w:3.71"></i></div>
+    <ul class="legend" style="margin-top:var(--space-2)">
+      <li class="c1"><i class="sw"></i><b>权益</b><span class="num">45.77%</span></li>
+      <li class="c2"><i class="sw"></i><b>固定收益</b><span class="num">42.17%</span></li>
+      <li class="c3"><i class="sw"></i><b>另类</b><span class="num">4.61%</span></li>
+      <li class="c4"><i class="sw"></i><b>外汇</b><span class="num">3.74%</span></li>
+      <li class="c5"><i class="sw"></i><b>现金</b><span class="num">3.71%</span></li>
+    </ul>
+  </div>
+</div>
+<table class="tbl tbl-compact" style="margin-top:var(--space-4)">
+  <thead><tr><th scope="col">代码 / 名称</th><th scope="col" class="num">市值（元）</th><th scope="col" class="num">日涨跌</th></tr></thead>
+  <tbody>
+    <tr><td><span class="name"><b>衡金·红利精选</b><span class="mono">HJ-EQ-12</span></span></td><td class="num">6,867,200.00</td><td class="num"><span class="delta is-up">+1.95%</span></td></tr>
+    <tr><td><span class="name"><b>衡金·蓝筹价值</b><span class="mono">HJ-EQ-15</span></span></td><td class="num">6,157,800.00</td><td class="num"><span class="delta is-down">-0.84%</span></td></tr>
+    <tr><td><span class="name"><b>衡金·现金添益</b><span class="mono">HJ-CASH</span></span></td><td class="num">1,057,255.25</td><td class="num"><span class="delta is-up">+0.02%</span></td></tr>
+  </tbody>
+</table>
+<div class="row" style="margin-top:var(--space-4)">
+  <button class="btn btn-sm" type="button">组合调仓</button><button class="btn btn-secondary btn-sm" type="button">导出</button><button class="btn btn-accent btn-sm" type="button">尊享通道</button><span class="tag tag-gold">金级</span><span class="risk-tag is-mid"><b>R3</b>中风险</span>
+</div>
+<div class="form-grid" style="margin-top:var(--space-4)">
+  <div class="field"><label class="label" for="tp-amt-l">划拨金额</label><div class="affix"><span>¥</span><input class="input input-sm num" id="tp-amt-l" type="text" inputmode="decimal" value="500,000.00"></div></div>
+  <div class="field"><span class="label">到账方式</span>
+    <div class="segmented">
+      <label class="segment"><input type="radio" name="tp-way-l" id="tp-w1-l" checked><span>普通</span></label>
+      <label class="segment"><input type="radio" name="tp-way-l" id="tp-w2-l"><span>加急</span></label>
+    </div>
+  </div>
+</div>
+<div class="notice notice-gold" style="margin-top:var(--space-4)"><svg class="ic"><use href="#i-shield"/></svg><div class="notice-main"><p class="notice-title">合规提示</p><p class="notice-text">组合风险等级 R3（中风险），请确认与您的风险承受能力相匹配。</p></div></div>
+<div class="notice notice-danger" style="margin-top:var(--space-2)"><svg class="ic"><use href="#i-err"/></svg><div class="notice-main"><p class="notice-title">已驳回</p><p class="notice-text">这笔划拨超过了单日授权额度。</p></div></div>
+        </div>
+        <div class="theme-panel">
+          <p class="theme-cap"><b>深夜交易厅</b><span>data-theme="dark"</span></p>
+<div class="card card-gold">
+  <div class="cellpad">
+    <p class="eyebrow">资产总额 · 截至 2026-12-04</p>
+    <p class="overview-total num" style="font-size:var(--text-3xl)"><small>¥</small>28,460,530.25</p>
+    <div class="overview-delta"><span class="delta is-up">+0.51%</span><span class="caption">较上日 <b class="num" style="font-weight:var(--weight-medium)">+¥145,591.80</b></span></div>
+    <div class="alloc" style="margin-top:var(--space-4)"><i class="c1" style="--w:45.77"></i><i class="c2" style="--w:42.17"></i><i class="c3" style="--w:4.61"></i><i class="c4" style="--w:3.74"></i><i class="c5" style="--w:3.71"></i></div>
+    <ul class="legend" style="margin-top:var(--space-2)">
+      <li class="c1"><i class="sw"></i><b>权益</b><span class="num">45.77%</span></li>
+      <li class="c2"><i class="sw"></i><b>固定收益</b><span class="num">42.17%</span></li>
+      <li class="c3"><i class="sw"></i><b>另类</b><span class="num">4.61%</span></li>
+      <li class="c4"><i class="sw"></i><b>外汇</b><span class="num">3.74%</span></li>
+      <li class="c5"><i class="sw"></i><b>现金</b><span class="num">3.71%</span></li>
+    </ul>
+  </div>
+</div>
+<table class="tbl tbl-compact" style="margin-top:var(--space-4)">
+  <thead><tr><th scope="col">代码 / 名称</th><th scope="col" class="num">市值（元）</th><th scope="col" class="num">日涨跌</th></tr></thead>
+  <tbody>
+    <tr><td><span class="name"><b>衡金·红利精选</b><span class="mono">HJ-EQ-12</span></span></td><td class="num">6,867,200.00</td><td class="num"><span class="delta is-up">+1.95%</span></td></tr>
+    <tr><td><span class="name"><b>衡金·蓝筹价值</b><span class="mono">HJ-EQ-15</span></span></td><td class="num">6,157,800.00</td><td class="num"><span class="delta is-down">-0.84%</span></td></tr>
+    <tr><td><span class="name"><b>衡金·现金添益</b><span class="mono">HJ-CASH</span></span></td><td class="num">1,057,255.25</td><td class="num"><span class="delta is-up">+0.02%</span></td></tr>
+  </tbody>
+</table>
+<div class="row" style="margin-top:var(--space-4)">
+  <button class="btn btn-sm" type="button">组合调仓</button><button class="btn btn-secondary btn-sm" type="button">导出</button><button class="btn btn-accent btn-sm" type="button">尊享通道</button><span class="tag tag-gold">金级</span><span class="risk-tag is-mid"><b>R3</b>中风险</span>
+</div>
+<div class="form-grid" style="margin-top:var(--space-4)">
+  <div class="field"><label class="label" for="tp-amt-d">划拨金额</label><div class="affix"><span>¥</span><input class="input input-sm num" id="tp-amt-d" type="text" inputmode="decimal" value="500,000.00"></div></div>
+  <div class="field"><span class="label">到账方式</span>
+    <div class="segmented">
+      <label class="segment"><input type="radio" name="tp-way-d" id="tp-w1-d" checked><span>普通</span></label>
+      <label class="segment"><input type="radio" name="tp-way-d" id="tp-w2-d"><span>加急</span></label>
+    </div>
+  </div>
+</div>
+<div class="notice notice-gold" style="margin-top:var(--space-4)"><svg class="ic"><use href="#i-shield"/></svg><div class="notice-main"><p class="notice-title">合规提示</p><p class="notice-text">组合风险等级 R3（中风险），请确认与您的风险承受能力相匹配。</p></div></div>
+<div class="notice notice-danger" style="margin-top:var(--space-2)"><svg class="ic"><use href="#i-err"/></svg><div class="notice-main"><p class="notice-title">已驳回</p><p class="notice-text">这笔划拨超过了单日授权额度。</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub"><b>两套主题的变量对照</b><span>左边象牙，右边深夜交易厅</span></p>
+    <div class="g-73">
+      <table class="theme-table">
+        <thead><tr><th scope="col">角色</th><th scope="col">象牙</th><th scope="col">深夜交易厅</th></tr></thead>
+        <tbody>
+<tr><td>页面背景</td><td><span class="chip2" style="background:var(--color-bg)"></span><span class="mono">#F7F6F2</span></td><td><span class="chip2" style="background:#0B1311"></span><span class="mono">#0B1311</span></td></tr>
+<tr><td>账簿卡</td><td><span class="chip2" style="background:var(--color-surface)"></span><span class="mono">#FFFFFF</span></td><td><span class="chip2" style="background:#111B18"></span><span class="mono">#111B18</span></td></tr>
+<tr><td>淡亚麻</td><td><span class="chip2" style="background:var(--color-surface-2)"></span><span class="mono">#EFECE4</span></td><td><span class="chip2" style="background:#17241F"></span><span class="mono">#17241F</span></td></tr>
+<tr><td>正文</td><td><span class="chip2" style="background:var(--color-text)"></span><span class="mono">#121F1A</span></td><td><span class="chip2" style="background:#E9E2D3"></span><span class="mono">#E9E2D3</span></td></tr>
+<tr><td>次要文字</td><td><span class="chip2" style="background:var(--color-muted)"></span><span class="mono">#5F6B63</span></td><td><span class="chip2" style="background:#A2ADA6"></span><span class="mono">#A2ADA6</span></td></tr>
+<tr><td>浅石线</td><td><span class="chip2" style="background:var(--color-line)"></span><span class="mono">#DDD8CC</span></td><td><span class="chip2" style="background:#243430"></span><span class="mono">#243430</span></td></tr>
+<tr><td>控件边</td><td><span class="chip2" style="background:var(--color-line-strong)"></span><span class="mono">#7A827A</span></td><td><span class="chip2" style="background:#62736B"></span><span class="mono">#62736B</span></td></tr>
+<tr><td>规则线</td><td><span class="chip2" style="background:var(--color-rule)"></span><span class="mono">#0F2E26</span></td><td><span class="chip2" style="background:#C4BDA9"></span><span class="mono">#C4BDA9</span></td></tr>
+<tr><td>主色</td><td><span class="chip2" style="background:var(--color-primary)"></span><span class="mono">#0F2E26</span></td><td><span class="chip2" style="background:#E9E2D3"></span><span class="mono">#E9E2D3</span></td></tr>
+<tr><td>主色上的字</td><td><span class="chip2" style="background:var(--color-primary-ink)"></span><span class="mono">#F7F6F2</span></td><td><span class="chip2" style="background:#0B1311"></span><span class="mono">#0B1311</span></td></tr>
+<tr><td>古铜金</td><td><span class="chip2" style="background:var(--color-accent)"></span><span class="mono">#9A7432</span></td><td><span class="chip2" style="background:#C9A45C"></span><span class="mono">#C9A45C</span></td></tr>
+<tr><td>金字</td><td><span class="chip2" style="background:var(--color-accent-deep)"></span><span class="mono">#7A5A1E</span></td><td><span class="chip2" style="background:#E0C486"></span><span class="mono">#E0C486</span></td></tr>
+<tr><td>金浅底</td><td><span class="chip2" style="background:var(--color-accent-soft)"></span><span class="mono">#F3EBD9</span></td><td><span class="chip2" style="background:#2B2416"></span><span class="mono">#2B2416</span></td></tr>
+<tr><td>松绿</td><td><span class="chip2" style="background:var(--color-success)"></span><span class="mono">#1B6B47</span></td><td><span class="chip2" style="background:#7CC3A0"></span><span class="mono">#7CC3A0</span></td></tr>
+<tr><td>琥珀</td><td><span class="chip2" style="background:var(--color-warning)"></span><span class="mono">#8A5A0B</span></td><td><span class="chip2" style="background:#E0B25A"></span><span class="mono">#E0B25A</span></td></tr>
+<tr><td>绛红</td><td><span class="chip2" style="background:var(--color-danger)"></span><span class="mono">#A5232E</span></td><td><span class="chip2" style="background:#F08A93"></span><span class="mono">#F08A93</span></td></tr>
+<tr><td>靛蓝</td><td><span class="chip2" style="background:var(--color-info)"></span><span class="mono">#2B5486</span></td><td><span class="chip2" style="background:#8FB3E6"></span><span class="mono">#8FB3E6</span></td></tr>
+<tr><td>涨</td><td><span class="chip2" style="background:var(--color-gain)"></span><span class="mono">#B3262A</span></td><td><span class="chip2" style="background:#F27C78"></span><span class="mono">#F27C78</span></td></tr>
+<tr><td>跌</td><td><span class="chip2" style="background:var(--color-loss)"></span><span class="mono">#1E6F47</span></td><td><span class="chip2" style="background:#6FC79A"></span><span class="mono">#6FC79A</span></td></tr>
+        </tbody>
+      </table>
+      <div class="stack-mid">
+        <div class="notice notice-gold"><svg class="ic"><use href="#i-shield"/></svg><div class="notice-main"><p class="notice-title">怎么切</p><p class="notice-text">给 html 加 data-theme="dark"。要跟随系统，就把 [data-theme="dark"] 换成 prefers-color-scheme 的媒体查询。</p></div></div>
+        <div class="card"><div class="cellpad">
+          <p class="eyebrow">深夜里的三条规矩</p>
+          <ul class="report" style="margin-top:8px;font-size:13px">
+            <li>不用纯黑纯白：底 <b class="num">#0B1311</b>，字 <b class="num">#E9E2D3</b>。</li>
+            <li>主按钮反过来用象牙色，金仍然只做线和徽章。</li>
+            <li>深色里字会显得更细：次要文字用银灰 <b class="num">#A2ADA6</b>，对底 8.1:1。</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="yi"><ul>
+        <li>同一套组件只换变量：先在象牙下调好，再切到深夜看一遍。</li>
+        <li>深色里每个配对也都要在 4.5:1 以上（最低的涨跌色是 5.8:1）。</li>
+        <li>带 data-theme 的元素自己铺上底色和字色，嵌在别的主题里也对。</li>
+      </ul></div>
+      <div class="ji"><ul>
+        <li>把浅色主题直接反相：会发灰，对比也不够。</li>
+        <li>深色里继续用大面积墨绿实心块，和底分不开。</li>
+        <li>两个主题各写一套组件样式。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div class="colophon-top">
+      <div><p class="eyebrow">衡金 Bullion · 设计系统 · 第 1 版</p><h2 class="display">秤平稳，账目清。</h2></div>
+      <div class="row"><a class="btn" href="#top">回到顶部</a></div>
+    </div>
+    <div class="colophon-grid">
+      <div>
+        <a class="brand" href="#top"><span class="seal">衡</span>衡金<span class="latin">Bullion</span></a>
+        <p style="margin-top:var(--space-3)">给私人财富管理、机构资产配置、专业记账理财和严肃财务报告用的设计系统。象牙纸、洁白账簿卡、深松墨绿，一点哑光古铜金。</p>
+      </div>
+      <div><h4>文件</h4><ul><li><span class="mono">tokens.css</span> 设计变量</li><li><span class="mono">components.css</span> 组件</li><li><span class="mono">components.html</span> 样张（本页）</li><li><span class="mono">DESIGN.md</span> 规范</li></ul></div>
+      <div><h4>怎么用</h4><ul><li>先 link tokens.css，再 link components.css</li><li>给 body 加 class="ledger"</li><li>深色：html 加 data-theme="dark"</li></ul></div>
+      <div><h4>许可</h4><ul><li>CC0 · 随便用，不用署名</li><li>机构、产品、人名、数字全是虚构</li></ul></div>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

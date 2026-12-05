@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="web">
+<title>组件 · 素瓷 Alabaster</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; }
+  .sym { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .ico { width: 20px; height: 20px; flex: none; }
+
+  .hero { padding: 96px 0 0; text-align: center; }
+  .hero .eyebrow { justify-content: center; }
+  .hero .display { max-width: 15em; margin: 18px auto 0; }
+  .hero .lead { margin: 24px auto 0; max-width: 37em; text-align: center; text-wrap: balance; }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; margin-top: 36px; }
+  .hero-stage { margin-top: 72px; }
+  .hero-stage .showcase { padding-top: 72px; }
+  .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 28px; margin-top: 4px; }
+  .hero-art { width: min(100%, 900px); margin-top: 8px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 48px 0 0; padding: 0; }
+  .facts div { padding: 4px 28px; border-left: 1px solid var(--color-line); }
+  .facts div:first-child { padding-left: 0; border-left: 0; }
+  .facts dt { font: var(--weight-regular) var(--text-sm)/1.4 var(--font-sans); color: var(--color-muted); }
+  .facts dd { margin: 8px 0 0; font: var(--weight-bold) 40px/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .facts dd small { margin-left: 4px; font: var(--weight-semibold) 17px/1 var(--font-sans); letter-spacing: 0; color: var(--color-muted); }
+
+  .sec { padding-top: 80px; scroll-margin-top: 56px; }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: end; gap: 48px; margin-bottom: 48px; padding-top: 48px; border-top: 1px solid var(--color-line); }
+  .sec-head h2 { margin: 10px 0 0; font: var(--weight-bold) 48px/1.1 var(--font-display); letter-spacing: var(--tracking-display); }
+  .sec-head p { margin: 0; font: var(--weight-regular) 15px/1.7 var(--font-sans); color: var(--color-muted); }
+  .sec-no { font-variant-numeric: tabular-nums; color: var(--color-primary-text); }
+  .sub { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 56px 0 20px; }
+  .sub h3 { margin: 0; font: var(--weight-semibold) 21px/1.3 var(--font-sans); letter-spacing: var(--tracking-title); }
+  .sub p { margin: 0; font: var(--weight-regular) 13px/1.5 var(--font-sans); color: var(--color-muted); }
+  .sub:first-child { margin-top: 0; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .grid-75 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; }
+  .grid-84 { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 20px; }
+  .demo { box-sizing: border-box; min-width: 0; padding: 32px; border-radius: var(--radius-xl); background: var(--color-surface); }
+  .demo-white { background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-line); }
+  .stack { display: grid; gap: 16px; align-content: start; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .lab { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 16px; font: var(--weight-medium) 12px/1.4 var(--font-sans); color: var(--color-muted); }
+  .lab code, .v { font: 12px/1.4 var(--font-mono); color: var(--color-muted); }
+  .lab-gap { margin-top: 28px; }
+
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+  .do, .dont { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; padding: 20px 22px; border-radius: var(--radius-lg); background: var(--color-surface); font: var(--weight-regular) 14px/1.7 var(--font-sans); }
+  .do p, .dont p { margin: 0; }
+  .do b, .dont b { display: block; margin-bottom: 2px; font: var(--weight-semibold) 15px/1.5 var(--font-sans); }
+  .mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-success); color: var(--color-bg); }
+  .dont .mark { background: var(--color-danger); }
+  .mark svg { width: 16px; height: 16px; }
+
+  .swatch-big { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .sw-card { margin: 0; }
+  .sw-chip { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; height: 200px; padding: 20px 22px; border-radius: var(--radius-xl); }
+  .sw-chip b { font: var(--weight-semibold) 21px/1.2 var(--font-sans); letter-spacing: var(--tracking-title); }
+  .sw-chip span { font: var(--weight-medium) 13px/1.3 var(--font-mono); opacity: 0.8; }
+  .sw-chip .ratio-tag { align-self: flex-start; padding: 5px 9px; border-radius: 999px; font: var(--weight-semibold) 12px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .sw-card figcaption { display: grid; gap: 3px; padding: 14px 4px 0; font: var(--weight-regular) 13px/1.55 var(--font-sans); color: var(--color-muted); }
+  .sw-card figcaption strong { font: var(--weight-semibold) 15px/1.4 var(--font-sans); color: var(--color-text); }
+  .ramp { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-xl); }
+  .ramp div { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; height: 132px; padding: 14px 14px 12px; font: var(--weight-regular) 12px/1.35 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .ramp b { font: var(--weight-semibold) 13px/1.3 var(--font-sans); }
+  .ramp code { font: 12px/1.3 var(--font-mono); opacity: 0.85; }
+  .states { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .state { display: grid; gap: 12px; padding: 20px; border-radius: var(--radius-xl); background: var(--color-surface); }
+  .state-pair { display: flex; height: 56px; overflow: hidden; border-radius: var(--radius-md); }
+  .state-pair i { flex: 1; display: grid; place-items: center; font: normal var(--weight-semibold) 13px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .state p { margin: 0; font: var(--weight-regular) 13px/1.55 var(--font-sans); color: var(--color-muted); }
+  .state strong { display: block; font: var(--weight-semibold) 15px/1.4 var(--font-sans); color: var(--color-text); }
+  .usage { display: flex; height: 48px; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-md); font: var(--weight-medium) 12.5px/46px var(--font-sans); font-variant-numeric: tabular-nums; }
+  .usage i { overflow: hidden; padding: 0 14px; font-style: normal; white-space: nowrap; }
+
+  .type-row { display: grid; grid-template-columns: 180px minmax(0, 1fr) 220px; align-items: baseline; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--color-line); }
+  .type-row:first-child { padding-top: 0; }
+  .type-row .k { font: var(--weight-semibold) 13px/1.4 var(--font-sans); color: var(--color-text); }
+  .type-row .k small { display: block; margin-top: 2px; font: var(--weight-regular) 12px/1.4 var(--font-mono); color: var(--color-muted); }
+  .type-row .s { min-width: 0; color: var(--color-text); }
+  .type-row .spec { justify-self: end; font: 12px/1.6 var(--font-mono); color: var(--color-muted); text-align: right; }
+  .tracking-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+  .tracking-cmp .demo { display: grid; gap: 10px; }
+  .tracking-cmp .t { font: var(--weight-bold) 44px/1.1 var(--font-display); }
+
+  .space-list { display: grid; gap: 10px; }
+  .space-row { display: grid; grid-template-columns: 64px 92px minmax(0, 1fr); align-items: center; gap: 16px; font: 12px/1 var(--font-mono); color: var(--color-muted); }
+  .space-row i { display: block; height: 14px; border-radius: 4px; background: var(--color-primary); opacity: 0.85; }
+  .space-row b { font: var(--weight-semibold) 13px/1 var(--font-sans); color: var(--color-text); }
+  .radii { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; }
+  .radius { display: grid; gap: 10px; justify-items: start; font: var(--weight-regular) 12px/1.45 var(--font-sans); color: var(--color-muted); }
+  .radius i { width: 100%; height: 76px; background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-line-strong); }
+  .radius b { display: block; font: var(--weight-semibold) 13px/1.3 var(--font-sans); color: var(--color-text); }
+  .elev { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 40px; border-radius: var(--radius-xl); background: var(--color-surface); }
+  .elev div { display: grid; align-content: end; gap: 4px; height: 128px; padding: 18px; border-radius: var(--radius-xl); background: var(--color-elevated); font: var(--weight-regular) 12px/1.4 var(--font-mono); color: var(--color-muted); }
+  .elev b { font: var(--weight-semibold) 14px/1.3 var(--font-sans); color: var(--color-text); }
+  .glass-demo { position: relative; height: 360px; overflow: hidden; border-radius: var(--radius-xl); background: var(--color-surface); }
+  .glass-demo .device { position: absolute; left: 50%; top: -56px; width: 640px; margin-left: -320px; }
+  .glass-demo .navbar { position: absolute; left: 0; right: 0; top: 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+  .glass-demo .navbar-inner { height: 52px; padding: 0 20px; gap: 18px; }
+  .glass-demo .toast { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); white-space: nowrap; }
+
+  .btn-matrix { display: grid; grid-template-columns: 150px repeat(5, minmax(0, 1fr)); align-items: center; gap: 20px 16px; }
+  .btn-matrix .h { font: var(--weight-medium) 12px/1.4 var(--font-sans); color: var(--color-muted); }
+  .btn-matrix .h small { display: block; font: 12px/1.4 var(--font-mono); }
+
+  .art-tablet { width: 300px; margin: 0 auto; }
+  .split-meta { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 28px; margin-top: 12px; }
+  .split-meta div { display: grid; gap: 4px; }
+  .split-meta b { font: var(--weight-bold) 28px/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .split-meta span { font: var(--weight-regular) 13px/1.4 var(--font-sans); color: var(--color-muted); }
+  .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--color-line); }
+
+  .compare-wrap { padding: 8px 8px 0; border-radius: var(--radius-2xl); box-shadow: inset 0 0 0 1px var(--color-line); }
+  .compare col.c-label { width: 22%; }
+  .compare-art { display: block; width: 132px; height: 82px; margin-bottom: 14px; }
+  .compare thead th { padding-top: 64px; }
+  .compare thead .badge-pill { position: absolute; top: 22px; left: 20px; }
+  .compare tfoot .btn { width: 100%; }
+
+  .ctl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .ctl-grid .demo { display: grid; gap: 22px; align-content: start; }
+  .switch-list { display: grid; gap: 18px; }
+  .switch-list .switch-field span { font: var(--weight-regular) 15px/1.3 var(--font-sans); }
+  .switch-list .switch-field small { display: block; margin-top: 2px; font-size: 13px; color: var(--color-muted); }
+
+  .window { overflow: hidden; border-radius: var(--radius-xl); background: var(--color-bg); box-shadow: var(--shadow-lg), inset 0 0 0 1px var(--color-line); }
+  .window-bar { display: flex; align-items: center; justify-content: center; position: relative; height: 44px; border-bottom: 1px solid var(--color-line); background: var(--color-surface); font: var(--weight-semibold) 13px/1 var(--font-sans); color: var(--color-muted); }
+  .window-body { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 640px; }
+  .window-side { display: grid; align-content: start; gap: 2px; padding: 16px 12px; border-right: 1px solid var(--color-line); background: var(--color-surface); }
+  .window-side .search { margin-bottom: 12px; height: 34px; background: var(--color-surface-2); font-size: 13px; }
+  .side-item { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 8px; border-radius: 8px; color: var(--color-text); text-decoration: none; font: var(--weight-regular) 14px/1 var(--font-sans); }
+  .side-item .settings-icon { width: 22px; height: 22px; border-radius: 6px; }
+  .side-item .settings-icon svg { width: 14px; height: 14px; }
+  .side-item[aria-current] { background: var(--color-primary); color: var(--color-primary-ink); }
+  .side-item[aria-current] .settings-icon { background: var(--color-primary-ink); color: var(--color-primary); }
+  .side-sep { height: 1px; margin: 8px 8px; background: var(--color-line); }
+  .window-main { display: grid; align-content: start; gap: 28px; padding: 28px 36px 36px; background: var(--color-bg); }
+  .window-main .settings-group { background: var(--color-surface); box-shadow: none; }
+  .window-main .settings-icon:not(.settings-icon-blue) { background: var(--color-elevated); box-shadow: var(--ring-hairline); }
+  .window-main h3 { margin: 0; font: var(--weight-bold) 28px/1.2 var(--font-display); letter-spacing: var(--tracking-title); }
+  .batt-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; padding: 20px; }
+  .batt-head .num-big { font: var(--weight-bold) 44px/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .batt-head .num-big small { font-size: 20px; color: var(--color-muted); }
+  .phone-list { padding: 28px 16px 32px; border-radius: 32px; background: var(--color-surface); }
+  .phone-list .settings-title { margin-top: 0; }
+  .phone-head { margin: 0 4px 18px; font: var(--weight-bold) 32px/1.1 var(--font-display); letter-spacing: var(--tracking-title); }
+  .phone-list .search { margin: 0 0 22px; background: var(--color-surface-2); }
+
+  .bento .tile .device { width: 100%; }
+  .tile-art { display: grid; place-items: center; }
+  .ring-wrap { position: relative; display: grid; place-items: center; width: 132px; height: 132px; }
+  .ring-wrap span { position: absolute; font: var(--weight-bold) 26px/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .tile-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .ink-list { display: grid; margin-top: auto; border-top: 1px solid color-mix(in srgb, var(--color-bg) 18%, var(--color-text)); }
+  .ink-list div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-bg) 18%, var(--color-text)); font: var(--weight-regular) 14px/1.3 var(--font-sans); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--color-bg) 70%, var(--color-text)); }
+  .ink-list b { font-weight: var(--weight-semibold); }
+  .ink-list .is-ours { color: var(--color-bg); }
+
+  .form-card { padding: 40px; border-radius: var(--radius-2xl); background: var(--color-surface); }
+  .form-card .input, .form-card .textarea, .form-card .select { background-color: var(--color-elevated); }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .form-grid .span-2 { grid-column: 1 / -1; }
+  .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; }
+  .state-list { display: grid; gap: 22px; }
+
+  .fb-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; }
+  .modal-stage { position: relative; min-height: 440px; overflow: hidden; border-radius: var(--radius-2xl); background: var(--color-surface); }
+  .modal-stage .ghost { position: absolute; inset: 28px; display: grid; gap: 14px; align-content: start; }
+  .modal-stage .ghost .skeleton:nth-child(1) { width: 40%; height: 22px; }
+  .modal-stage .ghost .skeleton:nth-child(2) { width: 70%; height: 12px; }
+  .modal-stage .ghost .skeleton:nth-child(3) { width: 100%; height: 170px; border-radius: 18px; }
+  .modal-stage .ghost .skeleton:nth-child(4) { width: 55%; height: 12px; }
+  .toast-stack { display: grid; gap: 14px; justify-items: start; }
+  .misc { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px 28px; align-items: center; }
+  .misc .row-sm { display: grid; gap: 10px; }
+  .progress-item { display: grid; gap: 8px; font: var(--weight-regular) 13px/1.3 var(--font-sans); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .progress-item div { display: flex; justify-content: space-between; }
+  .progress-item b { font-weight: var(--weight-medium); color: var(--color-text); }
+
+  .theme-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .theme-card { overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-2xl); }
+  .theme-card .navbar { position: static; z-index: auto; }
+  .theme-card .navbar-inner { height: 52px; padding: 0 24px; gap: 16px; }
+  .theme-body { display: grid; gap: 20px; padding: 24px; }
+  .theme-hero { display: grid; justify-items: center; gap: 8px; padding: 32px 24px 0; border-radius: var(--radius-xl); background: var(--color-surface); text-align: center; overflow: hidden; }
+  .theme-hero .title-3 { font-size: 32px; letter-spacing: var(--tracking-display); }
+  .theme-hero .device { width: 100%; max-width: 420px; margin-top: 12px; }
+  .theme-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .theme-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 16px 4px 0; font: var(--weight-regular) 13px/1.55 var(--font-sans); color: var(--color-muted); }
+  .theme-cap b { font-weight: var(--weight-semibold); color: var(--color-text); }
+  .mini-sw { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .mini-sw i { display: block; height: 44px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--color-line); }
+  .code-block { margin: 0; padding: 20px 24px; overflow: auto; border-radius: var(--radius-lg); background: var(--color-surface); font: 13px/1.7 var(--font-mono); color: var(--color-text); }
+  .code-block .c { color: var(--color-muted); }
+  .code-block .k { color: var(--color-primary-text); }
+</style>
+</head>
+<body class="canvas">
+
+<svg class="sym" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 16 16"><path d="M8 2.5a5.5 5.5 0 1 0 5.5 5.5H8z" fill="currentColor"/><path d="M9.6 2.7a5.5 5.5 0 0 1 3.7 3.7H9.6z" fill="currentColor" opacity=".55"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 7.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.2"/><path d="M15.6 15.6L20 20"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2L2.9 17.4A2 2 0 0 0 4.6 20.3h14.8a2 2 0 0 0 1.7-2.9L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.3" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 9.5a12 12 0 0 1 17 0"/><path d="M6.6 12.8a7.6 7.6 0 0 1 10.8 0"/><path d="M9.6 16a3.4 3.4 0 0 1 4.8 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
+  <symbol id="i-sun-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 5.5v1M12 17.5v1M5.5 12h1M17.5 12h1"/></symbol>
+  <symbol id="i-batt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="7" width="17" height="10" rx="2.6"/><path d="M21.5 10.5v3" stroke-linecap="round"/><rect x="5" y="9.5" width="9" height="5" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5l7 3v5.2c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.5z"/><path d="M9 12l2.2 2.2 4-4.2"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7.5 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.4 9.2 4.7 4.7 0 0 0 7.5 18.5z"/></symbol>
+  <symbol id="i-vol-lo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-vol-hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9.5h3.2L11 5.5v13l-4.8-4H3z"/><path d="M14.5 9.5a3.5 3.5 0 0 1 0 5M17.3 6.8a7.3 7.3 0 0 1 0 10.4"/></symbol>
+  <symbol id="i-display" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13 2.8L5.5 13.2h5.6L10.5 21.2 18.5 10.6h-5.7z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19c0-8 5.5-13.5 15-14-.5 9.5-6 15-14 15"/><path d="M5 19c3-4 6-6.5 9.5-8.5"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></symbol>
+  <symbol id="i-up" viewBox="0 0 12 12" fill="currentColor"><path d="M6 2l4 5.5H2z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.3h6.2a1.5 1.5 0 0 0 1.5-1.3L17.5 7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.3 2.7-.6.6 2.7 2.3 1.6-1.2 2.5 1.2 2.4-2.3 1.6-.6 2.7-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.6-2.7-2.3-1.6 1.2-2.4-1.2-2.5 2.3-1.6.6-2.7 2.7.6z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1-3.8 4-5.7 7.5-5.7s6.5 1.9 7.5 5.7"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h1.5M7.5 14.2h9"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 5v6M3 11h18" opacity=".6"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="6.5" rx="7.5" ry="2.8"/><path d="M4.5 6.5v11c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-11M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M8 7.5l4-4 4 4M6.5 11H5.5v8.5h13V11h-1"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3.8 7.5L12 3.5l8.2 4v9L12 20.5l-8.2-4z"/><path d="M3.8 7.5L12 11.5l8.2-4M12 11.5v9"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="3.5"/><rect x="4" y="13" width="7" height="7" rx="3.5"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1" fill="currentColor"/><circle cx="4.8" cy="12" r="1" fill="currentColor"/><circle cx="4.8" cy="17.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.4"/><path d="M15.5 8.5V6.4A1.9 1.9 0 0 0 13.6 4.5H6.4a1.9 1.9 0 0 0-1.9 1.9v7.2a1.9 1.9 0 0 0 1.9 1.9h2.1"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M14.5 5.5l4 4L8.5 19.5H4.5v-4z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 12h8"/></symbol>
+
+  <symbol id="dv-laptop" viewBox="0 0 720 440">
+    <ellipse class="dv-floor" cx="360" cy="420" rx="330" ry="12"/>
+    <rect class="dv-body-2" x="108" y="16" width="504" height="336" rx="22"/>
+    <rect class="dv-glass" x="114" y="22" width="492" height="324" rx="17"/>
+    <rect class="dv-wall" x="126" y="40" width="468" height="292" rx="5"/>
+    <path class="dv-wall-2" d="M126 236c62-34 128-40 196-12 74 30 140 28 208-14 26-16 46-22 64-24V332a5 5 0 0 1-5 5H131a5 5 0 0 1-5-5z" transform="translate(0 -5)"/>
+    <path class="dv-wall-3" d="M126 296c84-30 164-30 250 0 82 28 150 24 218-14v45a5 5 0 0 1-5 5H131a5 5 0 0 1-5-5z" opacity=".85"/>
+    <rect class="dv-ui" x="126" y="40" width="468" height="14"/>
+    <rect class="dv-ui-ink" x="138" y="45" width="22" height="4" rx="2"/>
+    <rect class="dv-ui-line" x="170" y="45" width="30" height="4" rx="2"/>
+    <rect class="dv-ui-line" x="208" y="45" width="24" height="4" rx="2"/>
+    <rect class="dv-ui-line" x="548" y="45" width="34" height="4" rx="2"/>
+    <circle class="dv-body-2" cx="360" cy="31" r="3"/>
+    <rect class="dv-ui" x="168" y="80" width="262" height="178" rx="10"/>
+    <rect class="dv-ui-line" x="168" y="80" width="72" height="178" rx="10" opacity=".22"/>
+    <rect class="dv-ui-line" x="180" y="100" width="46" height="5" rx="2.5"/>
+    <rect class="dv-ui-line" x="180" y="114" width="38" height="5" rx="2.5"/>
+    <rect class="dv-ui-blue" x="176" y="126" width="56" height="13" rx="4"/>
+    <rect class="dv-ui-line" x="180" y="148" width="42" height="5" rx="2.5"/>
+    <rect class="dv-ui-line" x="180" y="162" width="34" height="5" rx="2.5"/>
+    <rect class="dv-ui-ink" x="256" y="98" width="98" height="9" rx="4.5"/>
+    <rect class="dv-ui-line" x="256" y="116" width="150" height="5" rx="2.5"/>
+    <rect class="dv-ui-line" x="256" y="128" width="128" height="5" rx="2.5"/>
+    <rect class="dv-wall" x="256" y="146" width="160" height="92" rx="7"/>
+    <path class="dv-wall-2" d="M256 214c26-14 48-18 74-6s54 10 86-10v33a7 7 0 0 1-7 7H263a7 7 0 0 1-7-7z"/>
+    <rect class="dv-ui" x="396" y="118" width="164" height="118" rx="10"/>
+    <rect class="dv-ui-line" x="410" y="134" width="48" height="5" rx="2.5"/>
+    <rect class="dv-ui-ink" x="410" y="150" width="78" height="16" rx="5"/>
+    <rect class="dv-ui-line" x="410" y="178" width="132" height="6" rx="3"/>
+    <rect class="dv-ui-blue" x="410" y="178" width="96" height="6" rx="3"/>
+    <rect class="dv-ui-line" x="410" y="196" width="132" height="6" rx="3"/>
+    <rect class="dv-ui-blue" x="410" y="196" width="58" height="6" rx="3" opacity=".55"/>
+    <rect class="dv-ui-line" x="410" y="214" width="132" height="6" rx="3"/>
+    <rect class="dv-ui-blue" x="410" y="214" width="112" height="6" rx="3" opacity=".3"/>
+    <path class="dv-shine-line" d="M130 22h460"/>
+    <path class="dv-body" d="M52 352h616a6 6 0 0 1 6 6v6H46v-6a6 6 0 0 1 6-6z"/>
+    <path class="dv-body-2" d="M46 364h628c-3 12-14 18-30 18H76c-16 0-27-6-30-18z"/>
+    <rect class="dv-body-2" x="314" y="352" width="92" height="6" rx="3"/>
+    <rect class="dv-shine" x="54" y="353" width="612" height="1.5" rx=".75"/>
+  </symbol>
+
+  <symbol id="dv-tablet" viewBox="0 0 340 440">
+    <ellipse class="dv-floor" cx="170" cy="426" rx="140" ry="8"/>
+    <rect class="dv-body-2" x="30" y="8" width="280" height="404" rx="30"/>
+    <rect class="dv-glass" x="35" y="13" width="270" height="394" rx="25"/>
+    <rect class="dv-wall" x="46" y="24" width="248" height="372" rx="15"/>
+    <path class="dv-wall-2" d="M46 268c46-36 96-44 150-16 40 21 72 18 98-4v133a15 15 0 0 1-15 15H61a15 15 0 0 1-15-15z"/>
+    <path class="dv-wall-3" d="M46 336c54-22 108-20 160 4 30 14 60 14 88 0v41a15 15 0 0 1-15 15H61a15 15 0 0 1-15-15z" opacity=".85"/>
+    <rect class="dv-ui-ink" x="66" y="52" width="70" height="18" rx="5"/>
+    <rect class="dv-ui-line" x="66" y="78" width="104" height="5" rx="2.5"/>
+    <rect class="dv-ui" x="62" y="104" width="216" height="74" rx="14"/>
+    <rect class="dv-ui-line" x="78" y="120" width="56" height="5" rx="2.5"/>
+    <rect class="dv-ui-ink" x="78" y="134" width="88" height="14" rx="4"/>
+    <rect class="dv-ui-blue" x="78" y="158" width="150" height="5" rx="2.5"/>
+    <rect class="dv-ui-line" x="228" y="158" width="34" height="5" rx="2.5"/>
+    <rect class="dv-ui" x="62" y="190" width="104" height="70" rx="14"/>
+    <rect class="dv-ui-line" x="76" y="206" width="40" height="5" rx="2.5"/>
+    <rect class="dv-ui-ink" x="76" y="222" width="52" height="16" rx="4"/>
+    <rect class="dv-ui" x="174" y="190" width="104" height="70" rx="14"/>
+    <circle class="dv-ui-blue" cx="203" cy="225" r="14" opacity=".9"/>
+    <rect class="dv-ui-line" x="225" y="214" width="40" height="5" rx="2.5"/>
+    <rect class="dv-ui-line" x="225" y="228" width="30" height="5" rx="2.5"/>
+    <circle class="dv-body-2" cx="170" cy="18.5" r="2.4"/>
+    <path class="dv-shine-line" d="M58 13h224"/>
+  </symbol>
+
+  <symbol id="dv-dot" viewBox="0 0 300 300">
+    <ellipse class="dv-floor" cx="150" cy="282" rx="104" ry="9"/>
+    <path class="dv-body-2" d="M48 150a102 102 0 0 1 204 0c0 54-34 116-102 116S48 204 48 150z"/>
+    <path class="dv-body" d="M54 146a96 96 0 0 1 192 0c0 52-32 110-96 110S54 198 54 146z"/>
+    <path class="dv-mesh" d="M80 100h140M66 124h168M60 148h180M61 172h178M67 196h166M80 220h140M104 242h92"/>
+    <path class="dv-shine" d="M86 82c22-22 52-32 82-28-30 6-56 22-72 46z"/>
+    <ellipse class="dv-ring" cx="150" cy="72" rx="40" ry="7"/>
+    <circle class="dv-led" cx="150" cy="250" r="3"/>
+  </symbol>
+
+  <symbol id="dv-buds" viewBox="0 0 320 260">
+    <ellipse class="dv-floor" cx="160" cy="246" rx="128" ry="8"/>
+    <rect class="dv-body-2" x="40" y="54" width="240" height="184" rx="76"/>
+    <rect class="dv-body" x="44" y="56" width="232" height="178" rx="72"/>
+    <path class="dv-edge" d="M50 112h220"/>
+    <rect class="dv-body-2" x="142" y="112" width="36" height="4" rx="2"/>
+    <circle class="dv-led" cx="160" cy="168" r="3.5"/>
+    <path class="dv-shine" d="M72 92c18-22 46-32 78-32-30 8-52 20-66 40z"/>
+  </symbol>
+</svg>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 16 16"><use href="#i-mark"/></svg></span>素瓷 Alabaster</a>
+    <ul class="navbar-links">
+      <li><a href="#sec-color">色彩</a></li>
+      <li><a href="#sec-type">字体</a></li>
+      <li><a href="#sec-space">间距</a></li>
+      <li><a href="#sec-buttons">按钮</a></li>
+      <li><a href="#sec-showcase">展示</a></li>
+      <li><a href="#sec-compare">对比</a></li>
+      <li><a href="#sec-controls">控件</a></li>
+      <li><a href="#sec-settings">设置</a></li>
+      <li><a href="#sec-metrics">指标</a></li>
+      <li><a href="#sec-forms">表单</a></li>
+      <li><a href="#sec-feedback">反馈</a></li>
+      <li><a href="#sec-themes">主题</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a class="btn btn-sm btn-plain" href="#sec-themes">深色预览</a>
+      <a class="btn btn-sm btn-primary btn-pill" href="#sec-color">开始使用</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="container">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow">素瓷 Alabaster<span aria-hidden="true">·</span>设计系统 v1</p>
+    <h1 class="display" id="hero-title">留白，是最精密的材质。</h1>
+    <p class="lead">给消费电子、精密硬件展示、个人效率软件和极简官网的设计系统：<br><strong>纯白画布、素瓷雾灰分层、深炭文字</strong>，只有一种精密海蓝，留给可以点的东西。</p>
+    <div class="hero-actions">
+      <a class="btn btn-lg btn-primary btn-pill" href="#sec-buttons">浏览组件</a>
+      <a class="link link-chevron" href="#sec-color">查看色彩与对比度</a>
+    </div>
+
+    <div class="hero-stage">
+      <div class="showcase">
+        <div class="showcase-copy">
+          <span class="new-tag">全新</span>
+          <h2 class="title-1">Lumen Book 14</h2>
+          <p class="lead">薄至 11.3 毫米，安静地跑满 22 小时。</p>
+        </div>
+        <div class="hero-meta">
+          <a class="btn btn-primary btn-pill" href="#sec-compare">了解更多</a>
+          <a class="btn btn-outline btn-pill" href="#sec-compare">比较机型</a>
+        </div>
+        <svg class="device hero-art" viewBox="0 0 720 440" role="img" aria-label="一台打开的极简笔记本电脑插画"><use href="#dv-laptop"/></svg>
+      </div>
+    </div>
+
+    <dl class="facts">
+      <div><dt>交互色</dt><dd>1<small>种</small></dd></div>
+      <div><dt>次文字对比</dt><dd>6.4<small>: 1</small></dd></div>
+      <div><dt>卡片圆角</dt><dd>18<small>px</small></dd></div>
+      <div><dt>主题</dt><dd>2<small>套</small></dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="sec-color" aria-labelledby="h-color">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">01</span>Color</p><h2 id="h-color">色彩</h2></div>
+      <p>九成是白与雾灰，层次靠材质而不是颜色。精密海蓝只出现在可以点的东西上：主按钮、链接、选中、开关。状态色一律「浅底 + 同色深字」。</p>
+    </div>
+
+    <div class="swatch-big">
+      <figure class="sw-card">
+        <div class="sw-chip" style="background: var(--color-bg); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-line);"><span class="ratio-tag" style="background: var(--color-surface);">深炭字 16.8 : 1</span><div><b>画布</b><br><span>#FFFFFF</span></div></div>
+        <figcaption><strong>--color-bg</strong>整页底色，大面积留白的「纸」。</figcaption>
+      </figure>
+      <figure class="sw-card">
+        <div class="sw-chip" style="background: var(--color-surface); color: var(--color-text);"><span class="ratio-tag" style="background: var(--color-bg);">次文字 5.9 : 1</span><div><b>素瓷雾灰</b><br><span>#F5F5F7</span></div></div>
+        <figcaption><strong>--color-surface</strong>卡片、展示台、分组清单的槽。</figcaption>
+      </figure>
+      <figure class="sw-card">
+        <div class="sw-chip" style="background: var(--color-text); color: var(--color-bg);"><span class="ratio-tag" style="background: color-mix(in srgb, var(--color-bg) 14%, var(--color-text));">对白 16.8 : 1</span><div><b>深炭</b><br><span>#1D1D1F</span></div></div>
+        <figcaption><strong>--color-text</strong>标题、正文、深色亮点卡。</figcaption>
+      </figure>
+      <figure class="sw-card">
+        <div class="sw-chip" style="background: var(--color-primary); color: var(--color-primary-ink);"><span class="ratio-tag" style="background: var(--color-primary-hover);">白字 5.6 : 1</span><div><b>精密海蓝</b><br><span>#0066CC · 悬停 #004FA3</span></div></div>
+        <figcaption><strong>--color-primary</strong>唯一的交互色；一屏一个实心主按钮。</figcaption>
+      </figure>
+    </div>
+
+    <div class="sub"><h3>中性色阶</h3><p>从画布到深炭八档；数字是放在白底上的文字对比度</p></div>
+    <div class="ramp">
+      <div style="background: #FFFFFF; color: #1D1D1F;"><b>画布</b><span><code>#FFFFFF</code><br>bg</span></div>
+      <div style="background: #F5F5F7; color: #1D1D1F;"><b>雾灰</b><span><code>#F5F5F7</code><br>surface</span></div>
+      <div style="background: #EAEAEF; color: #1D1D1F;"><b>次表面</b><span><code>#EAEAEF</code><br>surface-2</span></div>
+      <div style="background: #E3E3E8; color: #1D1D1F;"><b>发丝线</b><span><code>#E3E3E8</code><br>line · 1.3</span></div>
+      <div style="background: #A4A4AC; color: #1D1D1F;"><b>控件边</b><span><code>#A4A4AC</code><br>line-strong · 2.5</span></div>
+      <div style="background: #86868E; color: #1D1D1F;"><b>第三级</b><span><code>#86868E</code><br>subtle · 3.6</span></div>
+      <div style="background: #5E5E66; color: #FFFFFF;"><b>次文字</b><span><code>#5E5E66</code><br>muted · 6.4</span></div>
+      <div style="background: #1D1D1F; color: #F5F5F7;"><b>深炭</b><span><code>#1D1D1F</code><br>text · 16.8</span></div>
+    </div>
+
+    <div class="sub"><h3>状态与浅底</h3><p>浅底上放同色深字，对比都在 4.7 : 1 以上；出错一定配图标和一句说明</p></div>
+    <div class="states">
+      <div class="state">
+        <div class="state-pair"><i style="background: var(--color-primary-soft); color: var(--color-primary);">4.96</i><i style="background: var(--color-primary); color: var(--color-primary-ink);">5.57</i></div>
+        <p><strong>海蓝 · 信息 / 选中</strong><span class="v">#0066CC · #EAF3FC</span></p>
+      </div>
+      <div class="state">
+        <div class="state-pair"><i style="background: var(--color-success-soft); color: var(--color-success);">4.73</i><i style="background: var(--color-success); color: var(--color-bg);">5.31</i></div>
+        <p><strong>苔绿 · 完成 / 已连接</strong><span class="v">#1E7B3E · #E9F5EC</span></p>
+      </div>
+      <div class="state">
+        <div class="state-pair"><i style="background: var(--color-warning-soft); color: var(--color-warning);">5.32</i><i style="background: var(--color-warning-fill); color: var(--color-text);">7.71</i></div>
+        <p><strong>琥珀 · 待处理 / 电量低</strong><span class="v">#8C5A00 · #FCF3E1</span></p>
+      </div>
+      <div class="state">
+        <div class="state-pair"><i style="background: var(--color-danger-soft); color: var(--color-danger);">4.98</i><i style="background: var(--color-danger); color: var(--color-danger-ink);">5.73</i></div>
+        <p><strong>珊瑚红 · 出错 / 抹掉</strong><span class="v">#C4262E · #FCEBEC</span></p>
+      </div>
+    </div>
+
+    <div class="sub"><h3>用量</h3><p>一屏的大致面积比例</p></div>
+    <div class="usage">
+      <i style="width: 70%; background: var(--color-bg); color: var(--color-muted);">画布 70%</i>
+      <i style="width: 18%; background: var(--color-surface); color: var(--color-muted);">雾灰 18%</i>
+      <i style="width: 8%; background: var(--color-text); color: var(--color-bg);">深炭 8%</i>
+      <i style="width: 4%; background: var(--color-primary); color: var(--color-primary-ink);">4%</i>
+    </div>
+
+    <div class="rules">
+      <div class="do"><span class="mark"><svg><use href="#i-check"/></svg></span><p><b>宜：用材质分层</b>白卡放在雾灰槽里、雾灰卡放在白画布上；层次靠底色和圆角，而不是描边和阴影。</p></div>
+      <div class="dont"><span class="mark"><svg><use href="#i-x"/></svg></span><p><b>忌：第二种品牌色</b>不加紫、不加渐变、不给标题上色。海蓝一旦用来装饰，用户就分不清哪里能点。</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-type" aria-labelledby="h-type">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">02</span>Typography</p><h2 id="h-type">字体</h2></div>
+      <p>一律系统黑体。大标题 600 / 700 字重、字距收紧到 -0.025em，正文 17px、行高 1.75 留足呼吸；数字一律等宽对齐。</p>
+    </div>
+
+    <div class="type-row"><div class="k">Display<small>.display</small></div><div class="s" style="font: var(--weight-bold) 80px/1.06 var(--font-display); letter-spacing: var(--tracking-display);">安静的力量</div><div class="spec">80 / 1.06 · 700<br>-0.025em</div></div>
+    <div class="type-row"><div class="k">Title 1<small>.title-1</small></div><div class="s" style="font: var(--weight-bold) 48px/1.18 var(--font-display); letter-spacing: var(--tracking-display);">一整天，只需一次充电</div><div class="spec">48 / 1.18 · 700<br>-0.025em</div></div>
+    <div class="type-row"><div class="k">Title 2<small>.title-2</small></div><div class="s" style="font: var(--weight-semibold) 40px/1.18 var(--font-display); letter-spacing: var(--tracking-display);">每一处细节都经过打磨</div><div class="spec">40 / 1.18 · 600<br>-0.025em</div></div>
+    <div class="type-row"><div class="k">Title 3<small>.title-3</small></div><div class="s" style="font: var(--weight-semibold) 28px/1.25 var(--font-display); letter-spacing: var(--tracking-title);">显示与亮度</div><div class="spec">28 / 1.25 · 600<br>-0.015em</div></div>
+    <div class="type-row"><div class="k">Headline<small>.headline</small></div><div class="s" style="font: var(--weight-semibold) 21px/1.35 var(--font-sans); letter-spacing: var(--tracking-title);">三种外观，同一份质感</div><div class="spec">21 / 1.35 · 600</div></div>
+    <div class="type-row"><div class="k">Body<small>.body</small></div><div class="s body">机身由一整块再生铝切削而成，转轴的阻尼经过上千次调校，单指就能平稳打开；键程 1 毫米，回弹干脆、声音很轻。</div><div class="spec">17 / 1.75 · 400</div></div>
+    <div class="type-row"><div class="k">Callout<small>.callout</small></div><div class="s callout">界面正文、清单、按钮。设置项和表单都用这一档。</div><div class="spec">15 / 1.6 · 400</div></div>
+    <div class="type-row"><div class="k">Footnote<small>.footnote · .caption</small></div><div class="s"><p class="footnote">续航数据为实验室条件下的连续视频播放结果，实际表现因使用而异。</p><p class="caption" style="margin-top: 6px;">更新于 12 月 5 日 · 版本 1.0</p></div><div class="spec">13 / 1.6 · 400<br>12 / 1.4 · 500</div></div>
+
+    <div class="tracking-cmp">
+      <div class="demo"><p class="lab"><span>收紧字距 · 推荐</span><code>letter-spacing: -0.025em</code></p><div class="t" style="letter-spacing: -0.025em;">Lumen Book 14</div></div>
+      <div class="demo"><p class="lab"><span>默认字距 · 大字显得松散</span><code>letter-spacing: 0</code></p><div class="t" style="letter-spacing: 0; color: var(--color-muted);">Lumen Book 14</div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-space" aria-labelledby="h-space">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">03</span>Space · Radius · Material</p><h2 id="h-space">间距、圆角与材质</h2></div>
+      <p>4px 起步；组件内 8–24，卡片之间 16–20，区块之间 48–80。圆角按层级：控件 10、卡片 18、展示台 28，按钮全胶囊。阴影极轻，只给浮起来的东西。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="demo demo-white">
+        <p class="lab"><span>间距阶梯</span><code>--space-*</code></p>
+        <div class="space-list">
+          <div class="space-row"><b>space-1</b><span>4px</span><i style="width: 4px;"></i></div>
+          <div class="space-row"><b>space-2</b><span>8px</span><i style="width: 8px;"></i></div>
+          <div class="space-row"><b>space-3</b><span>12px</span><i style="width: 12px;"></i></div>
+          <div class="space-row"><b>space-4</b><span>16px</span><i style="width: 16px;"></i></div>
+          <div class="space-row"><b>space-6</b><span>24px</span><i style="width: 24px;"></i></div>
+          <div class="space-row"><b>space-7</b><span>32px</span><i style="width: 32px;"></i></div>
+          <div class="space-row"><b>space-9</b><span>48px · 区块</span><i style="width: 48px;"></i></div>
+          <div class="space-row"><b>space-10</b><span>64px · 区块</span><i style="width: 64px;"></i></div>
+          <div class="space-row"><b>space-11</b><span>80px · 区块</span><i style="width: 80px;"></i></div>
+          <div class="space-row"><b>space-13</b><span>128px · 首屏</span><i style="width: 128px;"></i></div>
+        </div>
+      </div>
+      <div class="demo">
+        <p class="lab"><span>圆角</span><code>--radius-*</code></p>
+        <div class="radii">
+          <div class="radius"><i style="border-radius: 6px;"></i><span><b>xs · 6</b>角标、色块</span></div>
+          <div class="radius"><i style="border-radius: 8px;"></i><span><b>sm · 8</b>小按钮、菜单项</span></div>
+          <div class="radius"><i style="border-radius: 10px;"></i><span><b>md · 10</b>控件、规整按钮</span></div>
+          <div class="radius"><i style="border-radius: 14px;"></i><span><b>lg · 14</b>菜单、清单</span></div>
+          <div class="radius"><i style="border-radius: 18px;"></i><span><b>xl · 18</b>卡片、模态框</span></div>
+          <div class="radius"><i style="border-radius: 28px;"></i><span><b>2xl · 28</b>展示台、亮点卡</span></div>
+          <div class="radius" style="grid-column: span 2;"><i style="border-radius: 999px;"></i><span><b>full · 999</b>胶囊按钮、开关、分段控制器</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub"><h3>弥散微阴影</h3><p>四档，多层叠加、透明度不超过 16%；深色主题改用一圈 6% 的亮边表达高度</p></div>
+    <div class="elev">
+      <div style="box-shadow: var(--shadow-xs);"><b>shadow-xs</b>白卡贴在雾灰上</div>
+      <div style="box-shadow: var(--shadow-sm);"><b>shadow-sm</b>按钮按下、小浮层</div>
+      <div style="box-shadow: var(--shadow-md);"><b>shadow-md</b>卡片悬停、下拉菜单</div>
+      <div style="box-shadow: var(--shadow-lg);"><b>shadow-lg</b>模态框、轻提示</div>
+    </div>
+
+    <div class="sub"><h3>雾面</h3><p>半透明白 72% + 16px 背景模糊 + 180% 饱和度：只给贴顶导航、轻提示、浮动工具条</p></div>
+    <div class="glass-demo">
+      <svg class="device" viewBox="0 0 720 440" aria-hidden="true"><use href="#dv-laptop"/></svg>
+      <div class="navbar navbar-static">
+        <div class="navbar-inner">
+          <span class="navbar-brand"><span class="brand-mark"><svg viewBox="0 0 16 16"><use href="#i-mark"/></svg></span>Lumen</span>
+          <ul class="navbar-links"><li><a href="#sec-space" aria-current="page">笔记本</a></li><li><a href="#sec-space">平板</a></li><li><a href="#sec-space">音频</a></li><li><a href="#sec-space">配件</a></li></ul>
+          <div class="navbar-actions"><span class="btn btn-icon btn-sm btn-plain" aria-label="搜索"><svg><use href="#i-search"/></svg></span><span class="btn btn-sm btn-primary btn-pill">购买</span></div>
+        </div>
+      </div>
+      <div class="toast"><svg class="toast-ok"><use href="#i-ok"/></svg>已加入购物袋 · Lumen Book 14</div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-buttons" aria-labelledby="h-buttons">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">04</span>Buttons</p><h2 id="h-buttons">按钮层级</h2></div>
+      <p>五级层级从重到轻：实心海蓝、雾灰、海蓝浅底、描边、纯文字。营销页用全胶囊，工具软件用 10px 规整圆角；同一个界面只选一种形状。</p>
+    </div>
+
+    <div class="demo demo-white">
+      <div class="btn-matrix">
+        <span></span>
+        <span class="h">主要<small>.btn-primary</small></span>
+        <span class="h">次要<small>.btn-secondary</small></span>
+        <span class="h">浅底<small>.btn-tinted</small></span>
+        <span class="h">描边<small>.btn-outline</small></span>
+        <span class="h">文字<small>.btn-plain</small></span>
+
+        <span class="h">胶囊 · 营销页<small>.btn-pill</small></span>
+        <span><a class="btn btn-primary btn-pill" href="#sec-buttons">立即购买</a></span>
+        <span><a class="btn btn-secondary btn-pill" href="#sec-buttons">加入心愿单</a></span>
+        <span><a class="btn btn-tinted btn-pill" href="#sec-buttons">以旧换新</a></span>
+        <span><a class="btn btn-outline btn-pill" href="#sec-buttons">比较机型</a></span>
+        <span><a class="btn btn-plain link-chevron" href="#sec-buttons">了解更多</a></span>
+
+        <span class="h">规整 · 工具软件<small>10px</small></span>
+        <span><button class="btn btn-primary" type="button">保存更改</button></span>
+        <span><button class="btn btn-secondary" type="button">取消</button></span>
+        <span><button class="btn btn-tinted" type="button"><svg><use href="#i-refresh"/></svg>同步</button></span>
+        <span><button class="btn btn-outline" type="button"><svg><use href="#i-share"/></svg>共享</button></span>
+        <span><button class="btn btn-plain" type="button">稍后提醒</button></span>
+
+        <span class="h">禁用<small>[disabled]</small></span>
+        <span><button class="btn btn-primary btn-pill" type="button" disabled>已售罄</button></span>
+        <span><button class="btn btn-secondary" type="button" disabled>取消</button></span>
+        <span><button class="btn btn-tinted" type="button" disabled>同步</button></span>
+        <span><button class="btn btn-outline" type="button" disabled>共享</button></span>
+        <span><button class="btn btn-plain" type="button" disabled>稍后</button></span>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 20px;">
+      <div class="demo">
+        <p class="lab"><span>尺寸</span><code>sm 32 · md 40 · lg 48 · xl 56</code></p>
+        <div class="stack" style="justify-items: start;">
+          <a class="btn btn-primary btn-pill btn-xl" href="#sec-buttons">预订 Lumen Book 14</a>
+          <a class="btn btn-primary btn-pill btn-lg" href="#sec-buttons">立即购买</a>
+          <div class="row"><a class="btn btn-primary btn-pill" href="#sec-buttons">购买</a><a class="btn btn-primary btn-pill btn-sm" href="#sec-buttons">购买</a></div>
+        </div>
+      </div>
+      <div class="demo">
+        <p class="lab"><span>图标 · 深色 · 危险</span><code>.btn-icon .btn-danger</code></p>
+        <div class="stack">
+          <div class="row">
+            <button class="btn btn-icon btn-secondary" type="button" aria-label="搜索"><svg><use href="#i-search"/></svg></button>
+            <button class="btn btn-icon btn-secondary" type="button" aria-label="共享"><svg><use href="#i-share"/></svg></button>
+            <button class="btn btn-icon btn-tinted" type="button" aria-label="下载"><svg><use href="#i-download"/></svg></button>
+            <button class="btn btn-icon btn-primary" type="button" aria-label="新建"><svg><use href="#i-plus"/></svg></button>
+            <button class="btn btn-icon btn-plain" type="button" aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+          </div>
+          <div class="row"><button class="btn btn-dark btn-pill" type="button">预约体验</button><button class="btn btn-danger" type="button"><svg><use href="#i-trash"/></svg>移除设备</button></div>
+          <div class="row"><button class="btn btn-danger-solid" type="button">抹掉所有内容</button></div>
+        </div>
+      </div>
+      <div class="demo">
+        <p class="lab"><span>按钮组 · 撑满</span><code>.btn-group .btn-block</code></p>
+        <div class="stack">
+          <div class="btn-group"><button class="btn btn-secondary" type="button">上一步</button><button class="btn btn-primary" type="button">继续</button></div>
+          <button class="btn btn-primary btn-lg btn-block btn-pill" type="button">结算 · ¥8,499</button>
+          <button class="btn btn-secondary btn-block btn-pill" type="button"><svg><use href="#i-box"/></svg>查看配送时间</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="do"><span class="mark"><svg><use href="#i-check"/></svg></span><p><b>宜：一屏一个实心海蓝</b>主动作用实心，其余降到雾灰、浅底或文字。破坏性动作用珊瑚红浅底，确认框里才用实心红。</p></div>
+      <div class="dont"><span class="mark"><svg><use href="#i-x"/></svg></span><p><b>忌：胶囊和方角混排</b>同一组按钮形状要一致；也别给按钮加渐变、外发光或粗投影，按下只做 0.98 的轻缩放。</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-showcase" aria-labelledby="h-showcase">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">05</span>Product Showcase</p><h2 id="h-showcase">产品展示</h2></div>
+      <p>硬件放在雾灰展示台上，四周留足白。插画只用 <span class="mono">--device-*</span> 变量上色，深色主题里机身、屏幕、高光会自己换。</p>
+    </div>
+
+    <div class="showcase showcase-split">
+      <div class="showcase-copy">
+        <span class="new-tag">新款</span>
+        <h3 class="title-1">Lumen Pad 11</h3>
+        <p class="lead">一块 11 英寸的安静画布。<strong>纸感屏幕</strong>、整机 458 克，带去任何地方都不觉得重。</p>
+        <ul class="finishes" aria-label="外观">
+          <li><button class="finish" type="button" style="--sw: #E4E4E9;" aria-pressed="true" aria-label="素瓷银"></button></li>
+          <li><button class="finish" type="button" style="--sw: #3B3C42;" aria-label="深空灰"></button></li>
+          <li><button class="finish" type="button" style="--sw: #D9E3EE;" aria-label="雾蓝"></button></li>
+          <li><button class="finish" type="button" style="--sw: #EFE6DA;" aria-label="暖砂"></button></li>
+          <li class="caption">素瓷银</li>
+        </ul>
+        <div class="split-meta">
+          <div><b>458 g</b><span>整机重量</span></div>
+          <div><b>5.9 mm</b><span>机身厚度</span></div>
+          <div><b>120 Hz</b><span>自适应刷新</span></div>
+        </div>
+        <div class="btn-group" style="margin-top: 16px;"><a class="btn btn-primary btn-pill" href="#sec-showcase">购买</a><a class="btn btn-plain link-chevron" href="#sec-showcase">了解更多</a></div>
+        <p class="price"><b>¥3,999</b> 起，或每月 ¥333 起分 12 期</p>
+      </div>
+      <svg class="device art-tablet" viewBox="0 0 340 440" role="img" aria-label="一台竖放的平板电脑插画"><use href="#dv-tablet"/></svg>
+    </div>
+
+    <div class="grid-3" style="margin-top: 20px;">
+      <article class="product-card">
+        <div class="product-card-head"><p class="eyebrow eyebrow-accent">新款</p><h3 class="headline">Lumen Book 14</h3><p class="callout">22 小时续航，11.3 毫米。</p></div>
+        <div class="product-art"><svg class="device" viewBox="0 0 720 440" aria-hidden="true" style="height: 168px;"><use href="#dv-laptop"/></svg></div>
+        <div class="product-card-foot"><p class="price"><b>¥8,499</b> 起</p><a class="btn btn-sm btn-primary btn-pill" href="#sec-compare">购买</a></div>
+      </article>
+      <article class="product-card">
+        <div class="product-card-head"><p class="eyebrow">家居音频</p><h3 class="headline">Lumen Dot</h3><p class="callout">一颗会自己调音的小球。</p></div>
+        <div class="product-art"><svg class="device" viewBox="0 0 300 300" aria-hidden="true"><use href="#dv-dot"/></svg></div>
+        <div class="product-card-foot"><p class="price"><b>¥1,299</b></p><a class="btn btn-sm btn-primary btn-pill" href="#sec-showcase">购买</a></div>
+      </article>
+      <article class="product-card">
+        <div class="product-card-head"><p class="eyebrow">随身音频</p><h3 class="headline">Lumen Buds</h3><p class="callout">主动降噪，充电盒 30 小时。</p></div>
+        <div class="product-art"><svg class="device" viewBox="0 0 320 260" aria-hidden="true" style="height: 170px;"><use href="#dv-buds"/></svg></div>
+        <div class="product-card-foot"><p class="price"><b>¥1,099</b></p><a class="btn btn-sm btn-primary btn-pill" href="#sec-showcase">购买</a></div>
+      </article>
+    </div>
+
+    <div class="features">
+      <div class="feature-row"><span class="feature-ico"><svg><use href="#i-chip"/></svg></span><div><h4>十核处理器</h4><p>日常剪辑、编译都安静完成，不开风扇。</p></div></div>
+      <div class="feature-row"><span class="feature-ico"><svg><use href="#i-batt"/></svg></span><div><h4>一整天续航</h4><p>充电 30 分钟，再用 9 小时。</p></div></div>
+      <div class="feature-row"><span class="feature-ico"><svg><use href="#i-leaf"/></svg></span><div><h4>再生铝机身</h4><p>机身 100% 再生铝，包装不含塑料。</p></div></div>
+      <div class="feature-row"><span class="feature-ico"><svg><use href="#i-hand"/></svg></span><div><h4>隐私优先</h4><p>数据默认只留在本机，同步全程加密。</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-compare" aria-labelledby="h-compare">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">06</span>Compare</p><h2 id="h-compare">规格对比矩阵</h2></div>
+      <p>按组分段，组名上方一道 2px 深炭线；推荐列整列铺海蓝浅底，表头放「推荐」胶囊。有 / 无用实心勾和短横，不用红叉。</p>
+    </div>
+
+    <div class="compare-wrap">
+      <table class="compare">
+        <colgroup><col class="c-label"><col><col><col></colgroup>
+        <thead>
+          <tr>
+            <th scope="col"><span class="eyebrow">选择适合你的机型</span></th>
+            <th scope="col"><div class="compare-head"><svg class="device compare-art" viewBox="0 0 720 440" aria-hidden="true"><use href="#dv-laptop"/></svg><span class="compare-name">Lumen Book 13</span><span class="compare-sub">轻便日常</span><span class="compare-price">¥6,499 <small>起</small></span></div></th>
+            <th scope="col" class="is-featured"><div class="compare-head"><svg class="device compare-art" viewBox="0 0 720 440" aria-hidden="true"><use href="#dv-laptop"/></svg><span class="badge-pill"><svg viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>推荐</span><span class="compare-name">Lumen Book 14</span><span class="compare-sub">性能与续航的平衡点</span><span class="compare-price">¥8,499 <small>起</small></span></div></th>
+            <th scope="col"><div class="compare-head"><svg class="device compare-art" viewBox="0 0 720 440" aria-hidden="true"><use href="#dv-laptop"/></svg><span class="compare-name">Lumen Book 16 Pro</span><span class="compare-sub">专业创作</span><span class="compare-price">¥14,999 <small>起</small></span></div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="compare-group"><th scope="rowgroup">显示</th><td></td><td class="is-featured"></td><td></td></tr>
+          <tr><th scope="row">屏幕尺寸</th><td>13.3 英寸</td><td class="is-featured">14.2 英寸</td><td>16.2 英寸</td></tr>
+          <tr><th scope="row">峰值亮度</th><td>600 尼特</td><td class="is-featured">1000 尼特<small>户外 1600 尼特</small></td><td>1600 尼特<small>户外 2000 尼特</small></td></tr>
+          <tr><th scope="row">自适应刷新率</th><td><span class="no" aria-label="无"><svg viewBox="0 0 24 24"><use href="#i-dash"/></svg></span></td><td class="is-featured"><span class="yes" aria-label="有"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span> 最高 120 Hz</td><td><span class="yes" aria-label="有"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span> 最高 120 Hz</td></tr>
+
+          <tr class="compare-group"><th scope="rowgroup">性能</th><td></td><td class="is-featured"></td><td></td></tr>
+          <tr><th scope="row">处理器</th><td>8 核</td><td class="is-featured">10 核</td><td>14 核</td></tr>
+          <tr><th scope="row">统一内存</th><td>16 GB</td><td class="is-featured">24 GB<small>可选 32 GB</small></td><td>36 GB<small>可选 64 GB</small></td></tr>
+          <tr><th scope="row">存储</th><td>512 GB</td><td class="is-featured">1 TB</td><td>1 TB<small>可选 4 TB</small></td></tr>
+
+          <tr class="compare-group"><th scope="rowgroup">续航与重量</th><td></td><td class="is-featured"></td><td></td></tr>
+          <tr><th scope="row">视频播放</th><td>最长 18 小时</td><td class="is-featured">最长 22 小时</td><td>最长 24 小时</td></tr>
+          <tr><th scope="row">重量</th><td>1.12 kg</td><td class="is-featured">1.24 kg</td><td>2.10 kg</td></tr>
+          <tr><th scope="row">无风扇静音设计</th><td><span class="yes" aria-label="有"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span></td><td class="is-featured"><span class="yes" aria-label="有"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span></td><td><span class="no" aria-label="无"><svg viewBox="0 0 24 24"><use href="#i-dash"/></svg></span></td></tr>
+
+          <tr class="compare-group"><th scope="rowgroup">接口与连接</th><td></td><td class="is-featured"></td><td></td></tr>
+          <tr><th scope="row">高速接口</th><td>2 个</td><td class="is-featured">3 个</td><td>3 个 + 读卡槽</td></tr>
+          <tr><th scope="row">外接显示器</th><td>1 台</td><td class="is-featured">2 台</td><td>4 台</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td></td><td><a class="btn btn-secondary btn-pill" href="#sec-compare">选择</a></td><td class="is-featured"><a class="btn btn-primary btn-pill" href="#sec-compare">选择 Lumen Book 14</a></td><td><a class="btn btn-secondary btn-pill" href="#sec-compare">选择</a></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-controls" aria-labelledby="h-controls">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">07</span>Controls</p><h2 id="h-controls">控件</h2></div>
+      <p>胶囊分段控制器、圆角拨动开关、步进滑块都是同一种手感：雾灰轨道、白色圆钮、海蓝表示「开」和「已选」。滑块是静态 CSS，用 <span class="mono">--value</span> 填 0–100。</p>
+    </div>
+
+    <div class="ctl-grid">
+      <div class="demo">
+        <p class="lab" style="margin: 0;"><span>胶囊分段控制器</span><code>.segmented</code></p>
+        <div class="segmented" role="group" aria-label="周期"><button type="button" aria-pressed="false">日</button><button type="button" aria-pressed="true">周</button><button type="button" aria-pressed="false">月</button><button type="button" aria-pressed="false">年</button></div>
+        <div class="segmented segmented-lg" role="group" aria-label="外观"><button type="button" aria-pressed="true"><svg><use href="#i-sun"/></svg>浅色</button><button type="button" aria-pressed="false"><svg><use href="#i-moon"/></svg>深色</button><button type="button" aria-pressed="false">自动</button></div>
+        <div class="segmented segmented-rect" role="group" aria-label="视图"><button type="button" aria-pressed="true" aria-label="网格"><svg><use href="#i-grid"/></svg></button><button type="button" aria-pressed="false" aria-label="列表"><svg><use href="#i-list"/></svg></button></div>
+        <div class="segmented segmented-block" role="group" aria-label="容量"><button type="button" aria-pressed="false">512 GB</button><button type="button" aria-pressed="true">1 TB</button><button type="button" aria-pressed="false">2 TB</button></div>
+      </div>
+
+      <div class="demo">
+        <p class="lab" style="margin: 0;"><span>圆角拨动开关</span><code>.switch[aria-checked]</code></p>
+        <div class="switch-list">
+          <div class="switch-field"><span>自动亮度<small>根据环境光调整</small></span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="自动亮度"></button></div>
+          <div class="switch-field"><span>低电量模式<small>减少后台活动</small></span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="低电量模式"></button></div>
+          <div class="switch-field"><span>开发者选项<small>由管理员锁定</small></span><button class="switch" type="button" role="switch" aria-checked="true" disabled aria-label="开发者选项"></button></div>
+          <div class="switch-field"><span>小号 · 表格行内</span><span class="row" style="gap: 10px;"><button class="switch switch-sm" type="button" role="switch" aria-checked="true" aria-label="小号开"></button><button class="switch switch-sm" type="button" role="switch" aria-checked="false" aria-label="小号关"></button></span></div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <p class="lab" style="margin: 0;"><span>步进滑块（静态轨道）</span><code>.slider --value</code></p>
+        <div>
+          <div class="slider-row"><svg><use href="#i-vol-lo"/></svg><div class="slider" style="--value: 62;" role="img" aria-label="音量 62%"><div class="slider-track"><div class="slider-fill"></div></div><div class="slider-thumb"></div></div><svg><use href="#i-vol-hi"/></svg></div>
+        </div>
+        <div>
+          <div class="slider-row"><svg><use href="#i-sun-sm"/></svg><div class="slider" style="--value: 75;" role="img" aria-label="亮度 第 4 档"><div class="slider-track"><div class="slider-fill"></div></div><div class="slider-steps"><i></i><i></i><i></i><i></i><i></i></div><div class="slider-thumb"></div></div><svg><use href="#i-sun"/></svg></div>
+          <div class="slider-labels" style="padding: 0 32px;"><span>省电</span><span>均衡</span><span>高性能</span></div>
+        </div>
+        <div class="switch-field"><span class="callout" style="color: var(--color-text);">每次打印份数</span><span class="stepper"><button type="button" aria-label="减少" disabled><svg><use href="#i-minus"/></svg></button><output>1</output><button type="button" aria-label="增加"><svg><use href="#i-plus"/></svg></button></span></div>
+        <div class="progress-item"><div><span>正在下载更新</span><b>68%</b></div><div class="progress"><i style="width: 68%;"></i></div></div>
+      </div>
+
+      <div class="demo">
+        <p class="lab" style="margin: 0;"><span>选项卡片</span><code>.option[aria-checked]</code></p>
+        <div class="stack" style="gap: 10px;" role="radiogroup" aria-label="内存">
+          <div class="option" role="radio" aria-checked="false"><div><b>24 GB 统一内存</b><span>适合日常与轻度创作</span></div><em>已含</em></div>
+          <div class="option" role="radio" aria-checked="true"><div><b>32 GB 统一内存</b><span>多开虚拟机、大型工程</span></div><em>+ ¥1,500</em></div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <p class="lab" style="margin: 0;"><span>复选 · 单选</span><code>.check .radio</code></p>
+        <div class="stack" style="gap: 14px;">
+          <label class="check"><input type="checkbox" checked> 自动下载更新</label>
+          <label class="check"><input type="checkbox"> 夜间安装</label>
+          <label class="check"><input type="checkbox" disabled> 测试版通道（不可用）</label>
+          <div class="hairline"></div>
+          <label class="radio"><input type="radio" name="r1" checked> 标准配送 · 免费</label>
+          <label class="radio"><input type="radio" name="r1"> 次日达 · ¥45</label>
+        </div>
+      </div>
+
+      <div class="demo">
+        <p class="lab" style="margin: 0;"><span>标签页 · 筛选 · 角标</span><code>.tabs .chip .tag .badge</code></p>
+        <div class="tabs" role="tablist"><button class="tab" type="button" role="tab" aria-selected="true">概览</button><button class="tab" type="button" role="tab" aria-selected="false">技术规格</button><button class="tab" type="button" role="tab" aria-selected="false">配件</button></div>
+        <div class="row" style="gap: 8px;"><button class="chip" type="button" aria-pressed="true">全部</button><button class="chip" type="button" aria-pressed="false">笔记本</button><button class="chip" type="button" aria-pressed="false">平板</button><button class="chip" type="button" aria-pressed="false">音频</button></div>
+        <div class="row" style="gap: 8px;"><span class="tag tag-blue">新款</span><span class="tag tag-green"><span class="dot dot-green"></span>有货</span><span class="tag tag-amber">预售</span><span class="tag tag-red">已售罄</span><span class="tag">二手官翻</span></div>
+        <div class="row" style="gap: 14px;"><span class="row" style="gap: 6px;">通知 <span class="badge">3</span></span><span class="row" style="gap: 6px;">更新 <span class="badge badge-blue">12</span></span><ol class="breadcrumb" style="margin-left: auto;"><li><a href="#sec-controls">设置</a></li><li><span aria-current="page">显示器</span></li></ol></div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="do"><span class="mark"><svg><use href="#i-check"/></svg></span><p><b>宜：分段控制器管 2–5 个互斥选项</b>切视图、切周期、切外观。选中段是浮起的白块，不是海蓝底，海蓝留给开关和按钮。</p></div>
+      <div class="dont"><span class="mark"><svg><use href="#i-x"/></svg></span><p><b>忌：用开关做「提交」</b>开关拨下去就立即生效；需要再点「保存」才生效的选项，用复选框。</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-settings" aria-labelledby="h-settings">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">08</span>Grouped Inset List</p><h2 id="h-settings">设置分组清单</h2></div>
+      <p>像一块精密的系统偏好面板：缩进的圆角分组、组标题在外、说明在下，行内分隔线从文字开始、不穿过图标。右侧放数值、开关或箭头，三者择一。</p>
+    </div>
+
+    <div class="grid-84">
+      <div class="window">
+        <div class="window-bar">系统设置</div>
+        <div class="window-body">
+          <nav class="window-side" aria-label="设置分类">
+            <div class="search"><svg><use href="#i-search"/></svg><input type="search" placeholder="搜索设置" aria-label="搜索设置"></div>
+            <a class="side-item" href="#sec-settings"><span class="settings-icon settings-icon-ink"><svg><use href="#i-user"/></svg></span>林知夏</a>
+            <div class="side-sep"></div>
+            <a class="side-item" href="#sec-settings"><span class="settings-icon"><svg><use href="#i-wifi"/></svg></span>无线局域网</a>
+            <a class="side-item" href="#sec-settings"><span class="settings-icon"><svg><use href="#i-share"/></svg></span>附近共享</a>
+            <a class="side-item" href="#sec-settings"><span class="settings-icon"><svg><use href="#i-bell"/></svg></span>通知</a>
+            <a class="side-item" href="#sec-settings"><span class="settings-icon"><svg><use href="#i-focus"/></svg></span>专注模式</a>
+            <div class="side-sep"></div>
+            <a class="side-item" href="#sec-settings"><span class="settings-icon"><svg><use href="#i-display"/></svg></span>显示器</a>
+            <a class="side-item" href="#sec-settings" aria-current="page"><span class="settings-icon"><svg><use href="#i-batt"/></svg></span>电池与续航</a>
+            <a class="side-item" href="#sec-settings"><span class="settings-icon"><svg><use href="#i-keyboard"/></svg></span>键盘</a>
+            <a class="side-item" href="#sec-settings"><span class="settings-icon"><svg><use href="#i-pad"/></svg></span>触控板</a>
+            <a class="side-item" href="#sec-settings"><span class="settings-icon"><svg><use href="#i-disk"/></svg></span>储存空间</a>
+            <a class="side-item" href="#sec-settings"><span class="settings-icon"><svg><use href="#i-hand"/></svg></span>隐私与安全</a>
+          </nav>
+          <div class="window-main">
+            <h3>电池与续航</h3>
+            <div>
+              <div class="settings-group">
+                <div class="batt-head">
+                  <svg class="ring" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle class="ring-track" cx="48" cy="48" r="40" stroke-width="9"/><circle class="ring-value ring-green" cx="48" cy="48" r="40" stroke-width="9" stroke-dasharray="211 252" transform="rotate(-90 48 48)"/></svg>
+                  <div><div class="num-big">84<small>%</small></div><p class="callout" style="margin-top: 6px;">约 17 小时 20 分钟后耗尽 · 电池健康 <b style="color: var(--color-text); font-weight: 600;">正常</b></p></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p class="settings-title">电源模式</p>
+              <ul class="settings-group settings-group-icons">
+                <li class="settings-row"><span class="settings-icon settings-icon-blue"><svg><use href="#i-bolt"/></svg></span><span class="settings-label">使用电池时<small>屏幕亮度与后台活动随之调整</small></span><span class="segmented segmented-rect" role="group" aria-label="电池模式"><button type="button" aria-pressed="false">省电</button><button type="button" aria-pressed="true">自动</button><button type="button" aria-pressed="false">高性能</button></span></li>
+                <li class="settings-row"><span class="settings-icon"><svg><use href="#i-leaf"/></svg></span><span class="settings-label">优化充电<small>学习你的作息，充到 80% 后暂停</small></span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="优化充电"></button></li>
+                <li class="settings-row"><span class="settings-icon"><svg><use href="#i-moon"/></svg></span><span class="settings-label">低电量模式</span><span class="settings-value">仅使用电池时</span><span class="chevron" aria-hidden="true"></span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="settings-title">显示</p>
+              <ul class="settings-group settings-group-icons">
+                <li class="settings-row"><span class="settings-icon"><svg><use href="#i-sun"/></svg></span><span class="settings-label">亮度</span><span style="flex: 0 1 220px; min-width: 0;"><span class="slider" style="--value: 64; display: block;" role="img" aria-label="亮度 64%"><span class="slider-track" style="display: block;"><span class="slider-fill" style="display: block;"></span></span><span class="slider-thumb" style="display: block;"></span></span></span></li>
+                <li class="settings-row"><span class="settings-icon"><svg><use href="#i-display"/></svg></span><span class="settings-label">闲置后关闭显示器</span><span class="settings-value">5 分钟</span><span class="chevron" aria-hidden="true"></span></li>
+                <li class="settings-row"><span class="settings-icon"><svg><use href="#i-refresh"/></svg></span><span class="settings-label">自适应刷新率</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="自适应刷新率"></button></li>
+              </ul>
+              <p class="settings-note">关闭后屏幕固定在 60 Hz，可多用大约 40 分钟。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-list">
+        <p class="phone-head">设置</p>
+        <div class="search"><svg><use href="#i-search"/></svg><input type="search" placeholder="搜索" aria-label="搜索"></div>
+        <div class="settings">
+          <ul class="settings-group">
+            <li><a class="settings-row settings-profile" href="#sec-settings"><span class="avatar avatar-lg avatar-blue">知</span><span class="settings-label"><b>林知夏</b><span>hello@example.com</span></span><span class="chevron" aria-hidden="true"></span></a></li>
+          </ul>
+          <div>
+            <ul class="settings-group settings-group-icons">
+              <li class="settings-row"><span class="settings-icon settings-icon-blue"><svg><use href="#i-wifi"/></svg></span><span class="settings-label">无线局域网</span><span class="settings-value">Studio-5G</span><span class="chevron" aria-hidden="true"></span></li>
+              <li class="settings-row"><span class="settings-icon"><svg><use href="#i-share"/></svg></span><span class="settings-label">附近共享</span><span class="settings-value">仅联系人</span><span class="chevron" aria-hidden="true"></span></li>
+              <li class="settings-row"><span class="settings-icon"><svg><use href="#i-focus"/></svg></span><span class="settings-label">专注模式</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="专注模式"></button></li>
+            </ul>
+          </div>
+          <div>
+            <p class="settings-title">通用</p>
+            <ul class="settings-group settings-group-icons">
+              <li class="settings-row"><span class="settings-icon"><svg><use href="#i-bell"/></svg></span><span class="settings-label">通知</span><span class="badge">2</span><span class="chevron" aria-hidden="true"></span></li>
+              <li class="settings-row"><span class="settings-icon"><svg><use href="#i-cloud"/></svg></span><span class="settings-label">云端同步</span><span class="settings-value"><span class="dot dot-green"></span>已同步</span></li>
+              <li class="settings-row"><span class="settings-icon"><svg><use href="#i-disk"/></svg></span><span class="settings-label">储存空间</span><span class="settings-value">412 / 1024 GB</span><span class="chevron" aria-hidden="true"></span></li>
+            </ul>
+          </div>
+          <ul class="settings-group">
+            <li class="settings-row settings-row-danger">移除这台设备</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="do"><span class="mark"><svg><use href="#i-check"/></svg></span><p><b>宜：分组标题在外、说明在下</b>组标题 13px 次文字，左缩进 16px 对齐行内文字；一组 3–7 行，超过就再分一组。</p></div>
+      <div class="dont"><span class="mark"><svg><use href="#i-x"/></svg></span><p><b>忌：给每个图标换一种颜色</b>图标用雾灰底 + 深炭线；只有当前最重要的一项可以用海蓝底。彩虹图标会把面板变成玩具。</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-metrics" aria-labelledby="h-metrics">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">09</span>Bento Highlights</p><h2 id="h-metrics">指标大数字</h2></div>
+      <p>12 栏 Bento 网格，大圆角 28px。一格只讲一个数字：数字 56–104px、字距 -0.035em，单位降一档灰字，下面一句话说清楚它意味着什么。</p>
+    </div>
+
+    <div class="bento">
+      <div class="tile tile-wide">
+        <div class="tile-row">
+          <div class="metric"><span class="metric-eyebrow">电池续航</span><p class="metric-value metric-value-xl">22<span class="metric-unit">小时</span></p></div>
+          <span class="delta"><svg><use href="#i-up"/></svg>比上一代多 4 小时</span>
+        </div>
+        <svg class="spark" viewBox="0 0 680 120" aria-hidden="true">
+          <path class="grid" d="M0 30H680M0 70H680M0 110H680"/>
+          <path class="area" d="M0 96 C80 92 120 84 180 78 S300 64 360 58 S480 40 540 34 S640 20 680 16 V120 H0Z"/>
+          <path class="line" d="M0 96 C80 92 120 84 180 78 S300 64 360 58 S480 40 540 34 S640 20 680 16"/>
+          <circle class="pt" cx="680" cy="16" r="6"/>
+        </svg>
+        <p class="metric-label">连续视频播放最长 <b>22 小时</b>，网页浏览最长 18 小时。</p>
+      </div>
+      <div class="tile tile-ink">
+        <div class="metric"><span class="metric-eyebrow" style="color: inherit; opacity: .7;">整机重量</span><p class="metric-value">1.24<span class="metric-unit">kg</span></p></div>
+        <div class="ink-list">
+          <div><span>Lumen Book 13</span><b>1.12 kg</b></div>
+          <div class="is-ours"><span>Lumen Book 14</span><b>1.24 kg</b></div>
+          <div><span>Lumen Book 16 Pro</span><b>2.10 kg</b></div>
+        </div>
+        <p class="metric-label">比一本精装书还轻，单手就能拿起。</p>
+      </div>
+
+      <div class="tile tile-blue">
+        <div class="metric"><span class="metric-eyebrow">图形性能</span><p class="metric-value">3.1<span class="metric-unit">×</span></p></div>
+        <p class="metric-label">相比上一代，渲染一段 4K 片段快 3.1 倍。</p>
+      </div>
+      <div class="tile">
+        <div class="tile-row" style="align-items: center;">
+          <div class="metric"><span class="metric-eyebrow">户外峰值亮度</span><p class="metric-value metric-value-md">1600</p><span class="metric-unit" style="font-size: 17px;">尼特</span></div>
+          <div class="ring-wrap"><svg class="ring" width="132" height="132" viewBox="0 0 132 132" aria-hidden="true"><circle class="ring-track" cx="66" cy="66" r="56" stroke-width="10"/><circle class="ring-value" cx="66" cy="66" r="56" stroke-width="10" stroke-dasharray="281 352" transform="rotate(-90 66 66)"/></svg><span>80%</span></div>
+        </div>
+        <p class="metric-label">正午阳光下依然清楚，自动亮度会帮你省电。</p>
+      </div>
+      <div class="tile tile-white">
+        <div class="metric"><span class="metric-eyebrow">机身厚度</span><p class="metric-value">11.3<span class="metric-unit">mm</span></p></div>
+        <p class="metric-label">最薄处只有一枚硬币叠两枚那么厚。</p>
+      </div>
+
+      <div class="tile tile-half">
+        <div class="metric"><span class="metric-eyebrow">编译一个中型工程</span><p class="metric-value metric-value-md">2 分 08 秒</p></div>
+        <div class="meter">
+          <div class="meter-row is-ours"><span>Lumen Book 14</span><span class="meter-bar"><i style="width: 42%;"></i></span><b>128 s</b></div>
+          <div class="meter-row"><span>上一代</span><span class="meter-bar"><i style="width: 68%;"></i></span><b>206 s</b></div>
+          <div class="meter-row"><span>同价位均值</span><span class="meter-bar"><i style="width: 92%;"></i></span><b>281 s</b></div>
+        </div>
+      </div>
+      <div class="tile tile-half" style="flex-direction: row; align-items: stretch;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-width: 0; flex: 1;">
+          <div class="metric"><span class="metric-eyebrow">再生材料</span><p class="metric-value">100<span class="metric-unit">%</span></p></div>
+          <p class="metric-label">机身是 100% 再生铝，包装 100% 纤维材料，不含塑料。</p>
+        </div>
+        <div class="tile-art" style="flex: 0 0 210px;"><svg class="device" viewBox="0 0 320 260" aria-hidden="true"><use href="#dv-buds"/></svg></div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="do"><span class="mark"><svg><use href="#i-check"/></svg></span><p><b>宜：一格一个数字</b>深炭卡和海蓝浅底卡一屏各最多一张，用来点出最重要的那个数；其余是雾灰和白卡。</p></div>
+      <div class="dont"><span class="mark"><svg><use href="#i-x"/></svg></span><p><b>忌：数字没有参照</b>「3.1×」一定写清楚和谁比、比什么；不确定的数据加脚注说明测试条件。</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-forms" aria-labelledby="h-forms">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">10</span>Forms</p><h2 id="h-forms">表单与校验</h2></div>
+      <p>输入框 44px 高、10px 圆角，标签在上。聚焦是 1.5px 海蓝边加 4px 柔光晕；出错换珊瑚红并在下方说清「怎么改」，不只说「错了」。</p>
+    </div>
+
+    <div class="grid-75">
+      <form class="form-card form" aria-labelledby="f-title">
+        <div><h3 class="title-3" id="f-title">预约到店体验</h3><p class="callout" style="margin-top: 6px;">选一个时间，我们会准备好你想试的机型。</p></div>
+        <div class="form-grid">
+          <div class="field"><label class="label" for="f-name">姓名</label><input class="input" id="f-name" type="text" value="林知夏"></div>
+          <div class="field is-valid"><label class="label" for="f-mail">邮箱</label><div class="input-group input-group-suffix"><svg><use href="#i-mail"/></svg><input class="input" id="f-mail" type="email" value="hello@example.com"><svg class="state-ico"><use href="#i-ok"/></svg></div></div>
+          <div class="field"><label class="label" for="f-model">想体验的机型</label><select class="select" id="f-model"><option>Lumen Book 14</option><option>Lumen Book 16 Pro</option><option>Lumen Pad 11</option></select></div>
+          <div class="field"><label class="label" for="f-date">日期</label><input class="input is-focus" id="f-date" type="text" value="12 月 14 日 周日 14:30"></div>
+          <div class="field is-invalid span-2"><label class="label" for="f-sn">旧机序列号 <small>选填 · 用于以旧换新估价</small></label><input class="input" id="f-sn" type="text" value="LMN-29X4" aria-invalid="true" aria-describedby="f-sn-err"><p class="error-text" id="f-sn-err"><svg><use href="#i-err"/></svg>序列号是 12 位字母或数字，在机身底部或「设置 · 关于本机」里能找到。</p></div>
+          <div class="field span-2"><label class="label" for="f-note">想了解的问题 <small>选填</small></label><textarea class="textarea" id="f-note" rows="3">想对比 14 和 16 英寸在剪辑 4K 视频时的发热和续航。</textarea><span class="counter">26 / 200</span></div>
+        </div>
+        <label class="check"><input type="checkbox" checked> 预约前一天提醒我</label>
+        <div class="form-foot"><p class="footnote">我们只会用这个邮箱联系你这次预约。</p><button class="btn btn-primary btn-pill btn-lg" type="submit">确认预约</button></div>
+      </form>
+
+      <div class="demo demo-white state-list">
+        <p class="lab" style="margin: 0;"><span>字段状态</span><code>.field .is-valid .is-invalid</code></p>
+        <div class="field"><label class="label" for="s1">默认</label><input class="input" id="s1" type="text" placeholder="输入设备名称"></div>
+        <div class="field"><label class="label" for="s2">聚焦</label><input class="input is-focus" id="s2" type="text" value="知夏的 Lumen Book"></div>
+        <div class="field is-valid"><label class="label" for="s3">通过</label><div class="input-group input-group-suffix"><input class="input" id="s3" type="text" value="Studio-5G" style="padding-left: 14px;"><svg class="state-ico"><use href="#i-ok"/></svg></div><p class="success-text"><svg><use href="#i-ok"/></svg>已连接，信号良好</p></div>
+        <div class="field is-invalid"><label class="label" for="s4">出错</label><input class="input" id="s4" type="text" value="1025" aria-invalid="true"><p class="error-text"><svg><use href="#i-err"/></svg>端口号要在 1–1024 之间</p></div>
+        <div class="field"><label class="label" for="s5">禁用</label><input class="input" id="s5" type="text" value="由管理员设定" disabled></div>
+        <div class="field"><label class="label" for="s6">带单位</label><div class="input-group"><span class="input-affix">GB</span><input class="input" id="s6" type="text" value="256" style="padding-left: 14px;"></div><p class="hint"><svg><use href="#i-info"/></svg>为系统更新至少保留 20 GB</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-feedback" aria-labelledby="h-feedback">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">11</span>Feedback</p><h2 id="h-feedback">轻提示与模态框</h2></div>
+      <p>轻提示是雾面胶囊，两到四秒自己走，只说结果；需要用户决定的才用模态框，标题是一个问题，按钮写动作本身。</p>
+    </div>
+
+    <div class="fb-grid">
+      <div class="stack" style="gap: 12px;">
+        <div class="notice"><svg><use href="#i-info"/></svg><div><b>有新的系统更新</b><p>版本 1.4 修复了外接显示器唤醒的问题。</p></div><a class="btn btn-sm btn-tinted btn-pill" href="#sec-feedback">更新</a></div>
+        <div class="notice notice-success"><svg><use href="#i-ok"/></svg><div><b>已备份到云端</b><p>今天 09:41 · 共 1,284 个项目</p></div><span></span></div>
+        <div class="notice notice-warning"><svg><use href="#i-warn"/></svg><div><b>电量低于 20%</b><p>已自动开启低电量模式。</p></div><button class="btn btn-icon btn-sm btn-plain" type="button" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+        <div class="notice notice-danger"><svg><use href="#i-err"/></svg><div><b>无法连接到打印机</b><p>确认打印机已开机，并与这台电脑在同一网络。</p></div><a class="btn btn-sm btn-plain" href="#sec-feedback">重试</a></div>
+
+        <p class="lab lab-gap" style="margin-bottom: 4px;"><span>轻提示</span><code>.toast .toast-dark</code></p>
+        <div class="toast-stack">
+          <div class="toast"><svg class="toast-ok"><use href="#i-ok"/></svg><div>已同步到所有设备<small>3 台设备 · 刚刚</small></div><a class="btn btn-tinted" href="#sec-feedback">查看</a></div>
+          <div class="toast toast-dark"><svg><use href="#i-trash"/></svg>已移到废纸篓<a class="btn btn-plain" href="#sec-feedback">撤销</a></div>
+          <div class="toast"><span class="spinner" aria-hidden="true"></span>正在准备更新…</div>
+        </div>
+      </div>
+
+      <div class="modal-stage">
+        <div class="ghost" aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
+        <div class="scrim scrim-inline">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+            <button class="btn btn-icon btn-sm btn-secondary modal-close" type="button" aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+            <span class="modal-icon"><svg><use href="#i-trash"/></svg></span>
+            <h3 id="m-title">抹掉这台 Lumen Book 14？</h3>
+            <p>所有文件、设置和应用都会被删除，且无法恢复。抹掉前，建议先完成一次云端备份。</p>
+            <label class="check"><input type="checkbox" checked> 先备份，再抹掉</label>
+            <div class="modal-actions"><button class="btn btn-secondary btn-pill" type="button">取消</button><button class="btn btn-danger-solid btn-pill" type="button">抹掉</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 20px;">
+      <div class="demo">
+        <p class="lab"><span>弹出菜单</span><code>.menu</code></p>
+        <ul class="menu">
+          <li><a class="menu-item" href="#sec-feedback"><svg><use href="#i-copy"/></svg>拷贝<span class="kbd">⌘C</span></a></li>
+          <li><a class="menu-item" href="#sec-feedback" aria-selected="true"><svg><use href="#i-share"/></svg>共享…</a></li>
+          <li><a class="menu-item" href="#sec-feedback"><svg><use href="#i-edit"/></svg>重命名</a></li>
+          <li class="menu-sep" role="separator"></li>
+          <li><a class="menu-item is-danger" href="#sec-feedback"><svg><use href="#i-trash"/></svg>移到废纸篓</a></li>
+        </ul>
+      </div>
+      <div class="demo">
+        <p class="lab"><span>进度 · 环 · 加载</span><code>.progress .ring .spinner</code></p>
+        <div class="stack" style="gap: 20px;">
+          <div class="progress-item"><div><span>正在传输照片</span><b>1,024 / 1,480</b></div><div class="progress"><i style="width: 69%;"></i></div></div>
+          <div class="progress-item"><div><span>储存空间</span><b>412 GB 已用</b></div><div class="progress progress-sm"><i style="width: 40%;"></i></div></div>
+          <div class="row" style="gap: 20px;">
+            <svg class="ring" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle class="ring-track" cx="28" cy="28" r="23" stroke-width="6"/><circle class="ring-value" cx="28" cy="28" r="23" stroke-width="6" stroke-dasharray="108 145" transform="rotate(-90 28 28)"/></svg>
+            <svg class="ring" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle class="ring-track" cx="28" cy="28" r="23" stroke-width="6"/><circle class="ring-value ring-amber" cx="28" cy="28" r="23" stroke-width="6" stroke-dasharray="26 145" transform="rotate(-90 28 28)"/></svg>
+            <span class="spinner" aria-label="加载中"></span>
+          </div>
+        </div>
+      </div>
+      <div class="demo demo-white" style="padding: 0;">
+        <div class="empty">
+          <span class="empty-art"><svg><use href="#i-box"/></svg></span>
+          <h4>还没有配对的设备</h4>
+          <p>把设备靠近这台电脑并打开它，它会出现在这里。</p>
+          <a class="btn btn-tinted btn-pill" href="#sec-feedback">手动添加</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="do"><span class="mark"><svg><use href="#i-check"/></svg></span><p><b>宜：按钮写动作本身</b>「抹掉」「移除」「更新」，而不是「确定」「是」。破坏性按钮放最右，旁边永远有「取消」。</p></div>
+      <div class="dont"><span class="mark"><svg><use href="#i-x"/></svg></span><p><b>忌：用模态框通知结果</b>「已保存」「已同步」用轻提示；模态框只给必须停下来做决定的事。</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-themes" aria-labelledby="h-themes">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="sec-no">12</span>Themes</p><h2 id="h-themes">素瓷与深空炭灰</h2></div>
+      <p>同一套变量换两组值。深色不用纯黑纯白：炭灰底 #111113、雾白字 #F5F5F7；高度靠亮一档的表面表达，海蓝文字调亮到 #4C9EF7。</p>
+    </div>
+
+    <div class="theme-pair">
+      <div>
+        <div class="theme-card" data-theme="light">
+          <div class="navbar navbar-static"><div class="navbar-inner"><span class="navbar-brand"><span class="brand-mark"><svg viewBox="0 0 16 16"><use href="#i-mark"/></svg></span>Lumen</span><span class="navbar-actions"><span class="btn btn-sm btn-primary btn-pill">购买</span></span></div></div>
+          <div class="theme-body">
+            <div class="theme-hero">
+              <p class="eyebrow eyebrow-accent">新款</p>
+              <h3 class="title-3">Lumen Book 14</h3>
+              <p class="callout">薄至 11.3 毫米，安静地跑满 22 小时。</p>
+              <svg class="device" viewBox="0 0 720 440" aria-hidden="true"><use href="#dv-laptop"/></svg>
+            </div>
+            <div class="theme-cols">
+              <ul class="settings-group settings-group-icons" style="background: var(--color-surface); box-shadow: none;">
+                <li class="settings-row"><span class="settings-icon" style="background: var(--color-elevated);"><svg><use href="#i-focus"/></svg></span><span class="settings-label">专注模式</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="专注模式"></button></li>
+                <li class="settings-row"><span class="settings-icon" style="background: var(--color-elevated);"><svg><use href="#i-bell"/></svg></span><span class="settings-label">通知</span><span class="settings-value">12</span><span class="chevron" aria-hidden="true"></span></li>
+              </ul>
+              <div class="stack" style="gap: 12px;">
+                <div class="segmented segmented-block" role="group" aria-label="外观"><button type="button" aria-pressed="true">浅色</button><button type="button" aria-pressed="false">深色</button></div>
+                <div class="row" style="gap: 8px;"><span class="btn btn-sm btn-primary btn-pill">购买</span><span class="btn btn-sm btn-secondary btn-pill">比较</span><span class="btn btn-sm btn-plain">了解更多</span></div>
+                <div class="mini-sw"><i style="background: var(--color-bg);"></i><i style="background: var(--color-surface);"></i><i style="background: var(--color-surface-2);"></i><i style="background: var(--color-muted);"></i><i style="background: var(--color-text);"></i><i style="background: var(--color-primary);"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="theme-cap"><span><b>素瓷 · 默认</b> <span class="mono">:root</span> 或 <span class="mono">data-theme="light"</span></span><span>主文字 16.8 : 1 · 次文字 6.4 : 1</span></div>
+      </div>
+
+      <div>
+        <div class="theme-card" data-theme="dark">
+          <div class="navbar navbar-static"><div class="navbar-inner"><span class="navbar-brand"><span class="brand-mark"><svg viewBox="0 0 16 16"><use href="#i-mark"/></svg></span>Lumen</span><span class="navbar-actions"><span class="btn btn-sm btn-primary btn-pill">购买</span></span></div></div>
+          <div class="theme-body">
+            <div class="theme-hero">
+              <p class="eyebrow eyebrow-accent">新款</p>
+              <h3 class="title-3">Lumen Book 14</h3>
+              <p class="callout">薄至 11.3 毫米，安静地跑满 22 小时。</p>
+              <svg class="device" viewBox="0 0 720 440" aria-hidden="true"><use href="#dv-laptop"/></svg>
+            </div>
+            <div class="theme-cols">
+              <ul class="settings-group settings-group-icons" style="background: var(--color-surface); box-shadow: none;">
+                <li class="settings-row"><span class="settings-icon" style="background: var(--color-elevated);"><svg><use href="#i-focus"/></svg></span><span class="settings-label">专注模式</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="专注模式"></button></li>
+                <li class="settings-row"><span class="settings-icon" style="background: var(--color-elevated);"><svg><use href="#i-bell"/></svg></span><span class="settings-label">通知</span><span class="settings-value">12</span><span class="chevron" aria-hidden="true"></span></li>
+              </ul>
+              <div class="stack" style="gap: 12px;">
+                <div class="segmented segmented-block" role="group" aria-label="外观"><button type="button" aria-pressed="false">浅色</button><button type="button" aria-pressed="true">深色</button></div>
+                <div class="row" style="gap: 8px;"><span class="btn btn-sm btn-primary btn-pill">购买</span><span class="btn btn-sm btn-secondary btn-pill">比较</span><span class="btn btn-sm btn-plain">了解更多</span></div>
+                <div class="mini-sw"><i style="background: var(--color-bg);"></i><i style="background: var(--color-surface);"></i><i style="background: var(--color-surface-2);"></i><i style="background: var(--color-muted);"></i><i style="background: var(--color-text);"></i><i style="background: var(--color-primary);"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="theme-cap"><span><b>深空炭灰</b> <span class="mono">data-theme="dark"</span></span><span>主文字 17.3 : 1 · 次文字 7.4 : 1 · 白字按钮 4.9 : 1</span></div>
+      </div>
+    </div>
+
+    <div class="sub"><h3>接入</h3><p>先 tokens 再 components；整页深色加在 html 上，局部深色加在那一块上</p></div>
+<pre class="code-block"><span class="c">&lt;!-- 每一屏的 head 里 --&gt;</span>
+&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="components.css"&gt;
+
+<span class="c">&lt;!-- 整页深色；局部深色就把 data-theme 加在那一块上 --&gt;</span>
+&lt;html <span class="k">data-theme="dark"</span>&gt;
+&lt;body class="canvas"&gt;</pre>
+  </section>
+
+</div>
+</main>
+
+<footer class="footer" style="margin-top: 96px;">
+  <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;">
+    <span>素瓷 Alabaster 设计系统 · 样张中的 Lumen 为虚构品牌，产品与数据均为示意。</span>
+    <span><a href="#top">回到顶部</a> · <a href="#sec-color">色彩</a> · <a href="#sec-themes">主题</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
