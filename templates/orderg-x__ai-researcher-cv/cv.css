@@ -1,0 +1,544 @@
+/* 三页共用：A4 纸面、页眉、左栏节标题 + 内容栏栅格、条目、论文、清单、求职信 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: var(--page-w);
+  height: var(--page-h);
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dt,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+.sheet {
+  width: var(--page-w);
+  height: var(--page-h);
+  padding: var(--m-top) var(--m-x) var(--m-bottom);
+}
+
+/* ── 页眉：姓名 + 拼音 | 方向标签；钴蓝细线；职位 | 联系方式 ───────────── */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-5);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.who {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.who h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-name);
+  font-weight: 700;
+  line-height: var(--lh-name);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.who .gloss {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.mast-side {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: end;
+  align-self: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  line-height: 18px;
+  padding: 2px 9px;
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-text-soft);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.rule-name {
+  grid-column: 1 / -1;
+  width: 56px;
+  height: 2px;
+  margin: 10px 0 14px;
+  background: var(--color-primary);
+}
+
+.lead {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.role {
+  font-size: var(--text-lead);
+  font-weight: 500;
+  line-height: var(--lh-lead);
+}
+
+.role-sub {
+  margin-top: 2px;
+  color: var(--color-text-soft);
+}
+
+.contact {
+  grid-column: 2;
+  justify-self: end;
+  align-self: end;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--lh-body);
+  color: var(--color-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.contact span {
+  display: block;
+}
+
+/* ── 正文：左栏节标题（序号 / 标题 / 外文小注），右侧内容栏，中间一条竖细线 ── */
+.cv {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sec);
+  padding-top: var(--gap-sec);
+}
+
+.cv::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--rail) + 7px);
+  width: 1px;
+  background: var(--color-line);
+}
+
+.sec {
+  display: grid;
+  grid-template-columns: var(--rail) var(--gutter) minmax(0, 1fr);
+}
+
+.sec-head {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1px;
+}
+
+.sec-no {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+}
+
+.sec-title {
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: var(--lh-lead);
+  white-space: nowrap;
+}
+
+.sec-gloss {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.sec-body {
+  grid-column: 3;
+  min-width: 0;
+}
+
+/* ── 条目：标题 + 右对齐的等宽年份，下面是说明行或要点 ────────────────── */
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--date-w);
+  column-gap: var(--space-4);
+}
+
+.entry + .entry {
+  margin-top: var(--gap-entry);
+}
+
+.entry-head {
+  grid-column: 1;
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: var(--lh-title);
+}
+
+.entry-head .thin {
+  font-weight: 400;
+  color: var(--color-text-soft);
+}
+
+.entry-date {
+  grid-column: 2;
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--lh-title);
+  color: var(--color-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.entry-line {
+  grid-column: 1 / -1;
+  color: var(--color-text-soft);
+}
+
+.entry-line + .entry-line {
+  margin-top: 1px;
+}
+
+/* 条目里的衬线小标题（博士论文题目） */
+.entry-line .ttl {
+  font-family: var(--font-serif);
+  font-size: var(--text-title);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.bullets {
+  grid-column: 1 / -1;
+  margin-top: 5px;
+  list-style: none;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 14px;
+  text-wrap: pretty;
+}
+
+.bullets li + li {
+  margin-top: 3px;
+}
+
+.bullets li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--color-muted);
+}
+
+.bullets strong {
+  font-weight: 600;
+}
+
+/* ── 论文：编号 | 作者 + 衬线论文题目 | 代表作标识；第二行出处 ───────────── */
+.papers {
+  list-style: none;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+}
+
+.paper + .paper {
+  margin-top: var(--gap-paper);
+}
+
+.paper-idx {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--lh-title);
+  color: var(--color-muted);
+}
+
+.paper.core .paper-idx {
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.paper-cite {
+  grid-column: 2;
+  grid-row: 1;
+  line-height: var(--lh-title);
+}
+
+.paper-name {
+  font-weight: 600;
+}
+
+.paper-ttl {
+  font-family: var(--font-serif);
+  font-size: var(--text-title);
+  font-weight: 700;
+}
+
+.paper-venue {
+  grid-column: 2 / -1;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  color: var(--color-muted);
+}
+
+.paper-venue .lit {
+  font-family: var(--font-sans);
+  color: var(--color-text-soft);
+}
+
+.paper-mark {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  margin: 2px 0 0 var(--space-3);
+  padding: 0 6px;
+  border: 1px solid var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* 英文论文题目更长（加 tail）：题目行通栏，代表作标识挪到第二行末尾 */
+.paper.tail .paper-cite {
+  grid-column: 2 / -1;
+}
+
+.paper.tail .paper-mark {
+  grid-row: 2;
+  margin-top: 0;
+}
+
+.paper.tail .paper-venue {
+  grid-column: 2;
+  padding-right: var(--space-4);
+}
+
+/* ── 清单：左侧等宽小标签 + 右侧文字（技术栈、荣誉）───────────────────── */
+.rows {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: var(--space-3);
+  row-gap: 3px;
+}
+
+.list {
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  column-gap: var(--space-3);
+}
+
+.list li + li {
+  margin-top: 3px;
+}
+
+.rows .k,
+.list .k {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--lh-body);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.rows .v,
+.list .v {
+  text-wrap: pretty;
+}
+
+/* ── 求职信：左栏写收件人 / 日期 / 主题，右侧是信的正文；竖细线和简历页对齐 ── */
+.doc {
+  position: relative;
+  padding-top: var(--gap-sec);
+}
+
+.doc::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--rail) + 7px);
+  width: 1px;
+  background: var(--color-line);
+}
+
+.doc-kind {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+}
+
+.doc-title {
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-soft);
+  white-space: nowrap;
+}
+
+.doc-gloss {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.memo {
+  display: grid;
+  grid-template-columns: var(--rail) var(--gutter) minmax(0, 1fr);
+  row-gap: var(--space-1);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.memo .k {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--lh-title);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.memo .k .en {
+  margin-left: var(--space-2);
+  letter-spacing: 0.06em;
+}
+
+.memo .v {
+  grid-column: 3;
+  font-weight: 500;
+  line-height: var(--lh-title);
+}
+
+.letter {
+  display: grid;
+  grid-template-columns: var(--rail) var(--gutter) minmax(0, 1fr);
+  padding-top: 36px;
+}
+
+.letter-body {
+  grid-column: 3;
+  font-size: var(--text-title);
+  line-height: 29px;
+  text-wrap: pretty;
+}
+
+.letter-body p + p {
+  margin-top: 14px;
+}
+
+.letter-body .lead-in {
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.close {
+  margin-top: 18px;
+}
+
+.sign {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+  margin-top: 36px;
+}
+
+.sig {
+  display: block;
+  flex: none;
+  width: 196px;
+  height: 56px;
+  color: var(--color-text);
+}
+
+.sign-name {
+  font-family: var(--font-serif);
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: var(--lh-lead);
+}
+
+.sign-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  color: var(--color-muted);
+}
+
+/* ── 英文页：拉丁字母不用字距，英文比中文占地方，节间距收 4px；节标题用全称，可在栏内折成两行 ── */
+html[lang="en"] {
+  --gap-sec: 22px;
+}
+
+html[lang="en"] .who h1 {
+  letter-spacing: 0;
+}
+
+html[lang="en"] .tag {
+  letter-spacing: 0.03em;
+}
+
+html[lang="en"] .sec-title {
+  white-space: normal;
+  letter-spacing: -0.02em;
+}
+
+html[lang="en"] .paper-mark {
+  letter-spacing: 0.04em;
+}
