@@ -1,0 +1,1114 @@
+/* 「衡金私行季度投研与对账套件」的版式：三张 A4 竖版纸面共用的纸面骨架、报头、表格、摘要卡、签字栏。
+   纸面固定 794×1123，内容从上往下排，页码靠 margin-top: auto 落在最底下；每屏字号只用六档（见 tokens.css）。
+   金额、占比、净值一律 tabular-nums 右对齐；短线和数字不折行。 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: var(--page-w);
+  height: var(--page-h);
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  line-height: 1.5;
+  font-variant-numeric: var(--numeric);
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+.sheet > * {
+  flex: none;
+}
+
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--page-w);
+  height: var(--page-h);
+  padding: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom);
+  overflow: hidden;
+  background: var(--color-paper);
+}
+
+/* ── 页眉：极轻的一行字 + 双线报头（粗墨线在上，细金线在下） ── */
+.runhead {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 18px;
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+.runhead .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+  letter-spacing: 0;
+}
+
+.runhead .brand .en {
+  color: var(--color-accent-deep);
+  letter-spacing: var(--tracking-caps);
+}
+
+.runhead svg {
+  display: block;
+}
+
+.rule2 {
+  flex: none;
+  margin-top: 8px;
+  border-top: var(--rule-mid) solid var(--color-rule);
+}
+
+.rule2::after {
+  content: "";
+  display: block;
+  height: var(--rule-thin);
+  margin-top: 3px;
+  background: var(--color-accent);
+}
+
+/* ── 页脚：细线、左机构、右页码 ── */
+.foot {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: var(--rule-thin) solid var(--color-line);
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.foot .pageno {
+  font-family: var(--font-mono);
+  color: var(--color-rule);
+}
+
+/* ── 单据抬头：标题 + 副题，右侧单号或总额 ── */
+.doc-head {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 16px 0 14px;
+  border-bottom: var(--rule-thin) solid var(--color-line);
+}
+
+.doc-head h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-24);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-rule);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.doc-head .sub {
+  margin-top: 6px;
+  font-size: var(--text-13);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.doc-head .ref {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  font-size: var(--text-13);
+  line-height: 1.5;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.doc-head .ref > span,
+.doc-head .ref > p {
+  display: block;
+}
+
+.doc-head .ref .big {
+  margin-top: 2px;
+}
+
+.doc-head .ref .no {
+  font-family: var(--font-mono);
+  color: var(--color-accent-deep);
+}
+
+
+
+/* ── 栏目题：金色短竖 + 题名，右侧一句说明 ── */
+.sec {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 20px 0 10px;
+}
+
+.sec h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.sec h2::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 14px;
+  background: var(--color-accent);
+}
+
+.sec .note {
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/* ── 基本信息条 ── */
+.meta {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: var(--rule-thin) solid var(--color-line);
+  border-bottom: var(--rule-thin) solid var(--color-line);
+}
+
+.meta-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cover-meta {
+  margin-top: 16px;
+}
+
+.meta > div {
+  padding: 10px 12px 10px 0;
+}
+
+.meta dt {
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.meta dd {
+  margin-top: 2px;
+  font-size: var(--text-14);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.gain {
+  color: var(--color-gain);
+}
+
+/* ── 封面报头：方形印记 + 机构 + 大标题，右侧报告期 ── */
+.mast {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.mast .seal {
+  flex: none;
+  display: block;
+  margin-top: 5px;
+}
+
+.seal-outer {
+  fill: var(--color-rule);
+}
+
+.seal-inner {
+  fill: none;
+  stroke: var(--color-accent);
+}
+
+.seal-glyph {
+  fill: var(--color-accent-light);
+  font-family: var(--font-serif);
+  font-weight: var(--weight-bold);
+}
+
+.mast-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.mast .org {
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-accent-deep);
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+.mast h1 {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: var(--text-56);
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+  color: var(--color-rule);
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+}
+
+.mast .org-en {
+  margin-top: 8px;
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  letter-spacing: var(--tracking-caps);
+  white-space: nowrap;
+}
+
+.period {
+  flex: none;
+  padding-top: 5px;
+  text-align: right;
+}
+
+.period-label {
+  display: block;
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.period-value {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: var(--text-18);
+  line-height: var(--leading-tight);
+  color: var(--color-rule);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.portfolio {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.pf-name {
+  font-family: var(--font-serif);
+  font-size: var(--text-18);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.pf-seat {
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  line-height: var(--leading-snug);
+  color: var(--color-accent-deep);
+  white-space: nowrap;
+}
+
+/* ── 核心财务摘要卡：2×2，白底细边，宋体金额 ── */
+.kpi {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.kpi-card {
+  padding: 12px 18px;
+  border: var(--rule-thin) solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.kpi-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-13);
+  line-height: var(--leading-snug);
+  color: var(--color-label);
+  white-space: nowrap;
+}
+
+.kpi-label::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+}
+
+.kpi-num {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: var(--text-32);
+  font-weight: var(--weight-bold);
+  line-height: 1.25;
+  color: var(--color-rule);
+  white-space: nowrap;
+}
+
+.kpi-num.gain {
+  color: var(--color-gain);
+}
+
+.kpi-unit {
+  margin-left: 8px;
+  font-family: var(--font-serif);
+  font-size: var(--text-18);
+  font-weight: var(--weight-regular);
+  color: var(--color-text);
+}
+
+.kpi-note {
+  margin-top: 4px;
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/* ── 净值走势图（内联 SVG） ── */
+.chart {
+  flex: none;
+  margin-top: 18px;
+}
+
+.chart .sec {
+  margin: 16px 0 8px;
+}
+
+.chart .stats {
+  display: flex;
+  gap: 18px;
+  font-size: var(--text-13);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.chart svg {
+  display: block;
+  margin-top: 8px;
+}
+
+.axis-text {
+  fill: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+
+.grid-line {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.grid-v {
+  stroke: #E8E3D8;
+  stroke-width: 1;
+}
+
+.base-line {
+  stroke: var(--color-rule);
+  stroke-width: 1;
+}
+
+.nav-area {
+  fill: url(#nav-area);
+}
+
+.nav-line {
+  fill: none;
+  stroke: var(--color-rule);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dot-start {
+  fill: var(--color-paper);
+  stroke: var(--color-rule);
+  stroke-width: 1.5;
+}
+
+.dot-end {
+  fill: var(--color-rule);
+}
+
+.dot-halo {
+  fill: var(--color-accent);
+  opacity: 0.28;
+}
+
+.value-start {
+  fill: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+}
+
+.value-end {
+  fill: var(--color-rule);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── 投资经理述评：三栏，上墨线 ── */
+.cols {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 18px;
+}
+
+.col {
+  border-top: var(--rule-thin) solid var(--color-rule);
+  padding-top: 10px;
+}
+
+.col h3 {
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-rule);
+  white-space: nowrap;
+}
+
+.col p {
+  margin-top: 6px;
+  font-size: var(--text-14);
+  line-height: var(--leading-loose);
+  color: var(--color-text);
+}
+
+/* ── 口径与免责说明 ── */
+.legal {
+  flex: none;
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  font-size: var(--text-12);
+  line-height: 1.6;
+  color: var(--color-label);
+}
+
+/* ── 表格：上线粗墨线、表头淡亚麻、行间浅石细线、合计行上单线下双线 ── */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.tbl th {
+  padding: 7px 10px;
+  font-size: var(--text-13);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--color-label);
+  background: var(--color-surface-2);
+  border-top: var(--rule-mid) solid var(--color-rule);
+  border-bottom: var(--rule-thin) solid var(--color-accent);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tbl td {
+  padding: 8px 10px;
+  font-size: var(--text-14);
+  line-height: var(--leading-snug);
+  border-bottom: var(--rule-thin) solid var(--color-line);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.tbl .r {
+  text-align: right;
+}
+
+.tbl tfoot td {
+  padding: 9px 10px;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-rule);
+  background: var(--color-paper);
+  border-top: var(--rule-thin) solid var(--color-rule);
+  border-bottom: var(--rule-double) double var(--color-rule);
+}
+
+.tbl .dash {
+  color: var(--color-muted);
+}
+
+.tbl-note {
+  margin-top: 8px;
+  font-size: var(--text-12);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* ── 资产配置分布条 + 图例 ── */
+.bar {
+  display: flex;
+  height: 14px;
+  background: var(--color-surface-2);
+}
+
+.seg {
+  display: block;
+  height: 100%;
+}
+
+.seg-fi {
+  width: 63.9%;
+  background: var(--color-rule);
+}
+
+.seg-eq {
+  width: 22.6%;
+  background: var(--jade);
+}
+
+.seg-cm {
+  width: 8.35%;
+  background: var(--color-accent);
+}
+
+.seg-ca {
+  width: 5.15%;
+  background: var(--stone);
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 8px;
+  border: var(--rule-thin) solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.lg {
+  padding: 8px 12px;
+}
+
+.lg + .lg {
+  border-left: var(--rule-thin) solid var(--color-line);
+}
+
+.lg-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.lg-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-13);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.sw {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+}
+
+.sw-fi {
+  background: var(--color-rule);
+}
+
+.sw-eq {
+  background: var(--jade);
+}
+
+.sw-cm {
+  background: var(--color-accent);
+}
+
+.sw-ca {
+  background: var(--stone);
+}
+
+.lg-w {
+  font-family: var(--font-serif);
+  font-size: var(--text-18);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-rule);
+  white-space: nowrap;
+}
+
+.lg-v {
+  margin-top: 2px;
+  font-size: var(--text-14);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.lg-n {
+  margin-top: 2px;
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/* ── 持仓明细表：八列宽度和为版心 686px ── */
+.hold .sec {
+  margin: 16px 0 8px;
+}
+
+.hold-tbl .c-idx {
+  width: 24px;
+}
+
+.hold-tbl .c-name {
+  width: 96px;
+}
+
+.hold-tbl .c-cat {
+  width: 76px;
+}
+
+.hold-tbl .c-risk {
+  width: 56px;
+}
+
+.hold-tbl .c-shares {
+  width: 112px;
+}
+
+.hold-tbl .c-mv {
+  width: 122px;
+}
+
+.hold-tbl .c-pnl {
+  width: 116px;
+}
+
+.hold-tbl .c-w {
+  width: 84px;
+}
+
+.hold-tbl th,
+.hold-tbl td {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.hold-tbl td {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.hold-tbl tfoot td {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.hold-tbl td.c-idx {
+  color: var(--color-muted);
+}
+
+.h-name {
+  display: block;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.h-code {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  line-height: 1.35;
+  color: var(--color-accent-deep);
+}
+
+.risk {
+  display: inline-block;
+  padding: 0 7px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  line-height: 18px;
+  color: var(--color-label);
+  background: var(--color-surface-2);
+}
+
+.risk.r1 {
+  color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.risk.r3 {
+  color: var(--color-warning);
+  background: var(--color-warning-soft);
+}
+
+.risk.r4 {
+  color: var(--color-gain);
+  background: var(--color-gain-soft);
+}
+
+/* ── 下半区：左收益归因表，右风险检视块 ── */
+.lower {
+  flex: none;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.lower .sec {
+  margin: 16px 0 8px;
+}
+
+.attr-tbl th,
+.attr-tbl td {
+  padding: 4px 8px;
+  font-size: var(--text-13);
+}
+
+.attr-tbl .c-bar {
+  width: 112px;
+}
+
+.attr-tbl .c-amt {
+  width: 112px;
+}
+
+.attr-tbl tfoot td {
+  padding: 5px 8px;
+}
+
+.attr-tbl tr.sub td {
+  font-weight: var(--weight-semibold);
+  color: var(--color-rule);
+  background: var(--color-surface-2);
+  border-top: var(--rule-thin) solid var(--color-rule);
+  border-bottom: 0;
+}
+
+.attr-tbl tr.fee td {
+  color: var(--color-muted);
+}
+
+.mini {
+  display: inline-block;
+  width: 44px;
+  height: 8px;
+  vertical-align: 1px;
+  background: var(--color-surface-2);
+}
+
+.mini i {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+}
+
+.pct {
+  display: inline-block;
+  width: 44px;
+  text-align: right;
+}
+
+.alloc .sec {
+  margin: 16px 0 8px;
+}
+
+.b311 {
+  width: 31.1%;
+}
+
+.b291 {
+  width: 29.1%;
+}
+
+.b241 {
+  width: 24.1%;
+}
+
+.b56 {
+  width: 5.6%;
+}
+
+.b101 {
+  width: 10.1%;
+}
+
+.risk-list {
+  border: var(--rule-thin) solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.risk-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 12px;
+}
+
+.risk-row + .risk-row {
+  border-top: var(--rule-thin) solid var(--color-line);
+}
+
+.risk-name {
+  font-size: var(--text-14);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.risk-limit {
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.risk-actual {
+  min-width: 58px;
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-rule);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pill {
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-12);
+  line-height: 18px;
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  white-space: nowrap;
+}
+
+/* ── 对账摘要：墨绿底四格，中间是加减等号 ── */
+.band {
+  display: grid;
+  grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1.2fr;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--color-rule);
+}
+
+.band .cell {
+  padding: 0 4px;
+}
+
+.band .end {
+  padding-left: 16px;
+  border-left: var(--rule-thin) solid rgba(247 246 242 / 0.3);
+}
+
+.b-label {
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-accent-light);
+  white-space: nowrap;
+}
+
+.b-num {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: var(--text-18);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-primary-ink);
+  white-space: nowrap;
+}
+
+.band .op {
+  text-align: center;
+  font-size: var(--text-18);
+  line-height: var(--leading-tight);
+  color: var(--color-accent-light);
+}
+
+/* ── 资金划拨明细表 ── */
+.flow-tbl .c-date {
+  width: 100px;
+}
+
+.flow-tbl .c-vno {
+  width: 108px;
+}
+
+.flow-tbl .c-in,
+.flow-tbl .c-out,
+.flow-tbl .c-bal {
+  width: 116px;
+}
+
+.flow-tbl td {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.f-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  color: var(--color-text);
+}
+
+.f-vno {
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  color: var(--color-accent-deep);
+}
+
+/* ── 对账服务提示 ── */
+.service {
+  margin-top: 22px;
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+}
+
+/* ── 落款：经办 / 复核双人签字栏，右侧圆形复核印签 ── */
+.sign {
+  flex: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.sign-role {
+  font-size: var(--text-13);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-label);
+  white-space: nowrap;
+}
+
+.sign-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 46px;
+  margin-top: 6px;
+  border-bottom: var(--rule-thin) solid var(--color-rule);
+}
+
+.sign-name {
+  margin-bottom: -5px;
+  padding: 0 6px;
+  font-family: var(--font-hand);
+  font-size: var(--text-24);
+  line-height: 1.2;
+  color: var(--color-ink-hand);
+  white-space: nowrap;
+}
+
+.sign-hint {
+  padding-bottom: 3px;
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.sign-meta {
+  margin-top: 6px;
+  font-size: var(--text-12);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.stamp {
+  position: absolute;
+  top: -16px;
+  right: 20px;
+  transform: rotate(-8deg);
+  opacity: 0.9;
+}
+
+.stamp-ring {
+  fill: none;
+  stroke: var(--color-seal);
+}
+
+.stamp-text {
+  fill: var(--color-seal);
+  font-family: var(--font-serif);
+  font-size: var(--text-13);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.8px;
+}
+
+.stamp-star {
+  fill: var(--color-seal);
+}
+
+.stamp-sub {
+  fill: var(--color-seal);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}

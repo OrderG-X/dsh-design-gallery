@@ -1,0 +1,81 @@
+/* 「衡金私行季度投研与对账套件」的设计变量：A4 竖版印刷单据（794×1123，96dpi 下的 210×297mm）。
+   象牙微暖白的纸、深松墨绿的主色、哑光古铜金的规则线；宋体衬线做标题和总额，黑体做正文表格，等宽体做单号与凭证号。
+   每屏先 link tokens.css，再 link doc.css。
+   字号只有六档，全部不小于 12px；金色只做线和图形，小字用深金（对比度过 4.5:1）。 */
+:root {
+  color-scheme: light;
+
+  /* 纸面：宽、高，四周留白 */
+  --page-w: 794px;
+  --page-h: 1123px;
+  --page-pad-x: 54px;
+  --page-pad-top: 38px;
+  --page-pad-bottom: 30px;
+
+  /* 颜色：按角色定义 */
+  --color-paper: #FDFCF9;             /* 纸底：象牙微暖白 */
+  --color-surface: #FFFFFF;           /* 表面：摘要卡、检视块 */
+  --color-surface-2: #EFECE4;         /* 次表面：表头、轨道 */
+  --color-text: #121F1A;              /* 正文 · 松墨（对纸底 16.5:1） */
+  --color-muted: #5F6B63;             /* 次要 · 石灰绿灰（对纸底 5.4:1） */
+  --color-label: #4F5B54;             /* 小标签（对次表面 6.0:1） */
+  --color-line: #DDD8CC;              /* 浅石线：行间分隔、卡片边 */
+  --color-rule: #0F2E26;              /* 规则线、合计线、大标题 */
+  --color-primary: #0F2E26;           /* 主色 · 深松墨绿 */
+  --color-primary-ink: #F7F6F2;       /* 墨绿底上的字（13.5:1） */
+  --color-accent: #9A7432;            /* 点缀 · 哑光古铜金（只做线和图形） */
+  --color-accent-deep: #7A5A1E;       /* 古铜金的小字：单号、凭证号（对纸底 6.2:1） */
+  --color-accent-light: #D4B36A;      /* 墨绿底上的金字（7.3:1） */
+  --color-accent-soft: #F3EBD9;       /* 金的浅底 */
+  --color-gain: #B3262A;              /* 盈亏 · 涨：朱红（对纸底 6.3:1） */
+  --color-gain-soft: #F9E6E3;
+  --color-loss: #1E6F47;              /* 盈亏 · 跌：翠绿（对纸底 6.0:1） */
+  --color-success: #1B6B47;           /* 松绿：检视达标（对浅底 5.5:1） */
+  --color-success-soft: #E2EFE6;
+  --color-warning: #8A5A0B;           /* 琥珀：中风险（对浅底 5.1:1） */
+  --color-warning-soft: #F8EDD6;
+  --color-seal: #A5232E;              /* 印泥 · 绛红：复核印签 */
+  --color-ink-hand: #1F2D4A;          /* 签字笔迹 · 蓝黑墨水 */
+  --jade: #3F7D63;                    /* 配置条 · 青玉（权益） */
+  --stone: #CFC9BA;                   /* 配置条 · 浅石（现金） */
+
+  /* 字体：标题和总额用衬线（拉丁字母先走 Iowan / Palatino，中文落到宋体），界面用系统黑体，单号和凭证号用等宽，
+     签字用行楷（没有就落到楷体、宋体）。只用系统自带的字体，不联网加载 */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Cambria, Charter, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", STSong, SimSun, serif;
+  --font-sans: system-ui, "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-mono: "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --font-hand: "Xingkai SC", STXingkai, "Kaiti SC", STKaiti, KaiTi, var(--font-serif);
+  --numeric: tabular-nums lining-nums; /* 所有金额、净值、收益率、占比都带上它 */
+
+  /* 字号阶梯：每屏最多用其中六档，全部不小于 12px */
+  --text-12: 12px;   /* 页眉页脚、免责、代码 */
+  --text-13: 13px;   /* 标签、表头 */
+  --text-14: 14px;   /* 正文、表格 */
+  --text-18: 18px;   /* 副题、占比、摘要金额 */
+  --text-24: 24px;   /* 单据标题、签字 */
+  --text-32: 32px;   /* 摘要卡金额 */
+  --text-56: 56px;   /* 封面大标题 */
+
+  /* 字重 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* 行高 */
+  --leading-tight: 1.3;
+  --leading-snug: 1.4;
+  --leading-loose: 1.6;    /* 述评段落 */
+
+  /* 字距 */
+  --tracking-wide: 0.06em;    /* 标题 */
+  --tracking-caps: 0.16em;    /* 拉丁小型大写 */
+
+  /* 线 */
+  --rule-thin: 1px;
+  --rule-mid: 2px;
+  --rule-double: 3px;
+
+  /* 圆角：只给风险等级和达标小标 */
+  --radius-sm: 2px;
+}
