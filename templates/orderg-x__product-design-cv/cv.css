@@ -1,0 +1,856 @@
+/* 三页共用：A4 纸面、页眉刻度线、节标题、经历条目、能力三列、页脚互链；案例页的线框图和英文页的签名在后面 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: var(--page-w);
+  height: var(--page-h);
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: var(--page-w);
+  height: var(--page-h);
+  padding: var(--m-top) var(--m-x) var(--m-bottom);
+}
+
+/* ── 页眉：刻度线 + 文档名 | 联系方式；大字姓名；职位与外文对照；两行定位 ─────── */
+.mast {
+  flex: none;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--color-text);
+}
+
+.mast-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.mast-meta .contact {
+  margin-left: auto;
+}
+
+.ticks {
+  flex: none;
+  display: block;
+  width: 21px;
+  height: 12px;
+}
+
+.ticks path {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-top: 10px;
+  white-space: nowrap;
+}
+
+.name-main {
+  font-size: var(--text-name);
+  font-weight: 600;
+  line-height: var(--lh-name);
+  letter-spacing: 0.04em;
+}
+
+.name-en {
+  font-size: var(--text-display);
+  font-weight: 400;
+  line-height: var(--lh-display);
+  color: var(--color-muted);
+}
+
+.role {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: 8px;
+  white-space: nowrap;
+}
+
+.role-main {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.role-gloss {
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  color: var(--color-muted);
+}
+
+.lead {
+  margin-top: 10px;
+  font-size: var(--text-lead);
+  line-height: var(--lh-lead);
+  white-space: nowrap;
+}
+
+/* ── 正文：节标题一行（橙色序号 / 标题 / 外文小注），下面一条细线 ────────────── */
+.cv {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 16px;
+}
+
+.sec + .sec {
+  margin-top: var(--gap-sec);
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-line-strong);
+  white-space: nowrap;
+}
+
+.sec-no {
+  font-size: var(--text-meta);
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--color-primary);
+}
+
+.sec-title {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.sec-gloss {
+  margin-left: auto;
+  font-size: var(--text-meta);
+  line-height: 24px;
+  color: var(--color-muted);
+}
+
+.sec-body {
+  padding-top: 12px;
+}
+
+/* ── 条目：左栏等宽年份，中间单位名，右侧职位；下面是带量化指标的要点 ─────────── */
+.entry + .entry {
+  margin-top: 12px;
+}
+
+.entry-head {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr) auto;
+  column-gap: var(--space-2);
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.when {
+  font-size: var(--text-meta);
+  line-height: var(--lh-title);
+  color: var(--color-muted);
+}
+
+.org {
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: var(--lh-title);
+}
+
+.role-line {
+  font-size: var(--text-meta);
+  line-height: var(--lh-title);
+  color: var(--color-muted);
+  text-align: right;
+}
+
+.bullets {
+  margin: 4px 0 0 var(--rail);
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.bullets li + li {
+  margin-top: 3px;
+}
+
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 8px;
+  height: 1px;
+  background: var(--color-muted);
+}
+
+.bullets strong {
+  font-weight: 600;
+}
+
+/* 加粗的行内字行盒比常规高一像素：行高收窄一点，行距才和普通行对齐 */
+strong,
+.n {
+  line-height: calc(100% - 2px);
+}
+
+.n {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* ── 奖项与演讲：左栏小标签，右侧一行一条（年份 / 类别 / 题目 / 场合）────────── */
+.sub {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: var(--space-2);
+  margin-top: 8px;
+}
+
+.sub-k {
+  font-size: var(--text-meta);
+  line-height: var(--lh-body);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.awards li {
+  display: grid;
+  grid-template-columns: 44px 64px minmax(0, 1fr) auto;
+  column-gap: var(--space-2);
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.awards li + li {
+  margin-top: 2px;
+}
+
+.awards .yr,
+.awards .kind {
+  font-size: var(--text-meta);
+  line-height: var(--lh-body);
+  color: var(--color-muted);
+}
+
+.awards .ttl {
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+}
+
+.awards .evt {
+  font-size: var(--text-meta);
+  line-height: var(--lh-body);
+  color: var(--color-muted);
+  text-align: right;
+}
+
+/* ── 专业能力：三栏纯文字，栏间一条竖细线 ──────────────────────────────────── */
+.caps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--space-5);
+}
+
+.cap {
+  min-width: 0;
+  padding: 0 0 0 var(--space-4);
+  border-left: 1px solid var(--color-line);
+}
+
+.cap:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.cap-k {
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: var(--lh-title);
+  white-space: nowrap;
+}
+
+.cap-gloss {
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.cap-list {
+  margin-top: 8px;
+}
+
+.cap-list li {
+  font-size: var(--text-body);
+  line-height: 21px;
+  white-space: nowrap;
+}
+
+.cap-list li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+/* ── 页脚：左边一句署名，右边三页互链（当前页橙色序号），链接热区不小于 24×24 ── */
+.foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-line);
+}
+
+.foot-l {
+  font-size: var(--text-meta);
+  line-height: 28px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.foot-nav {
+  margin-right: -10px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.foot-nav a {
+  display: inline-block;
+  padding: 5px 10px;
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  color: var(--color-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.foot-nav a b {
+  font-weight: 600;
+}
+
+.foot-nav a.is-here {
+  color: var(--color-text);
+}
+
+.foot-nav a.is-here b {
+  color: var(--color-primary);
+}
+
+/* ── 案例页：三条等高的横向栅格，左 36% 线框图，右 64% 背景 / 决策 / 结果与指标 ── */
+.cases {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  row-gap: 12px;
+  min-height: 0;
+  margin-bottom: 12px;
+  padding-top: 4px;
+}
+
+.case {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  padding-top: 13px;
+}
+
+.case:first-child {
+  padding-top: 14px;
+}
+
+.case + .case {
+  border-top: 1px solid var(--color-line-strong);
+}
+
+.case-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  white-space: nowrap;
+}
+
+.case-no {
+  font-size: var(--text-meta);
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--color-primary);
+}
+
+.case-title {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.case-org,
+.case-when {
+  font-size: var(--text-meta);
+  line-height: 24px;
+  color: var(--color-muted);
+}
+
+.case-when {
+  margin-left: auto;
+}
+
+.case-body {
+  display: grid;
+  grid-template-columns: 36% 64%;
+  margin-top: 10px;
+  min-height: 0;
+}
+
+.fig {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--color-line-strong);
+}
+
+.fig-svg {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.fig-svg svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fig-cap {
+  flex: none;
+  padding: 5px 10px 6px;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-meta);
+  line-height: 18px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.case-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding-left: var(--space-5);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: var(--space-2);
+}
+
+.row + .row {
+  margin-top: 8px;
+}
+
+.row .k {
+  font-size: var(--text-meta);
+  line-height: 21px;
+  color: var(--color-muted);
+}
+
+.row .v {
+  min-width: 0;
+}
+
+.metrics {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--space-3);
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-line);
+}
+
+.metrics li {
+  min-width: 0;
+}
+
+.m-v {
+  display: block;
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: var(--lh-display);
+  white-space: nowrap;
+}
+
+.m-v i {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--color-primary);
+}
+
+.m-k {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.row .v {
+  line-height: 21px;
+}
+
+/* ── 案例页的矢量线框：墨线、石灰线、浅线、淡线，加一点橙 ──────────────────── */
+.wf {
+  fill: none;
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wf-ink {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wf-mid {
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wf-lite {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.wf-acc {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wf-box {
+  fill: var(--color-bg);
+  stroke: var(--color-muted);
+  stroke-width: 1;
+}
+
+.wf-accbox {
+  fill: var(--color-bg);
+  stroke: var(--color-primary);
+  stroke-width: 1;
+}
+
+.wf-inkfill {
+  fill: var(--color-text);
+  stroke: none;
+}
+
+.wf-midfill {
+  fill: var(--color-muted);
+  stroke: none;
+}
+
+.wf-softfill {
+  fill: var(--color-line-strong);
+  stroke: none;
+}
+
+.wf-litebox {
+  fill: var(--color-bg);
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.wf-inkbox {
+  fill: var(--color-bg);
+  stroke: var(--color-text);
+  stroke-width: 1;
+}
+
+.wf-node {
+  fill: var(--color-bg);
+  stroke: var(--color-text);
+  stroke-width: 1;
+}
+
+.wf-accfill {
+  fill: var(--color-primary);
+  stroke: none;
+}
+
+.wf-dot {
+  fill: var(--color-line);
+  stroke: none;
+}
+
+.wf-tint {
+  fill: var(--color-primary);
+  fill-opacity: 0.12;
+  stroke: none;
+}
+
+.wf-arrow {
+  fill: var(--color-muted);
+  stroke: none;
+}
+
+.wf-arrow-acc {
+  fill: var(--color-primary);
+  stroke: none;
+}
+
+.wf-t {
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  fill: var(--color-muted);
+}
+
+.wf-t-ink {
+  fill: var(--color-text);
+  font-weight: 600;
+}
+
+.wf-t-acc {
+  fill: var(--color-primary);
+}
+
+/* ── 英文页：职位与姓名同一行；影响清单和学历奖项并排；落款行右侧放手写签名 ───── */
+html[lang="en"] {
+  --gap-sec: 22px;
+}
+
+html[lang="en"] .name-main {
+  letter-spacing: -0.01em;
+}
+
+html[lang="en"] .lead {
+  margin-top: 8px;
+}
+
+html[lang="en"] .sec-head {
+  padding-bottom: 6px;
+}
+
+html[lang="en"] .entry + .entry {
+  margin-top: 10px;
+}
+
+html[lang="en"] .bullets li + li {
+  margin-top: 2px;
+}
+
+html[lang="en"] .cap-list {
+  margin-top: 6px;
+}
+
+html[lang="en"] .cap-list li {
+  line-height: 20px;
+}
+
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 263px;
+  column-gap: var(--space-3);
+  align-items: start;
+  margin-top: var(--gap-sec);
+}
+
+.band + .sec {
+  margin-top: var(--gap-sec);
+}
+
+.band .sec + .sec {
+  margin-top: 0;
+}
+
+.name-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: 10px;
+  white-space: nowrap;
+}
+
+.name-row .name {
+  margin-top: 0;
+}
+
+.role-inline {
+  margin-bottom: 4px;
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 24px;
+  text-align: right;
+}
+
+.impact li + li {
+  margin-top: 6px;
+}
+
+.impact-k {
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: var(--lh-title);
+  white-space: nowrap;
+}
+
+.impact-w {
+  margin-left: 2px;
+  font-size: var(--text-meta);
+  line-height: var(--lh-title);
+  color: var(--color-muted);
+}
+
+.impact-m {
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.edu-org {
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: var(--lh-title);
+  white-space: nowrap;
+}
+
+.edu-sub {
+  margin-top: 2px;
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.edu-awards {
+  margin-top: 8px;
+}
+
+.edu-awards li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: var(--space-2);
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.edu-awards li + li {
+  margin-top: 2px;
+}
+
+.edu-awards .yr {
+  font-size: var(--text-meta);
+  line-height: var(--lh-body);
+  color: var(--color-muted);
+}
+
+.edu-awards .ttl {
+  line-height: var(--lh-body);
+}
+
+.close {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-top: 10px;
+}
+
+.close-l {
+  padding-bottom: 4px;
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.sign {
+  flex: none;
+  width: 224px;
+}
+
+.sig {
+  display: block;
+  width: 224px;
+  height: 54px;
+}
+
+.sig path {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sign-k {
+  margin-top: 2px;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-line-strong);
+  font-size: var(--text-meta);
+  line-height: var(--lh-meta);
+  color: var(--color-muted);
+  text-align: right;
+  white-space: nowrap;
+}

@@ -1,0 +1,187 @@
+/* 构图 KotoCanvas · 公用组件
+   窗口 1440×900；左上角 88×44 留给系统红黄绿按钮，顶栏从 96px 起排内容。 */
+
+* { box-sizing: border-box; }
+html, body { width: 1440px; height: 900px; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--fs-13)/1.5 var(--font-sans);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 48px minmax(0, 1fr);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; margin: 0; background: none; border: 0; padding: 0; cursor: pointer; }
+.mono { font-family: var(--font-mono); font-size: var(--fs-12); }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+svg.i {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+svg.i.sm { width: 14px; height: 14px; }
+svg.i.xs { width: 12px; height: 12px; }
+
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--accent); }
+.dot.m { background: var(--accent); }
+.dot.e { background: var(--green); }
+.dot.l { background: var(--amber); }
+
+/* ── 顶栏：左 96px 起排，88×44 留空给红黄绿 ───────────────── */
+.top {
+  height: 48px;
+  padding: 0 12px 0 96px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  background: var(--side);
+  border-bottom: 1px solid var(--line);
+}
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.crumb .ws {
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #FFFFFF;
+}
+.crumb .ws svg.i { width: 14px; height: 14px; stroke-width: 1.6; }
+.crumb a,
+.crumb .cur {
+  height: 28px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--r-sm);
+}
+.crumb a:hover { background: var(--side-2); color: var(--ink); }
+.crumb .cur { color: var(--ink); font-weight: 500; }
+.crumb .sep { color: var(--line-3); }
+
+.views {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--track);
+}
+.views a {
+  height: 28px;
+  padding: 0 12px 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 6px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.views a .no { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--faint); }
+.views a:hover { color: var(--ink); }
+.views a.on {
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(20 20 19 / 0.06);
+}
+.views a.on .no { color: var(--accent); }
+
+.acts {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.saved {
+  height: 28px;
+  margin-right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+.saved .dot { width: 6px; height: 6px; background: var(--green); }
+.ib {
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  color: var(--muted);
+}
+.ib:hover { background: var(--side-2); color: var(--ink); }
+
+/* ── 小件 ───────────────────────────────────────────── */
+.chip {
+  height: 22px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+.chip .dot { width: 6px; height: 6px; }
+.chip.ok { background: var(--green-tint); border-color: #CBE6D4; color: var(--green-ink); }
+.chip.warn { background: var(--amber-tint); border-color: #F0DABC; color: var(--amber-ink); }
+.chip.blue { background: var(--accent-tint); border-color: var(--accent-soft); color: var(--accent-ink); }
+
+.wl { color: var(--accent); font-weight: 500; white-space: nowrap; }
+.wl:hover { text-decoration: underline; text-underline-offset: 3px; }
+mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.kbd {
+  height: 20px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+}
+
+.cap {
+  color: var(--faint);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}

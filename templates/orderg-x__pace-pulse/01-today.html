@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>今日备赛 · 步频</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .wk-main { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); margin-top: var(--sp-3); }
+  .hero-num { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+  .hero-num b { font-size: var(--fs-hero); line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
+  .hero-num span { font-size: var(--fs-md); color: var(--muted); font-weight: 500; }
+  .wk-sub { margin-top: var(--sp-2); white-space: nowrap; }
+  .wk-sub b { color: var(--orange-text); font-weight: 600; }
+  .ring { position: relative; flex: 0 0 96px; width: 96px; height: 96px; }
+  .ring-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; }
+  .ring-c b { font-size: var(--fs-md); font-weight: 700; }
+  .ring-c span { font-size: var(--fs-xs); color: var(--muted); }
+
+  .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .bars li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .bars .v { font-size: var(--fs-xs); color: var(--muted); line-height: 1; white-space: nowrap; }
+  .bars .trk { position: relative; width: 100%; height: 72px; display: flex; align-items: flex-end; justify-content: center; }
+  .bars .trk i { display: block; width: 18px; border-radius: 5px; background: var(--ink-2); }
+  .bars .sat i { background: var(--orange); }
+  .bars .sun i { background: repeating-linear-gradient(135deg, var(--orange-tint) 0 4px, #FFFFFF 4px 8px); box-shadow: inset 0 0 0 1.5px var(--orange); }
+  .bars .rest i { width: 18px; height: 3px; border-radius: 2px; background: var(--slate); }
+  .bars .d { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; font-size: var(--fs-xs); color: var(--muted); }
+  .bars .sun .d { background: var(--ink); color: var(--on-ink); font-weight: 600; }
+  .bars .sat .v { color: var(--orange-text); font-weight: 600; }
+
+  .rc-main { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); margin-top: var(--sp-3); }
+  .rc-score { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+  .rc-score b { font-size: var(--fs-hero); line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
+  .rc-score span { font-size: var(--fs-md); color: var(--muted); }
+  .rc-note { max-width: 168px; text-align: right; }
+  .gauge { position: relative; height: 10px; margin-top: var(--sp-4); border-radius: 3px; background: repeating-linear-gradient(90deg, var(--stone-2) 0 5px, transparent 5px 8px); }
+  .gauge i { position: absolute; left: 0; top: 0; bottom: 0; width: 86%; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--teal) 0 5px, transparent 5px 8px); }
+  .gauge s { position: absolute; top: -5px; left: 86%; width: 2px; height: 20px; margin-left: -1px; border-radius: 1px; background: var(--ink); }
+  .gauge-scale { display: flex; justify-content: space-between; margin-top: 6px; }
+  .vitals { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .vitals div { padding: 0 var(--sp-3); }
+  .vitals div:first-child { padding-left: 0; }
+  .vitals div + div { border-left: 1px solid var(--line); }
+  .vitals dt { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .vitals dd { margin-top: 2px; font-size: var(--fs-lg); font-weight: 700; line-height: 1.3; white-space: nowrap; }
+  .vitals dd small { font-size: var(--fs-xs); color: var(--muted); font-weight: 500; margin-left: 2px; }
+  .vitals p { margin-top: 2px; white-space: nowrap; }
+
+  .course { background: var(--ink); color: var(--on-ink); }
+  .course .eyebrow-d { font-size: var(--fs-xs); color: var(--on-ink-muted); font-weight: 500; white-space: nowrap; }
+  .course .tag-dark { background: var(--ink-raise); color: var(--orange); }
+  .course-title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-3); }
+  .course-title h2 { font-size: var(--fs-lg); font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  .course-title p { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+  .course-title p b { font-size: var(--fs-hero); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+  .course-title p span { font-size: var(--fs-md); color: var(--on-ink-muted); }
+  .c-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); margin-top: var(--sp-4); }
+  .c-meta li { padding: 10px 12px; border-radius: 12px; background: var(--ink-raise); }
+  .c-meta span { display: block; font-size: var(--fs-xs); color: var(--on-ink-muted); white-space: nowrap; }
+  .c-meta b { display: block; margin-top: 2px; font-size: var(--fs-md); font-weight: 600; white-space: nowrap; }
+  .c-prog { margin-top: var(--sp-4); }
+  .c-prog-row { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--on-ink-muted); white-space: nowrap; }
+  .c-prog-row b { color: var(--on-ink); font-weight: 600; }
+  .c-bar { position: relative; height: 6px; margin-top: 8px; border-radius: 3px; background: repeating-linear-gradient(90deg, #4A4F59 0 4px, transparent 4px 7px); }
+  .c-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 74.9%; border-radius: 3px; background: var(--orange); }
+  .c-act { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-2); margin-top: var(--sp-5); }
+  .btn-light { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 14px; background: var(--on-ink); color: var(--ink); font-size: var(--fs-md); font-weight: 600; }
+  .btn-light i { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+  .btn-line { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 18px; border-radius: 14px; box-shadow: inset 0 0 0 1px #4A4F59; color: var(--on-ink); font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; }
+
+  .recent { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-4); }
+  .recent-map { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 14px; background: var(--bg); overflow: hidden; }
+  .recent-txt { flex: 1; min-width: 0; }
+  .recent-txt b { display: block; font-size: var(--fs-md); font-weight: 600; white-space: nowrap; }
+  .recent-txt .meta-xs { display: block; white-space: nowrap; }
+  .recent-stats { display: block; margin-top: 2px; font-size: var(--fs-sm); color: var(--ink); white-space: nowrap; }
+  .recent .ico { flex: 0 0 20px; width: 20px; height: 20px; color: var(--muted); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><path d="M3 12.5h4l2.2-5.5 4.2 10.5 2.3-5H21"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4M8 14.5h3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">08:16</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<main class="page">
+  <header class="head">
+    <div>
+      <p class="eyebrow">12-06 周日 · 距比赛 28 天</p>
+      <h1>今日备赛</h1>
+    </div>
+    <span class="chip"><i></i>第 8 / 12 周 · 强化期</span>
+  </header>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">本周跑量</h2>
+      <span class="meta-xs num">11-30 — 12-06</span>
+    </div>
+    <div class="wk-main">
+      <div>
+        <p class="hero-num num"><b>52.4</b><span>/ 70.0 km</span></p>
+        <p class="meta wk-sub">已完成 6 天 · 剩余 <b class="num">17.6 km</b></p>
+      </div>
+      <div class="ring">
+        <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <g transform="rotate(-90 48 48)" stroke-width="9">
+            <circle cx="48" cy="48" r="40" stroke="#E3E5EA"/>
+            <circle cx="48" cy="48" r="40" pathLength="70" stroke="#3A3F47" stroke-dasharray="9.4 60.6" stroke-dashoffset="0"/>
+            <circle cx="48" cy="48" r="40" pathLength="70" stroke="#3A3F47" stroke-dasharray="11.8 58.2" stroke-dashoffset="-10"/>
+            <circle cx="48" cy="48" r="40" pathLength="70" stroke="#3A3F47" stroke-dasharray="5.4 64.6" stroke-dashoffset="-22.4"/>
+            <circle cx="48" cy="48" r="40" pathLength="70" stroke="#3A3F47" stroke-dasharray="7.4 62.6" stroke-dashoffset="-28.4"/>
+            <circle cx="48" cy="48" r="40" pathLength="70" stroke="#EA580C" stroke-dasharray="15.4 54.6" stroke-dashoffset="-36.4"/>
+            <circle cx="48" cy="48" r="40" pathLength="70" stroke="#FCD9BD" stroke-dasharray="17 53" stroke-dashoffset="-52.4"/>
+          </g>
+        </svg>
+        <p class="ring-c"><b class="num">74.9%</b><span>达成</span></p>
+      </div>
+    </div>
+    <ol class="bars">
+      <li class="rest"><span class="v num">休</span><span class="trk"><i></i></span><span class="d">一</span></li>
+      <li><span class="v num">10.0</span><span class="trk"><i style="height:40px"></i></span><span class="d">二</span></li>
+      <li><span class="v num">12.4</span><span class="trk"><i style="height:49.6px"></i></span><span class="d">三</span></li>
+      <li><span class="v num">6.0</span><span class="trk"><i style="height:24px"></i></span><span class="d">四</span></li>
+      <li><span class="v num">8.0</span><span class="trk"><i style="height:32px"></i></span><span class="d">五</span></li>
+      <li class="sat"><span class="v num">16.0</span><span class="trk"><i style="height:64px"></i></span><span class="d">六</span></li>
+      <li class="sun"><span class="v num">17.6</span><span class="trk"><i style="height:70.4px"></i></span><span class="d">日</span></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">体能恢复指数</h2>
+      <span class="tag tag-teal">适宜高强度</span>
+    </div>
+    <div class="rc-main">
+      <p class="rc-score num"><b>86</b><span>/ 100</span></p>
+      <p class="meta rc-note">节奏跑后恢复良好，今日可完成长距离</p>
+    </div>
+    <div class="gauge" aria-hidden="true"><i></i><s></s></div>
+    <div class="gauge-scale meta-xs"><span>疲劳</span><span>一般</span><span>充分</span></div>
+    <dl class="vitals">
+      <div><dt>HRV</dt><dd class="num">74<small>ms</small></dd><p class="meta-xs">7 日均 68</p></div>
+      <div><dt>静息心率</dt><dd class="num">48<small>bpm</small></dd><p class="meta-xs">7 日均 50</p></div>
+      <div><dt>睡眠</dt><dd class="num">7h 48m</dd><p class="meta-xs">7 日均 7h 21m</p></div>
+    </dl>
+  </section>
+
+  <section class="card course">
+    <div class="card-head">
+      <span class="eyebrow-d">今日课表 · 12-06 周日</span>
+      <span class="tag tag-dark">待完成</span>
+    </div>
+    <div class="course-title">
+      <h2>长距离有氧跑</h2>
+      <p class="num"><b>17.6</b><span>km</span></p>
+    </div>
+    <ul class="c-meta">
+      <li><span>目标配速</span><b class="num">5'00"/km</b></li>
+      <li><span>心率 Z2</span><b class="num">131–149</b></li>
+      <li><span>预计用时</span><b class="num">1:28:00</b></li>
+    </ul>
+    <div class="c-prog">
+      <p class="c-prog-row"><span>本周 <b class="num">52.4</b> / 70.0 km</span><span>完成后达成 <b class="num">100%</b></span></p>
+      <div class="c-bar" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="c-act">
+      <span class="btn-light"><i></i>开始训练</span>
+      <a class="btn-line" href="03-plan.html">本周计划</a>
+    </div>
+  </section>
+
+  <div class="sec"><h2>最近训练</h2><span class="meta-xs">昨日</span></div>
+  <a class="card recent" href="02-run.html">
+    <span class="recent-map" aria-hidden="true">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <path d="M0 33c12-5 22 5 34 2s20-9 30-6v9c-10-3-18 4-30 6S12 37 0 42z" fill="#E3EFF8"/>
+        <path d="M10 26c8-4 15 5 26 2s14-8 20-6" stroke="#FDBA74" stroke-width="3" stroke-linecap="round"/>
+        <path d="M56 22l1 24c-6 0-12 5-22 4s-17-3-25-1l-1-22" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="10" cy="26" r="3.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.5"/>
+      </svg>
+    </span>
+    <span class="recent-txt">
+      <b>滨江节奏跑</b>
+      <span class="meta-xs num">12-05 周六 · 06:30</span>
+      <span class="recent-stats num">16.0 km · 4'19"/km · 1:09:12</span>
+    </span>
+    <svg class="ico"><use href="#i-chev"/></svg>
+  </a>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab on" href="01-today.html" aria-current="page"><svg class="ico"><use href="#i-today"/></svg>今日</a>
+  <a class="tab" href="02-run.html"><svg class="ico"><use href="#i-run"/></svg>复盘</a>
+  <a class="tab" href="03-plan.html"><svg class="ico"><use href="#i-plan"/></svg>计划</a>
+</nav>
+</body>
+</html>

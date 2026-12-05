@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>训练复盘 · 步频</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+  .back { display: inline-flex; align-items: center; gap: 2px; height: 44px; padding-right: 12px; margin-left: -6px; font-size: var(--fs-md); font-weight: 500; color: var(--ink); }
+  .back .ico { width: 22px; height: 22px; }
+  .head { padding-top: var(--sp-1); }
+
+  .map { position: relative; padding: 0; overflow: hidden; }
+  .map svg { width: 358px; height: 200px; }
+  .map-chip { position: absolute; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: var(--bg); font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; }
+  .map-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+  .legend { display: flex; align-items: center; gap: var(--sp-3); padding: 14px var(--sp-5) var(--sp-4); border-top: 1px solid var(--line); }
+  .legend-bar { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #FDBA74, #EA580C 60%, #C2410C); }
+  .legend span { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .legend .mk { display: inline-flex; align-items: center; gap: 4px; }
+  .legend .mk i { width: 8px; height: 8px; border-radius: 50%; }
+
+  .elev svg { width: 318px; height: 84px; margin-top: var(--sp-3); }
+  .axis { display: flex; justify-content: space-between; margin-top: 6px; }
+  .elev-foot { display: flex; gap: var(--sp-4); margin-top: var(--sp-2); }
+  .elev-gain { font-size: var(--fs-md); font-weight: 700; color: var(--teal); white-space: nowrap; }
+
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .metric { padding: 14px var(--sp-4) var(--sp-4); border-radius: var(--r-tile); background: var(--stone); }
+  .metric span { display: block; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .metric b { display: block; margin-top: 4px; font-size: var(--fs-xl); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
+  .metric b small { font-size: var(--fs-sm); font-weight: 500; color: var(--muted); margin-left: 3px; letter-spacing: 0; }
+  .metric.hl b { color: var(--orange-text); }
+
+  .stack { display: flex; height: 12px; margin-top: var(--sp-4); border-radius: 4px; overflow: hidden; gap: 2px; }
+  .stack i { display: block; height: 100%; }
+  .zones { margin-top: var(--sp-4); }
+  .zones li { display: grid; grid-template-columns: 76px 1fr 64px 36px; align-items: center; gap: var(--sp-2); min-height: 32px; }
+  .zones .z { font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; }
+  .zones .z small { font-size: var(--fs-xs); color: var(--muted); font-weight: 500; margin-left: 4px; }
+  .zones .trk { height: 8px; border-radius: 4px; background: var(--stone-2); overflow: hidden; }
+  .zones .trk i { display: block; height: 100%; border-radius: 4px; }
+  .zones .m { font-size: var(--fs-sm); text-align: right; white-space: nowrap; }
+  .zones .p { font-size: var(--fs-xs); color: var(--muted); text-align: right; white-space: nowrap; }
+  .sum { display: flex; justify-content: space-between; margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); font-size: var(--fs-sm); white-space: nowrap; }
+  .sum b { font-weight: 600; }
+
+  .splits { margin-top: var(--sp-3); }
+  .splits .row { display: grid; grid-template-columns: 70px 1fr 52px 40px; align-items: center; gap: var(--sp-2); min-height: 44px; border-bottom: 1px solid var(--line); }
+  .splits .hd { min-height: 28px; font-size: var(--fs-xs); color: var(--muted); }
+  .splits .seg { font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; }
+  .splits .seg small { display: block; font-size: var(--fs-xs); color: var(--muted); font-weight: 500; line-height: 1.3; }
+  .splits .pbar { position: relative; height: 8px; border-radius: 4px; background: var(--stone-2); }
+  .splits .pbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+  .splits .pbar s { position: absolute; top: -4px; bottom: -4px; left: 81%; width: 1.5px; background: var(--ink); }
+  .splits .pace { font-size: var(--fs-sm); font-weight: 600; text-align: right; white-space: nowrap; }
+  .splits .hr { font-size: var(--fs-sm); color: var(--muted); text-align: right; white-space: nowrap; }
+  .splits .tot { border-bottom: 0; }
+  .splits .tot .seg, .splits .tot .pace, .splits .tot .hr { color: var(--ink); font-weight: 700; }
+  .splits .tot .avg { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-4); }
+  .form div { padding: 12px 14px; border-radius: 14px; background: var(--bg); }
+  .form span { display: block; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .form b { display: block; margin-top: 2px; font-size: var(--fs-lg); font-weight: 700; line-height: 1.3; white-space: nowrap; }
+  .form b small { font-size: var(--fs-xs); font-weight: 500; color: var(--muted); margin-left: 3px; }
+  .form p { margin-top: 2px; font-size: var(--fs-xs); white-space: nowrap; }
+  .ok { color: var(--teal); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><path d="M3 12.5h4l2.2-5.5 4.2 10.5 2.3-5H21"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4M8 14.5h3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5.5 8.5 12l6.5 6.5"/></symbol>
+</svg>
+
+<header class="status" aria-hidden="true">
+  <span class="status-time">08:16</span>
+  <span class="status-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
+  </span>
+</header>
+
+<main class="page">
+  <nav class="nav" aria-label="返回">
+    <a class="back" href="01-today.html"><svg class="ico"><use href="#i-back"/></svg>今日</a>
+    <span class="tag tag-orange">节奏跑 · 乳酸阈</span>
+  </nav>
+  <header class="head">
+    <div>
+      <p class="eyebrow num">12-05 周六 · 06:30–07:39 · 晴 4°C</p>
+      <h1>滨江 16 km 节奏跑</h1>
+    </div>
+  </header>
+
+  <section class="card map">
+    <span class="map-chip"><i></i>滨江步道 · 双桥环线</span>
+    <svg viewBox="0 0 358 200" fill="none" aria-hidden="true">
+      <path d="M0 50 L358 38" stroke="#FFFFFF" stroke-width="7"/>
+      <path d="M112 0 L120 104" stroke="#FFFFFF" stroke-width="7"/>
+      <path d="M252 0 L246 96" stroke="#FFFFFF" stroke-width="7"/>
+      <path d="M92 166 L84 200" stroke="#FFFFFF" stroke-width="7"/>
+      <path d="M214 172 L222 200" stroke="#FFFFFF" stroke-width="7"/>
+      <path d="M-10 138 C 60 122, 120 156, 190 144 S 300 116, 368 128" stroke="#DCEBF5" stroke-width="36" stroke-linecap="round"/>
+      <path d="M52 110 L52 156" stroke="#C9CED6" stroke-width="9" stroke-linecap="round"/>
+      <path d="M320 94 L321 150" stroke="#C9CED6" stroke-width="9" stroke-linecap="round"/>
+      <g stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 100 C 64 90, 122 128, 196 117"/>
+        <path d="M196 117 C 240 110, 280 90, 320 94 L 321 152"/>
+        <path d="M321 152 C 290 154, 250 176, 190 170 C 172 168, 160 166, 150 165"/>
+        <path d="M150 165 C 110 160, 80 156, 52 158 L 52 110"/>
+      </g>
+      <g stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 100 C 64 90, 122 128, 196 117" stroke="#FDBA74"/>
+        <path d="M196 117 C 240 110, 280 90, 320 94 L 321 152" stroke="#F97316"/>
+        <path d="M321 152 C 290 154, 250 176, 190 170 C 172 168, 160 166, 150 165" stroke="#C2410C"/>
+        <path d="M150 165 C 110 160, 80 156, 52 158 L 52 110" stroke="#EA580C"/>
+      </g>
+      <g font-family="-apple-system, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#111317">
+        <circle cx="196" cy="117" r="10" fill="#FFFFFF" stroke="#111317" stroke-width="1.5"/>
+        <text x="196" y="121.5">4</text>
+        <circle cx="321" cy="152" r="10" fill="#FFFFFF" stroke="#111317" stroke-width="1.5"/>
+        <text x="321" y="156.5">8</text>
+        <circle cx="150" cy="165" r="11" fill="#FFFFFF" stroke="#111317" stroke-width="1.5"/>
+        <text x="150" y="169.5">12</text>
+      </g>
+      <circle cx="28" cy="100" r="7" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.5"/>
+      <rect x="45" y="103" width="14" height="14" rx="3" fill="#111317" stroke="#FFFFFF" stroke-width="2.5"/>
+      <path d="M49 107h3v3h-3zM52 110h3v3h-3z" fill="#FFFFFF"/>
+      <g transform="translate(332 26)">
+        <circle r="12" fill="#FFFFFF"/>
+        <path d="M0 -7 L4 4 L0 1.5 L-4 4 Z" fill="#111317"/>
+      </g>
+    </svg>
+    <div class="legend">
+      <span class="mk"><i style="background:#0F766E"></i>起点</span>
+      <span class="mk"><i style="background:#111317;border-radius:2px"></i>终点</span>
+      <span class="num">4'28"</span>
+      <span class="legend-bar" aria-hidden="true"></span>
+      <span class="num">4'15"</span>
+    </div>
+  </section>
+
+  <div class="metrics">
+    <div class="metric"><span>总距离</span><b class="num">16.0<small>km</small></b></div>
+    <div class="metric"><span>用时</span><b class="num">1:09:12</b></div>
+    <div class="metric hl"><span>均配速</span><b class="num">4'19"<small>/km</small></b></div>
+    <div class="metric"><span>均心率</span><b class="num">162<small>bpm</small></b></div>
+  </div>
+
+  <section class="card elev" style="margin-top:12px">
+    <div class="card-head">
+      <h2 class="card-title">海拔剖面</h2>
+      <span class="elev-gain num">累计爬升 +94 m</span>
+    </div>
+    <svg viewBox="0 0 318 84" fill="none" aria-hidden="true">
+      <path d="M0 14H318M0 36H318M0 58H318" stroke="#E3E5EA" stroke-width="1" stroke-dasharray="3 4"/>
+      <path d="M0.0 66.8 C5.3 62.4 10.6 53.6 15.9 53.6 C21.2 53.6 26.5 64.6 31.8 64.6 C38.4 64.6 45.1 49.2 51.7 49.2 C57.0 49.2 62.3 62.4 67.6 62.4 C74.2 62.4 80.8 47.0 87.5 47.0 C92.8 47.0 98.1 60.2 103.4 60.2 C110.0 60.2 116.6 44.8 123.2 44.8 C128.5 44.8 133.8 60.2 139.1 60.2 C143.1 60.2 147.1 22.8 151.0 18.4 C155.0 14.0 159.0 14.0 163.0 14.0 C166.9 14.0 170.9 47.0 174.9 53.6 C180.2 62.4 185.5 62.4 190.8 62.4 C196.8 62.4 202.7 44.8 208.7 44.8 C214.0 44.8 219.3 64.6 224.6 64.6 C230.6 64.6 236.5 42.6 242.5 42.6 C247.8 42.6 253.1 62.4 258.4 62.4 C264.3 62.4 270.3 40.4 276.3 40.4 C279.6 40.4 282.9 53.6 286.2 53.6 C290.2 53.6 294.1 23.7 298.1 18.4 C301.4 14.0 304.8 14.0 308.1 14.0 C311.4 14.0 314.7 49.2 318.0 66.8 L318 80 L0 80 Z" fill="#E6F4F1"/>
+      <path d="M0.0 66.8 C5.3 62.4 10.6 53.6 15.9 53.6 C21.2 53.6 26.5 64.6 31.8 64.6 C38.4 64.6 45.1 49.2 51.7 49.2 C57.0 49.2 62.3 62.4 67.6 62.4 C74.2 62.4 80.8 47.0 87.5 47.0 C92.8 47.0 98.1 60.2 103.4 60.2 C110.0 60.2 116.6 44.8 123.2 44.8 C128.5 44.8 133.8 60.2 139.1 60.2 C143.1 60.2 147.1 22.8 151.0 18.4 C155.0 14.0 159.0 14.0 163.0 14.0 C166.9 14.0 170.9 47.0 174.9 53.6 C180.2 62.4 185.5 62.4 190.8 62.4 C196.8 62.4 202.7 44.8 208.7 44.8 C214.0 44.8 219.3 64.6 224.6 64.6 C230.6 64.6 236.5 42.6 242.5 42.6 C247.8 42.6 253.1 62.4 258.4 62.4 C264.3 62.4 270.3 40.4 276.3 40.4 C279.6 40.4 282.9 53.6 286.2 53.6 C290.2 53.6 294.1 23.7 298.1 18.4 C301.4 14.0 304.8 14.0 308.1 14.0 C311.4 14.0 314.7 49.2 318.0 66.8" stroke="#0F766E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M0 80H318" stroke="#C9CED6" stroke-width="1"/>
+      <circle cx="163" cy="14" r="3.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+      <circle cx="308.1" cy="14" r="3.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+    </svg>
+    <div class="axis meta-xs num"><span>0</span><span>4</span><span>8</span><span>12</span><span>16 km</span></div>
+    <div class="elev-foot meta-xs"><span>最高 30 m · 东桥 / 西桥</span><span>最低 6 m</span></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">心率区间</h2>
+      <span class="meta-xs num">最大心率 188 bpm</span>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <i style="width:4.9%;background:#9AA3B2"></i>
+      <i style="width:14.2%;background:#0284C7"></i>
+      <i style="width:25.4%;background:#0F766E"></i>
+      <i style="width:44.8%;background:#EA580C"></i>
+      <i style="width:10.7%;background:#9A3412"></i>
+    </div>
+    <ul class="zones">
+      <li><span class="z">Z1<small class="num">≤130</small></span><span class="trk"><i style="width:11%;background:#9AA3B2"></i></span><span class="m num">3.4 min</span><span class="p num">5%</span></li>
+      <li><span class="z">Z2<small class="num">131–149</small></span><span class="trk"><i style="width:31.6%;background:#0284C7"></i></span><span class="m num">9.8 min</span><span class="p num">14%</span></li>
+      <li><span class="z">Z3<small class="num">150–160</small></span><span class="trk"><i style="width:56.8%;background:#0F766E"></i></span><span class="m num">17.6 min</span><span class="p num">25%</span></li>
+      <li><span class="z">Z4<small class="num">161–175</small></span><span class="trk"><i style="width:100%;background:#EA580C"></i></span><span class="m num">31.0 min</span><span class="p num">45%</span></li>
+      <li><span class="z">Z5<small class="num">≥176</small></span><span class="trk"><i style="width:23.9%;background:#9A3412"></i></span><span class="m num">7.4 min</span><span class="p num">11%</span></li>
+    </ul>
+    <p class="sum"><span>合计</span><b class="num">69.2 min · 100%</b></p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">分段配速 · 每 4 km</h2>
+      <span class="meta-xs">竖线为均配速</span>
+    </div>
+    <div class="splits">
+      <div class="row hd"><span>分段 / 用时</span><span>配速</span><span style="text-align:right">均速</span><span style="text-align:right">心率</span></div>
+      <div class="row"><span class="seg num">0–4 km<small>17:52</small></span><span class="pbar"><i style="width:64%;background:#FDBA74"></i><s></s></span><span class="pace num">4'28"</span><span class="hr num">148</span></div>
+      <div class="row"><span class="seg num">4–8 km<small>17:08</small></span><span class="pbar"><i style="width:86%;background:#F97316"></i><s></s></span><span class="pace num">4'17"</span><span class="hr num">163</span></div>
+      <div class="row"><span class="seg num">8–12 km<small>17:00</small></span><span class="pbar"><i style="width:90%;background:#C2410C"></i><s></s></span><span class="pace num">4'15"</span><span class="hr num">168</span></div>
+      <div class="row"><span class="seg num">12–16 km<small>17:12</small></span><span class="pbar"><i style="width:84%;background:#EA580C"></i><s></s></span><span class="pace num">4'18"</span><span class="hr num">169</span></div>
+      <div class="row tot"><span class="seg num">全程<small>1:09:12</small></span><span class="avg">16.0 km · 负分段</span><span class="pace num">4'19"</span><span class="hr num">162</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">跑姿</h2>
+      <span class="tag tag-teal">稳定</span>
+    </div>
+    <div class="form">
+      <div><span>步频</span><b class="num">182<small>spm</small></b><p class="ok">目标 ≥ 180</p></div>
+      <div><span>触地时间</span><b class="num">218<small>ms</small></b><p class="meta-xs num">较上周 −6 ms</p></div>
+      <div><span>垂直振幅</span><b class="num">7.8<small>cm</small></b><p class="meta-xs num">垂直比 6.1%</p></div>
+      <div><span>步幅</span><b class="num">1.27<small>m</small></b><p class="meta-xs num">较上周 +0.03 m</p></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <a class="tab" href="01-today.html"><svg class="ico"><use href="#i-today"/></svg>今日</a>
+  <a class="tab on" href="02-run.html" aria-current="page"><svg class="ico"><use href="#i-run"/></svg>复盘</a>
+  <a class="tab" href="03-plan.html"><svg class="ico"><use href="#i-plan"/></svg>计划</a>
+</nav>
+</body>
+</html>
