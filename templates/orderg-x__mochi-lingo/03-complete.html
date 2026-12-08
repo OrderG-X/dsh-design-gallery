@@ -8,57 +8,70 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
 <style>
-  .hero { height: 282px; background: #E28E75; }
-  .hero-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 84%; transform-origin: 50% 60%; animation: hop 5.2s ease-in-out infinite; will-change: transform; }
-  .hero-close { position: absolute; z-index: 3; top: 56px; left: 20px; }
-  .hero-plate { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 28px 22px 30px; background: linear-gradient(180deg, rgba(64,22,16,0) 0%, rgba(64,22,16,.48) 44%, rgba(52,18,12,.78) 100%); color: #fff; }
-  .hero-plate h1 { font-size: var(--fs-28); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
-  .hero-plate p { margin-top: 3px; font-size: var(--fs-13); font-weight: 500; line-height: 1.35; white-space: nowrap; color: rgba(255,255,255,.92); }
-  .confetti { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
-  .confetti i { position: absolute; display: block; animation: drift 6s ease-in-out infinite; }
-  .confetti .c1 { left: 24px; top: 112px; width: 10px; height: 10px; border-radius: 3px; background: var(--coral); }
-  .confetti .c2 { left: 74px; top: 104px; width: 8px; height: 8px; border-radius: 50%; background: var(--cream); animation-delay: -1.2s; }
-  .confetti .c3 { left: 92px; top: 132px; width: 12px; height: 6px; border-radius: 3px; background: var(--mint); animation-delay: -2.4s; }
-  .confetti .c4 { left: 46px; top: 146px; width: 9px; height: 9px; border-radius: 3px; background: var(--cream); animation-delay: -3.6s; }
-  .confetti .c5 { left: 78px; top: 168px; width: 10px; height: 6px; border-radius: 3px; background: var(--coral); animation-delay: -0.8s; }
-  .confetti .c6 { left: 22px; top: 174px; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); animation-delay: -4.4s; }
+  .screen { background: linear-gradient(180deg, #E28E75 0px, #E4957D 200px, #EAA591 310px, #F4BCAE 430px, #F9D7CC 570px, #FCEAE3 690px, #FDF3EE 790px); }
+  .hero { height: 362px; }
+  .hero-img { object-position: 8% 82%; animation: hop 5.2s ease-in-out infinite; }
+  .hero-mist { top: 154px; }
+  .hero-title { top: 226px; }
+  .hero-close { position: absolute; z-index: 3; top: 54px; left: 20px; }
+  .confetti { position: absolute; z-index: 1; left: 0; top: 0; width: 160px; height: 230px; pointer-events: none; }
+  .confetti i { position: absolute; display: block; animation: drift 6s ease-in-out infinite; box-shadow: inset 0 1px 1px rgba(255,255,255,.6), 0 4px 8px -3px rgba(150,52,34,.35); }
+  .confetti .c1 { left: 30px; top: 118px; width: 11px; height: 11px; border-radius: 4px; background: linear-gradient(140deg, #FF9C82, #E2543F); }
+  .confetti .c2 { left: 86px; top: 112px; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF6DA, #F6CB72); animation-delay: -1.2s; }
+  .confetti .c3 { left: 112px; top: 146px; width: 14px; height: 7px; border-radius: 4px; background: linear-gradient(140deg, #8EE4BC, #2FA472); animation-delay: -2.4s; }
+  .confetti .c4 { left: 58px; top: 160px; width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(140deg, #FFF2D2, #F3C66A); animation-delay: -3.6s; }
+  .confetti .c5 { left: 132px; top: 98px; width: 11px; height: 6px; border-radius: 3px; background: linear-gradient(140deg, #FFB0BC, #E0496A); animation-delay: -.8s; }
+  .confetti .c6 { left: 20px; top: 184px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #C8F5DF, #34AE7A); animation-delay: -4.4s; }
 
-  .kpis { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: -20px 20px 0; }
-  .kpi { padding: 16px 12px 14px; border-radius: var(--r-kpi); background: var(--surface); box-shadow: var(--sh-1); text-align: center; animation: rise .36s var(--spring) both; }
+  .kpis { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 284px 20px 0; }
+  .kpi { padding: 14px 14px 12px; border-radius: var(--r-kpi); animation: rise .36s var(--spring) both; }
   .kpi:nth-child(2) { animation-delay: 60ms; }
   .kpi:nth-child(3) { animation-delay: 120ms; }
-  .kpi-ico { width: 26px; height: 26px; margin: 0 auto; border-radius: 9px; display: grid; place-items: center; background: var(--coral-tint); color: var(--coral-ink); }
-  .kpi-ico .ico { width: 16px; height: 16px; stroke-width: 2.2; }
-  .kpi b { display: block; margin-top: 8px; font-size: var(--fs-28); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
-  .kpi span { display: block; margin-top: 3px; font-size: var(--fs-12); color: var(--muted); white-space: nowrap; }
+  .kpi-ico { width: 32px; height: 32px; border-radius: 11px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.95); box-shadow: inset 0 1px 0 #fff, 0 6px 12px -8px rgba(176,84,66,.5); }
+  .kpi-ico .gem { width: 20px; height: 20px; }
+  .kpi-ico.gold { background: radial-gradient(circle at 50% 40%, #FFF4D6 0%, #FFE3A6 100%); }
+  .kpi-ico.rose { background: radial-gradient(circle at 50% 40%, #FFEEF0 0%, #FFD2D9 100%); }
+  .kpi-ico.ember { background: radial-gradient(circle at 50% 40%, #FFF0E4 0%, #FFD5BC 100%); }
+  .kpi b { display: block; margin-top: 10px; font-size: var(--fs-28); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; }
+  .kpi-l { display: block; margin-top: 3px; font-size: var(--fs-12); font-weight: 600; color: var(--muted); white-space: nowrap; }
 
-  .words { margin: 18px 20px 0; padding: 8px 20px 10px; }
-  .words-head { display: flex; align-items: center; gap: 8px; min-height: 52px; }
+  .words { margin: 14px 20px 0; padding: 2px 12px 4px 20px; }
+  .words-head { display: flex; align-items: center; gap: 8px; min-height: 48px; }
   .words-head h2 { font-size: var(--fs-17); font-weight: 800; white-space: nowrap; }
-  .mini { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--r-pill); background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-12); font-weight: 700; }
-  .more { display: inline-flex; align-items: center; gap: 2px; height: 44px; margin-left: auto; padding-left: 12px; font-size: var(--fs-13); font-weight: 700; color: var(--coral-ink); white-space: nowrap; }
+  .mini { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--r-pill); background: rgba(228,94,66,.12); color: var(--coral-ink); font-size: var(--fs-12); font-weight: 800; }
+  .more { display: inline-flex; align-items: center; gap: 2px; height: 44px; margin-left: auto; padding: 0 6px 0 12px; font-size: var(--fs-13); font-weight: 800; color: var(--coral-ink); white-space: nowrap; }
   .more .ico { width: 16px; height: 16px; stroke-width: 2.4; }
-  .wrow { display: flex; align-items: center; gap: 12px; min-height: 60px; border-top: 1px solid var(--line); }
+  .wrow { display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: 1px solid var(--line); }
   .wrow div { flex: 1; min-width: 0; }
-  .wrow b { display: block; font-size: var(--fs-17); font-weight: 700; line-height: 1.35; white-space: nowrap; }
-  .wrow span { display: block; font-size: var(--fs-13); color: var(--muted); line-height: 1.35; white-space: nowrap; }
-  .cta { height: 56px; margin: 20px 20px 0; }
+  .wrow b { display: block; font-size: var(--fs-17); font-weight: 700; line-height: 1.3; white-space: nowrap; }
+  .wrow span { display: block; font-size: var(--fs-13); color: var(--muted); line-height: 1.3; white-space: nowrap; }
+  .cta { margin: 14px 20px 0; }
 </style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
-  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4.5 9.5h2.8l4-3.4v11.8l-4-3.4H4.5z"/><path d="M15.2 9.4a3.8 3.8 0 0 1 0 5.2"/><path d="M17.8 6.9a7.2 7.2 0 0 1 0 10.2"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 3.5 6.8 13.4h4l-.9 7.1 6.6-10.2h-4.1z"/></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3.4"/></symbol>
-  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <defs>
+    <linearGradient id="gf-a" x1="12" y1="22" x2="12" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E9442C"/><stop offset=".55" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FFC94F"/></linearGradient>
+    <linearGradient id="gf-b" x1="12" y1="22" x2="12" y2="11" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFAE3A"/><stop offset="1" stop-color="#FFE690"/></linearGradient>
+    <linearGradient id="gb-a" x1="7" y1="2" x2="17" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFE27E"/><stop offset=".5" stop-color="#FFB632"/><stop offset="1" stop-color="#EE8418"/></linearGradient>
+    <radialGradient id="gt-a" cx="8" cy="7" r="17" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF9DAB"/><stop offset="1" stop-color="#DC3B5A"/></radialGradient>
+    <linearGradient id="gv-a" x1="5" y1="5" x2="12" y2="19" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A8633F"/><stop offset="1" stop-color="#6B3421"/></linearGradient>
+  </defs>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.8 6.8l10.4 10.4M17.2 6.8 6.8 17.2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h13.2M12.6 6.4 18.2 12l-5.6 5.6"/></symbol>
+  <symbol id="g-flame" viewBox="0 0 24 24"><path fill="url(#gf-a)" d="M12.7 2.1c.5 2.7 2.1 4.6 3.8 6.3 1.8 1.8 3.4 3.9 3.4 6.9A7.9 7.9 0 0 1 12 23a7.9 7.9 0 0 1-7.9-7.7c0-2.6 1.2-4.5 2.7-5.9.3 1.5 1 2.6 2.1 3.1-.3-3.9 1.2-7.3 3.8-10.4z"/><path fill="url(#gf-b)" d="M12.4 12c.4 1.6 1.4 2.5 2.2 3.4.8.9 1.4 1.9 1.4 3.2A4 4 0 0 1 12 22.6a4 4 0 0 1-4-3.9c0-1.6.9-2.8 1.9-3.6.1.9.5 1.5 1.1 1.8-.1-1.9.4-3.6 1.4-4.9z"/><ellipse cx="8.2" cy="14" rx="1" ry="1.9" fill="#fff" opacity=".55" transform="rotate(22 8.2 14)"/></symbol>
+  <symbol id="g-bolt" viewBox="0 0 24 24"><path fill="url(#gb-a)" d="M14 1.9c.6-.7 1.6-.1 1.4.7l-1.7 6.7h4.7c.8 0 1.2.9.7 1.5l-8.7 11.1c-.6.7-1.6.1-1.4-.7l1.8-7.1H6.1c-.8 0-1.2-.9-.7-1.5z"/><path fill="#fff" opacity=".62" d="M13.3 4.4 8.2 10.8h2.2z"/></symbol>
+  <symbol id="g-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#gt-a)" opacity=".22"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="url(#gt-a)" stroke-width="2.4"/><circle cx="12" cy="12" r="5" fill="none" stroke="url(#gt-a)" stroke-width="2.4"/><circle cx="12" cy="12" r="1.9" fill="url(#gt-a)"/><ellipse cx="8" cy="6.6" rx="2.2" ry="1" fill="#fff" opacity=".75" transform="rotate(-35 8 6.6)"/></symbol>
+  <symbol id="g-volume" viewBox="0 0 24 24"><path fill="url(#gv-a)" d="M3.6 9.8c0-.7.5-1.2 1.2-1.2h2.4l3.7-3.1c.7-.6 1.8-.1 1.8.8v11.4c0 .9-1.1 1.4-1.8.8l-3.7-3.1H4.8c-.7 0-1.2-.5-1.2-1.2z"/><path fill="#fff" opacity=".5" d="M5 9.9h2.5l1-.9H5.4c-.2 0-.4.4-.4.9z"/><path fill="none" stroke="#8A4A30" stroke-width="2" stroke-linecap="round" opacity=".9" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path fill="none" stroke="#8A4A30" stroke-width="2" stroke-linecap="round" opacity=".42" d="M18.2 6.9a7.3 7.3 0 0 1 0 10.2"/></symbol>
 </svg>
 
 <div class="screen">
-  <header class="hero">
-    <div class="status" aria-hidden="true">
+  <div class="hero"><img class="hero-img" src="assets/mascot-celebrate.webp" alt="毛绒小熊猫张嘴大笑"></div>
+  <div class="hero-mist" aria-hidden="true"></div>
+  <div class="confetti" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i></div>
+
+  <div class="status" aria-hidden="true">
     <span class="status-time">9:41</span>
     <span class="status-icons">
       <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
@@ -66,36 +79,35 @@
       <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2.2" y="2.2" width="16.6" height="7.6" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".45"/></svg>
     </span>
   </div>
-    <img class="hero-img" src="assets/mascot-celebrate.webp" alt="毛绒小熊猫张嘴大笑">
-    <div class="confetti" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i></div>
-    <a class="rbtn hero-close" href="01-home.html" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></a>
-    <div class="hero-plate">
-      <h1>第 18 课完成！</h1>
-      <p>在咖啡馆点单 · 5 分 42 秒</p>
-    </div>
+
+  <a class="rbtn hero-close" href="01-home.html" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></a>
+
+  <header class="hero-title">
+    <h1>第 18 课完成！</h1>
+    <p class="cap"><svg class="gem" aria-hidden="true"><use href="#g-bolt"/></svg><span>在咖啡馆点单 · 5 分 42 秒</span></p>
   </header>
 
   <div class="kpis">
-    <div class="kpi"><span class="kpi-ico"><svg class="ico"><use href="#i-bolt"/></svg></span><b>+30</b><span>获得经验</span></div>
-    <div class="kpi"><span class="kpi-ico"><svg class="ico"><use href="#i-target"/></svg></span><b>88%</b><span>正确率</span></div>
-    <div class="kpi"><span class="kpi-ico"><svg class="ico"><use href="#i-flame"/></svg></span><b>13 天</b><span>连胜纪录</span></div>
+    <div class="glass kpi"><span class="kpi-ico gold"><svg class="gem" aria-hidden="true"><use href="#g-bolt"/></svg></span><b>+30</b><span class="kpi-l">获得经验</span></div>
+    <div class="glass kpi"><span class="kpi-ico rose"><svg class="gem" aria-hidden="true"><use href="#g-target"/></svg></span><b>88%</b><span class="kpi-l">正确率</span></div>
+    <div class="glass kpi"><span class="kpi-ico ember"><svg class="gem" aria-hidden="true"><use href="#g-flame"/></svg></span><b>13 天</b><span class="kpi-l">连胜纪录</span></div>
   </div>
 
-  <section class="card words" aria-label="本课新词">
+  <section class="glass words" aria-label="本课新词">
     <div class="words-head">
       <h2>本课新词</h2>
       <span class="mini">+4</span>
-      <a class="more" href="04-vocab.html">查看词本<svg class="ico"><use href="#i-right"/></svg></a>
+      <a class="more" href="04-vocab.html">查看词本<svg class="ico"><use href="#i-chev"/></svg></a>
     </div>
-    <div class="wrow"><div><b lang="es">el café</b><span>咖啡</span></div><button class="rbtn cream" type="button" aria-label="播放 el café"><svg class="ico"><use href="#i-volume"/></svg></button></div>
-    <div class="wrow"><div><b lang="es">la leche</b><span>牛奶</span></div><button class="rbtn cream" type="button" aria-label="播放 la leche"><svg class="ico"><use href="#i-volume"/></svg></button></div>
-    <div class="wrow"><div><b lang="es">la cuenta</b><span>账单</span></div><button class="rbtn cream" type="button" aria-label="播放 la cuenta"><svg class="ico"><use href="#i-volume"/></svg></button></div>
-    <div class="wrow"><div><b lang="es">por favor</b><span>请 / 劳驾</span></div><button class="rbtn cream" type="button" aria-label="播放 por favor"><svg class="ico"><use href="#i-volume"/></svg></button></div>
+    <div class="wrow"><div><b lang="es">el café</b><span>咖啡</span></div><button class="say" type="button" aria-label="播放 el café"><span class="say-gem"><svg class="gem" aria-hidden="true"><use href="#g-volume"/></svg></span></button></div>
+    <div class="wrow"><div><b lang="es">la leche</b><span>牛奶</span></div><button class="say" type="button" aria-label="播放 la leche"><span class="say-gem"><svg class="gem" aria-hidden="true"><use href="#g-volume"/></svg></span></button></div>
+    <div class="wrow"><div><b lang="es">la cuenta</b><span>账单</span></div><button class="say" type="button" aria-label="播放 la cuenta"><span class="say-gem"><svg class="gem" aria-hidden="true"><use href="#g-volume"/></svg></span></button></div>
+    <div class="wrow"><div><b lang="es">por favor</b><span>请 / 劳驾</span></div><button class="say" type="button" aria-label="播放 por favor"><span class="say-gem"><svg class="gem" aria-hidden="true"><use href="#g-volume"/></svg></span></button></div>
   </section>
 
   <a class="cta" href="01-home.html">
     <span class="cta-txt">收下 +30 XP</span>
-    <span class="cta-ico"><svg class="ico"><use href="#i-right"/></svg></span>
+    <span class="pearl"><svg class="ico"><use href="#i-right"/></svg></span>
   </a>
 </div>
 </body>

@@ -8,56 +8,64 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
 <style>
-  .v-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 0 20px; }
-  .v-head h1 { font-size: var(--fs-28); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
-  .sync { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: var(--r-pill); background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-12); font-weight: 700; white-space: nowrap; }
+  .screen { background: radial-gradient(120% 46% at 88% 0%, rgba(236,156,132,.9) 0%, rgba(242,182,164,.55) 42%, rgba(248,214,202,0) 78%), linear-gradient(180deg, #F3BCAC 0%, #F7CEC2 20%, #FADFD6 40%, #FCECE6 62%, #FDF3EE 82%); }
+  .v-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 0 20px 0 22px; }
+  .v-head h1 { font-size: var(--fs-28); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+  .sync { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 10px; border-radius: var(--r-pill); background: rgba(255,255,255,.76); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 8px 18px -10px rgba(150,52,34,.45); color: var(--coral-ink); font-size: var(--fs-12); font-weight: 800; white-space: nowrap; }
+  .sync i { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9BEBC4, #2FA472); box-shadow: 0 0 0 3px rgba(47,164,114,.16); }
 
-  .grow { margin: 12px 20px 0; padding: 20px 20px 18px; }
+  .grow { margin: 14px 20px 0; padding: 18px 18px 16px 20px; }
   .grow-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
   .grow-txt { flex: 1; min-width: 0; }
   .big { display: flex; align-items: baseline; gap: 5px; margin-top: 2px; }
-  .big b { font-size: var(--fs-36); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
-  .big span { font-size: var(--fs-15); color: var(--muted); }
-  .pill-btn { display: inline-flex; align-items: center; height: 44px; margin-top: 10px; padding: 0 16px; border-radius: var(--r-pill); background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-13); font-weight: 700; white-space: nowrap; transition: transform .22s var(--spring); }
+  .big b { font-size: var(--fs-36); font-weight: 800; line-height: 1.1; letter-spacing: -.035em; }
+  .big span { font-size: var(--fs-15); font-weight: 600; color: var(--muted); }
+  .pill-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; margin-top: 12px; padding: 0 6px 0 16px; border-radius: var(--r-pill); background: linear-gradient(118deg, #C54444 0%, #B83A44 55%, #A9333F 100%); color: #fff; font-size: var(--fs-13); font-weight: 800; white-space: nowrap; box-shadow: 0 12px 20px -12px rgba(169,51,63,.8), inset 0 1px 1px rgba(255,255,255,.34), inset 0 -2px 5px rgba(120,22,36,.2); transition: transform .22s var(--spring); }
   .pill-btn:active { transform: translateY(2px) scale(.97); }
-  .grow-face-wrap { flex: 0 0 88px; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: var(--canvas); box-shadow: var(--sh-2); animation: bob 5.8s ease-in-out infinite; will-change: transform; }
-  .grow-face { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; transform: scale(1.24); }
-  .bar3 { display: flex; gap: 3px; height: 10px; margin-top: 16px; }
-  .bar3 i { display: block; height: 100%; border-radius: var(--r-pill); }
-  .bar3 .m1 { flex: 68 1 0; background: var(--mint); }
-  .bar3 .m2 { flex: 21 1 0; background: var(--coral); }
-  .bar3 .m3 { flex: 11 1 0; background: #CBB7AE; }
-  .legend { display: flex; gap: 14px; margin-top: 10px; font-size: var(--fs-12); color: var(--muted); }
-  .legend li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-  .legend i { width: 8px; height: 8px; border-radius: 50%; }
-  .legend .m1 { background: var(--mint); }
-  .legend .m2 { background: var(--coral); }
-  .legend .m3 { background: #CBB7AE; }
+  .pill-btn .pearl { flex-basis: 32px; width: 32px; height: 32px; }
+  .pill-btn .pearl .ico { width: 16px; height: 16px; }
+  .face { position: relative; flex: 0 0 96px; width: 96px; height: 96px; margin-top: -2px; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #FFFAF7 0%, #FCE6DD 62%, #F6CDBF 100%); box-shadow: 0 16px 26px -14px rgba(196,92,74,.6), 0 0 0 4px rgba(255,255,255,.7), inset 0 -4px 10px rgba(226,150,130,.25); animation: bob 5.8s ease-in-out infinite; will-change: transform; }
+  .face-clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+  .face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; transform: scale(1.3); mix-blend-mode: multiply; }
+
+  .bar3 { display: flex; gap: 4px; height: 12px; margin-top: 16px; }
+  .bar3 i { position: relative; display: block; height: 100%; border-radius: var(--r-pill); box-shadow: inset 0 -1px 2px rgba(0,0,0,.08); }
+  .bar3 i::after { content: ""; position: absolute; left: 5px; right: 5px; top: 2px; height: 3px; border-radius: var(--r-pill); background: rgba(255,255,255,.45); }
+  .bar3 .m1 { flex: 86 1 0; background: linear-gradient(180deg, #52C694 0%, #2A9B6B 100%); }
+  .bar3 .m2 { flex: 26 1 0; background: linear-gradient(180deg, #F5937A 0%, #DF5A45 100%); }
+  .bar3 .m3 { flex: 14 1 0; background: linear-gradient(180deg, #E6D6CF 0%, #CDB8AF 100%); }
+  .legend { display: flex; gap: 14px; margin-top: 10px; font-size: var(--fs-12); font-weight: 600; color: var(--muted); }
+  .legend li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 1px 1px rgba(255,255,255,.6); }
+  .legend .m1 { background: radial-gradient(circle at 35% 30%, #8BE0B9, #2A9B6B); }
+  .legend .m2 { background: radial-gradient(circle at 35% 30%, #FFB5A2, #DF5A45); }
+  .legend .m3 { background: radial-gradient(circle at 35% 30%, #F3E8E3, #C4AEA4); }
 
   .chips { display: flex; gap: 8px; margin: 14px 20px 0; }
-  .chip { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 16px; border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font-size: var(--fs-13); font-weight: 700; white-space: nowrap; box-shadow: var(--sh-1); transition: transform .22s var(--spring); }
+  .chip { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 16px; border-radius: var(--r-pill); background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid rgba(255,255,255,.9); color: var(--ink-soft); font-size: var(--fs-13); font-weight: 800; white-space: nowrap; box-shadow: 0 10px 20px -14px rgba(176,72,56,.5), inset 0 1px 0 #fff; transition: transform .22s var(--spring); }
   .chip:active { transform: translateY(2px) scale(.97); }
-  .chip.is-on { background: var(--ink); color: #fff; }
+  .chip.is-on { background: linear-gradient(180deg, #45322D 0%, #2B2220 100%); border-color: rgba(43,34,32,.9); color: #fff; box-shadow: 0 12px 20px -12px rgba(43,34,32,.7), inset 0 1px 0 rgba(255,255,255,.18); }
 
-  .vlist { margin: 12px 20px 0; padding: 6px 20px 8px; }
+  .vlist { margin: 12px 20px 0; padding: 4px 18px 4px 20px; }
   .vrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
   .vrow + .vrow { border-top: 1px solid var(--line); }
   .vtxt { flex: 1; min-width: 0; }
   .vtxt b { display: block; font-size: var(--fs-17); font-weight: 700; line-height: 1.35; white-space: nowrap; }
   .vtxt span { display: block; font-size: var(--fs-13); color: var(--muted); line-height: 1.35; white-space: nowrap; }
-  .meter { display: flex; align-items: center; gap: 8px; }
+  .meter { display: flex; align-items: center; gap: 9px; }
   .segs { display: flex; gap: 3px; }
-  .segs i { width: 6px; height: 16px; border-radius: 3px; background: var(--sand); }
-  .segs i.on { background: var(--mint); }
-  .score { font-size: var(--fs-12); font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .segs i { width: 7px; height: 18px; border-radius: 4px; background: rgba(214,186,176,.3); box-shadow: inset 0 1px 1px rgba(160,120,108,.1); }
+  .segs i.on { background: linear-gradient(180deg, #5CCB9A 0%, #279866 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 3px 6px -3px rgba(31,138,93,.6); }
+  .score { min-width: 24px; font-size: var(--fs-12); font-weight: 800; color: var(--muted); white-space: nowrap; }
 </style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2 12 4.5l8 6.7v7.8a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 19z"/><path d="M10 20.8v-4.6a2 2 0 0 1 4 0v4.6"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5.2 6.8A2.6 2.6 0 0 1 7.8 4.2h8.4a2.6 2.6 0 0 1 2.6 2.6v6.2a2.6 2.6 0 0 1-2.6 2.6h-4.6l-3.6 3.2v-3.2H7.8a2.6 2.6 0 0 1-2.6-2.6z"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 4.5h10.5A1.5 1.5 0 0 1 18 6v13.5H7.5A2.5 2.5 0 0 1 5 17V5.5a1 1 0 0 1 1-1z"/><path d="M5 17a2.5 2.5 0 0 1 2.5-2.5H18"/><path d="M9.5 8.5h4"/></symbol>
-  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.6 4.6h8.8v4a4.4 4.4 0 0 1-8.8 0z"/><path d="M7.6 6.4H5.4a2.7 2.7 0 0 0 2.5 3.7"/><path d="M16.4 6.4h2.2a2.7 2.7 0 0 1-2.5 3.7"/><path d="M12 13v3.4"/><path d="M9.8 16.4h4.4l.7 3.5H9.1z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h13.2M12.6 6.4 18.2 12l-5.6 5.6"/></symbol>
+  <symbol id="n-home" viewBox="0 0 24 24"><path fill="currentColor" opacity=".32" d="M4 10.5 12 3.8l8 6.7v8.2a2.3 2.3 0 0 1-2.3 2.3H6.3A2.3 2.3 0 0 1 4 18.7z"/><path fill="currentColor" d="M9.8 21v-4.1a2.2 2.2 0 0 1 4.4 0V21z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.9 11.2 12 3.6l9.1 7.6"/></symbol>
+  <symbol id="n-chat" viewBox="0 0 24 24"><path fill="currentColor" opacity=".32" d="M3.6 7.2a3.2 3.2 0 0 1 3.2-3.2h10.4a3.2 3.2 0 0 1 3.2 3.2v6.4a3.2 3.2 0 0 1-3.2 3.2h-4.7l-4.1 3.4c-.5.4-1.2 0-1.2-.6v-2.8h-.4a3.2 3.2 0 0 1-3.2-3.2z"/><circle cx="8.4" cy="10.4" r="1.4" fill="currentColor"/><circle cx="12" cy="10.4" r="1.4" fill="currentColor"/><circle cx="15.6" cy="10.4" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="n-book" viewBox="0 0 24 24"><path fill="currentColor" opacity=".32" d="M5 5.4A2.4 2.4 0 0 1 7.4 3h10.2c.8 0 1.4.6 1.4 1.4V16.6H7.6A2.6 2.6 0 0 0 5 19.2z"/><path fill="currentColor" d="M7.6 16.6H19v3c0 .8-.6 1.4-1.4 1.4H7.6a2.2 2.2 0 0 1 0-4.4z"/><path fill="currentColor" d="M9.4 3h3.8v6.8l-1.9-1.3-1.9 1.3z"/></symbol>
+  <symbol id="n-trophy" viewBox="0 0 24 24"><path fill="currentColor" opacity=".32" d="M7 3.4h10v5.4a5 5 0 0 1-10 0z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M7 5.8H4.9a3 3 0 0 0 3 3.8M17 5.8h2.1a3 3 0 0 1-3 3.8"/><path fill="currentColor" d="M10.8 13.4h2.4v3.2h-2.4z"/><path fill="currentColor" d="M8 17.6c0-.6.4-1 1-1h6c.6 0 1 .4 1 1v2.8H8z"/></symbol>
 </svg>
 
 <div class="screen">
@@ -72,17 +80,17 @@
 
   <div class="v-head">
     <h1>我的词本</h1>
-    <span class="sync">第 18 课同步</span>
+    <span class="sync"><i aria-hidden="true"></i>第 18 课同步</span>
   </div>
 
-  <section class="card grow" aria-label="伴学成长">
+  <section class="glass grow" aria-label="伴学成长">
     <div class="grow-top">
       <div class="grow-txt">
         <span class="lbl">已收录词条</span>
         <p class="big"><b>126</b><span>个词</span></p>
-        <a class="pill-btn" href="02-quiz.html">复习 14 个新词</a>
+        <a class="pill-btn" href="02-quiz.html">复习 14 个新词<span class="pearl" aria-hidden="true"><svg class="ico"><use href="#i-right"/></svg></span></a>
       </div>
-      <div class="grow-face-wrap"><img class="grow-face" src="assets/mascot-quiz.webp" alt="毛绒小熊猫伴学头像"></div>
+      <div class="face"><div class="face-clip"><img src="assets/mascot-quiz.webp" alt="毛绒小熊猫伴学头像"></div></div>
     </div>
     <div class="bar3" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
     <ul class="legend">
@@ -98,7 +106,7 @@
     <button class="chip" type="button">已掌握 86</button>
   </div>
 
-  <section class="card vlist" aria-label="词条">
+  <section class="glass vlist" aria-label="词条">
     <div class="vrow">
       <div class="vtxt"><b lang="es">la cuenta</b><span>账单 · 今日新学</span></div>
       <div class="meter"><span class="segs" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="score">1/5</span></div>
@@ -122,10 +130,10 @@
   </section>
 
   <nav class="island-nav" aria-label="主导航">
-    <a class="tab" href="01-home.html"><span class="tab-ico"><svg class="ico"><use href="#i-home"/></svg></span><span>首页</span></a>
-    <a class="tab" href="02-quiz.html"><span class="tab-ico"><svg class="ico"><use href="#i-chat"/></svg></span><span>练习</span></a>
-    <a class="tab is-on" href="04-vocab.html" aria-current="page"><span class="tab-ico"><svg class="ico"><use href="#i-book"/></svg></span><span>词本</span></a>
-    <button class="tab" type="button"><span class="tab-ico"><svg class="ico"><use href="#i-trophy"/></svg></span><span>成就</span></button>
+    <a class="tab" href="01-home.html"><span class="tab-ico"><svg class="nico"><use href="#n-home"/></svg></span><span>首页</span></a>
+    <a class="tab" href="02-quiz.html"><span class="tab-ico"><svg class="nico"><use href="#n-chat"/></svg></span><span>练习</span></a>
+    <a class="tab is-on" href="04-vocab.html" aria-current="page"><span class="tab-ico"><svg class="nico"><use href="#n-book"/></svg></span><span>词本</span></a>
+    <button class="tab" type="button"><span class="tab-ico"><svg class="nico"><use href="#n-trophy"/></svg></span><span>成就</span></button>
   </nav>
 </div>
 </body>

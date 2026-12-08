@@ -8,66 +8,80 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
 <style>
-  .hero { height: 270px; background: #E2907A; }
-  .hero-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 64% 82%; transform-origin: 50% 60%; animation: breathe 6.8s ease-in-out infinite; will-change: transform; }
-  .hero-top { position: absolute; z-index: 3; top: 56px; left: 20px; right: 20px; display: flex; align-items: center; justify-content: space-between; }
-  .streak { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 12px; border-radius: var(--r-pill); background: var(--glass-light); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--sh-1); color: var(--ink); font-size: var(--fs-15); font-weight: 700; }
-  .streak .ico { width: 20px; height: 20px; color: var(--coral); }
-  .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--ink); font-size: var(--fs-15); font-weight: 700; box-shadow: var(--sh-1); }
-  .hero-plate { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 28px 22px 30px; background: linear-gradient(180deg, rgba(64,22,16,0) 0%, rgba(64,22,16,.48) 44%, rgba(52,18,12,.78) 100%); color: #fff; }
-  .hero-plate h1 { font-size: var(--fs-28); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
-  .hero-plate p { margin-top: 3px; font-size: var(--fs-13); font-weight: 500; line-height: 1.35; white-space: nowrap; color: rgba(255,255,255,.92); }
+  .hero { height: 372px; }
+  .hero-img { object-position: 30% 80%; animation: breathe 6.8s ease-in-out infinite; }
+  .hero-mist { top: 168px; }
+  .hero-title { top: 236px; }
+  .hero-top { position: absolute; z-index: 3; top: 54px; left: 20px; right: 20px; display: flex; align-items: center; justify-content: space-between; }
+  .streak { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 11px; border-radius: var(--r-pill); background: rgba(255,255,255,.74); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 10px 22px -12px rgba(150,52,34,.5), inset 0 1px 0 #fff; color: var(--ink); font-size: var(--fs-15); font-weight: 800; }
+  .streak .gem { width: 22px; height: 22px; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 34% 28%, #FFF7E2 0%, #FBE3B4 52%, #EFC98C 100%); border: 2px solid rgba(255,255,255,.92); color: #5A3A22; font-size: var(--fs-15); font-weight: 800; box-shadow: 0 10px 22px -12px rgba(150,52,34,.55), inset 0 -2px 4px rgba(196,140,70,.25); }
 
-  .xp { position: relative; z-index: 2; margin: -16px 20px 0; padding: 24px 18px 20px; }
+  .xp { z-index: 2; margin: 290px 20px 0; padding: 18px 18px 16px; }
   .xp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  .xp-title { display: flex; flex-direction: column; gap: 3px; }
-  .delta { font-size: var(--fs-12); font-weight: 700; color: var(--mint-ink); white-space: nowrap; }
-  .xp-total { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-  .xp-total b { font-size: var(--fs-20); font-weight: 800; color: var(--coral-ink); letter-spacing: -.02em; white-space: nowrap; }
-  .days { font-size: var(--fs-12); font-weight: 700; color: var(--ink); white-space: nowrap; }
-  .chart { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; height: 56px; margin-top: 18px; }
+  .xp-title { display: flex; flex-direction: column; gap: 1px; }
+  .xp-num { font-size: var(--fs-28); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; color: var(--coral-ink); white-space: nowrap; }
+  .xp-side { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; padding-top: 2px; }
+  .delta { display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 9px 0 7px; border-radius: var(--r-pill); background: rgba(41,154,106,.12); color: var(--mint-ink); font-size: var(--fs-12); font-weight: 800; white-space: nowrap; }
+  .delta svg { width: 12px; height: 12px; }
+  .days { font-size: var(--fs-12); font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+  .chart { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; height: 56px; margin-top: 12px; }
   .col { height: 100%; display: flex; align-items: flex-end; justify-content: center; }
-  .bar { width: 18px; border-radius: 9px 9px 5px 5px; background: linear-gradient(180deg, #E45E42 0%, #F09A80 46%, #F9CFC2 100%); transform-origin: 50% 100%; animation: grow .34s var(--spring) both; }
+  .bar { position: relative; display: block; width: 28px; border-radius: 10px 10px 6px 6px; background: linear-gradient(180deg, #EE7A62 0%, #F39A84 46%, #FAD3C7 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(255,255,255,.3), 0 8px 14px -10px rgba(214,84,64,.7); transform-origin: 50% 100%; animation: grow .34s var(--spring) both; }
+  .bar::after { content: ""; position: absolute; left: 5px; top: 3px; width: 5px; bottom: 6px; border-radius: 3px; background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0)); }
   .col:nth-child(1) .bar { height: 20px; animation-delay: 0ms; }
   .col:nth-child(2) .bar { height: 30px; animation-delay: 30ms; }
   .col:nth-child(3) .bar { height: 13px; animation-delay: 60ms; }
   .col:nth-child(4) .bar { height: 40px; animation-delay: 90ms; }
-  .col:nth-child(5) .bar { height: 56px; animation-delay: 120ms; }
-  .col:nth-child(6) .bar { height: 0; animation: none; }
-  .col:nth-child(7) .bar { height: 0; animation: none; }
-  .col:nth-child(n+6) .bar { background: transparent; }
-  .dots { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 16px; }
-  .dot { position: relative; width: 28px; height: 28px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; }
-  .dot.on { background: var(--coral); color: #fff; }
-  .dot.on .ico { width: 15px; height: 15px; stroke-width: 3; }
-  .dot.today { border: 2px solid var(--coral); }
-  .dot.today::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--coral); animation: ring 2.4s ease-out infinite; }
-  .dot.rest { background: var(--sand); }
-  .labels { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 10px; font-size: var(--fs-12); color: var(--muted); text-align: center; }
-  .labels .today { color: var(--ink); font-weight: 800; }
+  .col:nth-child(5) .bar { height: 56px; animation-delay: 120ms; background: linear-gradient(180deg, #E5604B 0%, #F0846C 44%, #F9CBBE 100%); }
+  .col:nth-child(n+6) .bar { height: 5px; border-radius: 3px; background: rgba(226,140,120,.16); box-shadow: none; animation: none; }
+  .col:nth-child(n+6) .bar::after { display: none; }
+  .dots { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 12px; }
+  .dot { position: relative; width: 30px; height: 30px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; }
+  .dot.on { box-shadow: 0 6px 10px -5px rgba(217,80,63,.6); }
+  .dot.on .gem { width: 30px; height: 30px; }
+  .dot.today { background: rgba(255,255,255,.75); border: 1.5px solid rgba(228,94,66,.5); box-shadow: 0 0 0 4px rgba(244,140,120,.14), inset 0 1px 2px rgba(214,120,100,.18); }
+  .dot.today::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1.5px solid rgba(228,94,66,.5); animation: ring 2.4s ease-out infinite; }
+  .dot.rest { background: radial-gradient(circle at 36% 30%, rgba(255,255,255,.9) 0%, rgba(244,226,220,.7) 70%); box-shadow: inset 0 0 0 1px rgba(226,190,178,.35); }
+  .labels { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 6px; font-size: var(--fs-12); color: var(--muted); text-align: center; }
+  .labels .today { color: var(--coral-ink); font-weight: 800; }
 
-  .lesson { margin: 14px 20px 0; padding: 20px 18px 20px; }
-  .lesson-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .lesson h2 { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: var(--fs-20); font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
-  .xp-chip { padding: 3px 9px; border-radius: var(--r-pill); background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-12); font-weight: 700; }
-  .lesson .ex { margin-top: 6px; font-size: var(--fs-13); color: var(--muted); }
-  .lesson .cta { margin-top: 20px; }
+  .sec { display: flex; align-items: center; justify-content: space-between; margin: 20px 22px 0; }
+  .sec h2 { font-size: var(--fs-15); font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+  .lesson { position: relative; display: flex; align-items: center; gap: 14px; height: 84px; margin: 10px 20px 0; padding: 0 16px 0 16px; border-radius: var(--r-card); background: radial-gradient(90px 70px at 94% 0%, rgba(255,186,166,.3), rgba(255,186,166,0)), linear-gradient(118deg, #CA4A45 0%, #C14147 55%, #B3384A 100%); border: 1px solid rgba(255,255,255,.26); box-shadow: 0 20px 30px -16px rgba(176,52,60,.7), 0 2px 6px rgba(150,40,48,.14), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -3px 8px rgba(120,22,36,.18); color: #fff; overflow: hidden; transition: transform .22s var(--spring); }
+  .lesson::before { content: ""; position: absolute; left: 20px; right: 70px; top: 0; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.6), rgba(255,255,255,0)); }
+  .lesson:active { transform: translateY(2px) scale(.985); }
+  .badge { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(160deg, rgba(255,255,255,.28), rgba(255,255,255,.1)); border: 1px solid rgba(255,255,255,.36); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 12px -6px rgba(110,20,30,.5); }
+  .badge .gem { width: 26px; height: 26px; }
+  .lesson-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .lesson-txt b { font-size: var(--fs-20); font-weight: 800; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+  .lesson-txt span { font-size: var(--fs-13); font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  .lesson .pearl { flex-basis: 42px; width: 42px; height: 42px; }
+  .play { width: 16px; height: 16px; margin-left: 3px; }
 </style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
-  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2 12 4.5l8 6.7v7.8a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 19z"/><path d="M10 20.8v-4.6a2 2 0 0 1 4 0v4.6"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5.2 6.8A2.6 2.6 0 0 1 7.8 4.2h8.4a2.6 2.6 0 0 1 2.6 2.6v6.2a2.6 2.6 0 0 1-2.6 2.6h-4.6l-3.6 3.2v-3.2H7.8a2.6 2.6 0 0 1-2.6-2.6z"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 4.5h10.5A1.5 1.5 0 0 1 18 6v13.5H7.5A2.5 2.5 0 0 1 5 17V5.5a1 1 0 0 1 1-1z"/><path d="M5 17a2.5 2.5 0 0 1 2.5-2.5H18"/><path d="M9.5 8.5h4"/></symbol>
-  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.6 4.6h8.8v4a4.4 4.4 0 0 1-8.8 0z"/><path d="M7.6 6.4H5.4a2.7 2.7 0 0 0 2.5 3.7"/><path d="M16.4 6.4h2.2a2.7 2.7 0 0 1-2.5 3.7"/><path d="M12 13v3.4"/><path d="M9.8 16.4h4.4l.7 3.5H9.1z"/></symbol>
+  <defs>
+    <linearGradient id="gf-a" x1="12" y1="22" x2="12" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E9442C"/><stop offset=".55" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FFC94F"/></linearGradient>
+    <linearGradient id="gf-b" x1="12" y1="22" x2="12" y2="11" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFAE3A"/><stop offset="1" stop-color="#FFE690"/></linearGradient>
+    <radialGradient id="gd-a" cx="10" cy="8" r="17" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFAA92"/><stop offset=".58" stop-color="#EE6F57"/><stop offset="1" stop-color="#D64B3F"/></radialGradient>
+    <linearGradient id="gp-a" x1="4" y1="4" x2="16" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E2584C"/><stop offset="1" stop-color="#B2364A"/></linearGradient>
+  </defs>
+  <symbol id="g-flame" viewBox="0 0 24 24"><path fill="url(#gf-a)" d="M12.7 2.1c.5 2.7 2.1 4.6 3.8 6.3 1.8 1.8 3.4 3.9 3.4 6.9A7.9 7.9 0 0 1 12 23a7.9 7.9 0 0 1-7.9-7.7c0-2.6 1.2-4.5 2.7-5.9.3 1.5 1 2.6 2.1 3.1-.3-3.9 1.2-7.3 3.8-10.4z"/><path fill="url(#gf-b)" d="M12.4 12c.4 1.6 1.4 2.5 2.2 3.4.8.9 1.4 1.9 1.4 3.2A4 4 0 0 1 12 22.6a4 4 0 0 1-4-3.9c0-1.6.9-2.8 1.9-3.6.1.9.5 1.5 1.1 1.8-.1-1.9.4-3.6 1.4-4.9z"/><ellipse cx="8.2" cy="14" rx="1" ry="1.9" fill="#fff" opacity=".55" transform="rotate(22 8.2 14)"/></symbol>
+  <symbol id="g-bead" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="url(#gd-a)"/><ellipse cx="11.4" cy="7.4" rx="6.2" ry="3" fill="#fff" opacity=".34"/><path d="M9.6 15.4l3.6 3.6 7.2-7.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-book" viewBox="0 0 24 24"><path fill="#fff" opacity=".5" d="M2.6 6.2c0-.9.8-1.6 1.7-1.5 2.6.2 5 .9 6.9 2.2v12.6c-1.9-1.3-4.3-2-6.9-2.2a1.7 1.7 0 0 1-1.7-1.6z"/><path fill="#fff" d="M12.8 6.9c1.9-1.3 4.3-2 6.9-2.2.9-.1 1.7.6 1.7 1.5v9.3c0 .9-.7 1.6-1.7 1.6-2.6.2-5 .9-6.9 2.2z"/><path fill="#E0675A" d="M15.6 5.6c.8-.3 1.6-.5 2.5-.6v5.6l-1.25-.9-1.25.9z"/></symbol>
+  <symbol id="n-home" viewBox="0 0 24 24"><path fill="currentColor" opacity=".32" d="M4 10.5 12 3.8l8 6.7v8.2a2.3 2.3 0 0 1-2.3 2.3H6.3A2.3 2.3 0 0 1 4 18.7z"/><path fill="currentColor" d="M9.8 21v-4.1a2.2 2.2 0 0 1 4.4 0V21z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.9 11.2 12 3.6l9.1 7.6"/></symbol>
+  <symbol id="n-chat" viewBox="0 0 24 24"><path fill="currentColor" opacity=".32" d="M3.6 7.2a3.2 3.2 0 0 1 3.2-3.2h10.4a3.2 3.2 0 0 1 3.2 3.2v6.4a3.2 3.2 0 0 1-3.2 3.2h-4.7l-4.1 3.4c-.5.4-1.2 0-1.2-.6v-2.8h-.4a3.2 3.2 0 0 1-3.2-3.2z"/><circle cx="8.4" cy="10.4" r="1.4" fill="currentColor"/><circle cx="12" cy="10.4" r="1.4" fill="currentColor"/><circle cx="15.6" cy="10.4" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="n-book" viewBox="0 0 24 24"><path fill="currentColor" opacity=".32" d="M5 5.4A2.4 2.4 0 0 1 7.4 3h10.2c.8 0 1.4.6 1.4 1.4V16.6H7.6A2.6 2.6 0 0 0 5 19.2z"/><path fill="currentColor" d="M7.6 16.6H19v3c0 .8-.6 1.4-1.4 1.4H7.6a2.2 2.2 0 0 1 0-4.4z"/><path fill="currentColor" d="M9.4 3h3.8v6.8l-1.9-1.3-1.9 1.3z"/></symbol>
+  <symbol id="n-trophy" viewBox="0 0 24 24"><path fill="currentColor" opacity=".32" d="M7 3.4h10v5.4a5 5 0 0 1-10 0z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M7 5.8H4.9a3 3 0 0 0 3 3.8M17 5.8h2.1a3 3 0 0 1-3 3.8"/><path fill="currentColor" d="M10.8 13.4h2.4v3.2h-2.4z"/><path fill="currentColor" d="M8 17.6c0-.6.4-1 1-1h6c.6 0 1 .4 1 1v2.8H8z"/></symbol>
 </svg>
 
 <div class="screen">
-  <header class="hero">
-    <div class="status" aria-hidden="true">
+  <div class="hero"><img class="hero-img" src="assets/mascot-peek.webp" alt="毛绒小熊猫从上方探头向下看"></div>
+  <div class="hero-mist" aria-hidden="true"></div>
+
+  <div class="status" aria-hidden="true">
     <span class="status-time">9:41</span>
     <span class="status-icons">
       <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
@@ -75,26 +89,26 @@
       <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2.2" y="2.2" width="16.6" height="7.6" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".45"/></svg>
     </span>
   </div>
-    <img class="hero-img" src="assets/mascot-peek.webp" alt="毛绒小熊猫从上方探头向下看">
-    <div class="hero-top">
-      <div class="streak"><svg class="ico"><use href="#i-flame"/></svg><span>12</span></div>
-      <div class="avatar">满</div>
-    </div>
-    <div class="hero-plate">
-      <h1>早安，小满</h1>
-      <p>学完第 18 课，连胜就到 13 天</p>
-    </div>
+
+  <div class="hero-top">
+    <div class="streak" aria-label="连胜 12 天"><svg class="gem" aria-hidden="true"><use href="#g-flame"/></svg><span>12</span></div>
+    <div class="avatar" aria-label="我的头像">满</div>
+  </div>
+
+  <header class="hero-title">
+    <h1>早安，小满</h1>
+    <p class="cap"><svg class="gem" aria-hidden="true"><use href="#g-flame"/></svg><span>学完第 18 课，连胜就到 13 天</span></p>
   </header>
 
-  <section class="card xp" aria-label="本周经验与连胜">
+  <section class="glass xp" aria-label="本周经验与连胜">
     <div class="xp-head">
       <div class="xp-title">
         <span class="lbl">本周经验</span>
-        <span class="delta">+18% 较上周</span>
+        <b class="xp-num">240 XP</b>
       </div>
-      <div class="xp-total">
-        <b>240 XP</b>
-        <span class="days">5/7 天</span>
+      <div class="xp-side">
+        <span class="delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.2 9.6 7H2.4z" fill="currentColor"/></svg>+18% 较上周</span>
+        <span class="days">打卡 5/7 天</span>
       </div>
     </div>
     <div class="chart" aria-hidden="true">
@@ -107,11 +121,11 @@
       <div class="col"><i class="bar"></i></div>
     </div>
     <div class="dots" aria-hidden="true">
-      <span class="dot on"><svg class="ico"><use href="#i-check"/></svg></span>
-      <span class="dot on"><svg class="ico"><use href="#i-check"/></svg></span>
-      <span class="dot on"><svg class="ico"><use href="#i-check"/></svg></span>
-      <span class="dot on"><svg class="ico"><use href="#i-check"/></svg></span>
-      <span class="dot on"><svg class="ico"><use href="#i-check"/></svg></span>
+      <span class="dot on"><svg class="gem"><use href="#g-bead"/></svg></span>
+      <span class="dot on"><svg class="gem"><use href="#g-bead"/></svg></span>
+      <span class="dot on"><svg class="gem"><use href="#g-bead"/></svg></span>
+      <span class="dot on"><svg class="gem"><use href="#g-bead"/></svg></span>
+      <span class="dot on"><svg class="gem"><use href="#g-bead"/></svg></span>
       <span class="dot today"></span>
       <span class="dot rest"></span>
     </div>
@@ -120,24 +134,18 @@
     </div>
   </section>
 
-  <section class="card lesson" aria-label="今日微课">
-    <div class="lesson-head">
-      <span class="lbl nowrap">今日微课 · 第 18 课</span>
-      <span class="meta nowrap">约 6 分钟 · 4 个新词</span>
-    </div>
-    <h2>在咖啡馆点单<span class="xp-chip">+30 XP</span></h2>
-    <p class="ex"><span lang="es">Un café con leche, por favor.</span></p>
-    <a class="cta" href="02-quiz.html">
-      <span class="cta-txt">开始今日课程</span>
-      <span class="cta-ico"><svg class="ico"><use href="#i-right"/></svg></span>
-    </a>
-  </section>
+  <div class="sec"><h2>今日微课 · 第 18 课</h2></div>
+  <a class="lesson" href="02-quiz.html" aria-label="开始今日课程：在咖啡馆点单，约 6 分钟，4 个新词，+30 XP">
+    <span class="badge" aria-hidden="true"><svg class="gem"><use href="#g-book"/></svg></span>
+    <span class="lesson-txt"><b>在咖啡馆点单</b><span>约 6 分钟 · 4 个新词 · +30 XP</span></span>
+    <span class="pearl" aria-hidden="true"><svg class="play" viewBox="0 0 16 16"><path fill="url(#gp-a)" d="M4.4 2.9c0-1 1.1-1.6 1.9-1.1l7.4 4.6c.8.5.8 1.7 0 2.2l-7.4 4.6c-.8.5-1.9-.1-1.9-1.1z"/></svg></span>
+  </a>
 
   <nav class="island-nav" aria-label="主导航">
-    <a class="tab is-on" href="01-home.html" aria-current="page"><span class="tab-ico"><svg class="ico"><use href="#i-home"/></svg></span><span>首页</span></a>
-    <a class="tab" href="02-quiz.html"><span class="tab-ico"><svg class="ico"><use href="#i-chat"/></svg></span><span>练习</span></a>
-    <a class="tab" href="04-vocab.html"><span class="tab-ico"><svg class="ico"><use href="#i-book"/></svg></span><span>词本</span></a>
-    <button class="tab" type="button"><span class="tab-ico"><svg class="ico"><use href="#i-trophy"/></svg></span><span>成就</span></button>
+    <a class="tab is-on" href="01-home.html" aria-current="page"><span class="tab-ico"><svg class="nico"><use href="#n-home"/></svg></span><span>首页</span></a>
+    <a class="tab" href="02-quiz.html"><span class="tab-ico"><svg class="nico"><use href="#n-chat"/></svg></span><span>练习</span></a>
+    <a class="tab" href="04-vocab.html"><span class="tab-ico"><svg class="nico"><use href="#n-book"/></svg></span><span>词本</span></a>
+    <button class="tab" type="button"><span class="tab-ico"><svg class="nico"><use href="#n-trophy"/></svg></span><span>成就</span></button>
   </nav>
 </div>
 </body>
