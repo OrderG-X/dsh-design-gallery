@@ -8,51 +8,60 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
 <style>
-  .q-top { display: flex; align-items: center; gap: 12px; margin-top: 6px; padding: 0 20px; }
-  .prog { flex: 1; height: 10px; border-radius: var(--r-pill); background: #F1E6E1; overflow: hidden; }
-  .prog-fill { display: block; width: 100%; height: 100%; border-radius: var(--r-pill); background: #CF452C; }
-  .step-no { font-size: var(--fs-13); font-weight: 700; color: var(--muted); white-space: nowrap; }
-  .hearts { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-15); font-weight: 700; color: var(--ink); }
-  .hearts .ico { width: 20px; height: 20px; color: var(--coral); fill: currentColor; stroke-width: 1.6; }
+  .screen { background: radial-gradient(circle at 50% 198px, #FFF7F2 0px, rgba(255,241,234,.9) 56px, rgba(253,224,213,.45) 124px, rgba(250,208,194,0) 200px), linear-gradient(180deg, #EEA593 0%, #F2B4A3 20%, #F6C8BB 42%, #FADFD5 62%, #FCEDE7 80%, #FDF3EE 100%); }
+  .q-top { position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; margin-top: 6px; padding: 0 20px; }
+  .prog { position: relative; flex: 1; height: 12px; border-radius: var(--r-pill); background: rgba(255,255,255,.5); box-shadow: inset 0 1px 2px rgba(176,72,56,.16); overflow: hidden; }
+  .prog-fill { position: relative; display: block; width: 100%; height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, #F59A80 0%, #E8655A 55%, #D24B4C 100%); box-shadow: inset 0 -1px 2px rgba(150,30,40,.2); }
+  .prog-fill::after { content: ""; position: absolute; left: 6px; right: 6px; top: 2px; height: 3px; border-radius: var(--r-pill); background: rgba(255,255,255,.42); }
+  .step-no { font-size: var(--fs-13); font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+  .hearts { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-15); font-weight: 800; color: var(--ink); }
+  .hearts .gem { width: 22px; height: 22px; }
 
-  .buddy { position: relative; height: 148px; margin-top: 10px; display: grid; place-items: center; }
-  .halo { position: absolute; left: 50%; top: 50%; width: 196px; height: 196px; margin: -98px 0 0 -98px; border-radius: 50%; background: radial-gradient(circle, rgba(252,231,223,.95) 0%, rgba(252,231,223,.5) 46%, rgba(249,244,242,0) 72%); animation: halo 9.6s ease-in-out infinite; }
-  .buddy-img { position: relative; width: 263px; height: 148px; object-fit: cover; -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 80%, transparent 100%); mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 80%, transparent 100%); animation: floaty 5.8s ease-in-out infinite; will-change: transform; }
+  .buddy { position: relative; height: 190px; margin-top: 6px; display: grid; place-items: center; }
+  .ripple { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); background: radial-gradient(circle, rgba(255,255,255,0) 58%, rgba(255,255,255,.14) 100%); animation: halo 9.6s ease-in-out infinite; pointer-events: none; }
+  .ripple.r1 { width: 158px; height: 158px; margin: -79px 0 0 -79px; border-color: rgba(255,255,255,.66); }
+  .ripple.r2 { width: 226px; height: 226px; margin: -113px 0 0 -113px; border-color: rgba(255,255,255,.44); animation-delay: -3.2s; }
+  .ripple.r3 { width: 300px; height: 300px; margin: -150px 0 0 -150px; border-color: rgba(255,255,255,.28); animation-delay: -6.4s; }
+  .buddy-img { position: relative; width: 330px; height: 186px; object-fit: cover; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); animation: floaty 5.8s ease-in-out infinite; will-change: transform; }
 
-  .q-card { margin: 6px 20px 0; padding: 18px 20px 20px; }
+  .q-card { z-index: 2; margin: 2px 20px 0; padding: 14px 14px 16px 20px; }
   .q-head { display: flex; align-items: center; justify-content: space-between; }
-  .tag { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: var(--r-pill); background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-12); font-weight: 700; white-space: nowrap; }
-  .q-word { margin-top: 12px; font-size: var(--fs-28); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
-  .q-phon { margin-top: 6px; font-size: var(--fs-13); color: var(--muted); }
+  .tag { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: var(--r-pill); background: rgba(228,94,66,.12); color: var(--coral-ink); font-size: var(--fs-12); font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
+  .q-word { margin-top: 6px; font-size: var(--fs-28); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+  .q-phon { margin-top: 4px; font-size: var(--fs-13); color: var(--muted); }
 
-  .opts { margin: 12px 20px 0; display: flex; flex-direction: column; gap: 10px; }
-  .opt { position: relative; display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 14px 0 12px; border: 2px solid transparent; border-radius: var(--r-opt); background: var(--surface); box-shadow: var(--sh-1); cursor: pointer; transition: transform .22s var(--spring); }
+  .opts { position: relative; z-index: 2; margin: 12px 20px 0; display: flex; flex-direction: column; gap: 10px; }
+  .opt { position: relative; display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 12px 0 12px; border: 1px solid rgba(255,255,255,.92); border-radius: var(--r-opt); background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 1px 2px rgba(176,84,66,.04), 0 12px 24px -16px rgba(196,92,74,.36), inset 0 1px 0 #fff; cursor: pointer; transition: transform .22s var(--spring); }
   .opt:active { transform: translateY(2px) scale(.98); }
   .opt input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
-  .opt-n { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-15); font-weight: 700; }
+  .opt-n { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(180deg, #F8EFEB 0%, #F0E3DE 100%); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(214,186,176,.4); color: #75594F; font-size: var(--fs-15); font-weight: 800; }
   .opt-t { flex: 1; font-size: var(--fs-17); font-weight: 700; color: var(--ink); white-space: nowrap; }
-  .opt-ok { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: #fff; opacity: 0; transform: scale(.6); transition: transform .22s var(--spring); }
-  .opt-ok .ico { width: 16px; height: 16px; stroke-width: 3; }
-  .opt.is-correct:has(input:checked) { background: var(--mint-tint); border-color: var(--mint); box-shadow: none; }
-  .opt.is-correct:has(input:checked) .opt-n { background: var(--mint-ink); color: #fff; }
+  .opt-ok { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; opacity: 0; transform: scale(.6); box-shadow: 0 6px 12px -5px rgba(31,138,93,.6); transition: transform .22s var(--spring); }
+  .opt-ok svg { width: 30px; height: 30px; }
+  .tick { stroke-dasharray: 26; stroke-dashoffset: 0; animation: draw .32s var(--spring) both; }
+  .opt.is-correct:has(input:checked) { background: linear-gradient(180deg, rgba(242,253,248,.96) 0%, rgba(226,247,237,.94) 100%); border-color: rgba(52,174,122,.34); box-shadow: 0 0 18px -4px rgba(92,214,160,.42), 0 14px 26px -16px rgba(31,138,93,.5), inset 0 1px 0 #fff; }
+  .opt.is-correct:has(input:checked) .opt-n { background: linear-gradient(180deg, #D9F4E6 0%, #C6ECD8 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 0 0 1px rgba(41,154,106,.18); color: var(--mint-ink); }
   .opt.is-correct:has(input:checked) .opt-ok { opacity: 1; transform: scale(1); }
-  .opt:not(.is-correct):has(input:checked) { background: var(--coral-tint); border-color: var(--coral); box-shadow: none; }
-  .opt:not(.is-correct):has(input:checked) .opt-n { background: var(--coral-ink); color: #fff; }
-  .opt-ok .ico path { stroke-dasharray: 26; stroke-dashoffset: 0; animation: draw .32s var(--spring) both; }
+  .opt:not(.is-correct):has(input:checked) { background: rgba(255,240,236,.95); border-color: rgba(228,94,66,.34); box-shadow: 0 0 18px -4px rgba(240,120,96,.38); }
+  .opt:not(.is-correct):has(input:checked) .opt-n { background: #FAD9CF; color: var(--coral-ink); }
 
-  .fb { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 20px 0; font-size: var(--fs-13); font-weight: 700; color: var(--mint-ink); }
-  .fb-ico { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: #fff; }
-  .fb-ico .ico { width: 13px; height: 13px; stroke-width: 3.2; }
-  .cta { height: 56px; margin: 16px 20px 0; }
+  .fb { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 20px 0; font-size: var(--fs-13); font-weight: 800; color: var(--mint-ink); }
+  .fb svg { flex: 0 0 22px; width: 22px; height: 22px; filter: drop-shadow(0 3px 4px rgba(31,138,93,.35)); }
+  .cta { margin: 14px 20px 0; }
 </style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
-  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4.5 9.5h2.8l4-3.4v11.8l-4-3.4H4.5z"/><path d="M15.2 9.4a3.8 3.8 0 0 1 0 5.2"/><path d="M17.8 6.9a7.2 7.2 0 0 1 0 10.2"/></symbol>
+  <defs>
+    <linearGradient id="gh-a" x1="6" y1="4" x2="18" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF9A92"/><stop offset=".55" stop-color="#F0566A"/><stop offset="1" stop-color="#CF3352"/></linearGradient>
+    <linearGradient id="gv-a" x1="5" y1="5" x2="12" y2="19" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A8633F"/><stop offset="1" stop-color="#6B3421"/></linearGradient>
+    <radialGradient id="gm-a" cx="10" cy="8" r="17" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8CE6BD"/><stop offset=".58" stop-color="#36B07C"/><stop offset="1" stop-color="#1D875A"/></radialGradient>
+  </defs>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.8 6.8l10.4 10.4M17.2 6.8 6.8 17.2"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h13.2M12.6 6.4 18.2 12l-5.6 5.6"/></symbol>
+  <symbol id="g-heart" viewBox="0 0 24 24"><path fill="url(#gh-a)" d="M12 21.2c-.3 0-.6-.1-.8-.3C7.6 18.4 2.6 14.6 2.6 9.4 2.6 6.3 4.9 4 7.8 4c1.7 0 3.2.8 4.2 2.1C13 4.8 14.5 4 16.2 4c2.9 0 5.2 2.3 5.2 5.4 0 5.2-5 9-8.6 11.5-.2.2-.5.3-.8.3z"/><path fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".8" d="M5.7 9.3c0-1.6 1-2.8 2.5-3"/></symbol>
+  <symbol id="g-volume" viewBox="0 0 24 24"><path fill="url(#gv-a)" d="M3.6 9.8c0-.7.5-1.2 1.2-1.2h2.4l3.7-3.1c.7-.6 1.8-.1 1.8.8v11.4c0 .9-1.1 1.4-1.8.8l-3.7-3.1H4.8c-.7 0-1.2-.5-1.2-1.2z"/><path fill="#fff" opacity=".5" d="M5 9.9h2.5l1-.9H5.4c-.2 0-.4.4-.4.9z"/><path fill="none" stroke="#8A4A30" stroke-width="2" stroke-linecap="round" opacity=".9" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/><path fill="none" stroke="#8A4A30" stroke-width="2" stroke-linecap="round" opacity=".42" d="M18.2 6.9a7.3 7.3 0 0 1 0 10.2"/></symbol>
+  <symbol id="g-ok" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="url(#gm-a)"/><ellipse cx="11.4" cy="7.4" rx="6.2" ry="3" fill="#fff" opacity=".36"/><path d="M9.6 15.4l3.6 3.6 7.2-7.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div class="screen">
@@ -69,35 +78,37 @@
     <a class="rbtn" href="01-home.html" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></a>
     <div class="prog" aria-hidden="true"><i class="prog-fill"></i></div>
     <span class="step-no">8/8</span>
-    <div class="hearts"><svg class="ico"><use href="#i-heart"/></svg><span>5</span></div>
+    <div class="hearts" aria-label="剩余 5 颗心"><svg class="gem" aria-hidden="true"><use href="#g-heart"/></svg><span>5</span></div>
   </div>
 
   <div class="buddy">
-    <span class="halo" aria-hidden="true"></span>
+    <span class="ripple r3" aria-hidden="true"></span>
+    <span class="ripple r2" aria-hidden="true"></span>
+    <span class="ripple r1" aria-hidden="true"></span>
     <img class="buddy-img" src="assets/mascot-quiz.webp" alt="毛绒小熊猫微笑陪伴">
   </div>
 
-  <section class="card q-card" aria-label="题目">
+  <section class="glass q-card" aria-label="题目">
     <div class="q-head">
       <span class="tag">选择正确释义</span>
-      <button class="rbtn cream" type="button" aria-label="播放发音"><svg class="ico"><use href="#i-volume"/></svg></button>
+      <button class="say" type="button" aria-label="播放发音"><span class="say-gem"><svg class="gem" aria-hidden="true"><use href="#g-volume"/></svg></span></button>
     </div>
     <h1 class="q-word"><span lang="es">¿Cuánto cuesta?</span></h1>
     <p class="q-phon">/ˈkwan.to ˈkwes.ta/ · 咖啡馆问价</p>
   </section>
 
   <div class="opts" role="radiogroup" aria-label="选项">
-    <label class="opt is-correct"><input type="radio" name="opt" checked><span class="opt-n">1</span><span class="opt-t">多少钱？</span><span class="opt-ok"><svg class="ico"><use href="#i-check"/></svg></span></label>
+    <label class="opt is-correct"><input type="radio" name="opt" checked><span class="opt-n">1</span><span class="opt-t">多少钱？</span><span class="opt-ok"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="url(#gm-a)"/><ellipse cx="11.4" cy="7.4" rx="6.2" ry="3" fill="#fff" opacity=".36"/><path class="tick" d="M9.6 15.4l3.6 3.6 7.2-7.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label>
     <label class="opt"><input type="radio" name="opt"><span class="opt-n">2</span><span class="opt-t">现在几点？</span></label>
     <label class="opt"><input type="radio" name="opt"><span class="opt-n">3</span><span class="opt-t">洗手间在哪？</span></label>
     <label class="opt"><input type="radio" name="opt"><span class="opt-n">4</span><span class="opt-t">打包带走</span></label>
   </div>
 
-  <p class="fb"><span class="fb-ico"><svg class="ico"><use href="#i-check"/></svg></span><span>回答正确！cuánto = 多少 · cuesta = 价钱</span></p>
+  <p class="fb"><svg aria-hidden="true"><use href="#g-ok"/></svg><span>回答正确！cuánto = 多少 · cuesta = 价钱</span></p>
 
   <a class="cta" href="03-complete.html">
     <span class="cta-txt">完成本课</span>
-    <span class="cta-ico"><svg class="ico"><use href="#i-right"/></svg></span>
+    <span class="pearl"><svg class="ico"><use href="#i-right"/></svg></span>
   </a>
 </div>
 </body>
