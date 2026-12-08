@@ -1,6 +1,11 @@
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: vtOut .34s var(--silk-ease) both; }
-::view-transition-new(root) { animation: vtIn .38s var(--silk-ease) both; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(screen) { animation-duration: .42s; animation-timing-function: var(--silk-ease); overflow: hidden; }
+::view-transition-old(screen) { animation: iosOut .42s var(--silk-ease) both; }
+::view-transition-new(screen) { animation: iosIn .42s var(--silk-ease) both; }
+::view-transition-group(dock) { animation-duration: .38s; animation-timing-function: var(--silk-ease); z-index: 10; }
+::view-transition-old(dock) { animation: dockFadeOut .28s ease both; }
+::view-transition-new(dock) { animation: dockFadeIn .28s ease both; }
 
 * { box-sizing: border-box; }
 html { background: var(--canvas); }
@@ -31,6 +36,7 @@ svg { display: block; }
   margin: 0 auto;
   overflow: hidden;
   isolation: isolate;
+  view-transition-name: screen;
   background: linear-gradient(180deg, #E4937E 0px, #EAA28E 210px, #F3BEB2 330px, #F9DAD4 450px, #FBF0EE 590px, #F8F5F5 740px);
 }
 .ico {
@@ -214,6 +220,7 @@ svg { display: block; }
   grid-template-columns: repeat(4, 1fr);
   align-items: center;
   justify-items: center;
+  view-transition-name: dock;
   background: rgba(235,233,234,.62);
   -webkit-backdrop-filter: blur(20px) saturate(1.3);
   backdrop-filter: blur(20px) saturate(1.3);
@@ -236,13 +243,21 @@ svg { display: block; }
   box-shadow: 0 8px 18px -5px rgba(231,103,112,.56), inset 0 1px 1px rgba(255,255,255,.55);
 }
 
-@keyframes vtOut {
-  from { opacity: 1; transform: scale(1); }
-  to { opacity: 0; transform: scale(.99); }
+@keyframes iosOut {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to { opacity: .4; transform: translateX(-20px) scale(.985); }
 }
-@keyframes vtIn {
-  from { opacity: 0; transform: translateY(8px) scale(1.005); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes iosIn {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes dockFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes dockFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes breathe {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1.10) rotate(0deg); }
