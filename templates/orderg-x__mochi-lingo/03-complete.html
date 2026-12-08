@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>课程完成 · 绒语集</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .hero { height: 282px; background: #E28E75; }
+  .hero-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 84%; animation: hop 3.6s ease-in-out infinite; }
+  .hero-close { position: absolute; z-index: 3; top: 56px; left: 20px; }
+  .hero-plate { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 28px 22px 30px; background: linear-gradient(180deg, rgba(64,22,16,0) 0%, rgba(64,22,16,.48) 44%, rgba(52,18,12,.78) 100%); color: #fff; }
+  .hero-plate h1 { font-size: var(--fs-28); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+  .hero-plate p { margin-top: 3px; font-size: var(--fs-13); font-weight: 500; line-height: 1.35; white-space: nowrap; color: rgba(255,255,255,.92); }
+  .confetti { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+  .confetti i { position: absolute; display: block; animation: drift 6s ease-in-out infinite; }
+  .confetti .c1 { left: 24px; top: 112px; width: 10px; height: 10px; border-radius: 3px; background: var(--coral); }
+  .confetti .c2 { left: 74px; top: 104px; width: 8px; height: 8px; border-radius: 50%; background: var(--cream); animation-delay: -1.2s; }
+  .confetti .c3 { left: 92px; top: 132px; width: 12px; height: 6px; border-radius: 3px; background: var(--mint); animation-delay: -2.4s; }
+  .confetti .c4 { left: 46px; top: 146px; width: 9px; height: 9px; border-radius: 3px; background: var(--cream); animation-delay: -3.6s; }
+  .confetti .c5 { left: 78px; top: 168px; width: 10px; height: 6px; border-radius: 3px; background: var(--coral); animation-delay: -0.8s; }
+  .confetti .c6 { left: 22px; top: 174px; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); animation-delay: -4.4s; }
+
+  .kpis { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: -20px 20px 0; }
+  .kpi { padding: 16px 12px 14px; border-radius: var(--r-kpi); background: var(--surface); box-shadow: var(--sh-1); text-align: center; animation: rise .36s var(--spring) both; }
+  .kpi:nth-child(2) { animation-delay: 60ms; }
+  .kpi:nth-child(3) { animation-delay: 120ms; }
+  .kpi-ico { width: 26px; height: 26px; margin: 0 auto; border-radius: 9px; display: grid; place-items: center; background: var(--coral-tint); color: var(--coral-ink); }
+  .kpi-ico .ico { width: 16px; height: 16px; stroke-width: 2.2; }
+  .kpi b { display: block; margin-top: 8px; font-size: var(--fs-28); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+  .kpi span { display: block; margin-top: 3px; font-size: var(--fs-12); color: var(--muted); white-space: nowrap; }
+
+  .words { margin: 18px 20px 0; padding: 8px 20px 10px; }
+  .words-head { display: flex; align-items: center; gap: 8px; min-height: 52px; }
+  .words-head h2 { font-size: var(--fs-17); font-weight: 800; white-space: nowrap; }
+  .mini { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--r-pill); background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-12); font-weight: 700; }
+  .more { display: inline-flex; align-items: center; gap: 2px; height: 44px; margin-left: auto; padding-left: 12px; font-size: var(--fs-13); font-weight: 700; color: var(--coral-ink); white-space: nowrap; }
+  .more .ico { width: 16px; height: 16px; stroke-width: 2.4; }
+  .wrow { display: flex; align-items: center; gap: 12px; min-height: 60px; border-top: 1px solid var(--line); }
+  .wrow div { flex: 1; min-width: 0; }
+  .wrow b { display: block; font-size: var(--fs-17); font-weight: 700; line-height: 1.35; white-space: nowrap; }
+  .wrow span { display: block; font-size: var(--fs-13); color: var(--muted); line-height: 1.35; white-space: nowrap; }
+  .cta { height: 56px; margin: 20px 20px 0; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4.5 9.5h2.8l4-3.4v11.8l-4-3.4H4.5z"/><path d="M15.2 9.4a3.8 3.8 0 0 1 0 5.2"/><path d="M17.8 6.9a7.2 7.2 0 0 1 0 10.2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 3.5 6.8 13.4h4l-.9 7.1 6.6-10.2h-4.1z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3.4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+</svg>
+
+<div class="screen">
+  <header class="hero">
+    <div class="status" aria-hidden="true">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.6 4.4a9.4 9.4 0 0 1 12.8 0"/><path d="M4.2 7.2a5.8 5.8 0 0 1 7.6 0"/><circle cx="8" cy="10.1" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2.2" y="2.2" width="16.6" height="7.6" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".45"/></svg>
+    </span>
+  </div>
+    <img class="hero-img" src="assets/mascot-celebrate.webp" alt="毛绒小熊猫张嘴大笑">
+    <div class="confetti" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i></div>
+    <a class="rbtn hero-close" href="01-home.html" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></a>
+    <div class="hero-plate">
+      <h1>第 18 课完成！</h1>
+      <p>在咖啡馆点单 · 5 分 42 秒</p>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><span class="kpi-ico"><svg class="ico"><use href="#i-bolt"/></svg></span><b>+30</b><span>获得经验</span></div>
+    <div class="kpi"><span class="kpi-ico"><svg class="ico"><use href="#i-target"/></svg></span><b>88%</b><span>正确率</span></div>
+    <div class="kpi"><span class="kpi-ico"><svg class="ico"><use href="#i-flame"/></svg></span><b>13 天</b><span>连胜纪录</span></div>
+  </div>
+
+  <section class="card words" aria-label="本课新词">
+    <div class="words-head">
+      <h2>本课新词</h2>
+      <span class="mini">+4</span>
+      <a class="more" href="04-vocab.html">查看词本<svg class="ico"><use href="#i-right"/></svg></a>
+    </div>
+    <div class="wrow"><div><b lang="es">el café</b><span>咖啡</span></div><button class="rbtn cream" type="button" aria-label="播放 el café"><svg class="ico"><use href="#i-volume"/></svg></button></div>
+    <div class="wrow"><div><b lang="es">la leche</b><span>牛奶</span></div><button class="rbtn cream" type="button" aria-label="播放 la leche"><svg class="ico"><use href="#i-volume"/></svg></button></div>
+    <div class="wrow"><div><b lang="es">la cuenta</b><span>账单</span></div><button class="rbtn cream" type="button" aria-label="播放 la cuenta"><svg class="ico"><use href="#i-volume"/></svg></button></div>
+    <div class="wrow"><div><b lang="es">por favor</b><span>请 / 劳驾</span></div><button class="rbtn cream" type="button" aria-label="播放 por favor"><svg class="ico"><use href="#i-volume"/></svg></button></div>
+  </section>
+
+  <a class="cta" href="01-home.html">
+    <span class="cta-txt">收下 +30 XP</span>
+    <span class="cta-ico"><svg class="ico"><use href="#i-right"/></svg></span>
+  </a>
+</div>
+</body>
+</html>

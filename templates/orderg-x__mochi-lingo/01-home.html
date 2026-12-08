@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>首页 · 绒语集</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .hero { height: 270px; background: #E2907A; }
+  .hero-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 64% 82%; animation: breathe 4.8s ease-in-out infinite; }
+  .hero-top { position: absolute; z-index: 3; top: 56px; left: 20px; right: 20px; display: flex; align-items: center; justify-content: space-between; }
+  .streak { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 12px; border-radius: var(--r-pill); background: var(--glass-light); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--sh-1); color: var(--ink); font-size: var(--fs-15); font-weight: 700; }
+  .streak .ico { width: 20px; height: 20px; color: var(--coral); }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--ink); font-size: var(--fs-15); font-weight: 700; box-shadow: var(--sh-1); }
+  .hero-plate { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 28px 22px 30px; background: linear-gradient(180deg, rgba(64,22,16,0) 0%, rgba(64,22,16,.48) 44%, rgba(52,18,12,.78) 100%); color: #fff; }
+  .hero-plate h1 { font-size: var(--fs-28); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+  .hero-plate p { margin-top: 3px; font-size: var(--fs-13); font-weight: 500; line-height: 1.35; white-space: nowrap; color: rgba(255,255,255,.92); }
+
+  .xp { position: relative; z-index: 2; margin: -16px 20px 0; padding: 24px 18px 20px; }
+  .xp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .xp-title { display: flex; flex-direction: column; gap: 3px; }
+  .delta { font-size: var(--fs-12); font-weight: 700; color: var(--mint-ink); white-space: nowrap; }
+  .xp-total { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .xp-total b { font-size: var(--fs-20); font-weight: 800; color: var(--coral-ink); letter-spacing: -.02em; white-space: nowrap; }
+  .days { font-size: var(--fs-12); font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .chart { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; height: 56px; margin-top: 18px; }
+  .col { height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+  .bar { width: 18px; border-radius: 9px 9px 5px 5px; background: linear-gradient(180deg, #E45E42 0%, #F09A80 46%, #F9CFC2 100%); transform-origin: 50% 100%; animation: grow .34s var(--spring) both; }
+  .col:nth-child(1) .bar { height: 20px; animation-delay: 0ms; }
+  .col:nth-child(2) .bar { height: 30px; animation-delay: 30ms; }
+  .col:nth-child(3) .bar { height: 13px; animation-delay: 60ms; }
+  .col:nth-child(4) .bar { height: 40px; animation-delay: 90ms; }
+  .col:nth-child(5) .bar { height: 56px; animation-delay: 120ms; }
+  .col:nth-child(6) .bar { height: 0; animation: none; }
+  .col:nth-child(7) .bar { height: 0; animation: none; }
+  .col:nth-child(n+6) .bar { background: transparent; }
+  .dots { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 16px; }
+  .dot { position: relative; width: 28px; height: 28px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; }
+  .dot.on { background: var(--coral); color: #fff; }
+  .dot.on .ico { width: 15px; height: 15px; stroke-width: 3; }
+  .dot.today { border: 2px solid var(--coral); }
+  .dot.today::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--coral); animation: ring 2.4s ease-out infinite; }
+  .dot.rest { background: var(--sand); }
+  .labels { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 10px; font-size: var(--fs-12); color: var(--muted); text-align: center; }
+  .labels .today { color: var(--ink); font-weight: 800; }
+
+  .lesson { margin: 14px 20px 0; padding: 20px 18px 20px; }
+  .lesson-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .lesson h2 { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: var(--fs-20); font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+  .xp-chip { padding: 3px 9px; border-radius: var(--r-pill); background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-12); font-weight: 700; }
+  .lesson .ex { margin-top: 6px; font-size: var(--fs-13); color: var(--muted); }
+  .lesson .cta { margin-top: 20px; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2 12 4.5l8 6.7v7.8a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 19z"/><path d="M10 20.8v-4.6a2 2 0 0 1 4 0v4.6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5.2 6.8A2.6 2.6 0 0 1 7.8 4.2h8.4a2.6 2.6 0 0 1 2.6 2.6v6.2a2.6 2.6 0 0 1-2.6 2.6h-4.6l-3.6 3.2v-3.2H7.8a2.6 2.6 0 0 1-2.6-2.6z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 4.5h10.5A1.5 1.5 0 0 1 18 6v13.5H7.5A2.5 2.5 0 0 1 5 17V5.5a1 1 0 0 1 1-1z"/><path d="M5 17a2.5 2.5 0 0 1 2.5-2.5H18"/><path d="M9.5 8.5h4"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.6 4.6h8.8v4a4.4 4.4 0 0 1-8.8 0z"/><path d="M7.6 6.4H5.4a2.7 2.7 0 0 0 2.5 3.7"/><path d="M16.4 6.4h2.2a2.7 2.7 0 0 1-2.5 3.7"/><path d="M12 13v3.4"/><path d="M9.8 16.4h4.4l.7 3.5H9.1z"/></symbol>
+</svg>
+
+<div class="screen">
+  <header class="hero">
+    <div class="status" aria-hidden="true">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.6 4.4a9.4 9.4 0 0 1 12.8 0"/><path d="M4.2 7.2a5.8 5.8 0 0 1 7.6 0"/><circle cx="8" cy="10.1" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2.2" y="2.2" width="16.6" height="7.6" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".45"/></svg>
+    </span>
+  </div>
+    <img class="hero-img" src="assets/mascot-peek.webp" alt="毛绒小熊猫从上方探头向下看">
+    <div class="hero-top">
+      <div class="streak"><svg class="ico"><use href="#i-flame"/></svg><span>12</span></div>
+      <div class="avatar">满</div>
+    </div>
+    <div class="hero-plate">
+      <h1>早安，小满</h1>
+      <p>学完第 18 课，连胜就到 13 天</p>
+    </div>
+  </header>
+
+  <section class="card xp" aria-label="本周经验与连胜">
+    <div class="xp-head">
+      <div class="xp-title">
+        <span class="lbl">本周经验</span>
+        <span class="delta">+18% 较上周</span>
+      </div>
+      <div class="xp-total">
+        <b>240 XP</b>
+        <span class="days">5/7 天</span>
+      </div>
+    </div>
+    <div class="chart" aria-hidden="true">
+      <div class="col"><i class="bar"></i></div>
+      <div class="col"><i class="bar"></i></div>
+      <div class="col"><i class="bar"></i></div>
+      <div class="col"><i class="bar"></i></div>
+      <div class="col"><i class="bar"></i></div>
+      <div class="col"><i class="bar"></i></div>
+      <div class="col"><i class="bar"></i></div>
+    </div>
+    <div class="dots" aria-hidden="true">
+      <span class="dot on"><svg class="ico"><use href="#i-check"/></svg></span>
+      <span class="dot on"><svg class="ico"><use href="#i-check"/></svg></span>
+      <span class="dot on"><svg class="ico"><use href="#i-check"/></svg></span>
+      <span class="dot on"><svg class="ico"><use href="#i-check"/></svg></span>
+      <span class="dot on"><svg class="ico"><use href="#i-check"/></svg></span>
+      <span class="dot today"></span>
+      <span class="dot rest"></span>
+    </div>
+    <div class="labels">
+      <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="today">六</span><span>日</span>
+    </div>
+  </section>
+
+  <section class="card lesson" aria-label="今日微课">
+    <div class="lesson-head">
+      <span class="lbl nowrap">今日微课 · 第 18 课</span>
+      <span class="meta nowrap">约 6 分钟 · 4 个新词</span>
+    </div>
+    <h2>在咖啡馆点单<span class="xp-chip">+30 XP</span></h2>
+    <p class="ex"><span lang="es">Un café con leche, por favor.</span></p>
+    <a class="cta" href="02-quiz.html">
+      <span class="cta-txt">开始今日课程</span>
+      <span class="cta-ico"><svg class="ico"><use href="#i-right"/></svg></span>
+    </a>
+  </section>
+
+  <nav class="island-nav" aria-label="主导航">
+    <a class="tab is-on" href="01-home.html" aria-current="page"><span class="tab-ico"><svg class="ico"><use href="#i-home"/></svg></span><span>首页</span></a>
+    <a class="tab" href="02-quiz.html"><span class="tab-ico"><svg class="ico"><use href="#i-chat"/></svg></span><span>练习</span></a>
+    <a class="tab" href="04-vocab.html"><span class="tab-ico"><svg class="ico"><use href="#i-book"/></svg></span><span>词本</span></a>
+    <button class="tab" type="button"><span class="tab-ico"><svg class="ico"><use href="#i-trophy"/></svg></span><span>成就</span></button>
+  </nav>
+</div>
+</body>
+</html>

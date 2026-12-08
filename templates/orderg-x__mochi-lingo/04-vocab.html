@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>我的词本 · 绒语集</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .v-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 0 20px; }
+  .v-head h1 { font-size: var(--fs-28); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+  .sync { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: var(--r-pill); background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-12); font-weight: 700; white-space: nowrap; }
+
+  .grow { margin: 12px 20px 0; padding: 20px 20px 18px; }
+  .grow-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+  .grow-txt { flex: 1; min-width: 0; }
+  .big { display: flex; align-items: baseline; gap: 5px; margin-top: 2px; }
+  .big b { font-size: var(--fs-36); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+  .big span { font-size: var(--fs-15); color: var(--muted); }
+  .pill-btn { display: inline-flex; align-items: center; height: 44px; margin-top: 10px; padding: 0 16px; border-radius: var(--r-pill); background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-13); font-weight: 700; white-space: nowrap; transition: transform .22s var(--spring); }
+  .pill-btn:active { transform: translateY(2px) scale(.97); }
+  .grow-face-wrap { flex: 0 0 88px; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: var(--canvas); box-shadow: var(--sh-2); animation: breathe 4.8s ease-in-out infinite; }
+  .grow-face { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; transform: scale(1.24); }
+  .bar3 { display: flex; gap: 3px; height: 10px; margin-top: 16px; }
+  .bar3 i { display: block; height: 100%; border-radius: var(--r-pill); }
+  .bar3 .m1 { flex: 68 1 0; background: var(--mint); }
+  .bar3 .m2 { flex: 21 1 0; background: var(--coral); }
+  .bar3 .m3 { flex: 11 1 0; background: #CBB7AE; }
+  .legend { display: flex; gap: 14px; margin-top: 10px; font-size: var(--fs-12); color: var(--muted); }
+  .legend li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .legend i { width: 8px; height: 8px; border-radius: 50%; }
+  .legend .m1 { background: var(--mint); }
+  .legend .m2 { background: var(--coral); }
+  .legend .m3 { background: #CBB7AE; }
+
+  .chips { display: flex; gap: 8px; margin: 14px 20px 0; }
+  .chip { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 16px; border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font-size: var(--fs-13); font-weight: 700; white-space: nowrap; box-shadow: var(--sh-1); transition: transform .22s var(--spring); }
+  .chip:active { transform: translateY(2px) scale(.97); }
+  .chip.is-on { background: var(--ink); color: #fff; }
+
+  .vlist { margin: 12px 20px 0; padding: 6px 20px 8px; }
+  .vrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+  .vrow + .vrow { border-top: 1px solid var(--line); }
+  .vtxt { flex: 1; min-width: 0; }
+  .vtxt b { display: block; font-size: var(--fs-17); font-weight: 700; line-height: 1.35; white-space: nowrap; }
+  .vtxt span { display: block; font-size: var(--fs-13); color: var(--muted); line-height: 1.35; white-space: nowrap; }
+  .meter { display: flex; align-items: center; gap: 8px; }
+  .segs { display: flex; gap: 3px; }
+  .segs i { width: 6px; height: 16px; border-radius: 3px; background: var(--sand); }
+  .segs i.on { background: var(--mint); }
+  .score { font-size: var(--fs-12); font-weight: 700; color: var(--muted); white-space: nowrap; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2 12 4.5l8 6.7v7.8a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 19z"/><path d="M10 20.8v-4.6a2 2 0 0 1 4 0v4.6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5.2 6.8A2.6 2.6 0 0 1 7.8 4.2h8.4a2.6 2.6 0 0 1 2.6 2.6v6.2a2.6 2.6 0 0 1-2.6 2.6h-4.6l-3.6 3.2v-3.2H7.8a2.6 2.6 0 0 1-2.6-2.6z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 4.5h10.5A1.5 1.5 0 0 1 18 6v13.5H7.5A2.5 2.5 0 0 1 5 17V5.5a1 1 0 0 1 1-1z"/><path d="M5 17a2.5 2.5 0 0 1 2.5-2.5H18"/><path d="M9.5 8.5h4"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.6 4.6h8.8v4a4.4 4.4 0 0 1-8.8 0z"/><path d="M7.6 6.4H5.4a2.7 2.7 0 0 0 2.5 3.7"/><path d="M16.4 6.4h2.2a2.7 2.7 0 0 1-2.5 3.7"/><path d="M12 13v3.4"/><path d="M9.8 16.4h4.4l.7 3.5H9.1z"/></symbol>
+</svg>
+
+<div class="screen">
+  <div class="status" aria-hidden="true">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.6 4.4a9.4 9.4 0 0 1 12.8 0"/><path d="M4.2 7.2a5.8 5.8 0 0 1 7.6 0"/><circle cx="8" cy="10.1" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2.2" y="2.2" width="16.6" height="7.6" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".45"/></svg>
+    </span>
+  </div>
+
+  <div class="v-head">
+    <h1>我的词本</h1>
+    <span class="sync">第 18 课同步</span>
+  </div>
+
+  <section class="card grow" aria-label="伴学成长">
+    <div class="grow-top">
+      <div class="grow-txt">
+        <span class="lbl">已收录词条</span>
+        <p class="big"><b>126</b><span>个词</span></p>
+        <a class="pill-btn" href="02-quiz.html">复习 14 个新词</a>
+      </div>
+      <div class="grow-face-wrap"><img class="grow-face" src="assets/mascot-quiz.webp" alt="毛绒小熊猫伴学头像"></div>
+    </div>
+    <div class="bar3" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
+    <ul class="legend">
+      <li><i class="m1"></i>已掌握 86</li>
+      <li><i class="m2"></i>学习中 26</li>
+      <li><i class="m3"></i>新词 14</li>
+    </ul>
+  </section>
+
+  <div class="chips" role="group" aria-label="筛选">
+    <button class="chip is-on" type="button">全部 126</button>
+    <button class="chip" type="button">学习中 26</button>
+    <button class="chip" type="button">已掌握 86</button>
+  </div>
+
+  <section class="card vlist" aria-label="词条">
+    <div class="vrow">
+      <div class="vtxt"><b lang="es">la cuenta</b><span>账单 · 今日新学</span></div>
+      <div class="meter"><span class="segs" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="score">1/5</span></div>
+    </div>
+    <div class="vrow">
+      <div class="vtxt"><b lang="es">el café</b><span>咖啡 · 今日新学</span></div>
+      <div class="meter"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="score">2/5</span></div>
+    </div>
+    <div class="vrow">
+      <div class="vtxt"><b lang="es">la leche</b><span>牛奶 · 今日新学</span></div>
+      <div class="meter"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="score">2/5</span></div>
+    </div>
+    <div class="vrow">
+      <div class="vtxt"><b lang="es">por favor</b><span>请 / 劳驾 · 今日新学</span></div>
+      <div class="meter"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="score">3/5</span></div>
+    </div>
+    <div class="vrow">
+      <div class="vtxt"><b lang="es">gracias</b><span>谢谢 · 第 2 课</span></div>
+      <div class="meter"><span class="segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score">5/5</span></div>
+    </div>
+  </section>
+
+  <nav class="island-nav" aria-label="主导航">
+    <a class="tab" href="01-home.html"><span class="tab-ico"><svg class="ico"><use href="#i-home"/></svg></span><span>首页</span></a>
+    <a class="tab" href="02-quiz.html"><span class="tab-ico"><svg class="ico"><use href="#i-chat"/></svg></span><span>练习</span></a>
+    <a class="tab is-on" href="04-vocab.html" aria-current="page"><span class="tab-ico"><svg class="ico"><use href="#i-book"/></svg></span><span>词本</span></a>
+    <button class="tab" type="button"><span class="tab-ico"><svg class="ico"><use href="#i-trophy"/></svg></span><span>成就</span></button>
+  </nav>
+</div>
+</body>
+</html>
