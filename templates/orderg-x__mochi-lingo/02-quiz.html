@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="app">
+<title>单选微课 · 绒语集</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .q-top { display: flex; align-items: center; gap: 12px; margin-top: 6px; padding: 0 20px; }
+  .prog { flex: 1; height: 10px; border-radius: var(--r-pill); background: #F1E6E1; overflow: hidden; }
+  .prog-fill { display: block; width: 100%; height: 100%; border-radius: var(--r-pill); background: #CF452C; }
+  .step-no { font-size: var(--fs-13); font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .hearts { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-15); font-weight: 700; color: var(--ink); }
+  .hearts .ico { width: 20px; height: 20px; color: var(--coral); fill: currentColor; stroke-width: 1.6; }
+
+  .buddy { position: relative; height: 148px; margin-top: 10px; display: grid; place-items: center; }
+  .halo { position: absolute; left: 50%; top: 50%; width: 196px; height: 196px; margin: -98px 0 0 -98px; border-radius: 50%; background: radial-gradient(circle, rgba(252,231,223,.95) 0%, rgba(252,231,223,.5) 46%, rgba(249,244,242,0) 72%); animation: halo 9.6s ease-in-out infinite; }
+  .buddy-img { position: relative; width: 263px; height: 148px; object-fit: cover; animation: floaty 4.8s ease-in-out infinite; }
+
+  .q-card { margin: 6px 20px 0; padding: 18px 20px 20px; }
+  .q-head { display: flex; align-items: center; justify-content: space-between; }
+  .tag { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: var(--r-pill); background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-12); font-weight: 700; white-space: nowrap; }
+  .q-word { margin-top: 12px; font-size: var(--fs-28); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+  .q-phon { margin-top: 6px; font-size: var(--fs-13); color: var(--muted); }
+
+  .opts { margin: 12px 20px 0; display: flex; flex-direction: column; gap: 10px; }
+  .opt { position: relative; display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 14px 0 12px; border: 2px solid transparent; border-radius: var(--r-opt); background: var(--surface); box-shadow: var(--sh-1); cursor: pointer; transition: transform .22s var(--spring); }
+  .opt:active { transform: translateY(2px) scale(.98); }
+  .opt input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+  .opt-n { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--coral-tint); color: var(--coral-ink); font-size: var(--fs-15); font-weight: 700; }
+  .opt-t { flex: 1; font-size: var(--fs-17); font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .opt-ok { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: #fff; opacity: 0; transform: scale(.6); transition: transform .22s var(--spring); }
+  .opt-ok .ico { width: 16px; height: 16px; stroke-width: 3; }
+  .opt.is-correct:has(input:checked) { background: var(--mint-tint); border-color: var(--mint); box-shadow: none; }
+  .opt.is-correct:has(input:checked) .opt-n { background: var(--mint-ink); color: #fff; }
+  .opt.is-correct:has(input:checked) .opt-ok { opacity: 1; transform: scale(1); }
+  .opt:not(.is-correct):has(input:checked) { background: var(--coral-tint); border-color: var(--coral); box-shadow: none; }
+  .opt:not(.is-correct):has(input:checked) .opt-n { background: var(--coral-ink); color: #fff; }
+  .opt-ok .ico path { stroke-dasharray: 26; stroke-dashoffset: 0; animation: draw .32s var(--spring) both; }
+
+  .fb { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 20px 0; font-size: var(--fs-13); font-weight: 700; color: var(--mint-ink); }
+  .fb-ico { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: #fff; }
+  .fb-ico .ico { width: 13px; height: 13px; stroke-width: 3.2; }
+  .cta { height: 56px; margin: 16px 20px 0; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4.5 9.5h2.8l4-3.4v11.8l-4-3.4H4.5z"/><path d="M15.2 9.4a3.8 3.8 0 0 1 0 5.2"/><path d="M17.8 6.9a7.2 7.2 0 0 1 0 10.2"/></symbol>
+</svg>
+
+<div class="screen">
+  <div class="status" aria-hidden="true">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.6 4.4a9.4 9.4 0 0 1 12.8 0"/><path d="M4.2 7.2a5.8 5.8 0 0 1 7.6 0"/><circle cx="8" cy="10.1" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="2.2" y="2.2" width="16.6" height="7.6" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".45"/></svg>
+    </span>
+  </div>
+
+  <div class="q-top">
+    <a class="rbtn" href="01-home.html" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></a>
+    <div class="prog" aria-hidden="true"><i class="prog-fill"></i></div>
+    <span class="step-no">8/8</span>
+    <div class="hearts"><svg class="ico"><use href="#i-heart"/></svg><span>5</span></div>
+  </div>
+
+  <div class="buddy">
+    <span class="halo" aria-hidden="true"></span>
+    <img class="buddy-img" src="assets/mascot-quiz.webp" alt="毛绒小熊猫微笑陪伴">
+  </div>
+
+  <section class="card q-card" aria-label="题目">
+    <div class="q-head">
+      <span class="tag">选择正确释义</span>
+      <button class="rbtn cream" type="button" aria-label="播放发音"><svg class="ico"><use href="#i-volume"/></svg></button>
+    </div>
+    <h1 class="q-word"><span lang="es">¿Cuánto cuesta?</span></h1>
+    <p class="q-phon">/ˈkwan.to ˈkwes.ta/ · 咖啡馆问价</p>
+  </section>
+
+  <div class="opts" role="radiogroup" aria-label="选项">
+    <label class="opt is-correct"><input type="radio" name="opt" checked><span class="opt-n">1</span><span class="opt-t">多少钱？</span><span class="opt-ok"><svg class="ico"><use href="#i-check"/></svg></span></label>
+    <label class="opt"><input type="radio" name="opt"><span class="opt-n">2</span><span class="opt-t">现在几点？</span></label>
+    <label class="opt"><input type="radio" name="opt"><span class="opt-n">3</span><span class="opt-t">洗手间在哪？</span></label>
+    <label class="opt"><input type="radio" name="opt"><span class="opt-n">4</span><span class="opt-t">打包带走</span></label>
+  </div>
+
+  <p class="fb"><span class="fb-ico"><svg class="ico"><use href="#i-check"/></svg></span><span>回答正确！cuánto = 多少 · cuesta = 价钱</span></p>
+
+  <a class="cta" href="03-complete.html">
+    <span class="cta-txt">完成本课</span>
+    <span class="cta-ico"><svg class="ico"><use href="#i-right"/></svg></span>
+  </a>
+</div>
+</body>
+</html>
