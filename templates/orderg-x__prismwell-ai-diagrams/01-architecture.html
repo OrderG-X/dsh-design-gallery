@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600,initial-scale=1">
+<meta name="dsh-design" content="diagram 1600x1000">
+<title>模型架构拆解 · 棱镜智研 AI 论文图解</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="figure.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="47" height="47" rx="9" fill="#FFFFFF" stroke="#D6D1C7"/>
+        <path d="M4 27.2 L16.9 23.4" stroke="#1F1E1B" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M24 10 L37 34 H11 Z" fill="#F9EEEA" stroke="#1F1E1B" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16.9 23.4 L30.5 22" stroke="#1F1E1B" stroke-width="1.2"/>
+        <path d="M30.5 22 L44 14.8" stroke="#B8422B" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M30.5 22 L44 22.6" stroke="#D4826D" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M30.5 22 L44 30.4" stroke="#E6B5A7" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <p class="kicker"><b>棱镜智研 Prismwell Lab</b> · PW-3.2 技术报告 · 研究配图 1 / 4</p>
+        <h1>PW-3.2 模型架构：一层稀疏混合专家残差块</h1>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="配图切换">
+      <a class="tab on" href="01-architecture.html" aria-current="page"><b>图 1</b>架构</a>
+      <a class="tab" href="02-attribution.html"><b>图 2</b>归因</a>
+      <a class="tab" href="03-pipeline.html"><b>图 3</b>流水线</a>
+      <a class="tab" href="04-scaling.html"><b>图 4</b>缩放律</a>
+    </nav>
+  </header>
+
+  <div class="fighd">
+    <span class="figno">图 1</span>
+    <h2>单层 Transformer MoE 残差流</h2>
+    <ul class="legend">
+      <li><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5 H31" stroke="#B8422B" stroke-width="2.5"/><path d="M31 1 L40 5 L31 9 Z" fill="#B8422B"/></svg>本 Token 激活路由</li>
+      <li><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5 H31" stroke="#1F1E1B" stroke-width="1.5"/><path d="M31 1 L40 5 L31 9 Z" fill="#1F1E1B"/></svg>残差流与常开计算</li>
+      <li><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5 H40" stroke="#D6D1C7" stroke-width="1.5"/></svg>未选中专家</li>
+    </ul>
+  </div>
+
+  <figure class="panel">
+    <svg width="1094" height="774" viewBox="0 0 1094 774" role="img" aria-label="单层稀疏混合专家残差块示意">
+      <defs>
+        <marker id="ak" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1F1E1B"/></marker>
+        <marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#B8422B"/></marker>
+      </defs>
+
+      <rect x="86" y="76" width="20" height="636" fill="#F3EFE8"/>
+      <path class="ln" d="M96 712 V 78" stroke-width="2" marker-end="url(#ak)"/>
+
+      <rect class="box" x="24" y="20" width="144" height="56" rx="4"/>
+      <text class="c tb" x="96" y="44">残差输出 <tspan class="mt">𝑥</tspan><tspan class="ts mt" dy="-7">(ℓ+1)</tspan></text>
+      <text class="c tm" x="96" y="67">共 <tspan class="mt">𝐿</tspan> = 48 层</text>
+
+      <rect class="box" x="24" y="712" width="144" height="56" rx="4"/>
+      <text class="c tb" x="96" y="736">输入嵌入 <tspan class="mt">𝑥</tspan><tspan class="ts mt" dy="-7">(ℓ)</tspan></text>
+      <text class="c tm" x="96" y="759"><tspan class="mt">∈ ℝ</tspan><tspan class="ts mt" dy="-7">6144</tspan></text>
+
+      <text class="tb tr" x="196" y="44">本例词元「灯塔」</text>
+      <text x="196" y="68">Top-2 → <tspan class="mt">𝐸</tspan><tspan class="ts mt" dy="4">4</tspan><tspan dy="-4"> · </tspan><tspan class="mt">𝐸</tspan><tspan class="ts mt" dy="4">11</tspan></text>
+      <text class="tm" x="196" y="92">其余 14 位不计算</text>
+
+      <text class="tm" x="446" y="64">各专家 Token 命中率（%）</text>
+      <text class="tm e" x="1065" y="64">虚线：均值 12.5% = 2 / 16</text>
+      <path class="lg" d="M446 212 H 1065"/>
+      <g fill="#DCD5C9">
+        <rect x="454" y="112.8" width="18" height="99.2"/>
+        <rect x="493" y="116.8" width="18" height="95.2"/>
+        <rect x="532" y="107.2" width="18" height="104.8"/>
+        <rect x="610" y="114.4" width="18" height="97.6"/>
+        <rect x="649" y="118.4" width="18" height="93.6"/>
+        <rect x="688" y="109.6" width="18" height="102.4"/>
+        <rect x="727" y="116" width="18" height="96"/>
+        <rect x="766" y="108.8" width="18" height="103.2"/>
+        <rect x="805" y="119.2" width="18" height="92.8"/>
+        <rect x="883" y="112" width="18" height="100"/>
+        <rect x="922" y="115.2" width="18" height="96.8"/>
+        <rect x="961" y="110.4" width="18" height="101.6"/>
+        <rect x="1000" y="117.6" width="18" height="94.4"/>
+        <rect x="1039" y="104.8" width="18" height="107.2"/>
+      </g>
+      <rect x="571" y="103.2" width="18" height="108.8" fill="#B8422B"/>
+      <rect x="844" y="105.6" width="18" height="106.4" fill="#B8422B"/>
+      <path d="M446 112 H 1065" fill="none" stroke="#6B655D" stroke-width="1" stroke-dasharray="4 4"/>
+      <text class="c tb tr halo" x="580" y="96">13.6</text>
+      <text class="c tb tr halo" x="853" y="98">13.3</text>
+      <text class="c tm" x="380" y="160">每 Token</text>
+      <text class="c tm" x="380" y="184">均经过</text>
+
+      <text x="120" y="210"><tspan class="mt">𝑦 = 𝐸</tspan><tspan class="ts mt" dy="4">𝑠</tspan><tspan class="mt" dy="-4">(𝑢) + ∑ 𝑔</tspan><tspan class="ts mt" dy="4">𝑖</tspan><tspan class="mt" dy="-4">𝐸</tspan><tspan class="ts mt" dy="4">𝑖</tspan><tspan class="mt" dy="-4">(𝑢)</tspan></text>
+      <path class="lr" d="M286 236 H 110" marker-end="url(#ar)"/>
+      <circle cx="300" cy="236" r="14" fill="#FFFFFF" stroke="#B8422B" stroke-width="1.75"/>
+      <text class="c tl mt tr" x="300" y="242">∑</text>
+
+      <path class="lr" d="M853 236 H 316" marker-end="url(#ar)"/>
+      <path class="ln" d="M380 284 V 237"/>
+      <path class="lr" d="M580 284 V 237"/>
+      <path class="lr" d="M853 284 V 237"/>
+      <text class="tm" x="390" y="266"><tspan class="mt">𝐸</tspan><tspan class="ts mt" dy="4">𝑠</tspan><tspan class="mt" dy="-4">(𝑢)</tspan></text>
+      <text class="tr" x="590" y="266"><tspan class="mt">𝑔</tspan><tspan class="ts mt" dy="4">4</tspan><tspan class="mt" dy="-4">𝐸</tspan><tspan class="ts mt" dy="4">4</tspan><tspan class="mt" dy="-4">(𝑢)</tspan></text>
+      <text class="tr" x="863" y="266"><tspan class="mt">𝑔</tspan><tspan class="ts mt" dy="4">11</tspan><tspan class="mt" dy="-4">𝐸</tspan><tspan class="ts mt" dy="4">11</tspan><tspan class="mt" dy="-4">(𝑢)</tspan></text>
+      <text class="tm e" x="1065" y="410">16 个路由专家 · Top-2</text>
+
+      <rect class="box-t" x="330" y="284" width="100" height="60" rx="3"/>
+      <text class="c tb" x="380" y="309">共享专家</text>
+      <text class="c" x="380" y="333"><tspan class="mt">𝐸</tspan><tspan class="ts mt" dy="4">𝑠</tspan><tspan dy="-4"> 常开</tspan></text>
+
+      <g>
+        <rect class="box-g" x="446" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="485" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="524" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-r" x="563" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="602" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="641" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="680" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="719" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="758" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="797" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-r" x="836" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="875" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="914" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="953" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="992" y="284" width="34" height="60" rx="3"/>
+        <rect class="box-g" x="1031" y="284" width="34" height="60" rx="3"/>
+      </g>
+      <g class="c">
+        <text class="c tm" x="463" y="320">1</text>
+        <text class="c tm" x="502" y="320">2</text>
+        <text class="c tm" x="541" y="320">3</text>
+        <text class="c tb tr" x="580" y="320">4</text>
+        <text class="c tm" x="619" y="320">5</text>
+        <text class="c tm" x="658" y="320">6</text>
+        <text class="c tm" x="697" y="320">7</text>
+        <text class="c tm" x="736" y="320">8</text>
+        <text class="c tm" x="775" y="320">9</text>
+        <text class="c tm" x="814" y="320">10</text>
+        <text class="c tb tr" x="853" y="320">11</text>
+        <text class="c tm" x="892" y="320">12</text>
+        <text class="c tm" x="931" y="320">13</text>
+        <text class="c tm" x="970" y="320">14</text>
+        <text class="c tm" x="1009" y="320">15</text>
+        <text class="c tm" x="1048" y="320">16</text>
+      </g>
+
+      <path class="lg" d="M463 384 H 1048"/>
+      <path class="lg" d="M463 384 V 344 M502 384 V 344 M541 384 V 344 M619 384 V 344 M658 384 V 344 M697 384 V 344 M736 384 V 344 M775 384 V 344 M814 384 V 344 M892 384 V 344 M931 384 V 344 M970 384 V 344 M1009 384 V 344 M1048 384 V 344"/>
+      <path class="lr" d="M580 384 H 853"/>
+      <path class="lr" d="M700 420 V 384"/>
+      <path class="lr" d="M580 384 V 346" marker-end="url(#ar)"/>
+      <path class="lr" d="M853 384 V 346" marker-end="url(#ar)"/>
+      <text class="c tr tb halo" x="560" y="410"><tspan class="mt">𝑔</tspan><tspan class="ts mt" dy="4">4</tspan><tspan dy="-4"> = 0.62</tspan></text>
+      <text class="c tr tb halo" x="853" y="410"><tspan class="mt">𝑔</tspan><tspan class="ts mt" dy="4">11</tspan><tspan dy="-4"> = 0.38</tspan></text>
+
+      <path class="lr" d="M96 452 H 146" marker-end="url(#ar)"/>
+      <circle cx="96" cy="452" r="4.5" fill="#B8422B"/>
+      <rect class="box" x="148" y="428" width="108" height="48" rx="4"/>
+      <text class="c" x="202" y="458">RMSNorm</text>
+      <path class="lr" d="M256 452 H 468" marker-end="url(#ar)"/>
+      <circle cx="290" cy="452" r="4" fill="#B8422B"/>
+      <path class="ln" d="M290 452 V 404 H 380 V 346" marker-end="url(#ak)"/>
+      <text class="tm e" x="280" y="398">共享专家旁路</text>
+
+      <rect class="box-r" x="470" y="420" width="260" height="64" rx="4"/>
+      <text class="tb tl tr" x="488" y="447">稀疏门控路由器</text>
+      <text class="tr e" x="714" y="447">16 选 2</text>
+      <text x="488" y="472"><tspan class="mt">𝑔 = Top2(softmax(𝑊</tspan><tspan class="ts mt" dy="4">𝑟</tspan><tspan class="mt" dy="-4">𝑢))</tspan></text>
+
+      <path class="ln" d="M968 644 V 560 H 110" marker-end="url(#ak)"/>
+      <text x="126" y="548"><tspan class="tm">残差加和 </tspan><tspan class="mt">ℎ = 𝑥 + Attn(RMSNorm(𝑥))</tspan></text>
+
+      <path class="ln" d="M96 668 H 146" marker-end="url(#ak)"/>
+      <circle cx="96" cy="668" r="4.5" fill="#1F1E1B"/>
+      <rect class="box" x="148" y="644" width="108" height="48" rx="4"/>
+      <text class="c" x="202" y="674">RMSNorm</text>
+      <path class="ln" d="M256 668 H 294" marker-end="url(#ak)"/>
+
+      <rect class="box" x="296" y="592" width="560" height="152" rx="4"/>
+      <text class="tb tl" x="316" y="620">分组查询注意力 GQA</text>
+      <text class="e tm" x="836" y="620">64H / 8KV · <tspan class="mt">𝑑</tspan><tspan class="ts mt" dy="4">ℎ</tspan><tspan dy="-4"> = 96</tspan></text>
+      <text class="mt" x="318" y="657">𝑄</text>
+      <text class="mt" x="314" y="690">𝐾𝑉</text>
+      <g fill="#B3AB9F">
+        <rect x="356" y="636" width="5" height="28"/><rect x="363" y="636" width="5" height="28"/><rect x="370" y="636" width="5" height="28"/><rect x="377" y="636" width="5" height="28"/><rect x="384" y="636" width="5" height="28"/><rect x="391" y="636" width="5" height="28"/><rect x="398" y="636" width="5" height="28"/><rect x="405" y="636" width="5" height="28"/>
+        <rect x="416" y="636" width="5" height="28"/><rect x="423" y="636" width="5" height="28"/><rect x="430" y="636" width="5" height="28"/><rect x="437" y="636" width="5" height="28"/><rect x="444" y="636" width="5" height="28"/><rect x="451" y="636" width="5" height="28"/><rect x="458" y="636" width="5" height="28"/><rect x="465" y="636" width="5" height="28"/>
+        <rect x="476" y="636" width="5" height="28"/><rect x="483" y="636" width="5" height="28"/><rect x="490" y="636" width="5" height="28"/><rect x="497" y="636" width="5" height="28"/><rect x="504" y="636" width="5" height="28"/><rect x="511" y="636" width="5" height="28"/><rect x="518" y="636" width="5" height="28"/><rect x="525" y="636" width="5" height="28"/>
+        <rect x="536" y="636" width="5" height="28"/><rect x="543" y="636" width="5" height="28"/><rect x="550" y="636" width="5" height="28"/><rect x="557" y="636" width="5" height="28"/><rect x="564" y="636" width="5" height="28"/><rect x="571" y="636" width="5" height="28"/><rect x="578" y="636" width="5" height="28"/><rect x="585" y="636" width="5" height="28"/>
+        <rect x="596" y="636" width="5" height="28"/><rect x="603" y="636" width="5" height="28"/><rect x="610" y="636" width="5" height="28"/><rect x="617" y="636" width="5" height="28"/><rect x="624" y="636" width="5" height="28"/><rect x="631" y="636" width="5" height="28"/><rect x="638" y="636" width="5" height="28"/><rect x="645" y="636" width="5" height="28"/>
+        <rect x="656" y="636" width="5" height="28"/><rect x="663" y="636" width="5" height="28"/><rect x="670" y="636" width="5" height="28"/><rect x="677" y="636" width="5" height="28"/><rect x="684" y="636" width="5" height="28"/><rect x="691" y="636" width="5" height="28"/><rect x="698" y="636" width="5" height="28"/><rect x="705" y="636" width="5" height="28"/>
+        <rect x="716" y="636" width="5" height="28"/><rect x="723" y="636" width="5" height="28"/><rect x="730" y="636" width="5" height="28"/><rect x="737" y="636" width="5" height="28"/><rect x="744" y="636" width="5" height="28"/><rect x="751" y="636" width="5" height="28"/><rect x="758" y="636" width="5" height="28"/><rect x="765" y="636" width="5" height="28"/>
+        <rect x="776" y="636" width="5" height="28"/><rect x="783" y="636" width="5" height="28"/><rect x="790" y="636" width="5" height="28"/><rect x="797" y="636" width="5" height="28"/><rect x="804" y="636" width="5" height="28"/><rect x="811" y="636" width="5" height="28"/><rect x="818" y="636" width="5" height="28"/><rect x="825" y="636" width="5" height="28"/>
+      </g>
+      <g fill="#3A3732">
+        <rect x="356" y="672" width="54" height="8"/><rect x="416" y="672" width="54" height="8"/><rect x="476" y="672" width="54" height="8"/><rect x="536" y="672" width="54" height="8"/><rect x="596" y="672" width="54" height="8"/><rect x="656" y="672" width="54" height="8"/><rect x="716" y="672" width="54" height="8"/><rect x="776" y="672" width="54" height="8"/>
+      </g>
+      <g fill="#8C857A">
+        <rect x="356" y="684" width="54" height="8"/><rect x="416" y="684" width="54" height="8"/><rect x="476" y="684" width="54" height="8"/><rect x="536" y="684" width="54" height="8"/><rect x="596" y="684" width="54" height="8"/><rect x="656" y="684" width="54" height="8"/><rect x="716" y="684" width="54" height="8"/><rect x="776" y="684" width="54" height="8"/>
+      </g>
+      <text class="tm" x="316" y="726">每组 8 个查询头共享 1 组 <tspan class="mt">𝐾/𝑉</tspan> · RoPE 作用于 <tspan class="mt">𝑄、𝐾</tspan> · KV 缓存 ÷ 8</text>
+
+      <path class="ln" d="M856 668 H 912" marker-end="url(#ak)"/>
+      <rect class="box" x="914" y="644" width="108" height="48" rx="4"/>
+      <text class="c" x="968" y="674"><tspan class="mt">𝑊</tspan><tspan class="ts mt" dy="4">𝑂</tspan><tspan dy="-4"> 投影</tspan></text>
+
+      <circle cx="96" cy="560" r="12" fill="#FFFFFF" stroke="#1F1E1B" stroke-width="1.5"/>
+      <path d="M89 560 H103 M96 553 V567" stroke="#1F1E1B" stroke-width="1.5"/>
+      <circle cx="96" cy="236" r="12" fill="#FFFFFF" stroke="#1F1E1B" stroke-width="1.5"/>
+      <path d="M89 236 H103 M96 229 V243" stroke="#1F1E1B" stroke-width="1.5"/>
+    </svg>
+  </figure>
+
+  <aside class="side">
+    <section class="blk">
+      <h3>记号</h3>
+      <dl class="defs">
+        <div><dt>𝑥<sup>(ℓ)</sup> ∈ ℝ<sup>𝑑</sup></dt><dd>第 <span class="m">ℓ</span> 层残差流，隐藏维度 <span class="m">𝑑</span> = 6144</dd></div>
+        <div><dt>ℎ = 𝑥 + Attn(RMSNorm(𝑥))</dt><dd>GQA 子层读出残差并写回</dd></div>
+        <div><dt>𝑔 = Top2(softmax(𝑊<sub>𝑟</sub>𝑢))，𝑢 = RMSNorm(ℎ)</dt><dd>门控 <span class="m">𝑔 ∈ ℝ<sup>16</sup></span> 只有 2 个分量非零</dd></div>
+        <div><dt>𝑥<sup>(ℓ+1)</sup> = ℎ + 𝐸<sub>𝑠</sub>(𝑢) + ∑<sub>𝑖</sub> 𝑔<sub>𝑖</sub>𝐸<sub>𝑖</sub>(𝑢)</dt><dd>共享专家常开，路由专家按门控加权</dd></div>
+        <div><dt>𝑑<sub>ℎ</sub> = 𝑑 / 64 = 96</dt><dd>单头维度；每 8 个查询头共享一组 <span class="m">𝐾/𝑉</span></dd></div>
+      </dl>
+    </section>
+    <section class="blk">
+      <h3>关键超参</h3>
+      <div class="hp">
+        <section>
+          <h4>规模</h4>
+          <table><tbody>
+            <tr><td>总参数</td><td>64B</td></tr>
+            <tr><td>每 Token 激活</td><td>8.4B</td></tr>
+            <tr><td>激活占比</td><td>13.1%</td></tr>
+            <tr><td>预训练语料</td><td>8.2T</td></tr>
+          </tbody></table>
+        </section>
+        <section>
+          <h4>主干</h4>
+          <table><tbody>
+            <tr><td>层数 <span class="m">𝐿</span></td><td>48</td></tr>
+            <tr><td>隐藏维度 <span class="m">𝑑</span></td><td>6144</td></tr>
+            <tr><td>单头维度 <span class="m">𝑑<sub>ℎ</sub></span></td><td>96</td></tr>
+            <tr><td>归一化</td><td>RMSNorm</td></tr>
+          </tbody></table>
+        </section>
+        <section>
+          <h4>注意力</h4>
+          <table><tbody>
+            <tr><td>查询头</td><td>64H</td></tr>
+            <tr><td>KV 头</td><td>8KV</td></tr>
+            <tr><td>位置编码</td><td>RoPE</td></tr>
+            <tr><td>上下文</td><td>128K</td></tr>
+          </tbody></table>
+        </section>
+        <section>
+          <h4>专家</h4>
+          <table><tbody>
+            <tr><td>路由专家</td><td>16</td></tr>
+            <tr><td>每 Token 选择</td><td>Top-2</td></tr>
+            <tr><td>共享专家</td><td>1</td></tr>
+            <tr><td>每层参与计算</td><td>3 / 17</td></tr>
+          </tbody></table>
+        </section>
+      </div>
+    </section>
+    <p class="aside-note">朱砂色为词元「灯塔」的激活路由：选中 <span class="m">𝐸<sub>4</sub></span>（<span class="m">𝑔</span> = 0.62）与 <span class="m">𝐸<sub>11</sub></span>（<span class="m">𝑔</span> = 0.38）；加上共享专家，每层只运行 17 个专家中的 3 个。</p>
+  </aside>
+
+  <footer class="foot">
+    <p class="spec"><b>跨屏统一参数</b><span>总参数 64B</span><span>每 Token 激活 8.4B</span><span><span class="m">𝐿</span> = 48</span><span><span class="m">𝑑</span> = 6144</span><span>GQA 64H / 8KV</span><span>16 专家 Top-2</span><span>预训练 8.2T Token</span><span>上下文 128K</span></p>
+    <p>棱镜智研 Prismwell Lab · 虚构研究配图 · CC0-1.0</p>
+  </footer>
+</div>
+</body>
+</html>
