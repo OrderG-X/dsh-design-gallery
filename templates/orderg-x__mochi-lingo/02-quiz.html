@@ -8,53 +8,58 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
 <style>
-  .screen { background: radial-gradient(circle at 50% 188px, #FFF9F5 0px, rgba(255,244,238,.88) 58px, rgba(250,210,198,.38) 128px, rgba(246,190,176,0) 216px), linear-gradient(180deg, #FCEAE1 0%, #F8D1C4 20%, #F5BEB0 40%, #F9D9CE 62%, #FDEEE8 84%, #FDF4F0 100%); }
+  .screen { background: radial-gradient(circle at 50% 186px, #FFF9F6 0px, rgba(255,244,239,.88) 56px, rgba(250,214,202,.42) 130px, rgba(249,208,188,0) 218px), linear-gradient(180deg, #FAD5C0 0%, #F9D0BC 24%, #FBE2D6 44%, #FAF3F0 64%, #F6F5F5 84%, #F6F6F6 100%); }
   .q-top { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; margin-top: 4px; padding: 0 18px; }
-  .prog { position: relative; flex: 1; height: 7px; border-radius: var(--r-pill); background: rgba(255,255,255,.58); overflow: hidden; }
-  .prog-fill { display: block; width: 100%; height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, #F3A294 0%, #E76B5E 56%, #DD5347 100%); }
+  .prog { position: relative; flex: 1; height: 7px; border-radius: var(--r-pill); background: rgba(255,255,255,.68); overflow: hidden; }
+  .prog-fill { position: relative; display: block; width: 100%; height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, #F2D0D1 0%, #EC9EA0 42%, #EB646E 100%); overflow: hidden; }
+  .prog-fill::after { content: ""; position: absolute; inset: 0; width: 42%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); animation: progGlide 3.2s ease-in-out infinite; }
   .step-no { font-size: var(--fs-12); font-weight: 700; color: var(--muted); white-space: nowrap; }
-  .hearts { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-13); font-weight: 800; color: var(--coral-ink); }
-  .hearts .gem { width: 18px; height: 18px; }
+  .hearts { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-13); font-weight: 800; color: var(--rose-ink); }
+  .hearts .gem { width: 18px; height: 18px; animation: heartBeat 3.4s ease-in-out infinite; }
 
   .buddy { position: relative; height: 182px; margin-top: 2px; display: grid; place-items: center; }
-  .ripple { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px solid rgba(255,255,255,.36); background: radial-gradient(circle, rgba(255,255,255,0) 64%, rgba(255,255,255,.16) 100%); animation: halo 9.6s ease-in-out infinite; pointer-events: none; }
+  .ripple { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px solid rgba(255,255,255,.38); background: radial-gradient(circle, rgba(255,255,255,0) 64%, rgba(255,255,255,.16) 100%); animation: halo 8.4s ease-in-out infinite; pointer-events: none; }
   .ripple.r1 { width: 150px; height: 150px; margin: -75px 0 0 -75px; }
-  .ripple.r2 { width: 220px; height: 220px; margin: -110px 0 0 -110px; border-color: rgba(255,255,255,.26); animation-delay: -3.2s; }
-  .ripple.r3 { width: 294px; height: 294px; margin: -147px 0 0 -147px; border-color: rgba(255,255,255,.16); animation-delay: -6.4s; }
+  .ripple.r2 { width: 222px; height: 222px; margin: -111px 0 0 -111px; border-color: rgba(255,255,255,.26); animation-delay: -2.8s; }
+  .ripple.r3 { width: 298px; height: 298px; margin: -149px 0 0 -149px; border-color: rgba(255,255,255,.16); animation-delay: -5.6s; }
   .buddy-img { position: relative; width: 320px; height: 180px; object-fit: cover; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); animation: floaty 5.8s ease-in-out infinite; will-change: transform; }
 
   .q-card { z-index: 2; margin: 2px 20px 0; padding: 14px 12px 20px 20px; }
   .q-head { display: flex; align-items: center; justify-content: space-between; }
-  .tag { display: inline-flex; align-items: center; height: 24px; padding: 0 11px; border-radius: var(--r-pill); background: linear-gradient(95deg, #EC7C6E 0%, #DF594C 100%); color: #fff; font-size: var(--fs-12); font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+  .tag { display: inline-flex; align-items: center; height: 24px; padding: 0 11px; border-radius: var(--r-pill); background: linear-gradient(95deg, #F1B3B2 0%, #EA8A89 55%, #E47475 100%); color: #fff; font-size: var(--fs-12); font-weight: 700; letter-spacing: .02em; white-space: nowrap; text-shadow: 0 1px 2px rgba(168,54,60,.25); }
   .q-word { margin-top: 8px; font-size: var(--fs-36); font-weight: 800; line-height: 1.12; letter-spacing: -.03em; color: var(--ink); white-space: nowrap; }
   .q-phon { margin-top: 6px; font-size: var(--fs-13); color: var(--muted); }
 
   .opts { position: relative; z-index: 2; margin: 14px 20px 0; display: flex; flex-direction: column; gap: 10px; }
-  .opt { position: relative; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 14px 0 12px; border: 1px solid rgba(255,255,255,.92); border-radius: var(--r-opt); background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 10px 22px -16px rgba(196,96,80,.32), inset 0 1px 0 #fff; cursor: pointer; transition: transform .22s var(--spring); }
-  .opt:active { transform: translateY(2px) scale(.985); }
+  .opt { position: relative; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 14px 0 12px; border: 1px solid rgba(255,255,255,.94); border-radius: var(--r-opt); background: rgba(255,255,255,.90); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 10px 22px -16px rgba(196,104,112,.26), inset 0 1px 0 #fff; cursor: pointer; transition: transform .3s var(--spring), background .28s ease, border-color .28s ease, box-shadow .28s ease; }
+  .opt:hover { transform: translateY(-2px); border-color: rgba(235,109,117,.26); box-shadow: 0 14px 24px -16px rgba(196,104,112,.38), inset 0 1px 0 #fff; }
+  .opt:active { transform: translateY(1px) scale(.985); }
   .opt input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
-  .opt-n { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: #F2EAE7; color: #5E4D49; font-size: var(--fs-12); font-weight: 800; }
+  .opt-n { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: #F1ECEC; color: #5B4E50; font-size: var(--fs-12); font-weight: 800; transition: border-radius .32s var(--spring), background .25s ease, color .25s ease, transform .32s var(--spring); }
   .opt-t { flex: 1; font-size: var(--fs-15); font-weight: 700; color: var(--ink); white-space: nowrap; }
-  .opt-ok { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; opacity: 0; transform: scale(.6); transition: transform .22s var(--spring); }
+  .opt-ok { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; opacity: 0; transform: scale(.5); transition: transform .36s var(--spring), opacity .22s ease; }
   .opt-ok svg { width: 26px; height: 26px; }
-  .tick { stroke-dasharray: 26; stroke-dashoffset: 0; animation: draw .32s var(--spring) both; }
-  .opt.is-correct:has(input:checked) { background: linear-gradient(180deg, rgba(240,252,246,.96) 0%, rgba(226,247,236,.95) 100%); border-color: rgba(43,168,115,.26); box-shadow: 0 12px 24px -16px rgba(31,138,93,.38), inset 0 1px 0 #fff; }
-  .opt.is-correct:has(input:checked) .opt-n { border-radius: 50%; background: #1B8257; color: #fff; }
+  .tick { stroke-dasharray: 26; stroke-dashoffset: 0; animation: draw .36s var(--spring) both; }
+  .opt.is-correct:has(input:checked) { background: linear-gradient(96deg, #EDF8F2 0%, #E7F6EE 100%); border-color: rgba(43,168,115,.22); box-shadow: 0 12px 24px -16px rgba(31,138,93,.34), inset 0 1px 0 #fff; }
+  .opt.is-correct:has(input:checked) .opt-n { border-radius: 50%; background: #1B8257; color: #fff; transform: scale(1.06); }
   .opt.is-correct:has(input:checked) .opt-ok { opacity: 1; transform: scale(1); }
-  .opt:not(.is-correct):has(input:checked) { background: rgba(255,242,238,.96); border-color: rgba(230,104,91,.34); }
-  .opt:not(.is-correct):has(input:checked) .opt-n { background: #FADCD5; color: var(--coral-ink); }
+  .opt:not(.is-correct):has(input:checked) { background: linear-gradient(96deg, #FDF2F3 0%, #FCE7E9 100%); border-color: rgba(235,109,117,.32); animation: wrongShake .36s ease both; }
+  .opt:not(.is-correct):has(input:checked) .opt-n { border-radius: 50%; background: #E4656F; color: #fff; }
 
   .fb { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 16px 20px 0; font-size: var(--fs-13); font-weight: 800; color: var(--mint-ink); }
   .fb svg { flex: 0 0 20px; width: 20px; height: 20px; }
+  .fb-retry { display: none; color: var(--rose-ink); }
+  .screen:has(.opt:not(.is-correct) input:checked) .fb-ok { display: none; }
+  .screen:has(.opt:not(.is-correct) input:checked) .fb-retry { display: flex; }
   .cta { margin: 14px 20px 0; }
 </style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
   <defs>
-    <linearGradient id="gh-a" x1="6" y1="4" x2="18" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFA59D"/><stop offset=".55" stop-color="#F0686E"/><stop offset="1" stop-color="#DC4754"/></linearGradient>
+    <linearGradient id="gh-a" x1="5" y1="4" x2="19" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6B8BA"/><stop offset=".52" stop-color="#EE7E85"/><stop offset="1" stop-color="#E35C68"/></linearGradient>
     <linearGradient id="gv-a" x1="5" y1="5" x2="12" y2="19" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9A5B36"/><stop offset="1" stop-color="#69381E"/></linearGradient>
-    <radialGradient id="gm-a" cx="10" cy="8" r="17" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#76DFAD"/><stop offset=".58" stop-color="#2FA975"/><stop offset="1" stop-color="#1E8B5C"/></radialGradient>
+    <radialGradient id="gm-a" cx="10" cy="8" r="17" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#84E3B6"/><stop offset=".58" stop-color="#35AD79"/><stop offset="1" stop-color="#1E8B5C"/></radialGradient>
   </defs>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.8 6.8l10.4 10.4M17.2 6.8 6.8 17.2"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h13.2M12.6 6.4 18.2 12l-5.6 5.6"/></symbol>
@@ -103,7 +108,8 @@
     <label class="opt"><input type="radio" name="opt"><span class="opt-n">4</span><span class="opt-t">打包带走</span></label>
   </div>
 
-  <p class="fb"><svg aria-hidden="true"><use href="#g-ok"/></svg><span>回答正确！cuánto = 多少 · cuesta = 价钱</span></p>
+  <p class="fb fb-ok"><svg aria-hidden="true"><use href="#g-ok"/></svg><span>回答正确！cuánto = 多少 · cuesta = 价钱</span></p>
+  <p class="fb fb-retry"><span>再想想看！cuánto 表示“多少”，cuesta 表示“价钱”</span></p>
 
   <a class="cta" href="03-complete.html">
     <span class="cta-txt">完成本课</span>
