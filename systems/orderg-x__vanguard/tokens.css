@@ -1,0 +1,198 @@
+/* 设计系统「锋线 Vanguard」设计变量：游戏客户端与电竞赛事转播 HUD 战术设计系统。
+   深曜石底盘、45° 切角面板、电光青单主色纪律；绯红 = 敌方/危急，战术琥珀 = 充能/大招就绪，脉冲绿 = 队友/增益。
+   默认深色实战 HUD；<html data-theme="light"> 或局部 [data-theme="light"] 切至演播室高对比浅色复盘主题。 */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 战术底盘与表面 */
+  --color-bg: #090B10;              /* 深曜石底盘（正文对比度 17.8:1） */
+  --color-surface: #121722;         /* 装甲炭面：HUD 卡片、面板底 */
+  --color-surface-2: #1A2232;       /* 高亮面板：表头、激活卡、键位底 */
+  --color-surface-3: #222C40;       /* 悬停态与强调层 */
+  --color-window: #06080C;          /* 战术凹槽：雷达框、读数槽、血条轨道 */
+
+  /* 文字与线框 */
+  --color-text: #F0F4FA;            /* 主正文（对 bg 17.8:1，对 surface 16.2:1） */
+  --color-muted: #96A5BE;           /* 次要灰（对 bg 7.9:1，对 surface 7.2:1，对 surface-2 6.4:1） */
+  --color-dim: #5C6E8F;             /* 仅用于非文字：刻度、辅助线、禁用图标 */
+  --color-line: #2B364C;            /* 1px 战术线框 */
+  --color-line-strong: #5C6E8F;     /* 强控件边线（对 surface 3.5:1） */
+
+  /* 核心战术主色：电光青 */
+  --color-primary: #00D8F5;         /* 聚焦、护盾、激活态、友方高亮（对 bg 11.4:1） */
+  --color-primary-hover: #38E5FC;   /* 悬停提亮 */
+  --color-primary-soft: rgb(0 216 245 / 0.14);
+  --color-primary-ink: #06131A;     /* 电光青实底深字（对比度 10.9:1） */
+  --color-primary-text: #38E5FC;    /* 深底青字（对 surface-2 10.5:1） */
+  --color-primary-glow: rgb(0 216 245 / 0.32);
+
+  /* 作战语义三色 */
+  --color-danger: #FF3B5C;          /* 敌方、低血危急、淘汰（对 bg 5.7:1） */
+  --color-danger-soft: rgb(255 59 92 / 0.15);
+  --color-danger-ink: #180408;      /* 绯红实底深字（对比度 5.7:1） */
+  --color-danger-text: #FF6B84;     /* 深底红字（对 surface-2 5.8:1） */
+
+  --color-warning: #FFB020;         /* 充能、大招就绪、关键提示（对 bg 10.8:1） */
+  --color-warning-soft: rgb(255 176 32 / 0.15);
+  --color-warning-ink: #171002;     /* 琥珀实底深字（对比度 10.3:1） */
+  --color-warning-text: #FFC04D;    /* 深底琥珀字（对 surface-2 9.8:1） */
+  --color-warning-glow: rgb(255 176 32 / 0.34);
+
+  --color-success: #22E58A;         /* 队友、增益、就绪（对 bg 11.9:1） */
+  --color-success-soft: rgb(34 229 138 / 0.14);
+  --color-success-ink: #04170E;     /* 脉冲绿实底深字（对比度 11.2:1） */
+  --color-success-text: #45EE9E;    /* 深底绿字（对 surface-2 10.6:1） */
+
+  --color-focus: #00D8F5;
+  --color-grid: rgb(43 54 76 / 0.45);
+  --color-track: #101624;
+
+  /* 12 色色阶色带（8 阶曜石炭灰 + 4 阶战术语义色） */
+  --ramp-1: #06080C;
+  --ramp-2: #090B10;
+  --ramp-3: #121722;
+  --ramp-4: #1A2232;
+  --ramp-5: #2B364C;
+  --ramp-6: #5C6E8F;
+  --ramp-7: #96A5BE;
+  --ramp-8: #F0F4FA;
+  --ramp-9: #00D8F5;
+  --ramp-10: #22E58A;
+  --ramp-11: #FFB020;
+  --ramp-12: #FF3B5C;
+
+  /* 表面光效与投影 */
+  --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 10px 28px -16px rgb(0 0 0 / 0.85);
+  --shadow-glow-primary: 0 0 0 1px var(--color-primary), 0 0 18px -4px var(--color-primary-glow);
+  --shadow-glow-warning: 0 0 0 1px var(--color-warning), 0 0 20px -4px var(--color-warning-glow);
+}
+
+:root {
+  /* 字体体系：系统黑体 + 窄体数字 + 等宽战绩代码 */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-display: "DIN Alternate", "Bahnschrift", "Helvetica Neue", "PingFang SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --numeric: tabular-nums;
+
+  /* 7 档严谨字号标尺 */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+  --text-4xl: 48px;
+  --text-5xl: 48px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+
+  --leading-none: 1;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.1em;
+  --tracking-wide: 0.05em;
+
+  /* 间距标尺 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 88px;
+
+  /* 45° 切角阶梯 */
+  --cut-sm: 6px;
+  --cut-md: 10px;
+  --cut-lg: 16px;
+  --clip-sm: polygon(var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm));
+  --clip-md: polygon(var(--cut-md) 0, 100% 0, 100% calc(100% - var(--cut-md)), calc(100% - var(--cut-md)) 100%, 0 100%, 0 var(--cut-md));
+  --clip-lg: polygon(var(--cut-lg) 0, 100% 0, 100% calc(100% - var(--cut-lg)), calc(100% - var(--cut-lg)) 100%, 0 100%, 0 var(--cut-lg));
+  --clip-tr: polygon(0 0, calc(100% - var(--cut-md)) 0, 100% var(--cut-md), 100% 100%, 0 100%);
+
+  --rule-thin: 1px;
+  --rule-mid: 2px;
+  --control-sm: 36px;
+  --control: 44px;
+  --control-lg: 52px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 100ms;
+  --dur: 180ms;
+}
+
+/* 赛事演播室高对比浅色战术复盘主题 */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #EDF1F7;
+  --color-surface: #F8FAFD;
+  --color-surface-2: #E1E7F0;
+  --color-surface-3: #D3DCE8;
+  --color-window: #DCE3EE;
+
+  --color-text: #0B101A;
+  --color-muted: #47556B;
+  --color-dim: #64748B;
+  --color-line: #C3CFE0;
+  --color-line-strong: #60718D;
+
+  --color-primary: #00768C;
+  --color-primary-hover: #006173;
+  --color-primary-soft: rgb(0 118 140 / 0.12);
+  --color-primary-ink: #FFFFFF;
+  --color-primary-text: #006578;
+  --color-primary-glow: rgb(0 118 140 / 0.22);
+
+  --color-danger: #C81E3E;
+  --color-danger-soft: rgb(200 30 62 / 0.12);
+  --color-danger-ink: #FFFFFF;
+  --color-danger-text: #B81836;
+
+  --color-warning: #B45309;
+  --color-warning-soft: rgb(217 119 6 / 0.15);
+  --color-warning-ink: #FFFFFF;
+  --color-warning-text: #92400E;
+  --color-warning-glow: rgb(180 83 9 / 0.22);
+
+  --color-success: #0E7A4B;
+  --color-success-soft: rgb(14 122 75 / 0.12);
+  --color-success-ink: #FFFFFF;
+  --color-success-text: #0B6B41;
+
+  --color-focus: #00768C;
+  --color-grid: rgb(96 113 141 / 0.25);
+  --color-track: #CFD8E5;
+
+  --ramp-1: #F8FAFD;
+  --ramp-2: #EDF1F7;
+  --ramp-3: #E1E7F0;
+  --ramp-4: #D3DCE8;
+  --ramp-5: #C3CFE0;
+  --ramp-6: #60718D;
+  --ramp-7: #47556B;
+  --ramp-8: #0B101A;
+  --ramp-9: #00768C;
+  --ramp-10: #0E7A4B;
+  --ramp-11: #B45309;
+  --ramp-12: #C81E3E;
+
+  --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 8px 24px -16px rgb(11 16 26 / 0.18);
+  --shadow-glow-primary: 0 0 0 1px var(--color-primary);
+  --shadow-glow-warning: 0 0 0 1px var(--color-warning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; }
+}
