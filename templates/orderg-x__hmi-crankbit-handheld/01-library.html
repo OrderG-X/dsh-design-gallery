@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="dsh-design" content="embedded 800x480">
+<title>摇柄 Crankbit P1 · 卡带库</title>
+<style>
+:root {
+  --bg: #DCDCD0;
+  --ink: #141412;
+  --inv: #ECECE2;
+  --font-ui: system-ui, -apple-system, "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 800px;
+  height: 480px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.hmi {
+  width: 800px;
+  height: 480px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.topbar {
+  height: 40px;
+  padding: 0 16px;
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  flex-shrink: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.brand-badge {
+  background: var(--ink);
+  color: var(--inv);
+  padding: 2px 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+.batt-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.main {
+  height: 392px;
+  display: flex;
+  overflow: hidden;
+}
+.grid-wrap {
+  width: 564px;
+  height: 392px;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 12px;
+  border-right: 2px solid var(--ink);
+}
+.cart {
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cart.active {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.cart-art {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink);
+  display: block;
+}
+.cart-title {
+  height: 30px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--bg);
+  color: var(--ink);
+}
+.cart.active .cart-title {
+  background: var(--ink);
+  color: var(--inv);
+}
+.cart-idx {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+.side {
+  width: 236px;
+  height: 392px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg);
+}
+.side-head {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 10px;
+}
+.side-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.side-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+.side-sub {
+  font-size: 14px;
+  font-weight: 500;
+}
+.side-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 6px;
+}
+.stat-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+}
+.prog-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.prog-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.prog-track {
+  height: 16px;
+  border: 2px solid var(--ink);
+  padding: 2px;
+  background: var(--bg);
+}
+.prog-fill {
+  height: 100%;
+  width: 68%;
+  background: var(--ink);
+}
+.crank-hint {
+  border: 2px solid var(--ink);
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg);
+}
+.crank-hint-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.crank-hint-sub {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+.launch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  background: var(--ink);
+  color: var(--inv);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+}
+.nav {
+  height: 48px;
+  border-top: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  flex-shrink: 0;
+}
+.nav a {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 16px;
+  font-weight: 700;
+  border-right: 2px solid var(--ink);
+}
+.nav a:last-child {
+  border-right: none;
+}
+.nav a.current {
+  background: var(--ink);
+  color: var(--inv);
+}
+.nav-key {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+<div class="hmi">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">CRANKBIT OS</span>
+      <span>P1 · 1-BIT</span>
+    </div>
+    <div class="status-right">
+      <span data-var="crank_angle">135°</span>
+      <span data-var="sys_time">21:40</span>
+      <span class="batt-box">
+        <svg width="28" height="14" viewBox="0 0 28 14" shape-rendering="crispEdges">
+          <rect x="0" y="1" width="24" height="12" fill="none" stroke="#141412" stroke-width="2"/>
+          <rect x="24" y="4" width="4" height="6" fill="#141412"/>
+          <rect x="3" y="4" width="16" height="6" fill="#141412"/>
+        </svg>
+        <span data-var="battery_pct">84%</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="grid-wrap">
+      <div class="cart active">
+        <svg class="cart-art" viewBox="0 0 168 140" shape-rendering="crispEdges">
+          <defs>
+            <pattern id="b25" width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect width="4" height="4" fill="#DCDCD0"/>
+              <rect x="0" y="0" width="2" height="2" fill="#141412"/>
+            </pattern>
+            <pattern id="b50" width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect width="4" height="4" fill="#DCDCD0"/>
+              <rect x="0" y="0" width="2" height="2" fill="#141412"/>
+              <rect x="2" y="2" width="2" height="2" fill="#141412"/>
+            </pattern>
+            <pattern id="b75" width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect width="4" height="4" fill="#141412"/>
+              <rect x="2" y="2" width="2" height="2" fill="#DCDCD0"/>
+            </pattern>
+          </defs>
+          <rect width="168" height="140" fill="url(#b75)"/>
+          <polygon points="56,34 168,6 168,64" fill="#DCDCD0"/>
+          <polygon points="56,34 168,54 168,78" fill="url(#b25)"/>
+          <rect x="44" y="22" width="16" height="18" fill="#DCDCD0" stroke="#141412" stroke-width="2"/>
+          <polygon points="40,22 64,22 52,10" fill="#141412"/>
+          <polygon points="42,40 62,40 68,104 36,104" fill="#DCDCD0" stroke="#141412" stroke-width="2"/>
+          <rect x="42" y="54" width="20" height="12" fill="#141412"/>
+          <rect x="40" y="78" width="24" height="12" fill="#141412"/>
+          <rect x="0" y="102" width="168" height="38" fill="url(#b50)"/>
+          <rect x="0" y="102" width="168" height="4" fill="#141412"/>
+          <polygon points="104,96 140,96 134,104 110,104" fill="#141412"/>
+          <polygon points="122,76 122,96 136,96" fill="#DCDCD0" stroke="#141412" stroke-width="2"/>
+        </svg>
+        <div class="cart-title">
+          <span>灯塔守夜</span>
+          <span class="cart-idx">01</span>
+        </div>
+      </div>
+
+      <div class="cart">
+        <svg class="cart-art" viewBox="0 0 168 140" shape-rendering="crispEdges">
+          <rect width="168" height="140" fill="#141412"/>
+          <rect x="18" y="20" width="4" height="4" fill="#DCDCD0"/>
+          <rect x="142" y="28" width="4" height="4" fill="#DCDCD0"/>
+          <rect x="116" y="16" width="4" height="4" fill="#DCDCD0"/>
+          <rect x="30" y="108" width="4" height="4" fill="#DCDCD0"/>
+          <circle cx="84" cy="70" r="34" fill="url(#b50)" stroke="#DCDCD0" stroke-width="2"/>
+          <ellipse cx="84" cy="70" rx="64" ry="16" fill="none" stroke="#DCDCD0" stroke-width="2"/>
+          <rect x="122" y="52" width="24" height="16" fill="#DCDCD0" stroke="#141412" stroke-width="2"/>
+          <polyline points="122,52 134,62 146,52" fill="none" stroke="#141412" stroke-width="2"/>
+        </svg>
+        <div class="cart-title">
+          <span>星轨邮差</span>
+          <span class="cart-idx">02</span>
+        </div>
+      </div>
+
+      <div class="cart">
+        <svg class="cart-art" viewBox="0 0 168 140" shape-rendering="crispEdges">
+          <rect width="168" height="140" fill="url(#b25)"/>
+          <circle cx="84" cy="70" r="56" fill="none" stroke="#141412" stroke-width="2"/>
+          <circle cx="84" cy="70" r="36" fill="url(#b50)" stroke="#141412" stroke-width="2"/>
+          <circle cx="84" cy="70" r="16" fill="#DCDCD0" stroke="#141412" stroke-width="2"/>
+          <line x1="84" y1="14" x2="84" y2="126" stroke="#141412" stroke-width="2"/>
+          <line x1="28" y1="70" x2="140" y2="70" stroke="#141412" stroke-width="2"/>
+          <rect x="74" y="64" width="20" height="12" fill="#141412"/>
+          <rect x="108" y="40" width="8" height="8" fill="#141412"/>
+        </svg>
+        <div class="cart-title">
+          <span>深海回声</span>
+          <span class="cart-idx">03</span>
+        </div>
+      </div>
+
+      <div class="cart">
+        <svg class="cart-art" viewBox="0 0 168 140" shape-rendering="crispEdges">
+          <rect width="168" height="140" fill="#DCDCD0"/>
+          <circle cx="62" cy="74" r="34" fill="url(#b50)" stroke="#141412" stroke-width="2"/>
+          <circle cx="62" cy="74" r="14" fill="#DCDCD0" stroke="#141412" stroke-width="2"/>
+          <rect x="58" y="32" width="8" height="10" fill="#141412"/>
+          <rect x="58" y="106" width="8" height="10" fill="#141412"/>
+          <rect x="20" y="70" width="10" height="8" fill="#141412"/>
+          <rect x="94" y="70" width="10" height="8" fill="#141412"/>
+          <circle cx="118" cy="52" r="22" fill="#141412"/>
+          <circle cx="118" cy="52" r="10" fill="#DCDCD0"/>
+          <line x1="62" y1="74" x2="62" y2="54" stroke="#141412" stroke-width="4"/>
+          <line x1="62" y1="74" x2="78" y2="74" stroke="#141412" stroke-width="4"/>
+        </svg>
+        <div class="cart-title">
+          <span>钟表匠</span>
+          <span class="cart-idx">04</span>
+        </div>
+      </div>
+
+      <div class="cart">
+        <svg class="cart-art" viewBox="0 0 168 140" shape-rendering="crispEdges">
+          <rect width="168" height="92" fill="url(#b25)"/>
+          <rect y="92" width="168" height="48" fill="url(#b75)"/>
+          <rect y="92" width="168" height="4" fill="#141412"/>
+          <polygon points="74,92 84,38 94,92" fill="#DCDCD0" stroke="#141412" stroke-width="2"/>
+          <polygon points="84,48 48,22 56,14 84,42" fill="#141412"/>
+          <polygon points="84,48 120,74 112,82 84,54" fill="#141412"/>
+          <polygon points="84,48 110,14 118,22 84,54" fill="#141412"/>
+          <polygon points="84,48 58,82 50,74 84,42" fill="#141412"/>
+          <rect x="80" y="44" width="8" height="8" fill="#DCDCD0" stroke="#141412" stroke-width="2"/>
+        </svg>
+        <div class="cart-title">
+          <span>风车牧场</span>
+          <span class="cart-idx">05</span>
+        </div>
+      </div>
+
+      <div class="cart">
+        <svg class="cart-art" viewBox="0 0 168 140" shape-rendering="crispEdges">
+          <rect width="168" height="140" fill="#DCDCD0"/>
+          <rect x="16" y="16" width="136" height="108" fill="none" stroke="#141412" stroke-width="4"/>
+          <rect x="38" y="34" width="92" height="72" fill="url(#b25)" stroke="#141412" stroke-width="4"/>
+          <rect x="62" y="54" width="44" height="32" fill="#DCDCD0" stroke="#141412" stroke-width="4"/>
+          <rect x="80" y="16" width="12" height="20" fill="#DCDCD0"/>
+          <rect x="128" y="64" width="24" height="12" fill="#DCDCD0"/>
+          <rect x="78" y="64" width="12" height="12" fill="#141412"/>
+        </svg>
+        <div class="cart-title">
+          <span>纸面迷宫</span>
+          <span class="cart-idx">06</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="side-head">
+        <div class="side-kicker">SLOT 01 · 已插入卡带</div>
+        <h1 class="side-title">灯塔守夜</h1>
+        <div class="side-sub">手摇光束护航 · 第 4 关</div>
+      </div>
+
+      <div class="side-stats">
+        <div class="stat-row">
+          <span class="stat-label">累计游玩</span>
+          <span class="stat-val" data-var="game_hours">6.4 h</span>
+        </div>
+        <div class="prog-block">
+          <div class="prog-head">
+            <span>通关进度</span>
+            <span data-var="game_progress">68%</span>
+          </div>
+          <div class="prog-track">
+            <div class="prog-fill"></div>
+          </div>
+        </div>
+        <div class="crank-hint">
+          <svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+            <circle cx="16" cy="16" r="12" fill="none" stroke="#141412" stroke-width="2"/>
+            <line x1="16" y1="16" x2="24" y2="24" stroke="#141412" stroke-width="4"/>
+            <circle cx="16" cy="16" r="3" fill="#141412"/>
+          </svg>
+          <div class="crank-hint-text">
+            <span>摇柄切换卡带</span>
+            <span class="crank-hint-sub" data-var="crank_turns_hint">4,280 圈</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="launch-btn" href="02-game-hud.html">启动 · 继续第 4 关</a>
+    </aside>
+  </main>
+
+  <nav class="nav">
+    <a class="current" href="01-library.html"><span class="nav-key">[A]</span><span>卡带库</span></a>
+    <a href="02-game-hud.html"><span class="nav-key">[B]</span><span>实机 HUD</span></a>
+    <a href="03-crank-stats.html"><span class="nav-key">[X]</span><span>曲柄记录</span></a>
+    <a href="04-settings.html"><span class="nav-key">[Y]</span><span>掌机设置</span></a>
+  </nav>
+</div>
+</body>
+</html>

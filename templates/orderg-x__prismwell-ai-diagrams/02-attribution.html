@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600,initial-scale=1">
+<meta name="dsh-design" content="diagram 1600x1000">
+<title>特征归因电路 · 棱镜智研 AI 论文图解</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="figure.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="47" height="47" rx="9" fill="#FFFFFF" stroke="#D6D1C7"/>
+        <path d="M4 27.2 L16.9 23.4" stroke="#1F1E1B" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M24 10 L37 34 H11 Z" fill="#F9EEEA" stroke="#1F1E1B" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16.9 23.4 L30.5 22" stroke="#1F1E1B" stroke-width="1.2"/>
+        <path d="M30.5 22 L44 14.8" stroke="#B8422B" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M30.5 22 L44 22.6" stroke="#D4826D" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M30.5 22 L44 30.4" stroke="#E6B5A7" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <p class="kicker"><b>棱镜智研 Prismwell Lab</b> · PW-3.2 技术报告 · 研究配图 2 / 4</p>
+        <h1>特征归因电路：模型如何补全「灯塔上」</h1>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="配图切换">
+      <a class="tab" href="01-architecture.html"><b>图 1</b>架构</a>
+      <a class="tab on" href="02-attribution.html" aria-current="page"><b>图 2</b>归因</a>
+      <a class="tab" href="03-pipeline.html"><b>图 3</b>流水线</a>
+      <a class="tab" href="04-scaling.html"><b>图 4</b>缩放律</a>
+    </nav>
+  </header>
+
+  <div class="fighd">
+    <span class="figno">图 2</span>
+    <h2>自底向上的归因图</h2>
+    <p class="note">词元 → 特征 → 下一词元 Logit</p>
+    <ul class="legend">
+      <li><svg width="28" height="18" viewBox="0 0 28 18" aria-hidden="true"><rect x="1" y="1" width="26" height="16" rx="3" fill="#F9EEEA" stroke="#B8422B" stroke-width="1.75"/></svg>主通路特征</li>
+      <li><svg width="28" height="18" viewBox="0 0 28 18" aria-hidden="true"><rect x="1" y="1" width="26" height="16" rx="3" fill="#FFFFFF" stroke="#1F1E1B" stroke-width="1.25"/></svg>旁支特征</li>
+      <li><svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><rect x="2" y="0" width="10" height="20" fill="#B8422B"/></svg>输出 Logit</li>
+    </ul>
+  </div>
+
+  <figure class="panel">
+    <svg width="1094" height="774" viewBox="0 0 1094 774" role="img" aria-label="海鸥停在港口灯塔上的特征归因电路">
+      <path class="lh ld" d="M24 255 H 1070 M24 387 H 1070 M24 517 H 1070 M24 652 H 1070"/>
+
+      <text class="tb" x="24" y="110">输出 Logit</text>
+      <text class="tm" x="24" y="134">下一词元候选</text>
+      <text class="tb" x="24" y="318">跨句指代</text>
+      <text class="tm" x="24" y="342">L34</text>
+      <text class="tb" x="24" y="448">空间语义</text>
+      <text class="tm" x="24" y="472">L19 · L22</text>
+      <text class="tb" x="24" y="578">早期词法</text>
+      <text class="tm" x="24" y="602">L4 · L6</text>
+      <text class="tb" x="24" y="712">输入词元</text>
+      <text class="tm" x="24" y="736">位置 1 至 5</text>
+
+      <path class="lh" d="M280 136 H 790 M280 96 H 790 M280 56 H 790"/>
+      <path class="lg" d="M280 176 H 790"/>
+      <text class="tm e" x="268" y="182">0</text>
+      <text class="tm e" x="268" y="142">2</text>
+      <text class="tm e" x="268" y="102">4</text>
+      <text class="tm e" x="268" y="62">6</text>
+
+      <g fill="none" stroke="#B8422B" stroke-linecap="round">
+        <path d="M800 690 C800 652 820 652 820 614" stroke-width="6" stroke-opacity="0.9"/>
+        <path d="M620 690 C620 652 610 652 610 614" stroke-width="4.5" stroke-opacity="0.72"/>
+        <path d="M440 690 C440 652 520 652 520 614" stroke-width="1.5" stroke-opacity="0.38"/>
+        <path d="M980 690 C980 587 990 587 990 484" stroke-width="1.5" stroke-opacity="0.38"/>
+        <path d="M260 690 C260 470 420 322 610 322" stroke-width="1.5" stroke-opacity="0.38"/>
+        <path d="M880 550 C880 517 890 517 890 484" stroke-width="4.5" stroke-opacity="0.72"/>
+        <path d="M760 550 C760 517 650 517 650 484" stroke-width="1.5" stroke-opacity="0.38"/>
+        <path d="M600 550 C600 517 580 517 580 484" stroke-width="4.5" stroke-opacity="0.72"/>
+        <path d="M860 420 C860 387 790 387 790 354" stroke-width="3" stroke-opacity="0.55"/>
+        <path d="M640 420 C640 387 670 387 670 354" stroke-width="1.5" stroke-opacity="0.38"/>
+        <path d="M560 420 C560 320 530 320 530 220" stroke-width="3" stroke-opacity="0.55"/>
+        <path d="M500 420 C500 320 340 320 340 220" stroke-width="1.5" stroke-opacity="0.38"/>
+        <path d="M960 420 C960 300 900 200 770 200" stroke-width="1.5" stroke-opacity="0.38"/>
+        <path d="M720 290 V 220" stroke-width="4.5" stroke-opacity="0.72"/>
+        <path d="M650 290 C650 255 555 255 555 220" stroke-width="1.5" stroke-opacity="0.38"/>
+      </g>
+
+      <rect x="320" y="155" width="40" height="21" fill="#E6B5A7"/>
+      <rect x="500" y="132.4" width="40" height="43.6" fill="#E6B5A7"/>
+      <rect x="700" y="47.6" width="40" height="128.4" fill="#B8422B"/>
+      <text class="c tb" x="340" y="146">+1.05</text>
+      <text class="c tb" x="520" y="123">+2.18</text>
+      <text class="c tb tl tr" x="720" y="38">+6.42</text>
+      <rect class="box" x="290" y="180" width="100" height="40" rx="4"/>
+      <rect class="box" x="470" y="180" width="100" height="40" rx="4"/>
+      <rect class="box-r" x="670" y="180" width="100" height="40" rx="4"/>
+      <text class="c tb tl" x="340" y="207">边</text>
+      <text class="c tb tl" x="520" y="207">旁</text>
+      <text class="c tb tl tr" x="720" y="207">顶</text>
+      <text class="tm" x="800" y="96">Logit 差</text>
+      <text class="tb tr" x="800" y="120">顶 − 旁 = 4.24</text>
+
+      <rect class="box-r" x="610" y="290" width="220" height="64" rx="4"/>
+      <text class="tb tr" x="624" y="316">L34 · F517</text>
+      <text class="tm e" x="816" y="316">解释 85%</text>
+      <text class="tm" x="624" y="340">指代：主语的落脚点</text>
+
+      <rect class="box" x="470" y="420" width="220" height="64" rx="4"/>
+      <text class="tb" x="484" y="446">L22 · F209</text>
+      <text class="tm e" x="676" y="446">解释 86%</text>
+      <text class="tm" x="484" y="470">场景：港湾与海岸</text>
+      <rect class="box-r" x="800" y="420" width="220" height="64" rx="4"/>
+      <text class="tb tr" x="814" y="446">L19 · F883</text>
+      <text class="tm e" x="1006" y="446">解释 86%</text>
+      <text class="tm" x="814" y="470">方位：高耸物「之上」</text>
+
+      <rect class="box" x="480" y="550" width="220" height="64" rx="4"/>
+      <text class="tb" x="494" y="576">L6 · F412</text>
+      <text class="tm e" x="686" y="576">解释 86%</text>
+      <text class="tm" x="494" y="600">地点名词：港口 / 码头</text>
+      <rect class="box-r" x="720" y="550" width="220" height="64" rx="4"/>
+      <text class="tb tr" x="734" y="576">L4 · F108</text>
+      <text class="tm e" x="926" y="576">解释 86%</text>
+      <text class="tm" x="734" y="600">词形：「灯塔」</text>
+
+      <rect class="box" x="204" y="690" width="112" height="48" rx="4"/>
+      <rect class="box" x="384" y="690" width="112" height="48" rx="4"/>
+      <rect class="box" x="564" y="690" width="112" height="48" rx="4"/>
+      <rect class="box-r" x="744" y="690" width="112" height="48" rx="4"/>
+      <rect class="box" x="924" y="690" width="112" height="48" rx="4"/>
+      <text class="c tb tl" x="260" y="720">海鸥</text>
+      <text class="c tb tl" x="440" y="720">停在</text>
+      <text class="c tb tl" x="620" y="720">港口</text>
+      <text class="c tb tl tr" x="800" y="720">灯塔</text>
+      <text class="c tb tl" x="980" y="720">上</text>
+      <text class="c tm" x="260" y="762"><tspan class="mt">𝑡</tspan> = 1</text>
+      <text class="c tm" x="440" y="762"><tspan class="mt">𝑡</tspan> = 2</text>
+      <text class="c tm" x="620" y="762"><tspan class="mt">𝑡</tspan> = 3</text>
+      <text class="c tm" x="800" y="762"><tspan class="mt">𝑡</tspan> = 4</text>
+      <text class="c tm" x="980" y="762"><tspan class="mt">𝑡</tspan> = 5</text>
+
+      <text class="tb tr halo" x="828" y="657">0.86</text>
+      <text class="tb tr halo" x="628" y="657">0.64</text>
+      <text class="tb tr halo" x="898" y="522">0.64</text>
+      <text class="tb tr halo" x="602" y="522">0.64</text>
+      <text class="tb tr halo" x="836" y="392">0.41</text>
+      <text class="tb tr halo" x="568" y="392">0.41</text>
+      <text class="tb tr halo" x="732" y="262">0.64</text>
+      <text class="tm halo" x="300" y="560">长程注意力 0.22</text>
+    </svg>
+  </figure>
+
+  <aside class="side">
+    <section class="blk">
+      <h3>边权图例</h3>
+      <ul class="keys">
+        <li><svg width="64" height="12" viewBox="0 0 64 12" aria-hidden="true"><path d="M3 6 H61" stroke="#B8422B" stroke-width="6" stroke-opacity="0.9" stroke-linecap="round"/></svg><span class="k m">𝑤 = 0.86</span>线宽 6 · 不透明度 0.90</li>
+        <li><svg width="64" height="12" viewBox="0 0 64 12" aria-hidden="true"><path d="M3 6 H61" stroke="#B8422B" stroke-width="4.5" stroke-opacity="0.72" stroke-linecap="round"/></svg><span class="k m">𝑤 = 0.64</span>线宽 4.5 · 不透明度 0.72</li>
+        <li><svg width="64" height="12" viewBox="0 0 64 12" aria-hidden="true"><path d="M3 6 H61" stroke="#B8422B" stroke-width="3" stroke-opacity="0.55" stroke-linecap="round"/></svg><span class="k m">𝑤 = 0.41</span>线宽 3 · 不透明度 0.55</li>
+        <li><svg width="64" height="12" viewBox="0 0 64 12" aria-hidden="true"><path d="M3 6 H61" stroke="#B8422B" stroke-width="1.5" stroke-opacity="0.38" stroke-linecap="round"/></svg><span class="k m">𝑤 = 0.22</span>线宽 1.5 · 不透明度 0.38</li>
+      </ul>
+      <p class="mu keynote">边权 <span class="m">𝑤</span> 为目标节点激活中由该来源解释的比例；每个节点入边之和即「解释」百分比，余量记入误差项。</p>
+    </section>
+    <section class="blk">
+      <h3>「顶」的 Logit 分解</h3>
+      <table class="tbl">
+        <thead><tr><th>来源</th><th><span class="m">𝑤</span> × Logit</th><th class="rt">贡献</th></tr></thead>
+        <tbody>
+          <tr><td>L34 · F517</td><td>0.64 × 6.42</td><td class="rt r">+4.11</td></tr>
+          <tr><td>L19 · F883</td><td>0.22 × 6.42</td><td class="rt r">+1.41</td></tr>
+          <tr><td>误差项</td><td>0.14 × 6.42</td><td class="rt">+0.90</td></tr>
+          <tr class="sum"><td>合计</td><td>1.00 × 6.42</td><td class="rt">+6.42</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="blk">
+      <h3>干预验证</h3>
+      <p>抑制 L34 · F517 后，「顶」由 +6.42 降至 +2.31，「旁」由 +2.18 降至 +1.70；领先幅度从 4.24 缩到 0.61。</p>
+    </section>
+    <section class="blk">
+      <h3>其余候选</h3>
+      <p>「旁」+2.18 = 0.89 F209 + 0.48 F517 + 0.81 误差</p>
+      <p>「边」+1.05 = 0.23 F209 + 0.82 误差</p>
+    </section>
+  </aside>
+
+  <footer class="foot">
+    <p class="spec"><b>跨屏统一参数</b><span>总参数 64B</span><span>每 Token 激活 8.4B</span><span><span class="m">𝐿</span> = 48</span><span><span class="m">𝑑</span> = 6144</span><span>GQA 64H / 8KV</span><span>16 专家 Top-2</span><span>预训练 8.2T Token</span><span>上下文 128K</span></p>
+    <p>棱镜智研 Prismwell Lab · 虚构研究配图 · CC0-1.0</p>
+  </footer>
+</div>
+</body>
+</html>

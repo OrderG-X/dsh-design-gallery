@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="dsh-design" content="embedded 800x480">
+<title>摇柄 Crankbit P1 · 曲柄记录</title>
+<style>
+:root {
+  --bg: #DCDCD0;
+  --ink: #141412;
+  --inv: #ECECE2;
+  --font-ui: system-ui, -apple-system, "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 800px;
+  height: 480px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.hmi {
+  width: 800px;
+  height: 480px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.topbar {
+  height: 40px;
+  padding: 0 16px;
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+.brand-badge {
+  background: var(--ink);
+  color: var(--inv);
+  padding: 2px 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+.main {
+  height: 392px;
+  display: flex;
+  overflow: hidden;
+}
+.left-col {
+  width: 470px;
+  height: 392px;
+  padding: 14px 16px;
+  border-right: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.kpi-card {
+  border: 2px solid var(--ink);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--bg);
+}
+.kpi-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+}
+.chart-box {
+  border: 2px solid var(--ink);
+  padding: 12px 12px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg);
+}
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+  font-weight: 700;
+}
+.chart-sum {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+.chart-svg {
+  width: 100%;
+  height: 204px;
+  display: block;
+}
+.right-col {
+  width: 330px;
+  height: 392px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.badge-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+}
+.badge-card {
+  border: 2px solid var(--ink);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ink);
+  color: var(--inv);
+}
+.badge-card.locked {
+  background: var(--bg);
+  color: var(--ink);
+}
+.badge-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.badge-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+.badge-sub {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+.nav {
+  height: 48px;
+  border-top: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  flex-shrink: 0;
+}
+.nav a {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 16px;
+  font-weight: 700;
+  border-right: 2px solid var(--ink);
+}
+.nav a:last-child {
+  border-right: none;
+}
+.nav a.current {
+  background: var(--ink);
+  color: var(--inv);
+}
+.nav-key {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+<div class="hmi">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">CRANK LOG</span>
+      <span>摇柄与成就记录</span>
+    </div>
+    <div class="status-right">
+      <span data-var="crank_angle">135°</span>
+      <span data-var="sys_time">21:40</span>
+      <span data-var="battery_pct">84%</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="left-col">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">总游玩时长</span>
+          <span class="kpi-val" data-var="total_hours">18.5 h</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">曲柄总圈数</span>
+          <span class="kpi-val" data-var="total_turns">4,280 圈</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">灯塔通关率</span>
+          <span class="kpi-val" data-var="clear_rate">68%</span>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-head">
+          <span>近 7 日游玩时长 (灯塔守夜)</span>
+          <span class="chart-sum" data-var="week_hours">合计 6.4 h</span>
+        </div>
+        <svg class="chart-svg" viewBox="0 0 410 204" shape-rendering="crispEdges">
+          <defs>
+            <pattern id="bar50" width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect width="4" height="4" fill="#DCDCD0"/>
+              <rect x="0" y="0" width="2" height="2" fill="#141412"/>
+              <rect x="2" y="2" width="2" height="2" fill="#141412"/>
+            </pattern>
+            <pattern id="bar75" width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect width="4" height="4" fill="#141412"/>
+              <rect x="2" y="2" width="2" height="2" fill="#DCDCD0"/>
+            </pattern>
+          </defs>
+          <line x1="8" y1="18" x2="402" y2="18" stroke="#141412" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="8" y1="117" x2="402" y2="117" stroke="#141412" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="8" y1="172" x2="402" y2="172" stroke="#141412" stroke-width="2"/>
+
+          <rect x="20" y="84" width="36" height="88" fill="url(#bar50)" stroke="#141412" stroke-width="2"/>
+          <text x="38" y="76" text-anchor="middle" fill="#141412" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700">0.8</text>
+          <text x="38" y="194" text-anchor="middle" fill="#141412" font-size="14" font-weight="700">周一</text>
+
+          <rect x="76" y="51" width="36" height="121" fill="url(#bar75)" stroke="#141412" stroke-width="2"/>
+          <text x="94" y="43" text-anchor="middle" fill="#141412" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700">1.1</text>
+          <text x="94" y="194" text-anchor="middle" fill="#141412" font-size="14" font-weight="700">周二</text>
+
+          <rect x="132" y="106" width="36" height="66" fill="url(#bar50)" stroke="#141412" stroke-width="2"/>
+          <text x="150" y="98" text-anchor="middle" fill="#141412" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700">0.6</text>
+          <text x="150" y="194" text-anchor="middle" fill="#141412" font-size="14" font-weight="700">周三</text>
+
+          <rect x="188" y="40" width="36" height="132" fill="#141412" stroke="#141412" stroke-width="2"/>
+          <text x="206" y="32" text-anchor="middle" fill="#141412" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700">1.2</text>
+          <text x="206" y="194" text-anchor="middle" fill="#141412" font-size="14" font-weight="700">周四</text>
+
+          <rect x="244" y="73" width="36" height="99" fill="url(#bar75)" stroke="#141412" stroke-width="2"/>
+          <text x="262" y="65" text-anchor="middle" fill="#141412" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700">0.9</text>
+          <text x="262" y="194" text-anchor="middle" fill="#141412" font-size="14" font-weight="700">周五</text>
+
+          <rect x="300" y="62" width="36" height="110" fill="url(#bar75)" stroke="#141412" stroke-width="2"/>
+          <text x="318" y="54" text-anchor="middle" fill="#141412" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700">1.0</text>
+          <text x="318" y="194" text-anchor="middle" fill="#141412" font-size="14" font-weight="700">周六</text>
+
+          <rect x="356" y="84" width="36" height="88" fill="url(#bar50)" stroke="#141412" stroke-width="2"/>
+          <text x="374" y="76" text-anchor="middle" fill="#141412" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700">0.8</text>
+          <text x="374" y="194" text-anchor="middle" fill="#141412" font-size="14" font-weight="700">周日</text>
+        </svg>
+      </div>
+    </section>
+
+    <aside class="right-col">
+      <div class="sec-head">
+        <span>像素成就徽章</span>
+        <span data-var="badge_count">4 / 6</span>
+      </div>
+
+      <div class="badge-grid">
+        <div class="badge-card">
+          <svg width="36" height="36" viewBox="0 0 36 36" shape-rendering="crispEdges">
+            <rect x="14" y="4" width="8" height="28" fill="#ECECE2"/>
+            <polygon points="10,12 26,12 18,4" fill="#ECECE2"/>
+            <polygon points="22,12 34,6 34,20" fill="#ECECE2"/>
+          </svg>
+          <div class="badge-meta">
+            <span class="badge-name">守夜微光</span>
+            <span class="badge-sub">已解锁</span>
+          </div>
+        </div>
+
+        <div class="badge-card">
+          <svg width="36" height="36" viewBox="0 0 36 36" shape-rendering="crispEdges">
+            <circle cx="18" cy="18" r="12" fill="none" stroke="#ECECE2" stroke-width="4"/>
+            <line x1="18" y1="18" x2="28" y2="28" stroke="#ECECE2" stroke-width="4"/>
+          </svg>
+          <div class="badge-meta">
+            <span class="badge-name">千圈摇手</span>
+            <span class="badge-sub">已解锁</span>
+          </div>
+        </div>
+
+        <div class="badge-card">
+          <svg width="36" height="36" viewBox="0 0 36 36" shape-rendering="crispEdges">
+            <polygon points="6,24 30,24 26,30 10,30" fill="#ECECE2"/>
+            <polygon points="18,8 18,22 28,22" fill="#ECECE2"/>
+          </svg>
+          <div class="badge-meta">
+            <span class="badge-name">无伤护航</span>
+            <span class="badge-sub">已解锁</span>
+          </div>
+        </div>
+
+        <div class="badge-card">
+          <svg width="36" height="36" viewBox="0 0 36 36" shape-rendering="crispEdges">
+            <rect x="8" y="8" width="20" height="20" fill="none" stroke="#ECECE2" stroke-width="4"/>
+            <rect x="14" y="14" width="8" height="8" fill="#ECECE2"/>
+          </svg>
+          <div class="badge-meta">
+            <span class="badge-name">午夜打卡</span>
+            <span class="badge-sub">已解锁</span>
+          </div>
+        </div>
+
+        <div class="badge-card locked">
+          <svg width="36" height="36" viewBox="0 0 36 36" shape-rendering="crispEdges">
+            <rect x="8" y="16" width="20" height="14" fill="url(#bar50)" stroke="#141412" stroke-width="2"/>
+            <path d="M12,16 V10 H24 V16" fill="none" stroke="#141412" stroke-width="2"/>
+          </svg>
+          <div class="badge-meta">
+            <span class="badge-name">万圈大师</span>
+            <span class="badge-sub">未解锁</span>
+          </div>
+        </div>
+
+        <div class="badge-card locked">
+          <svg width="36" height="36" viewBox="0 0 36 36" shape-rendering="crispEdges">
+            <polygon points="18,4 22,14 32,14 24,20 28,30 18,24 8,30 12,20 4,14 14,14" fill="url(#bar50)" stroke="#141412" stroke-width="2"/>
+          </svg>
+          <div class="badge-meta">
+            <span class="badge-name">全卡通关</span>
+            <span class="badge-sub">未解锁</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <nav class="nav">
+    <a href="01-library.html"><span class="nav-key">[A]</span><span>卡带库</span></a>
+    <a href="02-game-hud.html"><span class="nav-key">[B]</span><span>实机 HUD</span></a>
+    <a class="current" href="03-crank-stats.html"><span class="nav-key">[X]</span><span>曲柄记录</span></a>
+    <a href="04-settings.html"><span class="nav-key">[Y]</span><span>掌机设置</span></a>
+  </nav>
+</div>
+</body>
+</html>

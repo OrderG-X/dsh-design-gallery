@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="dsh-design" content="embedded 800x480">
+<title>摇柄 Crankbit P1 · 实机 HUD</title>
+<style>
+:root {
+  --bg: #DCDCD0;
+  --ink: #141412;
+  --inv: #ECECE2;
+  --font-ui: system-ui, -apple-system, "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 800px;
+  height: 480px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.hmi {
+  width: 800px;
+  height: 480px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.hud-bar {
+  height: 40px;
+  padding: 0 16px;
+  background: var(--ink);
+  color: var(--inv);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.hud-left, .hud-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.hud-pill {
+  border: 2px solid var(--inv);
+  padding: 2px 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.main {
+  height: 392px;
+  display: flex;
+  overflow: hidden;
+}
+.stage {
+  width: 660px;
+  height: 392px;
+  border-right: 2px solid var(--ink);
+  overflow: hidden;
+  position: relative;
+  background: var(--bg);
+}
+.stage-svg {
+  width: 660px;
+  height: 392px;
+  display: block;
+}
+.crank-panel {
+  width: 140px;
+  height: 392px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+}
+.panel-tag {
+  width: 100%;
+  text-align: center;
+  background: var(--ink);
+  color: var(--inv);
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.dial-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.angle-readout {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+.panel-metric {
+  width: 100%;
+  border-top: 2px solid var(--ink);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.metric-k {
+  font-size: 14px;
+  font-weight: 500;
+}
+.metric-v {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+.oil-track {
+  width: 100%;
+  height: 12px;
+  border: 2px solid var(--ink);
+  padding: 2px;
+}
+.oil-fill {
+  height: 100%;
+  width: 74%;
+  background: var(--ink);
+}
+.nav {
+  height: 48px;
+  border-top: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  flex-shrink: 0;
+}
+.nav a {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 16px;
+  font-weight: 700;
+  border-right: 2px solid var(--ink);
+}
+.nav a:last-child {
+  border-right: none;
+}
+.nav a.current {
+  background: var(--ink);
+  color: var(--inv);
+}
+.nav-key {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+<div class="hmi">
+  <header class="hud-bar">
+    <div class="hud-left">
+      <span class="hud-pill">灯塔守夜</span>
+      <span>关 <span data-var="stage_num">04</span></span>
+      <span>生命 <span data-var="hp_val">3/3</span></span>
+      <span>油料 <span data-var="oil_pct">74%</span></span>
+    </div>
+    <div class="hud-right">
+      <span>护航 <span data-var="escort_cnt">07/10</span></span>
+      <span data-var="sys_time">21:40</span>
+      <span data-var="battery_pct">84%</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="stage">
+      <svg class="stage-svg" viewBox="0 0 660 392" shape-rendering="crispEdges">
+        <defs>
+          <pattern id="d12" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="4" fill="#DCDCD0"/>
+            <rect x="0" y="0" width="1" height="1" fill="#141412"/>
+            <rect x="2" y="2" width="1" height="1" fill="#141412"/>
+          </pattern>
+          <pattern id="d25" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="4" fill="#DCDCD0"/>
+            <rect x="0" y="0" width="2" height="2" fill="#141412"/>
+          </pattern>
+          <pattern id="d50" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="4" fill="#DCDCD0"/>
+            <rect x="0" y="0" width="2" height="2" fill="#141412"/>
+            <rect x="2" y="2" width="2" height="2" fill="#141412"/>
+          </pattern>
+          <pattern id="d75" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="4" fill="#141412"/>
+            <rect x="2" y="2" width="2" height="2" fill="#DCDCD0"/>
+          </pattern>
+          <pattern id="d88" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="4" fill="#141412"/>
+            <rect x="0" y="0" width="1" height="1" fill="#DCDCD0"/>
+          </pattern>
+        </defs>
+
+        <rect x="0" y="0" width="660" height="236" fill="url(#d88)"/>
+        <rect x="44" y="26" width="4" height="4" fill="#DCDCD0"/>
+        <rect x="196" y="42" width="4" height="4" fill="#DCDCD0"/>
+        <rect x="330" y="24" width="4" height="4" fill="#DCDCD0"/>
+        <rect x="488" y="38" width="4" height="4" fill="#DCDCD0"/>
+        <rect x="592" y="28" width="4" height="4" fill="#DCDCD0"/>
+        <circle cx="564" cy="64" r="22" fill="#DCDCD0"/>
+        <circle cx="574" cy="58" r="18" fill="#141412"/>
+
+        <polygon points="116,96 572,392 308,392" fill="#DCDCD0"/>
+        <polygon points="116,96 650,392 572,392" fill="url(#d25)"/>
+        <polygon points="116,96 308,392 280,392" fill="url(#d25)"/>
+
+        <rect x="0" y="236" width="660" height="156" fill="url(#d50)"/>
+        <polygon points="116,96 572,392 308,392" fill="url(#d12)" opacity="0.9"/>
+        <line x1="116" y1="96" x2="412" y2="392" stroke="#141412" stroke-width="2" stroke-dasharray="6 6"/>
+        <rect x="0" y="236" width="660" height="4" fill="#141412"/>
+
+        <rect x="220" y="262" width="48" height="4" fill="#141412"/>
+        <rect x="466" y="284" width="64" height="4" fill="#141412"/>
+        <rect x="540" y="274" width="56" height="4" fill="#141412"/>
+        <rect x="226" y="348" width="68" height="4" fill="#141412"/>
+        <rect x="470" y="346" width="84" height="4" fill="#141412"/>
+
+        <polygon points="0,392 0,256 176,256 206,294 206,392" fill="url(#d75)"/>
+        <polygon points="0,256 176,256 206,294 0,294" fill="#141412"/>
+
+        <polygon points="82,256 96,112 136,112 150,256" fill="#DCDCD0" stroke="#141412" stroke-width="4"/>
+        <rect x="92" y="138" width="48" height="24" fill="#141412"/>
+        <rect x="86" y="192" width="60" height="24" fill="#141412"/>
+        <rect x="90" y="82" width="52" height="30" fill="#DCDCD0" stroke="#141412" stroke-width="4"/>
+        <rect x="104" y="88" width="24" height="18" fill="#DCDCD0" stroke="#141412" stroke-width="2"/>
+        <polygon points="82,82 150,82 116,54" fill="#141412"/>
+        <rect x="112" y="42" width="8" height="14" fill="#141412"/>
+
+        <polygon points="452,322 474,298 494,310 512,322" fill="#141412"/>
+        <polygon points="462,322 476,306 488,322" fill="url(#d50)"/>
+        <polygon points="562,332 586,306 606,318 624,332" fill="#141412"/>
+
+        <polygon points="280,296 360,296 348,314 290,314" fill="#141412"/>
+        <rect x="308" y="278" width="24" height="18" fill="#DCDCD0" stroke="#141412" stroke-width="2"/>
+        <rect x="318" y="250" width="4" height="28" fill="#141412"/>
+        <polygon points="322,252 350,270 322,278" fill="#DCDCD0" stroke="#141412" stroke-width="2"/>
+
+        <rect x="276" y="220" width="90" height="22" fill="#141412"/>
+        <rect x="278" y="222" width="86" height="18" fill="#DCDCD0"/>
+        <text x="321" y="236" text-anchor="middle" fill="#141412" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700">SAFE 135°</text>
+      </svg>
+    </section>
+
+    <aside class="crank-panel">
+      <div class="panel-tag">曲柄光束</div>
+
+      <div class="dial-box">
+        <svg width="108" height="108" viewBox="0 0 108 108" shape-rendering="crispEdges">
+          <circle cx="54" cy="54" r="46" fill="#DCDCD0" stroke="#141412" stroke-width="4"/>
+          <circle cx="54" cy="54" r="34" fill="none" stroke="#141412" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="52" y="8" width="4" height="10" fill="#141412"/>
+          <rect x="52" y="90" width="4" height="10" fill="#141412"/>
+          <rect x="8" y="52" width="10" height="4" fill="#141412"/>
+          <rect x="90" y="52" width="10" height="4" fill="#141412"/>
+          <line x1="54" y1="54" x2="82" y2="82" stroke="#141412" stroke-width="6"/>
+          <circle cx="82" cy="82" r="8" fill="#141412"/>
+          <circle cx="82" cy="82" r="3" fill="#DCDCD0"/>
+          <circle cx="54" cy="54" r="6" fill="#141412"/>
+        </svg>
+        <div class="angle-readout" data-var="crank_angle">135°</div>
+      </div>
+
+      <div class="panel-metric">
+        <span class="metric-k">转速状态</span>
+        <span class="metric-v" data-var="crank_rpm">24 RPM</span>
+      </div>
+
+      <div class="panel-metric">
+        <span class="metric-k">灯油余量</span>
+        <div class="oil-track"><div class="oil-fill"></div></div>
+        <span class="metric-v" data-var="oil_pct_side">74% · 稳态</span>
+      </div>
+    </aside>
+  </main>
+
+  <nav class="nav">
+    <a href="01-library.html"><span class="nav-key">[A]</span><span>卡带库</span></a>
+    <a class="current" href="02-game-hud.html"><span class="nav-key">[B]</span><span>实机 HUD</span></a>
+    <a href="03-crank-stats.html"><span class="nav-key">[X]</span><span>曲柄记录</span></a>
+    <a href="04-settings.html"><span class="nav-key">[Y]</span><span>掌机设置</span></a>
+  </nav>
+</div>
+</body>
+</html>
