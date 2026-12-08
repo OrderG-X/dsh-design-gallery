@@ -1,0 +1,268 @@
+/* 拾音 T4 · 口袋合成录音机 HMI · 骨架与控件（四档字号 14/18/24/34 · 两个字重 500/700） */
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 960px;
+  height: 480px;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 var(--fs-1)/18px var(--font-sans);
+}
+
+a { color: inherit; text-decoration: none; }
+svg { display: block; }
+
+/* 整屏 960×480：侧栏 72 + 主区 888；主区 = 顶栏 48 + 舞台 312 + 编码器 120 */
+.hmi {
+  display: grid;
+  grid-template-columns: 72px 888px;
+  width: 960px;
+  height: 480px;
+  overflow: hidden;
+}
+.main {
+  display: grid;
+  grid-template-rows: 48px 312px 120px;
+  width: 888px;
+  height: 480px;
+}
+
+/* ── 文字 ─────────────────────────────────────────────── */
+.t14  { font: 500 var(--fs-1)/18px var(--font-sans); color: var(--muted); white-space: nowrap; }
+.t14w { font: 500 var(--fs-1)/18px var(--font-sans); color: var(--ink); white-space: nowrap; }
+.m14  { font: 500 var(--fs-1)/18px var(--font-mono); color: var(--muted); white-space: nowrap; }
+.m14b { font: 700 var(--fs-1)/18px var(--font-mono); color: var(--ink); white-space: nowrap; }
+.t18  { font: 700 var(--fs-2)/24px var(--font-sans); color: var(--ink); white-space: nowrap; }
+.m18  { font: 700 var(--fs-2)/24px var(--font-mono); color: var(--ink); white-space: nowrap; }
+.t24  { font: 700 var(--fs-3)/30px var(--font-sans); color: var(--ink); white-space: nowrap; }
+.m34  { font: 700 var(--fs-4)/40px var(--font-mono); color: var(--ink); white-space: nowrap; letter-spacing: -1px; }
+
+.c1 { color: var(--k1); }
+.c2 { color: var(--k2); }
+.c3 { color: var(--k3); }
+.c4 { color: var(--k4); }
+
+/* ── SVG 着色（纯色描边 / 填充） ──────────────────────── */
+.sw  { stroke: var(--ink); fill: none; }
+.sw2 { stroke: var(--ink); stroke-width: 2; fill: none; }
+.sl  { stroke: var(--line); fill: none; }
+.sm  { stroke: var(--muted); fill: none; }
+.s1  { stroke: var(--k1); fill: none; }
+.s2  { stroke: var(--k2); fill: none; }
+.s3  { stroke: var(--k3); fill: none; }
+.s4  { stroke: var(--k4); fill: none; }
+.fw  { fill: var(--ink); }
+.fl  { fill: var(--line); }
+.fm  { fill: var(--muted); }
+.f1  { fill: var(--k1); }
+.f2  { fill: var(--k2); }
+.f3  { fill: var(--k3); }
+.f4  { fill: var(--k4); }
+.fb  { fill: var(--bg); }
+.sv  { font: 500 var(--fs-1) var(--font-mono); fill: var(--muted); }
+.sv.bf { font-weight: 700; fill: var(--bg); }
+.sv.c1f { font-weight: 700; fill: var(--k1); }
+.sv.wf  { font-weight: 700; fill: var(--ink); }
+
+/* ── 侧栏：品牌 + 四屏切换 + 电量 ─────────────────────── */
+.rail {
+  display: grid;
+  grid-template-rows: 48px repeat(4, 78px) 120px;
+  width: 72px;
+  height: 480px;
+  border-right: 1px solid var(--line);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 60px;
+  height: 72px;
+  justify-self: center;
+  align-self: center;
+  color: var(--muted);
+}
+.nav .ico { fill: none; stroke: currentColor; stroke-width: 2; }
+.nav .ico .nf { fill: currentColor; }
+.nav-t { font: 500 var(--fs-1)/18px var(--font-sans); white-space: nowrap; }
+.nav.on { background: var(--ink); color: var(--bg); }
+.nav.on .nav-t { font-weight: 700; }
+.rail-b {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+}
+
+/* ── 顶栏 ─────────────────────────────────────────────── */
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+}
+.top-l, .top-c, .top-r, .kvp { display: flex; align-items: center; }
+.top-l { gap: 12px; }
+.top-c { gap: 12px; }
+.top-r { gap: 9px; }
+.kvp { gap: 6px; align-items: baseline; }
+.chip {
+  padding: 2px 6px;
+  border: 1px solid var(--ink);
+}
+.vsep {
+  display: block;
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+.prog {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 888px;
+  height: 2px;
+  background: var(--line);
+}
+.prog i {
+  display: block;
+  width: 438px;
+  height: 2px;
+  background: var(--ink);
+}
+
+/* ── 舞台 ─────────────────────────────────────────────── */
+.stage { display: grid; height: 312px; }
+.st-tape  { grid-template-columns: 480px 408px; }
+.st-synth { grid-template-columns: 312px 576px; }
+.st-seq   { grid-template-columns: 888px; }
+.st-fx    { grid-template-columns: 504px 384px; }
+
+.pane { position: relative; height: 312px; }
+.pane + .pane::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--line);
+}
+.abs { position: absolute; }
+
+.cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 18px;
+}
+.cap-l, .cap-r { display: flex; align-items: center; gap: 9px; }
+
+/* 01 磁带 */
+.tp-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 18px;
+}
+.trk-l {
+  position: absolute;
+  left: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 57px;
+}
+
+/* 02 合成 */
+.sub {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 18px;
+}
+.sub-c { display: flex; align-items: center; gap: 9px; width: 279px; }
+.duo {
+  display: flex;
+  gap: 18px;
+  height: 114px;
+  padding: 0 18px;
+}
+
+/* 03 音序 */
+.lane-l {
+  position: absolute;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 108px;
+}
+
+/* 04 混音 */
+.fd-h {
+  position: absolute;
+  top: 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 87px;
+}
+.fd-r { display: flex; align-items: center; gap: 6px; }
+.fd-v {
+  position: absolute;
+  top: 282px;
+  width: 87px;
+  text-align: center;
+}
+.sq { display: block; width: 9px; height: 9px; }
+.f1b { background: var(--k1); }
+.f2b { background: var(--k2); }
+.f3b { background: var(--k3); }
+.f4b { background: var(--k4); }
+
+/* ── 编码器条：四个实体旋钮的颜色 = 中央图里对应元素的颜色 ── */
+.enc {
+  display: grid;
+  grid-template-columns: repeat(4, 222px);
+  height: 120px;
+  border-top: 1px solid var(--line);
+}
+.knob {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+}
+.knob + .knob::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 21px;
+  bottom: 21px;
+  width: 1px;
+  background: var(--line);
+}
+.dial { flex: none; }
+.kt { display: flex; flex-direction: column; gap: 3px; }
+.kh { display: flex; align-items: center; gap: 6px; }
+.kv { display: flex; align-items: baseline; gap: 4px; }
