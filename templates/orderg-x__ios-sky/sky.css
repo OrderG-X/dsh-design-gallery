@@ -1,0 +1,492 @@
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --ink: #ffffff;
+  --ink-2: rgba(255, 255, 255, .92);
+  --ink-3: rgba(255, 255, 255, .84);
+  --hair: rgba(255, 255, 255, .16);
+  --rim: 0.5px solid rgba(255, 255, 255, .32);
+  --rim-shadow: inset 0 1px 0.5px rgba(255, 255, 255, .65), inset 1px 0 0.5px rgba(255, 255, 255, .22), inset 0 -0.5px 0 rgba(255, 255, 255, .18), 0 14px 36px rgba(4, 14, 34, .26);
+  --glass: linear-gradient(155deg, rgba(255, 255, 255, .20) 0%, rgba(190, 220, 255, .10) 45%, rgba(10, 32, 68, .30) 100%);
+  --glass-fx: blur(26px) saturate(210%) brightness(1.03);
+  --shade: 0 1px 2px rgba(4, 20, 52, .28);
+  --side: 16px;
+}
+
+.day {
+  --glass: linear-gradient(155deg, rgba(255, 255, 255, .20) 0%, rgba(190, 220, 255, .10) 45%, rgba(10, 32, 68, .30) 100%), rgba(14, 44, 102, .60);
+  --glass-fx: blur(26px) saturate(210%) brightness(1.03);
+  --shade: 0 1px 2px rgba(4, 24, 62, .32);
+  --base: #123a78;
+}
+.dusk {
+  --glass: linear-gradient(155deg, rgba(255, 240, 225, .18) 0%, rgba(255, 180, 120, .08) 42%, rgba(18, 16, 38, .36) 100%), rgba(36, 22, 52, .46);
+  --glass-fx: blur(26px) saturate(210%);
+  --shade: 0 1px 2px rgba(24, 14, 34, .34);
+  --base: #2a2848;
+}
+.night {
+  --glass: linear-gradient(155deg, rgba(255, 255, 255, .16) 0%, rgba(160, 195, 255, .07) 45%, rgba(8, 14, 28, .34) 100%), rgba(10, 20, 40, .20);
+  --glass-fx: blur(26px) saturate(200%);
+  --shade: 0 1px 2px rgba(2, 8, 20, .4);
+  --base: #0b1628;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--ink);
+  background-color: var(--base);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; font: inherit; }
+ol, ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.ic {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 整屏实景天空 */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--base);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
+}
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.day .sky { background-image: url(assets/sky-day.webp); }
+.day .sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 34%, #E6EDF8 46%, #D3DEF1 62%, #C6D3EC 100%);
+}
+.day .sky::after {
+  background:
+    radial-gradient(80% 18% at 50% 30%, rgba(6, 28, 74, .38) 0%, rgba(6, 28, 74, 0) 100%),
+    radial-gradient(140% 70% at 50% 24%, rgba(6, 30, 76, 0) 52%, rgba(4, 20, 54, .26) 100%),
+    linear-gradient(180deg, rgba(4, 22, 60, .30) 0%, rgba(6, 30, 76, 0) 14%, rgba(8, 34, 82, 0) 38%, rgba(10, 38, 90, .14) 58%, rgba(8, 28, 68, .34) 100%);
+}
+.dusk .sky { background-image: url(assets/sky-dusk.webp); }
+.dusk .sky::after {
+  background:
+    radial-gradient(150% 70% at 50% 60%, rgba(30, 18, 40, 0) 50%, rgba(14, 10, 30, .30) 100%),
+    linear-gradient(180deg, rgba(10, 10, 32, .32) 0%, rgba(20, 18, 44, 0) 18%, rgba(40, 22, 40, 0) 50%, rgba(36, 18, 34, .16) 78%, rgba(14, 10, 24, .42) 100%);
+}
+.night .sky { background-image: url(assets/sky-night.webp); }
+.night .sky::after {
+  background:
+    radial-gradient(130% 60% at 50% 30%, rgba(4, 10, 24, 0) 60%, rgba(2, 6, 16, .32) 100%),
+    linear-gradient(180deg, rgba(2, 6, 18, .2) 0%, rgba(4, 10, 24, 0) 20%, rgba(6, 14, 30, 0) 70%, rgba(2, 6, 16, .3) 100%);
+}
+
+/* 液态玻璃 */
+.glass {
+  position: relative;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-fx);
+  backdrop-filter: var(--glass-fx);
+  border: var(--rim);
+  box-shadow: var(--rim-shadow);
+  text-shadow: var(--shade);
+}
+.glass::before,
+.city::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(110% 60% at 14% -22%, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .04) 40%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(122deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 74%, rgba(255, 255, 255, .08) 100%);
+}
+.glass::after,
+.city::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .14) 22%, rgba(255, 255, 255, 0) 46%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, .16) 84%, rgba(255, 255, 255, .42) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* 状态栏 */
+.status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  padding-top: 2px;
+  text-shadow: 0 1px 6px rgba(0, 16, 40, .25);
+}
+.status .ear { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.status .notch { flex: none; width: 126px; }
+.status .clock { font-size: 17px; font-weight: 600; letter-spacing: -.3px; padding-left: 8px; }
+.status svg { display: block; fill: #fff; }
+.status .ear.r { padding-right: 6px; gap: 6px; }
+
+/* 页面骨架 */
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 54px var(--side) 120px;
+}
+
+.card { border-radius: 26px; }
+
+.card-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #fff;
+  white-space: nowrap;
+}
+.card-h .ic { font-size: 14px; stroke-width: 2; opacity: .82; }
+
+/* 实时 · Hero */
+.hero {
+  text-align: center;
+  padding-top: 40px;
+  text-shadow: 0 1px 16px rgba(6, 30, 80, .34), 0 1px 2px rgba(6, 30, 80, .22);
+}
+.hero .here {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--ink-2);
+}
+.hero .here .ic { font-size: 11px; fill: currentColor; stroke: none; }
+.hero .place { font-size: 34px; font-weight: 400; line-height: 1.2; margin-top: 2px; letter-spacing: .01em; }
+.hero .temp {
+  position: relative;
+  display: inline-block;
+  font-size: 88px;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -2px;
+  margin: 4px 0 6px;
+  padding-left: 6px;
+  text-shadow: 0 2px 24px rgba(4, 26, 72, .34);
+}
+.hero .temp .deg { position: absolute; left: 100%; top: 0; letter-spacing: 0; }
+.hero .cond { font-size: 20px; font-weight: 500; line-height: 1.3; }
+.hero .hilo { font-size: 20px; font-weight: 500; line-height: 1.3; }
+
+/* 逐小时 */
+.hourly { margin-top: 26px; padding: 14px 10px 8px; }
+.hourly .note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 0 8px 12px;
+  border-bottom: 0.5px solid var(--hair);
+  white-space: nowrap;
+}
+.hourly .note .ic { font-size: 16px; color: var(--ink-2); }
+.hours { display: grid; grid-template-columns: repeat(6, 1fr); padding-top: 6px; }
+.hour {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 12px;
+}
+.hour .t { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.hour .v { font-size: 20px; font-weight: 500; padding-left: 5px; }
+.hour .wx { width: 28px; height: 28px; filter: drop-shadow(0 2px 4px rgba(4, 24, 62, .22)); }
+.hour.now::before {
+  content: "";
+  position: absolute;
+  inset: 0 3px;
+  z-index: -1;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(8, 30, 72, .12) 0%, rgba(8, 30, 72, .05) 100%);
+  border: 0.5px solid rgba(255, 255, 255, .4);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, .7), inset 0 -0.5px 0 rgba(255, 255, 255, .2), 0 6px 14px rgba(4, 20, 52, .16);
+}
+
+/* 双列方卡 */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.tile {
+  min-height: 176px;
+  border-radius: 26px;
+  padding: 15px 16px 15px;
+  display: flex;
+  flex-direction: column;
+}
+.tile .val { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; white-space: nowrap; }
+.tile .val b { font-size: 34px; font-weight: 400; line-height: 1.1; letter-spacing: -.5px; }
+.tile .val span { font-size: 20px; font-weight: 500; }
+.tile .foot { margin-top: auto; font-size: 13px; line-height: 1.4; color: var(--ink-2); font-weight: 500; }
+.tile .sub { font-size: 15px; font-weight: 500; color: var(--ink-2); margin-top: 2px; white-space: nowrap; }
+
+/* 空气质量刻度条 */
+.scale {
+  position: relative;
+  height: 6px;
+  margin: 18px 2px 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3ED46A 0%, #B7E34F 18%, #FFD43B 36%, #FF9F2E 54%, #FF5A4E 72%, #C46BF0 88%, #9A3D6A 100%);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, .25), 0 1px 3px rgba(0, 10, 30, .2);
+}
+.scale i {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(10, 40, 90, .35), 0 0 10px 2px rgba(255, 255, 255, .9);
+}
+
+/* 紫外线仪表 */
+.gauge { position: relative; margin: 10px auto 0; width: 128px; }
+.gauge svg { display: block; width: 128px; height: 70px; overflow: visible; }
+.gauge .num { position: absolute; left: 0; right: 0; bottom: -2px; text-align: center; font-size: 34px; font-weight: 400; line-height: 1; }
+.tile.uv .lvl { text-align: center; font-size: 15px; font-weight: 600; margin-top: 6px; }
+.tile.uv .foot { text-align: center; }
+
+/* 双体悬浮底栏 */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  padding: 0 var(--side) 34px;
+}
+.tabs {
+  flex: 1;
+  height: 56px;
+  border-radius: 999px;
+  display: flex;
+  padding: 4px;
+}
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tab .ic { font-size: 22px; stroke-width: 1.6; }
+.tab[aria-current="page"] {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .30) 0%, rgba(255, 255, 255, .24) 100%);
+  border: 0.5px solid rgba(255, 255, 255, .4);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, .8), inset 0 -0.5px 0 rgba(255, 255, 255, .24), 0 4px 12px rgba(4, 16, 40, .2);
+}
+.day .tab[aria-current="page"] { background: linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .14) 100%); }
+.fab {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.fab .ic { font-size: 22px; }
+
+/* 圆形玻璃钮 */
+.round {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.round .ic { font-size: 20px; stroke-width: 2; }
+
+/* 趋势页 */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+.nav h1 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  text-shadow: 0 1px 10px rgba(14, 10, 34, .4);
+}
+.week { margin-top: 16px; padding: 14px 16px 6px; }
+.week .card-h { padding-bottom: 10px; border-bottom: 0.5px solid var(--hair); }
+.days li {
+  display: grid;
+  grid-template-columns: 42px 34px 36px 1fr 36px;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  border-bottom: 0.5px solid var(--hair);
+}
+.days li:last-child { border-bottom: 0; }
+.days .d { font-size: 17px; font-weight: 600; white-space: nowrap; }
+.days .wx { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.days .wx svg { width: 26px; height: 26px; filter: drop-shadow(0 2px 3px rgba(20, 10, 30, .22)); }
+.days .wx small { font-size: 11px; font-weight: 700; color: #7FDBFF; line-height: 1; margin-top: 1px; }
+.days .lo, .days .hi { font-size: 17px; font-weight: 500; text-align: right; }
+.days .lo { color: var(--ink-3); }
+.range {
+  position: relative;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(14, 8, 26, .28);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, .25), 0 0.5px 0 rgba(255, 255, 255, .12);
+}
+.range i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--l) * 1%);
+  width: calc(var(--w) * 1%);
+  border-radius: 3px;
+  background-image: linear-gradient(90deg, #67D3F2 0%, #9FE3C6 22%, #FFE070 50%, #FFB35A 74%, #FF7A5C 100%);
+  background-size: calc(100% * 100 / var(--w)) 100%;
+  background-position: calc(100% * var(--l) / (100 - var(--w))) 0;
+  box-shadow: 0 0 6px rgba(255, 190, 120, .25);
+}
+.range b {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--n) * 1%);
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px rgba(40, 20, 40, .45), 0 0 8px rgba(255, 255, 255, .9);
+}
+
+.arc { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
+.meter {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  margin: 14px 2px 0;
+  background: rgba(14, 8, 26, .3);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, .25), 0 0.5px 0 rgba(255, 255, 255, .12);
+}
+.meter i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 54%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #8FE3FF, #4FB8FF);
+  box-shadow: 0 0 8px rgba(110, 200, 255, .55);
+}
+
+/* 城市页 */
+.page-h { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; }
+.page-h h1 { font-size: 34px; font-weight: 700; letter-spacing: .02em; line-height: 1.2; text-shadow: 0 1px 12px rgba(0, 6, 20, .4); }
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-top: 14px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 17px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.search .ic { font-size: 18px; stroke-width: 2; color: var(--ink-2); }
+.cities { display: grid; gap: 12px; margin-top: 18px; }
+.city {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto 1fr;
+  height: 118px;
+  padding: 13px 18px 12px;
+  border-radius: 26px;
+  border: var(--rim);
+  box-shadow: var(--rim-shadow);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% auto;
+  text-shadow: 0 1px 3px rgba(0, 10, 30, .4);
+}
+.city .name { font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: .02em; white-space: nowrap; }
+.city .sub { font-size: 15px; font-weight: 500; margin-top: 1px; white-space: nowrap; }
+.city .deg { grid-column: 2; grid-row: 1 / span 2; align-self: start; font-size: 52px; font-weight: 200; line-height: 1; letter-spacing: -1.5px; margin-top: -2px; text-align: right; }
+.city .foot { grid-column: 1 / span 2; align-self: end; display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.c-day {
+  background-image: linear-gradient(100deg, rgba(6, 32, 84, .64) 0%, rgba(8, 38, 94, .52) 50%, rgba(6, 30, 80, .72) 100%), url(assets/sky-day.webp);
+  background-position: 0 0, 50% 46%;
+}
+.c-dusk {
+  background-image: linear-gradient(100deg, rgba(26, 16, 44, .5) 0%, rgba(40, 22, 44, .24) 50%, rgba(26, 14, 36, .64) 100%), url(assets/sky-dusk.webp);
+  background-position: 0 0, 50% 64%;
+}
+.c-night {
+  background-image: linear-gradient(100deg, rgba(4, 12, 28, .34) 0%, rgba(6, 14, 30, .06) 52%, rgba(4, 10, 24, .26) 100%), url(assets/sky-night.webp);
+  background-position: 0 0, 50% 66%;
+}
+.c-polar {
+  background-image: linear-gradient(100deg, rgba(4, 10, 24, .30) 0%, rgba(6, 14, 30, .04) 52%, rgba(4, 10, 24, .26) 100%), url(assets/sky-night.webp);
+  background-size: 100% 100%, 130% auto;
+  background-position: 0 0, 40% 100%;
+}
