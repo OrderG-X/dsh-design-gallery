@@ -5,18 +5,24 @@
 @property --hit { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --hz { syntax: "<integer>"; inherits: false; initial-value: 1; }
 @property --tk { syntax: "<number>"; inherits: false; initial-value: 0; }
+/* 单叠翻叠进度：0 = B 在最前 … 15 = Z 在最前，跟着单叠牌组的滚动连续走（小数 = 正在翻） */
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 /* 页面滚动做成一条具名时间轴：索引浮标、全展流压栈、Hero 落槽都挂在它上面 */
-html { scrollbar-width: none; scroll-timeline: --deck-scroll block; }
+/* 页面滚动平滑：点右侧字母（同页锚点 #k1–#k16）时顺滑滑过去，不瞬移 */
+html { scrollbar-width: none; scroll-timeline: --deck-scroll block; scroll-behavior: smooth; }
 html:has(:is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked) { overflow: hidden; }
 
-/* --sy = 此刻滚了多少 px（0–10000px 一比一映射）。Hero 飞升据此在任何滚动位置都落进同一个槽 */
+/* --sy = 此刻滚了多少 px（0–10000px 一比一映射）。Hero 飞升据此在任何滚动位置都落进同一个槽
+   --p = 单叠翻到第几张（单叠牌组自己的滚动，每 100px 一张）；挂在 body 上，牌组和右侧索引一起读 */
 body {
-  animation: sy linear both;
-  animation-timeline: --deck-scroll;
-  animation-range: 0px 10000px;
+  timeline-scope: --v1-scroll;
+  animation: sy linear both, v1p linear both;
+  animation-timeline: --deck-scroll, --v1-scroll;
+  animation-range: 0px 10000px, 0px 1500px;
 }
 @keyframes sy { from { --sy: 0px; } to { --sy: 10000px; } }
+@keyframes v1p { from { --p: 0; } to { --p: 15; } }
 
 .deck {
   --f: 0;
@@ -79,7 +85,7 @@ body {
   height: 100%;
   animation: settle .64s var(--spring-card) backwards;
   animation-delay: calc(var(--i) * 26ms);
-  transition: box-shadow .4s var(--ease), scale .48s var(--spring-snappy);
+  transition: box-shadow .4s var(--ease), scale .48s var(--spring-snappy), transform .76s var(--spring-card) var(--dl), opacity .3s var(--ease) var(--dl);
 }
 .card:active > .print { scale: .975; }
 @keyframes settle { from { opacity: 0; transform: translateY(18px) scale(.95); } }
@@ -97,6 +103,19 @@ body {
   pointer-events: auto;
   cursor: default;
 }
+
+/* 16 个同页锚点 #k1–#k16（右侧字母、单叠彩边点过来就滚到这里）：零尺寸、看不见，位置按视图换算成「这张卡该停的滚动位置」
+   卡包：第 i 张 = 整页可滚距离 × i/15（和索引浮标同一把尺子，#k1 顶 0、#k16 到底） */
+.anc {
+  position: absolute;
+  left: 0;
+  top: calc(var(--i) / 15 * (var(--P) + 6px + 15 * 64px + 336px / 1.75 + var(--sel) * 150px + 150px - 100vh));
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+:is(#v3, #v4):checked ~ .deck .anc { display: none; }
+.card .jump { display: none; position: absolute; inset: 0; z-index: 3; border-radius: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* 三层点击：hit 选中这张 / open 勾 #dopen 原地展开 / pick 一步直开（螺旋、全展流） */
 .card .hit,
@@ -191,18 +210,98 @@ body {
 :is(#v1, #v2, #v4):checked ~ #f16:checked ~ .deck .c16 .open,
 #v1:checked ~ #f0:checked ~ .deck .c1 .open { visibility: visible; }
 
-/* 1 · 单叠：选中的在最前，后面四张露出阶梯彩边；其余 11 张实心缩收在顶卡正后方，切卡包时全实心顺滑扇开、零半透明重影
-   层级：最前 28，露边四张 27–24，藏在后面的 23–13（全部 < 详情幕布退场的 24） */
+/* 1 · 单叠：最前一张稳在屏幕中位，后面四张露出阶梯彩边；其余 11 张实心收在第 4 道彩边正后方（越深越小越靠下，整张被盖住），切卡包时全实心顺滑扇开
+   --r = 这张离最前还差几张（0 最前 · 1–4 露边 · 4–15 收底 · 15–16 正被抛走）；老引擎按点了哪张（--f）算整数，新引擎按滚动进度（--p）连续算
+   层级：最前 28，露边四张 27–24，藏在后面的 23–13（全部 < 详情幕布退场的 24），正被抛走的那张 29 */
 #v1:checked ~ .deck { height: 100vh; }
 #v1:checked ~ .deck .card {
-  --d: mod(var(--i) - var(--f) + 16, 16);
-  --vis: clamp(0, (4.5 - var(--d)) * 100, 1);
-  --hid: calc(1 - var(--vis));
-  --s: calc(var(--vis) * (1 - var(--d) * .045) + var(--hid) * .92);
-  --ty: calc(var(--S) - var(--flow) - var(--vis) * (var(--d) * 15px + var(--ch) * (1 - var(--s)) / 2));
+  --r: mod(var(--i) - var(--f) + 16, 16);
+  --out: clamp(0, (var(--r) - 15) * 1000, 1);
+  --in: calc(1 - var(--out));
+  --a: min(var(--r), 4);
+  --b: clamp(0, var(--r) - 4, 11);
+  --u: calc(var(--out) * (16 - var(--r)));
+  --s: calc(var(--in) * (1 - var(--a) * .045 - var(--b) * .005) + var(--out) * (1 + var(--u) * .03));
+  --ty: calc(var(--in) * (var(--b) * 6px - var(--a) * 15px) - var(--out) * var(--u) * 330px + var(--S) - var(--flow) - var(--ch) * (1 - var(--s)) / 2);
+  --rz: calc(var(--u) * -4deg);
   --hy: -205.15px;
-  opacity: 1;
-  z-index: calc(28 - var(--d));
+  opacity: calc(var(--in) + var(--out) * clamp(0, (1 - var(--u)) * 4, 1));
+  z-index: calc(var(--in) * (28 - var(--r)) + var(--out) * 29);
+}
+/* 1′ · 真·手指翻叠：单叠牌组本身是全屏强吸附滚动视口（每 100px 一张，和 3D 螺旋同一把尺子，两视图来回切停在同一张）
+   外层卡壳 sticky 钉在「起手时的姿态」上（合成线程托住，零抖，只管切视图的弹簧过渡）；内层纸卡按实时进度 --p 补上差值（不挂过渡 → 每帧跟手）
+   手指 / 滚轮一动，最前那张跟手往上剥离抛走淡出，后面四道彩边连续上浮放大补位，回滑原路飞回；慢拖逐张吸附，快甩一口气连翻几张再稳稳吸回卡心
+   点露出的彩边 = 平滑翻到那张；点最前那张一步直开原地 Hero
+   老引擎（没有滚动时间轴）和「减少动态」下都退回上面的点击抽卡单叠 */
+@supports (animation-timeline: scroll()) {
+@media (prefers-reduced-motion: no-preference) {
+  #v1:checked ~ .deck {
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    scroll-timeline: --v1-scroll block;
+  }
+  /* 卡片要在整段滚动里一直钉得住：牌组内容往下再续 1500px（看不见，滚进这段永远被吸回最后一张） */
+  #v1:checked ~ .deck::after { content: ""; display: block; height: 1500px; }
+  #v1:checked ~ :is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck { overflow: hidden; }
+  #v1:checked ~ .deck .anc { top: calc(var(--i) * 100px); scroll-snap-align: start; scroll-snap-stop: normal; }
+  /* 在卡包 / 散落里选中了哪张，切到单叠时牌组就直接从那张起手（它在最前，浮标停在它的字母上） */
+  #v1:checked ~ #f1:checked ~ .deck #k1,
+  #v1:checked ~ #f2:checked ~ .deck #k2,
+  #v1:checked ~ #f3:checked ~ .deck #k3,
+  #v1:checked ~ #f4:checked ~ .deck #k4,
+  #v1:checked ~ #f5:checked ~ .deck #k5,
+  #v1:checked ~ #f6:checked ~ .deck #k6,
+  #v1:checked ~ #f7:checked ~ .deck #k7,
+  #v1:checked ~ #f8:checked ~ .deck #k8,
+  #v1:checked ~ #f9:checked ~ .deck #k9,
+  #v1:checked ~ #f10:checked ~ .deck #k10,
+  #v1:checked ~ #f11:checked ~ .deck #k11,
+  #v1:checked ~ #f12:checked ~ .deck #k12,
+  #v1:checked ~ #f13:checked ~ .deck #k13,
+  #v1:checked ~ #f14:checked ~ .deck #k14,
+  #v1:checked ~ #f15:checked ~ .deck #k15,
+  #v1:checked ~ #f16:checked ~ .deck #k16 { scroll-initial-target: nearest; }
+  #v1:checked ~ .deck .card {
+    position: sticky;
+    top: calc(var(--i) * var(--step));
+    /* 外层：起手那一刻的姿态，和滚动无关（不认 scroll-initial-target 的引擎永远从 B 起手） */
+    --r: var(--i);
+    /* 实时：这张此刻离最前还差几张 */
+    --lr: mod(var(--i) - var(--p) + 16, 16);
+    --lout: clamp(0, (var(--lr) - 15) * 1000, 1);
+    --lin: calc(1 - var(--lout));
+    --la: min(var(--lr), 4);
+    --lb: clamp(0, var(--lr) - 4, 11);
+    --lu: calc(var(--lout) * (16 - var(--lr)));
+    --ls: calc(var(--lin) * (1 - var(--la) * .045 - var(--lb) * .005) + var(--lout) * (1 + var(--lu) * .03));
+    --hit: clamp(0, (.5 - min(var(--lr), 16 - var(--lr))) * 1000, 1);
+    /* Hero 公式按「此刻真实姿态」补偿（外层 + 内层合起来就是最前那张的姿态） */
+    --hy: calc(-205.15px + .0506 * (var(--ty) - var(--S) + var(--flow)));
+    z-index: calc(var(--lin) * (28 - var(--lr)) + var(--lout) * 29);
+  }
+  #v1:checked ~ .deck .card > .print {
+    transform:
+      translateY(calc((var(--lin) * (var(--lb) * 6px - var(--la) * 15px) - var(--lout) * var(--lu) * 330px - var(--b) * 6px + var(--a) * 15px + var(--ch) * (var(--ls) - var(--s)) / 2) / var(--s)))
+      rotate(calc(var(--lu) * -4deg))
+      scale(calc(var(--ls) / var(--s)));
+    opacity: calc(var(--lin) + var(--lout) * clamp(0, (1 - var(--lu)) * 4, 1));
+    transition: box-shadow .4s var(--ease), scale .48s var(--spring-snappy);
+  }
+  /* 外层卡壳停在起点姿态、看不见：只让真正画出来的内层纸卡接点击 */
+  #v1:checked ~ .deck .card { pointer-events: none; }
+  #v1:checked ~ .deck .card > .print { pointer-events: auto; }
+  #v1:checked ~ :is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck .card > .print { pointer-events: none; }
+  #v1:checked ~ .deck .card :is(.hit, .open) { pointer-events: none; }
+  #v1:checked ~ .deck .card .pick { visibility: visible; }
+  #v1:checked ~ .deck .card .jump { display: block; }
+  /* 认得 scroll-initial-target 的引擎：牌组从选中那张起手，外层起点姿态也按它算（--f），切进来那一刻内外层严丝合缝 */
+  @supports (scroll-initial-target: nearest) {
+    #v1:checked ~ .deck .card { --r: mod(var(--i) - var(--f) + 16, 16); }
+  }
+}
 }
 
 /* 2 · 卡包：负边距叠放，每张露顶约 32%；从单叠切过来上下全实心单调扇开，零半透明压脸
@@ -211,7 +310,7 @@ body {
 #v2:checked ~ .deck .card {
   --push: calc(var(--sel) * clamp(0, var(--i) - var(--f), 1) * 150px);
   --ty: calc(6px + var(--i) * (64px - var(--step)) + var(--push));
-  --dl: calc((1 - var(--sel)) * min(var(--i) * 16ms, (15 - var(--i)) * 18ms));
+  --dl: calc((1 - var(--sel)) * min(var(--i) * 7ms, (15 - var(--i)) * 8ms));
   --hy: calc(var(--sy) - 21.15px - var(--i) * 64px);
   z-index: calc(var(--i) + 1);
 }
@@ -489,11 +588,15 @@ body {
   animation-range: normal, calc(var(--i) * 201px + 14px) calc(var(--i) * 201px + 201px);
   scale: calc(1 - .07 * var(--tk));
   filter: brightness(calc(1 - .07 * var(--tk)));
-  transition: box-shadow .4s var(--ease);
+  transition: box-shadow .4s var(--ease), transform .76s var(--spring-card) var(--dl), opacity .3s var(--ease) var(--dl);
 }
 @keyframes tuck { from { --tk: 0; } to { --tk: 1; } }
 #v5:checked ~ .deck .card .hit { visibility: hidden; }
 #v5:checked ~ .deck .card .pick { visibility: visible; }
+/* 全展流的底只续到「最后一张停在底栏上方」：整页正好可滚 15 × 184px，第 i 张的锚点 = 184px × i，和索引浮标同一把尺子
+   于是停在哪张（它的上沿从顶部 128 匀速走到底部 458），右侧就亮哪个字母，中段不再快一个字母 */
+#v5:checked ~ .deck { padding-bottom: calc(100vh - 650px); }
+#v5:checked ~ .deck .anc { top: calc(var(--i) * 184px); }
 
 /* ── 原地 Hero：就是这张卡本身（z 70）飞在详情幕布（z 60）之上，背景 15 张卡保持不透明被纯色幕布统一遮住，零双重曝光 ── */
 :is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck .card > .print { scale: .96; transition: box-shadow .4s var(--ease), scale .44s var(--spring-snappy); }
@@ -693,7 +796,8 @@ body {
 #v4:checked ~ .chrome .seg label[for="v4"],
 #v5:checked ~ .chrome .seg label[for="v5"] { color: #FFFFFF; }
 
-/* 右侧索引条：16 个字母对 16 张卡。卡包 / 全展流里浮标跟着页面滚动从 B 滑到 Z；单叠里抽哪张，浮标就弹簧跳到那张的首字母；3D 与散落时淡出 */
+/* 右侧索引条：16 个字母对 16 张卡。卡包 / 全展流里浮标跟着页面滚动从 B 滑到 Z；单叠里跟着翻叠进度走；3D 与散落时淡出
+   字母照旧是 svg 画的；上面盖 16 枚透明热区（每格 28×15），点哪个字母就平滑滚到那张卡（同页锚点，零脚本） */
 .index {
   --f: 0;
   position: fixed;
@@ -706,6 +810,19 @@ body {
   transform: translateY(-46%);
   transition: opacity .35s var(--ease), visibility 0s;
   pointer-events: none;
+}
+.index > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* 热区是纯透明叠层（opacity 0 照样能点）：竖向 15px 是 16 个字母排进 240px 的上限，和 iOS 通讯录的分区索引同一个做法 */
+.ix-hit {
+  position: absolute;
+  right: -3px;
+  top: calc(var(--k) * 15px);
+  width: 28px;
+  height: 15px;
+  opacity: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 .index text { font-family: var(--f-ui); font-size: 9.5px; font-weight: 600; fill: #AEAEB2; text-anchor: middle; }
 .index .on { fill: var(--ink); font-weight: 700; }
@@ -744,7 +861,23 @@ body {
 #v1:checked ~ #f15:checked ~ .index text:nth-of-type(15),
 #v1:checked ~ #f16:checked ~ .index text:nth-of-type(16) { fill: var(--ink); font-weight: 700; }
 #v3:checked ~ .index,
-#v4:checked ~ .index { opacity: 0; pointer-events: none; }
+#v4:checked ~ .index { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s var(--ease), visibility 0s linear .35s; }
+/* 新引擎的单叠：浮标和亮字都挂在单叠自己的滚动上，翻到哪张实时滑到哪个字母（合成线程跑，跟手） */
+@supports (animation-timeline: scroll()) {
+@media (prefers-reduced-motion: no-preference) {
+  #v1:checked ~ .index .buoy {
+    animation: buoy linear both;
+    animation-timeline: --v1-scroll;
+    animation-range: 0px 1500px;
+    transition: none;
+  }
+  #v1:checked ~ .index text {
+    animation: idx linear both;
+    animation-timeline: --v1-scroll;
+    animation-range: calc((var(--k) - 1) * 100px) calc((var(--k) + 1) * 100px);
+  }
+}
+}
 
 /* 减少动态：滚动驱动的螺旋 / 压栈 / 索引都停掉；Hero 直接钉进槽位（不靠 --sy 补偿） */
 @media (prefers-reduced-motion: reduce) {
