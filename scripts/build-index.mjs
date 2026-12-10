@@ -163,6 +163,15 @@ export function paletteOf(css) {
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v))
 }
 
+/** 识别真实动效模板：含 CSS @keyframes / @view-transition 或动图 WebP（ANIM chunk） */
+export function hasMotion(files) {
+  return files.some((f) => {
+    if (/\.(css|html?)$/i.test(f.path)) return /@keyframes\b|@view-transition\b/i.test(f.data.toString('utf8'))
+    if (/\.webp$/i.test(f.path)) return f.data.includes(Buffer.from('ANIM'))
+    return false
+  })
+}
+
 const bilingual = (x) => (x && typeof x === 'object' ? Object.fromEntries(['zh', 'en'].filter((k) => typeof x[k] === 'string').map((k) => [k, x[k]])) : undefined)
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== '' && !(Array.isArray(v) && !v.length)))
 
@@ -299,6 +308,7 @@ export async function build({ out, prev = null, prevDir = '', packsVersion = '',
       palette: e.type === 'style' ? undefined : paletteOf(tokens && tokens.data.toString('utf8')),
       disclosure: e.type === 'style' ? undefined : { scripts: 0, images: files.filter((f) => /\.(png|jpe?g|webp|gif|avif|svg)$/i.test(f.path)).length, fonts: 'system' },
       featured: featured.has(e.id) || undefined,
+      motion: e.type === 'template' && hasMotion(files) ? true : undefined,
       added: (before && before.added) || g.added || now.toISOString(),
       updated: g.updated || now.toISOString(),
       submission: g.submission,
