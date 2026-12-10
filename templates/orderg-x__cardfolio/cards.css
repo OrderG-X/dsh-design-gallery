@@ -1,0 +1,794 @@
+/* 纸片集 · 名片牌组：一副 16 张（B → Z 各一张，与右侧索引一一对应），五种物理摆法 + 原地 Hero 详情
+   全靠 radio / checkbox + 滚动驱动时间轴，零脚本 */
+
+@property --sy { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --hit { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --hz { syntax: "<integer>"; inherits: false; initial-value: 1; }
+@property --tk { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* 页面滚动做成一条具名时间轴：索引浮标、全展流压栈、Hero 落槽都挂在它上面 */
+html { scrollbar-width: none; scroll-timeline: --deck-scroll block; }
+html:has(:is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked) { overflow: hidden; }
+
+/* --sy = 此刻滚了多少 px（0–10000px 一比一映射）。Hero 飞升据此在任何滚动位置都落进同一个槽 */
+body {
+  animation: sy linear both;
+  animation-timeline: --deck-scroll;
+  animation-range: 0px 10000px;
+}
+@keyframes sy { from { --sy: 0px; } to { --sy: 10000px; } }
+
+.deck {
+  --f: 0;
+  --sel: 0;
+  --P: 128px;
+  --S: 318px;
+  position: relative;
+  padding: var(--P) 0 130px;
+  overflow: clip;
+}
+/* 选中第几张：牌组和右侧索引同时知道（单叠里索引浮标靠它弹簧跳到对应字母） */
+#f1:checked ~ :is(.deck, .index) { --f: 0; --sel: 1; }
+#f2:checked ~ :is(.deck, .index) { --f: 1; --sel: 1; }
+#f3:checked ~ :is(.deck, .index) { --f: 2; --sel: 1; }
+#f4:checked ~ :is(.deck, .index) { --f: 3; --sel: 1; }
+#f5:checked ~ :is(.deck, .index) { --f: 4; --sel: 1; }
+#f6:checked ~ :is(.deck, .index) { --f: 5; --sel: 1; }
+#f7:checked ~ :is(.deck, .index) { --f: 6; --sel: 1; }
+#f8:checked ~ :is(.deck, .index) { --f: 7; --sel: 1; }
+#f9:checked ~ :is(.deck, .index) { --f: 8; --sel: 1; }
+#f10:checked ~ :is(.deck, .index) { --f: 9; --sel: 1; }
+#f11:checked ~ :is(.deck, .index) { --f: 10; --sel: 1; }
+#f12:checked ~ :is(.deck, .index) { --f: 11; --sel: 1; }
+#f13:checked ~ :is(.deck, .index) { --f: 12; --sel: 1; }
+#f14:checked ~ :is(.deck, .index) { --f: 13; --sel: 1; }
+#f15:checked ~ :is(.deck, .index) { --f: 14; --sel: 1; }
+#f16:checked ~ :is(.deck, .index) { --f: 15; --sel: 1; }
+/* 详情打开：牌组禁用底层点击，只有 Hero 卡自身 z-index 70 飞在详情幕布之上 */
+:is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck { pointer-events: none; }
+
+/* ── 一张卡 = 外层定位壳（摆法 / Hero 飞升）+ 内层纸卡（螺旋 / 压栈 / 按压） ── */
+.card {
+  --cw: 336px;
+  --ch: 192px;
+  --step: 206px;
+  --flow: calc(var(--P) + var(--i) * var(--step));
+  --tx: 0px;
+  --ty: 0px;
+  --tz: 0px;
+  --ry: 0deg;
+  --rz: 0deg;
+  --s: 1;
+  --dl: calc(var(--i) * 26ms);
+  --hy: 0px;
+  position: relative;
+  width: var(--cw);
+  height: var(--ch);
+  margin: 0 auto 14px;
+  transform: translate3d(var(--tx), var(--ty), var(--tz)) rotateY(var(--ry)) rotate(var(--rz)) scale(var(--s));
+  transition:
+    transform .76s var(--spring-card) var(--dl),
+    opacity .3s var(--ease) var(--dl),
+    filter .42s var(--ease) var(--dl),
+    translate .54s var(--spring-snappy),
+    scale .54s var(--spring-snappy);
+}
+.card:last-child { margin-bottom: 0; }
+.card > .print {
+  width: 100%;
+  height: 100%;
+  animation: settle .64s var(--spring-card) backwards;
+  animation-delay: calc(var(--i) * 26ms);
+  transition: box-shadow .4s var(--ease), scale .48s var(--spring-snappy);
+}
+.card:active > .print { scale: .975; }
+@keyframes settle { from { opacity: 0; transform: translateY(18px) scale(.95); } }
+/* 车票那张是真模切：纸底透明，两侧检票缺口和打孔透出后面的桌面 / 卡片 */
+.print.die { background: transparent; }
+.print.die::after { box-shadow: none; }
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+:is(#v2, #v4):checked ~ :is(#f1, #f2, #f3, #f4, #f5, #f6, #f7, #f8, #f9, #f10, #f11, #f12, #f13, #f14, #f15, #f16):checked ~ #o0:checked ~ #dopen:not(:checked) ~ .deck .backdrop {
+  pointer-events: auto;
+  cursor: default;
+}
+
+/* 三层点击：hit 选中这张 / open 勾 #dopen 原地展开 / pick 一步直开（螺旋、全展流） */
+.card .hit,
+.card .open,
+.card .pick {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.card .hit { z-index: 3; }
+.card .open,
+.card .pick { z-index: 4; visibility: hidden; }
+.card .pick { scale: var(--hit); }
+/* 卡面常态 100% 干净：直接点卡本身就飞进详情。只有桌面端鼠标停在已选中那张上，右上角才浮出一枚极淡磨砂小圆提示可点 */
+.card .go {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .56);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+  backdrop-filter: blur(12px) saturate(1.6);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .7), 0 0 0 .5px rgba(0, 0, 0, .08), 0 2px 8px rgba(0, 0, 0, .1);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.7);
+  pointer-events: none;
+  transition: opacity .24s var(--ease), transform .48s var(--spring-snappy), visibility 0s linear .24s;
+}
+.card .go .ic { width: 13px; height: 13px; stroke-width: 2.2; }
+@media (hover: hover) and (pointer: fine) {
+  .card .open:hover .go { opacity: 1; visibility: visible; transform: none; transition: opacity .28s var(--ease), transform .48s var(--spring-snappy), visibility 0s; }
+}
+:is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck .card .go { opacity: 0; visibility: hidden; transform: scale(.7); }
+
+/* 选中的那张：不排队、立刻动；再点一下就原地展开 */
+:is(#v1, #v2, #v4):checked ~ #f1:checked ~ .deck .c1,
+:is(#v1, #v2, #v4):checked ~ #f2:checked ~ .deck .c2,
+:is(#v1, #v2, #v4):checked ~ #f3:checked ~ .deck .c3,
+:is(#v1, #v2, #v4):checked ~ #f4:checked ~ .deck .c4,
+:is(#v1, #v2, #v4):checked ~ #f5:checked ~ .deck .c5,
+:is(#v1, #v2, #v4):checked ~ #f6:checked ~ .deck .c6,
+:is(#v1, #v2, #v4):checked ~ #f7:checked ~ .deck .c7,
+:is(#v1, #v2, #v4):checked ~ #f8:checked ~ .deck .c8,
+:is(#v1, #v2, #v4):checked ~ #f9:checked ~ .deck .c9,
+:is(#v1, #v2, #v4):checked ~ #f10:checked ~ .deck .c10,
+:is(#v1, #v2, #v4):checked ~ #f11:checked ~ .deck .c11,
+:is(#v1, #v2, #v4):checked ~ #f12:checked ~ .deck .c12,
+:is(#v1, #v2, #v4):checked ~ #f13:checked ~ .deck .c13,
+:is(#v1, #v2, #v4):checked ~ #f14:checked ~ .deck .c14,
+:is(#v1, #v2, #v4):checked ~ #f15:checked ~ .deck .c15,
+:is(#v1, #v2, #v4):checked ~ #f16:checked ~ .deck .c16,
+#v1:checked ~ #f0:checked ~ .deck .c1 { --dl: 0ms; }
+:is(#v1, #v2, #v4):checked ~ #f1:checked ~ .deck .c1 .hit,
+:is(#v1, #v2, #v4):checked ~ #f2:checked ~ .deck .c2 .hit,
+:is(#v1, #v2, #v4):checked ~ #f3:checked ~ .deck .c3 .hit,
+:is(#v1, #v2, #v4):checked ~ #f4:checked ~ .deck .c4 .hit,
+:is(#v1, #v2, #v4):checked ~ #f5:checked ~ .deck .c5 .hit,
+:is(#v1, #v2, #v4):checked ~ #f6:checked ~ .deck .c6 .hit,
+:is(#v1, #v2, #v4):checked ~ #f7:checked ~ .deck .c7 .hit,
+:is(#v1, #v2, #v4):checked ~ #f8:checked ~ .deck .c8 .hit,
+:is(#v1, #v2, #v4):checked ~ #f9:checked ~ .deck .c9 .hit,
+:is(#v1, #v2, #v4):checked ~ #f10:checked ~ .deck .c10 .hit,
+:is(#v1, #v2, #v4):checked ~ #f11:checked ~ .deck .c11 .hit,
+:is(#v1, #v2, #v4):checked ~ #f12:checked ~ .deck .c12 .hit,
+:is(#v1, #v2, #v4):checked ~ #f13:checked ~ .deck .c13 .hit,
+:is(#v1, #v2, #v4):checked ~ #f14:checked ~ .deck .c14 .hit,
+:is(#v1, #v2, #v4):checked ~ #f15:checked ~ .deck .c15 .hit,
+:is(#v1, #v2, #v4):checked ~ #f16:checked ~ .deck .c16 .hit,
+#v1:checked ~ #f0:checked ~ .deck .c1 .hit { visibility: hidden; }
+:is(#v1, #v2, #v4):checked ~ #f1:checked ~ .deck .c1 .open,
+:is(#v1, #v2, #v4):checked ~ #f2:checked ~ .deck .c2 .open,
+:is(#v1, #v2, #v4):checked ~ #f3:checked ~ .deck .c3 .open,
+:is(#v1, #v2, #v4):checked ~ #f4:checked ~ .deck .c4 .open,
+:is(#v1, #v2, #v4):checked ~ #f5:checked ~ .deck .c5 .open,
+:is(#v1, #v2, #v4):checked ~ #f6:checked ~ .deck .c6 .open,
+:is(#v1, #v2, #v4):checked ~ #f7:checked ~ .deck .c7 .open,
+:is(#v1, #v2, #v4):checked ~ #f8:checked ~ .deck .c8 .open,
+:is(#v1, #v2, #v4):checked ~ #f9:checked ~ .deck .c9 .open,
+:is(#v1, #v2, #v4):checked ~ #f10:checked ~ .deck .c10 .open,
+:is(#v1, #v2, #v4):checked ~ #f11:checked ~ .deck .c11 .open,
+:is(#v1, #v2, #v4):checked ~ #f12:checked ~ .deck .c12 .open,
+:is(#v1, #v2, #v4):checked ~ #f13:checked ~ .deck .c13 .open,
+:is(#v1, #v2, #v4):checked ~ #f14:checked ~ .deck .c14 .open,
+:is(#v1, #v2, #v4):checked ~ #f15:checked ~ .deck .c15 .open,
+:is(#v1, #v2, #v4):checked ~ #f16:checked ~ .deck .c16 .open,
+#v1:checked ~ #f0:checked ~ .deck .c1 .open { visibility: visible; }
+
+/* 1 · 单叠：选中的在最前，后面四张露出阶梯彩边；其余 11 张实心缩收在顶卡正后方，切卡包时全实心顺滑扇开、零半透明重影
+   层级：最前 28，露边四张 27–24，藏在后面的 23–13（全部 < 详情幕布退场的 24） */
+#v1:checked ~ .deck { height: 100vh; }
+#v1:checked ~ .deck .card {
+  --d: mod(var(--i) - var(--f) + 16, 16);
+  --vis: clamp(0, (4.5 - var(--d)) * 100, 1);
+  --hid: calc(1 - var(--vis));
+  --s: calc(var(--vis) * (1 - var(--d) * .045) + var(--hid) * .92);
+  --ty: calc(var(--S) - var(--flow) - var(--vis) * (var(--d) * 15px + var(--ch) * (1 - var(--s)) / 2));
+  --hy: -205.15px;
+  opacity: 1;
+  z-index: calc(28 - var(--d));
+}
+
+/* 2 · 卡包：负边距叠放，每张露顶约 32%；从单叠切过来上下全实心单调扇开，零半透明压脸
+   层级：背景卡 1–16，选中 26（都避开详情幕布退场的 24） */
+#v2:checked ~ .deck { height: calc(var(--P) + 6px + 15 * 64px + 336px / 1.75 + var(--sel) * 150px + 150px); }
+#v2:checked ~ .deck .card {
+  --push: calc(var(--sel) * clamp(0, var(--i) - var(--f), 1) * 150px);
+  --ty: calc(6px + var(--i) * (64px - var(--step)) + var(--push));
+  --dl: calc((1 - var(--sel)) * min(var(--i) * 16ms, (15 - var(--i)) * 18ms));
+  --hy: calc(var(--sy) - 21.15px - var(--i) * 64px);
+  z-index: calc(var(--i) + 1);
+}
+#v2:checked ~ #f1:checked ~ .deck .c1,
+#v2:checked ~ #f2:checked ~ .deck .c2,
+#v2:checked ~ #f3:checked ~ .deck .c3,
+#v2:checked ~ #f4:checked ~ .deck .c4,
+#v2:checked ~ #f5:checked ~ .deck .c5,
+#v2:checked ~ #f6:checked ~ .deck .c6,
+#v2:checked ~ #f7:checked ~ .deck .c7,
+#v2:checked ~ #f8:checked ~ .deck .c8,
+#v2:checked ~ #f9:checked ~ .deck .c9,
+#v2:checked ~ #f10:checked ~ .deck .c10,
+#v2:checked ~ #f11:checked ~ .deck .c11,
+#v2:checked ~ #f12:checked ~ .deck .c12,
+#v2:checked ~ #f13:checked ~ .deck .c13,
+#v2:checked ~ #f14:checked ~ .deck .c14,
+#v2:checked ~ #f15:checked ~ .deck .c15,
+#v2:checked ~ #f16:checked ~ .deck .c16 { z-index: 26; }
+
+/* 3 · 3D 螺旋：牌组变成全屏强吸附滚动视口，滚轮 / 触控板 / 拖滑一松手，永远稳稳吸在卡心；16 张沿「右下远 → 正中近 → 左上远」连续飞掠 */
+@supports (animation-timeline: view()) {
+  #v3:checked ~ .deck {
+    height: 100vh;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    padding: calc(50vh - 96px) 0;
+    animation: sy linear both;
+    animation-timeline: scroll(self block);
+    animation-range: 0px 10000px;
+  }
+  #v3:checked ~ :is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck { overflow: hidden; }
+  #v3:checked ~ .deck .card {
+    margin-bottom: -92px;
+    scroll-snap-align: center;
+    scroll-snap-stop: normal;
+    --dl: 0ms;
+    --hy: calc(var(--sy) + 208.85px - 50vh - var(--i) * 100px);
+    transition:
+      opacity .42s var(--ease),
+      translate .54s var(--spring-snappy),
+      scale .54s var(--spring-snappy);
+    animation: v3in .72s var(--spring-card) backwards, helix-z linear both;
+    animation-delay: calc(var(--i) * 30ms), 0s;
+    animation-timeline: auto, view(block);
+    animation-range: normal, cover 0% cover 100%;
+    z-index: var(--hz);
+  }
+  #v3:checked ~ .deck .card:last-child { margin-bottom: 0; }
+  #v3:checked ~ .deck .card > .print {
+    animation: helix linear both;
+    animation-timeline: view(block);
+    animation-range: cover 0% cover 100%;
+  }
+  #v3:checked ~ .deck .card .hit { visibility: hidden; }
+  #v3:checked ~ .deck .card .pick { visibility: visible; }
+}
+@keyframes v3in { from { opacity: 0; transform: translateY(46px) scale(.9); } }
+/* perspective 写进每一帧第一项：滚动容器会把 3D 拍平，透视得跟着卡自己走
+   离卡心 d% 的姿态 = 指数趋近饱和：卡心附近角度 / 位移近似线性（≈2.9°/%，邻卡约 24°），远端仍收进 70° 深景 */
+@keyframes helix {
+  0% { transform: perspective(1000px) translate3d(150px, -150px, -420px) rotateY(-70deg) rotateZ(5deg) scale(0.6); opacity: 0; }
+  6% { transform: perspective(1000px) translate3d(142.3px, -116.2px, -392.7px) rotateY(-66.4deg) rotateZ(4.74deg) scale(0.626); opacity: 0.12; }
+  13% { transform: perspective(1000px) translate3d(131.1px, -82.1px, -355.2px) rotateY(-61.2deg) rotateZ(4.37deg) scale(0.662); opacity: 0.42; }
+  20% { transform: perspective(1000px) translate3d(116.9px, -54px, -310.6px) rotateY(-54.6deg) rotateZ(3.9deg) scale(0.704); opacity: 0.92; }
+  26% { transform: perspective(1000px) translate3d(101.8px, -34.6px, -265.6px) rotateY(-47.5deg) rotateZ(3.39deg) scale(0.747); opacity: 1; }
+  32% { transform: perspective(1000px) translate3d(83.4px, -19.4px, -213.3px) rotateY(-38.9deg) rotateZ(2.78deg) scale(0.797); opacity: 1; }
+  38% { transform: perspective(1000px) translate3d(61px, -8.6px, -152.6px) rotateY(-28.5deg) rotateZ(2.03deg) scale(0.855); opacity: 1; }
+  44% { transform: perspective(1000px) translate3d(33.5px, -2.2px, -82px) rotateY(-15.6deg) rotateZ(1.12deg) scale(0.922); opacity: 1; }
+  50% { transform: perspective(1000px) translate3d(0px, 0px, 0px) rotateY(0deg) rotateZ(0deg) scale(1); opacity: 1; }
+  56% { transform: perspective(1000px) translate3d(-33.5px, 2.2px, -82px) rotateY(15.6deg) rotateZ(-1.12deg) scale(0.922); opacity: 1; }
+  62% { transform: perspective(1000px) translate3d(-61px, 8.6px, -152.6px) rotateY(28.5deg) rotateZ(-2.03deg) scale(0.855); opacity: 1; }
+  68% { transform: perspective(1000px) translate3d(-83.4px, 19.4px, -213.3px) rotateY(38.9deg) rotateZ(-2.78deg) scale(0.797); opacity: 1; }
+  74% { transform: perspective(1000px) translate3d(-101.8px, 34.6px, -265.6px) rotateY(47.5deg) rotateZ(-3.39deg) scale(0.747); opacity: 1; }
+  80% { transform: perspective(1000px) translate3d(-116.9px, 54px, -310.6px) rotateY(54.6deg) rotateZ(-3.9deg) scale(0.704); opacity: 0.92; }
+  87% { transform: perspective(1000px) translate3d(-131.1px, 82.1px, -355.2px) rotateY(61.2deg) rotateZ(-4.37deg) scale(0.662); opacity: 0.42; }
+  94% { transform: perspective(1000px) translate3d(-142.3px, 116.2px, -392.7px) rotateY(66.4deg) rotateZ(-4.74deg) scale(0.626); opacity: 0.12; }
+  100% { transform: perspective(1000px) translate3d(-150px, 150px, -420px) rotateY(70deg) rotateZ(-5deg) scale(0.6); opacity: 0; }
+}
+/* 层级跟着离正中的远近走（写入 --hz 变量，避免 animation 压死开页态的 z-index: 70）；正中 ±8% 内可点且退场保持 ≥25 压在幕布 24 之上 */
+@keyframes helix-z {
+  0% { --hz: 1; --hit: 0; }
+  41.5% { --hz: 22; --hit: 0; }
+  42% { --hz: 25; --hit: 1; }
+  50% { --hz: 26; }
+  58% { --hz: 25; --hit: 1; }
+  58.5% { --hz: 22; --hit: 0; }
+  100% { --hz: 1; --hit: 0; }
+}
+/* 螺旋视口底边收口：远景卡在毛玻璃底栏下方柔和消散进纸灰，不硬戳屏底 */
+.dock::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  height: 176px;
+  background: linear-gradient(0deg, var(--canvas) 0%, rgba(241, 241, 243, .94) 22%, rgba(241, 241, 243, .62) 52%, rgba(241, 241, 243, .2) 80%, rgba(241, 241, 243, 0) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .42s var(--ease);
+}
+#v3:checked ~ .dock::before { opacity: 1; }
+/* 老引擎没有滚动时间轴：退回点击切焦点的 3D 螺旋 */
+@supports not (animation-timeline: view()) {
+  #v3:checked ~ .deck { height: 100vh; perspective: 1100px; perspective-origin: 50% 416px; }
+  #v3:checked ~ .deck .card {
+    --k: calc(mod(var(--i) - var(--f) + 24, 16) - 8);
+    --a: max(var(--k), -1 * var(--k));
+    --vis: clamp(0, (3.5 - var(--a)) * 100, 1);
+    --tx: calc(var(--k) * 46px);
+    --ty: calc(318px - var(--flow) + var(--k) * 98px);
+    --tz: calc(var(--a) * -170px);
+    --ry: calc(var(--k) * -28deg);
+    --s: var(--vis);
+    --hy: -205.15px;
+    opacity: clamp(0, (3.6 - var(--a)) * 1.3, 1);
+    z-index: calc(25 - var(--a));
+  }
+  #v3:checked ~ #f1:checked ~ .deck .c1,
+#v3:checked ~ #f2:checked ~ .deck .c2,
+#v3:checked ~ #f3:checked ~ .deck .c3,
+#v3:checked ~ #f4:checked ~ .deck .c4,
+#v3:checked ~ #f5:checked ~ .deck .c5,
+#v3:checked ~ #f6:checked ~ .deck .c6,
+#v3:checked ~ #f7:checked ~ .deck .c7,
+#v3:checked ~ #f8:checked ~ .deck .c8,
+#v3:checked ~ #f9:checked ~ .deck .c9,
+#v3:checked ~ #f10:checked ~ .deck .c10,
+#v3:checked ~ #f11:checked ~ .deck .c11,
+#v3:checked ~ #f12:checked ~ .deck .c12,
+#v3:checked ~ #f13:checked ~ .deck .c13,
+#v3:checked ~ #f14:checked ~ .deck .c14,
+#v3:checked ~ #f15:checked ~ .deck .c15,
+#v3:checked ~ #f16:checked ~ .deck .c16,
+#v3:checked ~ #f0:checked ~ .deck .c1 { --dl: 0ms; }
+  #v3:checked ~ #f1:checked ~ .deck .c1 .hit,
+#v3:checked ~ #f2:checked ~ .deck .c2 .hit,
+#v3:checked ~ #f3:checked ~ .deck .c3 .hit,
+#v3:checked ~ #f4:checked ~ .deck .c4 .hit,
+#v3:checked ~ #f5:checked ~ .deck .c5 .hit,
+#v3:checked ~ #f6:checked ~ .deck .c6 .hit,
+#v3:checked ~ #f7:checked ~ .deck .c7 .hit,
+#v3:checked ~ #f8:checked ~ .deck .c8 .hit,
+#v3:checked ~ #f9:checked ~ .deck .c9 .hit,
+#v3:checked ~ #f10:checked ~ .deck .c10 .hit,
+#v3:checked ~ #f11:checked ~ .deck .c11 .hit,
+#v3:checked ~ #f12:checked ~ .deck .c12 .hit,
+#v3:checked ~ #f13:checked ~ .deck .c13 .hit,
+#v3:checked ~ #f14:checked ~ .deck .c14 .hit,
+#v3:checked ~ #f15:checked ~ .deck .c15 .hit,
+#v3:checked ~ #f16:checked ~ .deck .c16 .hit,
+#v3:checked ~ #f0:checked ~ .deck .c1 .hit { visibility: hidden; }
+  #v3:checked ~ #f1:checked ~ .deck .c1 .open,
+#v3:checked ~ #f2:checked ~ .deck .c2 .open,
+#v3:checked ~ #f3:checked ~ .deck .c3 .open,
+#v3:checked ~ #f4:checked ~ .deck .c4 .open,
+#v3:checked ~ #f5:checked ~ .deck .c5 .open,
+#v3:checked ~ #f6:checked ~ .deck .c6 .open,
+#v3:checked ~ #f7:checked ~ .deck .c7 .open,
+#v3:checked ~ #f8:checked ~ .deck .c8 .open,
+#v3:checked ~ #f9:checked ~ .deck .c9 .open,
+#v3:checked ~ #f10:checked ~ .deck .c10 .open,
+#v3:checked ~ #f11:checked ~ .deck .c11 .open,
+#v3:checked ~ #f12:checked ~ .deck .c12 .open,
+#v3:checked ~ #f13:checked ~ .deck .c13 .open,
+#v3:checked ~ #f14:checked ~ .deck .c14 .open,
+#v3:checked ~ #f15:checked ~ .deck .c15 .open,
+#v3:checked ~ #f16:checked ~ .deck .c16 .open,
+#v3:checked ~ #f0:checked ~ .deck .c1 .open { visibility: visible; }
+}
+
+/* 4 · 桌面散落：自然倾角撒在纸灰桌面上（全部躲开顶部胶囊区与底栏）；点一张回正浮起，其余微缩退后
+   层级：散落 1–16，浮起 26 */
+#v4:checked ~ .chrome { background: none; }
+#v4:checked ~ .deck { height: 100vh; }
+.c1 { --px: 94; --py: 681; --sr: -6; --sz: 4; }
+.c2 { --px: 341; --py: 594; --sr: 8; --sz: 11; }
+.c3 { --px: 89; --py: 455; --sr: -13; --sz: 8; }
+.c4 { --px: 186; --py: 643; --sr: -15; --sz: 14; }
+.c5 { --px: 338; --py: 346; --sr: -10; --sz: 3; }
+.c6 { --px: 337; --py: 470; --sr: 14; --sz: 10; }
+.c7 { --px: 199; --py: 430; --sr: 6; --sz: 13; }
+.c8 { --px: 261; --py: 672; --sr: 10; --sz: 12; }
+.c9 { --px: 226; --py: 197; --sr: 5; --sz: 15; }
+.c10 { --px: 224; --py: 529; --sr: -9; --sz: 9; }
+.c11 { --px: 52; --py: 206; --sr: -11; --sz: 1; }
+.c12 { --px: 332; --py: 208; --sr: 12; --sz: 16; }
+.c13 { --px: 143; --py: 376; --sr: 15; --sz: 7; }
+.c14 { --px: 220; --py: 280; --sr: -8; --sz: 5; }
+.c15 { --px: 63; --py: 306; --sr: 9; --sz: 6; }
+.c16 { --px: 50; --py: 572; --sr: 7; --sz: 2; }
+#v4:checked ~ .deck .card {
+  --tx: calc(var(--px) * 1px - 196.5px);
+  --ty: calc(var(--py) * 1px - var(--flow) - var(--ch) / 2);
+  --rz: calc(var(--sr) * 1deg);
+  --s: calc(.6 - .04 * var(--sel));
+  --dl: calc(var(--sz) * 18ms);
+  --hy: -209.15px;
+  filter: brightness(calc(1 - .06 * var(--sel))) saturate(calc(1 - .2 * var(--sel)));
+  z-index: var(--sz);
+}
+#v4:checked ~ #f1:checked ~ .deck .c1,
+#v4:checked ~ #f2:checked ~ .deck .c2,
+#v4:checked ~ #f3:checked ~ .deck .c3,
+#v4:checked ~ #f4:checked ~ .deck .c4,
+#v4:checked ~ #f5:checked ~ .deck .c5,
+#v4:checked ~ #f6:checked ~ .deck .c6,
+#v4:checked ~ #f7:checked ~ .deck .c7,
+#v4:checked ~ #f8:checked ~ .deck .c8,
+#v4:checked ~ #f9:checked ~ .deck .c9,
+#v4:checked ~ #f10:checked ~ .deck .c10,
+#v4:checked ~ #f11:checked ~ .deck .c11,
+#v4:checked ~ #f12:checked ~ .deck .c12,
+#v4:checked ~ #f13:checked ~ .deck .c13,
+#v4:checked ~ #f14:checked ~ .deck .c14,
+#v4:checked ~ #f15:checked ~ .deck .c15,
+#v4:checked ~ #f16:checked ~ .deck .c16 {
+  --px: 196.5;
+  --py: 418;
+  --sr: 0;
+  --sz: 26;
+  --s: 1;
+  filter: none;
+}
+#v4:checked ~ #f1:checked ~ .deck .c1 > .print,
+#v4:checked ~ #f2:checked ~ .deck .c2 > .print,
+#v4:checked ~ #f3:checked ~ .deck .c3 > .print,
+#v4:checked ~ #f4:checked ~ .deck .c4 > .print,
+#v4:checked ~ #f5:checked ~ .deck .c5 > .print,
+#v4:checked ~ #f6:checked ~ .deck .c6 > .print,
+#v4:checked ~ #f7:checked ~ .deck .c7 > .print,
+#v4:checked ~ #f8:checked ~ .deck .c8 > .print,
+#v4:checked ~ #f9:checked ~ .deck .c9 > .print,
+#v4:checked ~ #f10:checked ~ .deck .c10 > .print,
+#v4:checked ~ #f11:checked ~ .deck .c11 > .print,
+#v4:checked ~ #f12:checked ~ .deck .c12 > .print,
+#v4:checked ~ #f13:checked ~ .deck .c13 > .print,
+#v4:checked ~ #f14:checked ~ .deck .c14 > .print,
+#v4:checked ~ #f15:checked ~ .deck .c15 > .print,
+#v4:checked ~ #f16:checked ~ .deck .c16 > .print { box-shadow: 0 24px 52px rgba(0, 0, 0, .16), 0 6px 16px rgba(0, 0, 0, .07); }
+
+/* 5 · 全展流：完整单列粘在顶部，下一张推上来时上一张微缩变暗被压进身后
+   层级 1–16；Hero 收回时先在 70 停 .46s（详情幕布这时已淡完）再落回原层，全程锐利不过雾 */
+#v5:checked ~ .deck .card {
+  position: sticky;
+  top: calc(128px + var(--i) * 5px);
+  z-index: calc(var(--i) + 1);
+  --hy: calc(112.85px - max(128px + var(--i) * 206px - var(--sy), 128px + var(--i) * 5px));
+  transition:
+    transform .76s var(--spring-card) var(--dl),
+    opacity .3s var(--ease) var(--dl),
+    filter .42s var(--ease) var(--dl),
+    translate .54s var(--spring-snappy),
+    scale .54s var(--spring-snappy),
+    z-index 0s linear .46s;
+}
+#v5:checked ~ :is(#o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck .card {
+  transition:
+    transform .76s var(--spring-card) var(--dl),
+    opacity .3s var(--ease) var(--dl),
+    filter .42s var(--ease) var(--dl),
+    translate .54s var(--spring-snappy),
+    scale .54s var(--spring-snappy),
+    z-index 0s;
+}
+#v5:checked ~ .deck .card > .print {
+  transform-origin: 50% 0;
+  animation: settle .64s var(--spring-card) backwards, tuck linear both;
+  animation-delay: calc(var(--i) * 26ms), 0s;
+  animation-timeline: auto, --deck-scroll;
+  animation-range: normal, calc(var(--i) * 201px + 14px) calc(var(--i) * 201px + 201px);
+  scale: calc(1 - .07 * var(--tk));
+  filter: brightness(calc(1 - .07 * var(--tk)));
+  transition: box-shadow .4s var(--ease);
+}
+@keyframes tuck { from { --tk: 0; } to { --tk: 1; } }
+#v5:checked ~ .deck .card .hit { visibility: hidden; }
+#v5:checked ~ .deck .card .pick { visibility: visible; }
+
+/* ── 原地 Hero：就是这张卡本身（z 70）飞在详情幕布（z 60）之上，背景 15 张卡保持不透明被纯色幕布统一遮住，零双重曝光 ── */
+:is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck .card > .print { scale: .96; transition: box-shadow .4s var(--ease), scale .44s var(--spring-snappy); }
+:is(#v1, #v2, #v3, #v4):checked ~ #f1:checked ~ #dopen:checked ~ .deck .c1,
+:is(#v1, #v2, #v3, #v4):checked ~ #f2:checked ~ #dopen:checked ~ .deck .c2,
+:is(#v1, #v2, #v3, #v4):checked ~ #f3:checked ~ #dopen:checked ~ .deck .c3,
+:is(#v1, #v2, #v3, #v4):checked ~ #f4:checked ~ #dopen:checked ~ .deck .c4,
+:is(#v1, #v2, #v3, #v4):checked ~ #f5:checked ~ #dopen:checked ~ .deck .c5,
+:is(#v1, #v2, #v3, #v4):checked ~ #f6:checked ~ #dopen:checked ~ .deck .c6,
+:is(#v1, #v2, #v3, #v4):checked ~ #f7:checked ~ #dopen:checked ~ .deck .c7,
+:is(#v1, #v2, #v3, #v4):checked ~ #f8:checked ~ #dopen:checked ~ .deck .c8,
+:is(#v1, #v2, #v3, #v4):checked ~ #f9:checked ~ #dopen:checked ~ .deck .c9,
+:is(#v1, #v2, #v3, #v4):checked ~ #f10:checked ~ #dopen:checked ~ .deck .c10,
+:is(#v1, #v2, #v3, #v4):checked ~ #f11:checked ~ #dopen:checked ~ .deck .c11,
+:is(#v1, #v2, #v3, #v4):checked ~ #f12:checked ~ #dopen:checked ~ .deck .c12,
+:is(#v1, #v2, #v3, #v4):checked ~ #f13:checked ~ #dopen:checked ~ .deck .c13,
+:is(#v1, #v2, #v3, #v4):checked ~ #f14:checked ~ #dopen:checked ~ .deck .c14,
+:is(#v1, #v2, #v3, #v4):checked ~ #f15:checked ~ #dopen:checked ~ .deck .c15,
+:is(#v1, #v2, #v3, #v4):checked ~ #f16:checked ~ #dopen:checked ~ .deck .c16,
+:is(#v1, #v3):checked ~ #f0:checked ~ #dopen:checked ~ .deck .c1,
+#o1:checked ~ .deck .c1,
+#o2:checked ~ .deck .c2,
+#o3:checked ~ .deck .c3,
+#o4:checked ~ .deck .c4,
+#o5:checked ~ .deck .c5,
+#o6:checked ~ .deck .c6,
+#o7:checked ~ .deck .c7,
+#o8:checked ~ .deck .c8,
+#o9:checked ~ .deck .c9,
+#o10:checked ~ .deck .c10,
+#o11:checked ~ .deck .c11,
+#o12:checked ~ .deck .c12,
+#o13:checked ~ .deck .c13,
+#o14:checked ~ .deck .c14,
+#o15:checked ~ .deck .c15,
+#o16:checked ~ .deck .c16 {
+  --dl: 0ms;
+  translate: 0 calc(var(--hy) - .0506 * var(--ty));
+  scale: 1.0506;
+  opacity: 1;
+  z-index: 70;
+}
+/* 落定详情顶部：散落时的强悬浮影平滑收回成详情页同款柔影，像厚纸片稳稳落在桌面上 */
+:is(#v1, #v2, #v3, #v4):checked ~ #f1:checked ~ #dopen:checked ~ .deck .c1 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f2:checked ~ #dopen:checked ~ .deck .c2 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f3:checked ~ #dopen:checked ~ .deck .c3 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f4:checked ~ #dopen:checked ~ .deck .c4 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f5:checked ~ #dopen:checked ~ .deck .c5 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f6:checked ~ #dopen:checked ~ .deck .c6 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f7:checked ~ #dopen:checked ~ .deck .c7 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f8:checked ~ #dopen:checked ~ .deck .c8 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f9:checked ~ #dopen:checked ~ .deck .c9 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f10:checked ~ #dopen:checked ~ .deck .c10 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f11:checked ~ #dopen:checked ~ .deck .c11 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f12:checked ~ #dopen:checked ~ .deck .c12 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f13:checked ~ #dopen:checked ~ .deck .c13 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f14:checked ~ #dopen:checked ~ .deck .c14 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f15:checked ~ #dopen:checked ~ .deck .c15 > .print,
+:is(#v1, #v2, #v3, #v4):checked ~ #f16:checked ~ #dopen:checked ~ .deck .c16 > .print,
+:is(#v1, #v3):checked ~ #f0:checked ~ #dopen:checked ~ .deck .c1 > .print,
+#o1:checked ~ .deck .c1 > .print,
+#o2:checked ~ .deck .c2 > .print,
+#o3:checked ~ .deck .c3 > .print,
+#o4:checked ~ .deck .c4 > .print,
+#o5:checked ~ .deck .c5 > .print,
+#o6:checked ~ .deck .c6 > .print,
+#o7:checked ~ .deck .c7 > .print,
+#o8:checked ~ .deck .c8 > .print,
+#o9:checked ~ .deck .c9 > .print,
+#o10:checked ~ .deck .c10 > .print,
+#o11:checked ~ .deck .c11 > .print,
+#o12:checked ~ .deck .c12 > .print,
+#o13:checked ~ .deck .c13 > .print,
+#o14:checked ~ .deck .c14 > .print,
+#o15:checked ~ .deck .c15 > .print,
+#o16:checked ~ .deck .c16 > .print {
+  scale: 1;
+  filter: none;
+  box-shadow: var(--shadow);
+  transition: box-shadow .56s var(--ease), scale .4s var(--ease), filter .4s var(--ease);
+}
+/* 螺旋里改由内层纸卡起飞：外层是吸附目标，一动 Chrome 就会追着它重新吸附 */
+@supports (animation-timeline: view()) {
+  #v3:checked ~ :is(#o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck .card { translate: none; scale: none; }
+  #v3:checked ~ #o1:checked ~ .deck .c1 > .print,
+  #v3:checked ~ #o2:checked ~ .deck .c2 > .print,
+  #v3:checked ~ #o3:checked ~ .deck .c3 > .print,
+  #v3:checked ~ #o4:checked ~ .deck .c4 > .print,
+  #v3:checked ~ #o5:checked ~ .deck .c5 > .print,
+  #v3:checked ~ #o6:checked ~ .deck .c6 > .print,
+  #v3:checked ~ #o7:checked ~ .deck .c7 > .print,
+  #v3:checked ~ #o8:checked ~ .deck .c8 > .print,
+  #v3:checked ~ #o9:checked ~ .deck .c9 > .print,
+  #v3:checked ~ #o10:checked ~ .deck .c10 > .print,
+  #v3:checked ~ #o11:checked ~ .deck .c11 > .print,
+  #v3:checked ~ #o12:checked ~ .deck .c12 > .print,
+  #v3:checked ~ #o13:checked ~ .deck .c13 > .print,
+  #v3:checked ~ #o14:checked ~ .deck .c14 > .print,
+  #v3:checked ~ #o15:checked ~ .deck .c15 > .print,
+  #v3:checked ~ #o16:checked ~ .deck .c16 > .print {
+    translate: 0 var(--hy);
+    scale: 1.0506;
+    transition: box-shadow .56s var(--ease), translate .54s var(--spring-snappy), scale .54s var(--spring-snappy);
+  }
+  #v3:checked ~ .deck .card > .print { transition: box-shadow .4s var(--ease), translate .54s var(--spring-snappy), scale .54s var(--spring-snappy); }
+}
+
+/* 详情页外壳跟着让位 */
+.chrome,
+.dock { transition: opacity .32s var(--ease) .12s, visibility 0s; }
+:is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ :is(.chrome, .index, .dock) {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .22s var(--ease), visibility 0s linear .22s;
+}
+
+/* 详情幕布退场压到 24：低于 V1 顶卡 28 / 选中卡 26 / 螺旋正中 25，高于全部背景卡（≤ 23），Hero 返回全程锐利 */
+.detail-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  overflow: hidden;
+  background: var(--canvas);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s var(--ease) .06s, visibility 0s linear .4s;
+}
+:is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .detail-sheet {
+  z-index: 60;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .24s var(--ease), visibility 0s;
+}
+.detail-sheet > .status { position: absolute; top: 0; left: 0; right: 0; }
+.detail-sheet .sheet { padding-bottom: 0; }
+.detail-sheet .backs { display: grid; width: 44px; height: 44px; margin-left: -3px; }
+.detail-sheet .backs .back { grid-area: 1 / 1; margin: 0; visibility: hidden; transition: visibility 0s linear .44s; }
+#dopen:checked ~ .detail-sheet .back-d,
+:is(#o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .detail-sheet .back-o { visibility: visible; transition: none; }
+.people { display: grid; }
+.pp { grid-area: 1 / 1; min-width: 0; visibility: hidden; transition: visibility 0s linear .44s; }
+:is(#v1, #v2, #v3, #v4):checked ~ #f1:checked ~ #dopen:checked ~ .detail-sheet .p1,
+:is(#v1, #v2, #v3, #v4):checked ~ #f2:checked ~ #dopen:checked ~ .detail-sheet .p2,
+:is(#v1, #v2, #v3, #v4):checked ~ #f3:checked ~ #dopen:checked ~ .detail-sheet .p3,
+:is(#v1, #v2, #v3, #v4):checked ~ #f4:checked ~ #dopen:checked ~ .detail-sheet .p4,
+:is(#v1, #v2, #v3, #v4):checked ~ #f5:checked ~ #dopen:checked ~ .detail-sheet .p5,
+:is(#v1, #v2, #v3, #v4):checked ~ #f6:checked ~ #dopen:checked ~ .detail-sheet .p6,
+:is(#v1, #v2, #v3, #v4):checked ~ #f7:checked ~ #dopen:checked ~ .detail-sheet .p7,
+:is(#v1, #v2, #v3, #v4):checked ~ #f8:checked ~ #dopen:checked ~ .detail-sheet .p8,
+:is(#v1, #v2, #v3, #v4):checked ~ #f9:checked ~ #dopen:checked ~ .detail-sheet .p9,
+:is(#v1, #v2, #v3, #v4):checked ~ #f10:checked ~ #dopen:checked ~ .detail-sheet .p10,
+:is(#v1, #v2, #v3, #v4):checked ~ #f11:checked ~ #dopen:checked ~ .detail-sheet .p11,
+:is(#v1, #v2, #v3, #v4):checked ~ #f12:checked ~ #dopen:checked ~ .detail-sheet .p12,
+:is(#v1, #v2, #v3, #v4):checked ~ #f13:checked ~ #dopen:checked ~ .detail-sheet .p13,
+:is(#v1, #v2, #v3, #v4):checked ~ #f14:checked ~ #dopen:checked ~ .detail-sheet .p14,
+:is(#v1, #v2, #v3, #v4):checked ~ #f15:checked ~ #dopen:checked ~ .detail-sheet .p15,
+:is(#v1, #v2, #v3, #v4):checked ~ #f16:checked ~ #dopen:checked ~ .detail-sheet .p16,
+:is(#v1, #v3):checked ~ #f0:checked ~ #dopen:checked ~ .detail-sheet .p1,
+#o1:checked ~ .detail-sheet .p1,
+#o2:checked ~ .detail-sheet .p2,
+#o3:checked ~ .detail-sheet .p3,
+#o4:checked ~ .detail-sheet .p4,
+#o5:checked ~ .detail-sheet .p5,
+#o6:checked ~ .detail-sheet .p6,
+#o7:checked ~ .detail-sheet .p7,
+#o8:checked ~ .detail-sheet .p8,
+#o9:checked ~ .detail-sheet .p9,
+#o10:checked ~ .detail-sheet .p10,
+#o11:checked ~ .detail-sheet .p11,
+#o12:checked ~ .detail-sheet .p12,
+#o13:checked ~ .detail-sheet .p13,
+#o14:checked ~ .detail-sheet .p14,
+#o15:checked ~ .detail-sheet .p15,
+#o16:checked ~ .detail-sheet .p16 { visibility: visible; transition: none; }
+.lift {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .18s var(--ease), transform .3s var(--ease);
+}
+:is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .detail-sheet .lift {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .4s var(--ease) calc(.16s + var(--n, 0) * 55ms),
+    transform .62s var(--spring-card) calc(.16s + var(--n, 0) * 55ms);
+}
+
+/* 视图胶囊的黑色滑块 */
+#v1:checked ~ .chrome .seg .thumb { transform: translateX(0px); }
+#v2:checked ~ .chrome .seg .thumb { transform: translateX(44px); }
+#v3:checked ~ .chrome .seg .thumb { transform: translateX(88px); }
+#v4:checked ~ .chrome .seg .thumb { transform: translateX(132px); }
+#v5:checked ~ .chrome .seg .thumb { transform: translateX(176px); }
+#v1:checked ~ .chrome .seg label[for="v1"],
+#v2:checked ~ .chrome .seg label[for="v2"],
+#v3:checked ~ .chrome .seg label[for="v3"],
+#v4:checked ~ .chrome .seg label[for="v4"],
+#v5:checked ~ .chrome .seg label[for="v5"] { color: #FFFFFF; }
+
+/* 右侧索引条：16 个字母对 16 张卡。卡包 / 全展流里浮标跟着页面滚动从 B 滑到 Z；单叠里抽哪张，浮标就弹簧跳到那张的首字母；3D 与散落时淡出 */
+.index {
+  --f: 0;
+  position: fixed;
+  right: 3px;
+  top: 50%;
+  z-index: 20;
+  width: 24px;
+  height: 240px;
+  display: block;
+  transform: translateY(-46%);
+  transition: opacity .35s var(--ease), visibility 0s;
+  pointer-events: none;
+}
+.index text { font-family: var(--f-ui); font-size: 9.5px; font-weight: 600; fill: #AEAEB2; text-anchor: middle; }
+.index .on { fill: var(--ink); font-weight: 700; }
+.index .buoy { fill: var(--ink); animation: buoy linear both; animation-timeline: --deck-scroll; }
+.index text {
+  animation: idx linear both;
+  animation-timeline: --deck-scroll;
+  animation-range: calc((var(--k) - 1) / 15 * 100%) calc((var(--k) + 1) / 15 * 100%);
+}
+@keyframes buoy { from { transform: translateY(0); } to { transform: translateY(225px); } }
+@keyframes idx {
+  0%, 100% { fill: #AEAEB2; font-weight: 600; }
+  50% { fill: #09090B; font-weight: 700; }
+}
+#v1:checked ~ .index .buoy {
+  animation: none;
+  transform: translateY(calc(var(--f) * 15px));
+  transition: transform .48s var(--spring-snappy);
+}
+#v1:checked ~ .index text { animation: none; fill: #AEAEB2; font-weight: 600; transition: fill .3s var(--ease); }
+#v1:checked ~ #f0:checked ~ .index text:nth-of-type(1),
+#v1:checked ~ #f1:checked ~ .index text:nth-of-type(1),
+#v1:checked ~ #f2:checked ~ .index text:nth-of-type(2),
+#v1:checked ~ #f3:checked ~ .index text:nth-of-type(3),
+#v1:checked ~ #f4:checked ~ .index text:nth-of-type(4),
+#v1:checked ~ #f5:checked ~ .index text:nth-of-type(5),
+#v1:checked ~ #f6:checked ~ .index text:nth-of-type(6),
+#v1:checked ~ #f7:checked ~ .index text:nth-of-type(7),
+#v1:checked ~ #f8:checked ~ .index text:nth-of-type(8),
+#v1:checked ~ #f9:checked ~ .index text:nth-of-type(9),
+#v1:checked ~ #f10:checked ~ .index text:nth-of-type(10),
+#v1:checked ~ #f11:checked ~ .index text:nth-of-type(11),
+#v1:checked ~ #f12:checked ~ .index text:nth-of-type(12),
+#v1:checked ~ #f13:checked ~ .index text:nth-of-type(13),
+#v1:checked ~ #f14:checked ~ .index text:nth-of-type(14),
+#v1:checked ~ #f15:checked ~ .index text:nth-of-type(15),
+#v1:checked ~ #f16:checked ~ .index text:nth-of-type(16) { fill: var(--ink); font-weight: 700; }
+#v3:checked ~ .index,
+#v4:checked ~ .index { opacity: 0; pointer-events: none; }
+
+/* 减少动态：滚动驱动的螺旋 / 压栈 / 索引都停掉；Hero 直接钉进槽位（不靠 --sy 补偿） */
+@media (prefers-reduced-motion: reduce) {
+  :is(#v1, #v2, #v3, #v4):checked ~ #f1:checked ~ #dopen:checked ~ .deck .c1,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f2:checked ~ #dopen:checked ~ .deck .c2,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f3:checked ~ #dopen:checked ~ .deck .c3,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f4:checked ~ #dopen:checked ~ .deck .c4,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f5:checked ~ #dopen:checked ~ .deck .c5,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f6:checked ~ #dopen:checked ~ .deck .c6,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f7:checked ~ #dopen:checked ~ .deck .c7,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f8:checked ~ #dopen:checked ~ .deck .c8,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f9:checked ~ #dopen:checked ~ .deck .c9,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f10:checked ~ #dopen:checked ~ .deck .c10,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f11:checked ~ #dopen:checked ~ .deck .c11,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f12:checked ~ #dopen:checked ~ .deck .c12,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f13:checked ~ #dopen:checked ~ .deck .c13,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f14:checked ~ #dopen:checked ~ .deck .c14,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f15:checked ~ #dopen:checked ~ .deck .c15,
+  :is(#v1, #v2, #v3, #v4):checked ~ #f16:checked ~ #dopen:checked ~ .deck .c16,
+  :is(#v1, #v3):checked ~ #f0:checked ~ #dopen:checked ~ .deck .c1,
+  #o1:checked ~ .deck .c1,
+  #o2:checked ~ .deck .c2,
+  #o3:checked ~ .deck .c3,
+  #o4:checked ~ .deck .c4,
+  #o5:checked ~ .deck .c5,
+  #o6:checked ~ .deck .c6,
+  #o7:checked ~ .deck .c7,
+  #o8:checked ~ .deck .c8,
+  #o9:checked ~ .deck .c9,
+  #o10:checked ~ .deck .c10,
+  #o11:checked ~ .deck .c11,
+  #o12:checked ~ .deck .c12,
+  #o13:checked ~ .deck .c13,
+  #o14:checked ~ .deck .c14,
+  #o15:checked ~ .deck .c15,
+  #o16:checked ~ .deck .c16 {
+    position: fixed;
+    top: 108px;
+    left: 20px;
+    width: 353px;
+    height: 201.7px;
+    margin: 0;
+    transform: none;
+    translate: none;
+    scale: none;
+  }
+}
