@@ -1,0 +1,368 @@
+/* 纸片集 · 设计令牌与系统外壳 */
+:root {
+  --canvas: #F1F1F3;
+  --surface: #FFFFFF;
+  --ink: #09090B;
+  --ink-2: #636368;
+  --ink-3: #3A3A3F;
+  --hair: #EFEFF2;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .06), 0 1px 3px rgba(0, 0, 0, .04);
+  --edge: rgba(0, 0, 0, .06);
+  --r-sys: 20px;
+  --r-card: 11px;
+  --side: 20px;
+  /* 真弹簧：二阶欠阻尼 x(t)=1−e^(−ζωt)(cos ω_d t + ζω/ω_d · sin ω_d t)，56 段采样成 linear() */
+  /* snappy：ζ .73 · ω 11.2，过冲 3.5% 落稳（~480ms：滑块、按压回弹、Hero 飞升缩回） */
+  --spring-snappy: linear(0, 0.0181, 0.0656, 0.1334, 0.2139, 0.3013, 0.3907, 0.4785, 0.5621, 0.6397, 0.7101, 0.7726, 0.8272, 0.874, 0.9133, 0.9456, 0.9716, 0.992, 1.0075, 1.0189, 1.0267, 1.0316, 1.0341, 1.0349, 1.0342, 1.0326, 1.0302, 1.0274, 1.0243, 1.0212, 1.0181, 1.0152, 1.0125, 1.0101, 1.0079, 1.006, 1.0044, 1.003, 1.0019, 1.001, 1.0003, 0.9997, 0.9993, 0.9991, 0.9989, 0.9988, 0.9988, 0.9988, 0.9989, 0.9989, 0.999, 0.9992, 0.9993, 0.9994, 0.9995, 0.9996, 1);
+  /* card：ζ .80 · ω 10.4，过冲 1.5% 果冻阻尼落位（~760ms：五视图大迁徙、瀑布弹开、撒牌、翻面） */
+  --spring-card: linear(0, 0.0156, 0.0565, 0.1149, 0.1847, 0.2608, 0.3393, 0.4173, 0.4926, 0.5636, 0.6293, 0.6892, 0.7429, 0.7905, 0.8321, 0.868, 0.8986, 0.9243, 0.9457, 0.9632, 0.9773, 0.9884, 0.997, 1.0035, 1.0083, 1.0115, 1.0136, 1.0147, 1.0152, 1.015, 1.0145, 1.0136, 1.0126, 1.0114, 1.0103, 1.0091, 1.0079, 1.0068, 1.0058, 1.0049, 1.004, 1.0033, 1.0027, 1.0021, 1.0016, 1.0012, 1.0009, 1.0006, 1.0004, 1.0002, 1.0001, 1, 0.9999, 0.9998, 0.9998, 0.9998, 1);
+  --spring: var(--spring-snappy);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --f-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  --f-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+  --f-cond: "Avenir Next Condensed", "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --f-didot: "Didot", "Bodoni 72", "Bodoni MT", Georgia, "Songti SC", serif;
+  --f-song: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", monospace;
+}
+
+/* 跨页（我的名片 ↔ 名片夹 ↔ 详情）同源导航：整页交叉淡化，状态栏不动，底栏黑胶囊滑过去 */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .28s; }
+::view-transition-group(dock-pill) { animation-duration: .5s; animation-timing-function: var(--spring-snappy); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { background: var(--canvas); scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body {
+  min-height: 100vh;
+  font-family: var(--f-ui);
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+svg, text, label, a, button {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+h1, h2, p, figure { margin: 0; padding: 0; font: inherit; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+label { -webkit-tap-highlight-color: transparent; }
+
+/* 藏起来的 radio / checkbox 钉在视口里：点 label 聚焦它时页面不会被拽回顶部 */
+.vh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ic.solid { fill: currentColor; stroke: none; }
+
+/* 状态栏：灵动岛 y 11–45 居中留空 */
+.status { height: 54px; display: flex; align-items: center; padding-top: 2px; color: var(--ink); }
+.status .ear { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.status .notch { flex: none; width: 126px; }
+.status .clock { font-size: 17px; font-weight: 600; letter-spacing: -.3px; padding-left: 8px; }
+.status .ear.r { padding-right: 6px; }
+.status svg { display: block; fill: var(--ink); }
+
+.chrome .status,
+.detail > .status { view-transition-name: status; }
+
+/* 顶部外壳：状态栏 + 标题行，压一层纸灰渐隐 */
+.chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: 124px;
+  background: linear-gradient(180deg, var(--canvas) 0, var(--canvas) 108px, rgba(241, 241, 243, 0) 124px);
+  pointer-events: none;
+}
+.chrome > * { pointer-events: auto; }
+.bar { height: 62px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 var(--side); }
+.bar h1 { font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: .02em; white-space: nowrap; }
+
+/* 白胶囊分段器（视图 / 纸样） */
+.seg {
+  position: relative;
+  display: flex;
+  padding: 2px;
+  border-radius: 9999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.seg label {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color .35s var(--ease);
+}
+.seg .thumb {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform .48s var(--spring-snappy);
+}
+
+/* 液态毛玻璃底栏：全模板唯一一处玻璃 */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  padding: 0 0 34px;
+  pointer-events: none;
+}
+.dock .tabs {
+  pointer-events: auto;
+  display: flex;
+  padding: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, .74);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  border: .5px solid rgba(0, 0, 0, .06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(255, 255, 255, .55), var(--shadow);
+}
+.dock .tab {
+  width: 116px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink-3);
+  white-space: nowrap;
+  transition: background-color .35s var(--ease), color .35s var(--ease), transform .4s var(--spring);
+}
+.dock .tab:active { transform: scale(.96); }
+.dock { view-transition-name: dock; }
+.dock .tab[aria-current="page"] { view-transition-name: dock-pill; }
+.dock .tab[aria-current="page"] { background: var(--ink); color: #FFFFFF; }
+
+/* 系统白卡 */
+.panel { background: var(--surface); border-radius: var(--r-sys); box-shadow: var(--shadow); }
+.cap { font-size: 13px; font-weight: 600; line-height: 18px; color: var(--ink-2); padding: 0 4px; letter-spacing: .02em; }
+
+.acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.acts.duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.act {
+  height: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: var(--r-sys);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: transform .45s var(--spring), box-shadow .3s var(--ease);
+}
+.act .ic { width: 22px; height: 22px; }
+.act:active { transform: scale(.95); box-shadow: 0 2px 8px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .04); }
+
+/* 实体纸卡的公共质感：1.75:1、11px 模切圆角、纸缘发丝线 */
+.print {
+  position: relative;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: var(--shadow);
+}
+.print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 .5px var(--edge), inset 0 1px 0 rgba(255, 255, 255, .22);
+  pointer-events: none;
+}
+.art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.art text { font-family: var(--f-sans); }
+.art .sans { font-family: var(--f-sans); }
+.art .cond { font-family: var(--f-cond); font-style: italic; }
+.art .didot { font-family: var(--f-didot); }
+.art .song { font-family: var(--f-song); }
+.art .mono { font-family: var(--f-mono); }
+
+/* 落潮社小怪兽：极克制的眨眼 */
+.blink { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 6s ease-in-out infinite; }
+.blink.b1 { animation-delay: .9s; }
+.blink.b2 { animation-delay: 2.6s; }
+.blink.b3 { animation-delay: 4.1s; }
+@keyframes blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  95.5% { transform: scaleY(.08); }
+}
+
+/* ── 名片详情 ── */
+.detail .status { position: absolute; top: 0; left: 0; right: 0; z-index: 2; }
+.sheet { position: relative; padding: 56px var(--side) 40px; }
+.back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -3px; }
+.back .disc {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform .45s var(--spring);
+}
+.back:active .disc { transform: scale(.9); }
+.back .ic { width: 20px; height: 20px; stroke-width: 2.2; }
+.hero { margin-top: 8px; width: 100%; aspect-ratio: 1.75 / 1; }
+.who { margin-top: 18px; padding: 0 2px; }
+.who :is(h1, h2) { font-size: 26px; font-weight: 700; line-height: 32px; letter-spacing: .02em; }
+.who p { font-size: 15px; line-height: 20px; color: var(--ink-2); margin-top: 2px; }
+.sheet .acts { margin-top: 18px; }
+.sheet .cap { margin-top: 22px; }
+.sheet .panel { margin-top: 8px; }
+.row { position: relative; display: flex; align-items: center; padding: 11px 16px; min-height: 62px; }
+.row + .row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--hair); }
+.row .tx { flex: 1; min-width: 0; }
+.k { font-size: 13px; line-height: 17px; color: var(--ink-2); }
+.v { font-size: 17px; line-height: 22px; color: var(--ink); margin-top: 1px; white-space: nowrap; }
+.ext {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -7px;
+  display: grid;
+  place-items: center;
+}
+.ext .disc {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--canvas);
+  transition: transform .45s var(--spring);
+}
+.ext:active .disc { transform: scale(.88); }
+.ext .ic { width: 15px; height: 15px; stroke-width: 2.2; }
+.met .row { gap: 14px; }
+.met .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--dot, #7FC8FF); margin-left: 2px; }
+.met .v { margin-top: 0; }
+
+/* 错拍轻浮入场 */
+.rise { animation: rise .56s var(--ease) both; animation-delay: calc(var(--n, 0) * 50ms); }
+.hero.rise { animation-name: rise-card; animation-duration: .7s; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rise-card { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* ── 我的名片 ── */
+.mine { padding: 146px var(--side) 136px; }
+.swatches .thumb { display: none; }
+.swatches label { color: transparent; }
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .14);
+  transition: box-shadow .35s var(--ease), transform .45s var(--spring);
+}
+.sw1 { background: #F6F1E7; }
+.sw2 { background: #FF5A1F; }
+.sw3 { background: #17171A; }
+#p1:checked ~ .chrome .sw1,
+#p2:checked ~ .chrome .sw2,
+#p3:checked ~ .chrome .sw3 { box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .14), 0 0 0 2.5px #FFFFFF, 0 0 0 4px var(--ink); transform: scale(.92); }
+
+.stage { display: block; width: 100%; aspect-ratio: 1.75 / 1; perspective: 1200px; cursor: pointer; animation: hover 6s ease-in-out infinite; }
+@keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.flipper { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s var(--spring-card); }
+/* 换纸样：整张卡轻轻一沉再弹回，像重新印了一张 */
+#p1:checked ~ .mine .flipper { animation: reprint-a .6s var(--spring-snappy); }
+#p2:checked ~ .mine .flipper { animation: reprint-b .6s var(--spring-snappy); }
+#p3:checked ~ .mine .flipper { animation: reprint-c .6s var(--spring-snappy); }
+@keyframes reprint-a { 36% { scale: .965; } }
+@keyframes reprint-b { 36% { scale: .965; } }
+@keyframes reprint-c { 36% { scale: .965; } }
+.stage:active .flipper { transform: scale(.985); }
+#flip:checked ~ .mine .flipper { transform: rotateY(180deg); }
+#flip:checked ~ .mine .stage:active .flipper { transform: rotateY(180deg) scale(.985); }
+.face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.face.rear { transform: rotateY(180deg); }
+
+.mc {
+  --paper: #F6F1E7;
+  --ink-c: #1B1A17;
+  --ink-c2: #5B574F;
+  --accent: #FF5A1F;
+  --seal: #D93228;
+  --seal-ink: #F6F1E7;
+  --grain: 0;
+}
+#p2:checked ~ .mine .mc { --paper: #FF5A1F; --ink-c: #09090B; --ink-c2: #3A1606; --accent: #FFF1DE; --seal: #09090B; --seal-ink: #FF5A1F; }
+#p3:checked ~ .mine .mc { --paper: #17171A; --ink-c: #EDE6D6; --ink-c2: #A9A295; --accent: #C9A86A; --seal: #C9A86A; --seal-ink: #17171A; --grain: 1; }
+.mc .paper { fill: var(--paper); transition: fill .62s var(--ease); }
+.mc .t1 { fill: var(--ink-c); transition: fill .62s var(--ease); }
+.mc .t2 { fill: var(--ink-c2); transition: fill .62s var(--ease); }
+.mc .acc { fill: var(--accent); transition: fill .62s var(--ease); }
+.mc .ln { fill: none; stroke: var(--ink-c); stroke-opacity: .28; stroke-width: .6; transition: stroke .62s var(--ease); }
+.mc .cut { fill: none; stroke: var(--paper); stroke-width: 2.6; transition: stroke .62s var(--ease); }
+.mc .seal { fill: var(--seal); transition: fill .62s var(--ease); }
+.mc .seal-ink { fill: var(--seal-ink); transition: fill .62s var(--ease); }
+.mc .seal-rim { fill: none; stroke: var(--seal-ink); stroke-width: .8; transition: stroke .62s var(--ease); }
+.mc .grain { opacity: var(--grain); transition: opacity .8s var(--ease); }
+
+.hint { margin-top: 22px; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.hint .ic { width: 15px; height: 15px; stroke-width: 1.8; }
+.hint .h2 { display: none; }
+#flip:checked ~ .mine .hint .h1 { display: none; }
+#flip:checked ~ .mine .hint .h2 { display: inline; }
+.mine .acts { margin-top: 22px; }
+.mine .cap { margin-top: 26px; }
+.mine .panel { margin-top: 8px; }
+.paper-row { gap: 14px; }
+.paper-row .swatch { flex: none; width: 30px; height: 30px; }
+.pp2, .pp3 { display: none; }
+#p2:checked ~ .mine .pp1, #p3:checked ~ .mine .pp1 { display: none; }
+#p2:checked ~ .mine .pp2 { display: inline; }
+#p3:checked ~ .mine .pp3 { display: inline; }
+#p2:checked ~ .mine .paper-row .swatch { background: #FF5A1F; }
+#p3:checked ~ .mine .paper-row .swatch { background: #17171A; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
