@@ -1,0 +1,144 @@
+/* 密纹 MIWEN · 设计令牌与系统外壳 */
+@property --lift { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --play { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --s { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@property --m { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@property --g { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --amp { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --sy { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --prog { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --ml { syntax: "<color>"; inherits: true; initial-value: #CE7C2E; }
+@property --mw { syntax: "<color>"; inherits: true; initial-value: #1A1A1E; }
+@property --me { syntax: "<color>"; inherits: true; initial-value: #0C0C0E; }
+
+:root {
+  --vw: 393px;
+  --ink: #0E0E10;
+  --paper: #F1EADB;
+  --paper-ink: #1E1A16;
+  --hair: rgba(255, 255, 255, .14);
+  --text: #FFFFFF;
+  --text-2: rgba(255, 255, 255, .8);
+  --text-3: rgba(255, 255, 255, .76);
+  --led: #FFB547;
+  --heart: #FF4A5C;
+  --cobalt: #1E3D9E;
+  --vermilion: #D2452B;
+  --f-ui: system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --f-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --f-mono: ui-monospace, Menlo, "Roboto Mono", "Noto Sans Mono", monospace;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-in: cubic-bezier(.55, 0, .8, .25);
+  --ease-lift: cubic-bezier(.33, .9, .28, 1);
+  /* 二阶欠阻尼弹簧 x(t)=1−e^(−ζωt)(cos ω_d t + ζω/ω_d sin ω_d t) 采样成 linear() */
+  /* 碟片入位：ζ .80 · ω 11，过冲 1.5%，极轻阻尼 */
+  --spring-disc: linear(0, 0.0396, 0.1343, 0.2558, 0.3848, 0.5091, 0.6212, 0.7178, 0.7977, 0.8615, 0.9108, 0.9476, 0.9739, 0.992, 1.0037, 1.0106, 1.0141, 1.0152, 1.0147, 1.0134, 1.0115, 1.0096, 1.0077, 1.006, 1.0045, 1.0032, 1.0022, 1.0014, 1.0009, 1.0004, 1.0002, 1, 0.9998, 0.9998, 0.9998, 0.9998, 1);
+  /* 唱片墙变阵：ζ .60 · ω 10.5，过冲 9.5%，纸壳落位的回弹 */
+  --spring-grid: linear(0, 0.0219, 0.0797, 0.1628, 0.2617, 0.3688, 0.4776, 0.5832, 0.6819, 0.7711, 0.8493, 0.9158, 0.9705, 1.0138, 1.0465, 1.0697, 1.0846, 1.0926, 1.0948, 1.0925, 1.0869, 1.0789, 1.0695, 1.0593, 1.049, 1.039, 1.0297, 1.0213, 1.014, 1.0077, 1.0026, 0.9985, 0.9955, 0.9933, 0.9919, 0.9912, 0.991, 0.9913, 0.9918, 0.9926, 0.9935, 0.9944, 0.9954, 0.9963, 0.9972, 0.998, 0.9987, 0.9993, 1);
+  /* 红心：ζ .42 · ω 16，过冲 23% */
+  --spring-pop: linear(0, 0.0708, 0.246, 0.4723, 0.7048, 0.9105, 1.0695, 1.1739, 1.2251, 1.2315, 1.2051, 1.1587, 1.1042, 1.0513, 1.0067, 0.9739, 0.9539, 0.9458, 0.9473, 0.9555, 0.9672, 0.9801, 0.9919, 1.0014, 1.0081, 1.0117, 1.0128, 1.0118, 1.0095, 1.0066, 1.0037, 1.0011, 0.9991, 0.9977, 0.9971, 0.9971, 0.9974, 0.998, 0.9987, 0.9994, 1);
+  /* 抽碟：先冲出封套口 26%，在最远处换层叠到封套上，再弹簧回落 */
+  --pull-out: linear(0, 0.1716, 0.3268, 0.4665, 0.5916, 0.7027, 0.8008, 0.8867, 0.9611, 1.0249, 1.0789, 1.1239, 1.1608, 1.1903, 1.2133, 1.2306, 1.243, 1.2513, 1.2563, 1.2589, 1.2599, 1.26, 1.2377, 1.1857, 1.1228, 1.0631, 1.0149, 0.9818, 0.9635, 0.9576, 0.9606, 0.9688, 0.979, 0.9889, 0.9969, 1.0026, 1.0058, 1.0069, 1.0065, 1.0052, 1.0036, 1.002, 1.0006, 0.9996, 0.9991, 0.9989, 0.9989, 0.9991, 0.9994, 0.9997, 1);
+  /* 收碟：先反向让出封套边，换到封套后面，再滑回去 */
+  --push-in: linear(0, -0.0339, -0.0649, -0.0931, -0.1187, -0.1416, -0.1621, -0.18, -0.1957, -0.209, -0.2203, -0.2295, -0.2367, -0.2422, -0.2461, -0.2485, -0.2497, -0.25, -0.2055, -0.0971, 0.0448, 0.1987, 0.35, 0.4897, 0.6127, 0.7169, 0.8021, 0.8697, 0.9214, 0.9596, 0.9867, 1.0049, 1.0161, 1.0223, 1.0247, 1.0246, 1.0229, 1.0203, 1.0173, 1.0143, 1.0114, 1.0087, 1.0065, 1.0046, 1.0031, 1.002, 1.0011, 1.0005, 1, 0.9998, 1);
+}
+
+/* 四屏同源导航：整页淡入淡出，底栏胶囊原地不动 */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .3s; }
+::view-transition-group(dock) { animation-duration: .45s; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html {
+  background: #0F1013;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar { display: none; }
+body {
+  min-height: 100vh;
+  font-family: var(--f-ui);
+  color: var(--text);
+  background: #0F1013;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+*, *::before, *::after { -webkit-user-drag: none; }
+svg, text, label, a, button, img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+h1, h2, h3, p, figure, ol, ul { margin: 0; padding: 0; font: inherit; }
+ol, ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
+label { cursor: pointer; }
+
+/* 藏起来的 radio / checkbox 钉在视口左上角：点 label 聚焦时页面不会被拽回顶部 */
+.vh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+/* 只放 symbol 的隐形 svg 不占行，免得把状态栏往下顶 */
+svg.defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic.solid { fill: currentColor; stroke: none; }
+
+/* 状态栏：灵动岛 y 11–45 居中留空 */
+.status { position: relative; z-index: 2; height: 54px; display: flex; align-items: center; padding-top: 2px; color: #FFFFFF; }
+.status .ear { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.status .notch { flex: none; width: 126px; }
+.status .clock { font-size: 17px; font-weight: 600; letter-spacing: -.3px; padding-left: 8px; }
+.status .ear.r { padding-right: 6px; }
+.status svg { display: block; fill: #FFFFFF; }
+
+/* 悬浮液态玻璃三页胶囊：深色透光 + 高饱和模糊 + 0.5px 冷光边，全模板共用，跨页原地不动 */
+.dock {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 34px;
+  width: 188px;
+  height: 55px;
+  margin-left: -94px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5.5px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 60%), rgba(28, 28, 34, .46);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: .5px solid rgba(255, 255, 255, .24);
+  box-shadow: inset 0 .5px 0 rgba(255, 255, 255, .22), 0 10px 30px rgba(0, 0, 0, .3), 0 1px 3px rgba(0, 0, 0, .18);
+  view-transition-name: dock;
+}
+.dock a {
+  width: 56px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  color: rgba(255, 255, 255, .66);
+  transition: transform .3s var(--spring-pop), color .25s var(--ease), background-color .25s var(--ease);
+}
+.dock a:active { transform: scale(.9); }
+.dock a[aria-current="page"] { color: #FFFFFF; background: rgba(255, 255, 255, .13); box-shadow: inset 0 .5px 0 rgba(255, 255, 255, .14); }
+.dock .ic { width: 26px; height: 26px; }
