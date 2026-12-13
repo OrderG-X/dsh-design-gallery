@@ -929,6 +929,148 @@
 .cta:active { transform: scale(.97); }
 .cta i { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle, #CE7C2E 0 24%, #0B0B0D 27% 34%, #2A2A2F 36%, #0B0B0D 100%); box-shadow: 0 0 0 1px rgba(255, 255, 255, .18); animation: spin 2.4s linear infinite; }
 
+/* ================= 默认态展陈动效（素材库悬停缩略图也一眼可见；减弱动态下全部静止） ================= */
+@property --live { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --wv { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --sn { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --pg { syntax: "<percentage>"; inherits: false; initial-value: -60%; }
+@property --qs { syntax: "<number>"; inherits: false; initial-value: 1; }
+@keyframes mw-latch { from { --live: 1; } to { --live: 0; } }
+@keyframes mw-sn { from { --sn: 0; } to { --sn: 1; } }
+@keyframes mw-wave { 0% { --wv: 0; animation-timing-function: cubic-bezier(.37, 0, .63, 1); } 50% { --wv: 1; animation-timing-function: cubic-bezier(.37, 0, .63, 1); } 100% { --wv: 0; } }
+@keyframes mw-led { 0%, 100% { box-shadow: 0 0 4px 0 rgba(255, 181, 71, .42), inset 0 0 1px rgba(255, 255, 255, .8); } 50% { box-shadow: 0 0 10px 2px rgba(255, 181, 71, .92), inset 0 0 1px rgba(255, 255, 255, .8); } }
+@keyframes mw-pg { 0% { --pg: -60%; animation-timing-function: cubic-bezier(.45, 0, .55, 1); } 72% { --pg: 160%; } 100% { --pg: 160%; } }
+@keyframes mw-qs { 0% { --qs: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); } 65% { --qs: 0; } 100% { --qs: 0; } }
+@property --qb { syntax: "<number>"; inherits: false; initial-value: 0; }
+@keyframes mw-qbob { 0% { --qb: 0; animation-timing-function: cubic-bezier(.37, 0, .63, 1); } 50% { --qb: 1; animation-timing-function: cubic-bezier(.37, 0, .63, 1); } 100% { --qb: 0; } }
+
+/* 01 唱机：5.0s 一圈（缩略图里 0.2s 就能看出在转）；沟槽里一道随盘转的压片微光 + 斜向蝴蝶结高光略提亮；PLAY 琥珀灯呼吸、进度条一道微光往前走 —— 点暂停全停 */
+.p-player .spin { animation-duration: 5s; }
+.p-player .surf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: conic-gradient(from 212deg, rgba(255, 236, 206, 0) 0deg, rgba(255, 236, 206, .07) 9deg, rgba(255, 246, 232, .15) 15deg, rgba(255, 236, 206, .07) 21deg, rgba(255, 236, 206, 0) 32deg, rgba(255, 236, 206, 0) 176deg, rgba(255, 236, 206, .05) 188deg, rgba(255, 236, 206, 0) 202deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(var(--k) * 141px), #000 calc(var(--k) * 146px), #000 calc(var(--k) * 230px), transparent calc(var(--k) * 235px));
+  mask: radial-gradient(circle closest-side, transparent calc(var(--k) * 141px), #000 calc(var(--k) * 146px), #000 calc(var(--k) * 230px), transparent calc(var(--k) * 235px));
+}
+.p-player .sheen:not(.light) {
+  background: conic-gradient(from 0deg,
+    rgba(255, 255, 255, .025) 0deg, rgba(255, 255, 255, .07) 12deg, rgba(255, 255, 255, .17) 28deg, rgba(255, 255, 255, .07) 44deg, rgba(255, 255, 255, .025) 66deg,
+    rgba(255, 255, 255, .045) 118deg, rgba(255, 255, 255, .025) 162deg,
+    rgba(255, 255, 255, .07) 192deg, rgba(255, 255, 255, .17) 208deg, rgba(255, 255, 255, .07) 224deg, rgba(255, 255, 255, .025) 246deg,
+    rgba(255, 255, 255, .045) 298deg, rgba(255, 255, 255, .025) 340deg, rgba(255, 255, 255, .025) 360deg);
+}
+.p-player .prog::before {
+  content: none;
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 4px;
+  width: calc(var(--prog) * 100%);
+  border-radius: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 226, 170, 0), rgba(255, 232, 186, .95), rgba(255, 226, 170, 0)) no-repeat;
+  background-size: 40px 100%;
+  background-position: var(--pg) 0;
+}
+
+/* 02 唱片架：7.6s 翻箱律动波，每张错峰 .55s —— 封套上提 18px、轻轻前倾，书脊上方探出一道黑胶盘沿高光后柔和落回；
+   相邻两张同相位起伏（相位差 .55s），净间隙始终 ≥ 10px、零互切。切封面墙 / 切歌单 / 按下唱片架以外任何地方（闩锁）→ 永久归静；
+   按住某张唱片时整排原地定住（不在手指下跳走），有鼠标的设备悬停唱片、开始滚动 → 暂停 */
+.shelf { --hv: 1; }
+@media (hover: hover) { .shelf:has(.rec:hover) { --hv: 0; } }
+.rec { --wk: calc(var(--wv) * var(--live) * var(--hv) * clamp(0, 1 - var(--sn) * 40, 1)); }
+.tilt { translate: 0 calc(var(--wk) * -18px); rotate: x calc(var(--wk) * -1.25deg); }
+/* 仅上半区（书脊在顶边、封面在下的前 3 张）在书脊上方探出黑胶盘沿；下半区透视翻转、封面在书脊上方，不叠盘沿以杜绝破面穿模 */
+.rec:nth-child(-n+3) .spine::before {
+  content: "";
+  position: absolute;
+  left: 186px;
+  bottom: 100%;
+  width: 104px;
+  height: 9px;
+  pointer-events: none;
+  background: radial-gradient(circle 150px at 50% 150px, #0B0B0D 0 142px, #1D1D22 143px, #0B0B0D 145.5px, #5A5A62 147.4px, #D8D8DE 148.6px, #6A6A72 149.4px, rgba(11, 11, 13, 0) 150px);
+  translate: 0 calc((1 - var(--wk)) * 9px);
+  clip-path: inset(0 0 calc((1 - var(--wk)) * 9px) 0);
+  opacity: calc(1 - var(--g));
+}
+
+/* 03 待播队列：卡纸封套上沿半露出一张 3.6s 一圈的迷你黑胶（高对比不对称琥珀/象牙反光扇面，缩略图一眼可见旋转）；
+   当前曲 3 根加粗 EQ；待机时左侧封套极轻柔呼吸 + 暖光斜扫，正在播的卡片一道暖金扫光（仅挂在 no-preference，绝不污染 reduce 静图；点任何一首 / 按下页面即锁存收起） */
+.qtitle::before, .qtitle::after {
+  content: "";
+  position: absolute;
+  left: 52px;
+  top: 12px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.qtitle::before {
+  background:
+    radial-gradient(circle 6px at 64% 34%, rgba(255, 246, 224, .98), rgba(255, 246, 224, 0)),
+    radial-gradient(circle 52px at 50% 50%, #0B0B0D 0 2.6px, #8A5A2C 3.2px, #F6BE6E 4.2px, #DE8F3A 13px, #B4601F 23.5px, #2A1508 24.5px, #0B0B0D 25.6px, rgba(11, 11, 13, 0) 26.4px),
+    conic-gradient(from 285deg, rgba(255, 240, 214, 0) 0deg, rgba(255, 236, 198, .44) 18deg, rgba(255, 248, 230, .58) 32deg, rgba(255, 236, 198, .32) 48deg, rgba(255, 240, 214, 0) 70deg, rgba(255, 240, 214, 0) 360deg),
+    repeating-radial-gradient(circle 52px at 50% 50%, #0B0B0D 0, #1E1E24 .55px, #0B0B0D 1.1px),
+    radial-gradient(circle 52px at 50% 50%, #131317 0, #121216 48px, #34343B 50.5px, #0E0E10 52px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .5), 0 2px 5px rgba(0, 0, 0, .35);
+}
+.qtitle::after {
+  background: conic-gradient(from 0deg, rgba(255, 255, 255, .02) 0deg, rgba(255, 255, 255, .15) 28deg, rgba(255, 255, 255, .02) 62deg, rgba(255, 255, 255, .03) 180deg, rgba(255, 255, 255, .15) 208deg, rgba(255, 255, 255, .02) 242deg, rgba(255, 255, 255, .02) 360deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 25px, #000 27px, #000 48px, transparent 51px);
+  mask: radial-gradient(circle closest-side, transparent 25px, #000 27px, #000 48px, transparent 51px);
+}
+.eq { gap: 2.5px; height: 16px; }
+.eq i { width: 4px; height: 16px; border-radius: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #play:checked ~ .deck .led { animation: mw-led 2.4s ease-in-out infinite; }
+  .p-player .prog::before { content: ""; animation: mw-pg 2.8s linear .6s infinite; }
+  #play:not(:checked) ~ .deck .prog::before { animation-play-state: paused; opacity: 0; }
+
+  .p-crate { animation: mw-latch 1ms linear forwards paused; }
+  .p-crate:active:not(:has(.shelf:active)), .p-crate:has(#grid-mode:checked, #f-pl:checked) { animation-play-state: running; }
+  .shelf:active .rec { animation-play-state: paused; }
+  .rack { animation: sy linear both, mw-sn linear both; animation-timeline: scroll(nearest block), scroll(nearest block); }
+  .rec { animation: mw-wave 7.6s linear infinite; animation-delay: calc(.3s + var(--i) * .55s); }
+
+  .p-queue { animation: mw-latch 1ms linear forwards paused; }
+  .p-queue:active, .p-queue:has(input[name="q"]:not(#q1):checked) { animation-play-state: running; }
+  .qtitle::before { animation: spin 3.6s linear infinite; }
+  .sleeve-q {
+    translate: 0 calc(var(--qb) * var(--live) * -4px);
+    rotate: calc(var(--qb) * var(--live) * 1.4deg);
+    animation: mw-qbob 4.2s linear .3s infinite;
+  }
+  .sleeve-q::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-image: linear-gradient(112deg, rgba(255, 240, 210, 0) 34%, rgba(255, 232, 186, .34) 50%, rgba(255, 240, 210, 0) 66%);
+    background-repeat: no-repeat;
+    background-size: 280% 100%;
+    background-position: calc((1 - var(--live) * (1 - var(--qs))) * 100%) 0;
+    opacity: var(--live);
+    animation: mw-qs 4.2s linear .5s infinite;
+  }
+  #q1:checked ~ .queue .r1, #q2:checked ~ .queue .r2, #q3:checked ~ .queue .r3, #q4:checked ~ .queue .r4,
+  #q5:checked ~ .queue .r5, #q6:checked ~ .queue .r6, #q7:checked ~ .queue .r7, #q8:checked ~ .queue .r8 {
+    background-image: linear-gradient(100deg, rgba(255, 214, 150, 0) 34%, rgba(255, 218, 160, .24) 50%, rgba(255, 214, 150, 0) 66%);
+    background-repeat: no-repeat;
+    background-size: 280% 100%;
+    background-position: calc((1 - var(--live) * (1 - var(--qs))) * 100%) 0;
+    animation: mw-qs 3.2s linear .4s infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spin, .eq i, .cta i { animation-play-state: paused !important; }
 }

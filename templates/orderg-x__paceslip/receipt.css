@@ -427,6 +427,246 @@ a.tab:active { transform: scale(.97); }
 #d1:checked ~ .sheet .sr-watch .radio::after, #d2:checked ~ .sheet .sr-gpx .radio::after, #d3:checked ~ .sheet .sr-belt .radio::after { transform: none; }
 .sync { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; letter-spacing: .04em; color: var(--text); }
 
+/* ============ 默认态展陈循环（素材库悬停缩略图里也一眼可见；零脚本闩锁让权） ============
+   闩锁：<body> 挂一条 1ms 的暂停关键帧把 --live 钉在 1；用户第一次按下页面任何地方（:active），
+   或重打、撕票、签名、点卡、切筛选，关键帧放行跑完并停在 --live: 0，之后哪怕回到初始态也不再自己动 */
+@property --live { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --sp { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --df { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --dy { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --dr { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --dfo { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --dtt { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --gl { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --gx { syntax: "<number>"; inherits: false; initial-value: 100; }
+@property --led { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --hd { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --hx { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --lift { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sh { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --pulse { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --mh { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --cs { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --ca { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+@keyframes ps-latch { from { --live: 1; } to { --live: 0; } }
+@keyframes ps-scroll { from { --sp: 0; } to { --sp: 1; } }
+
+/* 01 长票：首轮沿用上电 1.65s 顿挫吐纸，随后 8.2s 一圈 —— 停稳观赏 52%（垂摆 ±.45° + 配速曲线微光）→ 撕离下滑淡出 14% → 收进槽内 10% → 十步步进吐纸 24% */
+@keyframes ps-loop {
+  0% { --df: 0%; --dy: 0px; --dr: 0deg; --dfo: 0; animation-timing-function: ease-in-out; }
+  13% { --dr: .45deg; animation-timing-function: ease-in-out; }
+  39% { --dr: -.45deg; animation-timing-function: ease-in-out; }
+  52% { --df: 0%; --dy: 0px; --dr: 0deg; --dfo: 0; --dtt: 0; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  54.6% { --dtt: 0; }
+  54.8% { --dtt: 1; }
+  55% { --dy: -5px; --dr: .25deg; --dfo: 0; animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
+  66% { --df: 0%; --dy: 132px; --dr: -1.9deg; --dfo: 1; --dtt: 1; }
+  66.1% { --df: -100%; --dy: 0px; --dr: 0deg; --dfo: 0; --dtt: 0; }
+  76% { --df: -100%; animation-timing-function: steps(10, end); }
+  100% { --df: 0%; --dy: 0px; --dr: 0deg; --dfo: 0; }
+}
+@keyframes ps-glint {
+  0%, 6% { --gl: 0; --gx: 100; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  10% { --gl: 1; }
+  40% { --gl: 1; }
+  46% { --gl: 0; --gx: -12; }
+  100% { --gl: 0; --gx: -12; }
+}
+@keyframes ps-led {
+  0% { --led: 0; animation-timing-function: ease-in-out; }
+  13% { --led: .62; animation-timing-function: ease-in-out; }
+  26% { --led: 0; animation-timing-function: ease-in-out; }
+  39% { --led: .62; animation-timing-function: ease-in-out; }
+  52% { --led: 0; }
+  66% { --led: .15; }
+  66.1% { --led: .7; }
+  76% { --led: .7; }
+  76.1% { --led: 0; }
+  100% { --led: 0; }
+}
+@keyframes ps-head {
+  0%, 75.9% { --hd: 0; --hx: 0%; }
+  77% { --hd: 1; animation-timing-function: ease-in-out; }
+  82% { --hx: 100%; animation-timing-function: ease-in-out; }
+  88% { --hx: 0%; animation-timing-function: ease-in-out; }
+  94% { --hx: 100%; animation-timing-function: ease-in-out; }
+  99% { --hd: 1; }
+  100% { --hd: 0; --hx: 0%; }
+}
+
+.p-receipt .receipt {
+  --g: calc(var(--live) * clamp(0, 1 - var(--sp) * 25, 1));
+  transform-origin: 50% -18px;
+  translate: 0 calc((var(--df) + var(--dy)) * var(--g));
+  rotate: calc(var(--dr) * var(--g));
+  opacity: calc(1 - var(--dfo) * var(--g));
+}
+.p-receipt .teeth-top { opacity: calc(var(--dtt) * var(--g, 0)); }
+.pace .pg { fill: none; stroke: #F0A04B; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 10 90; stroke-dashoffset: calc(var(--gx) * 1); opacity: calc(var(--gl) * var(--g, 0) * .6); }
+.p-receipt .slot::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F4A640;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), 0 0 7px 1px rgba(244, 166, 64, .6);
+  opacity: calc(1 - var(--led) * var(--live));
+}
+.p-receipt .shade::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 1px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(240, 150, 60, 0), rgba(240, 150, 60, .8) 50%, rgba(240, 150, 60, 0)) no-repeat;
+  background-size: 42% 100%;
+  background-position: var(--hx) 0;
+  filter: blur(.7px);
+  opacity: calc(var(--hd) * var(--live));
+}
+
+/* 02 档案：浮起巡检波按卡错峰 0.45s，同时前景清晰层（c1 主卡呼吸 + 弹出菜单三项依次柔光巡检 + 目标进度微光 + 底部黑按钮轻扫与箭头微推）同步律动；一碰立刻锁存归静 */
+@keyframes ps-wave {
+  0% { --lift: 0; --sh: 1; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  10% { --lift: 1; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  24% { --lift: 0; --sh: 0; }
+  100% { --lift: 0; --sh: 0; }
+}
+@keyframes ps-menu-hi {
+  0% { --mh: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  10% { --mh: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  26% { --mh: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 100% { --mh: 0; }
+}
+@keyframes ps-cta-sweep {
+  0%, 15% { --cs: 1; --ca: 0; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  52% { --cs: 0; --ca: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  72%, 100% { --cs: 0; --ca: 0; }
+}
+@keyframes ps-pulse {
+  0% { --pulse: 0; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  60% { --pulse: 1; }
+  100% { --pulse: 1; }
+}
+.runs .card {
+  translate: 0 calc(var(--lift) * var(--live) * -6px);
+  box-shadow: 0 calc(var(--lift) * var(--live) * 12px) calc(var(--lift) * var(--live) * 22px) rgba(20, 20, 18, calc(var(--lift) * var(--live) * .22)), 0 calc(var(--lift) * var(--live) * 1px) calc(var(--lift) * var(--live) * 2px) rgba(20, 20, 18, calc(var(--lift) * var(--live) * .08));
+  background-image: linear-gradient(112deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, calc(var(--live) * .92)) 50%, rgba(255, 255, 255, 0) 66%);
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  background-position: calc(var(--sh) * 100%) 0;
+}
+.runs-sub::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 7px 1px 1px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: #D9452F;
+  box-shadow: 0 0 0 calc(var(--pulse) * var(--live) * 6px) rgba(217, 69, 47, calc((1 - var(--pulse)) * var(--live) * .34));
+}
+
+/* 03 照片短票：#f0 隐藏初始态 8.8s 轮播四滤镜（每 2.2s 一种，竖向热敏扫光带显影 + 底部滑块同步）；点任一滤镜钮立刻锁死 */
+#f0:checked ~ .paper-vp .art-dot { display: block; }
+#f0:checked ~ .paper-vp .t-dot { display: inline; }
+#f0:checked ~ .paper-vp .nx-dot { display: grid; }
+#f0:checked ~ .dock .cf-dot span { color: var(--ink); background: #FFFFFF; box-shadow: 0 0 0 .5px rgba(20, 20, 18, .1), 0 2px 6px rgba(20, 20, 18, .1); }
+.chip-f { position: relative; }
+.chips::before { content: ""; position: absolute; top: 3px; left: 3px; width: calc((100% - 6px) / 4); height: 30px; border-radius: 15px; background: #FFFFFF; box-shadow: 0 0 0 .5px rgba(20, 20, 18, .1), 0 2px 6px rgba(20, 20, 18, .1); opacity: 0; pointer-events: none; }
+@keyframes ps-film {
+  0% { clip-path: inset(0 0 100% 0); z-index: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  8% { clip-path: inset(0 0 0 0); z-index: 1; }
+  25% { clip-path: inset(0 0 0 0); z-index: 1; }
+  25.1% { z-index: 0; }
+  33% { clip-path: inset(0 0 0 0); z-index: 0; }
+  33.1% { clip-path: inset(0 0 100% 0); }
+  100% { clip-path: inset(0 0 100% 0); z-index: 0; }
+}
+@keyframes ps-scan {
+  0% { transform: translateY(-20px); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  8% { transform: translateY(259px); opacity: 1; }
+  9% { transform: translateY(277px); opacity: 0; }
+  100% { transform: translateY(277px); opacity: 0; }
+}
+@keyframes ps-vis { 0%, 25% { visibility: visible; } 25.01%, 100% { visibility: hidden; } }
+@keyframes ps-chip { 0% { color: #5E5E5A; } 3% { color: #141414; } 25% { color: #141414; } 28% { color: #5E5E5A; } 100% { color: #5E5E5A; } }
+@keyframes ps-pill {
+  0% { transform: translateX(300%); animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
+  4% { transform: translateX(0); }
+  25% { transform: translateX(0); animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
+  29% { transform: translateX(100%); }
+  50% { transform: translateX(100%); animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
+  54% { transform: translateX(200%); }
+  75% { transform: translateX(200%); animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
+  79% { transform: translateX(300%); }
+  100% { transform: translateX(300%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .p-receipt, .p-runs { animation: ps-latch 1ms linear forwards paused; }
+  .p-receipt:active, .p-receipt:has(#re-b:checked, #tear:checked, #sign:checked),
+  .p-runs:active:not(:has(.grid:active)), .p-runs:has(#fo:checked, #fi:checked, input[name="sel"]:not(#c1):checked) { animation-play-state: running; }
+  /* 按在会浮动的卡格里：先原地定住（不让卡片在手指下跳走、点空），松手后由所选状态接管 */
+  .p-runs .grid:active .card { animation-play-state: paused; }
+  .p-receipt .roll { animation: ps-scroll linear both; animation-timeline: scroll(nearest block); }
+  .p-receipt .roll .receipt { animation: feed-a 1.65s cubic-bezier(.32, .04, .2, 1) both, ps-loop 8.2s linear 1.65s infinite; }
+  .p-receipt .pace .pg { animation: ps-glint 8.2s linear 1.65s infinite; }
+  .p-receipt .slot::before { animation: ps-led 8.2s linear 1.65s infinite; }
+  .p-receipt .shade::after { animation: ps-head 8.2s linear 1.65s infinite; }
+
+  .runs .card { animation: ps-wave 7.2s linear .7s infinite; }
+  .k2 .card { animation-delay: 1.15s; } .k3 .card { animation-delay: 1.6s; } .k4 .card { animation-delay: 2.05s; } .k5 .card { animation-delay: 2.5s; }
+  .k6 .card { animation-delay: 2.95s; } .k7 .card { animation-delay: 3.4s; } .k8 .card { animation-delay: 3.85s; } .k9 .card { animation-delay: 4.3s; }
+  #c1:checked ~ .runs .k1 .card {
+    animation: ps-wave 4.2s linear .4s infinite;
+    translate: 0 calc(var(--lift) * var(--live) * -5px);
+    box-shadow: 0 calc(10px + var(--lift) * var(--live) * 10px) calc(24px + var(--lift) * var(--live) * 14px) rgba(20, 20, 18, calc(.09 + var(--lift) * var(--live) * .12)), 0 1px 2px rgba(20, 20, 18, .06);
+  }
+  .p-runs .menu a {
+    border-radius: 10px;
+    background-color: rgba(20, 20, 18, calc(var(--mh) * var(--live) * .09));
+    animation: ps-menu-hi 4.5s linear .5s infinite;
+  }
+  .p-runs .menu a:nth-child(2) { animation-delay: 2.0s; }
+  .p-runs .menu a:nth-child(3) { animation-delay: 3.5s; }
+  .p-runs .menu a .ic-s { translate: calc(var(--mh) * var(--live) * 3px) 0; }
+  .p-runs .goal-track i {
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 32%, rgba(255, 224, 178, calc(var(--live) * .62)) 50%, rgba(255, 255, 255, 0) 68%);
+    background-repeat: no-repeat;
+    background-size: 260% 100%;
+    background-position: calc(var(--cs) * 100%) 0;
+    animation: fill 1s cubic-bezier(.2, .9, .25, 1) .3s both, ps-cta-sweep 3.8s linear 1.1s infinite;
+  }
+  .p-runs .runs .cta {
+    background-image: linear-gradient(110deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, calc(var(--live) * .2)) 50%, rgba(255, 255, 255, 0) 64%);
+    background-repeat: no-repeat;
+    background-size: 280% 100%;
+    background-position: calc(var(--cs) * 100%) 0;
+    animation: ps-cta-sweep 3.8s linear .9s infinite;
+  }
+  .p-runs .runs .cta .ic:last-child { translate: calc(var(--ca) * var(--live) * 4px) 0; animation: ps-cta-sweep 3.8s linear .9s infinite; }
+  .runs-sub::before { animation: ps-pulse 2.4s linear .6s infinite; }
+
+  #f0:checked ~ .paper-vp .art { display: block; animation: ps-film 8.8s linear -.7s infinite; }
+  #f0:checked ~ .paper-vp .art .scan { height: 20px; animation: ps-scan 8.8s linear infinite; animation-delay: inherit; }
+  #f0:checked ~ .paper-vp .ph-tag { display: grid; align-items: center; justify-items: center; }
+  #f0:checked ~ .paper-vp .ph-tag b { grid-area: 1 / 1; display: block; animation: ps-vis 8.8s linear -.7s infinite; }
+  #f0:checked ~ .paper-vp .ph-next { display: grid; animation: ps-vis 8.8s linear -.7s infinite; }
+  #f0:checked ~ .dock .chip-f span { color: #5E5E5A; background: transparent; box-shadow: none; animation: ps-chip 8.8s linear -.7s infinite; }
+  #f0:checked ~ .dock .chips::before { opacity: 1; animation: ps-pill 8.8s linear -.7s infinite; }
+  #f0:checked ~ .paper-vp .art-ascii, #f0:checked ~ .paper-vp .ph-tag .t-ascii, #f0:checked ~ .paper-vp .nx-ascii, #f0:checked ~ .dock .cf-ascii span { animation-delay: -7.3s; }
+  #f0:checked ~ .paper-vp .art-candy, #f0:checked ~ .paper-vp .ph-tag .t-candy, #f0:checked ~ .paper-vp .nx-candy, #f0:checked ~ .dock .cf-candy span { animation-delay: -5.1s; }
+  #f0:checked ~ .paper-vp .art-lcd, #f0:checked ~ .paper-vp .ph-tag .t-lcd, #f0:checked ~ .paper-vp .nx-lcd, #f0:checked ~ .dock .cf-lcd span { animation-delay: -2.9s; }
+}
+
 /* —— 减弱动态（画廊官图模式）：小票直接停在完全吐出的终点姿态，签名完整呈现 —— */
 @media (prefers-reduced-motion: reduce) {
   .receipt, .roll, .receipt.tail, .art, .cell, .goal-track i { animation: none !important; }
