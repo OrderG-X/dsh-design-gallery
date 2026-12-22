@@ -1,168 +1,71 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="dsh-design" content="app">
-<title>对话记录 · 回响 Echo</title>
-<link rel="stylesheet" href="tokens.css">
+<title>对话记录 · 回响</title>
 <link rel="stylesheet" href="app.css">
-<style>
-  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0 var(--sp-4); }
-  .head h1 { font-size: var(--fs-xl); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
-  .head .label { display: block; margin-bottom: 4px; }
-
-  .search { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: var(--r-pill); background: var(--stone); font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
-  .search .ico { color: var(--ink-2); }
-  .search .key { margin-left: auto; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-xs); line-height: 24px; color: var(--muted); }
-
-  .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: var(--sp-3); }
-  .fc { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; border-radius: 28px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); line-height: 1.25; }
-  .fc b { font-size: var(--fs-lg); font-weight: 700; }
-  .fc span { font-size: var(--fs-xs); color: var(--muted); font-weight: 500; white-space: nowrap; }
-  .fc.on { background: var(--ink); box-shadow: none; color: var(--on-ink); }
-  .fc.on span { color: var(--on-ink); }
-
-  .split { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: var(--sp-3); }
-  .split i { height: 6px; border-radius: 2px; background: var(--indigo); }
-  .split .v { background: var(--ink); }
-  .split .p { background: var(--line-2); }
-  .split-key { display: flex; gap: var(--sp-3); margin-top: 6px; }
-  .split-key span { display: inline-flex; align-items: center; gap: 6px; }
-  .split-key i { width: 8px; height: 8px; border-radius: 2px; background: var(--indigo); }
-  .split-key .v { background: var(--ink); }
-  .split-key .p { background: var(--line-2); }
-
-  .grp { display: flex; align-items: baseline; justify-content: space-between; padding: var(--sp-6) 0 var(--sp-2); }
-  .grp h2 { font-size: var(--fs-sm); font-weight: 600; }
-
-  .list { border-radius: var(--r-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
-  .row { display: flex; align-items: center; gap: var(--sp-3); min-height: 72px; padding: 12px 12px 12px 14px; }
-  .row + .row { border-top: 1px solid var(--line); }
-  .kind { flex: 0 0 40px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--stone); color: var(--ink-2); }
-  .kind.r { background: var(--indigo-tint); color: var(--indigo-text); }
-  .row-txt { flex: 1; min-width: 0; }
-  .row-txt b { display: block; font-size: var(--fs-md); font-weight: 600; line-height: 1.4; white-space: nowrap; }
-  .row-txt .meta { display: block; margin-top: 2px; white-space: nowrap; }
-  .row-txt .t { color: var(--ink-2); font-weight: 600; }
-  .row-txt .r { color: var(--indigo-text); }
-  .row .end { flex: 0 0 20px; color: var(--muted); }
-  .row .pin { flex: 0 0 20px; color: var(--indigo); }
-
-  .tail { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); margin-top: var(--sp-4); font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
-  .tail b { color: var(--ink); font-weight: 600; }
-</style>
+<link rel="stylesheet" href="history.css">
 </head>
 <body>
-<svg class="sprite" aria-hidden="true">
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 6.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H11l-4.5 4v-4h0a3 3 0 0 1-2-2.8z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></symbol>
-  <symbol id="i-voice" viewBox="0 0 24 24"><path d="M3.5 12h1.5M7.5 8.5v7M11 5v14M14.5 8v8M18 10.5v3M20.5 12h0"/></symbol>
-  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/><path d="M12 8v4.2l2.8 1.8"/></symbol>
-  <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 4.5H7.5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V12"/><path d="M17.3 3.8a1.8 1.8 0 0 1 2.6 2.6L13 13.3l-3.3.7.7-3.3z"/></symbol>
-  <symbol id="i-scan" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M13.5 3.5v4.5H18M8.5 12.5h7M8.5 16h4.5"/></symbol>
-  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
-  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-3.8L6 20V5.5a1 1 0 0 1 1-1z"/></symbol>
-  <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5v4M12 15v4M7 12h0M17 12h0"/></symbol>
-</svg>
-
-<header class="status" aria-hidden="true">
-  <span class="status-time">09:41</span>
-  <span class="status-icons">
-    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
-    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
-    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
-  </span>
-</header>
-
-<main class="page">
-  <header class="head">
-    <div>
-      <span class="label">回响 Echo · 12 月</span>
-      <h1>对话记录</h1>
-    </div>
-    <a class="icon-btn line" href="01-chat.html" aria-label="新建会话"><svg class="ico"><use href="#i-new"/></svg></a>
-  </header>
-
-  <div class="search" role="search"><svg class="ico ico-sm"><use href="#i-scan"/></svg>搜索对话、来源与收藏<span class="key mono">全文</span></div>
-
-  <div class="filters" aria-label="按类型筛选">
-    <a class="fc on" href="03-history.html" aria-current="true"><b class="mono">12</b><span>全部</span></a>
-    <a class="fc" href="03-history.html"><b class="mono">5</b><span>深度研究</span></a>
-    <a class="fc" href="03-history.html"><b class="mono">4</b><span>语音速记</span></a>
-    <a class="fc" href="03-history.html"><b class="mono">3</b><span>识图解析</span></a>
-  </div>
-  <div class="split" aria-hidden="true">
-    <i></i><i></i><i></i><i></i><i></i>
-    <i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i>
-    <i class="p"></i><i class="p"></i><i class="p"></i>
-  </div>
-  <p class="split-key meta"><span><i></i>研究 5</span><span><i class="v"></i>语音 4</span><span><i class="p"></i>识图 3</span><span class="mono">5 + 4 + 3 = 12</span></p>
-
-  <div class="grp"><h2>今天</h2><span class="label">2 条</span></div>
-  <ul class="list">
-    <li><a class="row" href="02-voice.html">
-      <span class="kind"><svg class="ico ico-sm"><use href="#i-voice"/></svg></span>
-      <span class="row-txt">
-        <b>架构评审英文语音速记</b>
-        <span class="meta"><span class="t">语音速记</span> · <span class="mono">01:42</span> · <span class="mono">09:39</span> 进行中</span>
-      </span>
-      <svg class="ico ico-sm end"><use href="#i-chev"/></svg>
-    </a></li>
-    <li><a class="row" href="01-chat.html">
-      <span class="kind r"><svg class="ico ico-sm"><use href="#i-doc"/></svg></span>
-      <span class="row-txt">
-        <b>固液混合与半固态电池成本对比</b>
-        <span class="meta"><span class="r">深度研究</span> · 4 个来源 · <span class="mono">09:38</span></span>
-      </span>
-      <svg class="ico ico-sm pin" aria-label="已收藏"><use href="#i-pin"/></svg>
-    </a></li>
-  </ul>
-
-  <div class="grp"><h2>本周</h2><span class="label">4 条</span></div>
-  <ul class="list">
-    <li><a class="row" href="01-chat.html">
-      <span class="kind"><svg class="ico ico-sm"><use href="#i-image"/></svg></span>
-      <span class="row-txt">
-        <b>配电柜铭牌照片识别</b>
-        <span class="meta"><span class="t">识图解析</span> · 3 张图 · 周四 <span class="mono">16:20</span></span>
-      </span>
-      <svg class="ico ico-sm end"><use href="#i-chev"/></svg>
-    </a></li>
-    <li><a class="row" href="01-chat.html">
-      <span class="kind r"><svg class="ico ico-sm"><use href="#i-doc"/></svg></span>
-      <span class="row-txt">
-        <b>固态电解质专利布局梳理</b>
-        <span class="meta"><span class="r">深度研究</span> · 7 个来源 · 周三 <span class="mono">21:05</span></span>
-      </span>
-      <svg class="ico ico-sm pin" aria-label="已收藏"><use href="#i-pin"/></svg>
-    </a></li>
-    <li><a class="row" href="02-voice.html">
-      <span class="kind"><svg class="ico ico-sm"><use href="#i-voice"/></svg></span>
-      <span class="row-txt">
-        <b>供应商周会中文速记</b>
-        <span class="meta"><span class="t">语音速记</span> · <span class="mono">12:36</span> · 周二 <span class="mono">10:02</span></span>
-      </span>
-      <svg class="ico ico-sm end"><use href="#i-chev"/></svg>
-    </a></li>
-    <li><a class="row" href="01-chat.html">
-      <span class="kind"><svg class="ico ico-sm"><use href="#i-image"/></svg></span>
-      <span class="row-txt">
-        <b>白板公式拍照推导</b>
-        <span class="meta"><span class="t">识图解析</span> · 1 张图 · 周一 <span class="mono">14:47</span></span>
-      </span>
-      <svg class="ico ico-sm end"><use href="#i-chev"/></svg>
-    </a></li>
-  </ul>
-
-  <p class="tail"><span>已显示 <b class="mono">6 / 12 条</b></span><span>·</span><span>上滑加载更早的 6 条</span></p>
+<main class="app hist">
+<div class="bar"><time>9:46</time><svg viewBox="0 0 46 14" width="46" height="14" aria-hidden="true"><path fill="currentColor" d="M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 0h3v14h-3zM24 1h18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H24a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm.5 1.5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h17a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1zM25 4h12v6H25zM45 5h1v4h-1z" fill-rule="evenodd"/></svg></div>
+<header class="top"><svg class="wm" viewBox="0 0 153 105" role="img" aria-label="回响"><defs><mask id="mwm"><path fill="#fff" d="M0 0h153v105H0z"/><path d="M36.3 0h4v17h-4zM36.3 88h4v17h-4zM103 60h12v4h-12zM134 60h16v4h-16z"/></mask></defs><path mask="url(#mwm)" fill="currentColor" d="M8.3 6.6H68.2Q69.6 6.6 70.6 7.6Q71.6 8.6 71.6 10V87.5Q71.6 88.9 71 90.7Q70.3 92.4 69.4 93.6L67.4 95.7Q66.4 96.8 64.8 97.6Q63.1 98.4 61.6 98.4H8.3Q6.9 98.4 5.9 97.3Q4.9 96.3 4.9 94.9V10Q4.9 8.6 5.9 7.6Q6.9 6.6 8.3 6.6ZM14.2 19.3V85.6Q14.2 87.1 15.2 88.1Q16.2 89.1 17.7 89.1H58.8Q60.3 89.1 61.3 88.1Q62.3 87.1 62.3 85.6V19.3Q62.3 17.9 61.3 16.8Q60.3 15.8 58.8 15.8H17.7Q16.2 15.8 15.2 16.8Q14.2 17.9 14.2 19.3ZM21.8 77.4V28Q21.8 26.5 22.6 25.5Q23.4 24.5 24.6 24.5H51.8Q53.1 24.5 54 25.5Q54.9 26.5 54.9 28V69.9Q54.9 71.4 54.2 73.1Q53.5 74.8 52.4 75.9L50 78.4Q48.8 79.4 47.1 80.2Q45.3 80.9 43.9 80.9H25.2Q23.8 80.9 22.8 79.8Q21.8 78.8 21.8 77.4ZM34.5 71.5H42.2Q43.6 71.5 44.7 70.5Q45.7 69.5 45.7 68.1V37.2Q45.7 35.8 44.7 34.8Q43.6 33.7 42.2 33.7H34.5Q33.1 33.7 32 34.8Q31 35.8 31 37.2V68.1Q31 69.5 32 70.5Q33.1 71.5 34.5 71.5ZM113 21.8Q113 22.7 114.1 23.4Q115.2 24 116.6 24H145.2Q146.3 24 147.2 25Q148 26.1 148 27.6V87.6Q148 89 147.3 90.8Q146.7 92.6 145.7 93.7L143.8 95.7Q142.8 96.8 141.2 97.6Q139.6 98.4 138.2 98.4Q136.8 98.4 135.9 97.4Q135 96.4 135 94.9V92.7Q135 91.2 135.7 90.2Q136.3 89.1 137.3 89.1Q138.3 89.1 139 88.1Q139.7 87.1 139.7 85.6V36.7Q139.7 35.3 138.6 34.3Q137.5 33.3 136.1 33.3H116.6Q115.2 33.3 114.1 34.3Q113 35.3 113 36.7V94.9Q113 96.3 112 97.3Q111 98.4 109.6 98.4H108.2Q106.7 98.4 105.7 97.3Q104.7 96.3 104.7 94.9V13.8Q104.7 12.3 105.3 11.3Q106 10.3 107 10.3H136.1Q137.6 10.3 138.6 9.7Q139.7 9.2 139.7 8.4Q139.7 7.6 140.7 7.1Q141.6 6.6 143.1 6.6H144.5Q146 6.6 147 7.4Q148 8.2 148 9.3Q148 10.4 147.3 12Q146.7 13.7 145.8 14.8L143.8 16.9Q142.8 18 141.1 18.9Q139.4 19.7 138 19.7H116.6Q115.2 19.7 114.1 20.4Q113 21 113 21.8ZM81.4 94.9V10.3Q81.4 8.8 82.2 7.8Q83.1 6.9 84.5 6.9H99.9Q101.1 6.9 102 7.9Q102.9 8.9 102.9 10.3V87.6Q102.9 89 102.2 90.8Q101.6 92.6 100.6 93.7L98.8 95.7Q97.6 96.9 96 97.7Q94.4 98.4 93 98.4H84.8Q83.4 98.4 82.4 97.3Q81.4 96.3 81.4 94.9ZM92.1 89.1Q93.2 89.1 94 88.1Q94.7 87.1 94.7 85.6V19.7Q94.7 18.2 94 17.2Q93.2 16.2 92.1 16.2Q91.2 16.2 90.5 17.2Q89.8 18.2 89.8 19.7V85.6Q89.8 87.1 90.5 88.1Q91.2 89.1 92.1 89.1ZM134 87.8 133 88.8Q132 90 130.3 90.8Q128.7 91.6 127.3 91.6H120Q118.6 91.6 117.6 90.5Q116.6 89.5 116.6 88.1V42.3Q116.6 40.9 117.5 39.9Q118.3 38.9 119.5 38.9H133.2Q134.4 38.9 135.3 39.9Q136.2 40.9 136.2 42.3V81.6Q136.2 83.1 135.5 84.9Q134.8 86.8 134 87.8ZM128.7 79.7V50.8Q128.7 49.3 128.1 48.3Q127.4 47.3 126.4 47.3Q125.3 47.3 124.7 48.3Q124 49.3 124 50.8V79.7Q124 81.2 124.7 82.2Q125.3 83.2 126.4 83.2Q127.4 83.2 128.1 82.2Q128.7 81.1 128.7 79.7Z"/></svg><h1 class="vh">对话记录</h1><p>2026 年 12 月 5 日到 16 日</p></header>
+<fieldset class="tabs"><legend class="vh">只看一类</legend><label class="all"><input class="vh" type="radio" name="kind" id="t-all" checked>全部 <b>12</b></label><label class="r"><input class="vh" type="radio" name="kind" id="t-r">研究 <b>5</b></label><label class="v"><input class="vh" type="radio" name="kind" id="t-v">语音 <b>4</b></label><label class="p"><input class="vh" type="radio" name="kind" id="t-p">识图 <b>3</b></label></fieldset>
+<fieldset class="cab"><legend class="vh">拉开哪一天的抽屉</legend>
+<label class="cell has-r has-v"><input class="vh" type="radio" name="day" id="d16" checked><span class="fl"><i class="flag r">研</i><i class="flag v">音</i></span><span class="lb"><b>16</b>周三</span></label>
+<label class="cell has-p"><input class="vh" type="radio" name="day" id="d15"><span class="fl"><i class="flag p">图</i></span><span class="lb"><b>15</b>周二</span></label>
+<label class="cell has-v has-r"><input class="vh" type="radio" name="day" id="d14"><span class="fl"><i class="flag v">音</i><i class="flag r">研</i></span><span class="lb"><b>14</b>周一</span></label>
+<label class="cell"><input class="vh" type="radio" name="day" id="d13"><span class="fl"></span><span class="lb"><b>13</b>周日</span></label>
+<label class="cell has-p"><input class="vh" type="radio" name="day" id="d12"><span class="fl"><i class="flag p">图</i></span><span class="lb"><b>12</b>周六</span></label>
+<label class="cell has-v"><input class="vh" type="radio" name="day" id="d11"><span class="fl"><i class="flag v">音</i></span><span class="lb"><b>11</b>周五</span></label>
+<label class="cell has-p has-r"><input class="vh" type="radio" name="day" id="d10"><span class="fl"><i class="flag p">图</i><i class="flag r">研</i></span><span class="lb"><b>10</b>周四</span></label>
+<label class="cell"><input class="vh" type="radio" name="day" id="d9"><span class="fl"></span><span class="lb"><b>9</b>周三</span></label>
+<label class="cell has-r"><input class="vh" type="radio" name="day" id="d8"><span class="fl"><i class="flag r">研</i></span><span class="lb"><b>8</b>周二</span></label>
+<label class="cell has-v"><input class="vh" type="radio" name="day" id="d7"><span class="fl"><i class="flag v">音</i></span><span class="lb"><b>7</b>周一</span></label>
+<label class="cell"><input class="vh" type="radio" name="day" id="d6"><span class="fl"></span><span class="lb"><b>6</b>周日</span></label>
+<label class="cell has-r"><input class="vh" type="radio" name="day" id="d5"><span class="fl"><i class="flag r">研</i></span><span class="lb"><b>5</b>周六</span></label>
+<input class="vh" type="radio" name="day" id="d0" aria-label="全部推回去">
+</fieldset>
+<div class="foot"><svg class="big" viewBox="0 0 153 105" role="img" aria-label="回响"><defs><mask id="mbig"><path fill="#fff" d="M0 0h153v105H0z"/><path d="M36.3 0h4v17h-4zM36.3 88h4v17h-4zM103 60h12v4h-12zM134 60h16v4h-16z"/></mask></defs><path mask="url(#mbig)" fill="currentColor" d="M8.3 6.6H68.2Q69.6 6.6 70.6 7.6Q71.6 8.6 71.6 10V87.5Q71.6 88.9 71 90.7Q70.3 92.4 69.4 93.6L67.4 95.7Q66.4 96.8 64.8 97.6Q63.1 98.4 61.6 98.4H8.3Q6.9 98.4 5.9 97.3Q4.9 96.3 4.9 94.9V10Q4.9 8.6 5.9 7.6Q6.9 6.6 8.3 6.6ZM14.2 19.3V85.6Q14.2 87.1 15.2 88.1Q16.2 89.1 17.7 89.1H58.8Q60.3 89.1 61.3 88.1Q62.3 87.1 62.3 85.6V19.3Q62.3 17.9 61.3 16.8Q60.3 15.8 58.8 15.8H17.7Q16.2 15.8 15.2 16.8Q14.2 17.9 14.2 19.3ZM21.8 77.4V28Q21.8 26.5 22.6 25.5Q23.4 24.5 24.6 24.5H51.8Q53.1 24.5 54 25.5Q54.9 26.5 54.9 28V69.9Q54.9 71.4 54.2 73.1Q53.5 74.8 52.4 75.9L50 78.4Q48.8 79.4 47.1 80.2Q45.3 80.9 43.9 80.9H25.2Q23.8 80.9 22.8 79.8Q21.8 78.8 21.8 77.4ZM34.5 71.5H42.2Q43.6 71.5 44.7 70.5Q45.7 69.5 45.7 68.1V37.2Q45.7 35.8 44.7 34.8Q43.6 33.7 42.2 33.7H34.5Q33.1 33.7 32 34.8Q31 35.8 31 37.2V68.1Q31 69.5 32 70.5Q33.1 71.5 34.5 71.5ZM113 21.8Q113 22.7 114.1 23.4Q115.2 24 116.6 24H145.2Q146.3 24 147.2 25Q148 26.1 148 27.6V87.6Q148 89 147.3 90.8Q146.7 92.6 145.7 93.7L143.8 95.7Q142.8 96.8 141.2 97.6Q139.6 98.4 138.2 98.4Q136.8 98.4 135.9 97.4Q135 96.4 135 94.9V92.7Q135 91.2 135.7 90.2Q136.3 89.1 137.3 89.1Q138.3 89.1 139 88.1Q139.7 87.1 139.7 85.6V36.7Q139.7 35.3 138.6 34.3Q137.5 33.3 136.1 33.3H116.6Q115.2 33.3 114.1 34.3Q113 35.3 113 36.7V94.9Q113 96.3 112 97.3Q111 98.4 109.6 98.4H108.2Q106.7 98.4 105.7 97.3Q104.7 96.3 104.7 94.9V13.8Q104.7 12.3 105.3 11.3Q106 10.3 107 10.3H136.1Q137.6 10.3 138.6 9.7Q139.7 9.2 139.7 8.4Q139.7 7.6 140.7 7.1Q141.6 6.6 143.1 6.6H144.5Q146 6.6 147 7.4Q148 8.2 148 9.3Q148 10.4 147.3 12Q146.7 13.7 145.8 14.8L143.8 16.9Q142.8 18 141.1 18.9Q139.4 19.7 138 19.7H116.6Q115.2 19.7 114.1 20.4Q113 21 113 21.8ZM81.4 94.9V10.3Q81.4 8.8 82.2 7.8Q83.1 6.9 84.5 6.9H99.9Q101.1 6.9 102 7.9Q102.9 8.9 102.9 10.3V87.6Q102.9 89 102.2 90.8Q101.6 92.6 100.6 93.7L98.8 95.7Q97.6 96.9 96 97.7Q94.4 98.4 93 98.4H84.8Q83.4 98.4 82.4 97.3Q81.4 96.3 81.4 94.9ZM92.1 89.1Q93.2 89.1 94 88.1Q94.7 87.1 94.7 85.6V19.7Q94.7 18.2 94 17.2Q93.2 16.2 92.1 16.2Q91.2 16.2 90.5 17.2Q89.8 18.2 89.8 19.7V85.6Q89.8 87.1 90.5 88.1Q91.2 89.1 92.1 89.1ZM134 87.8 133 88.8Q132 90 130.3 90.8Q128.7 91.6 127.3 91.6H120Q118.6 91.6 117.6 90.5Q116.6 89.5 116.6 88.1V42.3Q116.6 40.9 117.5 39.9Q118.3 38.9 119.5 38.9H133.2Q134.4 38.9 135.3 39.9Q136.2 40.9 136.2 42.3V81.6Q136.2 83.1 135.5 84.9Q134.8 86.8 134 87.8ZM128.7 79.7V50.8Q128.7 49.3 128.1 48.3Q127.4 47.3 126.4 47.3Q125.3 47.3 124.7 48.3Q124 49.3 124 50.8V79.7Q124 81.2 124.7 82.2Q125.3 83.2 126.4 83.2Q127.4 83.2 128.1 82.2Q128.7 81.1 128.7 79.7Z"/></svg><p class="m-all">12 张都收好了。点一格，拉开那天。</p><p class="m-r">研究 5 张，在亮着的 5 格里。</p><p class="m-v">语音 4 张，在亮着的 4 格里。</p><p class="m-p">识图 3 张，在亮着的 3 格里。</p></div>
+<section class="tray" id="y16" aria-label="12 月 16 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">16 日周三，2 张</span><span class="m-r">16 日周三，研究 1 张</span><span class="m-v">16 日周三，语音 1 张</span><span class="m-p">16 日没有识图，研究、语音各 1 张</span></p>
+<details class="kc is-r" name="day16"><summary><i class="flag r" aria-hidden="true">研</i><b>旧木窗漏风，先贴密封条还是直接换窗？</b><small>研究，9:12</small></summary><p>先贴。3 卷 96 元，上个冬天的气费省下 4% 就回本；全换 7,200 元，最快 3 年。后面夹着 2 张附页。<a href="01-chat.html">抽出这张卡</a></p></details>
+<details class="kc is-v" name="day16"><summary><i class="flag v" aria-hidden="true">音</i><b>和印厂通话：笔记本封面</b><small>语音，9:41，2 分 18 秒</small></summary><p>封面样 18 日周五寄，22 日周二到；改动最晚 24 日周四给；明年 1 月 11 日周一先出 500 本。<a href="02-voice.html#cun">看打字卡</a></p></details>
+<div class="plate"><p><b>16 日</b>周三</p><label for="d0">推回去</label></div></section>
+<section class="tray" id="y15" aria-label="12 月 15 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">15 日周二，1 张</span><span class="m-r">15 日没有研究，有 1 张识图</span><span class="m-v">15 日没有语音，有 1 张识图</span><span class="m-p">15 日周二，识图 1 张</span></p>
+<details class="kc is-p" name="day15"><summary><i class="flag p" aria-hidden="true">图</i><b>电表箱照片：哪个开关管厨房？</b><small>识图，19:20</small></summary><p>上排左起第 4 个，旁边的贴纸写着厨房。第 6 个没贴字，拉闸前先试一下。</p></details>
+<div class="plate"><p><b>15 日</b>周二</p><label for="d0">推回去</label></div></section>
+<section class="tray" id="y14" aria-label="12 月 14 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">14 日周一，2 张</span><span class="m-r">14 日周一，研究 1 张</span><span class="m-v">14 日周一，语音 1 张</span><span class="m-p">14 日没有识图，语音、研究各 1 张</span></p>
+<details class="kc is-v" name="day14"><summary><i class="flag v" aria-hidden="true">音</i><b>周一排期会</b><small>语音，10:00，12 分 40 秒</small></summary><p>封面样本周五寄；展台明年 1 月 20 日周三进场；周四轮到小陈值班。</p></details>
+<details class="kc is-r" name="day14"><summary><i class="flag r" aria-hidden="true">研</i><b>年终总结 2,000 字，怎么砍到 800？</b><small>研究，21:05</small></summary><p>只留三件事：签了 14 家，退货少了一半，带出 2 个新人。开会和感想全删，剩 790 字。</p></details>
+<div class="plate"><p><b>14 日</b>周一</p><label for="d0">推回去</label></div></section>
+<section class="tray none" id="y13" aria-label="12 月 13 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">13 日周日没问过东西，空的</span><span class="m-r">13 日周日没问过东西，空的</span><span class="m-v">13 日周日没问过东西，空的</span><span class="m-p">13 日周日没问过东西，空的</span></p>
+<div class="plate"><p><b>13 日</b>周日</p><label for="d0">推回去</label></div></section>
+<section class="tray" id="y12" aria-label="12 月 12 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">12 日周六，1 张</span><span class="m-r">12 日没有研究，有 1 张识图</span><span class="m-v">12 日没有语音，有 1 张识图</span><span class="m-p">12 日周六，识图 1 张</span></p>
+<details class="kc is-p" name="day12"><summary><i class="flag p" aria-hidden="true">图</i><b>买菜小票：这趟花了多少？</b><small>识图，11:32</small></summary><p>6 样，87.40 元。最贵的是排骨，38.60 元，占 44%。</p></details>
+<div class="plate"><p><b>12 日</b>周六</p><label for="d0">推回去</label></div></section>
+<section class="tray" id="y11" aria-label="12 月 11 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">11 日周五，1 张</span><span class="m-r">11 日没有研究，有 1 张语音</span><span class="m-v">11 日周五，语音 1 张</span><span class="m-p">11 日没有识图，有 1 张语音</span></p>
+<details class="kc is-v" name="day11"><summary><i class="flag v" aria-hidden="true">音</i><b>房东电话：续租</b><small>语音，18:15，4 分 02 秒</small></summary><p>房租 4,200 元不涨，押金不动。要续的话，1 月 31 日前回话。</p></details>
+<div class="plate"><p><b>11 日</b>周五</p><label for="d0">推回去</label></div></section>
+<section class="tray" id="y10" aria-label="12 月 10 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">10 日周四，2 张</span><span class="m-r">10 日周四，研究 1 张</span><span class="m-v">10 日没有语音，识图、研究各 1 张</span><span class="m-p">10 日周四，识图 1 张</span></p>
+<details class="kc is-p" name="day10"><summary><i class="flag p" aria-hidden="true">图</i><b>书架说明书第 14 页怎么装？</b><small>识图，20:48</small></summary><p>画的是背板：槽口朝里，先插下边，再扣上边。短螺丝要 8 颗，数一下够不够。</p></details>
+<details class="kc is-r" name="day10"><summary><i class="flag r" aria-hidden="true">研</i><b>二手相机开价 1,800 元，值不值？</b><small>研究，22:10</small></summary><p>镜头有霉点，清一次 260 元，加起来 2,060 元。先还价 1,500 元。</p></details>
+<div class="plate"><p><b>10 日</b>周四</p><label for="d0">推回去</label></div></section>
+<section class="tray none" id="y9" aria-label="12 月 9 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">9 日周三没问过东西，空的</span><span class="m-r">9 日周三没问过东西，空的</span><span class="m-v">9 日周三没问过东西，空的</span><span class="m-p">9 日周三没问过东西，空的</span></p>
+<div class="plate"><p><b>9 日</b>周三</p><label for="d0">推回去</label></div></section>
+<section class="tray" id="y8" aria-label="12 月 8 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">8 日周二，1 张</span><span class="m-r">8 日周二，研究 1 张</span><span class="m-v">8 日没有语音，有 1 张研究</span><span class="m-p">8 日没有识图，有 1 张研究</span></p>
+<details class="kc is-r" name="day8"><summary><i class="flag r" aria-hidden="true">研</i><b>回家看爸妈，高铁还是开车？</b><small>研究，12:40</small></summary><p>两个人来回，高铁 1,352 元；开车油费加过路费 1,310 元，要开 14 小时。只差 42 元，坐高铁。</p></details>
+<div class="plate"><p><b>8 日</b>周二</p><label for="d0">推回去</label></div></section>
+<section class="tray" id="y7" aria-label="12 月 7 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">7 日周一，1 张</span><span class="m-r">7 日没有研究，有 1 张语音</span><span class="m-v">7 日周一，语音 1 张</span><span class="m-p">7 日没有识图，有 1 张语音</span></p>
+<details class="kc is-v" name="day7"><summary><i class="flag v" aria-hidden="true">音</i><b>周一排期会</b><small>语音，10:00，11 分 05 秒</small></summary><p>笔记本封面定灰绿布纹；找印厂要一版样；展台图周五前交。</p></details>
+<div class="plate"><p><b>7 日</b>周一</p><label for="d0">推回去</label></div></section>
+<section class="tray none" id="y6" aria-label="12 月 6 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">6 日周日没问过东西，空的</span><span class="m-r">6 日周日没问过东西，空的</span><span class="m-v">6 日周日没问过东西，空的</span><span class="m-p">6 日周日没问过东西，空的</span></p>
+<div class="plate"><p><b>6 日</b>周日</p><label for="d0">推回去</label></div></section>
+<section class="tray" id="y5" aria-label="12 月 5 日的抽屉"><div class="box" aria-hidden="true"></div><p class="guide"><span class="m-all">5 日周六，1 张</span><span class="m-r">5 日周六，研究 1 张</span><span class="m-v">5 日没有语音，有 1 张研究</span><span class="m-p">5 日没有识图，有 1 张研究</span></p>
+<details class="kc is-r" name="day5"><summary><i class="flag r" aria-hidden="true">研</i><b>沙发宽 88、高 82，进得了 90 的门吗？</b><small>研究，15:26</small></summary><p>能。让 82 厘米那面横着过门，两边各剩 4 厘米。先把门卸下来，门把手占地方。</p></details>
+<div class="plate"><p><b>5 日</b>周六</p><label for="d0">推回去</label></div></section>
+<nav class="nav" aria-label="主导航"><a href="01-chat.html"><span>对话</span></a><a href="02-voice.html"><span>语音</span></a><a href="03-history.html" aria-current="page"><span>柜子</span></a></nav>
 </main>
-
-<nav class="tabbar" aria-label="主导航">
-  <a class="tab" href="01-chat.html"><svg class="ico"><use href="#i-chat"/></svg>对话</a>
-  <a class="tab" href="02-voice.html"><svg class="ico"><use href="#i-voice"/></svg>语音</a>
-  <a class="tab on" href="03-history.html" aria-current="page"><svg class="ico"><use href="#i-history"/></svg>记录</a>
-</nav>
 </body>
 </html>

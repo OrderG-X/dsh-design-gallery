@@ -1,0 +1,55 @@
+/* 城市夜跑：一块夜里的柏油路，字是标线漆。.night 是整张夜色，中间一个洞就是头灯；选 10K 还是 5K，只挪这个洞。
+   长度都用 rem，1rem 等于海报上的 100px，整张跟着屏幕等比缩放。 */
+@property --x { syntax: "<percentage>"; inherits: false; initial-value: 49%; }
+@property --y { syntax: "<percentage>"; inherits: false; initial-value: 28.5%; }
+@property --rx { syntax: "<percentage>"; inherits: false; initial-value: 61%; }
+@property --d { syntax: "<number>"; inherits: false; initial-value: .62; }
+@property --ry { syntax: "<percentage>"; inherits: false; initial-value: 29.5%; }
+
+:root { --line: #f6f3ea; --yellow: #f2b63c; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: min(100vw / 10.8, 100px); background: #07090d; overflow: auto; -webkit-text-size-adjust: none; text-size-adjust: none; }
+body { display: grid; place-content: center; min-height: 100vh; overflow: hidden; color: var(--line); font: 500 .39rem/.54rem "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.poster { position: relative; width: 10.8rem; height: 19.2rem; overflow: hidden; background: #14171c; }
+.ground, .night { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ground { isolation: isolate; will-change: transform; }
+
+.night {
+  --x: 49%; --y: 28.5%; --rx: 61%; --ry: 29.5%; --d: .62;
+  background: radial-gradient(var(--rx) var(--ry) at var(--x) var(--y),
+    rgb(255 253 246 / .16) 0, rgb(255 253 246 / .1) 34%, rgb(255 253 246 / 0) 55%, rgb(11 16 25 / calc(var(--d) * .3)) 66%, rgb(10 15 24 / calc(var(--d) * .58)) 75%, rgb(9 13 22 / calc(var(--d) * .78)) 86%, rgb(8 12 20 / calc(var(--d) * .94)) 95%, rgb(8 12 20 / var(--d)) 100%);
+  transition: --x .8s cubic-bezier(.5, .05, .2, 1), --y .8s cubic-bezier(.5, .05, .2, 1), --rx .8s ease, --ry .8s ease, --d .8s ease;
+  will-change: transform; pointer-events: none;
+}
+.poster:has(#k5:checked) .night { --x: 44%; --y: 57.5%; --rx: 52%; --ry: 21.5%; --d: .6; }
+
+.shoes { position: absolute; left: 5.6rem; top: 16.34rem; width: 5.13rem; height: auto; }
+
+fieldset { border: 0; }
+input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.hit { position: absolute; left: .4rem; width: 7.7rem; cursor: pointer; border-radius: .12rem; }
+.hit.ten { top: 4.5rem; height: 4.3rem; }
+.hit.five { top: 8.94rem; height: 3.66rem; width: 5.95rem; }
+input:focus-visible + .hit { outline: .06rem solid var(--yellow); outline-offset: -.04rem; }
+
+.fact, .go, .day { text-shadow: 0 0 .14rem rgb(9 12 18 / .85), 0 0 .05rem rgb(9 12 18 / .7); }
+.fact, .go { position: absolute; font-size: .4rem; line-height: .56rem; font-weight: 600; }
+.fact.ten, .go.ten { left: 8.3rem; top: 5.1rem; }
+.fact.five, .go.five { left: 6.7rem; top: 9.9rem; }
+.fact b { display: block; font: 700 .84rem/.9rem "DIN Alternate", "Bahnschrift", "Helvetica Neue", Arial, sans-serif; }
+.go { padding: .1rem 0; color: var(--yellow); cursor: pointer; text-decoration: underline; text-decoration-thickness: .03rem; text-underline-offset: .1rem; }
+.go:hover { color: var(--line); }
+
+.on10, .on5 { transition: opacity .35s ease .25s, visibility 0s .25s; }
+.poster:has(#k10:checked) .on5, .poster:has(#k5:checked) .on10 { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s; }
+
+.day { position: absolute; left: 2.7rem; top: 12.7rem; width: 7.7rem; }
+.day h2 { font-size: .76rem; line-height: 1.08rem; font-weight: 700; }
+.meet { margin-top: 0; font-size: .46rem; line-height: .6rem; font-weight: 600; }
+.tip { position: absolute; top: 1.8rem; }
+
+.join { position: absolute; left: .48rem; top: 16.62rem; }
+.join h2 { font-size: .4rem; line-height: .56rem; font-weight: 600; }
+.join p { line-height: .52rem; }
+
+@media (prefers-reduced-motion: reduce) { .night, .on10, .on5, .poster:has(#k10:checked) .on5, .poster:has(#k5:checked) .on10 { transition: none; } }

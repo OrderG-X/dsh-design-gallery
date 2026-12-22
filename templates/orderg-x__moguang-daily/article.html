@@ -1,272 +1,103 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dsh-design" content="app">
+<meta name="color-scheme" content="light">
 <title>文章 · 墨光日报</title>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
 <style>
-  .pub-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .pub-seal {
-    width: 24px;
-    height: 24px;
-    border-radius: 3px;
-    background: var(--primary);
-    color: var(--on);
-    font-family: var(--font-serif);
-    font-size: 13px;
-    font-weight: 800;
-    display: grid;
-    place-items: center;
-  }
-  .art-cover {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: var(--r-sm);
-    overflow: hidden;
-    border: 1px solid rgba(22, 21, 19, 0.14);
-    margin: 4px 0 16px;
-  }
-  .art-cover svg { width: 100%; height: 100%; }
-  .art-h1 {
-    font-family: var(--font-serif);
-    font-size: 25px;
-    font-weight: 800;
-    line-height: 1.34;
-    margin-top: 8px;
-    color: var(--ink);
-  }
-  .art-lead {
-    margin-top: 10px;
-    font-size: 15px;
-    line-height: 1.68;
-    color: var(--ink-2);
-  }
-  .byline {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin: 16px 0 18px;
-    padding: 12px 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-  }
-  .by-av {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 1px solid var(--rule);
-    flex: 0 0 40px;
-  }
-  .by-av svg { width: 100%; height: 100%; }
-  .by-info { flex: 1; min-width: 0; }
-  .by-name { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
-  .by-meta { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
-  .follow-mini {
-    min-height: 44px;
-    padding: 0 13px;
-    border-radius: var(--r-sm);
-    border: 1px solid var(--rule-strong);
-    display: inline-flex;
-    align-items: center;
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    color: var(--ink);
-    background: var(--surface);
-  }
-  .prose {
-    font-family: var(--font-serif);
-    font-size: 17px;
-    line-height: 1.85;
-    color: var(--ink);
-  }
-  .prose p + p { margin-top: 16px; }
-  .prose h2 {
-    font-size: 19px;
-    font-weight: 800;
-    margin: 24px 0 10px;
-    line-height: 1.4;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .pull-quote {
-    margin: 20px 0;
-    padding: 14px 16px;
-    background: var(--surface);
-    border-left: 3.5px solid var(--primary);
-    border-top: 1px solid var(--rule);
-    border-right: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    font-family: var(--font-serif);
-    font-size: 16px;
-    line-height: 1.72;
-    color: var(--ink-2);
-  }
-  .pull-quote footer {
-    margin-top: 8px;
-    font-family: var(--font-sans);
-    font-size: var(--fs-xs);
-    color: var(--muted);
-  }
-  .fact-box {
-    margin: 20px 0;
-    padding: 14px;
-    background: var(--surface-2);
-    border-radius: var(--r-sm);
-    border: 1px solid var(--rule);
-  }
-  .fact-title {
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    color: var(--primary);
-    letter-spacing: 0.06em;
-    margin-bottom: 10px;
-  }
-  .fact-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  .fact-num {
-    font-family: var(--font-mono);
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .fact-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .tag-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 22px;
-    padding-top: 16px;
-    border-top: 1px solid var(--rule);
-  }
-  .art-tag {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: var(--r-sm);
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    color: var(--ink-2);
-  }
+.article:has(#s:checked){--fs:calc(16*var(--u));--lh:calc(28*var(--u));.n-s{display:inline}}
+.article:has(#m:checked){--fs:calc(18*var(--u));--lh:calc(31.5*var(--u));.n-m{display:inline}}
+.article:has(#l:checked){--fs:calc(21*var(--u));--lh:calc(36*var(--u));.n-l{display:inline}}
+.strip{position:relative;width:calc(377*var(--u));margin:calc(58*var(--u)) 0 0 calc(7*var(--u));padding:0 0 calc(64*var(--u))}
+.bg,.bg:before,.bg:after{position:absolute;left:0;width:calc(377*var(--u));pointer-events:none}
+.bg{top:calc(113.1*var(--u));bottom:calc(113.1*var(--u));background:url(assets/strip-mid.webp) 0 0/calc(377*var(--u)) calc(754*var(--u)) repeat-y}
+.bg:before,.bg:after{content:"";background:url(assets/strip-top.webp) 0 0/100% 100%}
+.bg:before{top:calc(-113.1*var(--u));height:calc(115.93*var(--u))}
+.bg:after{bottom:calc(-113.1*var(--u));height:calc(141.38*var(--u));background-image:url(assets/strip-end.webp)}
+.in{position:relative;margin:0 calc(52*var(--u)) 0 calc(28*var(--u));padding-top:calc(22*var(--u))}
+.folio{display:flex;justify-content:space-between;border-bottom:1px solid;padding-bottom:calc(5*var(--u));font:500 max(12px,calc(12.5*var(--u)))/calc(18*var(--u)) var(--hei)}
+h1{font:900 calc(47*var(--u))/calc(54*var(--u)) var(--song);margin:calc(16*var(--u)) 0 calc(10*var(--u));letter-spacing:-.01em}
+.deck{font:700 calc(17*var(--u))/calc(26*var(--u)) var(--song)}
+.by{margin:calc(10*var(--u)) 0 calc(14*var(--u));font:500 max(12px,calc(13*var(--u)))/calc(20*var(--u)) var(--hei);color:var(--ink2)}
+.fig{width:calc(297*var(--u));height:calc(198*var(--u))}
+.cap{margin:calc(6*var(--u)) 0 calc(18*var(--u));font:500 max(12px,calc(12.5*var(--u)))/calc(18*var(--u)) var(--hei);color:var(--ink2)}
+.text{font-size:var(--fs);line-height:var(--lh);text-align:justify}
+.text p{text-indent:2em}
+.text h2{font-size:1.12em;line-height:var(--lh);margin:var(--lh) 0 0}
+mark{color:inherit;padding:.05em .1em;margin:0 -.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(178.6deg,transparent 9%,rgba(201,244,20,.9) 13%,rgba(204,245,38,.84) 48%,rgba(196,240,10,.92) 86%,transparent 91%)}
+.pen{position:relative;height:calc(var(--lh)*3)}
+.pen img{position:absolute;left:calc(150*var(--u));top:50%;width:calc(52*var(--u));height:auto;margin-top:calc(-124*var(--u));transform:rotate(97deg)}
+.pen{filter:drop-shadow(calc(4*var(--u)) calc(6*var(--u)) calc(3*var(--u)) rgba(50,38,10,.42))}
+.end{margin-top:var(--lh);border-top:calc(3*var(--u)) solid var(--ink);padding-top:calc(8*var(--u));font:500 max(12px,calc(13*var(--u)))/calc(20*var(--u)) var(--hei);color:var(--ink2)}
+.end a{display:flex;align-items:center;min-height:calc(46*var(--u));color:var(--ink);font:700 calc(17*var(--u))/calc(24*var(--u)) var(--song);border-top:1px solid rgba(27,25,23,.55)}
+.end a:first-of-type{margin-top:calc(10*var(--u))}
+.app{padding-bottom:calc(78px + calc(14*var(--u)))}
+.bar{position:fixed;z-index:30;bottom:0;left:50%;width:calc(390*var(--u));margin-left:calc(-195*var(--u));padding:0 calc(14*var(--u)) 34px;display:flex;align-items:center;background:url(assets/table.webp) 50% 100%/calc(400*var(--u))}
+.bar a{height:44px;padding:0 calc(10*var(--u)) 0 calc(6*var(--u));display:grid;place-items:center;font:500 max(14px,calc(15.5*var(--u)))/1 var(--hei)}
+.bar .sz{display:flex;margin-left:auto}
+.bar label{width:calc(46*var(--u));height:44px;display:grid;place-items:center;font-family:var(--song);font-weight:900;line-height:1}
+.bar label span{display:grid;place-items:center;width:calc(36*var(--u));height:32px}
+.bar p{width:calc(112*var(--u));text-align:right;font:500 max(14px,calc(14*var(--u)))/1 var(--hei)}
+.bar p span{display:none}
+.article:has(#s:checked) label[for=s] span{background:var(--ink);color:var(--yel)}
+.article:has(#s:focus-visible) label[for=s]{outline:3px solid var(--ink);outline-offset:-1px;box-shadow:inset 0 0 0 4px #fff}
+label[for=s]{font-size:calc(16*var(--u))}
+.article:has(#m:checked) label[for=m] span{background:var(--ink);color:var(--yel)}
+.article:has(#m:focus-visible) label[for=m]{outline:3px solid var(--ink);outline-offset:-1px;box-shadow:inset 0 0 0 4px #fff}
+label[for=m]{font-size:calc(18*var(--u))}
+.article:has(#l:checked) label[for=l] span{background:var(--ink);color:var(--yel)}
+.article:has(#l:focus-visible) label[for=l]{outline:3px solid var(--ink);outline-offset:-1px;box-shadow:inset 0 0 0 4px #fff}
+label[for=l]{font-size:calc(21*var(--u))}
 </style>
 </head>
-<body>
-<svg class="sprite" aria-hidden="true">
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
-  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 1.9-1.5l1.3-5.2A1.8 1.8 0 0 0 18.7 11H14l.8-4.1A1.6 1.6 0 0 0 13.2 5l-3.2 6v9z"/></symbol>
-  <symbol id="i-bm" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14.8l-6.5-3.8-6.5 3.8V5.5a1 1 0 0 1 1-1z"/></symbol>
-  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 14v5a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-5"/></symbol>
-  <symbol id="i-font" viewBox="0 0 24 24"><path d="M4 18L9.5 6 15 18M6.2 14h6.6M16.5 18l3-7 3 7M17.5 15.8h4"/></symbol>
-</svg>
-
-<header class="status" aria-hidden="true">
-  <span class="status-time">9:41</span>
-  <span class="status-icons">
-    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
-    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
-    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
-  </span>
-</header>
-
-<header class="masthead thin">
-  <a class="nav-back" href="home.html"><svg class="ico"><use href="#i-back"/></svg><span>头条</span></a>
-  <div class="pub-pill"><span class="pub-seal">墨</span><span>城市观察专刊</span></div>
-  <a class="nav-btn" href="drawer.html" aria-label="更多操作"><svg class="ico"><use href="#i-more"/></svg></a>
-</header>
-
-<main class="page has-reader-bar">
-  <div class="art-cover">
-    <svg viewBox="0 0 360 225" aria-hidden="true">
-      <rect width="360" height="225" fill="#1B2533"/>
-      <rect x="0" y="168" width="360" height="57" fill="#D9D1C1"/>
-      <circle cx="282" cy="64" r="34" fill="#BD2C22"/>
-      <path d="M26 168V94l34-22 34 22v74z" fill="#EDE6D8"/>
-      <rect x="42" y="108" width="14" height="20" fill="#1B2533"/>
-      <rect x="66" y="108" width="14" height="20" fill="#1B2533"/>
-      <rect x="42" y="140" width="38" height="28" fill="#BD2C22"/>
-      <rect x="110" y="54" width="64" height="114" fill="#2F4968"/>
-      <g fill="#F6F3EC" opacity=".88">
-        <rect x="122" y="68" width="12" height="10"/><rect x="148" y="68" width="12" height="10"/>
-        <rect x="122" y="88" width="12" height="10"/><rect x="148" y="88" width="12" height="10"/>
-        <rect x="122" y="108" width="12" height="10"/><rect x="148" y="108" width="12" height="10"/>
-      </g>
-      <path d="M188 168V84h54v84z" fill="#C98A3A"/>
-      <path d="M188 84l54 32M188 116l54 32M242 84l-54 32" stroke="#1B2533" stroke-width="2.5" opacity=".45"/>
-      <path d="M0 190h360" stroke="#1B2533" stroke-width="2"/>
-    </svg>
-  </div>
-
-  <span class="kicker"><i class="kicker-dot"></i>深度特稿 · 城市建筑</span>
-  <h1 class="art-h1">把旧船坞改成市民图书馆：一场历时六年的空间更新实验</h1>
-  <p class="art-lead">建筑师没有推倒锈迹斑斑的龙门吊，而是沿着江风走廊排布阅读长桌，让工业记忆留在日常里。</p>
-
-  <div class="byline">
-    <div class="by-av">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" fill="#E8DFD0"/>
-        <circle cx="20" cy="15" r="7" fill="#3A3832"/>
-        <path d="M8 38c1.5-8 6-12 12-12s10.5 4 12 12z" fill="#1E467A"/>
-      </svg>
-    </div>
-    <div class="by-info">
-      <div class="by-name">沈墨言</div>
-      <div class="by-meta tnum">2026 年 12 月 1 日 · 阅读约 8 分钟</div>
-    </div>
-    <a class="follow-mini" href="interests.html">已订阅</a>
-  </div>
-
-  <article class="prose">
-    <p>清晨七点半，滨江旧船坞东侧的红砖拱门准时开启。第一批进来的不是打卡游客，而是带着保温杯的退休轮机长与准备早读的大学生。十二米高的钢架屋顶下，柔和的天窗散射光落在橡木长桌上，正好照亮书脊编号。</p>
-    <p>六年前启动改造时，规划团队面对两难选择：彻底拆除旧厂房可以换取更高的容积率，但周边街区也会失去最后一块见证江岸造船史的地标。最终中标的方案反其道而行，只做结构加固与保温夹层，将船台斜坡直接变成阶梯式阅览剧场。</p>
-
-    <blockquote class="pull-quote">
-      「好的公共空间不必抹平时间痕迹。当孩子们在老龙门吊投影下翻开绘本，城市的历史就不再只是展柜里的旧照片。」
-      <footer>—— 主持建筑师 顾青川，开幕对谈纪要</footer>
-    </blockquote>
-
-    <div class="fact-box">
-      <div class="fact-title">旧船坞改造核心指标</div>
-      <div class="fact-grid">
-        <div><div class="fact-num">78%</div><div class="fact-lbl">原钢构保留率</div></div>
-        <div><div class="fact-num">640</div><div class="fact-lbl">临江阅览席位</div></div>
-        <div><div class="fact-num">42%</div><div class="fact-lbl">全年能耗降幅</div></div>
-      </div>
-    </div>
-
-    <h2>让江风穿堂而过的自然通风策略</h2>
-    <p>为了避免大挑高空间夏季制冷能耗过高，工程团队重新利用了船坞地下原有的排水平槽，改造成地道送风蓄冷廊道。江风经过过滤和地温预冷后，从阅览台阶底部缓缓溢出，使室内体感温度比室外低四到六摄氏度。</p>
-    <p>夜幕降临后，二层期刊廊还会开放至晚间十点，成为江岸最安静的一盏长明灯。</p>
-  </article>
-
-  <div class="tag-row">
-    <a class="art-tag" href="interests.html"># 城市更新</a>
-    <a class="art-tag" href="interests.html"># 公共建筑</a>
-    <a class="art-tag" href="interests.html"># 可持续设计</a>
-  </div>
-</main>
-
-<footer class="reader-bar" aria-label="文章工具栏">
-  <a class="reader-act" href="#"><svg class="ico"><use href="#i-thumb"/></svg><span class="tnum">386</span></a>
-  <a class="reader-act is-on" href="bookmarks.html"><svg class="ico fill"><use href="#i-bm"/></svg><span>已收藏</span></a>
-  <a class="reader-act" href="#"><svg class="ico"><use href="#i-share"/></svg><span>分享</span></a>
-  <a class="reader-act" href="profile.html"><svg class="ico"><use href="#i-font"/></svg><span>字号</span></a>
-</footer>
+<body class="article">
+<div class="app">
+<div class="status" aria-hidden="true"><span>7:12</span><svg viewBox="0 0 66 13" fill="currentColor"><path d="M0 8.5h3V13H0zM4.8 6h3v7h-3zM9.6 3.2h3V13h-3zM14.4 0h3v13h-3z"/><path d="M31.5 2.6c2.6 0 5 1 6.8 2.7l1.3-1.4A11.7 11.7 0 0 0 31.5.7c-3.1 0-6 1.2-8.1 3.2l1.3 1.4a9.8 9.8 0 0 1 6.8-2.7zm0 4c1.6 0 3 .6 4.1 1.6l1.3-1.4a7.8 7.8 0 0 0-10.8 0l1.3 1.4c1.1-1 2.5-1.6 4.1-1.6zm0 3.7-2.4 0 2.4 2.7 2.4-2.7z"/><path d="M46 .5h16.500a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H46a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm0 1.200a.8.8 0 0 0-.8.8v8c0 .44.36.8.8.8h16.500a.8.8 0 0 0 .8-.8v-8a.8.8 0 0 0-.8-.8z" fill-rule="evenodd"/><path d="M46.500 3h12v7h-12z"/></svg></div>
+<input type="radio" name="fs" id="s" aria-label="字号小"><input type="radio" name="fs" id="m" aria-label="字号中" checked><input type="radio" name="fs" id="l" aria-label="字号大">
+<main class="strip"><div class="bg"></div><div class="in">
+<p class="folio"><span>墨光日报　12 月 1 日</span><span>城事　1 版转 2 版</span></p>
+<h1>旧船坞改成了图书馆</h1>
+<p class="deck">改了六年，吊钩没有拆。冬天最难的是取暖，管设备的人说，要过完这个冬天才知道。</p>
+<p class="by">郗小麓　文并图　约 5 分钟读完</p>
+<img class="fig" src="assets/dock2.webp" alt="戴呢帽的老人背对镜头，在长桌边摊开报纸">
+<p class="cap">老冯在他的老位子上。桌面是垫过船的旧木料。</p>
+<div class="text">
+<p class=first>早上七点五十，芦湾船坞的门还没开，外面已经站了九个人。排头的老冯七十一岁，戴一顶呢帽，胳肢窝里夹着当天的报纸。他在这里修过三十四年船，现在天天来看报，坐靠窗那张长桌。</p>
+<p>“以前这个点来是点名，现在是占座。”他说。</p>
+<p>船坞是 1958 年建的，2012 年停用，空了八年。2020 年秋天定下来改成图书馆，今年 10 月 17 日开了门，前后六年。</p>
+<h2>先敲了一年铁锈</h2>
+<p>负责改造的梁工，头一年没怎么画图。他带着四个人，拿小锤把二十六根钢柱从脚敲到顶，听声音发不发闷，再用仪器量一遍厚度。最后换掉三根，补了七根，剩下十六根除完锈，刷了漆。</p>
+<p>天窗也留着。拆开清洗的时候，大家才发现那些玻璃是透明的。几十年的煤灰糊在上面，所有人都以为装的是磨砂玻璃。</p>
+<h2>吊钩归谁管</h2>
+<p>吵得最久的是吊钩。屋顶下面挂着旧链条和铁钩，有人怕掉下来砸到人，提议拆了，放进门厅的玻璃柜。梁工不同意。</p>
+<p>“放进柜子里，来的人看一眼就走了。挂在头顶上，<mark>坐在下面看书的人会记得这里修过船。</mark>”他说。</p>
+<div class="pen"><img src="assets/marker.webp" alt=""></div>
+<p>后来的办法是，每只吊钩都做一遍拉力试验，过了的用链条锁死，每个季度检查一次。检查记录贴在旁边的柱子上，谁都能看。最近一张是 11 月 20 日贴的，四只吊钩，四个勾。</p>
+<h2>冷是真的冷</h2>
+<p>厂房十四米高，热气都往上跑。设计的时候就没打算把整间屋子烧热，只在长桌底下铺了地暖。坐下来脚是热的，走到书架那边，还得把外套穿上。</p>
+<p>上周降温，记者在靠窗的位子坐了一上午，脚很暖和，鼻尖一直是凉的。门口挂着四十条毛毯，可以借，走的时候叠好放回去。那天上午借出去三十一条。</p>
+<p>这样到底省不省电，馆里没有把话说满。“图纸上算是省的。”管设备的小宋说，“可是今年刚开门，门一天开关几百次。要过完这个冬天才知道。”</p>
+<h2>书是坐船来的</h2>
+<p>旧馆在江对岸，六万册书，装了一千二百箱。走桥要绕四十分钟，搬家公司报的价也高。后来找了轮渡队，趁收船以后的空船运，一晚上一百箱，运了十二个晚上。</p>
+<p>船靠的就是船坞自己的码头。推车沿着当年下水的坡道一路推进屋，没有上过一级台阶。只有两箱淋了雨，摊在长桌上晾了一个星期，现在翻开还有点皱。管理员在书脊上贴了蓝点，说这是坐过船的证明。</p>
+<h2>桌上的钉眼</h2>
+<p>长桌的桌面是垫船用的旧木料，八厘米厚，刨平以后上了一层油，钉眼没有补。很快就有人往钉眼里塞纸条。管理员每个星期掏一次，上星期掏出来十一张，最长的一张上面是一道没解完的几何题。</p>
+<p>管理员把题抄在了借书台的小黑板上。两天以后，下面多了一行解法，字很小，没有署名。</p>
+<h2>九点关灯</h2>
+<p>闭馆是晚上九点。八点五十，灯从里往外一排一排地关，最后留着靠门那排，让人收东西。有个准备考试的姑娘，几乎每天最后一个走，保安老蒋陪她走到公交站，末班车九点二十。老蒋总说顺路。管理员说，他的值班室就在馆里。</p>
+<p>也有人提意见。意见本上写得最多的是两件事：插座太少，椅子太硬。插座下个月再加四十个。椅子换不换，还在商量，因为另有十几个人写了，说千万别换，硬一点不犯困。</p>
+<h2>老冯的位子</h2>
+<p>开门六个多星期，平常日子一天来四五百人，周末多一倍。靠窗那张桌子最抢手，抬头能看见对岸。老冯来得早，差不多总能坐到同一个位子。</p>
+<p>那个位子以前是什么地方？他拿脚点了点地。“绞车就在那边，我站在这儿看缆绳。站了三十四年，总算能坐下了。”</p>
+<p>记者说，要把他的背影登在报上。他问登第几版。第二版。</p>
+<p>“那行，”他说，“我看报从第二版看起。”</p>
+</div>
+<div class="end">登在 12 月 1 日第 1428 号，1 版转 2 版。<a href="home.html">翻回头条</a><a href="drawer.html">看今天别的版</a></div>
+</div></main>
+<div class="bar"><a href="home.html">回头条</a><div class="sz" role="group" aria-label="字号"><label for="s"><span>字</span></label><label for="m"><span>字</span></label><label for="l"><span>字</span></label></div><p aria-live="polite"><span class="n-s">一屏约 25 行</span><span class="n-m">一屏约 22 行</span><span class="n-l">一屏约 19 行</span></p></div>
+</div>
 </body>
 </html>

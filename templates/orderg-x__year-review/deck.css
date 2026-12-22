@@ -1,67 +1,108 @@
-*, *::before, *::after { box-sizing: border-box; }
-html, body { width: 1280px; height: 720px; margin: 0; overflow: hidden; }
-body {
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
-ol, ul { list-style: none; }
+/* 青禾年度回顾。1rem = 画面 1920 宽里的 100 像素，整页跟着窗口等比缩放 */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .24s; }
+:root { --green: #6cbe45; --ink: #111; --white: #fff; color-scheme: light; }
+html { font-size: min(5.2083333vw, 9.2592592vh); height: 100%; overflow: auto; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { height: 100vh; overflow: hidden; background: linear-gradient(var(--a) calc(50vh - 5.4rem + var(--y)), var(--b) 0); display: grid; place-items: center; color: var(--ink); font: 500 0.3rem/1.45 "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+/* 墙和台面画在 body 背景上，窗口不是 16:9 时也铺到边。--y 是分界线在画面里的高度 */
+.p1, .p3, .p4 { --a: var(--green); --b: var(--white); }
+.p1 { --y: 9.05rem; }
+.p3 { --y: 8.88rem; }
+.p4 { --y: 7.46rem; }
+.p5 { --a: var(--white); --b: var(--green); --y: 9.12rem; }
+.p2 { background: linear-gradient(var(--white) 0 0) 0 0 / calc(50vw + 2.4rem) calc(50vh + 3.44rem) no-repeat, var(--green); }
+.p6 { background: linear-gradient(var(--ink) 0 0) 0 calc(50vh - 0.24rem) / 100% 0.88rem no-repeat, var(--green); }
+.deck { position: relative; width: 19.2rem; height: 10.8rem; }
+img { display: block; }
+.w, .abs, .t, .on, .pot, .plant { position: absolute; }
+.w { display: block; }
+.abs { height: auto; }
+.pot { height: auto; pointer-events: none; }
+.plant { display: block; overflow: hidden; pointer-events: none; }
+.plant img { width: 100%; }
+.flip { transform: scaleX(-1); }
+.dec { view-transition-name: dec; }
+.vh { position: absolute; width: 0.01rem; height: 0.01rem; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.t { font-size: 0.32rem; line-height: 1.5; }
+.on { color: var(--white); font-size: 0.28rem; line-height: 0.4rem; text-align: center; white-space: nowrap; pointer-events: none; }
 
-.slide { position: relative; width: 1280px; height: 720px; overflow: hidden; }
+.nav { position: absolute; left: 0.6rem; bottom: 0.16rem; display: flex; align-items: center; font-size: 0.28rem; line-height: 0.4rem; }
+.nav a { padding: 0.08rem 0.18rem; color: inherit; font-weight: 700; text-decoration: none; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 0.08rem; text-decoration-thickness: 0.03rem; }
+.nav span { padding: 0.08rem 0.1rem; }
+a:focus-visible { outline: 0.04rem solid var(--ink); outline-offset: -0.04rem; }
 
-/* 12 栏：边距 64，栏宽 74，栏距 24 */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, var(--col));
-  column-gap: var(--gutter);
-}
+/* 1 封面 */
 
-/* 页眉：粗黑线 + 三段标签 + 页码 */
-.top {
-  position: absolute;
-  top: var(--margin);
-  left: var(--margin);
-  width: 1152px;
-  padding-top: 12px;
-  border-top: var(--rule) solid var(--color-line);
-  font-size: var(--text-note);
-  line-height: 20px;
-}
-.top .brand { grid-column: 1 / 4; font-weight: 700; }
-.top .deck { grid-column: 4 / 7; }
-.top .sec { grid-column: 7 / 10; }
-.top .pg { grid-column: 12 / 13; font-variant-numeric: tabular-nums; }
-.top .pg:hover { color: var(--color-link); }
+.p1 .nav { left: 0.68rem; }
+.head { display: flex; gap: 0.48rem; font-size: 0.32rem; white-space: nowrap; }
+.lead { font-size: 0.44rem; line-height: 0.6rem; font-weight: 700; }
 
-/* 标题位置每页一样 */
-.title {
-  position: absolute;
-  top: 144px;
-  left: var(--margin);
-  max-width: 1054px;
-  font-size: var(--text-title);
-  font-weight: var(--weight-head);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-.lede {
-  position: absolute;
-  top: 220px;
-  left: var(--margin);
-  color: var(--color-muted);
-  font-size: var(--text-body);
-}
+/* 2 三个数字 */
+.stack { position: absolute; }
+.stack img { width: 100%; }
+.on7 { color: var(--white); }
+.br { position: absolute; display: flex; align-items: center; border-left: 0.04rem solid var(--ink); padding-left: 0.14rem; font-size: 0.28rem; line-height: 0.38rem; font-weight: 600; white-space: nowrap; }
+.tags { position: absolute; left: 12.62rem; top: 0.62rem; width: 6rem; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; }
+.tags img { width: 0.64rem; height: 1.18rem; }
 
-.num {
-  font-weight: var(--weight-head);
-  letter-spacing: -0.04em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+/* 3 月度营收 */
+.h { font-size: 0.44rem; line-height: 0.6rem; font-weight: 800; }
+.say { display: none; }
+.say .t { font-size: 0.38rem; line-height: 0.56rem; font-weight: 600; }
+.say small { display: block; margin-top: 0.14rem; font-size: 0.32rem; line-height: 0.48rem; font-weight: 500; }
+.row { border: 0; }
+.row label { position: absolute; cursor: pointer; }
+.row .bar { position: absolute; background: var(--white); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .32s cubic-bezier(.2, .8, .3, 1); }
+.row label:hover .bar { transform: scaleY(1); opacity: .45; }
+.row label:has(:checked) .bar { transform: none; opacity: 1; }
+.row .v { position: absolute; width: 1.2rem; text-align: center; font-size: 0.3rem; line-height: 0.44rem; }
+.row label:has(:checked) .v { font-weight: 800; }
+.row label:has(:checked) .v::after { content: ""; position: absolute; left: 0.24rem; right: 0.24rem; bottom: -0.06rem; height: 0.05rem; background: var(--ink); }
+.row label:has(:checked) .on { font-weight: 800; }
+.row label:has(:focus-visible) { outline: 0.04rem solid var(--ink); outline-offset: -0.02rem; }
+.sum { font-size: 0.3rem; }
+
+/* 4 四个节点 */
+.ph { position: absolute; top: 0; height: 5.6rem; overflow: hidden; }
+.ph img { width: 100%; }
+.flag { position: absolute; width: 1.32rem; height: 1.36rem; overflow: hidden; }
+.flag img { width: 1.32rem; }
+.flag b { position: absolute; left: 0; top: 0.09rem; width: 1.26rem; text-align: center; font-size: 0.3rem; line-height: 0.5rem; }
+.nodes { list-style: none; }
+.nodes li { position: absolute; top: 7.84rem; font-size: 0.3rem; line-height: 0.44rem; }
+
+.nodes .s { top: 6.18rem; text-align: center; white-space: nowrap; }
+.nodes .s b { font-weight: 600; }
+.nodes .mo { display: block; position: relative; height: 0.72rem; }
+.nodes h2 { margin: 0.06rem 0 0.06rem; font-size: 0.38rem; line-height: 0.5rem; font-weight: 700; white-space: nowrap; }
+.nodes p { white-space: nowrap; }
+
+/* 5 明年三件事 */
+.p5 h2 { color: var(--white); }
+.onp { position: absolute; width: 4.2rem; color: var(--white); text-align: center; font-size: 0.3rem; line-height: 0.46rem; white-space: nowrap; }
+
+/* 6 谢谢 */
+.c { clip-path: polygon(0.00% 0.00%,48.04% 0.00%,48.04% 15.48%,47.63% 19.98%,47.63% 24.72%,48.61% 24.57%,50.08% 23.97%,51.31% 23.67%,52.70% 22.99%,53.84% 19.98%,54.25% 16.75%,55.15% 16.23%,57.43% 15.48%,60.70% 14.35%,63.15% 12.62%,66.42% 11.27%,72.14% 10.07%,100.00% 9.62%,100.00% 100.00%,0.00% 100.00%); }
+.price { position: absolute; width: 2.36rem; height: 0.6rem; background: var(--white); text-align: center; font-size: 0.32rem; line-height: 0.6rem; }
+.plan { position: absolute; left: 11.3rem; top: 6.86rem; width: 7.12rem; font-size: 0.32rem; line-height: 0.48rem; }
+.plan div { display: flex; padding: 0.14rem 0; border-top: 0.03rem solid var(--ink); }
+.plan dt { width: 1.28rem; flex: none; font-weight: 800; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .row .bar { transition: none; }
 }
-.red { color: var(--color-primary); }
-.muted { color: var(--color-muted); }
+.p3 .deck:has(#m1:checked) .s1{display:block}
+.p3 .deck:has(#m2:checked) .s2{display:block}
+.p3 .deck:has(#m3:checked) .s3{display:block}
+.p3 .deck:has(#m4:checked) .s4{display:block}
+.p3 .deck:has(#m5:checked) .s5{display:block}
+.p3 .deck:has(#m6:checked) .s6{display:block}
+.p3 .deck:has(#m7:checked) .s7{display:block}
+.p3 .deck:has(#m8:checked) .s8{display:block}
+.p3 .deck:has(#m9:checked) .s9{display:block}
+.p3 .deck:has(#m10:checked) .s10{display:block}
+.p3 .deck:has(#m11:checked) .s11{display:block}
+.p3 .deck:has(#m12:checked) .s12{display:block}

@@ -1,193 +1,106 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1080">
-<meta name="dsh-design" content="poster 1080x1920">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="poster">
 <title>海报 · 野草音乐节</title>
-<link rel="stylesheet" href="tokens.css">
-<style>
-  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
-  body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  p, h1, h2 { margin: 0; }
-  .poster { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: repeating-linear-gradient(0deg, transparent 0 31px, var(--color-rule) 31px 32px), var(--color-bg); }
-  .abs { position: absolute; }
-  .sh { filter: var(--shadow); }
-  .lift { filter: var(--shadow-lift); }
-  .type { font-family: var(--font-type); font-weight: 400; letter-spacing: .14em; }
-  .grain { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
-
-  .tape { position: absolute; width: 168px; height: 46px; background: var(--color-tape); clip-path: polygon(0px 0px, 168px 0px, 167px 5px, 167px 10px, 166px 15px, 167px 20px, 168px 26px, 166px 31px, 162px 36px, 163px 41px, 168px 46px, 0px 46px, 5px 41px, 1px 36px, 3px 31px, 2px 26px, 1px 20px, 1px 15px, 1px 10px, 6px 5px); }
-  .tape.s { width: 120px; height: 40px; clip-path: polygon(0px 0px, 120px 0px, 119px 5px, 115px 10px, 119px 15px, 116px 20px, 120px 25px, 119px 30px, 115px 35px, 120px 40px, 0px 40px, 1px 35px, 3px 30px, 2px 25px, 2px 20px, 2px 15px, 1px 10px, 4px 5px); }
-  .washi { background: radial-gradient(rgba(255, 253, 247, .85) 3px, transparent 3.6px) 0 0 / 18px 18px, rgba(47, 110, 142, .62); }
-
-  .label { padding: 12px 30px 13px 34px; background: var(--color-kraft); font-family: var(--font-head); font-weight: 700; font-size: var(--text-md); letter-spacing: .12em; clip-path: polygon(0 4px, 100% 0, calc(100% - 3px) 100%, 3px calc(100% - 2px)); }
-  .vol { right: var(--safe); top: 72px; font-size: var(--text-sm); color: var(--color-text); }
-
-  .scrap { position: relative; box-sizing: border-box; }
-  .hero-char { position: absolute; font-family: var(--font-head); font-weight: var(--weight-head); font-size: var(--text-hero); line-height: 1; }
-  .news { background: repeating-linear-gradient(90deg, transparent 0 140px, var(--color-news) 140px 154px), repeating-linear-gradient(0deg, transparent 0 7px, rgba(42, 38, 34, .075) 7px 9px), var(--color-news); }
-  .news::before { content: ""; position: absolute; left: 22px; right: 22px; top: 16px; height: 9px; border-top: 4px solid var(--color-text); border-bottom: 1.5px solid var(--color-text); }
-  .red { background: radial-gradient(rgba(60, 10, 18, .18) 1.7px, transparent 2.3px) 0 0 / 11px 11px, var(--color-primary); color: var(--color-on); }
-  .dict { display: block; padding: 6px 16px 7px 14px; font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); background: var(--color-surface); clip-path: polygon(0 1px, 100% 0, calc(100% - 2px) 100%, 1px calc(100% - 2px)); }
-  .dict .type { margin-right: 10px; font-size: var(--text-md); color: var(--color-primary); letter-spacing: 0; }
-  .dict b { margin-right: 10px; font-family: var(--font-head); font-weight: 900; color: var(--color-text); }
-
-  .tiles { display: flex; gap: 14px; }
-  .tile { display: grid; place-items: center; width: 148px; height: 156px; font-family: var(--font-head); font-weight: 900; font-size: var(--text-tile); line-height: 1; clip-path: polygon(3px 0, 100% 4px, calc(100% - 2px) 100%, 0 calc(100% - 3px)); }
-  .t-blue { background: var(--color-accent); color: var(--color-on); }
-  .t-kraft { background: var(--color-kraft); color: var(--color-text); }
-  .t-ink { background: var(--color-text); color: var(--color-mustard); }
-
-  .strip { padding: 9px 20px 8px; background: var(--color-surface); font-size: var(--text-sm); color: var(--color-text); clip-path: polygon(0 2px, 100% 0, 100% 100%, 2px calc(100% - 1px)); }
-  .hand { font-family: var(--font-hand); color: var(--color-primary); }
-  .scribble { left: 742px; top: 978px; font-size: var(--text-md); transform: rotate(-4deg); }
-  .scribble svg { position: absolute; left: -4px; bottom: -12px; }
-
-  .page { position: relative; box-sizing: border-box; padding: 54px 40px 28px 116px; background: linear-gradient(90deg, transparent 0 86px, rgba(178, 58, 72, .42) 86px 88px, transparent 88px), repeating-linear-gradient(180deg, transparent 0 51px, rgba(47, 110, 142, .17) 51px 53px), var(--color-surface); }
-  .page h2 { display: flex; align-items: baseline; gap: 16px; font-family: var(--font-head); font-weight: 700; font-size: var(--text-md); letter-spacing: .1em; }
-  .page h2 .type { font-size: var(--text-sm); color: var(--color-accent); letter-spacing: .24em; }
-  .day { margin-top: 22px; }
-  .day + .day { margin-top: 26px; }
-  .dayhead { display: flex; align-items: center; gap: 14px; font-size: var(--text-sm); color: var(--color-muted); }
-  .chip { padding: 4px 12px 3px; font-family: var(--font-type); font-size: var(--text-sm); letter-spacing: .12em; color: var(--color-on); clip-path: polygon(0 2px, 100% 0, calc(100% - 2px) 100%, 1px calc(100% - 1px)); }
-  .c-blue { background: var(--color-accent); }
-  .c-red { background: var(--color-primary); }
-  .act { margin-top: 10px; display: flex; align-items: center; gap: 18px; font-family: var(--font-head); font-weight: 900; font-size: var(--text-act); line-height: 1.12; letter-spacing: .04em; }
-  .act span { background: linear-gradient(transparent 60%, rgba(224, 165, 60, .55) 60% 92%, transparent 92%); }
-  .act i { font-style: normal; font-family: var(--font-hand); font-weight: 400; font-size: var(--text-md); color: var(--color-primary); letter-spacing: 0; transform: rotate(-8deg); }
-  .others { margin-top: 6px; font-family: var(--font-head); font-weight: 700; font-size: var(--text-md); line-height: 1.45; }
-  .more { margin-top: 20px; font-size: var(--text-md); }
-
-  .clip-ico { left: 584px; top: 1016px; transform: rotate(6deg); }
-  .tag { left: 14px; top: 470px; padding: 8px 16px 10px; background: var(--color-surface); font-family: var(--font-hand); font-size: var(--text-md); line-height: 1.3; color: var(--color-text); transform: rotate(-6deg); }
-  .tag small { display: block; font-size: var(--text-sm); color: var(--color-muted); }
-
-  .ticket { position: relative; display: grid; grid-template-columns: 392px 1fr; width: 540px; height: 228px; background: var(--color-accent); color: var(--color-on); -webkit-mask: radial-gradient(circle at 392px 0, transparent 15px, #000 16px) top / 100% 51% no-repeat, radial-gradient(circle at 392px 100%, transparent 15px, #000 16px) bottom / 100% 51% no-repeat; mask: radial-gradient(circle at 392px 0, transparent 15px, #000 16px) top / 100% 51% no-repeat, radial-gradient(circle at 392px 100%, transparent 15px, #000 16px) bottom / 100% 51% no-repeat; }
-  .tk-main { padding: 20px 28px 0 32px; font-size: var(--text-sm); line-height: 1.5; }
-  .tk-h { font-size: var(--text-sm); letter-spacing: .2em; }
-  .tk-price { display: flex; align-items: baseline; gap: 14px; margin: 0 0 2px; font-family: var(--font-head); font-weight: 700; font-size: var(--text-md); }
-  .tk-price b { font-family: var(--font-num); font-weight: 900; font-size: var(--text-act); line-height: 1; letter-spacing: -.01em; }
-  .tk-early { display: inline-block; margin-top: 6px; padding: 2px 12px; background: var(--color-mustard); color: var(--color-text); font-weight: 600; }
-  .tk-stub { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border-left: 3px dashed rgba(255, 246, 232, .55); }
-  .tk-stub b { writing-mode: vertical-rl; font-family: var(--font-head); font-weight: 900; font-size: 40px; letter-spacing: .2em; }
-  .tk-stub span { font-size: var(--text-sm); letter-spacing: .06em; }
-
-  .when { left: 628px; top: 1604px; width: 396px; }
-  .date { font-family: var(--font-num); font-weight: 900; font-size: 86px; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
-  .date span { color: var(--color-primary); padding: 0 2px; }
-  .days { margin-top: 12px; font-size: var(--text-md); font-weight: 600; }
-  .venue { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: var(--text-sm); line-height: 1.4; }
-  .venue svg { flex-shrink: 0; }
-  .tip { margin-top: 6px; font-family: var(--font-hand); font-size: var(--text-md); color: var(--color-primary); }
-
-  .foot { left: var(--safe); right: var(--safe); bottom: 30px; display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--color-muted); letter-spacing: .04em; }
-</style>
+<link rel="stylesheet" href="poster.css">
 </head>
 <body>
 <main class="poster">
-  <div class="abs sh" style="left:56px;top:56px;transform:rotate(-2deg)"><p class="label">第三届 · 冬日草地场</p></div>
-  <span class="tape s" style="left:356px;top:62px;transform:rotate(76deg)"></span>
-  <p class="abs vol type">VOL.03 — 2026.12</p>
+<h1 class="vh">野草音乐节</h1>
 
-  <svg class="abs sh" style="left:700px;top:118px" width="340" height="340" viewBox="0 0 340 340" aria-hidden="true"><defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#B97F22" fill-opacity=".38"/></pattern></defs><path d="M334 170 L335 186 L327 201 L330 219 L319 232 L314 247 L309 263 L295 273 L288 288 L273 296 L263 309 L249 317 L232 321 L216 321 L202 333 L186 335 L170 330 L155 326 L139 328 L123 326 L110 314 L91 318 L82 301 L66 297 L52 288 L41 276 L33 261 L30 245 L17 233 L16 217 L13 201 L7 186 L9 170 L4 154 L6 137 L12 122 L22 109 L26 93 L33 79 L46 68 L55 55 L66 43 L82 38 L95 29 L107 17 L123 16 L138 11 L155 13 L170 11 L186 6 L200 17 L218 11 L232 19 L245 30 L262 32 L273 45 L288 52 L294 69 L302 82 L312 94 L316 110 L327 122 L327 139 L330 154Z" fill="#E0A53C"/><path d="M334 170 L335 186 L327 201 L330 219 L319 232 L314 247 L309 263 L295 273 L288 288 L273 296 L263 309 L249 317 L232 321 L216 321 L202 333 L186 335 L170 330 L155 326 L139 328 L123 326 L110 314 L91 318 L82 301 L66 297 L52 288 L41 276 L33 261 L30 245 L17 233 L16 217 L13 201 L7 186 L9 170 L4 154 L6 137 L12 122 L22 109 L26 93 L33 79 L46 68 L55 55 L66 43 L82 38 L95 29 L107 17 L123 16 L138 11 L155 13 L170 11 L186 6 L200 17 L218 11 L232 19 L245 30 L262 32 L273 45 L288 52 L294 69 L302 82 L312 94 L316 110 L327 122 L327 139 L330 154Z" fill="url(#dots)"/></svg>
+<input class="vh" type="radio" name="day" id="both" checked aria-label="两天一起看">
+<input class="vh" type="radio" name="day" id="sat" aria-label="把周六那张翻上来">
+<input class="vh" type="radio" name="day" id="sun" aria-label="把周日那张翻上来">
 
-  <div class="abs sh" style="left:52px;top:168px;transform:rotate(-4deg)">
-    <div class="scrap news" style="width:470px;height:520px;clip-path:polygon(0px 0px, 470px 0px, 467px 13px, 466px 26px, 464px 39px, 467px 52px, 466px 65px, 466px 78px, 469px 91px, 466px 104px, 466px 117px, 464px 130px, 469px 143px, 468px 156px, 469px 169px, 464px 182px, 465px 195px, 470px 208px, 463px 221px, 463px 234px, 465px 247px, 466px 260px, 469px 273px, 470px 286px, 466px 299px, 470px 312px, 469px 325px, 468px 338px, 470px 351px, 467px 364px, 467px 377px, 464px 390px, 466px 403px, 466px 416px, 467px 429px, 465px 442px, 467px 455px, 468px 468px, 463px 481px, 463px 494px, 464px 507px, 470px 520px, 457px 515px, 444px 518px, 431px 518px, 418px 518px, 405px 520px, 392px 515px, 379px 517px, 366px 514px, 352px 517px, 339px 513px, 326px 514px, 313px 520px, 300px 519px, 287px 514px, 274px 517px, 261px 513px, 248px 517px, 235px 519px, 222px 516px, 209px 515px, 196px 518px, 183px 519px, 170px 518px, 157px 513px, 144px 515px, 131px 519px, 118px 518px, 104px 519px, 91px 520px, 78px 514px, 65px 519px, 52px 516px, 39px 517px, 26px 519px, 13px 515px, 0px 520px)">
-      <span class="hero-char" style="left:34px;top:30px">野</span>
-    </div>
-  </div>
-  <span class="tape" style="left:6px;top:166px;transform:rotate(-40deg)"></span>
+<div class="p kraft"><img src="assets/kraft.webp" alt=""></div>
+<div class="p red"><img src="assets/red.webp" alt=""></div>
+<div class="p bank"><img src="assets/bank.webp" alt=""></div>
 
-  <div class="abs lift" style="left:486px;top:388px;transform:rotate(3.5deg)">
-    <div class="scrap red" style="width:520px;height:548px;clip-path:polygon(0px 0px, 12px 8px, 24px 9px, 36px 8px, 48px 1px, 60px 5px, 73px 4px, 85px 5px, 97px 1px, 109px 2px, 121px 4px, 133px 2px, 145px 4px, 157px 0px, 169px 1px, 181px 6px, 193px 4px, 206px 5px, 218px 7px, 230px 3px, 242px 1px, 254px 7px, 266px 5px, 278px 6px, 290px 6px, 302px 9px, 314px 3px, 327px 7px, 339px 3px, 351px 5px, 363px 6px, 375px 3px, 387px 1px, 399px 4px, 411px 6px, 423px 5px, 435px 4px, 447px 6px, 460px 2px, 472px 2px, 484px 3px, 496px 7px, 508px 2px, 520px 0px, 520px 548px, 0px 548px, 1px 536px, 1px 524px, 0px 511px, 2px 499px, 5px 487px, 7px 475px, 3px 463px, 3px 451px, 3px 438px, 3px 426px, 7px 414px, 5px 402px, 2px 390px, 1px 378px, 7px 365px, 6px 353px, 7px 341px, 2px 329px, 5px 317px, 8px 304px, 5px 292px, 9px 280px, 2px 268px, 9px 256px, 1px 244px, 4px 231px, 0px 219px, 7px 207px, 6px 195px, 9px 183px, 7px 170px, 9px 158px, 5px 146px, 9px 134px, 7px 122px, 3px 110px, 9px 97px, 3px 85px, 2px 73px, 1px 61px, 4px 49px, 2px 37px, 8px 24px, 9px 12px)">
-      <span class="hero-char" style="left:58px;top:26px">草</span>
-    </div>
-  </div>
-  <span class="tape" style="left:404px;top:456px;transform:rotate(62deg)"></span>
-  <span class="tape s" style="left:900px;top:382px;transform:rotate(34deg)"></span>
+<svg class="p ye ye1" viewBox="0 0 640 700" aria-hidden="true">
+<mask id="ma" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="700"><image href="assets/news.webp" width="640" height="624" y="20"/></mask>
+<image href="assets/news.webp" width="640" height="624" y="20"/><g mask="url(#ma)"><path transform="translate(74,66)" d="M79 152V181H195V152ZM79 66V95H195V66ZM16 4H261V243H16ZM18 278H261V348H18ZM0 403Q34 401 78 397Q122 394 171 389Q220 384 268 380L269 449Q224 455 178 460Q131 465 88 471Q45 476 9 480ZM279 4H459V73H279ZM273 183H468V257H273ZM423 4H442L459 0L509 35Q495 58 477 82Q459 105 438 127Q417 148 395 164Q388 154 375 141Q362 127 353 120Q368 106 382 88Q395 70 406 52Q417 33 423 18ZM280 136 328 87Q353 97 379 110Q405 124 429 138Q453 152 469 165L421 220Q404 206 381 191Q357 176 330 161Q304 146 280 136ZM444 183H454L465 181L518 191Q512 229 504 268Q495 307 487 335L423 322Q427 306 431 284Q435 262 438 238Q442 214 444 193ZM335 220H414V411Q414 438 408 454Q402 471 384 480Q367 489 344 491Q321 493 292 493Q291 476 284 454Q278 432 270 416Q285 417 302 418Q320 418 325 417Q331 417 333 416Q335 414 335 409ZM105 26H170V202H176V404H100V202H105Z"/><image href="assets/wear.webp" width="680" height="660"/></g>
+</svg>
+<svg class="p ye ye2" viewBox="0 0 640 400" aria-hidden="true">
+<mask id="mb" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-30" y="-10" width="700" height="410"><image href="assets/sat.webp" x="-28" y="-2" width="696" height="390"/></mask>
+<image href="assets/sat.webp" x="-28" y="-2" width="696" height="390"/><g mask="url(#mb)"><path transform="translate(58,50)" d="M79 152V181H195V152ZM79 66V95H195V66ZM16 4H261V243H16ZM18 278H261V348H18ZM0 403Q34 401 78 397Q122 394 171 389Q220 384 268 380L269 449Q224 455 178 460Q131 465 88 471Q45 476 9 480ZM279 4H459V73H279ZM273 183H468V257H273ZM423 4H442L459 0L509 35Q495 58 477 82Q459 105 438 127Q417 148 395 164Q388 154 375 141Q362 127 353 120Q368 106 382 88Q395 70 406 52Q417 33 423 18ZM280 136 328 87Q353 97 379 110Q405 124 429 138Q453 152 469 165L421 220Q404 206 381 191Q357 176 330 161Q304 146 280 136ZM444 183H454L465 181L518 191Q512 229 504 268Q495 307 487 335L423 322Q427 306 431 284Q435 262 438 238Q442 214 444 193ZM335 220H414V411Q414 438 408 454Q402 471 384 480Q367 489 344 491Q321 493 292 493Q291 476 284 454Q278 432 270 416Q285 417 302 418Q320 418 325 417Q331 417 333 416Q335 414 335 409ZM105 26H170V202H176V404H100V202H105Z"/><image href="assets/wear.webp" width="680" height="660" x="-30" y="-140"/></g>
+</svg>
+<div class="p tape t1"><img src="assets/tape-a.webp" alt=""></div>
 
-  <p class="abs sh" style="left:94px;top:690px;transform:rotate(-2.5deg)"><span class="dict"><span class="type">yě</span><b>野</b>不被安排，自顾自地长</span></p>
-  <p class="abs sh" style="left:668px;top:906px;transform:rotate(2deg)"><span class="dict"><span class="type">cǎo</span><b>草</b>冬天也不肯全枯</span></p>
+<div class="date">
+<p class="p1"><svg class="num" viewBox="0 0 281.1 92.4" role="img" aria-label="12/19"><path d="M5 18H8Q10 18 11 19Q11 20 11 23V64Q11 66 11 67Q10 68 8 68L3 70Q0 70 0 73Q0 75 1 76Q2 77 4 77H41Q43 77 44 76Q45 75 45 73Q45 70 42 70L37 68Q36 68 35 67Q35 66 35 64V9Q35 5 30 5Q29 5 28 5Q27 6 26 6Q22 8 18 9Q15 10 10 10H5Q3 10 2 12Q1 13 1 14Q1 16 2 17Q3 18 5 18ZM61 60 57 57 66 52Q72 50 76 46Q80 42 81 37Q83 33 83 26Q83 20 83 16Q82 13 81 11Q80 10 78 10Q75 10 74 12Q73 14 73 18V25Q73 30 70 33Q68 35 63 35Q58 35 55 32Q52 29 52 24Q52 19 55 15Q58 10 64 7Q70 5 80 5Q90 5 96 7Q102 10 105 15Q108 19 108 25Q108 31 105 35Q102 40 95 44Q89 48 79 52ZM51 68Q51 62 55 58Q60 55 68 55Q72 55 76 55Q79 56 83 56Q86 57 90 57Q93 58 97 58Q100 58 102 57Q105 55 106 52Q107 51 108 51Q109 50 110 50Q111 50 112 52Q113 53 112 55Q112 64 109 69Q107 74 103 76Q99 79 94 79Q90 79 87 77Q84 76 81 74Q79 71 78 66Q77 64 76 63Q75 62 74 62Q73 62 72 63Q72 65 71 67Q71 71 70 74Q68 76 66 78Q63 79 60 79Q56 79 53 76Q51 73 51 68ZM144 48Q143 51 141 54Q140 57 138 61Q137 65 135 69Q134 73 132 77Q131 81 130 84Q128 87 127 89Q126 92 124 92Q122 93 119 91Q116 90 115 88Q114 86 115 84Q116 82 118 78Q119 75 121 72Q123 68 125 65Q128 61 130 57Q132 54 133 50Q135 47 136 44Q137 42 139 38Q140 35 142 31Q143 27 145 23Q146 19 148 15Q149 12 150 8Q152 5 153 3Q154 1 156 0Q158 0 161 1Q164 2 165 4Q166 6 165 8Q164 11 162 14Q161 17 159 21Q157 24 155 28Q152 31 150 35Q148 39 147 42Q145 45 144 48ZM174 18H177Q179 18 180 19Q180 20 180 23V64Q180 66 180 67Q179 68 177 68L172 70Q169 70 169 73Q169 75 170 76Q171 77 174 77H210Q212 77 213 76Q214 75 214 73Q214 70 211 70L206 68Q205 68 204 67Q204 66 204 64V9Q204 5 200 5Q198 5 197 5Q196 6 195 6Q191 8 187 9Q184 10 179 10H174Q172 10 171 12Q170 13 170 14Q170 16 171 17Q172 18 174 18ZM246 79Q238 79 233 76Q227 74 224 71Q222 67 222 63Q222 58 225 55Q228 53 233 53Q238 53 241 55Q244 58 244 63V67Q244 70 245 71Q246 73 248 73Q251 73 253 69Q256 66 257 59Q258 51 258 38Q258 27 257 21Q256 15 254 13Q252 10 250 10Q246 10 244 14Q242 18 242 26Q242 33 244 37Q247 40 251 40Q253 40 255 39Q257 39 259 37Q260 35 260 33L264 34Q264 38 261 41Q258 44 253 47Q248 49 242 49Q235 49 230 46Q225 44 222 39Q220 35 220 28Q220 21 223 16Q227 11 234 8Q240 5 249 5Q260 5 267 9Q274 13 277 21Q281 29 281 39Q281 52 277 60Q273 69 265 74Q257 79 246 79Z"/></svg><span>周六</span><svg class="pick" viewBox="0 0 390 106" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M352 20C270 2 96-2 36 22S-4 82 74 96S330 108 372 74S372 14 250 6"/></svg></p>
+<p class="p2"><svg class="num" viewBox="0 0 302.2 92.4" role="img" aria-label="12/20"><path d="M5 18H8Q10 18 11 19Q11 20 11 23V64Q11 66 11 67Q10 68 8 68L3 70Q0 70 0 73Q0 75 1 76Q2 77 4 77H41Q43 77 44 76Q45 75 45 73Q45 70 42 70L37 68Q36 68 35 67Q35 66 35 64V9Q35 5 30 5Q29 5 28 5Q27 6 26 6Q22 8 18 9Q15 10 10 10H5Q3 10 2 12Q1 13 1 14Q1 16 2 17Q3 18 5 18ZM61 60 57 57 66 52Q72 50 76 46Q80 42 81 37Q83 33 83 26Q83 20 83 16Q82 13 81 11Q80 10 78 10Q75 10 74 12Q73 14 73 18V25Q73 30 70 33Q68 35 63 35Q58 35 55 32Q52 29 52 24Q52 19 55 15Q58 10 64 7Q70 5 80 5Q90 5 96 7Q102 10 105 15Q108 19 108 25Q108 31 105 35Q102 40 95 44Q89 48 79 52ZM51 68Q51 62 55 58Q60 55 68 55Q72 55 76 55Q79 56 83 56Q86 57 90 57Q93 58 97 58Q100 58 102 57Q105 55 106 52Q107 51 108 51Q109 50 110 50Q111 50 112 52Q113 53 112 55Q112 64 109 69Q107 74 103 76Q99 79 94 79Q90 79 87 77Q84 76 81 74Q79 71 78 66Q77 64 76 63Q75 62 74 62Q73 62 72 63Q72 65 71 67Q71 71 70 74Q68 76 66 78Q63 79 60 79Q56 79 53 76Q51 73 51 68ZM144 48Q143 51 141 54Q140 57 138 61Q137 65 135 69Q134 73 132 77Q131 81 130 84Q128 87 127 89Q126 92 124 92Q122 93 119 91Q116 90 115 88Q114 86 115 84Q116 82 118 78Q119 75 121 72Q123 68 125 65Q128 61 130 57Q132 54 133 50Q135 47 136 44Q137 42 139 38Q140 35 142 31Q143 27 145 23Q146 19 148 15Q149 12 150 8Q152 5 153 3Q154 1 156 0Q158 0 161 1Q164 2 165 4Q166 6 165 8Q164 11 162 14Q161 17 159 21Q157 24 155 28Q152 31 150 35Q148 39 147 42Q145 45 144 48ZM179 60 175 57 184 52Q190 50 194 46Q197 42 199 37Q201 33 201 26Q201 20 201 16Q200 13 199 11Q197 10 196 10Q193 10 192 12Q191 14 191 18V25Q191 30 188 33Q185 35 180 35Q176 35 173 32Q170 29 170 24Q170 19 173 15Q176 10 182 7Q188 5 198 5Q208 5 214 7Q220 10 223 15Q226 19 226 25Q226 31 223 35Q220 40 213 44Q207 48 197 52ZM168 68Q168 62 173 58Q178 55 186 55Q190 55 194 55Q197 56 201 56Q204 57 208 57Q211 58 215 58Q218 58 220 57Q222 55 224 52Q225 51 226 51Q227 50 228 50Q229 50 230 52Q231 53 230 55Q230 64 227 69Q225 74 221 76Q217 79 212 79Q208 79 205 77Q202 76 199 74Q197 71 196 66Q195 64 194 63Q193 62 192 62Q191 62 190 63Q189 65 189 67Q189 71 187 74Q186 76 184 78Q181 79 178 79Q174 79 171 76Q168 73 168 68ZM269 5Q280 5 287 9Q294 13 298 22Q302 30 302 42Q302 53 298 61Q294 70 286 74Q279 79 268 79Q258 79 250 74Q243 70 239 62Q235 53 235 41Q235 30 239 22Q244 14 251 9Q259 5 269 5ZM279 44Q279 32 277 24Q276 17 274 14Q272 11 268 11Q265 11 263 13Q261 16 260 23Q259 29 259 39Q259 51 260 59Q261 66 263 69Q266 73 269 73Q272 73 274 70Q276 67 278 61Q279 54 279 44Z"/></svg><span>周日</span><svg class="pick" viewBox="0 0 390 106" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M352 20C270 2 96-2 36 22S-4 82 74 96S330 108 372 74S372 14 250 6"/></svg></p>
+<span class="year">2026</span>
+</div>
+<p class="place"><b>歪柳滩</b>南岸草地</p>
 
-  <h1 class="abs tiles" style="left:60px;top:764px" aria-label="野草音乐节">
-    <span class="sh" style="transform:rotate(-5deg)"><span class="tile t-blue">音</span></span>
-    <span class="sh" style="transform:translateY(12px) rotate(3deg)"><span class="tile t-kraft">乐</span></span>
-    <span class="sh" style="transform:translateY(-2px) rotate(-2.5deg)"><span class="tile t-ink">节</span></span>
-  </h1>
+<div class="p bar3"><img src="assets/bar.webp" alt=""></div>
+<div class="p post"><img src="assets/post.webp" alt=""></div>
+<div class="p bar"><img src="assets/bar.webp" alt=""></div>
+<div class="p stand"><img src="assets/stand.webp" alt=""></div>
+<div class="p grass"><img class="still" src="assets/grass-still.webp" alt="一把干枯的狗尾巴草和芦花，用布胶带绑在话筒架上，站在主唱的位置"><img class="wind" src="assets/grass-wind.webp" alt=""></div>
 
-  <p class="abs sh" style="left:66px;top:962px;transform:rotate(-1.5deg)"><span class="strip type" style="display:block">WILDGRASS MUSIC FESTIVAL</span></p>
+<article class="p sheet sat">
+<img class="paper" src="assets/sat.webp" alt="">
+<div class="ink">
+<h2><time datetime="2026-12-19T14:00">12/19 周六</time><b>14:00 开唱</b></h2>
+<p class="head"><svg class="name" viewBox="0 0 492.6 95.9" role="img" aria-label="晚风收割机"><path d="M50 14H70V17H48ZM64 14H62L69 7L81 18Q81 18 80 18Q79 19 77 19Q75 21 72 23Q68 26 65 28Q61 30 58 31H57Q58 29 59 26Q61 23 62 19Q63 16 64 14ZM0 13V8L14 13H13V79Q13 80 10 81Q7 83 2 83H0ZM18 13H17L23 6L35 16Q35 16 34 17Q33 17 31 18V74Q31 74 29 75Q28 76 25 77Q23 78 20 78H18ZM7 13H24V16H7ZM7 40H24V42H7ZM7 66H24V68H7ZM48 29V58Q48 58 47 60Q45 61 43 62Q41 62 38 62H35V31L40 26L49 29ZM41 29H82V32H41ZM41 54H82V57H41ZM74 29H73L79 23L92 32Q91 33 90 33Q89 34 88 34V57Q88 57 86 58Q84 59 82 60Q79 60 77 60H74ZM44 0 62 6Q62 7 61 8Q60 8 58 8Q53 19 46 27Q39 34 31 39L30 38Q33 34 35 27Q38 21 40 14Q43 8 44 0ZM54 30H68Q68 39 67 47Q66 55 64 62Q61 69 56 75Q51 81 42 86Q33 91 20 96L19 94Q29 89 36 83Q43 78 47 72Q50 65 52 59Q54 52 54 45Q54 38 54 30ZM60 54H72Q72 55 72 56Q72 57 72 58V79Q72 80 73 80Q73 80 74 80H78Q80 80 80 80Q81 80 82 80Q83 80 84 79Q85 78 86 74Q87 71 88 67H89L90 80Q92 81 92 82Q93 83 93 85Q93 88 92 89Q90 91 86 92Q83 93 77 93H70Q66 93 64 92Q61 91 61 89Q60 87 60 83ZM125 24Q137 31 144 39Q152 46 155 53Q159 60 160 65Q161 71 160 74Q159 78 156 78Q153 79 149 76Q148 70 145 63Q142 56 139 49Q135 42 131 36Q127 30 124 24ZM162 23Q162 24 161 24Q160 25 158 25Q154 38 148 49Q142 60 135 68Q128 76 118 82L117 81Q124 74 129 64Q135 54 139 42Q143 30 145 17ZM160 8 167 0 180 11Q179 12 178 12Q177 13 175 13Q175 19 175 27Q174 34 175 42Q175 50 176 56Q177 63 179 68Q180 72 183 74Q184 74 185 74Q186 74 186 72Q187 70 188 67Q189 64 189 61L190 61L190 79Q192 84 192 87Q192 91 191 92Q188 96 184 95Q180 94 176 91Q171 88 168 82Q165 75 164 67Q162 58 161 48Q161 39 161 28Q161 18 161 8ZM167 8V11H117V8ZM108 7V2L125 8H123V45Q123 52 122 59Q122 66 119 72Q117 79 112 85Q106 91 97 96L96 95Q102 88 105 80Q107 72 108 63Q108 54 108 45V8ZM280 15Q280 15 282 16Q283 17 285 19Q287 21 289 22Q291 24 293 26Q293 27 290 27H249V25H274ZM267 5Q267 6 266 6Q265 7 263 7Q259 23 253 35Q246 48 237 56L236 56Q238 48 241 39Q243 30 245 20Q247 10 247 0ZM284 25Q283 36 280 47Q276 58 271 67Q265 76 255 84Q246 91 232 96L231 95Q245 86 252 75Q260 64 264 51Q268 38 268 25ZM248 27Q250 38 253 47Q256 56 262 62Q267 69 275 74Q283 78 293 81L293 82Q288 84 285 87Q282 90 280 95Q269 90 262 81Q255 72 252 59Q248 46 247 29ZM198 64Q201 63 206 62Q211 61 217 59Q223 58 229 56L229 57Q227 59 223 62Q219 65 214 69Q209 72 204 76ZM217 12Q216 13 216 13Q215 14 214 14V18H200V12V10ZM210 15 214 17V65L202 69L207 65Q208 71 206 74Q204 77 202 78L196 65Q199 63 199 62Q200 61 200 59V15ZM239 2Q238 3 238 4Q237 5 235 5V90Q235 90 233 92Q231 93 229 94Q226 95 224 95H221V0ZM315 91Q315 91 314 92Q312 93 309 94Q307 95 304 95H302V65V60L316 65H341V68H315ZM332 65 338 58 350 68Q350 68 349 69Q348 70 346 70V92Q346 92 344 92Q342 93 340 94Q337 94 335 94H333V65ZM340 22Q340 22 341 23Q343 25 346 27Q348 29 350 31Q350 32 347 32H301L300 30H334ZM317 0Q324 0 328 2Q332 4 333 6Q334 8 333 10Q333 13 331 14Q329 15 326 15Q323 15 320 13Q320 10 319 6Q318 3 316 0ZM305 8Q309 16 308 21Q308 26 304 28Q302 29 299 28Q296 27 296 24Q295 22 296 19Q298 17 300 16Q302 15 303 13Q304 11 304 9ZM343 44Q343 44 345 46Q347 47 350 50Q352 52 354 54Q354 55 351 55H297L296 52H337ZM338 33Q338 33 340 35Q341 36 344 38Q346 40 348 42Q348 44 345 44H304L303 41H332ZM333 20Q333 21 332 21Q332 22 330 22V60Q330 60 328 61Q327 62 324 63Q322 63 319 63H317V18ZM341 14 348 8 358 18Q358 19 357 19Q356 20 354 20Q352 21 349 23Q346 25 344 27L342 26Q342 24 342 20Q342 17 342 14ZM341 84V87H309V84ZM346 14V17H304V14ZM391 3Q391 4 390 5Q390 6 388 6V80Q388 85 387 88Q386 91 382 93Q378 95 371 96Q371 92 370 90Q370 88 368 86Q367 84 365 83Q364 82 360 82V80Q360 80 361 80Q363 80 365 81Q367 81 369 81Q371 81 372 81Q373 81 374 80Q374 80 374 79V1ZM372 10Q372 11 371 12Q371 13 369 13V69Q369 70 367 71Q365 71 363 72Q360 73 358 73H356V9ZM448 10H473V13H448ZM442 10V9V5L458 10H455V45Q455 52 455 59Q454 66 451 73Q448 80 442 86Q437 91 426 96L426 95Q433 88 436 80Q440 72 441 64Q442 55 442 45ZM465 10H463L470 2L483 13Q482 13 481 14Q480 14 479 14V78Q479 79 479 79Q479 80 480 80H480Q481 80 481 80Q481 80 482 80Q482 80 482 79Q483 79 484 78Q484 78 485 76Q485 74 486 72Q487 69 487 67H488L489 79Q491 80 492 82Q493 83 493 85Q493 89 489 91Q486 93 479 93H474Q470 93 468 92Q466 91 465 88Q465 86 465 82ZM397 26H425L431 17Q431 17 432 18Q433 19 435 20Q436 22 438 24Q440 26 441 27Q441 29 438 29H397ZM410 26H424V28Q421 41 414 52Q408 63 397 72L396 71Q400 65 402 58Q405 50 407 42Q409 34 410 26ZM411 0 428 2Q428 3 427 4Q426 5 424 5V92Q424 92 423 93Q421 94 419 95Q416 96 414 96H411ZM424 36Q431 38 434 40Q438 43 439 45Q440 48 439 50Q438 53 436 54Q434 55 432 55Q430 55 427 52Q427 50 427 47Q426 44 425 41Q425 38 424 36Z"/></svg></p>
+<p class="sum">压轴 19:40，前面还有 5 组</p>
+<p class="full">压轴，19:40 上台</p>
+<ol><li><time>14:00</time>借来的发电机</li><li><time>15:10</time>漏风棉鞋</li><li><time>16:20</time>抽水站站长</li><li><time>17:30、18:30</time>嘉宾</li></ol>
+</div>
+<img class="tp" src="assets/tape-b.webp" alt="">
+<label class="go" for="sat">翻上来</label><label class="undo" for="both">放回去</label>
+</article>
 
-  <p class="abs hand scribble">躺在草地上听歌！
-    <svg width="236" height="18" viewBox="0 0 380 22" preserveAspectRatio="none" fill="none" stroke="#B23A48" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 14C80 6 170 8 250 10S350 12 376 6"/><path d="M60 19C140 13 230 14 300 16"/></svg>
-  </p>
+<article class="p sheet sun">
+<img class="paper" src="assets/sun.webp" alt="">
+<div class="ink">
+<h2><time datetime="2026-12-20T13:30">12/20 周日</time><b>13:30 开唱</b></h2>
+<p class="head"><svg class="name" viewBox="0 0 597.3 95.9" role="img" aria-label="烤红薯四重奏"><path d="M66 47Q65 49 64 52Q63 55 62 59Q61 62 60 64H61L56 69L45 62Q46 61 48 60Q50 59 51 59L47 62Q48 60 49 58Q50 54 51 52Q52 49 52 47ZM83 38Q83 38 85 40Q87 42 89 44Q92 46 94 48Q94 50 91 50H50V47H77ZM95 14Q94 15 93 15Q92 16 91 15Q85 23 76 31Q67 40 56 48Q45 55 32 60L32 59Q39 54 47 47Q54 41 60 33Q66 26 71 19Q76 12 80 5ZM75 61 82 55 93 64Q92 66 89 66Q88 77 86 84Q84 90 80 92Q77 94 74 95Q71 96 66 96Q66 93 65 91Q65 88 64 87Q62 85 59 84Q57 83 53 82V81Q56 81 59 82Q61 82 64 82Q67 82 68 82Q70 82 71 81Q73 80 74 75Q75 70 76 61ZM80 61V64H54L55 61ZM67 2Q67 3 66 4Q65 5 63 5V35H50V1ZM68 9Q68 9 70 11Q72 12 74 14Q76 16 78 18Q78 20 75 20H40L39 17H63ZM87 26Q87 26 89 27Q91 29 94 31Q96 33 98 35Q98 37 95 37H35L35 34H81ZM8 21Q11 26 13 31Q14 37 13 41Q13 45 10 47Q7 49 5 49Q2 49 1 47Q0 45 0 42Q0 40 3 37Q4 36 5 34Q6 31 7 28Q8 25 7 21ZM46 26Q46 27 45 27Q44 28 42 27Q41 29 38 31Q35 33 32 35Q29 38 26 39L25 39Q26 36 28 32Q29 27 30 24Q31 20 32 17ZM22 58Q30 60 34 63Q39 66 40 69Q42 73 42 76Q41 79 39 81Q37 83 35 83Q32 83 29 80Q29 76 28 72Q27 68 25 65Q23 61 21 58ZM31 2Q31 4 30 4Q29 5 27 5Q27 19 27 31Q27 42 26 52Q25 62 23 70Q20 78 15 84Q10 91 2 96L1 94Q7 87 10 78Q13 68 13 57Q14 46 14 32Q14 18 14 1ZM172 14V89H157V14ZM185 77Q185 77 186 78Q187 79 189 81Q191 83 194 85Q196 87 198 88Q197 90 195 90H134L133 87H177ZM183 4Q183 4 184 6Q185 7 187 8Q189 10 191 12Q194 14 195 15Q195 17 192 17H140L140 14H176ZM148 28Q148 29 146 29Q145 30 142 29L146 28Q143 32 138 36Q134 40 129 44Q123 48 118 51Q113 55 108 57V56H114Q114 62 112 65Q111 69 109 70L102 54Q102 54 104 54Q105 53 106 53Q110 51 113 47Q117 43 121 38Q124 33 127 28Q130 23 132 19ZM137 9Q137 10 135 10Q134 11 131 10L135 9Q132 12 129 15Q126 19 122 22Q118 25 114 27Q110 30 107 32V30H114Q113 36 112 40Q110 43 108 44L101 29Q101 29 103 28Q104 28 105 28Q107 26 109 23Q111 20 113 16Q115 12 117 8Q119 4 119 1ZM101 77Q105 76 112 75Q119 73 128 72Q136 70 145 67L145 68Q140 72 132 78Q123 84 111 91Q110 93 108 94ZM104 54Q108 54 114 54Q120 53 128 52Q136 52 144 51L144 52Q139 55 130 59Q121 64 109 68ZM104 30Q107 30 112 29Q117 29 124 29Q130 29 137 29L137 30Q133 32 126 36Q119 40 109 44ZM287 47Q286 48 285 48Q284 48 283 47Q276 52 267 57Q259 61 248 65Q238 70 226 73Q215 76 203 78L202 76Q213 73 224 68Q235 64 244 59Q254 53 262 48Q270 42 276 37ZM252 38Q251 39 251 40Q250 40 248 41V56H235V37ZM284 48Q284 48 286 49Q288 51 291 53Q294 55 296 57Q296 58 293 58H204L203 56H278ZM256 37Q256 37 258 38Q260 40 263 42Q266 44 268 46Q267 47 265 47H213L212 45H250ZM276 88V90H233V88ZM276 77V80H233V77ZM268 67 274 60 287 70Q286 70 286 71Q285 71 283 72V92Q283 92 281 93Q279 94 277 94Q274 95 272 95H269V67ZM240 92Q240 92 238 93Q236 94 234 95Q231 96 228 96H226V67V61L241 67H275V70H240ZM265 22V35H253V22ZM246 22V35H234V22ZM227 38Q227 38 226 39Q224 40 221 41Q219 42 216 42H214V22V16L228 22H281V24H227ZM271 22 277 15 289 24Q289 25 288 25Q287 26 285 26V36Q285 36 284 37Q282 38 279 38Q277 39 274 39H272V22ZM281 33V36H220V33ZM229 10V0L245 2Q245 3 244 4Q244 4 242 4V10H256V0L272 2Q272 3 272 4Q271 4 269 4V10H279L285 3Q285 3 287 4Q289 6 291 8Q294 10 296 12Q295 13 293 13H269V17Q269 18 266 19Q263 19 258 20H256V13H242V18Q242 18 239 19Q235 20 231 20H229V13H203L203 10ZM365 12Q365 13 365 14Q365 14 365 15V49Q365 50 366 50Q366 50 367 50H369Q369 50 370 50Q371 50 371 50Q372 50 372 50Q373 50 373 50Q374 50 375 50Q376 50 376 50H377L377 50Q380 51 381 52Q381 54 381 55Q381 58 380 59Q379 61 375 62Q372 62 367 62H362Q358 62 356 62Q354 61 354 58Q353 56 353 52V12ZM345 12Q345 22 345 30Q344 39 342 46Q340 53 335 59Q331 65 323 70L322 69Q326 63 328 57Q330 51 331 44Q332 37 332 29Q332 21 332 12ZM382 78V80H315V78ZM322 90Q322 91 320 92Q318 93 316 94Q313 95 310 95H308V12V6L323 12H382V14H322ZM375 12 381 4 394 15Q393 15 392 16Q391 16 390 17V89Q390 90 388 91Q386 92 383 92Q381 93 378 93H376V12ZM403 23H473L481 14Q481 14 482 15Q483 16 486 17Q488 19 490 21Q492 22 494 24Q494 25 493 25Q492 26 491 26H404ZM410 74H470L477 66Q477 66 478 67Q479 68 482 69Q484 71 486 72Q488 74 490 76Q490 77 487 77H410ZM402 89H473L481 78Q481 78 483 79Q484 81 487 82Q489 84 492 86Q494 88 496 90Q496 92 493 92H402ZM473 0 485 13Q483 14 478 12Q471 13 463 14Q455 15 445 15Q436 16 427 16Q418 16 409 16L409 14Q417 13 426 12Q435 10 444 8Q452 6 460 4Q468 2 473 0ZM441 12H456V90H441ZM423 61H474V64H423ZM423 48H474V50H423ZM469 34H468L474 27L488 37Q487 38 486 39Q485 39 484 40V64Q484 65 482 66Q480 67 477 67Q474 68 472 68H469ZM414 34V29L429 34H472V37H428V66Q428 67 427 68Q425 69 422 70Q419 70 416 70H414ZM547 72Q561 74 569 76Q578 78 582 81Q586 83 587 86Q589 89 588 91Q587 93 584 94Q582 96 579 95Q576 95 573 93Q570 89 563 83Q557 78 547 74ZM564 39Q567 44 573 47Q578 50 585 51Q591 52 597 53L597 54Q593 57 590 60Q588 63 588 68Q579 64 573 57Q566 50 562 40ZM558 4Q558 5 557 6Q556 6 555 6Q552 16 549 25Q545 34 539 42Q533 50 524 57Q515 64 502 69L501 68Q511 61 518 53Q525 45 529 36Q533 27 535 18Q538 8 539 0ZM579 5Q579 5 580 6Q581 7 583 9Q585 10 587 12Q590 14 592 15Q591 17 589 17H508L508 14H571ZM584 29Q584 29 585 30Q586 31 588 33Q591 35 593 36Q595 38 597 40Q597 40 596 41Q595 41 594 41H503L502 38H576ZM577 18Q577 18 579 19Q581 21 584 23Q586 25 589 27Q588 29 586 29H511L511 26H570ZM556 53Q555 59 555 64Q554 70 551 74Q549 79 544 83Q538 87 530 90Q521 93 508 96L507 94Q517 91 523 88Q529 84 533 80Q536 76 538 72Q539 68 540 63Q540 58 540 53ZM558 45Q558 45 560 46Q562 48 564 50Q567 52 569 54Q569 55 566 55H529L528 52H552ZM570 58Q570 58 572 60Q574 61 577 63Q579 66 582 68Q581 69 579 69H515L515 66H563Z"/></svg></p>
+<p class="sum">压轴 19:10，前面还有 6 组</p>
+<p class="full">压轴，19:10 上台</p>
+<ol><li><time>13:30</time>热水自取</li><li><time>14:30</time>半截秋裤</li><li><time>15:30</time>末班渡船</li><li><time>16:30</time>电瓶没电了</li><li class="wide"><time>17:20、18:10</time>嘉宾</li></ol>
+</div>
+<img class="tp" src="assets/tape-c.webp" alt="">
+<label class="go" for="sun">翻上来</label><label class="undo" for="both">放回去</label>
+</article>
 
-  <div class="abs lift" style="left:46px;top:1052px;transform:rotate(-1deg)">
-    <section class="page" style="width:700px;height:528px;clip-path:polygon(0px 0px, 10px 6px, 20px 7px, 30px 7px, 40px 8px, 50px 7px, 60px 8px, 70px 0px, 80px 4px, 90px 8px, 100px 6px, 110px 8px, 120px 1px, 130px 4px, 140px 2px, 150px 5px, 160px 5px, 170px 0px, 180px 2px, 190px 3px, 200px 8px, 210px 7px, 220px 1px, 230px 7px, 240px 1px, 250px 6px, 260px 1px, 270px 0px, 280px 8px, 290px 2px, 300px 2px, 310px 9px, 320px 8px, 330px 3px, 340px 9px, 350px 5px, 360px 6px, 370px 2px, 380px 8px, 390px 6px, 400px 9px, 410px 8px, 420px 3px, 430px 3px, 440px 1px, 450px 1px, 460px 1px, 470px 3px, 480px 5px, 490px 0px, 500px 6px, 510px 3px, 520px 3px, 530px 7px, 540px 4px, 550px 3px, 560px 4px, 570px 6px, 580px 1px, 590px 9px, 600px 0px, 610px 7px, 620px 8px, 630px 0px, 640px 7px, 650px 3px, 660px 5px, 670px 0px, 680px 0px, 690px 2px, 700px 0px, 700px 528px, 0px 528px)">
-      <h2><span class="type">LINE-UP</span>演出阵容</h2>
-      <div class="day">
-        <p class="dayhead"><span class="chip c-blue">DAY 1</span>12.19 周六 · 14:00 开唱</p>
-        <p class="act"><span>晚风收割机</span><i>压轴！</i></p>
-        <p class="others">浅水鱼 · 蒲公英邮差 · 鹅卵石合唱团</p>
-      </div>
-      <div class="day">
-        <p class="dayhead"><span class="chip c-red">DAY 2</span>12.20 周日 · 13:30 开唱</p>
-        <p class="act"><span>冬眠熊</span><i>会返场</i></p>
-        <p class="others">苔藓 · 南方信号 · 小卖部乐队 · 纸船</p>
-      </div>
-      <p class="more hand">＋ 还有 4 组神秘嘉宾，12 月 1 日揭晓</p>
-    </section>
-  </div>
-  <span class="tape washi" style="left:250px;top:1030px;transform:rotate(-4deg)"></span>
-  <svg class="abs clip-ico" width="40" height="110" viewBox="0 0 40 110" fill="none" stroke="#8A857C" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M28 30V88C28 100 12 100 12 88V18C12 6 32 6 32 18V80"/></svg>
+<div class="p ri"><img src="assets/ri.webp" alt=""></div>
+<div class="p grass front"><img class="still" src="assets/grass-still.webp" alt=""><img class="wind" src="assets/grass-wind.webp" alt=""></div>
 
-  <div class="abs" style="left:752px;top:1010px;width:280px;height:560px;transform:rotate(4deg)">
-    <svg width="280" height="560" viewBox="0 0 280 560" role="img" aria-label="几枝压干的狗尾巴草标本">
-      <path d="M138 548C118 474 82 424 34 388C88 424 124 470 148 540Z" fill="#9A8750"/>
-      <path d="M150 530C182 466 222 424 262 388C230 434 194 478 160 538Z" fill="#A8955A"/>
-      <g fill="none" stroke-linecap="round">
-        <path d="M120 556Q100 450 66 352" stroke="#7F6E3E" stroke-width="3"/>
-        <path d="M144 556Q168 380 150 200" stroke="#7F6E3E" stroke-width="4.5"/>
-        <path d="M178 556Q214 430 236 300" stroke="#7F6E3E" stroke-width="3.5"/>
-        <path d="M66 352l9 -6M66 352l-14 -6M64 346l12 -5M64 346l-10 -1M62 340l15 -10M62 340l-16 3M60 334l11 -13M60 334l-17 -4M59 328l9 -10M59 328l-15 -8M57 321l15 -17M57 321l-19 1M56 315l15 -16M56 315l-12 -8M56 309l13 -11M56 309l-22 -15M55 303l13 -1M55 303l-18 -10M55 297l13 -1M55 297l-17 -15M55 291l19 -12M55 291l-14 -3M55 285l12 -9M55 285l-13 -8M56 279l10 -2M56 279l-12 -5M56 272l16 -5M56 272l-10 -6M57 266l13 -8M57 266l-12 -3M59 260l9 1M59 260l-5 -5M60 254l5 -1M60 254l-3 -1M62 248l0 0M62 248l-0 -0" stroke="#9E7B35" stroke-width="2"/>
-        <path d="M66 352Q46 300 62 248" stroke="#C49A4A" stroke-width="12"/>
-        <path d="M150 200l17 -2M150 200l-15 -14M151 196l24 -13M151 196l-11 -14M152 191l20 -9M152 191l-25 -17M153 187l29 -7M153 187l-22 -8M154 183l25 1M154 183l-21 -20M154 179l28 -19M154 179l-26 -19M155 175l23 -17M155 175l-29 -17M155 171l28 -1M155 171l-25 -27M156 167l25 -3M156 167l-23 -24M156 162l33 -26M156 162l-21 -5M156 158l37 -17M156 158l-30 -9M156 154l29 -16M156 154l-26 -14M156 150l29 -3M156 150l-31 -26M156 146l33 -2M156 146l-32 -4M156 142l33 -4M156 142l-38 -16M156 138l31 -27M156 138l-38 -15M155 135l22 -25M155 135l-37 -28M155 131l21 -7M155 131l-28 0M154 127l25 -10M154 127l-34 4M153 123l24 -33M153 123l-35 -3M152 119l33 -9M152 119l-33 -20M151 115l19 -28M151 115l-29 6M150 112l20 -19M150 112l-30 4M149 108l19 -9M149 108l-30 -14M148 104l27 -31M148 104l-31 -3M147 100l25 -21M147 100l-33 -5M145 97l27 -28M145 97l-31 -6M144 93l15 -22M144 93l-39 -1M142 90l13 -32M142 90l-29 -1M141 86l14 -14M141 86l-24 10M139 82l18 -24M139 82l-29 5M137 79l20 -19M137 79l-15 7M135 75l20 -13M135 75l-21 3M133 72l12 -24M133 72l-20 6M130 68l12 -16M130 68l-19 5M128 65l6 -28M128 65l-24 0M126 61l6 -18M126 61l-20 8M123 58l7 -14M123 58l-15 9M121 55l5 -15M121 55l-18 6M118 51l4 -19M118 51l-14 2M115 48l6 -14M115 48l-7 5M112 45l2 -11M112 45l-12 1M109 41l1 -5M109 41l-8 2M106 38l0 -0M106 38l-0 0" stroke="#9E7B35" stroke-width="2.2"/>
-        <path d="M150 200l11 -0M150 200l-10 -14M152 194l13 -5M152 194l-10 -5M153 187l19 -10M153 187l-14 -6M154 181l15 -5M154 181l-17 -14M155 175l13 -6M155 175l-11 -12M156 169l21 -2M156 169l-19 -16M156 163l23 -3M156 163l-14 -13M156 157l19 -4M156 157l-20 -8M156 151l18 -10M156 151l-16 -2M156 145l23 -6M156 145l-26 -15M156 139l20 -7M156 139l-16 -8M155 133l17 -17M155 133l-18 -6M154 128l16 -11M154 128l-23 -4M153 122l14 -10M153 122l-17 -0M152 116l14 -13M152 116l-17 -5M150 111l20 -20M150 111l-25 -12M148 105l9 -15M148 105l-26 -9M147 100l13 -21M147 100l-21 -7M144 94l19 -12M144 94l-18 -5M142 89l13 -11M142 89l-17 -6M139 84l14 -12M139 84l-16 -1M137 78l12 -14M137 78l-17 -1M133 73l7 -14M133 73l-14 -0M130 68l5 -12M130 68l-12 1M127 63l7 -12M127 63l-10 2M123 58l3 -12M123 58l-10 -1M119 53l3 -8M119 53l-9 2M115 48l2 -6M115 48l-8 0M111 43l1 -4M111 43l-6 -0M106 38l0 -0M106 38l-0 0" stroke="#D9B66A" stroke-width="2"/>
-        <path d="M150 200Q174 108 106 38" stroke="#C49A4A" stroke-width="22"/>
-        <path d="M236 300l14 -4M236 300l-8 -9M237 294l11 -2M237 294l-16 -5M238 288l17 -2M238 288l-10 -6M240 282l20 -5M240 282l-17 -6M241 277l16 -9M241 277l-13 -18M242 271l20 -0M242 271l-14 -15M243 265l16 -6M243 265l-18 -18M244 259l20 -12M244 259l-16 -7M245 253l17 0M245 253l-13 -16M247 248l27 -16M247 248l-17 -12M248 242l16 -5M248 242l-23 -7M249 236l23 -12M249 236l-16 -20M250 231l17 -11M250 231l-13 -10M251 225l15 -9M251 225l-15 -19M252 219l19 -6M252 219l-18 -6M253 214l20 -10M253 214l-14 -19M255 208l13 -2M255 208l-16 -6M256 203l12 2M256 203l-18 -6M257 197l15 2M257 197l-10 -9M258 192l10 -3M258 192l-12 -10M259 186l13 -8M259 186l-8 -9M260 181l10 -3M260 181l-6 -8M261 175l6 -4M261 175l-6 -3M262 170l0 -0M262 170l-0 -0" stroke="#9E7B35" stroke-width="2"/>
-        <path d="M236 300Q250 232 262 170" stroke="#C49A4A" stroke-width="14"/>
-      </g>
-      <path d="M176 548C196 512 220 490 252 474C226 496 204 520 186 552Z" fill="#B3A266"/>
-    </svg>
-    <span class="tape s" style="left:104px;top:404px;transform:rotate(-12deg)"></span>
-    <p class="abs tag">狗尾巴草<small>河滩 · 11 月 22 日</small></p>
-  </div>
+<div class="p slip"><img src="assets/slip.webp" alt="">
+<p class="hand s0">今年的主唱<br>是一把干草</p>
+<p class="hand s1">周六没风<br>主唱先站着</p>
+<p class="hand s2">周日起风<br>主唱开始甩头</p>
+</div>
 
-  <div class="abs sh" style="left:52px;top:1610px;transform:rotate(1.5deg)">
-    <div class="ticket">
-      <div class="tk-main">
-        <p class="type tk-h">TICKETS · 购票</p>
-        <p class="tk-price"><span>两日通票</span><b>¥260</b></p>
-        <p>单日票 ¥160 · 学生票 ¥120</p>
-        <p class="tk-early">早鸟 8 折 · 11.30 截止</p>
-      </div>
-      <div class="tk-stub"><b>入场券</b><span class="type">No.0317</span></div>
-    </div>
-  </div>
+<div class="p guest"><img src="assets/blue.webp" alt="">
+<p><b>4 组嘉宾</b>12 月 1 日揭晓</p>
+</div>
 
-  <div class="abs when">
-    <p class="date">12.19<span>–</span>20</p>
-    <p class="days">周六 + 周日 · 14:00 入场</p>
-    <p class="venue"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B23A48" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 22C12 22 4.5 14.6 4.5 9.4A7.5 7.5 0 0 1 19.5 9.4C19.5 14.6 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>青坡河滩营地 · 南岸草地</p>
-    <p class="tip">夜里 3℃，带上毯子和保温杯</p>
-  </div>
+<div class="p tape t2"><img src="assets/tape-c.webp" alt=""></div>
+<div class="p tape t3"><img src="assets/tape-b.webp" alt=""></div>
+<div class="p tape t4"><img src="assets/tape-c.webp" alt=""></div>
 
-  <p class="abs foot"><span>主办 河滩野草社</span><span>咨询 138 0000 0000</span><span>hello@example.com</span></p>
+<p class="hand note n1">草去了头<br>就是<em class="ring">早<svg viewBox="0 0 60 66" aria-hidden="true"><path d="M47 9C33 1 12 5 6 24S12 60 32 61S58 42 54 24S36 3 22 7"/></svg></em>。<br>早鸟八折<br>到 11 月<br>30 日。</p>
+<p class="hand note n2">夜里大约<br>3℃，带<br>毯子。主<br>唱不怕，<br>你怕。<span class="sign">野草社留</span></p>
 
-  <svg class="grain" width="1080" height="1920" aria-hidden="true">
-    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .18  0 0 0 .16 0"/></filter>
-    <rect width="1080" height="1920" filter="url(#paper)"/>
-  </svg>
+<div class="p ticket"><img src="assets/ticket.webp" alt="">
+<p class="k0">第三届野草音乐节</p>
+<p class="k1"><span class="s0">两日通票</span><span class="s1">周六单日</span><span class="s2">周日单日</span><svg class="num s0" viewBox="0 0 241.3 88.8" role="img" aria-label="260"><path d="M12 66 8 63 19 57Q26 54 30 50Q35 45 37 39Q39 33 39 26Q39 18 39 14Q38 10 36 8Q35 6 33 6Q30 6 28 9Q27 12 27 16V25Q27 30 24 34Q20 37 14 37Q9 37 5 33Q2 30 2 23Q2 17 5 12Q9 7 16 3Q24 0 35 0Q47 0 54 3Q62 6 65 12Q69 18 69 25Q69 31 65 37Q61 42 54 47Q46 52 34 57ZM0 76Q0 69 6 64Q11 60 22 60Q26 60 30 61Q35 61 39 62Q43 63 47 63Q51 64 56 64Q60 64 62 62Q65 61 67 57Q68 56 69 55Q70 55 71 55Q73 55 74 56Q75 58 74 61Q74 71 71 77Q68 83 63 86Q59 89 52 89Q47 89 43 87Q40 86 37 83Q34 79 32 74Q32 71 31 70Q30 69 29 69Q27 69 26 71Q25 72 25 75Q24 80 23 83Q21 86 18 87Q15 89 11 89Q6 89 3 85Q0 82 0 76ZM123 0Q132 0 138 3Q145 5 148 9Q151 14 151 19Q151 25 148 28Q144 31 138 31Q132 31 128 28Q125 25 125 19V13Q125 10 124 9Q122 7 119 7Q117 7 115 9Q112 11 111 16Q109 21 108 29Q108 37 108 49Q108 62 109 69Q110 76 113 79Q115 82 118 82Q122 82 125 77Q127 73 127 63Q127 54 124 50Q121 45 116 45Q113 45 111 46Q109 47 107 49Q105 52 105 54L100 52Q101 48 104 44Q108 40 114 38Q119 35 127 35Q135 35 141 38Q147 41 150 46Q154 52 154 60Q154 68 149 75Q145 81 137 85Q129 89 118 89Q106 89 97 84Q89 78 84 69Q80 60 80 47Q80 32 85 22Q90 11 100 6Q109 0 123 0ZM202 0Q214 0 223 5Q232 10 237 20Q241 30 241 45Q241 58 236 68Q231 78 222 83Q213 89 201 89Q188 89 179 84Q170 78 166 69Q161 59 161 44Q161 31 166 21Q171 11 180 5Q189 0 202 0ZM213 47Q213 33 212 24Q210 15 208 11Q205 7 201 7Q197 7 194 11Q192 14 191 22Q189 29 189 41Q189 56 191 65Q192 74 195 78Q197 82 202 82Q206 82 208 78Q211 75 212 67Q213 60 213 47Z"/></svg><svg class="num s1" viewBox="0 0 221.9 88.8" role="img" aria-label="160"><path d="M6 16H10Q12 16 13 18Q14 19 14 22V71Q14 74 13 75Q12 76 10 77L4 78Q0 79 0 82Q0 84 1 85Q3 86 5 86H49Q51 86 52 85Q54 84 54 82Q54 79 50 78L45 77Q43 76 42 75Q41 74 41 71V5Q41 1 37 1Q35 1 34 1Q32 1 31 2Q26 4 22 6Q18 7 12 7H6Q4 7 2 8Q1 10 1 12Q1 14 2 15Q3 16 6 16ZM103 0Q112 0 119 3Q125 5 129 9Q132 14 132 19Q132 25 128 28Q125 31 119 31Q112 31 109 28Q106 25 106 19V13Q106 10 104 9Q103 7 100 7Q98 7 95 9Q93 11 92 16Q90 21 89 29Q88 37 88 49Q88 62 90 69Q91 76 93 79Q96 82 98 82Q103 82 105 77Q108 73 108 63Q108 54 105 50Q102 45 97 45Q94 45 92 46Q89 47 88 49Q86 52 85 54L81 52Q81 48 85 44Q88 40 94 38Q100 35 107 35Q116 35 122 38Q128 41 131 46Q134 52 134 60Q134 68 130 75Q126 81 118 85Q110 89 99 89Q86 89 78 84Q69 78 65 69Q61 60 61 47Q61 32 66 22Q71 11 80 6Q90 0 103 0ZM182 0Q195 0 204 5Q213 10 217 20Q222 30 222 45Q222 58 217 68Q212 78 203 83Q194 89 181 89Q169 89 160 84Q151 78 146 69Q142 59 142 44Q142 31 147 21Q152 11 161 5Q170 0 182 0ZM194 47Q194 33 192 24Q191 15 188 11Q185 7 181 7Q177 7 175 11Q172 14 171 22Q170 29 170 41Q170 56 171 65Q173 74 175 78Q178 82 182 82Q186 82 189 78Q191 75 192 67Q194 60 194 47Z"/></svg><svg class="num s2" viewBox="0 0 221.9 88.8" role="img" aria-label="160"><path d="M6 16H10Q12 16 13 18Q14 19 14 22V71Q14 74 13 75Q12 76 10 77L4 78Q0 79 0 82Q0 84 1 85Q3 86 5 86H49Q51 86 52 85Q54 84 54 82Q54 79 50 78L45 77Q43 76 42 75Q41 74 41 71V5Q41 1 37 1Q35 1 34 1Q32 1 31 2Q26 4 22 6Q18 7 12 7H6Q4 7 2 8Q1 10 1 12Q1 14 2 15Q3 16 6 16ZM103 0Q112 0 119 3Q125 5 129 9Q132 14 132 19Q132 25 128 28Q125 31 119 31Q112 31 109 28Q106 25 106 19V13Q106 10 104 9Q103 7 100 7Q98 7 95 9Q93 11 92 16Q90 21 89 29Q88 37 88 49Q88 62 90 69Q91 76 93 79Q96 82 98 82Q103 82 105 77Q108 73 108 63Q108 54 105 50Q102 45 97 45Q94 45 92 46Q89 47 88 49Q86 52 85 54L81 52Q81 48 85 44Q88 40 94 38Q100 35 107 35Q116 35 122 38Q128 41 131 46Q134 52 134 60Q134 68 130 75Q126 81 118 85Q110 89 99 89Q86 89 78 84Q69 78 65 69Q61 60 61 47Q61 32 66 22Q71 11 80 6Q90 0 103 0ZM182 0Q195 0 204 5Q213 10 217 20Q222 30 222 45Q222 58 217 68Q212 78 203 83Q194 89 181 89Q169 89 160 84Q151 78 146 69Q142 59 142 44Q142 31 147 21Q152 11 161 5Q170 0 182 0ZM194 47Q194 33 192 24Q191 15 188 11Q185 7 181 7Q177 7 175 11Q172 14 171 22Q170 29 170 41Q170 56 171 65Q173 74 175 78Q178 82 182 82Q186 82 189 78Q191 75 192 67Q194 60 194 47Z"/></svg></p>
+<p class="k2"><span class="s0">早鸟 208</span><span class="s1">早鸟 128</span><span class="s2">早鸟 128</span>，11/30 截止</p>
+<p class="k3"><span class="s0">单日 160</span><span class="s1">两日通 260</span><span class="s2">两日通 260</span>&ensp;学生 120</p>
+</div>
+
+<div class="fest" aria-hidden="true">
+<span class="p l1"><img src="assets/white.webp" alt=""><svg class="g" viewBox="0 0 93 95.2" aria-hidden="true"><path d="M36 0Q44 0 48 1Q52 2 53 5Q55 7 54 9Q54 11 52 13Q50 15 47 15Q44 15 41 13Q41 9 39 6Q37 3 36 1ZM77 22Q76 23 75 23Q75 24 73 24Q70 26 67 29Q64 32 60 34Q56 37 53 39H52Q53 36 54 32Q55 28 56 24Q58 20 58 16ZM22 17Q30 18 34 21Q38 24 39 27Q41 30 40 32Q39 35 37 37Q35 38 32 38Q29 38 26 35Q26 32 26 29Q25 26 24 23Q23 20 22 17ZM79 29Q79 29 81 30Q82 31 84 32Q86 34 89 36Q91 38 93 40Q93 40 92 41Q91 41 90 41H1L0 38H72ZM76 5Q76 5 77 6Q79 7 81 9Q83 10 85 12Q87 14 89 16Q89 17 86 17H5L4 15H69ZM60 51 67 44 81 54Q80 55 79 56Q78 56 76 57V90Q76 90 74 92Q72 93 69 94Q66 95 64 95H61V51ZM31 91Q31 91 29 92Q28 93 25 94Q22 95 19 95H17V51V45L32 51H71V54H31ZM69 85V87H22V85ZM69 68V71H22V68Z"/></svg></span>
+<span class="p l2"><img src="assets/red.webp" alt=""><svg class="g" viewBox="0 0 94.8 94.1" aria-hidden="true"><path d="M42 22H57V78Q57 83 56 87Q55 90 51 92Q48 93 43 94Q38 94 32 94Q31 91 30 87Q28 82 27 79Q29 79 32 79Q35 79 37 79Q39 79 40 79Q41 79 42 79Q42 79 42 77ZM81 0 88 13Q80 15 71 16Q62 17 52 18Q43 18 34 18Q24 19 16 19Q15 16 14 12Q13 8 12 6Q21 6 30 5Q40 5 48 4Q57 3 66 2Q74 1 81 0ZM18 57 32 61Q30 66 26 71Q23 76 19 81Q15 85 12 89Q11 88 9 86Q6 84 4 82Q2 81 0 80Q3 77 7 73Q10 69 13 65Q16 61 18 57ZM65 62 78 57Q80 61 84 65Q87 70 90 74Q93 79 95 82L81 89Q79 85 77 81Q74 76 71 71Q68 66 65 62ZM10 54Q10 53 9 50Q8 48 7 45Q6 43 5 41Q7 40 8 39Q9 37 9 34Q10 33 10 28Q11 24 12 18Q12 12 12 6L27 8Q27 14 26 21Q25 28 24 34Q23 41 22 46V46Q22 46 20 47Q18 48 16 49Q14 50 12 52Q10 53 10 54ZM10 54V43L19 38H90L90 52H23Q21 52 18 53Q15 53 13 53Q11 54 10 54Z"/></svg></span>
+<span class="p l3"><img src="assets/scrap.webp" alt=""><svg class="g" viewBox="0 0 80.6 83.3" aria-hidden="true"><path d="M20 25 19 17 0 17 0 8 17 7 17 3 26 2 27 7 54 6 56 0 65 3 64 6 80 5 81 15 61 15 58 26 49 23 51 16 28 16 29 23ZM48 73 44 64 67 55 66 37 33 38 29 83 20 83 23 38 4 38V28L70 28L75 32L77 58L74 63Z"/></svg></span>
+</div>
+<div class="p foot"><img src="assets/strip.webp" alt=""><p>买票、问路 138 0000 0000</p></div>
 </main>
 </body>
 </html>

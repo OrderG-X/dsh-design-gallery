@@ -1,178 +1,118 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dsh-design" content="app">
+<meta name="color-scheme" content="light">
 <title>收藏 · 墨光日报</title>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
 <style>
-  .filter-pills {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .fp {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: var(--r-sm);
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-  .fp.is-on {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--surface);
-  }
-  .bm-card {
-    display: block;
-    padding: 14px;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sm);
-    margin-bottom: 12px;
-  }
-  .bm-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: var(--fs-xs);
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .bm-title {
-    font-family: var(--font-serif);
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.42;
-    color: var(--ink);
-  }
-  .bm-quote {
-    margin-top: 9px;
-    padding: 8px 11px;
-    background: var(--bg);
-    border-left: 3px solid var(--primary);
-    font-family: var(--font-serif);
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--ink-2);
-  }
-  .prog-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 11px;
-    font-size: var(--fs-xs);
-    color: var(--muted);
-  }
-  .prog-track {
-    flex: 1;
-    height: 4px;
-    background: var(--surface-2);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .prog-fill {
-    height: 100%;
-    background: var(--primary);
-  }
-  .bm-done { color: var(--pine); font-weight: 600; }
+.bookmarks .app{height:calc(844*var(--u));overflow:clip}
+.bookmarks h1{position:absolute;left:calc(20*var(--u));top:calc(52*var(--u));font:900 calc(30*var(--u))/calc(44*var(--u)) var(--song)}
+.tabs{position:absolute;z-index:12;right:calc(14*var(--u));top:calc(52*var(--u));display:flex}
+.tabs label{position:relative;height:calc(46*var(--u));margin-top:calc(-1*var(--u));padding:0 calc(9*var(--u));display:grid;place-items:center;font:500 max(14px,calc(15*var(--u)))/1 var(--hei);isolation:isolate;white-space:nowrap}
+.tabs i{font-style:normal}
+.n7,.nt{display:none}.tip i{font-style:normal}
+.tip{position:absolute;left:calc(20*var(--u));top:calc(92*var(--u));font:500 max(14px,calc(14.2*var(--u)))/calc(18*var(--u)) var(--hei);color:#3a3107;white-space:nowrap}
+.tip span{display:none}
+.cl{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .6s cubic-bezier(.5,.05,.2,1),visibility 0s}
+.cl a{display:block}.cl .im{width:100%;height:auto}
+.cl .t{position:absolute}
+.cl h2{font:900 calc(17.5*var(--u))/calc(22*var(--u)) var(--song);text-wrap:balance}
+.cl .t img{object-fit:cover}
+.cl .k{color:#3f3b37}
+.hl{background:linear-gradient(178.4deg,transparent 8%,rgba(201,244,20,.92) 13%,rgba(204,245,38,.86) 50%,rgba(196,240,10,.92) 87%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .08em}
+.c3 .ph{left:calc(12*var(--u));top:calc(14*var(--u));width:calc(132*var(--u));height:calc(80*var(--u))}.c3 .tx{left:calc(13*var(--u));top:calc(98*var(--u));width:calc(172*var(--u))}
+.c4 .tt{left:calc(17*var(--u));top:calc(14*var(--u));width:calc(70*var(--u));height:calc(112*var(--u));writing-mode:vertical-rl;font:900 calc(18*var(--u))/calc(25*var(--u)) var(--song)}.c4 .ph{left:calc(11*var(--u));top:calc(128*var(--u));width:calc(78*var(--u));height:calc(58*var(--u))}.c4 .tx{left:calc(12*var(--u));top:calc(189*var(--u));white-space:nowrap}.c4 .k{line-height:calc(16*var(--u))}
+.c2 .ph{left:calc(9*var(--u));top:calc(11*var(--u));width:calc(76*var(--u));height:calc(134*var(--u))}.c2 .tx{left:calc(10*var(--u));top:calc(147*var(--u));width:calc(178*var(--u))}
+.c6 .ph{left:calc(11*var(--u));top:calc(14*var(--u));width:calc(98*var(--u));height:calc(66*var(--u))}.c6 .tx{left:calc(11*var(--u));top:calc(84*var(--u));width:calc(172*var(--u))}
+.c5 .ph{left:calc(11*var(--u));top:calc(11*var(--u));width:calc(70*var(--u));height:calc(96*var(--u))}.c5 .tx{left:calc(90*var(--u));top:calc(11*var(--u));width:calc(122*var(--u))}
+.c1 .tx{left:calc(16*var(--u));top:calc(31*var(--u));width:calc(220*var(--u));transform:rotate(-6.6deg);transform-origin:0 50%}
+.nav{background:none}
+.c1 h2{font-size:max(14px,calc(14.6*var(--u)));white-space:nowrap}
+.cup{position:absolute;z-index:0;left:0;top:0;width:calc(176*var(--u));height:auto;transition:transform .6s cubic-bezier(.5,.05,.2,1)}
+.sc{position:absolute;left:calc(214*var(--u));top:calc(122*var(--u));width:0;height:0;filter:drop-shadow(calc(4*var(--u)) calc(6*var(--u)) calc(3.5*var(--u)) rgba(56,36,0,.5))}
+.sc img{position:absolute;left:0;top:0;width:calc(66*var(--u));height:auto;max-width:none;transform:rotate(9deg)}
+.cd{position:absolute;z-index:9;display:none;left:calc(206*var(--u));top:calc(643*var(--u));transform-origin:0 0;transform:rotate(4deg);filter:drop-shadow(calc(3*var(--u)) calc(5*var(--u)) calc(3.5*var(--u)) rgba(48,30,0,.5))}
+.cd a{display:block;width:calc(180*var(--u));height:calc(112*var(--u));padding:calc(5*var(--u)) calc(7*var(--u)) 0;background:url(assets/newsprint.webp) 0 0/calc(300*var(--u));view-transition-name:clip-dock;overflow:hidden}
+.cd b{display:block;font:900 calc(17.6*var(--u))/calc(21*var(--u)) var(--song);white-space:nowrap}.cd .k{letter-spacing:-.035em;margin:0 calc(-3*var(--u));display:flex;justify-content:space-between;line-height:calc(17*var(--u));color:#3f3b37;white-space:nowrap}
+.cd img{width:calc(166*var(--u));height:calc(63*var(--u));margin-top:calc(3*var(--u));object-fit:cover;object-position:50% 62%}
+.bookmarks:has(#f-all:checked) .c3{transform:translate(calc(2*var(--u)),calc(114*var(--u))) scale(1)}
+.bookmarks:has(#f-all:checked) .c4{transform:translate(calc(284*var(--u)),calc(110*var(--u))) scale(1)}
+.bookmarks:has(#f-all:checked) .c2{transform:translate(calc(0*var(--u)),calc(309*var(--u))) scale(1)}
+.bookmarks:has(#f-all:checked) .c6{transform:translate(calc(103*var(--u)),calc(286*var(--u))) scale(1)}
+.bookmarks:has(#f-all:checked) .c5{transform:translate(calc(152*var(--u)),calc(502*var(--u))) scale(1)}
+.bookmarks:has(#f-all:checked) .c1{transform:translate(calc(8*var(--u)),calc(612*var(--u))) scale(1)}
+.bookmarks:has(#f-all:checked) label[for=f-all]{color:var(--yel)}
+.bookmarks:has(#f-all:checked) label[for=f-all]:before{content:"";position:absolute;z-index:-1;inset:calc(7*var(--u)) 0;background:var(--ink)}
+.bookmarks:has(#f-all:focus-visible) label[for=f-all]{outline:3px solid var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.bookmarks:has(#f-all:checked) .p-all{display:inline}
+.bookmarks:has(#f-half:checked) .c3{transform:translate(calc(16*var(--u)),calc(122*var(--u))) scale(1.62)}
+.bookmarks:has(#f-half:checked) .c4{transform:translate(calc(430*var(--u)),calc(60*var(--u))) rotate(14deg);visibility:hidden;transition:transform .6s cubic-bezier(.5,.05,.2,1),visibility 0s .6s}
+.bookmarks:has(#f-half:checked) .c2{transform:translate(calc(-260*var(--u)),calc(330*var(--u))) rotate(-16deg);visibility:hidden;transition:transform .6s cubic-bezier(.5,.05,.2,1),visibility 0s .6s}
+.bookmarks:has(#f-half:checked) .c6{transform:translate(calc(440*var(--u)),calc(420*var(--u))) rotate(12deg);visibility:hidden;transition:transform .6s cubic-bezier(.5,.05,.2,1),visibility 0s .6s}
+.bookmarks:has(#f-half:checked) .c5{transform:translate(calc(34*var(--u)),calc(470*var(--u))) scale(1.36)}
+.bookmarks:has(#f-half:checked) .c1{transform:translate(calc(150*var(--u)),calc(900*var(--u))) rotate(9deg);visibility:hidden;transition:transform .6s cubic-bezier(.5,.05,.2,1),visibility 0s .6s}
+.bookmarks:has(#f-half:checked) label[for=f-half]{color:var(--yel)}
+.bookmarks:has(#f-half:checked) label[for=f-half]:before{content:"";position:absolute;z-index:-1;inset:calc(7*var(--u)) 0;background:var(--ink)}
+.bookmarks:has(#f-half:focus-visible) label[for=f-half]{outline:3px solid var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.bookmarks:has(#f-half:checked) .p-half{display:inline}
+.bookmarks:has(#f-mark:checked) .c3{transform:translate(calc(10*var(--u)),calc(112*var(--u))) scale(1.18)}
+.bookmarks:has(#f-mark:checked) .c4{transform:translate(calc(430*var(--u)),calc(60*var(--u))) rotate(14deg);visibility:hidden;transition:transform .6s cubic-bezier(.5,.05,.2,1),visibility 0s .6s}
+.bookmarks:has(#f-mark:checked) .c2{transform:translate(calc(4*var(--u)),calc(398*var(--u))) scale(1.12)}
+.bookmarks:has(#f-mark:checked) .c6{transform:translate(calc(124*var(--u)),calc(350*var(--u))) scale(1.1)}
+.bookmarks:has(#f-mark:checked) .c5{transform:translate(calc(-300*var(--u)),calc(560*var(--u))) rotate(-10deg);visibility:hidden;transition:transform .6s cubic-bezier(.5,.05,.2,1),visibility 0s .6s}
+.bookmarks:has(#f-mark:checked) .c1{transform:translate(calc(150*var(--u)),calc(900*var(--u))) rotate(9deg);visibility:hidden;transition:transform .6s cubic-bezier(.5,.05,.2,1),visibility 0s .6s}
+.bookmarks:has(#f-mark:checked) label[for=f-mark]{color:var(--yel)}
+.bookmarks:has(#f-mark:checked) label[for=f-mark]:before{content:"";position:absolute;z-index:-1;inset:calc(7*var(--u)) 0;background:var(--ink)}
+.bookmarks:has(#f-mark:focus-visible) label[for=f-mark]{outline:3px solid var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.bookmarks:has(#f-mark:checked) .p-mark{display:inline}
+.c3{width:calc(204*var(--u));z-index:5}
+.c4{width:calc(104*var(--u));z-index:4}
+.c2{width:calc(200*var(--u));z-index:3}
+.c6{width:calc(196*var(--u));z-index:6}
+.c5{width:calc(236*var(--u));z-index:7}
+.c1{width:calc(252*var(--u));z-index:8}
+.cup{transform:translate(calc(244*var(--u)),calc(606*var(--u)))}
+.bookmarks:has(#f-half:checked) .cup{transform:translate(calc(230*var(--u)),calc(604*var(--u)))}
+.bookmarks:has(#f-half:checked) .sc,.bookmarks:has(#f-mark:checked) .sc{visibility:hidden}
+.bookmarks:has(#f-mark:checked) .cup{transform:translate(calc(236*var(--u)),calc(584*var(--u)))}
+.bookmarks:has(#dock:target):has(#f-all:checked) .cd{display:block}
+.bookmarks:has(#dock:target):has(#f-all:checked) .cup{transform:translate(calc(304*var(--u)),calc(350*var(--u)))}
+.bookmarks:has(#dock:target):has(#f-mark:checked) .cd{display:block;left:calc(190*var(--u));top:calc(592*var(--u));transform:rotate(3deg) scale(1.08)}
+.bookmarks:has(#dock:target):has(#f-mark:checked) .cup{transform:translate(calc(286*var(--u)),calc(150*var(--u)))}
+.bookmarks:has(.cl:target) .n6.t0{display:none}
+.bookmarks:has(.cl:target) .nt{display:inline}
+.bookmarks:has(#f-all:checked) .c3:target{z-index:10;transform:translate(calc(8*var(--u)),calc(112*var(--u))) scale(1.22);filter:drop-shadow(calc(7*var(--u)) calc(12*var(--u)) calc(9*var(--u)) rgba(48,30,0,.45))}
+.bookmarks:has(#f-all:checked) .c4:target{z-index:10;transform:translate(calc(238*var(--u)),calc(112*var(--u))) scale(1.36);filter:drop-shadow(calc(7*var(--u)) calc(12*var(--u)) calc(9*var(--u)) rgba(48,30,0,.45))}
+.bookmarks:has(#f-all:checked) .c2:target{z-index:10;transform:translate(calc(8*var(--u)),calc(300*var(--u))) scale(1.2);filter:drop-shadow(calc(7*var(--u)) calc(12*var(--u)) calc(9*var(--u)) rgba(48,30,0,.45))}
+.bookmarks:has(#f-all:checked) .c6:target{z-index:10;transform:translate(calc(84*var(--u)),calc(276*var(--u))) scale(1.28);filter:drop-shadow(calc(7*var(--u)) calc(12*var(--u)) calc(9*var(--u)) rgba(48,30,0,.45))}
+.bookmarks:has(#f-all:checked) .c5:target{z-index:10;transform:translate(calc(76*var(--u)),calc(474*var(--u))) scale(1.26);filter:drop-shadow(calc(7*var(--u)) calc(12*var(--u)) calc(9*var(--u)) rgba(48,30,0,.45))}
+.bookmarks:has(#f-all:checked) .c1:target{z-index:10;transform:translate(calc(8*var(--u)),calc(588*var(--u))) scale(1.24);filter:drop-shadow(calc(7*var(--u)) calc(12*var(--u)) calc(9*var(--u)) rgba(48,30,0,.45))}
+.bookmarks:has(#dock:target) .n7{display:inline}
+.bookmarks:has(#dock:target) .n6{display:none}
 </style>
 </head>
-<body>
-<svg class="sprite" aria-hidden="true">
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></symbol>
-  <symbol id="i-bm" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14.8l-6.5-3.8-6.5 3.8V5.5a1 1 0 0 1 1-1z"/></symbol>
-  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M7 8.5h10M7 12h6M7 15.5h8"/></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 19.2c1.2-3.5 4-5.2 7-5.2s5.8 1.7 7 5.2"/></symbol>
-</svg>
-
-<header class="status" aria-hidden="true">
-  <span class="status-time">9:41</span>
-  <span class="status-icons">
-    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
-    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
-    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
-  </span>
-</header>
-
-<header class="masthead thin">
-  <a class="nav-btn" href="drawer.html" aria-label="版面目录"><svg class="ico"><use href="#i-menu"/></svg></a>
-  <span class="masthead-title">我的收藏</span>
-  <a class="nav-btn" href="search.html" aria-label="搜索收藏"><svg class="ico"><use href="#i-search"/></svg></a>
-</header>
-
-<main class="page">
-  <div class="filter-pills">
-    <a class="fp is-on" href="bookmarks.html">全部 · 12</a>
-    <a class="fp" href="#">稍后精读</a>
-    <a class="fp" href="#">划线摘录</a>
-  </div>
-
-  <a class="bm-card" href="article.html">
-    <div class="bm-top">
-      <span class="kicker">深度特稿 · 城市建筑</span>
-      <span class="tnum">今天收藏</span>
-    </div>
-    <h2 class="bm-title">把旧船坞改成市民图书馆：一场历时六年的空间更新实验</h2>
-    <div class="bm-quote">「好的公共空间不必抹平时间痕迹，当孩子们在龙门吊下翻开绘本，历史就留在日常里。」</div>
-    <div class="prog-row">
-      <div class="prog-track"><div class="prog-fill" style="width:68%"></div></div>
-      <span class="tnum">已读 68%</span>
-    </div>
-  </a>
-
-  <a class="bm-card" href="article.html">
-    <div class="bm-top">
-      <span class="kicker cobalt">芯片工程</span>
-      <span class="tnum">11 月 29 日</span>
-    </div>
-    <h2 class="bm-title">低功耗传感器架构演进：为什么微瓦级待机决定穿戴体验</h2>
-    <div class="prog-row">
-      <div class="prog-track"><div class="prog-fill" style="width:24%"></div></div>
-      <span class="tnum">还剩 4 分钟</span>
-    </div>
-  </a>
-
-  <a class="bm-card" href="article.html">
-    <div class="bm-top">
-      <span class="kicker pine">气候能源</span>
-      <span class="tnum">11 月 26 日</span>
-    </div>
-    <h2 class="bm-title">海岛微电网实录：台风过境后，十二小时如何实现自愈供电</h2>
-    <div class="bm-quote">「分布式储能节点在主网失压瞬间切换为构网模式，优先保障渔村冷链与卫生院电力。」</div>
-    <div class="prog-row">
-      <span class="bm-done">已读完 · 2 条划线</span>
-      <span class="tnum" style="margin-left:auto">离线可用</span>
-    </div>
-  </a>
-
-  <a class="bm-card" href="article.html">
-    <div class="bm-top">
-      <span class="kicker ochre">字体排版</span>
-      <span class="tnum">11 月 22 日</span>
-    </div>
-    <h2 class="bm-title">手机小屏读长文：中文宋体字重与行距的十年试错笔记</h2>
-    <div class="prog-row">
-      <span class="bm-done">已读完</span>
-      <span class="tnum" style="margin-left:auto">4 分钟</span>
-    </div>
-  </a>
+<body class="bookmarks">
+<div class="app">
+<div class="status" aria-hidden="true"><span>7:12</span><svg viewBox="0 0 66 13" fill="currentColor"><path d="M0 8.5h3V13H0zM4.8 6h3v7h-3zM9.6 3.2h3V13h-3zM14.4 0h3v13h-3z"/><path d="M31.5 2.6c2.6 0 5 1 6.8 2.7l1.3-1.4A11.7 11.7 0 0 0 31.5.7c-3.1 0-6 1.2-8.1 3.2l1.3 1.4a9.8 9.8 0 0 1 6.8-2.7zm0 4c1.6 0 3 .6 4.1 1.6l1.3-1.4a7.8 7.8 0 0 0-10.8 0l1.3 1.4c1.1-1 2.5-1.6 4.1-1.6zm0 3.7-2.4 0 2.4 2.7 2.4-2.7z"/><path d="M46 .5h16.500a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H46a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm0 1.200a.8.8 0 0 0-.8.8v8c0 .44.36.8.8.8h16.500a.8.8 0 0 0 .8-.8v-8a.8.8 0 0 0-.8-.8z" fill-rule="evenodd"/><path d="M46.500 3h12v7h-12z"/></svg></div>
+<input type="radio" name="f" id="f-all" checked aria-label="全部收藏"><input type="radio" name="f" id="f-half" aria-label="只看读到一半的"><input type="radio" name="f" id="f-mark" aria-label="只看划过线的">
+<h1>收藏</h1>
+<div class="tabs"><label for="f-all"><i>全部 <i class="n6">6</i><i class="n7">7</i></i></label><label for="f-half">读到一半 2</label><label for="f-mark"><i>划过线 <i class="n6">3</i><i class="n7">4</i></i></label></div>
+<p class="tip" aria-live="polite"><span class="p-all"><i class="n6 t0">剪下来的都在桌上，还没归到本子里。</i><i class="n7">刚剪的船坞在右下角，点它接着读。</i><i class="nt">你找的那张拿起来了，别的还在桌上。</i></span><span class="p-half">角折着的两篇，上次读到一半。</span><span class="p-mark"><i class="n6">画了荧光笔的三篇。</i><i class="n7">画了荧光笔的四篇，船坞是刚剪的。</i></span></p>
+<img class="cup" src="assets/cup.webp" alt="">
+<div class="sc"><img src="assets/scissors.webp" alt=""></div>
+<main>
+<article class="cl c3" id="island"><a href="search.html#dian-island"><img class="im" src="assets/clip-3.webp" alt=""><div class="t ph"><img src="assets/island.webp" alt="渔港后面的山坡上有两台风机" style="width:calc(132*var(--u));height:calc(80*var(--u));object-position:50% 40%"></div><div class="t tx"><h2><span class="nb">停电十二小时，</span><span class="nb hl">岛上先亮的是冰库</span></h2><p class="k">12 月 1 日　3 版<br>6 分钟，读了 3 分</p></div></a></article>
+<article class="cl c4" id="type"><a href="search.html#zi-type"><img class="im" src="assets/clip-4.webp" alt=""><h2 class="t tt">地铁里读长文<span class="sr">，</span><br>字该多大</h2><div class="t ph"><img src="assets/type.webp" alt="地铁里拿着手机的手" style="width:calc(78*var(--u));height:calc(58*var(--u));object-position:50% 45%"></div><div class="t tx"><p class="k">12 月 1 日<br>7 版&ensp;4 分钟</p></div></a></article>
+<article class="cl c2" id="rail"><a href="search.html#tie-rail"><img class="im" src="assets/clip-2.webp" alt=""><div class="t ph"><img src="assets/rail.webp" alt="沿着河谷拐弯的老铁轨" style="width:calc(76*var(--u));height:calc(134*var(--u));object-position:42% 50%"></div><div class="t tx"><h2>老铁路还记得<br><span class="nb hl">河从前怎么拐</span></h2><p class="k">11 月 28 日&ensp;9 版&ensp;7 分钟</p></div></a></article>
+<article class="cl c6" id="chip"><a href="search.html#shi-chip"><img class="im" src="assets/clip-6.webp" alt=""><div class="t ph"><img src="assets/chip.webp" alt="指尖上托着一颗方形小传感器" style="width:calc(98*var(--u));height:calc(66*var(--u))"></div><div class="t tx"><h2><span class="nb">这颗传感器，</span><span class="nb hl">一年醒不到九小时</span></h2><p class="k">11 月 30 日　5 版　5 分钟</p></div></a></article>
+<article class="cl c5" id="lathe"><a href="search.html#che-lathe"><img class="im" src="assets/clip-5.webp" alt=""><div class="t ph"><img src="assets/lathe.webp" alt="两只手扶着车床的手柄" style="width:calc(70*var(--u));height:calc(96*var(--u));object-position:70% 50%"></div><div class="t tx"><h2>车床不对劲，<br>他的手先知道</h2><p class="k">11 月 27 日　9 版<br>5 分钟，读了 2 分</p></div></a></article>
+<article class="cl c1" id="umb"><a href="search.html#che-umb"><img class="im" src="assets/clip-1.webp" alt=""><div class="t tx"><h2>修伞摊搬到了车站门口，雨天也在</h2><p class="k">11 月 26 日　2 版　1 分钟</p></div></a></article>
+<div class="cd" id="dock"><a href="article.html"><b><span class="hl">旧船坞改成了图书馆</span></b><img src="assets/dock.webp" alt="船坞厂房里的长桌和吊钩"><span class="k"><span>12 月 1 日</span><span>1 版转 2 版</span><span>5 分钟</span></span></a></div>
 </main>
-
-<nav class="tabbar" aria-label="主导航">
-  <a class="tab" href="home.html"><svg class="ico"><use href="#i-news"/></svg><span>头条</span></a>
-  <a class="tab" href="interests.html"><svg class="ico"><use href="#i-grid"/></svg><span>兴趣</span></a>
-  <a class="tab is-on" href="bookmarks.html" aria-current="page"><svg class="ico fill"><use href="#i-bm"/></svg><span>收藏</span></a>
-  <a class="tab" href="profile.html"><svg class="ico"><use href="#i-user"/></svg><span>我的</span></a>
-</nav>
+<nav class="nav" aria-label="主导航"><a href="home.html">头条</a><a href="drawer.html">版面</a><a href="search.html">发现</a><a href="bookmarks.html" aria-current="page">收藏</a><a href="interests.html">兴趣</a><a href="profile.html">我的</a></nav>
+</div>
 </body>
 </html>

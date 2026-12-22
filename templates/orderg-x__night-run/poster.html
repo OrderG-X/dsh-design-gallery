@@ -1,156 +1,83 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1080">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="poster 1080x1920">
 <title>海报 · 城市夜跑</title>
-<link rel="stylesheet" href="tokens.css">
-<style>
-  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
-  body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  .poster { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
-  .bg { position: absolute; inset: 0; }
-  .num, .en { font-family: var(--font-num); font-style: italic; font-weight: var(--weight-head); text-transform: uppercase; }
-
-  .top { position: absolute; left: var(--safe); right: var(--safe); top: 72px; display: flex; justify-content: space-between; align-items: center; font-size: var(--text-sm); color: var(--color-muted); }
-  .top .en { color: var(--color-text); letter-spacing: .14em; }
-  .top .en::before { content: ""; display: inline-block; width: 40px; height: 10px; margin-right: 14px; background: var(--color-primary); transform: skewX(var(--slant)); vertical-align: 2px; }
-
-  .ghost { position: absolute; left: 36px; top: 156px; margin: 0; font-size: var(--text-num); line-height: .8; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 2px rgba(244, 245, 246, .16); white-space: nowrap; }
-  .title { position: absolute; left: 70px; top: 300px; margin: 0; font-size: var(--text-title); font-weight: 900; line-height: 1; letter-spacing: -.02em; color: var(--color-text); -webkit-text-stroke: 5px var(--color-text); transform: skewX(var(--slant)); transform-origin: left bottom; }
-  .sub { position: absolute; left: var(--safe); top: 548px; margin: 0; display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-lg); font-weight: 600; letter-spacing: .02em; }
-  .sub::before { content: ""; width: 14px; height: 44px; background: var(--color-primary); transform: skewX(var(--slant)); }
-
-  .dist { position: absolute; left: var(--safe); right: var(--safe); top: 744px; display: grid; row-gap: 72px; }
-  .row { display: grid; grid-template-columns: 1fr 340px; align-items: center; }
-  .row .num { margin: 0; font-size: var(--text-num); line-height: .8; letter-spacing: -.05em; color: var(--color-primary); margin-left: -12px; }
-  .row h2 { margin: 0 0 var(--space-3); font-size: var(--text-lg); font-weight: 600; line-height: 1.2; }
-  .row h2 small { margin-left: var(--space-3); font-family: var(--font-num); font-style: italic; font-weight: 800; font-size: var(--text-sm); letter-spacing: .12em; color: var(--color-muted); }
-  .row p { margin: 0; font-size: var(--text-md); line-height: 1.5; color: var(--color-muted); }
-  .row p b { color: var(--color-text); font-weight: 600; }
-
-  .route { position: absolute; left: var(--safe); right: var(--safe); top: 1360px; }
-  .route-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-4); }
-  .route-head .en { font-size: var(--text-lg); letter-spacing: .02em; }
-    .route svg { display: block; width: 920px; height: 220px; }
-  .legend { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-num); font-style: italic; font-weight: 800; font-size: var(--text-sm); color: var(--color-text); }
-  .legend i { display: inline-block; width: 36px; height: 0; border-top: 6px solid var(--color-primary); border-radius: 3px; }
-  .legend i.k5 { margin-left: var(--space-3); border-top: 3px dashed var(--color-text); }
-  .legend span { margin-left: var(--space-4); padding-left: var(--space-4); border-left: 2px solid var(--color-line); font-family: var(--font-sans); font-style: normal; font-weight: 400; color: var(--color-muted); }
-
-  .info { position: absolute; left: var(--safe); right: var(--safe); top: 1676px; height: 168px; display: grid; grid-template-columns: 330px 1fr 236px; column-gap: var(--space-6); align-items: stretch; }
-  .when .num { display: block; font-size: var(--text-date); line-height: .9; letter-spacing: -.04em; }
-  .when p, .where p { margin: 0; font-size: var(--text-md); line-height: 1.5; }
-  .when p { margin-top: var(--space-4); color: var(--color-muted); }
-  .when p b, .where b { color: var(--color-text); font-weight: 600; }
-  .where { border-left: 2px solid var(--color-line); padding-left: var(--space-6); display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); font-size: var(--text-md); line-height: 1.4; }
-  .where .label { font-size: var(--text-sm); color: var(--color-muted); }
-  .where .alert { margin-top: var(--space-3); display: flex; align-items: center; gap: var(--space-3); color: var(--color-accent); font-weight: 600; }
-  .where .alert svg { width: 28px; height: 28px; flex-shrink: 0; }
-  .cta { position: relative; display: grid; grid-template-columns: 112px 1fr; align-items: center; column-gap: var(--space-4); padding: 0 var(--space-5); color: var(--color-on); text-decoration: none; }
-  .cta::before { content: ""; position: absolute; inset: 0; background: var(--color-primary); transform: skewX(var(--slant)); border-radius: 4px; }
-  .cta > * { position: relative; }
-  .qr { width: 112px; height: 112px; box-sizing: border-box; border: 2px dashed rgba(14, 15, 17, .55); border-radius: 4px; display: grid; place-items: center; font-size: var(--text-sm); font-weight: 600; background: rgba(255, 255, 255, .35); }
-  .cta b { font-size: var(--text-md); line-height: 1.25; font-weight: 600; }
-</style>
+<link rel="stylesheet" href="poster.css">
 </head>
 <body>
 <main class="poster">
-  <svg class="bg" viewBox="0 0 1080 1920" width="1080" height="1920" aria-hidden="true">
-    <defs>
-      <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#C8FF2E" stop-opacity=".10"/>
-        <stop offset=".5" stop-color="#C8FF2E" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <rect width="1080" height="1920" fill="url(#glow)"/>
-    <g stroke="#2B2E35" stroke-width="2">
-      <path d="M700 250L1080 190M760 300L1080 250M640 360L1080 290M880 410L1080 380"/>
-    </g>
-    <polygon points="0,706 1080,610 1080,1244 0,1316" fill="#1A1C20"/>
-    <polygon points="0,700 1080,604 1080,614 0,710" fill="#C8FF2E"/>
-    <polygon points="0,1013 1080,917 1080,919 0,1015" fill="#2B2E35"/>
-    <g fill="#22252B">
-      <polygon points="820,1262 1080,1238 1080,1268 850,1290"/>
-    </g>
-  </svg>
+<h1><svg class="ground" viewBox="0 0 1080 1920" role="img" aria-label="城市夜跑">
+<defs>
+<filter id="brush" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="2" seed="21" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="6.5" xChannelSelector="R" yChannelSelector="G"/>
+<feGaussianBlur stdDeviation=".6"/>
+</filter>
+<filter id="fine" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+<feGaussianBlur stdDeviation=".5"/>
+</filter>
+<filter id="lift" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920" color-interpolation-filters="sRGB">
+<feDropShadow dx="1.5" dy="2.5" stdDeviation="1.4" flood-color="#000" flood-opacity=".75"/>
+</filter>
+<filter id="bloom" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="17"/></filter>
+<mask id="wear" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><image href="assets/wear.webp" width="1080" height="1920"/></mask>
+<mask id="white" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+<g fill="#fff" filter="url(#brush)">
+<path d="M50.5 153.1H120.2V199.4H50.5ZM71.2 68.1H101.7V323.8H71.2ZM46 327.6Q59.9 321.4 79.7 310.9Q99.4 300.4 119.6 289.6L125.8 334.2Q108.1 345.9 90 357.1Q71.9 368.2 56.3 377.7ZM140.6 114.1H280.4V159.7H140.6ZM145.2 198.1H185.2V238.7H145.2ZM126.7 114.1H157.2V243.6Q157.2 264.7 156 289Q154.7 313.3 151.4 337.8Q148 362.3 141.6 384.5Q135.1 406.7 124.7 424Q122.4 419.4 117.9 413.3Q113.5 407.3 108.7 401.5Q103.9 395.8 100.4 393Q112.6 372.4 118.1 347Q123.7 321.5 125.2 294.4Q126.7 267.4 126.7 243.2ZM173.6 198.1H200.7Q200.7 198.1 200.7 204.2Q200.7 210.2 200.5 214.2Q200.2 256.4 199.6 283.4Q199 310.3 197.6 324.9Q196.3 339.6 193.6 345.1Q190.5 351.6 187.2 354.7Q183.9 357.8 179.4 359.2Q175.6 360.5 170.1 360.8Q164.6 361.2 158.2 361.1Q157.8 351.3 155.9 339.6Q154.1 327.9 151.3 319.8Q155.5 320.6 158.8 320.8Q162 321 163.8 321Q167.8 321 169.9 316.2Q171.2 313.2 171.9 302Q172.5 290.8 172.9 267.5Q173.4 244.3 173.6 205.2ZM202.1 62.2H233.2Q232.8 99.1 233.4 136.1Q234 173.2 235.6 207.9Q237.2 242.6 239.6 272.2Q241.9 301.7 244.7 324.1Q247.6 346.4 250.9 358.9Q254.3 371.4 257.7 371.4Q260 371.4 261.6 357.8Q263.2 344.1 263.5 315.7Q268.1 323.7 274.6 331.1Q281 338.6 286.6 342.4Q284.7 372.2 280.8 388.8Q277 405.3 270.4 411.7Q263.9 418.1 253.6 418.1Q242.8 418.1 234.8 403.5Q226.8 388.8 221.1 362.9Q215.5 337 211.8 302.6Q208.2 268.3 206.1 228.3Q204 188.4 203.2 146Q202.3 103.6 202.1 62.2ZM232.3 79.6 255.1 59.9Q261.7 70 268.3 82.6Q274.9 95.3 278 105.1L253.6 126.7Q251 116.9 244.7 103.5Q238.5 90.1 232.3 79.6ZM251.1 196.4 280.9 204.5Q269.5 279 247.5 334.4Q225.5 389.8 192 423.9Q189.7 419.3 185.6 412.9Q181.4 406.4 176.9 400.1Q172.5 393.8 169 390Q201.9 361.3 222 311.9Q242 262.4 251.1 196.4ZM397 148.2H431.7V420.3H397ZM300.3 113.3H531.3V162.7H300.3ZM320.7 202.7H485.7V252H354.2V384.3H320.7ZM478.2 202.7H512.9V330.6Q512.9 348.4 509.9 359.4Q507 370.3 498.7 376.3Q490.3 381.9 479.3 383.3Q468.4 384.7 454 384.7Q453 373.5 449.7 359.3Q446.4 345 442.9 334.9Q448.6 335.3 454.8 335.7Q460.9 336 465.9 336Q470.9 336 472.7 336Q475.8 335.9 477 334.5Q478.2 333.1 478.2 329.6ZM387.8 73.3 420.9 58Q425.7 71.6 431.3 88.3Q436.8 105 439.8 116.7L404.7 134.5Q403.2 126.5 400.4 115.9Q397.6 105.4 394.2 94.1Q390.9 82.7 387.8 73.3ZM680.8 177H750.8V220.9H666.4ZM670.1 238.9Q680.2 271.6 696.6 299.2Q713.1 326.8 735.4 346.9Q757.8 366.9 785.4 377.9Q781.7 383.1 777.5 391.1Q773.2 399.1 769.5 407.6Q765.7 416.1 763.1 423Q734.5 408.5 711.9 384.2Q689.3 359.8 672.3 326.3Q655.3 292.8 643.3 251.5ZM680.2 247.7 699.8 223.9Q706 230.9 712.7 240.3Q719.5 249.7 723 257.3L702.3 283.6Q699.3 275.9 692.8 265.7Q686.4 255.4 680.2 247.7ZM553.7 99H778.3V146H553.7ZM605.2 141.7 637.6 156.6Q629.3 185.7 618.1 213.8Q606.8 242 593.8 266.6Q580.9 291.1 567.5 309.1Q565 303.9 560.7 296.4Q556.3 289 551.6 281.5Q546.9 274.1 543.2 269.6Q555.9 254.7 567.6 234.3Q579.2 213.9 588.9 190.2Q598.5 166.5 605.2 141.7ZM675.6 141 708.8 154.6Q701.3 181.7 690.7 208.8Q680.2 236 667.5 260.1Q654.7 284.3 640.1 302.1Q637.4 296.8 633.4 290.2Q629.4 283.6 625 277.3Q620.7 271.1 617.2 266.9Q630.5 251.9 641.9 230.7Q653.3 209.6 662 186.1Q670.7 162.6 675.6 141ZM742 177H748.2L753.8 175.2L774.9 189.9Q767.3 236.5 754.5 273.8Q741.7 311.1 724.6 339.9Q707.4 368.7 686.6 389.3Q665.8 409.9 642.4 422.9Q640.6 416.6 636.9 408.4Q633.3 400.3 629.2 392.7Q625.1 385 621.6 380.9Q651.7 366.2 676.1 340.5Q700.4 314.8 717.4 276.5Q734.4 238.1 742 186.4ZM583.4 229.4 614.5 182 616.1 183V422.5H583.4ZM642.6 74.7 673.9 58.7Q678.2 70.3 683.3 84.6Q688.4 98.9 691.2 109L657.9 127.2Q655.9 117 651.4 102Q647 87.1 642.6 74.7ZM835.4 119.1V163.3H863.6V119.1ZM807.4 76.5H893.6V205.6H807.4ZM839.5 189.5H868.4V358.7H839.5ZM805.6 230.9H832V369.8H805.6ZM795.1 363.5Q807.6 359.4 823.8 353.3Q840 347.2 857.9 340.1Q875.8 332.9 893.4 325.7L897.7 368.7Q873.3 379.9 848.2 390.9Q823 402 802.7 410.9ZM852.9 242.7H891.2V286.3H852.9ZM925.7 103.3H1001.9V146.6H925.7ZM991.5 103.3H1022.4Q1022.4 103.3 1022.4 107Q1022.4 110.7 1022.4 115.5Q1022.4 120.3 1022.4 123.2Q1022.4 170.5 1022.2 203.6Q1022.1 236.7 1021.5 258.2Q1020.8 279.7 1019.5 291.7Q1018.1 303.8 1015.9 309.4Q1012.1 318.3 1007.6 322.2Q1003 326.1 997 327.9Q991.4 329.3 983.4 329.6Q975.4 329.9 966.6 329.4Q966.4 319.7 963.9 307Q961.4 294.3 957.7 285.2Q964.9 286 970.9 286.4Q976.9 286.7 980.3 286.7Q983.1 286.7 984.8 285.5Q986.6 284.2 988 280.8Q989.3 277.4 990.1 267.2Q990.9 257 991.2 237.5Q991.4 218 991.5 187.3Q991.5 156.6 991.5 112.4ZM922.8 63.3 951.7 75.1Q946.5 98 939.3 120.6Q932.2 143.3 923.5 163Q914.8 182.8 905.3 197.4Q903.5 192.9 899.8 185.9Q896.1 179 892 172.3Q888 165.5 885 161.3Q897.4 143.7 907.3 117.5Q917.2 91.4 922.8 63.3ZM903.5 173.5H932.6V355.5Q932.6 364.5 933.7 369Q934.9 373.5 938.5 374.9Q942.1 376.3 949.3 376.3Q951.3 376.3 955.6 376.3Q959.9 376.3 965.4 376.3Q970.9 376.3 976.4 376.3Q981.9 376.3 986.4 376.3Q990.8 376.3 993.2 376.3Q999.3 376.3 1002.3 373.2Q1005.4 370 1006.9 361.2Q1008.4 352.4 1009.1 335.5Q1014 340.4 1021.9 345.4Q1029.8 350.3 1036 352Q1034.1 377.1 1029.9 391.5Q1025.7 405.9 1017.7 411.9Q1009.6 417.9 995.6 417.9Q993.2 417.9 988.2 417.9Q983.3 417.9 977.2 417.9Q971 417.9 964.8 417.9Q958.6 417.9 953.6 417.9Q948.7 417.9 946.5 417.9Q929.7 417.9 920.3 412.5Q910.9 407.1 907.2 393.5Q903.5 379.9 903.5 355.8ZM910.8 173.5H978.8V298.7H910.8V258.5H951.2V213.7H910.8Z"/>
+<path d="M320.2 576.9H268V536.6Q289.3 536.6 302.2 532.5Q315.2 528.4 322.9 518.8Q330.6 509.2 336.5 491.2H370V852.8H320.2ZM434.4 767.1V576.9Q434.4 533.5 453.9 509.8Q473.4 486 510.2 486Q546.9 486 566.4 509.8Q585.9 533.5 585.9 576.9V767.1Q585.9 810.5 566.4 834.2Q546.9 858 510.2 858Q473.4 858 453.9 834.2Q434.4 810.5 434.4 767.1ZM536 770.7V573.3Q536 537.7 510.2 537.7Q484.3 537.7 484.3 573.3V770.7Q484.3 806.3 510.2 806.3Q536 806.3 536 770.7ZM625.8 491.2H675.7V643.6L739.2 491.2H789.1L729.7 624L790 852.8H737.8L695.7 691.6L675.7 737.6V852.8H625.8Z"/>
+<path d="M268 1159.7V1134.6H313.1V1163.3Q313.1 1194.4 337.9 1194.4Q362.6 1194.4 362.6 1163.3V1091.7Q362.6 1060.2 337.9 1060.2Q313.1 1060.2 313.1 1091.7V1094.4H268L276.7 916H402.5V961.6H319.2L315.3 1037.8H316.2Q329.6 1014.6 357.4 1014.6Q383.4 1014.6 396.9 1033.3Q410.3 1052 410.3 1087.6V1159.7Q410.3 1198.5 392.1 1219.2Q373.9 1240 339.2 1240Q304.4 1240 286.2 1219.2Q268 1198.5 268 1159.7ZM448.9 916H496.7V1050.6L557.4 916H605.1L548.3 1033.3L606 1235.4H556.1L515.8 1093.1L496.7 1133.7V1235.4H448.9Z"/>
+<path d="M167.0 650V606A37.0 37.0 0 0 0 93.0 606V604H67.0V606A63.0 63.0 0 0 1 193.0 606V650ZM49 596H111L80 656Z"/>
+<path d="M167.0 1155.0V1111.0A37.0 37.0 0 0 0 93.0 1111.0V1109.0H67.0V1111.0A63.0 63.0 0 0 1 193.0 1111.0V1155.0ZM49 1101.0H111L80 1161.0Z"/>
+<path d="M44 1587H1038V1633H44Z"/>
+</g>
+<g fill="#fff" filter="url(#fine)">
+<path d="M179.2 1389.1H168V1381.1Q172.6 1381.1 175.4 1380.2Q178.2 1379.4 179.8 1377.5Q181.5 1375.6 182.8 1372H190V1444H179.2ZM168 1234.3Q168 1226.7 170.5 1221.3Q173 1215.8 179.4 1209.2Q185.7 1202.7 188.2 1198Q190.6 1193.3 190.6 1188.3Q190.6 1183.7 189.1 1181.9Q187.6 1180.1 184.7 1180.1Q178.8 1180.1 178.8 1187.1V1194.7H168V1187.8Q168 1179.2 172.4 1174.6Q176.7 1170 185 1170Q193.3 1170 197.6 1174.6Q202 1179.2 202 1187.8Q202 1194.3 198.8 1200.5Q195.7 1206.7 187.9 1214.7Q182.8 1220 181.1 1223.3Q179.3 1226.6 179.3 1230.3V1231.9H201V1242H168ZM168 1022.6V1016.9H178.8V1023.1Q178.8 1030 184.7 1030Q187.6 1030 189.1 1028.2Q190.6 1026.5 190.6 1022.1V1016.4Q190.6 1011.6 188.8 1009.5Q187.1 1007.5 183.1 1007.5H179.3V997.5H183.4Q186.9 997.5 188.6 995.8Q190.3 994.1 190.3 990.1V985Q190.3 981.4 188.7 979.7Q187.2 978 184.6 978Q179.1 978 179.1 984.5V989.1H168.3V985.4Q168.3 977 172.6 972.5Q176.9 968 185 968Q193.2 968 197.4 972.5Q201.7 976.9 201.7 985.3V987.8Q201.7 993.5 199.7 997Q197.8 1000.4 193.6 1001.9V1002.1Q198.1 1003.7 200 1007.3Q202 1010.9 202 1016.5V1022.7Q202 1031.1 197.7 1035.5Q193.4 1040 185 1040Q176.6 1040 172.3 1035.5Q168 1031 168 1022.6ZM187.2 824.9H168V814.7L186.3 766H197.2V814.7H202V824.9H197.2V838H187.2ZM187.2 814.7V786.6H187L177.1 814.7Z"/>
+<path transform="translate(43 0)" d="M168 618.2V612.6H178.8V619Q178.8 625.9 184.7 625.9Q190.6 625.9 190.6 619V603Q190.6 596 184.7 596Q178.8 596 178.8 603V603.7H168L170.1 564H200.1V574.1H180.2L179.3 591.1H179.5Q182.7 585.9 189.4 585.9Q195.6 585.9 198.8 590.1Q202 594.2 202 602.1V618.2Q202 626.8 197.6 631.4Q193.3 636 185 636Q176.7 636 172.4 631.4Q168 626.8 168 618.2Z"/>
+<path transform="translate(0 6)" d="M163.4 1457.6H188.9V1463.6H163.4ZM195.7 1469H212.6V1475.1H195.7ZM161.7 1469H190.4V1475.1H161.7ZM177.9 1481.4H189.9V1487.4H177.9ZM172.7 1452H179.7V1472.3H172.7ZM174.2 1472.9H181.1V1498.7H174.2ZM192.2 1454H215.8V1476.5H208.6V1460.1H192.2ZM192.8 1469H199.9V1487Q199.9 1488.5 200.4 1488.9Q201 1489.3 202.8 1489.3Q203.2 1489.3 204.2 1489.3Q205.1 1489.3 206.3 1489.3Q207.4 1489.3 208.4 1489.3Q209.4 1489.3 209.9 1489.3Q211.1 1489.3 211.6 1488.8Q212.2 1488.3 212.5 1486.6Q212.7 1485 212.8 1481.8Q213.6 1482.3 214.8 1482.8Q215.9 1483.3 217.2 1483.7Q218.4 1484.1 219.3 1484.4Q219 1488.7 218.1 1491.2Q217.2 1493.6 215.4 1494.5Q213.6 1495.5 210.6 1495.5Q210.1 1495.5 209.2 1495.5Q208.3 1495.5 207.2 1495.5Q206.1 1495.5 205 1495.5Q203.9 1495.5 203.1 1495.5Q202.2 1495.5 201.8 1495.5Q198.3 1495.5 196.4 1494.8Q194.4 1494 193.6 1492.2Q192.8 1490.3 192.8 1487ZM169.6 1484.1Q170.9 1488.7 172.8 1491.5Q174.8 1494.3 177.6 1495.7Q180.5 1497.1 184.3 1497.6Q188.1 1498.1 193.1 1498.1Q194.2 1498.1 196.3 1498.1Q198.3 1498.2 200.9 1498.1Q203.4 1498.1 206.2 1498.1Q208.9 1498.1 211.6 1498.1Q214.2 1498.1 216.4 1498Q218.6 1497.9 220 1497.9Q219.4 1498.7 218.9 1499.9Q218.3 1501.1 217.8 1502.4Q217.4 1503.7 217.1 1504.8H212.7H193Q186.9 1504.8 182.2 1504Q177.5 1503.3 174.1 1501.3Q170.7 1499.3 168.3 1495.5Q165.9 1491.7 164.3 1485.6ZM163.9 1478.5 170.7 1479Q170.5 1484.5 170.1 1489.6Q169.7 1494.8 168.8 1499.2Q167.8 1503.6 166.3 1507Q165.6 1506.6 164.4 1506Q163.3 1505.4 162.1 1504.9Q160.8 1504.3 160 1504Q161.6 1501.1 162.4 1497Q163.2 1493 163.5 1488.2Q163.8 1483.5 163.9 1478.5ZM185.9 1516H193.7V1536.4H185.9ZM175.3 1539.9V1547.4H204.6V1539.9ZM167.9 1533.3H212.5V1553.9H167.9ZM189.5 1521.2H216.7V1527.8H189.5ZM178.6 1558.4 185.9 1557.8Q186.4 1559.7 186.7 1562Q187.1 1564.2 187.3 1566.3Q187.6 1568.4 187.6 1569.9L179.9 1570.8Q179.9 1569.3 179.7 1567.2Q179.6 1565 179.3 1562.7Q179 1560.4 178.6 1558.4ZM191.7 1558.5 198.7 1557Q199.7 1558.9 200.7 1561Q201.7 1563.2 202.4 1565.2Q203.2 1567.2 203.6 1568.8L196.1 1570.5Q195.8 1569 195.1 1566.9Q194.4 1564.8 193.5 1562.6Q192.6 1560.4 191.7 1558.5ZM204.7 1558.1 211.6 1555.8Q213.2 1557.7 214.8 1559.9Q216.4 1562.1 217.8 1564.3Q219.2 1566.4 220 1568.2L212.6 1570.8Q211.9 1569.1 210.7 1566.9Q209.4 1564.7 207.8 1562.4Q206.2 1560.1 204.7 1558.1ZM168 1556.3 175.4 1558Q174.1 1561.5 171.8 1565.1Q169.6 1568.6 167.1 1571L160 1567.8Q162.4 1565.9 164.5 1562.7Q166.7 1559.5 168 1556.3Z"/>
+<path transform="translate(0 6)" d="M42.9 1492Q42.8 1491.4 42.4 1490.3Q41.9 1489.1 41.5 1487.9Q41.1 1486.7 40.7 1485.9Q41.9 1485.6 43 1484.7Q44.1 1483.7 45.6 1482.2Q46.4 1481.4 47.9 1479.7Q49.3 1477.9 51.1 1475.5Q52.9 1473.1 54.7 1470.2Q56.6 1467.4 58.1 1464.5L64.1 1468.2Q60.7 1473.8 56.3 1479.2Q51.8 1484.6 47.3 1488.7V1488.8Q47.3 1488.8 46.6 1489.1Q46 1489.5 45.1 1490Q44.2 1490.5 43.6 1491Q42.9 1491.6 42.9 1492ZM42.9 1492 42.5 1486.6 45.8 1484.5 62.1 1482.4Q62.1 1483.7 62.2 1485.5Q62.3 1487.2 62.4 1488.3Q56.7 1489.2 53.1 1489.8Q49.6 1490.3 47.6 1490.7Q45.6 1491.1 44.6 1491.4Q43.5 1491.7 42.9 1492ZM42.4 1477.8Q42.3 1477.1 41.8 1475.9Q41.4 1474.7 40.9 1473.4Q40.4 1472.2 40 1471.3Q41 1471 41.9 1470.1Q42.7 1469.2 43.7 1467.8Q44.2 1467.1 45.2 1465.5Q46.2 1463.9 47.3 1461.8Q48.5 1459.6 49.6 1457.1Q50.7 1454.6 51.6 1452L58.7 1454.8Q57.2 1458.2 55.2 1461.7Q53.3 1465.2 51.1 1468.4Q49 1471.6 46.8 1474.2V1474.3Q46.8 1474.3 46.1 1474.7Q45.5 1475 44.6 1475.6Q43.7 1476.1 43.1 1476.7Q42.4 1477.3 42.4 1477.8ZM42.4 1477.8 42.2 1473 45.3 1471.2 58.4 1470.3Q58.1 1471.5 57.9 1473.1Q57.8 1474.7 57.7 1475.7Q53.3 1476.1 50.6 1476.4Q47.8 1476.7 46.2 1476.9Q44.6 1477.1 43.8 1477.3Q42.9 1477.6 42.4 1477.8ZM40.4 1497.7Q43.4 1497.3 47.2 1496.6Q51 1496 55.2 1495.3Q59.4 1494.5 63.6 1493.8L64.2 1500Q58.3 1501.2 52.3 1502.3Q46.4 1503.5 41.6 1504.4ZM73.3 1487.9 77.3 1483.4Q79.7 1484.1 82.2 1485.1Q84.8 1486.2 87 1487.3Q89.3 1488.4 90.9 1489.5L86.8 1494.5Q85.2 1493.4 82.9 1492.2Q80.6 1491 78.1 1489.9Q75.6 1488.7 73.3 1487.9ZM66.4 1497.8 70.6 1492.9Q73.7 1493.6 77 1494.6Q80.3 1495.7 83.5 1496.8Q86.7 1498 89.5 1499.2Q92.4 1500.4 94.6 1501.5L90.3 1507Q87.5 1505.4 83.5 1503.7Q79.4 1502 75 1500.4Q70.5 1498.9 66.4 1497.8ZM73.9 1452.3 81.6 1453.5Q79.1 1458.9 75.5 1463.9Q71.8 1469 66.3 1473.3Q65.7 1472.5 64.8 1471.5Q63.8 1470.6 62.8 1469.7Q61.8 1468.8 61 1468.4Q64.2 1466 66.7 1463.3Q69.2 1460.6 71 1457.8Q72.8 1454.9 73.9 1452.3ZM75.6 1457.9H91V1463.8H72.5ZM89 1457.9H90.4L91.6 1457.6L96.3 1460.1Q93.5 1466.6 88.8 1471.8Q84.1 1477 78.3 1480.7Q72.5 1484.5 66.2 1486.8Q65.8 1486 65 1484.9Q64.2 1483.8 63.3 1482.7Q62.4 1481.7 61.7 1481.1Q67.7 1479.2 73.1 1476Q78.6 1472.8 82.7 1468.5Q86.9 1464.2 89 1459ZM74.9 1462.5Q77.3 1466.5 81.1 1470Q84.9 1473.6 89.8 1476.4Q94.6 1479.1 100 1480.8Q99.2 1481.5 98.3 1482.5Q97.3 1483.5 96.5 1484.6Q95.7 1485.7 95.1 1486.7Q89.5 1484.6 84.6 1481.3Q79.7 1478 75.7 1473.8Q71.7 1469.5 68.8 1464.5ZM65.9 1516H73.7V1536.4H65.9ZM55.3 1539.9V1547.4H84.6V1539.9ZM47.9 1533.3H92.5V1553.9H47.9ZM69.5 1521.2H96.7V1527.8H69.5ZM58.6 1558.4 65.9 1557.8Q66.4 1559.7 66.7 1562Q67.1 1564.2 67.3 1566.3Q67.6 1568.4 67.6 1569.9L59.9 1570.8Q59.9 1569.3 59.7 1567.2Q59.6 1565 59.3 1562.7Q59 1560.4 58.6 1558.4ZM71.7 1558.5 78.7 1557Q79.7 1558.9 80.7 1561Q81.7 1563.2 82.4 1565.2Q83.2 1567.2 83.6 1568.8L76.1 1570.5Q75.8 1569 75.1 1566.9Q74.4 1564.8 73.5 1562.6Q72.6 1560.4 71.7 1558.5ZM84.7 1558.1 91.6 1555.8Q93.2 1557.7 94.8 1559.9Q96.4 1562.1 97.8 1564.3Q99.2 1566.4 100 1568.2L92.6 1570.8Q91.9 1569.1 90.7 1566.9Q89.4 1564.7 87.8 1562.4Q86.2 1560.1 84.7 1558.1ZM48 1556.3 55.4 1558Q54.1 1561.5 51.8 1565.1Q49.6 1568.6 47.1 1571L40 1567.8Q42.4 1565.9 44.5 1562.7Q46.7 1559.5 48 1556.3Z"/>
+</g>
+</mask>
+<mask id="yellow" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><path fill="#fff" filter="url(#brush)" d="M114 1576V1183.0H146V1576ZM114 1027.0V678H146V1027.0Z"/></mask>
+</defs>
+<image href="assets/road.webp" width="1080" height="1920"/>
+<image href="assets/paint.webp" width="1080" height="1920" mask="url(#white)" filter="url(#bloom)" opacity=".2"/>
+<g filter="url(#lift)">
+<g mask="url(#wear)">
+<image href="assets/paint.webp" width="1080" height="1920" mask="url(#white)"/>
+<image href="assets/yellow.webp" x="80" y="200" width="100" height="1720" mask="url(#yellow)"/>
+</g>
+</g>
+<image href="assets/leaf.webp" x="0" y="0" width="266" height="264" transform="translate(650 758) rotate(38 133 132) scale(.92)"/>
+</svg></h1>
+<i class="night"></i>
+<img class="shoes" src="assets/shoes.webp" width="513" height="304" alt="">
 
-  <header class="top"><span class="en">City Night Run 2026</span><span>第 04 站 · 滨江城市跑团</span></header>
+<fieldset aria-label="选一个距离，头灯照过去">
+<input type="radio" name="km" id="k10" aria-label="10K，19:00 开跑，120 元，限 2000 人" checked><label for="k10" class="hit ten"></label>
+<input type="radio" name="km" id="k5" aria-label="5K，19:30 开跑，80 元，限 1500 人"><label for="k5" class="hit five"></label>
+</fieldset>
 
-  <p class="ghost en" aria-hidden="true">Night<br>Run</p>
-  <h1 class="title">城市夜跑</h1>
-  <p class="sub">沿江十公里，路灯一路亮到终点</p>
+<p class="fact ten on10"><b>19:00</b>开跑<br>120 元<br>限 2000 人</p>
+<p class="fact five on5"><b>19:30</b>开跑<br>80 元<br>限 1500 人</p>
+<label for="k5" class="go five on10">看 5K 的<br>时间和价钱</label>
+<label for="k10" class="go ten on5">看 10K<br>的时间<br>和价钱</label>
 
-  <section class="dist">
-    <div class="row">
-      <p class="num">10K</p>
-      <div>
-        <h2>竞速跑<small>RACE</small></h2>
-        <p><b>19:00</b> 鸣枪 · 限 2000 人</p>
-        <p>计时芯片 · 完赛奖牌</p>
-        <p>报名费 <b>¥120</b></p>
-      </div>
-    </div>
-    <div class="row">
-      <p class="num">5K</p>
-      <div>
-        <h2>欢乐跑<small>FUN</small></h2>
-        <p><b>19:30</b> 鸣枪 · 限 1500 人</p>
-        <p>亲子可报 · 发光手环</p>
-        <p>报名费 <b>¥80</b></p>
-      </div>
-    </div>
-  </section>
+<section class="day">
+<h2><time datetime="2026-11-21">11 月 21 日，周六</time></h2>
+<p class="meet">18:30 在芦滩渡口集合</p>
+<p class="tip on10">3 公里以后没有路灯，头灯充满电再来。<br>5 公里到水闸折返，江边风大，带件外套。</p>
+<p class="tip on5">2.5 公里到铁桥折返，一路都有路灯。<br>头灯照样戴，骑车的人才看得见你。</p>
+</section>
 
-  <section class="route">
-    <div class="route-head">
-      <span class="en">Route 路线</span>
-      <span class="legend"><i class="k10"></i>10K<i class="k5"></i>5K<span>沿江往返</span></span>
-    </div>
-    <svg viewBox="0 0 920 220" role="img" aria-label="路线示意：从滨江体育公园出发，5K 在月光桥折返，10K 在灯塔码头折返">
-      <path d="M-10 186C120 166 220 206 360 194S600 150 720 164 880 186 930 180" fill="none" stroke="#1F2329" stroke-width="52" stroke-linecap="round"/>
-      <path d="M40 194C120 184 180 202 250 198M560 166C610 160 660 160 700 166M780 180C820 184 860 184 900 182" fill="none" stroke="#2B2E35" stroke-width="2" stroke-linecap="round"/>
-      <g stroke="#A1A5AD" stroke-width="3" fill="none" stroke-linecap="round">
-        <path d="M430 196C444 160 488 160 502 196M422 196H510M446 174V196M486 174V196"/>
-      </g>
-      <path d="M60 128C170 108 260 150 380 136S600 88 720 98 840 114 860 110" fill="none" stroke="#2B2E35" stroke-width="16" stroke-linecap="round"/>
-      <path d="M60 128C170 108 260 150 380 136S600 88 720 98 840 114 860 110" fill="none" stroke="#C8FF2E" stroke-width="6" stroke-linecap="round"/>
-      <path d="M60 110C170 90 260 132 380 118C410 114 438 110 462 106" fill="none" stroke="#F4F5F6" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/>
-      <g transform="translate(900 52)">
-        <path d="M-9 60H9L5 14H-5Z" fill="#22252B" stroke="#A1A5AD" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M-7 6H7V13H-7Z" fill="#A1A5AD"/>
-      </g>
-      <circle cx="60" cy="122" r="24" fill="#C8FF2E"/>
-      <path d="M52 111V134M52 112H68L64 118L68 124H52" fill="none" stroke="#0E0F11" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-      <circle cx="466" cy="117" r="16" fill="#0E0F11" stroke="#F4F5F6" stroke-width="5"/>
-      <circle cx="860" cy="110" r="14" fill="#0E0F11" stroke="#C8FF2E" stroke-width="6"/>
-      <g font-family="PingFang SC, HarmonyOS Sans SC, system-ui, sans-serif" font-size="24" fill="#F4F5F6">
-        <text x="24" y="40" font-weight="600">起终点</text>
-        <text x="24" y="72" fill="#A1A5AD">滨江体育公园</text>
-        <text x="466" y="40" text-anchor="middle" font-weight="600">5K 折返</text>
-        <text x="466" y="72" text-anchor="middle" fill="#A1A5AD">月光桥</text>
-        <text x="872" y="20" text-anchor="end" font-weight="600">10K 折返</text>
-        <text x="872" y="52" text-anchor="end" fill="#A1A5AD">灯塔码头</text>
-      </g>
-    </svg>
-  </section>
-
-  <section class="info">
-    <div class="when">
-      <span class="num">11.21</span>
-      <p><b>周六</b> · 18:30 集合</p>
-    </div>
-    <div class="where">
-      <span class="label">集合点</span>
-      <b>滨江体育公园北门</b>
-      <span class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6.5V12L15.5 14"/></svg>11.14 截止报名</span>
-    </div>
-    <div class="cta">
-      <span class="qr">二维码</span>
-      <b>扫码<br>报名</b>
-    </div>
-  </section>
+<section class="join">
+<h2>11 月 14 日，周六截止报名</h2>
+<p>周二、四、六晚 7 点来渡口，<br>找夜跑团当面报名。<br>填表交钱，当场领号码布。</p>
+</section>
 </main>
 </body>
 </html>

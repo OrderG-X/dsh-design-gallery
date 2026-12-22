@@ -1,220 +1,98 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dsh-design" content="app">
+<meta name="color-scheme" content="light">
 <title>我的 · 墨光日报</title>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
 <style>
-  .reader-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-top: 3px solid var(--ink);
-    border-radius: var(--r-sm);
-  }
-  .r-av {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 1.5px solid var(--ink);
-    flex: 0 0 56px;
-  }
-  .r-av svg { width: 100%; height: 100%; }
-  .r-name { font-family: var(--font-serif); font-size: 20px; font-weight: 800; }
-  .r-sub { font-size: var(--fs-xs); color: var(--muted); margin-top: 3px; }
-  .r-badge {
-    display: inline-block;
-    margin-top: 6px;
-    padding: 2px 8px;
-    border-radius: 2px;
-    background: var(--primary-soft);
-    color: var(--primary);
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .stat-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 14px;
-  }
-  .stat-box {
-    padding: 12px 10px;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sm);
-    text-align: center;
-  }
-  .stat-v { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--ink); }
-  .stat-k { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-  .week-card {
-    margin-top: 14px;
-    padding: 14px 16px;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sm);
-  }
-  .week-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 12px;
-  }
-  .week-head h2 { font-family: var(--font-serif); font-size: 16px; font-weight: 700; }
-  .week-head span { font-size: var(--fs-xs); color: var(--muted); }
-  .bars {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
-    align-items: end;
-    height: 76px;
-  }
-  .bar-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    height: 100%;
-    justify-content: flex-end;
-  }
-  .bar-stick {
-    width: 100%;
-    max-width: 24px;
-    background: var(--surface-2);
-    border-radius: 2px 2px 0 0;
-  }
-  .bar-stick.hi { background: var(--primary); }
-  .bar-day { font-size: 11px; color: var(--muted); }
-
-  .pref-list {
-    margin-top: 14px;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sm);
-  }
-  .pref-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 50px;
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .pref-row:last-child { border-bottom: 0; }
-  .pref-k { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
-  .pref-v { font-size: var(--fs-xs); color: var(--muted); }
-  .pill-sw {
-    width: 44px;
-    height: 26px;
-    border-radius: 999px;
-    background: var(--ink);
-    padding: 3px;
-    display: flex;
-    justify-content: flex-end;
-  }
-  .pill-sw i { width: 20px; height: 20px; border-radius: 50%; background: var(--surface); }
+.profile .app{height:calc(844*var(--u));overflow:clip}
+.profile h1{position:absolute;left:calc(20*var(--u));top:calc(54*var(--u));font:900 calc(30*var(--u))/calc(38*var(--u)) var(--song)}
+.tower{position:absolute;left:0;top:calc(271.2*var(--u));width:calc(390*var(--u))}
+.sh{pointer-events:none;filter:drop-shadow(calc(8*var(--u)) calc(4*var(--u)) calc(5*var(--u)) rgba(60,40,0,.45))}
+.tower:not(.sh) .d:before,.tower:not(.sh) .d:after{display:none}
+.d{position:relative;display:block}
+.d:before{content:"";position:absolute;left:calc(88*var(--u));top:0;width:calc(224*var(--u));height:100%;background:url(assets/tower.webp) 0 var(--y)/calc(224*var(--u)) calc(492.8*var(--u)) no-repeat;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.d:first-child:after{content:"";position:absolute;z-index:-1;left:calc(98*var(--u));bottom:calc(100% - calc(8.2*var(--u)));width:calc(204*var(--u));height:calc(23.68*var(--u));background:url(assets/pile-top.webp) 0 0/100% 100%;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.d span{position:absolute;top:50%;height:calc(28*var(--u));margin-top:calc(-14*var(--u));font:500 max(14px,calc(14.6*var(--u)))/calc(28*var(--u)) var(--hei);white-space:nowrap}
+.d .a{left:calc(11*var(--u));padding:0 calc(4*var(--u))}.d .z{left:calc(336*var(--u))}
+.sh .d+.d:before{background:linear-gradient(rgba(27,20,8,.62),transparent) 50% 0/calc(100% - calc(38*var(--u))) calc(2.5*var(--u)) no-repeat,url(assets/tower.webp) 0 var(--y)/calc(224*var(--u)) calc(492.8*var(--u)) no-repeat}
+.day{position:absolute;left:calc(20*var(--u));right:calc(20*var(--u));top:calc(98*var(--u));display:none}
+.day h2{font:700 calc(17*var(--u))/calc(26*var(--u)) var(--song);border-bottom:calc(3*var(--u)) solid;padding-bottom:calc(4*var(--u));display:flex;justify-content:space-between}
+.day li{display:flex;justify-content:space-between;font:400 max(14px,calc(15*var(--u)))/calc(27*var(--u)) var(--song);border-bottom:1px solid rgba(27,25,23,.5)}
+.day li span:last-child{font-family:var(--hei);font-size:max(12px,calc(13*var(--u)));white-space:nowrap}
+.d0{height:calc(53.9*var(--u));--y:calc(0.0*var(--u))}
+.d0:before,.d0:after{transform:translateX(calc(0*var(--u)))}
+.profile:has(#w0:checked) .d0:before,.profile:has(#w0:checked) .d0:after{transform:translateX(calc(20*var(--u)))}
+.profile:has(#w0:checked) .d0 .a{background:var(--ink);color:var(--yel)}
+.profile:has(#w0:checked) .d0 .z{font-weight:700}
+.profile:has(#w0:checked) .y0{display:block}
+.profile:has(#w0:focus-visible) .d0 .a{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.d1{height:calc(61.6*var(--u));--y:calc(-53.9*var(--u))}
+.d1:before{transform:translateX(calc(7*var(--u)))}
+.profile:has(#w1:checked) .d1:before{transform:translateX(calc(27*var(--u)))}
+.profile:has(#w1:checked) .d1 .a{background:var(--ink);color:var(--yel)}
+.profile:has(#w1:checked) .d1 .z{font-weight:700}
+.profile:has(#w1:checked) .y1{display:block}
+.profile:has(#w1:focus-visible) .d1 .a{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.d2{height:calc(69.3*var(--u));--y:calc(-115.5*var(--u))}
+.d2:before{transform:translateX(calc(-4*var(--u)))}
+.profile:has(#w2:checked) .d2:before{transform:translateX(calc(16*var(--u)))}
+.profile:has(#w2:checked) .d2 .a{background:var(--ink);color:var(--yel)}
+.profile:has(#w2:checked) .d2 .z{font-weight:700}
+.profile:has(#w2:checked) .y2{display:block}
+.profile:has(#w2:focus-visible) .d2 .a{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.d3{height:calc(107.8*var(--u));--y:calc(-184.8*var(--u))}
+.d3:before{transform:translateX(calc(5*var(--u)))}
+.profile:has(#w3:checked) .d3:before{transform:translateX(calc(25*var(--u)))}
+.profile:has(#w3:checked) .d3 .a{background:var(--ink);color:var(--yel)}
+.profile:has(#w3:checked) .d3 .z{font-weight:700}
+.profile:has(#w3:checked) .y3{display:block}
+.profile:has(#w3:focus-visible) .d3 .a{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.d4{height:calc(46.2*var(--u));--y:calc(-292.6*var(--u))}
+.d4:before{transform:translateX(calc(-6*var(--u)))}
+.profile:has(#w4:checked) .d4:before{transform:translateX(calc(14*var(--u)))}
+.profile:has(#w4:checked) .d4 .a{background:var(--ink);color:var(--yel)}
+.profile:has(#w4:checked) .d4 .z{font-weight:700}
+.profile:has(#w4:checked) .y4{display:block}
+.profile:has(#w4:focus-visible) .d4 .a{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.d5{height:calc(84.7*var(--u));--y:calc(-338.8*var(--u))}
+.d5:before{transform:translateX(calc(3*var(--u)))}
+.profile:has(#w5:checked) .d5:before{transform:translateX(calc(23*var(--u)))}
+.profile:has(#w5:checked) .d5 .a{background:var(--ink);color:var(--yel)}
+.profile:has(#w5:checked) .d5 .z{font-weight:700}
+.profile:has(#w5:checked) .y5{display:block}
+.profile:has(#w5:focus-visible) .d5 .a{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.d6{height:calc(69.3*var(--u));--y:calc(-423.5*var(--u))}
+.d6:before{transform:translateX(calc(-2*var(--u)))}
+.profile:has(#w6:checked) .d6:before{transform:translateX(calc(18*var(--u)))}
+.profile:has(#w6:checked) .d6 .a{background:var(--ink);color:var(--yel)}
+.profile:has(#w6:checked) .d6 .z{font-weight:700}
+.profile:has(#w6:checked) .y6{display:block}
+.profile:has(#w6:focus-visible) .d6 .a{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
 </style>
 </head>
-<body>
-<svg class="sprite" aria-hidden="true">
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></symbol>
-  <symbol id="i-bm" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14.8l-6.5-3.8-6.5 3.8V5.5a1 1 0 0 1 1-1z"/></symbol>
-  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M7 8.5h10M7 12h6M7 15.5h8"/></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 19.2c1.2-3.5 4-5.2 7-5.2s5.8 1.7 7 5.2"/></symbol>
-</svg>
-
-<header class="status" aria-hidden="true">
-  <span class="status-time">9:41</span>
-  <span class="status-icons">
-    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
-    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
-    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
-  </span>
-</header>
-
-<header class="masthead thin">
-  <a class="nav-btn" href="drawer.html" aria-label="版面目录"><svg class="ico"><use href="#i-menu"/></svg></a>
-  <span class="masthead-title">读者中心</span>
-  <span style="width:44px"></span>
-</header>
-
-<main class="page">
-  <section class="reader-card">
-    <div class="r-av">
-      <svg viewBox="0 0 56 56" aria-hidden="true">
-        <rect width="56" height="56" fill="#EDE8DC"/>
-        <path d="M10 56c2-12 8-18 18-18s16 6 18 18z" fill="#BD2C22"/>
-        <path d="M23 38l5 6 5-6" fill="#FFFDF9"/>
-        <circle cx="28" cy="23" r="10.5" fill="#F3D1B6"/>
-        <path d="M17.5 21.5c0-7.5 4.8-12 10.5-12s10.5 4.5 10.5 12c-3.5-3.2-7-4.5-10.5-4.5s-7 1.3-10.5 4.5z" fill="#1C1A17"/>
-        <circle cx="24.5" cy="23.5" r="1.2" fill="#1C1A17"/><circle cx="31.5" cy="23.5" r="1.2" fill="#1C1A17"/>
-        <path d="M25.5 27.8c1.5 1.2 3.5 1.2 5 0" fill="none" stroke="#8C5338" stroke-width="1.3" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div>
-      <h1 class="r-name">林知白</h1>
-      <div class="r-sub">lin.zhibai@example.com</div>
-      <span class="r-badge">纸刊电子年卡 · 连续阅读 19 天</span>
-    </div>
-  </section>
-
-  <div class="stat-strip">
-    <div class="stat-box"><div class="stat-v">4.2h</div><div class="stat-k">本周精读</div></div>
-    <div class="stat-box"><div class="stat-v">12</div><div class="stat-k">收藏文章</div></div>
-    <div class="stat-box"><div class="stat-v">28</div><div class="stat-k">划线摘录</div></div>
-  </div>
-
-  <section class="week-card">
-    <div class="week-head">
-      <h2>近七日阅读节奏</h2>
-      <span class="tnum">日均 36 分钟</span>
-    </div>
-    <div class="bars">
-      <div class="bar-col"><div class="bar-stick" style="height:28px"></div><span class="bar-day">三</span></div>
-      <div class="bar-col"><div class="bar-stick" style="height:40px"></div><span class="bar-day">四</span></div>
-      <div class="bar-col"><div class="bar-stick" style="height:22px"></div><span class="bar-day">五</span></div>
-      <div class="bar-col"><div class="bar-stick hi" style="height:52px"></div><span class="bar-day">六</span></div>
-      <div class="bar-col"><div class="bar-stick hi" style="height:46px"></div><span class="bar-day">日</span></div>
-      <div class="bar-col"><div class="bar-stick" style="height:34px"></div><span class="bar-day">一</span></div>
-      <div class="bar-col"><div class="bar-stick hi" style="height:38px"></div><span class="bar-day">今</span></div>
-    </div>
-  </section>
-
-  <div class="pref-list">
-    <a class="pref-row" href="article.html">
-      <span class="pref-k">正文字体与字号</span>
-      <span class="pref-v">宋体 · 适中 17px ›</span>
-    </a>
-    <a class="pref-row" href="interests.html">
-      <span class="pref-k">每日早刊推送时间</span>
-      <span class="pref-v tnum">07:30 ›</span>
-    </a>
-    <div class="pref-row">
-      <span class="pref-k">无线网络自动离线早刊</span>
-      <span class="pill-sw" aria-hidden="true"><i></i></span>
-    </div>
-    <a class="pref-row" href="bookmarks.html">
-      <span class="pref-k">已购专刊与导出笔记</span>
-      <span class="pref-v">3 册 ›</span>
-    </a>
-  </div>
+<body class="profile">
+<div class="app">
+<div class="status" aria-hidden="true"><span>7:12</span><svg viewBox="0 0 66 13" fill="currentColor"><path d="M0 8.5h3V13H0zM4.8 6h3v7h-3zM9.6 3.2h3V13h-3zM14.4 0h3v13h-3z"/><path d="M31.5 2.6c2.6 0 5 1 6.8 2.7l1.3-1.4A11.7 11.7 0 0 0 31.5.7c-3.1 0-6 1.2-8.1 3.2l1.3 1.4a9.8 9.8 0 0 1 6.8-2.7zm0 4c1.6 0 3 .6 4.1 1.6l1.3-1.4a7.8 7.8 0 0 0-10.8 0l1.3 1.4c1.1-1 2.5-1.6 4.1-1.6zm0 3.7-2.4 0 2.4 2.7 2.4-2.7z"/><path d="M46 .5h16.500a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H46a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm0 1.200a.8.8 0 0 0-.8.8v8c0 .44.36.8.8.8h16.500a.8.8 0 0 0 .8-.8v-8a.8.8 0 0 0-.8-.8z" fill-rule="evenodd"/><path d="M46.500 3h12v7h-12z"/></svg></div>
+<input type="radio" name="w" id="w0" aria-label="12 月 1 日 周二" checked><input type="radio" name="w" id="w1" aria-label="11 月 30 日 周一"><input type="radio" name="w" id="w2" aria-label="11 月 29 日 周日"><input type="radio" name="w" id="w3" aria-label="11 月 28 日 周六"><input type="radio" name="w" id="w4" aria-label="11 月 27 日 周五"><input type="radio" name="w" id="w5" aria-label="11 月 26 日 周四"><input type="radio" name="w" id="w6" aria-label="11 月 25 日 周三">
+<h1>这一周读了 64 分钟</h1>
+<div aria-live="polite">
+<section class="day y0"><h2><span>今天，第 1428 号</span><span>7 分钟</span></h2><ul><li><span>地铁里读长文，字该多大</span><span>4 分</span></li><li><span>停电十二小时，岛上先亮的是冰库</span><span>6 分钟，读了 3 分</span></li></ul></section>
+<section class="day y1"><h2><span>11 月 30 日，第 1427 号</span><span>8 分钟</span></h2><ul><li><span>这颗传感器，一年醒不到九小时</span><span>5 分</span></li><li><span>楼道里的旧报箱拆了</span><span>3 分</span></li></ul></section>
+<section class="day y2"><h2><span>11 月 29 日，第 1426 号</span><span>9 分钟</span></h2><ul><li><span>补锅的师傅一天只接六口</span><span>5 分</span></li><li><span>早市收摊以后谁来扫地</span><span>4 分</span></li></ul></section>
+<section class="day y3"><h2><span>11 月 28 日，第 1425 号</span><span>14 分钟</span></h2><ul><li><span>老铁路还记得河从前怎么拐</span><span>7 分</span></li><li><span>桥洞底下的羽毛球场</span><span>4 分</span></li><li><span>下雪以前先把水管包上</span><span>3 分</span></li></ul></section>
+<section class="day y4"><h2><span>11 月 27 日，第 1424 号</span><span>6 分钟</span></h2><ul><li><span>夜班公交上的保温杯</span><span>4 分</span></li><li><span>车床不对劲，他的手先知道</span><span>5 分钟，读了 2 分</span></li></ul></section>
+<section class="day y5"><h2><span>11 月 26 日，第 1423 号</span><span>11 分钟</span></h2><ul><li><span>屋顶上种了一畦葱</span><span>6 分</span></li><li><span>学校食堂换了大勺</span><span>4 分</span></li><li><span>修伞摊搬到了车站门口，雨天也在</span><span>1 分</span></li></ul></section>
+<section class="day y6"><h2><span>11 月 25 日，第 1422 号</span><span>9 分钟</span></h2><ul><li><span>路灯为什么有的黄有的白</span><span>5 分</span></li><li><span>旧书摊的价签怎么定</span><span>4 分</span></li></ul></section>
+</div>
+<div class="tower sh" aria-hidden="true"><i class="d d0"></i><i class="d d1"></i><i class="d d2"></i><i class="d d3"></i><i class="d d4"></i><i class="d d5"></i><i class="d d6"></i></div>
+<main class="tower">
+<label class="d d0" for="w0"><span class="a">周二 1 日</span><span class="z">7 分</span></label><label class="d d1" for="w1"><span class="a">周一 30 日</span><span class="z">8 分</span></label><label class="d d2" for="w2"><span class="a">周日 29 日</span><span class="z">9 分</span></label><label class="d d3" for="w3"><span class="a">周六 28 日</span><span class="z">14 分</span></label><label class="d d4" for="w4"><span class="a">周五 27 日</span><span class="z">6 分</span></label><label class="d d5" for="w5"><span class="a">周四 26 日</span><span class="z">11 分</span></label><label class="d d6" for="w6"><span class="a">周三 25 日</span><span class="z">9 分</span></label>
 </main>
-
-<nav class="tabbar" aria-label="主导航">
-  <a class="tab" href="home.html"><svg class="ico"><use href="#i-news"/></svg><span>头条</span></a>
-  <a class="tab" href="interests.html"><svg class="ico"><use href="#i-grid"/></svg><span>兴趣</span></a>
-  <a class="tab" href="bookmarks.html"><svg class="ico"><use href="#i-bm"/></svg><span>收藏</span></a>
-  <a class="tab is-on" href="profile.html" aria-current="page"><svg class="ico"><use href="#i-user"/></svg><span>我的</span></a>
-</nav>
+<nav class="nav" aria-label="主导航"><a href="home.html">头条</a><a href="drawer.html">版面</a><a href="search.html">发现</a><a href="bookmarks.html">收藏</a><a href="interests.html">兴趣</a><a href="profile.html" aria-current="page">我的</a></nav>
+</div>
 </body>
 </html>

@@ -1,0 +1,83 @@
+/* 光迹尺度：四张海报是同一块木版，铅笔稿、下刀、上墨、揭印。光照到的地方就是没有墨的地方。
+   坐标都按 1080×1920 写，乘 --u 等比缩放；板上的画四张对得齐，挪字不要挪图。 */
+:root { color-scheme: light; --ink: #1b1713; --wood: #f0cd96; --paper: #ece6df; --indigo: #1d3a70; --table: #2a2521; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; display: grid; place-items: center; background: var(--table); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.sheet { position: relative; width: min(100vw, 1080px); aspect-ratio: 1080 / 1920; overflow: hidden; container-type: inline-size; color: var(--ink); font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", STSong, SimSun, serif; font-weight: 900; line-height: 1.3; }
+.sheet > * { --u: calc(100cqw / 1080); position: absolute; }
+.block { inset: 0; width: 100%; height: 100%; display: block; }
+.cut { display: block; fill: currentColor; fill-rule: evenodd; }
+.sr { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+ul { list-style: none; }
+
+/* 翻页：字小，点得到的范围大 */
+nav { inset: auto calc(48 * var(--u)) calc(34 * var(--u)); display: flex; justify-content: space-between; pointer-events: none; }
+nav a { pointer-events: auto; padding: calc(62 * var(--u)) calc(14 * var(--u)) calc(16 * var(--u)); color: inherit; font-size: calc(34 * var(--u)); line-height: 1.4; text-decoration: none; white-space: nowrap; }
+nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+nav a:focus-visible { outline: none; }
+nav a:focus-visible span { outline: calc(4 * var(--u)) solid currentColor; outline-offset: calc(6 * var(--u)); }
+
+.inked nav { right: calc(116 * var(--u)); }
+
+/* 1 铅笔稿 */
+.title { inset: 0; width: 100%; height: 100%; fill: var(--ink); fill-rule: evenodd; }
+.title .lit { fill: #f7dfb2; fill-opacity: .82; stroke: var(--ink); stroke-width: 13; stroke-linejoin: bevel; }
+.draft .kind { left: calc(970 * var(--u)); top: calc(1078 * var(--u)); writing-mode: vertical-rl; font-size: calc(50 * var(--u)); line-height: 1.2; letter-spacing: .03em; white-space: nowrap; }
+.draft .when { left: calc(262 * var(--u)); top: calc(1510 * var(--u)); }
+.draft .dates { height: calc(108 * var(--u)); }
+.draft .when p { padding-left: calc(8 * var(--u)); font-size: calc(37 * var(--u)); line-height: 1.26; white-space: nowrap; }
+.draft .venue, .draft .fare { top: calc(1742 * var(--u)); height: calc(60 * var(--u)); }
+.draft .venue { left: calc(60 * var(--u)); }
+.draft .fare { right: calc(130 * var(--u)); }
+.draft .addr { left: calc(376 * var(--u)); top: calc(1748 * var(--u)); font-size: calc(38 * var(--u)); }
+
+/* 2 刻了一半：竖排的每一列都从光柱下沿挂下来 */
+.back { left: calc(856 * var(--u)); top: calc(452 * var(--u)); height: calc(157 * var(--u)); }
+.half .back { color: #4a4037; }
+.half .name { left: calc(768 * var(--u)); top: calc(752 * var(--u)); height: calc(1036 * var(--u)); }
+.col { writing-mode: vertical-rl; font-size: calc(40 * var(--u)); font-weight: 700; line-height: 1.42; letter-spacing: .03em; white-space: nowrap; }
+.col b { font-weight: 900; font-size: calc(48 * var(--u)); }
+.c1 { left: calc(672 * var(--u)); top: calc(940 * var(--u)); }
+.c1 b { font-size: calc(52 * var(--u)); }
+.c2 { left: calc(520 * var(--u)); top: calc(1136 * var(--u)); }
+.c3 { left: calc(366 * var(--u)); top: calc(1326 * var(--u)); }
+.c4 { left: calc(286 * var(--u)); top: calc(1424 * var(--u)); }
+.c5 { left: calc(90 * var(--u)); top: calc(1506 * var(--u)); }
+
+/* 3 上墨：柱子近大远小，厅名刻在柱子上；光斑里从左到右对着三根柱子 */
+.inked { color: var(--wood); }
+.inked .name { left: calc(58 * var(--u)); top: calc(146 * var(--u)); height: calc(54 * var(--u)); }
+.inked .sub { left: calc(60 * var(--u)); top: calc(212 * var(--u)); font-size: calc(36 * var(--u)); }
+.inked .back, .h1, .h2, .h3, .inked dl { color: var(--ink); }
+.total { left: calc(141 * var(--u)); top: calc(966 * var(--u)); font-size: calc(34 * var(--u)); white-space: nowrap; }
+.total .n { height: calc(72 * var(--u)); }
+.total span { display: block; }
+.h1 { left: calc(730 * var(--u)); top: calc(896 * var(--u)); height: calc(396 * var(--u)); }
+.h2 { left: calc(543 * var(--u)); top: calc(1012 * var(--u)); height: calc(264 * var(--u)); }
+.h3 { left: calc(440 * var(--u)); top: calc(1078 * var(--u)); height: calc(168 * var(--u)); }
+.inked dl { inset: 0 auto auto 0; }
+.inked dl div { position: absolute; font-size: calc(38 * var(--u)); white-space: nowrap; }
+.d3 { left: calc(250 * var(--u)); top: calc(1576 * var(--u)); }
+.d2 { left: calc(474 * var(--u)); top: calc(1558 * var(--u)); }
+.d1 { left: calc(698 * var(--u)); top: calc(1540 * var(--u)); }
+.wall { left: calc(984 * var(--u)); top: calc(556 * var(--u)); writing-mode: vertical-rl; font-size: calc(36 * var(--u)); font-weight: 700; line-height: 1.2; letter-spacing: .06em; white-space: nowrap; }
+.way { left: calc(60 * var(--u)); top: calc(1742 * var(--u)); height: calc(64 * var(--u)); }
+
+/* 4 揭印：靛青只在这张用 */
+.print .back { left: calc(148 * var(--u)); }
+.print .name { left: calc(66 * var(--u)); top: calc(1002 * var(--u)); height: calc(110 * var(--u)); color: var(--indigo); }
+.since { left: calc(540 * var(--u)); top: calc(1006 * var(--u)); font-size: calc(37 * var(--u)); line-height: 1.42; white-space: nowrap; }
+.print ul { left: calc(66 * var(--u)); right: calc(66 * var(--u)); top: calc(1128 * var(--u)); }
+.print li { height: calc(76 * var(--u)); display: grid; grid-template-columns: calc(280 * var(--u)) 1fr calc(170 * var(--u)) calc(150 * var(--u)); align-items: center; border-top: calc(3 * var(--u)) solid var(--ink); font-size: calc(39 * var(--u)); white-space: nowrap; }
+.print li .w { height: calc(48 * var(--u)); }
+.print li .y { height: calc(54 * var(--u)); justify-self: end; color: var(--indigo); }
+.note { left: calc(70 * var(--u)); top: calc(1496 * var(--u)); writing-mode: vertical-rl; color: var(--wood); font-size: calc(41 * var(--u)); line-height: 1.4; }
+.print dl { inset: 0 auto auto 0; }
+.print dl div { position: absolute; white-space: nowrap; font-size: calc(36 * var(--u)); }
+.print dl .y { height: calc(88 * var(--u)); }
+.a { left: calc(262 * var(--u)); top: calc(1552 * var(--u)); }
+.b { left: calc(452 * var(--u)); top: calc(1532 * var(--u)); }
+.c { left: calc(664 * var(--u)); top: calc(1514 * var(--u)); }
+.print .free { left: calc(60 * var(--u)); top: calc(1744 * var(--u)); height: calc(54 * var(--u)); color: var(--wood); }
+.print .go { right: calc(62 * var(--u)); top: calc(1748 * var(--u)); color: var(--wood); font-size: calc(36 * var(--u)); white-space: nowrap; }
+.print nav { color: var(--wood); }

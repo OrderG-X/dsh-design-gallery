@@ -1,295 +1,94 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dsh-design" content="app">
+<meta name="color-scheme" content="light">
 <title>头条 · 墨光日报</title>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
 <style>
-  .hero-story {
-    display: block;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .hero-art {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: var(--r-sm);
-    overflow: hidden;
-    border: 1px solid rgba(22, 21, 19, 0.14);
-    margin-bottom: 12px;
-  }
-  .hero-art svg { width: 100%; height: 100%; }
-  .hero-headline {
-    font-family: var(--font-serif);
-    font-size: 23px;
-    font-weight: 800;
-    line-height: 1.32;
-    letter-spacing: -0.01em;
-    margin-top: 6px;
-    color: var(--ink);
-  }
-  .hero-deck {
-    margin-top: 8px;
-    font-size: var(--fs-sm);
-    line-height: 1.6;
-    color: var(--ink-2);
-  }
-  .hero-foot {
-    margin-top: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: var(--fs-xs);
-    color: var(--muted);
-  }
-  .hero-author { font-weight: 600; color: var(--ink-2); }
-
-  .brief-strip {
-    margin-top: 16px;
-    padding: 12px 14px;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-left: 3.5px solid var(--primary);
-    border-radius: var(--r-xs);
-  }
-  .brief-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    color: var(--primary);
-    letter-spacing: 0.05em;
-    margin-bottom: 6px;
-  }
-  .brief-list li {
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-    color: var(--ink);
-    padding: 5px 0;
-    border-top: 1px dashed var(--rule);
-    display: flex;
-    gap: 8px;
-  }
-  .brief-list li:first-child { border-top: 0; padding-top: 2px; }
-  .brief-time { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted); flex: 0 0 auto; padding-top: 2px; }
-
-  .carousel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .mini-card {
-    display: block;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sm);
-    overflow: hidden;
-  }
-  .mini-cover {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    border-bottom: 1px solid var(--rule);
-  }
-  .mini-cover svg { width: 100%; height: 100%; }
-  .mini-body { padding: 10px 11px 12px; }
-  .mini-title {
-    font-family: var(--font-serif);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.4;
-    margin-top: 4px;
-    color: var(--ink);
-  }
-  .mini-meta {
-    margin-top: 6px;
-    font-size: 11px;
-    color: var(--muted);
-  }
+.home .app{height:calc(844*var(--u))}
+.home .app:before{content:"";position:absolute;left:0;top:0;width:calc(390*var(--u));height:calc(844*var(--u));background:url(assets/home.webp) 50% 0/calc(390*var(--u)) auto no-repeat;-webkit-mask:linear-gradient(#000 calc(780*var(--u)),transparent calc(842*var(--u)));mask:linear-gradient(#000 calc(780*var(--u)),transparent calc(842*var(--u)))}
+.home .status{background:none;position:absolute}
+.home .nav{background:none}
+.home .app>*{position:absolute}
+@media (min-aspect-ratio:100/214){.home .app>.status{position:fixed;background:url(assets/table.webp) 50% 0/calc(400*var(--u))}}
+.mast{left:calc(28*var(--u));top:calc(66*var(--u));width:calc(188*var(--u));height:auto}
+.ear{right:calc(36*var(--u));top:calc(65*var(--u));text-align:right;font:500 max(12px,calc(12.5*var(--u)))/calc(16*var(--u)) var(--hei)}
+.rule{z-index:2;left:calc(28*var(--u));right:calc(36*var(--u));top:calc(117*var(--u));height:calc(5.5*var(--u));border-top:calc(3*var(--u)) solid;border-bottom:1px solid}
+.side{writing-mode:vertical-rl;top:calc(127*var(--u));height:calc(186*var(--u));font:700 max(14px,calc(15*var(--u)))/calc(20*var(--u)) var(--song);letter-spacing:.08em}
+.s1{left:calc(31*var(--u))}.s2{left:calc(333*var(--u));text-align:right;font:500 max(12px,calc(12.5*var(--u)))/calc(18*var(--u)) var(--hei);letter-spacing:.06em}
+.hole{left:calc(46.8*var(--u));top:calc(116.13*var(--u));width:calc(291.2*var(--u));height:calc(207.13*var(--u));opacity:0}
+.clipw{z-index:3;left:calc(56.3*var(--u));top:calc(124.8*var(--u));width:calc(271.4*var(--u));height:calc(189*var(--u));filter:drop-shadow(0 0 0 rgba(48,30,0,0));transition:filter .5s}
+.clip{position:relative;width:100%;height:100%;padding:calc(8*var(--u)) calc(8*var(--u)) 0;transform-origin:0 0;transition:transform .7s cubic-bezier(.5,.05,.25,1);background:url(assets/home.webp) calc(-56.3*var(--u)) calc(-124.8*var(--u))/calc(390*var(--u)) auto;view-transition-name:clip-dock}
+.clip:after{content:"";position:absolute;inset:0;border:calc(1.3*var(--u)) dashed rgba(27,25,23,.72);pointer-events:none}
+.clip h1{font:900 calc(28.2*var(--u))/calc(33*var(--u)) var(--song);white-space:nowrap;background:linear-gradient(178.6deg,transparent 8%,rgba(201,244,20,.92) 13%,rgba(204,245,38,.86) 50%,rgba(196,240,10,.92) 87%,transparent 92%) 0 0/0 100% no-repeat;transition:background-size .15s}
+.clip img{width:calc(255.4*var(--u));height:calc(136*var(--u));margin-top:calc(4*var(--u));object-fit:cover;object-position:50% 62%}
+.clip a{display:block}
+.clip .go{position:absolute;inset:0;display:none}
+.cap{left:calc(57*var(--u));width:calc(270*var(--u));top:calc(317*var(--u));font:500 max(12px,calc(12.5*var(--u)))/calc(17*var(--u)) var(--hei);color:var(--ink2);white-space:nowrap}
+.wx{left:calc(28*var(--u));top:calc(584*var(--u));width:calc(326*var(--u));border-top:1px solid;padding-top:calc(5*var(--u));font:500 max(12px,calc(12.5*var(--u)))/calc(18*var(--u)) var(--hei);display:flex;justify-content:space-between}
+.cols{left:calc(28*var(--u));top:calc(358*var(--u));width:calc(326*var(--u));display:grid;grid-template-columns:calc(155*var(--u)) calc(155*var(--u));gap:calc(16*var(--u))}
+.cols:before{content:"";position:absolute;left:calc(163*var(--u));top:calc(2*var(--u));bottom:calc(4*var(--u));border-left:1px solid rgba(27,25,23,.55)}
+.lead{font-size:max(14px,calc(15.4*var(--u)));line-height:calc(22.6*var(--u));text-align:justify}
+.lead .b{font-weight:900}
+.jump{display:flex;align-items:center;height:calc(46*var(--u));font:700 max(14px,calc(15*var(--u)))/1 var(--song)}
+.jump span{border-bottom:calc(1.5*var(--u)) solid;padding-bottom:calc(3*var(--u))}
+.guide h2{font:600 max(14px,calc(14*var(--u)))/calc(24*var(--u)) var(--hei);background:var(--ink);color:#dcd8d1;text-align:center;letter-spacing:.3em;text-indent:.3em}
+.guide li+li{border-top:1px solid rgba(27,25,23,.55)}
+.guide li a{display:flex;gap:calc(2*var(--u));align-items:flex-end;padding:calc(9*var(--u)) 0 calc(9*var(--u));min-height:calc(62*var(--u))}
+.guide .nb{white-space:nowrap}
+.guide b{flex:1;min-width:0;font:700 max(14px,calc(15.5*var(--u)))/calc(22*var(--u)) var(--song)}
+.guide i{flex:none;font:600 max(12px,calc(12.5*var(--u)))/calc(21*var(--u)) var(--hei)}
+.sci{z-index:4;left:calc(112*var(--u));top:calc(704*var(--u));width:0;height:0;filter:drop-shadow(calc(4*var(--u)) calc(6*var(--u)) calc(3.5*var(--u)) rgba(56,36,0,.5));transition:transform .7s cubic-bezier(.5,.05,.25,1);pointer-events:none}
+.sci img{position:absolute;left:calc(-47*var(--u));top:calc(-100*var(--u));width:calc(94*var(--u));height:auto;max-width:none;transform:rotate(82deg);transition:transform .7s cubic-bezier(.5,.05,.25,1)}
+.hit{z-index:5;left:calc(10*var(--u));top:calc(642*var(--u));width:calc(210*var(--u));height:calc(118*var(--u))}
+.do{left:calc(226*var(--u));top:calc(660*var(--u));width:calc(138*var(--u))}
+.do label{display:grid;place-items:center;height:calc(50*var(--u));background:var(--ink);color:#e9e5de;font:900 calc(21*var(--u))/1 var(--song);letter-spacing:.06em}
+.do .back,.do .n7,.nav .n7{display:none}
+.do p{font:500 max(14px,calc(14.6*var(--u)))/calc(46*var(--u)) var(--hei);text-align:center}
+.do p a{display:block}
+.home:has(#cut:focus-visible) .do label{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.home:has(#cut:checked){
+.hole{opacity:1}
+.clipw{filter:drop-shadow(calc(3*var(--u)) calc(5*var(--u)) calc(3.5*var(--u)) rgba(48,30,0,.5))}
+.clip{transform:translate(calc(-34*var(--u)),calc(528*var(--u))) rotate(-4deg) scale(.6)}
+.clip:after{border-color:transparent}
+.clip h1{background-size:100% 100%;transition:background-size .35s ease-out .6s}
+.clip>a:not(.go){pointer-events:none}
+.clip .go{display:block}
+.sci{transform:translate(calc(82*var(--u)),calc(-487*var(--u)))}
+.sci img{transform:rotate(-61deg)}
+.hit{left:calc(62*var(--u));top:calc(130*var(--u));width:calc(260*var(--u));height:calc(178*var(--u))}
+.do label{background:none;color:var(--ink);box-shadow:inset 0 0 0 calc(2*var(--u)) var(--ink)}
+.do .cutl,.do .n6,.nav .n6{display:none}
+.do .back{display:inline}.do .n7{display:block}
+.do p a{font-weight:600;text-decoration:underline;text-decoration-thickness:calc(1.5*var(--u));text-underline-offset:calc(4*var(--u))}
+.nav .n7{display:grid}}
 </style>
 </head>
-<body>
-<svg class="sprite" aria-hidden="true">
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></symbol>
-  <symbol id="i-bm" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14.8l-6.5-3.8-6.5 3.8V5.5a1 1 0 0 1 1-1z"/></symbol>
-  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M7 8.5h10M7 12h6M7 15.5h8"/></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 19.2c1.2-3.5 4-5.2 7-5.2s5.8 1.7 7 5.2"/></symbol>
-</svg>
-
-<header class="status" aria-hidden="true">
-  <span class="status-time">9:41</span>
-  <span class="status-icons">
-    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
-    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
-    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
-  </span>
-</header>
-
-<header class="masthead">
-  <a class="nav-btn" href="drawer.html" aria-label="版面目录"><svg class="ico"><use href="#i-menu"/></svg></a>
-  <div class="brand-mark">
-    <span class="brand-name">墨光日报</span>
-    <span class="brand-sub mono">NO.1428 · 2026.12.01</span>
-  </div>
-  <a class="nav-btn" href="search.html" aria-label="发现搜索"><svg class="ico"><use href="#i-search"/></svg></a>
-</header>
-
-<main class="page">
-  <div class="edition-strip">
-    <strong>今日头版 · 城市与技术</strong>
-    <span class="mono">早刊 · 共 9 篇精读</span>
-  </div>
-
-  <a class="hero-story" href="article.html">
-    <div class="hero-art">
-      <svg viewBox="0 0 360 225" aria-hidden="true">
-        <rect width="360" height="225" fill="#1B2533"/>
-        <rect x="0" y="168" width="360" height="57" fill="#D9D1C1"/>
-        <circle cx="282" cy="64" r="34" fill="#BD2C22"/>
-        <path d="M26 168V94l34-22 34 22v74z" fill="#EDE6D8"/>
-        <rect x="42" y="108" width="14" height="20" fill="#1B2533"/>
-        <rect x="66" y="108" width="14" height="20" fill="#1B2533"/>
-        <rect x="42" y="140" width="38" height="28" fill="#BD2C22"/>
-        <rect x="110" y="54" width="64" height="114" fill="#2F4968"/>
-        <g fill="#F6F3EC" opacity=".88">
-          <rect x="122" y="68" width="12" height="10"/><rect x="148" y="68" width="12" height="10"/>
-          <rect x="122" y="88" width="12" height="10"/><rect x="148" y="88" width="12" height="10"/>
-          <rect x="122" y="108" width="12" height="10"/><rect x="148" y="108" width="12" height="10"/>
-          <rect x="122" y="128" width="12" height="10"/><rect x="148" y="128" width="12" height="10"/>
-        </g>
-        <path d="M188 168V84h54v84z" fill="#C98A3A"/>
-        <path d="M188 84l54 32M188 116l54 32M242 84l-54 32" stroke="#1B2533" stroke-width="2.5" opacity=".45"/>
-        <path d="M0 190h360" stroke="#1B2533" stroke-width="2"/>
-        <path d="M36 198h68M146 198h88M272 198h56" stroke="#BD2C22" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <span class="kicker"><i class="kicker-dot"></i>深度特稿</span>
-    <h1 class="hero-headline">把旧船坞改成市民图书馆：一场历时六年的空间更新实验</h1>
-    <p class="hero-deck">建筑师没有推倒锈迹斑斑的龙门吊，而是沿着江风走廊排布阅读长桌，让工业记忆留在日常里。</p>
-    <div class="hero-foot">
-      <span class="hero-author">沈墨言 · 城市观察组</span>
-      <span class="tnum">预计精读 8 分钟</span>
-    </div>
-  </a>
-
-  <section class="brief-strip" aria-label="编辑部晨讯">
-    <div class="brief-head">
-      <span>晨间速览</span>
-      <span class="mono">09:30 更新</span>
-    </div>
-    <ul class="brief-list">
-      <li><span class="brief-time">09:12</span><span>端侧语音转写延迟降至 80 毫秒以内，离线会议纪要成标配</span></li>
-      <li><span class="brief-time">08:40</span><span>全国 14 座城市试点夜间慢行公交环线，覆盖老城区医院</span></li>
-    </ul>
-  </section>
-
-  <div class="sec-head">
-    <h2>今日推荐阅读</h2>
-    <a class="sec-more" href="interests.html">管理议题 ›</a>
-  </div>
-
-  <div>
-    <article class="story-row">
-      <a class="story-thumb" href="article.html">
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <rect width="80" height="80" fill="#1E467A"/>
-          <rect x="14" y="14" width="52" height="52" fill="none" stroke="#F6F3EC" stroke-width="2.5"/>
-          <rect x="25" y="25" width="30" height="30" fill="#BD2C22"/>
-          <path d="M40 6v8M40 66v8M6 40h8M66 40h8M24 6v8M56 6v8M24 66v8M56 66v8" stroke="#E8EFF8" stroke-width="2.5"/>
-        </svg>
-      </a>
-      <div class="story-body">
-        <span class="kicker cobalt">芯片工程</span>
-        <a href="article.html"><h3 class="story-title">低功耗传感器架构演进：为什么微瓦级待机决定穿戴体验</h3></a>
-        <div class="story-meta"><span>陆承安</span><span>·</span><span class="tnum">5 分钟</span></div>
-      </div>
-      <a class="bm-btn is-on" href="bookmarks.html" aria-label="已收藏"><svg class="ico fill"><use href="#i-bm"/></svg></a>
-    </article>
-
-    <article class="story-row">
-      <a class="story-thumb" href="article.html">
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <rect width="80" height="80" fill="#E6F3EE"/>
-          <circle cx="40" cy="42" r="22" fill="#1E5D46"/>
-          <path d="M40 16v48M40 32l14-10M40 44l-14-10M40 54l12-8" stroke="#F6F3EC" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
-      </a>
-      <div class="story-body">
-        <span class="kicker pine">气候能源</span>
-        <a href="article.html"><h3 class="story-title">海岛微电网实录：台风过境后，十二小时如何实现自愈供电</h3></a>
-        <div class="story-meta"><span>周晚晴</span><span>·</span><span class="tnum">6 分钟</span></div>
-      </div>
-      <a class="bm-btn" href="bookmarks.html" aria-label="收藏"><svg class="ico"><use href="#i-bm"/></svg></a>
-    </article>
-
-    <article class="story-row">
-      <a class="story-thumb" href="article.html">
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <rect width="80" height="80" fill="#F9EFE0"/>
-          <path d="M16 58h48M22 58V28l18-10 18 10v30" fill="none" stroke="#8A5212" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="40" cy="39" r="9" fill="#BD2C22"/>
-        </svg>
-      </a>
-      <div class="story-body">
-        <span class="kicker ochre">字体排版</span>
-        <a href="article.html"><h3 class="story-title">手机小屏读长文：中文宋体字重与行距的十年试错笔记</h3></a>
-        <div class="story-meta"><span>方清辞</span><span>·</span><span class="tnum">4 分钟</span></div>
-      </div>
-      <a class="bm-btn" href="bookmarks.html" aria-label="收藏"><svg class="ico"><use href="#i-bm"/></svg></a>
-    </article>
-  </div>
-
-  <div class="sec-head">
-    <h2>本周深度专题</h2>
-    <a class="sec-more" href="drawer.html">全部专刊 ›</a>
-  </div>
-
-  <div class="carousel">
-    <a class="mini-card" href="article.html">
-      <div class="mini-cover">
-        <svg viewBox="0 0 180 112" aria-hidden="true">
-          <rect width="180" height="112" fill="#23201B"/>
-          <circle cx="48" cy="56" r="34" fill="#BD2C22"/>
-          <rect x="86" y="24" width="68" height="14" fill="#F6F3EC"/>
-          <rect x="86" y="48" width="52" height="10" fill="#C98A3A"/>
-          <rect x="86" y="68" width="64" height="10" fill="#7D786D"/>
-        </svg>
-      </div>
-      <div class="mini-body">
-        <span class="kicker">制造现场</span>
-        <h3 class="mini-title">机床厂里的年轻调试师</h3>
-        <div class="mini-meta">共 4 篇 · 专题</div>
-      </div>
-    </a>
-
-    <a class="mini-card" href="article.html">
-      <div class="mini-cover">
-        <svg viewBox="0 0 180 112" aria-hidden="true">
-          <rect width="180" height="112" fill="#1E467A"/>
-          <path d="M0 78q45-26 90 0t90 0v34H0z" fill="#EDE8DC"/>
-          <circle cx="132" cy="34" r="18" fill="#F9EFE0"/>
-          <path d="M28 74l24-38 24 38z" fill="#1E5D46"/>
-        </svg>
-      </div>
-      <div class="mini-body">
-        <span class="kicker cobalt">地理漫游</span>
-        <h3 class="mini-title">沿着老铁路重新绘制河谷地图</h3>
-        <div class="mini-meta">共 5 篇 · 专题</div>
-      </div>
-    </a>
-  </div>
-</main>
-
-<nav class="tabbar" aria-label="主导航">
-  <a class="tab is-on" href="home.html" aria-current="page"><svg class="ico"><use href="#i-news"/></svg><span>头条</span></a>
-  <a class="tab" href="interests.html"><svg class="ico"><use href="#i-grid"/></svg><span>兴趣</span></a>
-  <a class="tab" href="bookmarks.html"><svg class="ico"><use href="#i-bm"/></svg><span>收藏</span></a>
-  <a class="tab" href="profile.html"><svg class="ico"><use href="#i-user"/></svg><span>我的</span></a>
-</nav>
+<body class="home">
+<div class="app">
+<div class="status" aria-hidden="true"><span>7:12</span><svg viewBox="0 0 66 13" fill="currentColor"><path d="M0 8.5h3V13H0zM4.8 6h3v7h-3zM9.6 3.2h3V13h-3zM14.4 0h3v13h-3z"/><path d="M31.5 2.6c2.6 0 5 1 6.8 2.7l1.3-1.4A11.7 11.7 0 0 0 31.5.7c-3.1 0-6 1.2-8.1 3.2l1.3 1.4a9.8 9.8 0 0 1 6.8-2.7zm0 4c1.6 0 3 .6 4.1 1.6l1.3-1.4a7.8 7.8 0 0 0-10.8 0l1.3 1.4c1.1-1 2.5-1.6 4.1-1.6zm0 3.7-2.4 0 2.4 2.7 2.4-2.7z"/><path d="M46 .5h16.500a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H46a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm0 1.200a.8.8 0 0 0-.8.8v8c0 .44.36.8.8.8h16.500a.8.8 0 0 0 .8-.8v-8a.8.8 0 0 0-.8-.8z" fill-rule="evenodd"/><path d="M46.500 3h12v7h-12z"/></svg></div>
+<input type="checkbox" id="cut">
+<svg class="mast" viewBox="10 6 342 84" fill="currentColor" role="img" aria-label="墨光日报"><path d="M63.5 12.8Q63.5 16.4 55.9 23.6Q52.2 26.9 51.4 28.1Q50.5 29.4 50.5 31Q50.5 32.7 50.9 33.1Q51.2 33.6 52.7 33.9Q54.9 34.4 56.3 35.3Q57.2 36.1 57.2 36.5Q57.2 37 56.3 39.1Q55 41.9 53 43.5Q50.2 46.3 52.4 46.6Q53.7 46.6 55.1 47.8Q56.5 48.9 56.2 49.7Q55.8 50.6 50.6 52.8Q45.3 55 45.1 55.1Q45 55.2 45.1 55.3Q45.2 55.4 45.5 55.6Q45.8 55.9 46.1 56.1Q47.5 56.8 52.2 55.4Q57 54 61.1 53Q65.2 52.1 67.3 50.9Q68.9 50.1 69.7 50.2Q70.5 50.4 73.4 51.6Q75.6 52.7 76.4 53.3Q77.2 53.9 77.1 54.6Q76.7 55.8 75.8 55.5Q74.8 55.3 69.4 55Q61 54.5 54.5 58.6Q51.9 60.3 52 61.2Q52 62.2 54.8 62.7Q57.2 63 59 64Q60.8 65 60.8 66Q60.8 66.8 56 72Q51.2 77.2 51.6 77.5Q51.9 77.8 54.8 76.9Q58.5 75.5 64.8 76.5Q71 77.5 71 79.3Q71 80.5 68.6 81.3Q66.2 82.1 62.8 82.1Q59.7 82.1 55.6 82.8L32.9 86.7Q31 87 30.5 86Q29.9 85.1 31 82.9Q32 80.8 33.7 80.8Q35.3 80.8 37.4 79.8Q39.5 78.8 39.5 78Q39.5 77.3 37.2 75.9Q35.1 74.7 34.4 73.1Q33.7 71.4 34.8 70.1Q35.6 69.1 39.2 67.4Q41.5 66.3 42.2 65.7Q42.9 65 42.9 63.9Q42.9 62.7 42.5 62.5Q42.1 62.3 39.7 62.7Q36.7 63.1 35.6 63.8Q34.5 64.4 31.1 67.6Q26.8 71.5 22.1 72.7Q17.5 73.8 14.1 71.6Q11.3 69.9 15.3 68.8Q18 68 25.5 64.8Q33 61.5 37.3 60.1Q40.6 59.1 41.4 58.5Q42.2 58 41.7 57Q41.2 56.3 37.8 56.9Q32.3 58 31.7 55.5Q31.2 54 32.1 52.3Q33 50.6 35 49.3Q37.5 47.8 37.4 47.2Q37.3 46.6 34.5 46.9Q31.5 47.4 30.4 46.2Q29.2 45.1 29.2 43.1Q29.2 41.2 30.5 40.8Q31.7 40.5 34.7 39.8Q37.6 39 40.2 37.2Q42.9 35.4 42.9 34.1Q42.9 33 42.1 33.7Q41.7 34 40.7 35Q38.7 37 37 37.7Q35.2 38.4 32 38.4Q28.3 38.4 27.9 37.5Q27.5 36.6 30.5 34.8Q36.8 31.3 40.5 24.4Q42.4 20.9 43 20.2Q44.2 19 43.3 19.1Q42.5 19.1 40.6 19.9Q38.6 20.9 36 21.1Q33.3 21.4 31.7 20.8Q30.2 20.2 31.4 19.5Q32 19.2 32.9 19.2Q34.5 19.2 40.6 16Q46.7 12.8 50.8 11.2Q54.9 9.7 56.7 9.7Q58.7 9.7 61.1 10.7Q63.5 11.8 63.5 12.8ZM45.7 17.2Q45.7 17.8 47.2 17.8Q48.8 17.8 50.8 18.8Q52.7 19.9 52.9 19.9Q53.3 19.9 55.3 17Q57.3 14.1 57.3 13.7Q57.3 13.1 55.2 13.1Q53 13.1 51.5 13.6Q49.9 14.1 47.8 15.4Q45.7 16.8 45.7 17.2ZM41.7 71.2Q41.3 71.2 40.5 71.7Q39.7 72.2 39.2 72.8Q38.7 73.4 38.8 73.5Q39.2 73.8 40.7 73.1Q42.2 72.4 42.2 71.9Q42.2 71.2 41.7 71.2ZM136.9 16.3Q136.5 18.1 137.2 19Q137.9 19.9 139.3 19.6L142.5 18.8Q144 18.4 146.7 19.1Q149.3 19.9 150.3 21.1Q151.7 22.7 150.7 25.9Q149.7 29.1 145.1 37.3Q143.3 40.3 143.3 40.8Q143.3 41.4 146.9 41.8Q150.5 42.2 151.8 43.6Q152.9 44.6 152.9 45Q152.9 45.5 151.8 47.4Q150.6 49.9 147.8 51.1Q145.1 52.4 140.1 57.3Q135.2 62.2 135.2 63.6Q135.2 64.3 137.5 66.5Q139.8 68.7 141.4 72.3Q142.6 75.7 144.6 77.8Q146.7 79.9 148.4 79.9Q151.4 79.9 153.8 78.6Q156.1 77.3 159.4 73.5Q162.5 70.2 163.4 69.6Q164.3 69 164.8 69.8Q165.9 71.1 165.9 74.7Q165.8 78.3 164.8 80.4Q163.8 82.6 161.4 84.8Q159 87.1 156.9 87.9Q153.2 89.2 148.3 88.3Q143.4 87.5 140.5 85Q138.7 83.6 136.4 78.9Q134.2 74.3 133.3 70Q132.9 68.1 132 67.8Q131.1 67.5 125.7 72.3Q120.2 77.3 113.9 82Q107.6 86.7 106.3 86.7Q105 86.7 105 85.1Q105 83.6 105.8 81.4Q106.5 79.2 107.1 79.2Q108.3 79.2 119.9 67.4Q131.5 55.6 130.9 55Q130.7 54.6 126.5 56.8Q122.4 58.9 119.3 60.8Q113.1 64.8 111.2 62.6Q110.6 61.6 111.8 58.5Q113 56 113.9 55.1Q114.8 54.2 116.7 53.6Q120.4 52.4 123.9 48.7Q127.3 45 126.3 43Q125.6 41.6 125.6 40.3Q125.6 39.3 123.8 38Q122.1 36.8 120.7 36.8Q119.9 36.8 116.1 38.5Q109.1 41.9 106.1 39.9Q104.8 39.1 104.4 37.4Q104 35.7 104.7 33.8Q104.9 33.4 105.1 33.2Q105.3 33.1 105.5 33.3Q105.8 33.5 106.4 34.2Q107.1 35.1 107.8 35.2Q108.5 35.4 110 35.2Q111.8 34.9 117.6 31.6Q123.3 28.3 125 26.6Q126.4 25.3 127.4 21.3Q128.3 17.3 128.3 13.2Q128.3 8.4 128.3 7.9Q128.3 7.4 131 8.7Q133.7 10.1 135.4 12.4Q137.2 14.7 136.9 16.3ZM143.3 23.7Q142.8 22.8 141.2 23Q139.7 23.2 137.8 24.4Q135.9 25.7 135.3 26.9Q134.8 27.8 134.6 29.9Q134.4 32 134.5 33.7Q134.6 35.4 135.1 35.4Q135.5 35.4 138.2 32.3Q140.8 29.2 142.1 26.9Q143.4 24.5 143.3 23.7ZM242.9 24.5Q244.6 26 244.9 26.9Q245.1 27.9 245 31.4Q244.9 36.5 244.2 41.5Q243.4 46.6 243.1 54.9Q242.8 66.5 241.6 70.5Q240.4 74.5 237.2 74.5Q235.4 74.5 233.2 73.5Q231 72.4 229.3 70.9Q228.2 69.9 227.5 69.9Q226.8 69.9 224.2 70.8Q220.6 71.9 216.5 73.5Q214.3 74.6 212.9 74.8Q211.6 75.1 210.4 74.7Q209.3 74.3 208.8 73.2Q208.2 72.2 207.8 69.6Q207.3 67 207.1 63.9Q206.9 60.7 206.8 55.3Q206.6 40.5 205.9 38.1L205.1 34.8Q204.5 32.4 210.3 35.5Q213 37 214.2 39Q215.3 40.9 215.4 44.4Q215.4 46.1 215.8 46.8Q216.1 47.4 217.1 47.9Q218.2 48.4 219.1 48.2Q220.1 48 222.2 47.1Q225.4 45.6 227.2 45.8Q228.3 45.9 228.6 45.1Q228.9 44.3 229.1 39.5Q229.6 33.1 229.3 32.8Q229.1 32.4 225.8 34Q222.2 35.8 220.3 36.2Q218.5 36.6 217.2 35.9Q212.9 34.1 217.4 32.1Q221.1 30.5 228.7 23.6Q231.5 21.1 232.6 21.5Q233.6 21.9 237.1 22.2Q240.6 22.6 242.9 24.5ZM227.6 53.2Q226 53.2 222.4 54.9Q220.7 55.7 219.8 56Q218.9 56.4 218.3 56.5Q217.7 56.6 217.6 56.4Q217.5 56.2 217.5 55.6Q217.5 54.6 216.5 54.6Q215 54.6 216.7 61.8Q217.2 63.5 218.1 63.7Q219.1 63.9 224.2 63.1Q227.3 62.6 228.2 61.4Q229.1 60.2 229.1 56.3Q229.1 54.2 228.8 53.7Q228.5 53.2 227.6 53.2ZM348.9 72.5Q350.4 74.7 350.8 77.6Q351.1 80.4 349.8 81.6Q348.6 82.8 347.4 82.3Q346.2 81.9 343.3 78.8Q339.6 75 336.2 72.7Q333.2 70.7 331.1 68.7Q329 66.7 329 65.8Q329 64.9 332.6 64.9Q336.2 64.9 341.7 67.5Q347.2 70.1 348.9 72.5ZM332.4 23.7Q333.3 24.3 333.5 24.8Q333.7 25.3 333.5 26.5Q333.1 28.2 330.1 31Q327 33.8 323 36Q318.8 38.3 318.8 39.4Q318.8 40.6 320.9 42.6Q324.5 46.1 324.4 54.4Q324.3 58 324.6 58Q324.9 58 327.9 54.1Q336.6 42.6 333.9 41.1Q333.6 40.8 333.2 40.8Q330.3 40.8 333.9 37.9Q335.6 36.5 337.2 36.5Q338.9 36.5 341.2 38Q342.3 38.7 342.5 39.3Q342.7 40 342.5 42.1Q342 45.1 340.8 47.5Q339.6 49.9 336.6 53.5Q333.7 57.2 331.8 58.6Q329.9 60 326.6 61.3Q324.1 62.1 323.6 62.8Q323 63.5 322.5 66.6Q321.6 70.6 321.1 76Q320.6 80.7 319.6 81.8Q318.6 83 316.4 81.1Q314.5 79.5 313.6 75.3Q312.6 71.2 313.6 69.1Q314.4 67.4 315.2 56.2Q316.1 45.1 315.8 41.9Q315.5 39.8 315.7 39.1Q315.9 38.5 317.3 37.9Q319.1 36.9 321.3 33.7Q323.5 30.5 323.5 28.8Q323.5 27.2 321.7 25.5Q320.1 24.2 320.4 23.6Q320.6 23 323 22.4Q325 22.1 327.9 22.4Q330.8 22.8 332.4 23.7ZM302.2 16.6Q303.3 18 303.7 18.9Q304.1 19.9 304.6 22.6Q305.1 24.5 306.3 24.5Q307.5 24.5 309 25.6Q310.5 26.7 310.5 27.5Q310.5 28.5 307.5 30.7Q304.8 32.8 303.9 34.3Q302.9 35.9 302.8 38.9Q302.7 40.8 302.9 41.3Q303 41.9 303.8 41.8Q304.9 41.5 305 41.9Q305.1 42.3 304.3 43.7Q302.8 46.6 301.6 56Q300.3 65.5 300 75.8Q299.9 80.6 299.7 81.5Q299.5 82.4 298.1 82.5Q297.1 82.6 296.4 82.2Q295.6 81.7 294.5 80.2Q292.7 77.5 292.7 75.9Q292.7 74.3 290.7 72.4Q289.5 71 288.8 70.8Q288.1 70.5 286.7 71.1Q284.2 72 282.8 71.5Q281.4 71 280.7 68.9Q279.9 66.7 280.6 65.8Q281.3 64.8 284.8 62.9Q287.3 61.5 291.8 57.2Q294.9 54 295.5 52.9Q296.1 51.8 296.1 49.6Q296.1 46.6 296.6 43.4Q296.9 41.3 296.8 40.8Q296.6 40.2 295.9 40.2Q294.6 40.2 292.9 41.5Q291.2 42.9 288 42.9Q285.6 42.9 282.3 41.8Q279 40.7 279.2 40Q279.5 39.3 281.9 38.5Q285 37.5 289.4 35.1Q293.8 32.7 295.3 31.3Q296.6 30.1 297.1 28.9Q297.5 27.8 297.7 24.7Q298.2 19.9 297.5 17.6Q296.8 15.3 297.6 14.5Q299.1 12.7 302.2 16.6ZM292.1 66.6Q291 67.8 290.9 68.2Q290.8 68.7 291.8 69.6Q292.9 71 293.9 70.3Q294.8 69.6 294.8 67.5Q294.8 63.6 292.1 66.6Z"/></svg>
+<p class="ear">2026年12月1日<br>星期二　十月廿三<br>第1428号　今天 8 版</p>
+<div class="rule"></div>
+<img class="hole" src="assets/hole.webp" alt="">
+<p class="side s1">改了六年，吊钩没有拆</p>
+<p class="side s2">郗小麓　5 分钟读完</p>
+<div class="clipw"><article class="clip"><a href="article.html"><h1>旧船坞改成了图书馆</h1><img src="assets/dock.webp" alt="船坞厂房里摆着长桌，几个人背对镜头看书，左边挂着旧吊钩"></a><a class="go" href="bookmarks.html#dock" aria-label="剪下来的这块在收藏里，去看"></a></article></div>
+<p class="cap">船坞里的阅览区，左边是原来的吊钩。</p>
+<div class="cols">
+<div><p class="lead"><span class="b">本报讯</span>　早上七点五十，芦湾船坞的门还没开，外面已经站了九个人。排头的老冯在这里修过三十四年船，现在天天来看报。船坞空了八年，又改了六年，十月十七日开门。</p><a class="jump" href="article.html"><span>下转 2 版</span></a></div>
+<section class="guide"><h2>里面几版</h2><ul><li><a href="search.html#dian-island"><b><span class="nb">停电十二小时，</span><span class="nb">岛上先亮的是冰库</span></b><i>3 版</i></a></li><li><a href="search.html#jiu-bell"><b><span class="nb">旧手机改的门铃，</span><span class="nb">用了四年</span></b><i>5 版</i></a></li><li><a href="search.html#zi-type"><b><span class="nb">地铁里读长文，</span><span class="nb">字该多大</span></b><i>7 版</i></a></li></ul></section>
+</div>
+<p class="wx"><span>今天多云转晴，3 到 11 度</span><span>晾被子赶上午，午后起风</span></p>
+<div class="sci"><img src="assets/scissors.webp" alt=""></div>
+<label class="hit" for="cut" aria-hidden="true"></label>
+<div class="do"><label for="cut"><span class="cutl">剪下来</span><span class="back">放回去</span></label><p><span class="n6">收藏里有 6 篇</span><a class="n7" href="bookmarks.html#dock">收藏 7 篇，去看</a></p></div>
+<nav class="nav" aria-label="主导航"><a href="home.html" aria-current="page">头条</a><a href="drawer.html">版面</a><a href="search.html">发现</a><a class="n6" href="bookmarks.html">收藏</a><a class="n7" href="bookmarks.html#dock">收藏</a><a href="interests.html">兴趣</a><a href="profile.html">我的</a></nav>
+</div>
 </body>
 </html>
