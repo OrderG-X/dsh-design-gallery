@@ -1,0 +1,98 @@
+/* courses: a glossy red fridge door, Dodo's drawings held up with six magnets */
+.courses { background: #9e1d23; }
+.door { position: relative; height: 100vh; min-height: 720px; overflow: hidden; background: #a9232a url(assets/door.webp) center / cover;
+  box-shadow: inset 0 3px 0 rgba(255, 210, 205, .35), inset 0 10px 18px rgba(255, 190, 185, .12), inset 0 -24px 40px rgba(40, 0, 0, .25); }
+/* rubber gasket along the hinge side */
+.door::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 16px; z-index: 2;
+  background: repeating-linear-gradient(90deg, #262322 0 3px, #3b3735 3px 5px, #1f1d1c 5px 8px, #33302e 8px 11px, #1c1a19 11px 16px); box-shadow: 3px 0 6px rgba(0, 0, 0, .35); }
+.handle { position: absolute; z-index: 2; right: 14px; top: 50%; height: 74vh; width: auto; transform: translateY(-50%); pointer-events: none; }
+
+.fhead { position: relative; z-index: 3; display: flex; align-items: center; gap: 22px; padding: 16px 120px 0 46px; }
+.logo { flex: none; width: 168px; color: #fffaf0; }
+.logo svg { width: 100%; height: auto; filter: drop-shadow(1px 2px 0 rgba(60, 0, 0, .35)); }
+.sum { flex: 1; min-width: 0; }
+.sum p { font-size: 17px; line-height: 1.45; }
+.sum .big { font-size: 24px; font-weight: 800; }
+.sum .pa { font-size: 15px; color: #ffe0d9; }
+.fhead .album { flex: none; background: var(--paper); color: #7c171d; box-shadow: 0 3px 0 rgba(60, 0, 0, .35); }
+
+.board { position: absolute; left: 44px; right: 118px; top: 128px; bottom: 14px; }
+.sheet { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); display: block; text-decoration: none; color: var(--ink); transform: rotate(var(--r)); transition: transform .25s; -webkit-tap-highlight-color: transparent; }
+a.sheet:hover { transform: rotate(var(--r)) translateY(-4px); }
+.pp { position: relative; display: block; background: #f7f5ef; box-shadow: 0 1px 1px rgba(60, 0, 0, .3), 3px 6px 6px rgba(50, 0, 0, .22), 8px 16px 22px rgba(40, 0, 0, .26); }
+.pp img { width: 100%; height: auto; }
+.pp .sketch { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #6f6a63; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .72; }
+a.sheet:focus-visible { outline: 0; box-shadow: none; }
+a.sheet:focus-visible .pp { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff, 0 0 0 10px var(--sun); }
+.mag { position: absolute; z-index: 2; top: -22px; left: calc(var(--mx, 50) * 1% - 27px); width: 58px; height: auto; pointer-events: none; }
+.tape { display: block; width: max-content; max-width: 112%; margin: 12px auto 0; padding: 6px 14px 7px; transform: rotate(calc(var(--r) * -.7)) translateX(var(--tx, 0));
+  background: #efe6cf; color: #2a221d; box-shadow: 0 1px 2px rgba(40, 0, 0, .3);
+  clip-path: polygon(0 6%, 3% 0, 7% 5%, 12% 0, 18% 4%, 24% 0, 31% 5%, 38% 1%, 45% 5%, 52% 0, 60% 4%, 67% 0, 74% 5%, 81% 1%, 88% 5%, 94% 0, 100% 4%, 99% 50%, 100% 96%, 95% 100%, 89% 95%, 82% 100%, 75% 96%, 68% 100%, 61% 95%, 54% 100%, 47% 96%, 40% 100%, 33% 95%, 26% 100%, 19% 96%, 12% 100%, 6% 95%, 0 100%, 1% 50%); }
+.tape b { display: block; font-size: 18px; line-height: 1.3; white-space: nowrap; }
+.tape small { display: block; font-size: 15px; line-height: 1.35; color: #4a3f37; white-space: nowrap; }
+.tape .not { color: #7c171d; font-weight: 800; }
+.tape.now { background: var(--sun); }
+.tape.now small { color: #3a2f00; font-weight: 700; }
+/* masking-tape tabs holding the blank sheets */
+.tp { position: absolute; z-index: 2; top: -12px; width: 64px; height: 24px; background: rgba(239, 230, 207, .9); box-shadow: 0 1px 2px rgba(40, 0, 0, .25); }
+.tp1 { left: -14px; transform: rotate(-32deg); }
+.tp2 { right: -14px; transform: rotate(28deg); }
+.soon { cursor: default; }
+.soon .pp img { opacity: .97; }
+
+.k-sun { --x: 0; --y: 3; --w: 23; --r: -3deg; --mx: 50; }
+.k-family { --x: 22.5; --y: 0; --w: 28; --r: 1.5deg; --mx: 22; }
+.k-frog { --x: 52.5; --y: 5; --w: 21; --r: 3.5deg; --mx: 62; }
+.k-today { --x: 75; --y: 2; --w: 24; --r: 2deg; }
+.k-dino { --x: 1; --y: 56; --w: 20.5; --r: 2.5deg; --mx: 70; }
+.k-rain { --x: 22.5; --y: 59; --w: 19; --r: -2.5deg; --mx: 40; }
+.k-fish { --x: 42.5; --y: 54; --w: 22.5; --r: 1.5deg; --mx: 55; }
+.k-snow { --x: 66; --y: 61; --w: 16.5; --r: -2deg; --tx: -4px; }
+.k-boat { --x: 83.5; --y: 57; --w: 16.5; --r: 2.5deg; --tx: -10px; }
+
+/* opened drawing: taken off the door and held up close */
+.view { display: none; position: fixed; inset: 0; z-index: 10; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 40px 48px; }
+/* 大图开着时，门上的画退出键盘和点击 */
+:root:has(.view:target) .door a { visibility: hidden; }
+.view:target { display: grid; animation: lift .3s ease-out both; }
+.scrim { position: absolute; inset: 0; background: rgba(54, 8, 11, .96); cursor: default; }
+.view figure { position: relative; transform: rotate(-1.2deg); }
+.view figure img:first-child { width: 100%; height: auto; box-shadow: 0 2px 2px rgba(0, 0, 0, .3), 12px 20px 36px rgba(0, 0, 0, .45); }
+.view figure .mag { top: -26px; left: calc(50% - 32px); width: 66px; }
+.note { position: relative; }
+.note h2 { font-size: 30px; line-height: 1.25; }
+.note .d { font-size: 17px; color: #ffd9d2; margin-top: 4px; }
+.note .t { font-size: 24px; font-weight: 700; line-height: 1.5; margin-top: 18px; }
+.note .pa { font-size: 16px; color: #ffd9d2; margin-top: 14px; }
+.note .back { margin-top: 22px; background: var(--paper); color: #7c171d; }
+@keyframes lift { from { opacity: 0; } }
+
+@media (max-height: 790px) and (orientation: landscape) {
+  .fhead { padding-top: 10px; gap: 18px; }
+  .logo { width: 140px; }
+  .sum .big { font-size: 22px; }
+  .sum p { font-size: 16px; }
+  .board { top: 116px; }
+  .tape b { font-size: 16px; }
+  .tape small { font-size: 14px; }
+  .mag { width: 50px; top: -19px; left: calc(var(--mx, 50) * 1% - 25px); }
+}
+
+@media (orientation: portrait) {
+  .fhead { flex-wrap: wrap; padding: 22px 100px 0 44px; gap: 10px 20px; }
+  .logo { width: 150px; }
+  .sum { flex-basis: 100%; order: 3; }
+  .fhead .album { margin-left: auto; }
+  .handle { right: 10px; height: 60vh; }
+  .board { left: 40px; right: 96px; top: 238px; bottom: 20px; }
+  .k-sun { --x: 0; --y: 1; --w: 31; --r: -3deg; }
+  .k-family { --x: 34; --y: 0; --w: 34; --r: 1.5deg; }
+  .k-frog { --x: 70; --y: 3; --w: 30; --r: 3.5deg; }
+  .k-today { --x: 1; --y: 34; --w: 38; --r: 2deg; }
+  .k-dino { --x: 43; --y: 36; --w: 27; --r: -2deg; }
+  .k-rain { --x: 73; --y: 33; --w: 27; --r: 2.5deg; }
+  .k-fish { --x: 2; --y: 68; --w: 32; --r: 1.5deg; }
+  .k-snow { --x: 38; --y: 71; --w: 29; --r: -2deg; --tx: 0px; }
+  .k-boat { --x: 71; --y: 69; --w: 28; --r: 2.5deg; --tx: -8px; }
+  .view { grid-template-columns: 1fr; align-content: center; gap: 30px; padding: 60px 56px; }
+}

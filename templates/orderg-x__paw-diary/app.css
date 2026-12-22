@@ -1,155 +1,124 @@
-* { box-sizing: border-box; }
-html { background: var(--bg); }
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-round);
-  font-size: var(--fs-body);
-  font-weight: 500;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-h1, h2, h3, p { margin: 0; }
-svg { display: block; }
-.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-
-/* 状态栏：中间空着，灵动岛由外框画 */
-.status {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  height: var(--status-h);
-  padding: 4px 26px 0 34px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--bg);
-}
-.status-time { font-size: var(--fs-body); font-weight: 700; }
-.status-icons { display: flex; align-items: center; gap: 6px; }
-
-/* 标签栏：49 + 34 横条 */
-.tabbar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 6px 12px var(--home-bar);
-  background: var(--surface);
-  border-radius: 28px 28px 0 0;
-  box-shadow: 0 -2px 0 var(--line);
-}
-.tab {
-  min-height: 46px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  color: var(--muted);
-}
-.tab-ico { width: 48px; height: 28px; display: grid; place-items: center; border-radius: var(--radius-pill); }
-.tab .ico { width: 24px; height: 24px; }
-.tab.is-on { color: var(--link); }
-.tab.is-on .tab-ico { background: var(--pink-soft); }
-
-.page { padding: var(--space-2) var(--gutter) calc(var(--tab-h) + var(--home-bar) + var(--space-7)); }
-
-/* 图标：胖胖的线 */
-.ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.ico.fill { fill: currentColor; stroke: none; }
-
-.head { font-weight: var(--w-head); letter-spacing: -.01em; }
-.meta { font-size: var(--fs-meta); color: var(--muted); }
-
-.card {
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-.section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: var(--space-7) 0 var(--space-3);
-}
-.section-head h2 { font-size: var(--fs-h3); }
-.more {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  min-height: 44px;
-  padding-left: var(--space-3);
-  font-size: var(--fs-meta);
-  font-weight: 700;
-  color: var(--link);
-}
-.more .ico { width: 16px; height: 16px; stroke-width: 2.6; }
-
-/* 小圆块图标 */
-.tile {
-  flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  display: grid;
-  place-items: center;
-  background: var(--pink-soft);
-  color: var(--link);
-}
-.tile.yellow { background: var(--yellow-soft); color: var(--text); }
-
-/* 小标签 */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 10px;
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  line-height: 18px;
-  white-space: nowrap;
-  background: var(--pink-soft);
-  color: var(--text);
-}
-.chip.yellow { background: var(--accent); color: var(--text); }
-.chip.ghost { background: var(--bg); color: var(--muted); }
-
-/* 糖果按钮：主色上用深色字，底下一道同色系厚阴影 */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: 52px;
-  padding: 0 var(--space-6);
-  border-radius: var(--radius-pill);
-  background: var(--primary);
-  color: var(--on);
-  font-size: var(--fs-h3);
-  font-weight: var(--w-head);
-  box-shadow: var(--shadow-primary);
-  transition: transform .15s cubic-bezier(.2, .8, .2, 1), box-shadow .15s;
-}
-.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--pink-deep); }
-
-/* 宠物头像 */
-.avatar { display: grid; place-items: center; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--surface), 0 4px 0 3px #F3C4D3; overflow: hidden; }
-.avatar.pink { background: var(--pink-mid); }
-.avatar svg { width: 100%; height: 100%; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:480px;min-height:100svh;display:flex;flex-direction:column;background:var(--pink)}
+main{flex:1;display:flex;flex-direction:column}
+h1,h2,p{margin:0}h1{font-size:28px;font-weight:950;letter-spacing:-1px}h2{font-size:18px}
+a,label{cursor:pointer;display:flex;justify-content:center;align-items:center;min-height:44px;min-width:44px;position:relative}
+a{color:inherit;text-decoration:none}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%);margin:0}
+label:has(:focus-visible),a:focus-visible{outline:3px solid #0043af;outline-offset:2px}
+nav,header,.today,.pets,.months,.options,.times,.price,footer div,.stamps{display:flex;align-items:center;justify-content:space-between}
+nav{padding:9px 15px 12px;background:var(--cream);border-top:var(--line);gap:5px}
+nav a{flex:1;border-radius:40px;font-weight:800}
+[aria-current]{background:var(--ink);color:var(--cream)}
+header{padding:20px 20px 10px}
+h1 svg{width:168px;display:block;stroke:currentColor;stroke-width:3;stroke-linejoin:round;transform:rotate(-4deg);filter:drop-shadow(2px 3px var(--cream))}
+.pets{border:var(--line);border-radius:28px;background:var(--cream)}
+.pets label{width:62px;border-radius:25px}
+.pets label:has(:checked),.options label:has(:checked),.months label:has(:checked){background:var(--ink);color:var(--cream)}
+.home:has([value="1"]:checked){background:var(--sun)}
+.home:has([value="1"]:checked) .dog,.home:has([value="0"]:checked) .sesame{display:none}
+.home section{display:flex;flex:1;flex-direction:column;counter-reset:done}
+.today{padding:4px 23px 10px;font-size:14px}
+.today b:before{content:counter(done)}
+.pet{width:100%;aspect-ratio:2/3;position:relative;margin:auto 0}
+.pet img,.portrait img,.bath img{width:100%;position:absolute;left:0;top:0;display:block}
+.event img{clip-path:var(--clip);opacity:0;transition:opacity .24s;pointer-events:none}
+.event:has(:checked[type=checkbox]) img{opacity:1}
+.e0{--clip:inset(0 40% 80% 0);--x:33%;--y:10%;--py:17%}
+.e1{--clip:inset(23% 10% 65%);--x:67%;--y:28%;--py:35%}
+.e2{--clip:inset(46% 12% 27%);--x:33%;--y:57%;--py:64%}
+.e3{--clip:inset(78% 0 0);--x:72%;--y:87%;--py:68%}
+.touch{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:1}
+.touch i{background:#ef3949;border-radius:50%;width:24px;height:24px;border:5px solid white;box-shadow:0 0 0 2px var(--ink);transition:transform .25s}
+.touch strong{position:absolute;right:calc(100% - 4px);white-space:nowrap;font-size:14px;padding:6px 9px;border:var(--line);border-radius:10px;transform:rotate(-6deg);background:var(--cream);box-shadow:1px 2px var(--ink)}
+.e1 strong{right:auto;left:calc(100% - 4px);transform:rotate(5deg)}
+.event:has(.tick :checked){counter-increment:done}
+em,.event:has(.tick :checked) span{display:none}
+.event:has(.tick :checked) em{display:block;font-style:normal}
+.event:has(.tick :checked) i{background:var(--sun)}
+.touch:has(:checked) i{transform:scale(1.32);background:var(--ink)}
+aside,.close{display:none;position:absolute;z-index:3;top:var(--py);background:var(--cream);border:var(--line)}
+aside{left:6%;width:88%;padding:10px 48px 10px 14px;border-radius:18px;align-items:center;justify-content:space-between;box-shadow:3px 4px var(--ink);font-size:14px}
+aside b{display:block;font-size:17px}
+.touch:has(:checked)+aside,.pet:has(.touch :checked) .close{display:flex;animation:pull .28s ease-out}
+@keyframes pull{from{transform:translateY(-12px) scale(.86);opacity:0}}
+.pet:has(.e0 .touch :checked){--py:17%}.pet:has(.e1 .touch :checked){--py:35%}.pet:has(.e2 .touch :checked){--py:64%}.pet:has(.e3 .touch :checked){--py:68%}
+.close{right:6%;margin:11px 4px 0 0;font-size:24px;border:none;border-radius:50%}
+.tick{border-radius:24px;background:var(--ink);color:white;padding:0 14px}
+.home p{text-align:center;padding:11px 0 18px;font-size:14px}
+.measure{position:relative;margin:auto 0}
+.portrait{width:70%;position:relative;aspect-ratio:2/3;margin-left:0}
+.portrait .waist{top:42.5%;height:43.75%;opacity:0;transition:opacity .32s}
+.tape{position:absolute;top:62.7%;height:3.1%;left:28%;width:38%;background:repeating-linear-gradient(90deg,#351820 0 2px,transparent 2px 18px) 0 0/100% 100%,repeating-linear-gradient(90deg,#351820 0 1px,transparent 1px 4.5px) 0 0/100% 48% no-repeat;transition:background-position .45s,width .45s}
+.readings{position:absolute;right:6%;top:18%;text-align:right}
+.readings div,.book section,footer div{display:none}
+.readings b{display:block;font-size:clamp(48px,15vw,68px);letter-spacing:-3px;line-height:1.1;font-weight:950}
+.readings p{margin-top:30px}.readings strong{font-size:32px}
+.months{padding:7px 15px 12px}.months label{border-radius:50%}
+article{background:var(--cream);border-top:var(--line);padding:16px 22px;flex:1;background-image:repeating-linear-gradient(0deg,transparent 0 26px,#83251521 26px 27px)}
+.stamps{justify-content:space-around;margin:8px auto 15px}
+.stamps div{border:4px double;border-radius:50%;width:114px;height:94px;display:grid;place-content:center;text-align:center;transform:rotate(-9deg);color:#aa2230;font-size:14px}
+.stamps div+div{transform:rotate(7deg);color:#1c5077}
+.stamps b{border-block:1px solid;font:900 15px monospace}
+article p{display:flex;justify-content:space-between;font-size:14px}
+.book{background:#fde435}
+.bath{position:relative;aspect-ratio:1.14;overflow:hidden}
+.bath img{opacity:0;transition:opacity .3s}
+.ticket{isolation:isolate;flex:1;background:var(--cream);padding:20px 18px 16px;border-radius:28px 28px 0 0;margin-top:-22px;border-top:var(--line)}
+.options,.times{gap:4px}.options label,.times label{flex:1;border-radius:12px;font-size:14px}
+.price{padding:16px 0 18px;border-bottom:2px dashed #b59e8f;font-size:14px}
+.book h2{margin:17px 0 11px}
+.times label{border:var(--line);font-size:16px}
+.times label:has(:checked){background:var(--sun);box-shadow:1px 2px}
+footer{background:var(--pink);margin-top:24px;padding:17px 12px;border-radius:12px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}::view-transition-group(*){animation:none}}
+header{padding:54px 20px 9px}
+nav{padding:6px 15px 31px}
+.home p{padding:4px 0 8px}
+.pet{width:min(100%,calc(66.6667svh - 167px));min-width:350px;margin:auto}
+h1 svg{stroke-width:5;paint-order:stroke fill}
+.home section{--a:0;--b:0;--c:0;--d:0;counter-reset:done calc(var(--a) + var(--b) + var(--c) + var(--d))}
+.home section:has(.e0 .tick :checked){--a:1}
+.home section:has(.e1 .tick :checked){--b:1}
+.home section:has(.e2 .tick :checked){--c:1}
+.home section:has(.e3 .tick :checked){--d:1}
+.event:has(.tick :checked){counter-increment:none}
+.event:has(.tick :checked) strong{background:var(--sun)}
+.e3{--x:66%}
+.e3 strong{font-size:14px}
+.pet img,.portrait{mask-image:linear-gradient(transparent,#000 1%,#000 97%,transparent)}
+.portrait img{mask-image:linear-gradient(to left,transparent,#000 12%)}
+.portrait{width:66%}
+.stamps div{height:91px}
+.price{padding-block:12px}
+.bath{aspect-ratio:1.17}
+.ticket{padding-top:14px}
+.book h2{margin:12px 0 10px}
+footer{margin-top:18px}
+@media(max-height:820px){article{padding:12px 18px}.home p{padding-bottom:5px}}
+.home header{padding-bottom:5px}.today{padding:3px 23px 7px}
+.e0,.pet:has(.e0 .touch :checked){--py:35%}
+.event.e0:has(.tick :checked){--y:15%}
+.e0:has(.tick :checked) .touch{left:31%}
+.tape{background-repeat:repeat-x;background-size:18px 100%,4.5px 48%}
+.readings{top:14%}
+.readings small{display:block;background:var(--cream);transform:rotate(4deg);border:var(--line);padding:5px 8px;margin-top:14px;font-size:14px;border-radius:7px}
+.readings p{margin-top:16px}
+article{border-top:2px dashed var(--ink)}
+.stamps div{border-radius:48%;width:111px}
+.stamps div+div{border-radius:9px;height:74px;width:122px}
+.book footer{border:var(--line);transform:rotate(-1deg);box-shadow:2px 3px var(--ink)}
+.health:has([value="0"]:checked) .waist.w0{opacity:1}.health:has([value="0"]:checked) .readings .w0{display:block}.health:has([value="0"]:checked) .tape{background-position:0px 0;width:41.0%;left:26.8%}
+.health:has([value="1"]:checked) .waist.w1{opacity:1}.health:has([value="1"]:checked) .readings .w1{display:block}.health:has([value="1"]:checked) .tape{background-position:7px 0;width:40.4%;left:27.1%}
+.health:has([value="2"]:checked) .waist.w2{opacity:1}.health:has([value="2"]:checked) .readings .w2{display:block}.health:has([value="2"]:checked) .tape{background-position:14px 0;width:39.8%;left:27.400000000000002%}
+.health:has([value="3"]:checked) .waist.w3{opacity:1}.health:has([value="3"]:checked) .readings .w3{display:block}.health:has([value="3"]:checked) .tape{background-position:21px 0;width:39.2%;left:27.7%}
+.health:has([value="4"]:checked) .waist.w4{opacity:1}.health:has([value="4"]:checked) .readings .w4{display:block}.health:has([value="4"]:checked) .tape{background-position:28px 0;width:38.6%;left:28.0%}
+.health:has([value="5"]:checked) .waist.w5{opacity:1}.health:has([value="5"]:checked) .readings .w5{display:block}.health:has([value="5"]:checked) .tape{background-position:35px 0;width:38.0%;left:28.3%}
+.book:has([name=service][value="0"]:checked) img.b0{opacity:1}.book:has([name=service][value="0"]:checked) section.b0{display:block}
+.book:has([name=service][value="1"]:checked) img.b1{opacity:1}.book:has([name=service][value="1"]:checked) section.b1{display:block}
+.book:has([name=service][value="2"]:checked) img.b2{opacity:1}.book:has([name=service][value="2"]:checked) section.b2{display:block}
+.book:has([name=service][value="3"]:checked) img.b3{opacity:1}.book:has([name=service][value="3"]:checked) section.b3{display:block}
+.book section:has([value="0"]:checked) .t0{display:flex}
+.book section:has([value="1"]:checked) .t1{display:flex}
+.book section:has([value="2"]:checked) .t2{display:flex}

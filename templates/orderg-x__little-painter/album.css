@@ -1,0 +1,76 @@
+/* album: three birthday self-portraits taped on kraft paper, one loupe per year */
+.album { color: #2a1f17; background: #a97f55; }
+.page { min-height: 100vh; padding: 12px 40px 18px; background: #b0865a url(assets/kraft.webp) center / cover; }
+.ahead { display: flex; align-items: center; gap: 14px; }
+.ahead .back { margin-left: -14px; }
+.ahead .back:hover { background: rgba(60, 35, 10, .12); }
+.ahead .title { flex: 1; min-width: 0; }
+.ahead h1 { font-size: 30px; line-height: 1.2; font-weight: 800; }
+.ahead p { font-size: 17px; }
+.ahead .go { background: var(--red); color: #fff; box-shadow: 0 3px 0 rgba(60, 20, 0, .35); }
+
+.look { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.look legend { float: left; margin-right: 6px; font-size: 18px; font-weight: 800; }
+.look label { position: relative; display: inline-flex; align-items: center; min-height: 64px; padding: 0 26px; border-radius: 12px; border: 3px solid #3a2a1c; font-size: 20px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.look label:hover { background: rgba(60, 35, 10, .1); }
+.look label:has(:checked) { background: #2a1f17; color: #f6ead8; }
+.look label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px #fff, 0 0 0 9px var(--sun); }
+
+.years { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 14px; }
+.yr h2 { display: flex; align-items: baseline; gap: 12px; }
+.age svg { height: 46px; width: auto; }
+.date { font-size: 16px; font-weight: 700; }
+.pic { position: relative; container-type: inline-size; margin-top: 8px; transform: rotate(var(--r)); box-shadow: 0 1px 1px rgba(40, 20, 0, .3), 6px 10px 16px rgba(40, 20, 0, .32); }
+.pic img { width: 100%; height: auto; }
+.y4 { --r: -1.6deg; } .y5 { --r: 1deg; } .y6 { --r: -.8deg; }
+.pic .tp { position: absolute; top: -10px; width: 70px; height: 24px; background: rgba(238, 228, 204, .88); box-shadow: 0 1px 2px rgba(40, 20, 0, .25); }
+.pic .ta { left: -16px; transform: rotate(-30deg); }
+.pic .tb { right: -16px; transform: rotate(26deg); }
+.mark { position: absolute; width: calc(100cqw / var(--z)); aspect-ratio: 1; border-radius: 50%;
+  left: calc(var(--cx) * 1cqw - 50cqw / var(--z)); top: calc(var(--cy) * .75cqw - 50cqw / var(--z));
+  border: 3px solid #2a1f17; box-shadow: 0 0 0 2px rgba(255, 255, 255, .8); transition: left .45s, top .45s, width .45s; }
+.zoom { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.lens { flex: none; width: 176px; aspect-ratio: 1; border-radius: 50%; background-color: #f3eee3; background-repeat: no-repeat;
+  background-size: calc(var(--z) * 100%) auto; background-position: calc(var(--px) * 1%) calc(var(--py) * 1%);
+  box-shadow: 0 0 0 5px #2a1f17, 0 0 0 7px #eadcc4, 5px 9px 14px rgba(40, 20, 0, .35); transition: background-position .45s, background-size .45s; }
+.y4 .lens { background-image: url(assets/self4.webp); }
+.y5 .lens { background-image: url(assets/self5.webp); }
+.y6 .lens { background-image: url(assets/self6.webp); }
+.z { display: none; font-size: 19px; font-weight: 700; line-height: 1.45; }
+.album:has(#lk-hand:checked) .zh, .album:has(#lk-body:checked) .zb, .album:has(#lk-color:checked) .zc { display: block; }
+.pa { margin-top: 18px; font-size: 16px; max-width: 46em; }
+
+.album:has(#lk-hand:checked) .y4 { --z: 4; --px: 0.4; --py: 58.1; --cx: 12.8; --cy: 55.4; }
+.album:has(#lk-hand:checked) .y5 { --z: 4; --px: 15.0; --py: 53.1; --cx: 23.8; --cy: 52.1; }
+.album:has(#lk-hand:checked) .y6 { --z: 4; --px: 17.9; --py: 50.6; --cx: 25.9; --cy: 50.4; }
+.album:has(#lk-body:checked) .y4 { --z: 2.2; --px: 38.5; --py: 88.1; --cx: 43.8; --cy: 65.0; }
+.album:has(#lk-body:checked) .y5 { --z: 2.2; --px: 46.6; --py: 92.3; --cx: 48.1; --cy: 66.7; }
+.album:has(#lk-body:checked) .y6 { --z: 2.2; --px: 46.6; --py: 83.8; --cx: 48.1; --cy: 63.3; }
+.album:has(#lk-color:checked) .y4 { --z: 3.5; --px: 75.4; --py: 8.3; --cx: 68.1; --cy: 24.2; }
+.album:has(#lk-color:checked) .y5 { --z: 3.5; --px: 50.9; --py: 75.6; --cx: 50.6; --cy: 65.8; }
+.album:has(#lk-color:checked) .y6 { --z: 3; --px: 82.8; --py: 102.5; --cx: 71.9; --cy: 79.2; }
+
+@media (max-height: 790px) and (orientation: landscape) {
+  .page { padding-top: 6px; }
+  .ahead h1 { font-size: 26px; }
+  .ahead p { font-size: 16px; }
+  .years { gap: 24px; margin-top: 10px; }
+  .age svg { height: 38px; }
+  .yr h2 { gap: 8px; }
+  .date { font-size: 14px; }
+  .pic .tp { width: 54px; height: 20px; top: -8px; }
+  .lens { width: 150px; }
+  .z { font-size: 17px; }
+  .zoom { margin-top: 12px; gap: 12px; }
+  .pa { margin-top: 12px; }
+}
+
+@media (orientation: portrait) {
+  .page { padding: 16px 32px 20px; }
+  .years { grid-template-columns: 1fr; gap: 22px; }
+  .yr { display: grid; grid-template-columns: 400px 1fr; grid-template-areas: "pic h2" "pic zoom"; column-gap: 26px; align-items: start; }
+  .yr h2 { grid-area: h2; flex-direction: column; align-items: flex-start; gap: 0; }
+  .pic { grid-area: pic; margin-top: 0; }
+  .zoom { grid-area: zoom; flex-direction: row; align-items: flex-start; margin-top: 10px; }
+  .lens { width: 150px; }
+}
