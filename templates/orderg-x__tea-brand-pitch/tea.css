@@ -1,0 +1,1309 @@
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: .3s;
+  animation-timing-function: cubic-bezier(.22, .8, .25, 1);
+}
+::view-transition-group(brewbar) { animation-duration: .3s; }
+
+:root {
+  --bg: #ebaf5e;
+  --ink: #16110b;
+  --sub: #3e2f1a;
+  --line: rgba(22, 17, 11, .2);
+  --line-strong: rgba(22, 17, 11, .5);
+  --leaf: #1b4323;
+  --leaf-ink: #faf2df;
+  --focus: #1b4323;
+  --cup-sh: rgba(82, 34, 4, .42);
+  --cup-ao: rgba(52, 20, 2, .32);
+  --sans: "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  --num: "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.22, .8, .25, 1);
+  --u: min(calc(100vw / 1920), calc(100vh / 1080));
+}
+
+body.p1 {
+  --bg: #ebaf5e;
+  --ink: #16110b;
+  --sub: #3e2f1a;
+  --line: rgba(22, 17, 11, .2);
+  --line-strong: rgba(22, 17, 11, .48);
+  --leaf: #1b4323;
+  --leaf-ink: #faf2df;
+  --focus: #1b4323;
+  --cup-sh: rgba(88, 38, 4, .42);
+  --cup-ao: rgba(56, 22, 2, .34);
+}
+
+body.p2 {
+  --bg: #d8753c;
+  --ink: #140d08;
+  --sub: #2e1a0e;
+  --line: rgba(20, 13, 8, .22);
+  --line-strong: rgba(20, 13, 8, .54);
+  --leaf: #14361b;
+  --leaf-ink: #faf2df;
+  --focus: #140d08;
+  --cup-sh: rgba(62, 18, 3, .46);
+  --cup-ao: rgba(38, 10, 1, .36);
+}
+
+body.p3 {
+  --bg: #7e0c07;
+  --ink: #faf2df;
+  --sub: #e8ceb8;
+  --line: rgba(250, 242, 223, .22);
+  --line-strong: rgba(250, 242, 223, .52);
+  --leaf: #b8df98;
+  --leaf-ink: #16110b;
+  --focus: #b8df98;
+  --cup-sh: rgba(22, 2, 1, .64);
+  --cup-ao: rgba(12, 1, 0, .52);
+}
+
+body.p4 {
+  --bg: #e0994a;
+  --ink: #16100a;
+  --sub: #3b2814;
+  --line: rgba(22, 16, 10, .2);
+  --line-strong: rgba(22, 16, 10, .48);
+  --leaf: #183e1f;
+  --leaf-ink: #faf2df;
+  --focus: #183e1f;
+  --cup-sh: rgba(82, 34, 4, .4);
+  --cup-ao: rgba(50, 20, 2, .3);
+}
+
+body.p5 {
+  --bg: #f1cf87;
+  --ink: #16110b;
+  --sub: #40331a;
+  --line: rgba(22, 17, 11, .18);
+  --line-strong: rgba(22, 17, 11, .46);
+  --leaf: #1b4724;
+  --leaf-ink: #faf2df;
+  --focus: #1b4724;
+  --cup-sh: rgba(94, 58, 10, .32);
+  --cup-ao: rgba(64, 36, 4, .24);
+}
+
+body.p6 {
+  --bg: #ece7d2;
+  --ink: #16120c;
+  --sub: #453f32;
+  --line: rgba(22, 18, 12, .18);
+  --line-strong: rgba(22, 18, 12, .48);
+  --leaf: #1c4b26;
+  --leaf-ink: #faf2df;
+  --focus: #1c4b26;
+  --cup-sh: rgba(66, 56, 36, .24);
+  --cup-ao: rgba(42, 36, 22, .18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 26px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; }
+input, button, code { font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+label { cursor: pointer; }
+.num { font-family: var(--num); font-variant-numeric: tabular-nums; }
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+a:focus-visible,
+label:has(input:focus-visible),
+#s2-a:focus-visible ~ * label[for="s2-a"],
+#s2-b:focus-visible ~ * label[for="s2-b"],
+#s2-c:focus-visible ~ * label[for="s2-c"],
+#s4-front:focus-visible ~ * label[for="s4-front"],
+#s4-back:focus-visible ~ * label[for="s4-back"],
+#s5-dark:focus-visible ~ * label[for="s5-dark"],
+#s5-light:focus-visible ~ * label[for="s5-light"] {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.deck {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@media (max-width: 1919px), (max-height: 1079px) {
+  .stage {
+    width: calc(1920 * var(--u));
+    height: calc(1080 * var(--u));
+  }
+  .deck {
+    transform-origin: 0 0;
+    transform: scale(calc(min(100vw, 177.777778vh) / 1920px));
+  }
+}
+
+/* 顶俯拍白瓷茶杯与自重做影子 */
+.cup-wrap {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+.cup-wrap .cup-shadow {
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 46% 46%,
+    var(--cup-ao) 0%,
+    var(--cup-sh) 56%,
+    transparent 74%
+  );
+  transform: translate(5.5%, 6.8%) scale(1.06);
+}
+.cup-wrap .cup-ao {
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--cup-ao) 54%,
+    transparent 70%
+  );
+  transform: translate(1.6%, 2.2%) scale(1.02);
+}
+.cup-wrap img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 顶部泡次轻标 */
+.brew-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--sub);
+}
+.brew-tag .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--leaf);
+  flex: none;
+}
+
+/* 底部六泡导航条 */
+.brew-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76px;
+  padding: 0 64px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  view-transition-name: brewbar;
+}
+
+.nav-pn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 14px;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: opacity .2s var(--ease);
+}
+.nav-pn:hover { opacity: .68; }
+
+.brew-stops {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brew-stops a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 16px;
+  font-size: 21px;
+  color: var(--sub);
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: color .2s var(--ease), border-color .2s var(--ease);
+}
+.brew-stops a:hover { color: var(--ink); }
+.brew-stops a.on {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--ink);
+}
+.brew-stops .sw {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  flex: none;
+}
+.sw-1 { background: #ebaf5e; }
+.sw-2 { background: #d8753c; }
+.sw-3 { background: #7e0c07; }
+.sw-4 { background: #e0994a; }
+.sw-5 { background: #f1cf87; }
+.sw-6 { background: #ece7d2; }
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 0 34px;
+  background: var(--leaf);
+  color: var(--leaf-ink);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  transition: transform .2s var(--ease), opacity .2s var(--ease);
+}
+.cta-btn:hover { opacity: .88; transform: translateX(3px); }
+
+/* ═════════ 01 封面：第一泡 · 浅橙黄 ═════════ */
+.s1-cup {
+  width: 1160px;
+  height: 1160px;
+  right: -250px;
+  bottom: -180px;
+}
+
+.s1-top {
+  position: absolute;
+  left: 72px;
+  top: 76px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.s1-dry {
+  width: 224px;
+  height: auto;
+  filter: drop-shadow(8px 12px 16px rgba(72, 34, 6, .28));
+}
+.s1-param {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.s1-param strong {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.s1-param span {
+  font-size: 22px;
+  color: var(--sub);
+}
+
+.s1-hero {
+  position: absolute;
+  left: 72px;
+  top: 318px;
+  width: 1040px;
+  z-index: 10;
+}
+.s1-lockup {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+.s1-word {
+  height: 256px;
+  width: auto;
+  color: var(--ink);
+}
+.s1-mark {
+  width: 162px;
+  height: auto;
+  color: var(--leaf);
+}
+.s1-sub {
+  margin-top: 34px;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -.01em;
+  max-width: 840px;
+}
+.s1-actions {
+  margin-top: 50px;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+.s1-meta {
+  font-size: 23px;
+  color: var(--sub);
+  line-height: 1.55;
+}
+.s1-meta b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ═════════ 02 洞察：第二泡 · 橙红透亮 ═════════ */
+.s2-cup {
+  width: 580px;
+  height: 580px;
+  right: -152px;
+  top: -188px;
+}
+.s2-gaiwan {
+  position: absolute;
+  left: 44px;
+  bottom: 92px;
+  width: 468px;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(16px 22px 26px rgba(58, 16, 2, .38));
+}
+.s2-head {
+  position: absolute;
+  left: 72px;
+  top: 56px;
+  width: 1280px;
+  z-index: 10;
+}
+.s2-head h1 {
+  margin-top: 14px;
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+.s2-src {
+  margin-top: 18px;
+  font-size: 24px;
+  color: var(--sub);
+  font-weight: 500;
+}
+
+.s2-stage {
+  position: absolute;
+  left: 580px;
+  top: 392px;
+  right: 72px;
+  bottom: 102px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.s2-tabs {
+  display: flex;
+  gap: 42px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.s2-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 58px;
+  padding: 0 4px 10px;
+  margin-bottom: -1px;
+  border-bottom: 4px solid transparent;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--sub);
+  transition: color .2s var(--ease), border-color .2s var(--ease);
+}
+.s2-tab:hover {
+  color: var(--ink);
+}
+
+.s2-panels {
+  position: relative;
+  margin-top: 26px;
+  flex: 1;
+}
+.s2-panel {
+  display: none;
+  grid-template-columns: 1.16fr .84fr;
+  gap: 54px;
+  align-items: start;
+}
+
+#s2-a:checked ~ .s2-tabs label[for="s2-a"],
+#s2-b:checked ~ .s2-tabs label[for="s2-b"],
+#s2-c:checked ~ .s2-tabs label[for="s2-c"] {
+  color: var(--ink);
+  font-weight: 800;
+  border-bottom-color: var(--ink);
+}
+#s2-a:checked ~ .s2-panels .panel-a,
+#s2-b:checked ~ .s2-panels .panel-b,
+#s2-c:checked ~ .s2-panels .panel-c {
+  display: grid;
+}
+
+.s2-scene-title {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.s2-scene-body {
+  margin-top: 16px;
+  font-size: 27px;
+  line-height: 1.55;
+  color: var(--sub);
+}
+.s2-scene-body b {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.s2-meter {
+  margin-top: 26px;
+}
+.s2-meter-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.s2-track {
+  height: 18px;
+  background: rgba(20, 13, 8, .18);
+  position: relative;
+}
+.s2-fill {
+  height: 100%;
+  background: var(--ink);
+}
+
+.s2-quote {
+  padding-left: 28px;
+  border-left: 4px solid var(--leaf);
+}
+.s2-quote blockquote {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.42;
+}
+.s2-quote cite {
+  display: block;
+  margin-top: 18px;
+  font-style: normal;
+  font-size: 21px;
+  color: var(--sub);
+}
+
+.s2-takeaway {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-strong);
+}
+.s2-takeaway .tag {
+  background: var(--leaf);
+  color: var(--leaf-ink);
+  font-size: 21px;
+  font-weight: 700;
+  padding: 6px 16px;
+  white-space: nowrap;
+}
+.s2-takeaway p {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* ═════════ 03 品牌概念：第三泡 · 琥珀浓红 ═════════ */
+.s3-cup {
+  width: 820px;
+  height: 820px;
+  left: 64px;
+  bottom: -330px;
+}
+
+.s3-left {
+  position: absolute;
+  left: 72px;
+  top: 76px;
+  width: 810px;
+  z-index: 10;
+}
+.s3-left h1 {
+  margin-top: 24px;
+  font-size: 112px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+.s3-lead {
+  margin-top: 34px;
+  font-size: 30px;
+  line-height: 1.55;
+  color: var(--sub);
+  max-width: 740px;
+}
+.s3-lead b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.s3-right {
+  position: absolute;
+  right: 72px;
+  top: 76px;
+  width: 888px;
+  z-index: 10;
+}
+.s3-hill {
+  width: 100%;
+  height: 468px;
+  object-fit: cover;
+  object-position: center 62%;
+  box-shadow: 0 24px 52px rgba(24, 2, 1, .45);
+}
+.s3-hill-cap {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 21px;
+  color: var(--sub);
+}
+
+.s3-rules {
+  margin-top: 32px;
+  list-style: none;
+}
+.s3-rules li {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.s3-rules li:first-child {
+  border-top: 2px solid var(--leaf);
+}
+.s3-rules strong {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--leaf);
+}
+.s3-rules span {
+  font-size: 25px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+/* ═════════ 04 标志与色彩：第四泡 · 明亮橙黄 ═════════ */
+.s4-cup {
+  width: 400px;
+  height: 400px;
+  right: -76px;
+  top: -66px;
+}
+
+.s4-head {
+  position: absolute;
+  left: 72px;
+  top: 52px;
+  z-index: 10;
+}
+.s4-head h1 {
+  margin-top: 10px;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+
+.s4-main {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 204px;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1030px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.s4-compare-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.s4-toggle {
+  display: inline-flex;
+  gap: 10px;
+}
+.s4-toggle label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  font-size: 21px;
+  font-weight: 700;
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+#s4-front:checked ~ .s4-compare-head label[for="s4-front"],
+#s4-back:checked ~ .s4-compare-head label[for="s4-back"] {
+  background: var(--ink);
+  color: #faf2df;
+}
+.s4-leaf-note {
+  font-size: 22px;
+  color: var(--sub);
+  font-weight: 600;
+}
+
+.s4-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 120px 1fr;
+  align-items: center;
+  padding: 26px 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+.s4-specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.s4-photo-box {
+  width: 430px;
+  height: 406px;
+  display: grid;
+  place-items: center;
+}
+.s4-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(10px 14px 18px rgba(72, 28, 4, .28));
+}
+.s4-img-back { display: none; }
+#s4-back:checked ~ .s4-pair .s4-img-front { display: none; }
+#s4-back:checked ~ .s4-pair .s4-img-back { display: block; }
+
+.s4-svg-box {
+  width: 430px;
+  height: 406px;
+  display: grid;
+  place-items: center;
+}
+.s4-svg-box svg {
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+}
+.s4-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.s4-arrow .glyph {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.s4-arrow span {
+  font-size: 20px;
+  line-height: 1.38;
+  color: var(--sub);
+  font-weight: 600;
+}
+.s4-cap {
+  margin-top: 14px;
+  font-size: 21px;
+  color: var(--sub);
+  font-weight: 600;
+}
+.s4-cap-back { display: none; }
+#s4-back:checked ~ .s4-pair .s4-cap-front { display: none; }
+#s4-back:checked ~ .s4-pair .s4-cap-back { display: inline; }
+
+.s4-side {
+  padding-top: 62px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.s4-side h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.s4-inverts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.s4-tile {
+  padding: 28px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #faf2df;
+}
+.s4-tile.dark { background: #181410; }
+.s4-tile.green { background: #183e1f; }
+.s4-tile svg {
+  width: 82px;
+  height: auto;
+  flex: none;
+}
+.s4-tile strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.s4-tile span {
+  display: block;
+  margin-top: 6px;
+  font-size: 20px;
+  opacity: .8;
+}
+
+.s4-sizes {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-strong);
+}
+.s4-sz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.s4-sz span {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.s4-sz-note {
+  margin-left: auto;
+  max-width: 240px;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--sub);
+}
+
+/* 底部六泡真实色带 */
+.s4-palette {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 98px;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+}
+.s4-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.s4-chip i {
+  display: block;
+  height: 44px;
+  border: 1px solid rgba(22, 16, 10, .24);
+}
+.s4-chip b {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.s4-chip code {
+  font-family: var(--num);
+  font-size: 21px;
+  color: var(--sub);
+}
+
+/* ═════════ 05 应用延展：第五泡 · 淡黄清亮 ═════════ */
+.s5-cup {
+  width: 344px;
+  height: 344px;
+  left: -128px;
+  bottom: -78px;
+}
+
+.s5-left {
+  position: absolute;
+  left: 72px;
+  top: 52px;
+  width: 1020px;
+  z-index: 10;
+}
+.s5-left h1 {
+  margin-top: 10px;
+  font-size: 66px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+.s5-shop-fig {
+  margin-top: 26px;
+}
+.s5-shop-fig img {
+  width: 1020px;
+  height: 574px;
+  object-fit: cover;
+  box-shadow: 0 20px 44px rgba(84, 52, 8, .22);
+}
+.s5-shop-cap {
+  margin-top: 18px;
+  margin-left: 224px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.s5-shop-cap strong {
+  font-size: 28px;
+  font-weight: 800;
+}
+.s5-shop-cap span {
+  font-size: 22px;
+  color: var(--sub);
+}
+
+.s5-right {
+  position: absolute;
+  left: 1136px;
+  right: 72px;
+  top: 52px;
+  bottom: 96px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.s5-tin-block {
+  display: grid;
+  grid-template-columns: 378px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.s5-tin-frame {
+  width: 378px;
+  height: 416px;
+  overflow: hidden;
+  box-shadow: 0 18px 38px rgba(84, 52, 8, .18);
+}
+.s5-tin-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.s5-tin-light-img, .s5-tin-light-txt { display: none; }
+#s5-light:checked ~ .s5-tin-block .s5-tin-dark-img,
+#s5-light:checked ~ .s5-tin-block .s5-tin-dark-txt { display: none; }
+#s5-light:checked ~ .s5-tin-block .s5-tin-light-img,
+#s5-light:checked ~ .s5-tin-block .s5-tin-light-txt { display: block; }
+
+.s5-tin-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.s5-tin-info h2 {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.s5-tin-info p {
+  font-size: 23px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.s5-switch {
+  display: inline-flex;
+  gap: 10px;
+}
+.s5-switch label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 2px solid var(--ink);
+  font-size: 21px;
+  font-weight: 700;
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+#s5-dark:checked ~ .s5-tin-block label[for="s5-dark"],
+#s5-light:checked ~ .s5-tin-block label[for="s5-light"] {
+  background: var(--ink);
+  color: #faf2df;
+}
+
+.s5-cup-block {
+  display: grid;
+  grid-template-columns: 1fr 346px;
+  gap: 28px;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
+}
+.s5-cup-info h2 {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.s5-cup-info p {
+  margin-top: 14px;
+  font-size: 23px;
+  line-height: 1.52;
+  color: var(--sub);
+}
+.s5-cup-frame {
+  width: 346px;
+  height: 416px;
+  overflow: hidden;
+  box-shadow: 0 18px 38px rgba(84, 52, 8, .18);
+}
+.s5-cup-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ═════════ 06 下一步：第六泡 · 近清水微黄（海报式阶梯排期） ═════════ */
+.s6-cup {
+  width: 780px;
+  height: 780px;
+  left: -272px;
+  top: 112px;
+}
+.s6-wet {
+  position: absolute;
+  right: 72px;
+  bottom: 102px;
+  width: 224px;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(8px 12px 18px rgba(56, 44, 24, .24));
+}
+
+.s6-stage {
+  position: absolute;
+  left: 556px;
+  right: 72px;
+  top: 56px;
+  bottom: 100px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.s6-head h1 {
+  margin-top: 12px;
+  font-size: 74px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+
+.s6-tl {
+  margin-top: 20px;
+  position: relative;
+}
+.s6-axis {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 54px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.s6-axis span[style] {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  padding: 4px 0 0 10px;
+  border-left: 2px solid var(--line-strong);
+  white-space: nowrap;
+}
+.s6-axis .open-badge {
+  background: var(--leaf);
+  color: var(--leaf-ink);
+  padding: 4px 16px;
+  font-size: 21px;
+  font-weight: 700;
+}
+.s6-steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 0 8px;
+}
+.s6-steps::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed var(--line-strong);
+}
+.s6-steps::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border-right: 3px solid var(--leaf);
+}
+.s6-step {
+  position: relative;
+  height: 58px;
+}
+.s6-block {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.s6-block.end { align-items: flex-end; }
+.s6-block.open .s6-bar { background: var(--leaf); }
+.s6-block.open strong { color: var(--leaf); }
+.s6-block-txt {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  white-space: nowrap;
+}
+.s6-block-txt strong {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.s6-block-txt span {
+  font-size: 21px;
+  color: var(--sub);
+}
+.s6-bar {
+  height: 18px;
+  background: var(--ink);
+  width: 100%;
+}
+.s6-bar-split {
+  display: grid;
+  grid-template-columns: 7fr 14fr 12fr;
+  height: 18px;
+  width: 100%;
+}
+.s6-bar-split i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+.s6-bar-split i.cny {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(22, 18, 12, .16) 0 5px,
+    transparent 5px 10px
+  );
+  border: 1.5px dashed var(--line-strong);
+}
+
+.s6-bottom {
+  display: grid;
+  grid-template-columns: 748px 1fr;
+  gap: 52px;
+  align-items: end;
+  padding-top: 18px;
+}
+.s6-ask-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.s6-ask-head h2 {
+  font-size: 26px;
+  font-weight: 800;
+}
+.s6-status {
+  font-size: 21px;
+  font-weight: 700;
+  padding: 5px 16px;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.s6-st-1, .s6-st-2, .s6-st-3 { display: none; }
+
+.s6-ask:has(#c1:checked):not(:has(#c2:checked)):not(:has(#c3:checked)) .s6-st-0,
+.s6-ask:has(#c2:checked):not(:has(#c1:checked)):not(:has(#c3:checked)) .s6-st-0,
+.s6-ask:has(#c3:checked):not(:has(#c1:checked)):not(:has(#c2:checked)) .s6-st-0 { display: none; }
+.s6-ask:has(#c1:checked):not(:has(#c2:checked)):not(:has(#c3:checked)) .s6-st-1,
+.s6-ask:has(#c2:checked):not(:has(#c1:checked)):not(:has(#c3:checked)) .s6-st-1,
+.s6-ask:has(#c3:checked):not(:has(#c1:checked)):not(:has(#c2:checked)) .s6-st-1 { display: inline; }
+
+.s6-ask:has(#c1:checked):has(#c2:checked):not(:has(#c3:checked)) .s6-st-0,
+.s6-ask:has(#c1:checked):has(#c3:checked):not(:has(#c2:checked)) .s6-st-0,
+.s6-ask:has(#c2:checked):has(#c3:checked):not(:has(#c1:checked)) .s6-st-0 { display: none; }
+.s6-ask:has(#c1:checked):has(#c2:checked):not(:has(#c3:checked)) .s6-st-2,
+.s6-ask:has(#c1:checked):has(#c3:checked):not(:has(#c2:checked)) .s6-st-2,
+.s6-ask:has(#c2:checked):has(#c3:checked):not(:has(#c1:checked)) .s6-st-2 { display: inline; }
+
+.s6-ask:has(#c1:checked):has(#c2:checked):has(#c3:checked) .s6-st-0 { display: none; }
+.s6-ask:has(#c1:checked):has(#c2:checked):has(#c3:checked) .s6-st-3 { display: inline; }
+.s6-ask:has(#c1:checked):has(#c2:checked):has(#c3:checked) .s6-status {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: var(--leaf-ink);
+}
+
+.s6-list {
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+.s6-list li {
+  border-bottom: 1px solid var(--line);
+}
+.s6-list label {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  min-height: 60px;
+  padding: 8px 4px;
+}
+.s6-box {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  line-height: 1;
+  font-weight: 800;
+  color: transparent;
+  transition: background .18s var(--ease), color .18s var(--ease);
+}
+.s6-list label:has(input:checked) .s6-box {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: var(--leaf-ink);
+}
+.s6-list label:has(input:checked) b {
+  text-decoration: line-through;
+  opacity: .6;
+}
+.s6-list b {
+  font-size: 24px;
+  font-weight: 700;
+}
+.s6-list .due {
+  font-size: 21px;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.s6-sign {
+  padding-right: 244px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+.s6-sign .end-word {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+}
+.s6-sign p {
+  font-size: 21px;
+  color: var(--sub);
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.s6-sign .cta-btn {
+  white-space: nowrap;
+  margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

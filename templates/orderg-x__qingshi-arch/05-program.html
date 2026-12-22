@@ -3,174 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="dsh-design" content="slides">
+<meta name="dsh-design" content="slides 1920x1080">
 <title>核心中庭与功能配比 · 青石建筑滨江老厂房更新提案</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="qingshi.css">
 <style>
-  .sheet.floor { left: var(--margin); top: 170px; width: 320px; height: 474px; }
-  .sheet.floor svg { width: 318px; height: 442px; }
-  .bar-title { position: absolute; left: 414px; top: 200px; }
-  .bar { position: absolute; left: 414px; top: 213px; width: 100px; height: 412px; }
-  .tbl-wrap { position: absolute; left: 540px; top: 170px; width: 676px; }
-  .seat { stroke: var(--color-text); stroke-width: 1; fill: none; }
-  .zone { fill: none; stroke: var(--color-text); stroke-width: 1; }
+  .head { left: 1500px; top: 128px; }
+  .card { transition: transform .45s var(--ease), opacity .4s, filter .45s; }
+  .f1, .f2 { opacity: 0; visibility: hidden; }
+  .deck:not(:has(#shuwu:checked, #gongfang:checked)) .f1,
+  .deck:has(#shuwu:checked, #gongfang:checked) .f2 { opacity: 1; visibility: visible; }
+  /* 门厅上下两层都有：选中它，一层的门厅和二层的楼梯厅一起亮 */
+  .deck:has(#menting:checked) .card.menting { opacity: 1; visibility: visible; }
+  .both { display: none; font-size: 26px; color: #fff; text-align: center; }
+  .deck:has(#menting:checked) .both { display: block; }
+  .hit { z-index: 3; }
+  .tag { z-index: 2; pointer-events: none; font-weight: 600; line-height: 1.2; transition: transform .45s var(--ease); }
+  .deck:has(#shuwu:checked) .card.shuwu,
+  .deck:has(#gongfang:checked) .card.gongfang,
+  .deck:has(#zhanlang:checked) .card.zhanlang,
+  .deck:has(#chazuo:checked) .card.chazuo,
+  .deck:has(#baogao:checked) .card.baogao,
+  .deck:has(#menting:checked) .card.menting,
+  .deck:has(#bangong:checked) .card.bangong,
+  .deck:has(#shebei:checked) .card.shebei,
+  .deck:has(#tongcang:checked) .card.tongcang { transform: translate(-2px, -4px); filter: drop-shadow(7px 9px 5px rgba(24, 18, 14, .6)); z-index: 1; }
+
+  .floor { left: 327px; top: 48px; display: flex; align-items: center; gap: 6px; z-index: 4; color: #2a2623; font-size: 28px; }
+  .floor b { margin-right: 14px; font-size: 30px; }
+  .floor label { position: relative; padding: 0 20px; line-height: 72px; color: #4d463f; }
+  .floor img { position: absolute; left: 0; bottom: -1px; width: 100px; height: 17px; opacity: 0; transition: opacity .3s; }
+  .deck:not(:has(#shuwu:checked, #gongfang:checked)) .to1,
+  .deck:has(#shuwu:checked, #gongfang:checked, #menting:checked) .to2 { color: var(--ink); font-weight: 600; }
+  .deck:not(:has(#shuwu:checked, #gongfang:checked)) .to1 img,
+  .deck:has(#shuwu:checked, #gongfang:checked, #menting:checked) .to2 img { opacity: 1; }
+  .void { left: 890px; top: 398px; width: 130px; font-size: 24px; line-height: 1.25; color: #3d3630; z-index: 2; }
+
+  .det { left: 1500px; top: 390px; width: 372px; display: none; font-size: 27px; line-height: 1.55; }
+  .det h2 { font-size: 44px; line-height: 1.2; }
+  .det .big { font-size: 40px; line-height: 1; margin: 14px 0 22px; font-weight: 500; white-space: nowrap; }
+  .det .big .num { font-size: 116px; }
+  .det .where { font-weight: 600; margin-bottom: 6px; }
+  .deck:has(#shuwu:checked) .d-shuwu,
+  .deck:has(#gongfang:checked) .d-gongfang,
+  .deck:has(#zhanlang:checked) .d-zhanlang,
+  .deck:has(#chazuo:checked) .d-chazuo,
+  .deck:has(#baogao:checked) .d-baogao,
+  .deck:has(#menting:checked) .d-menting,
+  .deck:has(#bangong:checked) .d-bangong,
+  .deck:has(#shebei:checked) .d-shebei,
+  .deck:has(#tongcang:checked) .d-tongcang { display: block; }
+
+  .bar { left: 88px; top: 942px; display: flex; gap: 18px; }
+  .grp p { font-size: 24px; line-height: 1; margin-top: 16px; color: var(--sub); }
+  .row { display: flex; gap: 4px; }
+  .strip { display: flex; align-items: center; justify-content: center; height: 84px; font-size: 24px; line-height: 1.15; font-weight: 600; text-align: center; box-shadow: 0 2px 0 rgba(0, 0, 0, .28), 4px 5px 5px rgba(24, 18, 14, .38); transition: transform .4s var(--ease), box-shadow .4s; }
+  .strip span { max-width: 5.2em; }
+  .s-shebei span, .s-bangong span { max-width: 3.2em; }
+  .deck:has(#shuwu:checked) .s-shuwu,
+  .deck:has(#gongfang:checked) .s-gongfang,
+  .deck:has(#zhanlang:checked) .s-zhanlang,
+  .deck:has(#chazuo:checked) .s-chazuo,
+  .deck:has(#baogao:checked) .s-baogao,
+  .deck:has(#menting:checked) .s-menting,
+  .deck:has(#bangong:checked) .s-bangong,
+  .deck:has(#shebei:checked) .s-shebei,
+  .deck:has(#tongcang:checked) .s-tongcang { transform: translateY(-16px); box-shadow: 0 2px 0 rgba(0, 0, 0, .28), 12px 20px 12px rgba(24, 18, 14, .4); }
+  .deck:has(#shuwu:focus-visible) .s-shuwu,
+  .deck:has(#gongfang:focus-visible) .s-gongfang,
+  .deck:has(#zhanlang:focus-visible) .s-zhanlang,
+  .deck:has(#chazuo:focus-visible) .s-chazuo,
+  .deck:has(#baogao:focus-visible) .s-baogao,
+  .deck:has(#menting:focus-visible) .s-menting,
+  .deck:has(#bangong:focus-visible) .s-bangong,
+  .deck:has(#shebei:focus-visible) .s-shebei,
+  .deck:has(#tongcang:focus-visible) .s-tongcang { outline: 4px solid var(--thread); outline-offset: 4px; }
 </style>
 </head>
 <body>
-<main class="slide">
-  <svg class="grain" viewBox="0 0 1280 720" aria-hidden="true">
-    <filter id="paper" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
-      <feColorMatrix type="matrix" values="0 0 0 0 0.114 0 0 0 0 0.106 0 0 0 0 0.094 0 0 0 0.09 0"/>
-    </filter>
-    <rect width="1280" height="720" filter="url(#paper)"/>
-  </svg>
-
-  <div class="page">
-    <header class="mast">
-      <div class="mast-sec"><span class="no">05</span><span class="zh">核心中庭与功能配比</span><span class="en">PROGRAM &amp; AREAS</span></div>
-      <span class="mast-note">总建筑面积 6,400 m²</span>
-    </header>
-    <h1 class="headline">近一半面积留给书与展，核心中庭贯通全场</h1>
-
-    <div class="sheet floor">
-      <p class="sheet-title"><span class="tick"></span><span>1# 大车间 · 首层平面 · 功能分区示意</span></p>
-      <svg viewBox="0 0 318 442" role="img" aria-label="1# 大车间首层平面功能分区图：北端阶梯报告厅，中部核心中庭，西侧共享书屋，东侧社区展廊，南端工坊与茶座">
-        <path class="lmist dd" d="M54 10V432M124 10V432M194 10V432M264 10V432M40 24H278M40 102.75H278M40 181.5H278M40 260.25H278M40 339H278M40 417.75H278"/>
-
-        <rect class="fw1" x="64" y="34" width="190" height="68.75"/>
-        <rect class="fw2" x="64" y="102.75" width="190" height="78.75"/>
-        <rect class="fw1" x="64" y="181.5" width="120" height="157.5"/>
-        <rect class="fw3" x="184" y="102.75" width="70" height="236.25" opacity="0.45"/>
-        <rect class="fw1" x="64" y="339" width="190" height="78.75"/>
-
-        <path class="seat" d="M123 58H195M117 64.5H201M111 71H207M105 77.5H213M99 84H219M93 90.5H225"/>
-        <rect class="fi" x="129" y="94" width="60" height="5"/>
-        <text class="tg ink" x="70" y="50">阶梯报告厅</text>
-
-        <rect class="fi" x="84" y="134" width="56" height="3"/>
-        <circle class="ln1" cx="92" cy="160" r="8"/>
-        <circle class="fi" cx="92" cy="160" r="1.4"/>
-        <circle class="ln1" cx="146" cy="160" r="8"/>
-        <circle class="fi" cx="146" cy="160" r="1.4"/>
-        <text class="tg ink" x="70" y="120">核心中庭</text>
-
-        <path class="ln" d="M76 200V226M94 200V226M112 200V226M130 200V226M148 200V226M166 200V226M76 246V272M94 246V272M112 246V272M130 246V272M148 246V272M166 246V272M76 292V318M94 292V318M112 292V318M130 292V318M148 292V318M166 292V318"/>
-        <rect class="ln1" x="98" y="231" width="8" height="8"/>
-        <rect class="ln1" x="140" y="231" width="8" height="8"/>
-        <text class="tg ink" x="70" y="196">共享书屋</text>
-
-        <path class="ln" d="M196 122H214M224 122H242M196 150H214M224 150H242M196 178H214M224 178H242M196 250H214M224 250H242M196 278H214M224 278H242M196 306H214M224 306H242"/>
-        <text class="tg ink mid" x="219" y="221">社区展廊</text>
-
-        <rect class="fi" x="76" y="372" width="60" height="5"/>
-        <g class="ln1">
-          <circle cx="166" cy="377" r="5"/><circle cx="184" cy="377" r="5"/><circle cx="174" cy="395" r="5"/><circle cx="196" cy="395" r="5"/><circle cx="232" cy="379" r="5"/><circle cx="232" cy="401" r="5"/>
-        </g>
-        <text class="tg ink" x="70" y="357">工坊与茶座</text>
-
-        <path class="zone" d="M64 34H254V417.75H64ZM64 102.75H254M64 181.5H254M64 339H254M184 102.75V339"/>
-        <rect class="ln" x="54" y="24" width="210" height="393.75" fill="none"/>
-        <g class="fi">
-          <rect x="51" y="21" width="6" height="6"/><rect x="51" y="99.75" width="6" height="6"/><rect x="51" y="178.5" width="6" height="6"/><rect x="51" y="257.25" width="6" height="6"/><rect x="51" y="336" width="6" height="6"/><rect x="51" y="414.75" width="6" height="6"/>
-          <rect x="261" y="21" width="6" height="6"/><rect x="261" y="99.75" width="6" height="6"/><rect x="261" y="178.5" width="6" height="6"/><rect x="261" y="257.25" width="6" height="6"/><rect x="261" y="336" width="6" height="6"/><rect x="261" y="414.75" width="6" height="6"/>
-        </g>
-
-        <path class="ln1" d="M282 141H270"/>
-        <path class="fi" d="M264 141L271 137.8V144.2Z"/>
-        <path class="ln1" d="M159 420V428"/>
-        <path class="fi" d="M159 434L155.8 427H162.2Z"/>
-
-        <path class="lm dd" d="M159 8V436"/>
-        <path class="fi" d="M168 12L161 8V16Z"/>
-        <path class="fi" d="M168 432L161 428V436Z"/>
-        <text class="tn ink mid" x="150" y="17">1</text>
-        <text class="tn ink mid" x="150" y="437">1</text>
-
-        <text class="tn mid" x="54" y="16">A</text>
-        <text class="tn mid" x="124" y="16">B</text>
-        <text class="tn mid" x="194" y="16">C</text>
-        <text class="tn mid" x="264" y="16">D</text>
-        <text class="tn mid" x="54" y="438">A</text>
-        <text class="tn mid" x="124" y="438">B</text>
-        <text class="tn mid" x="194" y="438">C</text>
-        <text class="tn mid" x="264" y="438">D</text>
-        <text class="tn end" x="44" y="29">1</text>
-        <text class="tn end" x="44" y="107.75">2</text>
-        <text class="tn end" x="44" y="186.5">3</text>
-        <text class="tn end" x="44" y="265.25">4</text>
-        <text class="tn end" x="44" y="344">5</text>
-        <text class="tn end" x="44" y="422.75">6</text>
-        <text class="tn" x="276" y="29">1</text>
-        <text class="tn" x="276" y="107.75">2</text>
-        <text class="tn" x="276" y="186.5">3</text>
-        <text class="tn" x="276" y="265.25">4</text>
-        <text class="tn" x="276" y="344">5</text>
-        <text class="tn" x="276" y="422.75">6</text>
-
-        <circle class="ln1" cx="298" cy="42" r="11"/>
-        <path class="fi" d="M298 32L294.2 46L298 42.6Z"/>
-        <path class="ln1" d="M298 32L301.8 46L298 42.6Z"/>
-        <text class="tn ink mid" x="298" y="24">N</text>
-      </svg>
-    </div>
-
-    <p class="cap bar-title">面积占比</p>
-    <svg class="bar" viewBox="0 -12 100 412" aria-hidden="true">
-      <g stroke="#FCFBF8" stroke-width="1">
-        <rect x="0" y="0" width="56" height="91" fill="#1D1B18"/>
-        <rect x="0" y="91" width="56" height="32" fill="#46433F"/>
-        <rect x="0" y="123" width="56" height="51" fill="#646360"/>
-        <rect x="0" y="174" width="56" height="35" fill="#85827E"/>
-        <rect x="0" y="209" width="56" height="35" fill="#989693"/>
-        <rect x="0" y="244" width="56" height="47" fill="#B4B2AE"/>
-        <rect x="0" y="291" width="56" height="47" fill="#BEBCB9"/>
-        <rect x="0" y="338" width="56" height="32" fill="#CFCCC7"/>
-        <rect x="0" y="370" width="56" height="23" fill="#E0DDD7"/>
-      </g>
-      <path class="lh" d="M56 0H60M56 98.25H60M56 196.5H60M56 294.75H60M56 393H60"/>
-      <text class="tn" x="66" y="5">100%</text>
-      <text class="tn" x="66" y="103">75%</text>
-      <text class="tn" x="66" y="201">50%</text>
-      <text class="tn" x="66" y="299">25%</text>
-      <text class="tn" x="66" y="398">0%</text>
-    </svg>
-
-    <div class="tbl-wrap">
-      <table class="tbl">
-        <thead>
-          <tr><th>功能</th><th>所在位置</th><th class="r">面积（m²）</th><th class="r">占比</th></tr>
-        </thead>
-        <tbody>
-          <tr class="group"><td colspan="4">公共功能 · 小计 4,736 m² · 74.0%</td></tr>
-          <tr><td><span class="chip" style="background:#1D1B18"></span>共享书屋</td><td>1# 大车间中段</td><td class="r num">1,472</td><td class="r num">23.0%</td></tr>
-          <tr><td><span class="chip" style="background:#46433F"></span>阶梯报告厅</td><td>1# 大车间北端</td><td class="r num">512</td><td class="r num">8.0%</td></tr>
-          <tr><td><span class="chip" style="background:#646360"></span>社区展廊</td><td>1# 东侧沿广场长边</td><td class="r num">832</td><td class="r num">13.0%</td></tr>
-          <tr><td><span class="chip" style="background:#85827E"></span>筒仓美术馆</td><td>3# 筒仓整栋</td><td class="r num">576</td><td class="r num">9.0%</td></tr>
-          <tr><td><span class="chip" style="background:#989693"></span>工坊</td><td>1# 大车间南段</td><td class="r num">576</td><td class="r num">9.0%</td></tr>
-          <tr><td><span class="chip" style="background:#B4B2AE"></span>茶座与咖啡</td><td>1# 南端门厅 · 2# 锅炉房</td><td class="r num">768</td><td class="r num">12.0%</td></tr>
-          <tr class="group"><td colspan="4">辅助功能 · 小计 1,664 m² · 26.0%</td></tr>
-          <tr><td><span class="chip" style="background:#BEBCB9"></span>门厅与交通</td><td>各栋门厅、连廊与楼梯</td><td class="r num">768</td><td class="r num">12.0%</td></tr>
-          <tr><td><span class="chip" style="background:#CFCCC7"></span>办公与后勤</td><td>2# 锅炉房二层</td><td class="r num">512</td><td class="r num">8.0%</td></tr>
-          <tr><td><span class="chip" style="background:#E0DDD7"></span>设备与储藏</td><td>1# 北侧附属用房</td><td class="r num">384</td><td class="r num">6.0%</td></tr>
-          <tr class="total"><td>合计</td><td>总建筑面积</td><td class="r num big">6,400</td><td class="r num big">100.0%</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <footer class="tblock">
-      <span class="brand"><span class="tick"></span><span>青石建筑 · 南渡棉纺厂更新方案</span></span>
-      <span class="mid">核心中庭与功能配比</span>
-      <span class="right">
-        <span class="pageno"><b>05</b> / 08</span>
-        <span class="nav">
-          <a href="04-materials.html" aria-label="上一页"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5"/></svg></a>
-          <a href="06-schedule.html" aria-label="下一页"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></a>
-        </span>
-      </span>
-    </footer>
-  </div>
+<main class="deck">
+<input class="vh" type="radio" name="room" id="shuwu" aria-label="共享书屋 1,472 平方米" checked><input class="vh" type="radio" name="room" id="gongfang" aria-label="工坊 576 平方米"><input class="vh" type="radio" name="room" id="zhanlang" aria-label="社区展廊 832 平方米"><input class="vh" type="radio" name="room" id="chazuo" aria-label="茶座与咖啡 768 平方米"><input class="vh" type="radio" name="room" id="baogao" aria-label="阶梯报告厅 512 平方米"><input class="vh" type="radio" name="room" id="menting" aria-label="门厅与交通 768 平方米"><input class="vh" type="radio" name="room" id="bangong" aria-label="办公与后勤 512 平方米"><input class="vh" type="radio" name="room" id="shebei" aria-label="设备与储藏 384 平方米"><input class="vh" type="radio" name="room" id="tongcang" aria-label="筒仓美术馆 576 平方米">
+<img class="photo" style="left:-120px;top:-60px" src="assets/plan-open.webp" width="2040" height="1200" alt="掀掉屋顶的模型正俯拍，屋顶竖放在左边，九种彩色卡纸按房间裁好铺在里面">
+<img class="at card shuwu f2" style="left:470px;top:190px" src="assets/card-shuwu.webp" width="665" height="265" alt="">
+<img class="at card gongfang f2" style="left:362px;top:190px" src="assets/card-gongfang.webp" width="874" height="265" alt="">
+<img class="at card zhanlang f1" style="left:470px;top:190px" src="assets/card-zhanlang.webp" width="260" height="265" alt="">
+<img class="at card chazuo f1" style="left:730px;top:190px" src="assets/card-chazuo.webp" width="506" height="265" alt="">
+<img class="at card baogao f1" style="left:835px;top:190px" src="assets/card-baogao.webp" width="401" height="100" alt="">
+<img class="at card menting f1" style="left:362px;top:190px" src="assets/card-menting1.webp" width="874" height="265" alt="">
+<img class="at card menting f2" style="left:835px;top:327px" src="assets/card-menting2.webp" width="401" height="128" alt="">
+<img class="at card bangong " style="left:916px;top:524px" src="assets/card-bangong.webp" width="223" height="116" alt="">
+<img class="at card shebei " style="left:1180px;top:542px" src="assets/card-shebei.webp" width="100" height="76" alt="">
+<img class="at card tongcang " style="left:1200px;top:590px" src="assets/card-tongcang.webp" width="140" height="144" alt="">
+<label class="at hit f2" for="shuwu" style="left:465px;top:185px;width:356px;height:270px"></label>
+<label class="at hit f2" for="shuwu" style="left:830px;top:185px;width:195px;height:105px"></label>
+<label class="at hit f2" for="shuwu" style="left:1043px;top:374px;width:91px;height:81px"></label>
+<span class="at tag shuwu f2" style="left:535px;top:300px;width:270px;font-size:34px;color:#fff" aria-hidden="true">共享书屋</span>
+<label class="at hit f2" for="gongfang" style="left:357px;top:185px;width:91px;height:270px"></label>
+<label class="at hit f2" for="gongfang" style="left:1041px;top:185px;width:194px;height:105px"></label>
+<span class="at tag gongfang f2" style="left:1102px;top:232px;width:130px;font-size:30px;color:#1a1b1c" aria-hidden="true">工坊</span>
+<label class="at hit f1" for="zhanlang" style="left:465px;top:185px;width:260px;height:270px"></label>
+<span class="at tag zhanlang f1" style="left:530px;top:300px;width:190px;font-size:30px;color:#101820" aria-hidden="true">社区展廊</span>
+<label class="at hit f1" for="chazuo" style="left:729px;top:185px;width:92px;height:270px"></label>
+<label class="at hit f1" for="chazuo" style="left:830px;top:374px;width:196px;height:81px"></label>
+<label class="at hit f1" for="chazuo" style="left:1043px;top:374px;width:91px;height:81px"></label>
+<label class="at hit f1" for="chazuo" style="left:1153px;top:374px;width:82px;height:81px"></label>
+<span class="at tag chazuo f1" style="left:890px;top:410px;width:135px;font-size:24px;color:#1a1b1c" aria-hidden="true">茶座与咖啡</span>
+<label class="at hit f1" for="baogao" style="left:830px;top:185px;width:195px;height:105px"></label>
+<label class="at hit f1" for="baogao" style="left:1041px;top:185px;width:194px;height:105px"></label>
+<span class="at tag baogao f1" style="left:890px;top:232px;width:130px;font-size:24px;color:#fff" aria-hidden="true">阶梯报告厅</span>
+<label class="at hit f1" for="menting" style="left:357px;top:185px;width:91px;height:270px"></label>
+<label class="at hit f1" for="menting" style="left:830px;top:299px;width:405px;height:67px"></label>
+<label class="at hit f2" for="menting" style="left:830px;top:299px;width:405px;height:67px"></label>
+<label class="at hit f2" for="menting" style="left:1153px;top:374px;width:82px;height:81px"></label>
+<label class="at hit " for="bangong" style="left:900px;top:520px;width:242px;height:122px"></label>
+<span class="at tag bangong " style="left:924px;top:542px;width:78px;font-size:22px;color:#1a1b1c" aria-hidden="true">办公与<br>后勤</span>
+<label class="at hit " for="shebei" style="left:1170px;top:530px;width:114px;height:72px"></label>
+<span class="at tag shebei " style="left:1182px;top:544px;width:90px;font-size:21px;color:#fff" aria-hidden="true">设备与<br>储藏</span>
+<label class="at hit " for="tongcang" style="left:1198px;top:596px;width:132px;height:134px"></label>
+<span class="at tag tongcang " style="left:1226px;top:630px;width:100px;font-size:24px;color:#1a1b1c" aria-hidden="true">筒仓<br>美术馆</span>
+<span class="at tag both" style="left:364px;top:306px;width:84px" aria-hidden="true">一层</span>
+<span class="at tag both" style="left:1153px;top:402px;width:82px" aria-hidden="true">二层</span>
+<p class="at void f2">中庭通高</p>
+<div class="at floor"><b>大车间</b><label class="to1" for="zhanlang">一层<img src="assets/thread-tick.webp" width="420" height="72" alt=""></label><label class="to2" for="shuwu">二层<img src="assets/thread-tick.webp" width="420" height="72" alt=""></label></div>
+<h1 class="at head"><svg class="word" viewBox="0 0 358 130" width="358" height="130" role="img" aria-label="6,400 平方米分成九样"><path d="M19.2 53.6Q16.1 53.6 13.1 52.3Q10.2 51 7.9 48.3Q5.6 45.5 4.2 41.3Q2.9 37 2.9 31Q2.9 24.9 4.3 20.4Q5.8 16 8.2 13.1Q10.7 10.2 13.8 8.8Q16.9 7.4 20.3 7.4Q24.6 7.4 27.7 9Q30.8 10.5 32.9 12.7L27.7 18.4Q26.6 17.2 24.7 16.2Q22.9 15.2 21 15.2Q18.4 15.2 16.3 16.7Q14.2 18.2 13 21.7Q11.8 25.1 11.8 31Q11.8 36.8 12.8 40.1Q13.8 43.4 15.4 44.9Q17 46.3 19 46.3Q20.6 46.3 21.8 45.5Q23.1 44.6 23.8 42.9Q24.6 41.2 24.6 38.6Q24.6 36.1 23.8 34.5Q23.1 32.9 21.8 32.2Q20.5 31.6 18.8 31.6Q17 31.6 15.2 32.6Q13.3 33.6 11.8 36.2L11.3 29.8Q12.5 28.1 14.1 27Q15.7 25.9 17.5 25.3Q19.2 24.7 20.6 24.7Q24.3 24.7 27.2 26.1Q30.2 27.6 31.9 30.7Q33.5 33.8 33.5 38.6Q33.5 43.3 31.6 46.6Q29.6 50 26.3 51.8Q23.1 53.6 19.2 53.6ZM41.1 66 39.1 60.8Q42.8 59.4 44.8 57.1Q46.7 54.9 46.7 52.3L46.5 45.7L49.7 51.2Q49 51.8 48.1 52.2Q47.2 52.5 46.1 52.5Q43.8 52.5 42 51Q40.2 49.6 40.2 46.9Q40.2 44.3 42 42.8Q43.9 41.3 46.4 41.3Q49.7 41.3 51.4 43.7Q53.2 46.2 53.2 50.6Q53.2 56.1 50.1 60.1Q47 64.1 41.1 66ZM76.4 52.8V26.2Q76.4 24.2 76.5 21.5Q76.7 18.7 76.7 16.6H76.5Q75.7 18.5 74.8 20.4Q73.9 22.3 72.9 24.1L66.9 34H90.5V41.5H57.5V34.7L73.6 8.2H85.4V52.8ZM110.2 53.6Q105.6 53.6 102.1 51Q98.6 48.4 96.7 43.2Q94.7 38 94.7 30.3Q94.7 22.6 96.7 17.5Q98.6 12.5 102.1 10Q105.6 7.4 110.2 7.4Q114.8 7.4 118.3 10Q121.7 12.5 123.7 17.6Q125.6 22.6 125.6 30.3Q125.6 38 123.7 43.2Q121.7 48.4 118.3 51Q114.8 53.6 110.2 53.6ZM110.2 46Q112 46 113.3 44.7Q114.7 43.3 115.5 39.9Q116.3 36.5 116.3 30.3Q116.3 24.1 115.5 20.8Q114.7 17.5 113.3 16.2Q112 14.9 110.2 14.9Q108.4 14.9 107 16.2Q105.6 17.5 104.8 20.8Q103.9 24.1 103.9 30.3Q103.9 36.5 104.8 39.9Q105.6 43.3 107 44.7Q108.4 46 110.2 46ZM146.1 53.6Q141.5 53.6 138.1 51Q134.6 48.4 132.6 43.2Q130.7 38 130.7 30.3Q130.7 22.6 132.6 17.5Q134.6 12.5 138.1 10Q141.5 7.4 146.1 7.4Q150.8 7.4 154.2 10Q157.7 12.5 159.6 17.6Q161.5 22.6 161.5 30.3Q161.5 38 159.6 43.2Q157.7 48.4 154.2 51Q150.8 53.6 146.1 53.6ZM146.1 46Q147.9 46 149.3 44.7Q150.7 43.3 151.5 39.9Q152.3 36.5 152.3 30.3Q152.3 24.1 151.5 20.8Q150.7 17.5 149.3 16.2Q147.9 14.9 146.1 14.9Q144.4 14.9 142.9 16.2Q141.5 17.5 140.7 20.8Q139.9 24.1 139.9 30.3Q139.9 36.5 140.7 39.9Q141.5 43.3 142.9 44.7Q144.4 46 146.1 46ZM183.6 5.3H231.7V13.2H183.6ZM180.4 30.7H235.3V38.8H180.4ZM187 17 194.3 14.8Q195.3 16.7 196.2 18.8Q197.2 20.9 197.9 23Q198.6 25.1 198.9 26.7L191.2 29.2Q190.9 27.5 190.3 25.5Q189.7 23.4 188.8 21.1Q188 18.9 187 17ZM221 14.7 229.6 16.9Q228.5 19.1 227.4 21.3Q226.3 23.5 225.2 25.5Q224.2 27.5 223.2 29L216.2 26.9Q217.1 25.2 218 23.1Q218.9 21 219.7 18.8Q220.5 16.6 221 14.7ZM203.5 8.6H211.9V58.3H203.5ZM240.6 11.1H294.9V18.8H240.6ZM260.7 25.5H283.4V33.2H260.7ZM281.4 25.5H289.7Q289.7 25.5 289.7 26.1Q289.7 26.7 289.6 27.5Q289.6 28.3 289.5 28.8Q289 37 288.4 42.1Q287.7 47.3 286.8 50.2Q286 53.2 284.6 54.5Q283.3 56.1 281.6 56.7Q280 57.4 277.7 57.6Q275.9 57.8 273.1 57.8Q270.4 57.8 267.4 57.7Q267.3 55.9 266.5 53.7Q265.6 51.5 264.4 49.9Q267.5 50.1 270.4 50.2Q273.2 50.2 274.6 50.2Q275.6 50.2 276.3 50.1Q277 49.9 277.6 49.5Q278.5 48.7 279.2 46Q279.9 43.4 280.5 38.6Q281 33.8 281.4 26.7ZM255.6 16.1H264.5Q264.2 20.8 263.8 25.6Q263.3 30.4 262.3 35Q261.2 39.7 259.2 43.9Q257.2 48.2 253.8 51.9Q250.5 55.7 245.5 58.6Q244.6 57 242.9 55.1Q241.3 53.3 239.6 52.1Q244.2 49.6 247.1 46.4Q250 43.3 251.7 39.6Q253.4 36 254.1 32.1Q254.9 28.1 255.1 24.1Q255.4 20 255.6 16.1ZM262.3 3.7 270.1 0.8Q271.3 2.8 272.5 5.2Q273.8 7.6 274.5 9.4L266.3 12.8Q265.7 11 264.5 8.4Q263.3 5.8 262.3 3.7ZM300.6 23.9H354.9V32H300.6ZM323.5 1.7H332V58.3H323.5ZM344.2 4.1 353.2 7.6Q351.6 10.3 349.9 12.9Q348.2 15.6 346.6 18Q344.9 20.3 343.4 22.1L336.5 19Q337.9 17 339.3 14.5Q340.7 11.9 342.1 9.2Q343.4 6.5 344.2 4.1ZM303.2 7.6 310.5 4.4Q312.1 6.5 313.7 8.9Q315.2 11.3 316.5 13.7Q317.8 16.1 318.4 18.1L310.4 21.7Q310 19.7 308.8 17.3Q307.7 14.9 306.2 12.3Q304.7 9.7 303.2 7.6ZM320.5 28.1 327.4 30.8Q325.4 34.7 322.9 38.4Q320.4 42.1 317.5 45.4Q314.5 48.8 311.3 51.6Q308.2 54.4 304.9 56.6Q304.2 55.6 303.2 54.4Q302.1 53.1 301 51.9Q299.9 50.7 298.9 49.9Q302.2 48.1 305.2 45.7Q308.3 43.3 311.2 40.4Q314 37.5 316.4 34.4Q318.8 31.3 320.5 28.1ZM334.6 27.7Q336.4 30.7 338.8 33.8Q341.2 37 344.2 39.8Q347.1 42.7 350.3 45.2Q353.5 47.7 356.7 49.5Q355.7 50.2 354.5 51.5Q353.4 52.7 352.3 54Q351.2 55.3 350.6 56.4Q347.3 54.2 344.1 51.3Q340.9 48.4 338 45Q335 41.6 332.4 37.9Q329.8 34.3 327.7 30.4ZM11.8 93.1H43.7V101H11.8ZM41.2 93.1H49.5Q49.5 93.1 49.5 93.8Q49.4 94.4 49.4 95.2Q49.4 96 49.4 96.5Q49.2 103.1 48.9 107.9Q48.6 112.7 48.2 115.9Q47.9 119.2 47.4 121.1Q46.9 123 46.1 124Q44.9 125.5 43.5 126.1Q42.1 126.8 40.3 127Q38.8 127.3 36.4 127.3Q34 127.3 31.4 127.3Q31.3 125.5 30.5 123.2Q29.8 120.9 28.7 119.3Q31.1 119.5 33.2 119.5Q35.2 119.5 36.4 119.5Q37.9 119.5 38.8 118.7Q39.4 118 39.9 115.3Q40.3 112.7 40.6 107.6Q40.9 102.5 41.2 94.5ZM18.2 71.9 26.8 74.3Q24.7 79.6 21.8 84.5Q18.8 89.4 15.5 93.5Q12.1 97.7 8.5 100.7Q7.8 99.8 6.5 98.6Q5.3 97.4 4 96.3Q2.7 95.1 1.7 94.4Q5.2 91.9 8.3 88.3Q11.5 84.8 14 80.6Q16.5 76.4 18.2 71.9ZM41.6 71.8Q43 74.6 44.9 77.6Q46.8 80.6 49.1 83.5Q51.4 86.3 53.8 88.9Q56.3 91.4 58.6 93.4Q57.6 94.2 56.4 95.4Q55.1 96.5 54 97.8Q52.9 99.1 52.1 100.2Q49.7 97.7 47.2 94.8Q44.8 91.9 42.4 88.5Q40 85.1 37.9 81.7Q35.8 78.2 34.1 74.7ZM21.5 95.4H29.9Q29.5 100.4 28.6 105.2Q27.7 110 25.5 114.3Q23.3 118.6 19.2 122.1Q15.1 125.6 8.3 128.1Q7.9 127 7 125.7Q6.2 124.4 5.2 123.1Q4.3 121.9 3.3 121Q9.4 119 12.9 116.3Q16.4 113.5 18.1 110.2Q19.9 106.8 20.5 103Q21.2 99.3 21.5 95.4ZM71.1 93.8H84.7V101.1H71.1ZM81.6 93.8H89.3Q89.3 93.8 89.3 94.4Q89.3 94.9 89.3 95.6Q89.3 96.2 89.3 96.7Q89.2 103 89 107Q88.9 111.1 88.5 113.3Q88.1 115.6 87.4 116.5Q86.5 117.7 85.4 118.2Q84.4 118.7 83 119Q81.8 119.2 80 119.3Q78.2 119.3 76.1 119.3Q76 117.5 75.4 115.4Q74.8 113.3 73.9 111.8Q75.4 112 76.7 112Q78.1 112.1 78.8 112.1Q79.4 112.1 79.8 111.9Q80.2 111.8 80.6 111.4Q80.9 110.9 81.2 109.2Q81.4 107.5 81.4 104.1Q81.5 100.7 81.6 95ZM100 75.2 104.8 70.4Q106.4 71.3 108.2 72.4Q110 73.6 111.7 74.7Q113.3 75.8 114.4 76.8L109.3 82.1Q108.4 81.1 106.8 79.9Q105.2 78.7 103.4 77.4Q101.6 76.2 100 75.2ZM106.6 90.5 114.7 92.4Q110.9 104.1 104.4 113.2Q97.9 122.2 89.1 127.7Q88.5 126.8 87.5 125.6Q86.5 124.4 85.3 123.1Q84.2 121.9 83.3 121.1Q91.9 116.6 97.7 108.7Q103.6 100.7 106.6 90.5ZM71.5 79.9H117.7V87.8H71.5ZM66.2 79.9H74.5V97.8Q74.5 101.2 74.3 105.3Q74 109.4 73.3 113.6Q72.7 117.8 71.4 121.8Q70.1 125.7 68 128.8Q67.4 127.9 66.1 126.8Q64.9 125.8 63.5 124.7Q62.2 123.7 61.3 123.3Q63.5 119.7 64.6 115.3Q65.6 110.8 65.9 106.2Q66.2 101.6 66.2 97.7ZM90.4 71.3H98.8Q98.6 78.4 99.1 85.3Q99.6 92.3 100.6 98.4Q101.6 104.6 103 109.3Q104.3 114 106 116.7Q107.6 119.4 109.3 119.4Q110.2 119.4 110.8 116.9Q111.4 114.5 111.6 109Q112.9 110.3 114.8 111.6Q116.8 112.9 118.3 113.5Q117.7 119.2 116.6 122.2Q115.4 125.3 113.5 126.4Q111.6 127.5 108.6 127.5Q105.3 127.5 102.7 125.2Q100 123 98 118.9Q95.9 114.9 94.5 109.5Q93.1 104.2 92.2 97.9Q91.3 91.6 90.9 84.8Q90.4 78.1 90.4 71.3ZM138.8 72.1H147.5Q147.5 79.4 147.2 86.1Q147 92.9 146 99Q145.1 105.1 142.9 110.5Q140.8 115.8 136.9 120.2Q133 124.6 126.9 128Q126.3 127 125.3 125.7Q124.4 124.5 123.3 123.4Q122.2 122.2 121.1 121.5Q126.7 118.6 130.1 114.8Q133.6 111 135.4 106.4Q137.2 101.8 137.8 96.4Q138.5 91 138.6 84.9Q138.7 78.8 138.8 72.1ZM124.3 85.8H161.1V93.8H124.3ZM156.8 85.8H165.1V116.3Q165.1 118.3 165.3 118.8Q165.6 119.3 166.7 119.3Q166.9 119.3 167.3 119.3Q167.8 119.3 168.4 119.3Q168.9 119.3 169.4 119.3Q169.9 119.3 170.1 119.3Q170.8 119.3 171.2 118.6Q171.5 117.9 171.7 115.9Q171.9 113.9 172 110Q172.9 110.8 174.2 111.4Q175.6 112.1 177 112.7Q178.4 113.2 179.5 113.5Q179.1 118.6 178.2 121.5Q177.3 124.5 175.6 125.8Q173.8 127.1 170.9 127.1Q170.4 127.1 169.7 127.1Q168.9 127.1 168 127.1Q167.1 127.1 166.3 127.1Q165.6 127.1 165.1 127.1Q162 127.1 160.2 126.1Q158.3 125.2 157.6 122.8Q156.8 120.5 156.8 116.3ZM204.1 82.3H237V89.6H204.1ZM205.9 94.7H235.3V101.9H205.9ZM202.6 107.1H237.9V114.5H202.6ZM216.5 85.1H224.6V127.9H216.5ZM205.8 73.9 212.9 71.3Q214.3 73.5 215.7 76.1Q217.1 78.8 217.6 80.8L210.1 83.5Q209.6 81.6 208.4 78.9Q207.1 76.1 205.8 73.9ZM227.2 70.9 235.4 73.4Q233.8 77 232.2 80.5Q230.5 84 229.1 86.4L222.2 84.2Q223.1 82.4 224.1 80.1Q225 77.8 225.8 75.4Q226.7 73 227.2 70.9ZM182.4 82.4H202.1V89.7H182.4ZM189 71.3H196.6V127.9H189ZM189.8 87.9 194 89.6Q193.4 93.4 192.5 97.3Q191.6 101.2 190.4 105Q189.2 108.7 187.9 112Q186.5 115.2 184.9 117.5Q184.6 116.3 183.9 114.9Q183.3 113.4 182.6 111.9Q181.9 110.5 181.2 109.4Q182.6 107.6 184 105Q185.3 102.5 186.4 99.6Q187.6 96.7 188.4 93.7Q189.3 90.7 189.8 87.9ZM196.1 91.1Q196.7 91.8 197.9 93.4Q199 95 200.3 96.8Q201.6 98.7 202.7 100.3Q203.8 101.9 204.2 102.6L199.5 108.1Q199 106.7 198.1 104.8Q197.2 102.9 196.2 100.9Q195.2 98.9 194.2 97.1Q193.3 95.3 192.5 94Z"/></svg></h1>
+<div class="at det d-shuwu"><h2>共享书屋</h2><p class="big"><span class="num">1,472</span> m²</p><p class="where">大车间二层，占 23%</p><p>中间一整间，东边和西边各带一小间。书架只做 1.5 米高，挡不住天窗。</p></div>
+<div class="at det d-gongfang"><h2>工坊</h2><p class="big"><span class="num">576</span> m²</p><p class="where">大车间二层，占 9%</p><p>一北一南两间。北头织布，南头做木，中间隔着整间书屋。</p></div>
+<div class="at det d-zhanlang"><h2>社区展廊</h2><p class="big"><span class="num">832</span> m²</p><p class="where">大车间一层，占 13%</p><p>大门直接开在展廊里，布展的车能倒到门口卸货。</p></div>
+<div class="at det d-chazuo"><h2>茶座与咖啡</h2><p class="big"><span class="num">768</span> m²</p><p class="where">大车间一层，占 12%</p><p>靠院子和江的一排，下午坐这里能晒到太阳。</p></div>
+<div class="at det d-baogao"><h2>阶梯报告厅</h2><p class="big"><span class="num">512</span> m²</p><p class="where">大车间一层，占 8%</p><p>东侧两间，一间是阶梯座位，一间候场和放映。</p></div>
+<div class="at det d-menting"><h2>门厅与交通</h2><p class="big"><span class="num">768</span> m²</p><p class="where">大车间上下两层，占 12%</p><p>一层 480，北头进门。二层 288，南头楼梯厅。中间走廊上下都通。</p></div>
+<div class="at det d-bangong"><h2>办公与后勤</h2><p class="big"><span class="num">512</span> m²</p><p class="where">锅炉房两层，占 8%</p><p>每层 256，两张纸叠着放。和车间不同门进出。</p></div>
+<div class="at det d-shebei"><h2>设备与储藏</h2><p class="big"><span class="num">384</span> m²</p><p class="where">锅炉房附楼和地下，占 6%</p><p>附楼两层 200，地下老煤仓 184，水泵放在煤仓里。</p></div>
+<div class="at det d-tongcang"><h2>筒仓美术馆</h2><p class="big"><span class="num">576</span> m²</p><p class="where">筒仓五层，占 9%</p><p>每层 115.2，五张圆纸叠着放。一层只挂一件作品。</p></div>
+<div class="at bar">
+<div class="grp"><div class="row"><label for="zhanlang" class="strip s-zhanlang" style="width:215.3px;background-color:#6d9cbb;color:#101820"><span>社区展廊</span></label><label for="chazuo" class="strip s-chazuo" style="width:198.7px;background-color:#b7c266;color:#1a1b1c"><span>茶座与咖啡</span></label><label for="baogao" class="strip s-baogao" style="width:132.5px;background-color:#2b4565;color:#fff"><span>阶梯报告厅</span></label></div><p>大车间一层</p></div>
+<div class="grp"><div class="row"><label for="menting" class="strip s-menting" style="width:198.7px;background-color:#765aa3;color:#fff"><span>门厅与交通</span></label></div><p>上下都有</p></div>
+<div class="grp"><div class="row"><label for="shuwu" class="strip s-shuwu" style="width:380.9px;background-color:#2f6e5a;color:#fff"><span>共享书屋</span></label><label for="gongfang" class="strip s-gongfang" style="width:149.0px;background-color:#dda52c;color:#1a1b1c"><span>工坊</span></label></div><p>大车间二层</p></div>
+<div class="grp"><div class="row"><label for="bangong" class="strip s-bangong" style="width:132.5px;background-color:#a97c50;color:#1a1b1c"><span>办公与后勤</span></label><label for="shebei" class="strip s-shebei" style="width:99.4px;background-color:#4d4a47;color:#fff"><span>设备与储藏</span></label></div><p>锅炉房</p></div>
+<div class="grp"><div class="row"><label for="tongcang" class="strip s-tongcang" style="width:149.0px;background-color:#e8b795;color:#1a1b1c"><span>筒仓美术馆</span></label></div><p>筒仓</p></div>
+</div>
+<nav class="pager" aria-label="翻页"><span>5 / 8</span><a href="04-materials.html" rel="prev"><u>上一页</u></a><a href="06-schedule.html" rel="next"><u>下一页</u></a></nav>
 </main>
 </body>
 </html>

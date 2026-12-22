@@ -3,148 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="dsh-design" content="slides">
+<meta name="dsh-design" content="slides 1920x1080">
 <title>工期与造价概算 · 青石建筑滨江老厂房更新提案</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="qingshi.css">
 <style>
-  .sheet.gantt { left: var(--margin); top: 170px; width: 1152px; height: 196px; }
-  .tbl-wrap.cost { position: absolute; left: var(--margin); top: 386px; width: 696px; }
-  .tbl.cost th { padding-bottom: 6px; }
-  .tbl.cost td { height: 28px; }
-  .tbl.cost tr.total td { height: 34px; }
+  .shot { left: 0; top: -110px; width: 1920px; height: 1250px; opacity: 0; z-index: 0; transition: opacity 0s .6s; }
+  .shots { position: absolute; inset: 0; z-index: 0; }
+  .deck:has(#s1:checked) .p1, .deck:has(#s2:checked) .p2, .deck:has(#s3:checked) .p3, .deck:has(#s4:checked) .p4 { opacity: 1; z-index: 1; transition: opacity .6s linear; }
+  .head { left: 88px; top: 72px; }
+  .total { left: 90px; top: 744px; width: 480px; font-size: 24px; line-height: 1.45; }
+  .total b { font-size: 28px; }
+  .step { left: 1556px; top: 126px; width: 300px; display: none; font-size: 26px; line-height: 1.4; }
+  .step h2 { font-size: 46px; line-height: 1.2; margin-bottom: 8px; }
+  .step .num { font-size: 58px; line-height: 1.06; }
+  .step p + p { margin-top: 8px; }
+  .step .why { position: absolute; left: -130px; top: 612px; width: 414px; line-height: 1.5; }
+  .deck:has(#s1:checked) .d1, .deck:has(#s2:checked) .d2, .deck:has(#s3:checked) .d3, .deck:has(#s4:checked) .d4 { display: block; }
 
-  .sheet.sum { left: 792px; top: 386px; width: 424px; height: 258px; padding: 26px 28px; }
-  .sum .k { font-size: var(--text-label); color: var(--color-muted); letter-spacing: 0.12em; line-height: 1.6; }
-  .sum .big {
-    margin-top: 6px;
-    font-family: var(--font-serif);
-    font-size: var(--text-title);
-    font-weight: var(--weight-head);
-    line-height: 1.25;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
-  .sum .eq { margin-top: 4px; font-family: var(--font-mono); font-size: var(--text-body); line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .sum svg { margin-top: 18px; width: 368px; height: 12px; }
-  .sum .note { margin-top: 18px; font-size: var(--text-label); color: var(--color-muted); line-height: 1.6; }
+  .ruler { left: 88px; top: 922px; width: 1744px; height: 130px; }
+  .ruler ol { list-style: none; position: absolute; inset: 0; }
+  .ruler li { position: absolute; top: 46px; border-left: 2px solid rgba(26, 27, 28, .55); height: 14px; font-size: 22px; line-height: 1; white-space: nowrap; }
+  .ruler li.y { height: 26px; border-left-width: 3px; border-color: var(--ink); }
+  .ruler li span { position: absolute; left: -2px; top: -34px; }
+  .ruler li b { position: absolute; left: -2px; top: -62px; }
+  .base { position: absolute; left: 0; right: 0; top: 46px; height: 2px; background: rgba(26, 27, 28, .55); }
+  /* 红线从页面左边进来，走到哪天就停在哪天 */
+  .thread { position: absolute; left: -500px; top: 16px; height: 64px; overflow: hidden; transition: width .8s var(--ease); width: 500px; }
+  .thread img { position: absolute; right: 0; top: 0; max-width: none; }
+  .deck:has(#s1:checked) .thread { width: calc(509px + 1744px * 122 / 427); }
+  .deck:has(#s2:checked) .thread { width: calc(509px + 1744px * 214 / 427); }
+  .deck:has(#s3:checked) .thread { width: calc(509px + 1744px * 306 / 427); }
+  .deck:has(#s4:checked) .thread { width: calc(509px + 1744px); }
+  .ruler label { position: absolute; top: 62px; height: 76px; padding: 26px 0 0 14px; font-size: 28px; line-height: 1.2; color: var(--sub); border-left: 3px solid var(--ink); }
+  .deck:has(#s1:checked) .k1, .deck:has(#s2:checked) .k2, .deck:has(#s3:checked) .k3, .deck:has(#s4:checked) .k4 { color: var(--ink); font-weight: 700; }
+  .deck:has(#s1:focus-visible) .k1, .deck:has(#s2:focus-visible) .k2, .deck:has(#s3:focus-visible) .k3, .deck:has(#s4:focus-visible) .k4 { outline: 4px solid var(--thread); }
 </style>
 </head>
 <body>
-<main class="slide">
-  <svg class="grain" viewBox="0 0 1280 720" aria-hidden="true">
-    <filter id="paper" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
-      <feColorMatrix type="matrix" values="0 0 0 0 0.114 0 0 0 0 0.106 0 0 0 0 0.094 0 0 0 0.09 0"/>
-    </filter>
-    <rect width="1280" height="720" filter="url(#paper)"/>
-  </svg>
-
-  <div class="page">
-    <header class="mast">
-      <div class="mast-sec"><span class="no">06</span><span class="zh">工期与造价概算</span><span class="en">SCHEDULE &amp; BUDGET</span></div>
-      <span class="mast-note">工期 14 个月 · 总概算 2,880 万元</span>
-    </header>
-    <h1 class="headline">14 个月分区穿插施工，单方造价 4,500 元</h1>
-
-    <div class="sheet gantt">
-      <svg viewBox="0 0 1150 194" role="img" aria-label="14 个月改造甘特图：测绘与结构加固、屋面幕墙与门窗、机电安装、室内陈设与展陈、调试与试运营五个阶段穿插推进">
-        <text class="tg" x="24" y="34">阶段</text>
-        <text class="tn mid" x="248" y="34">27.03</text>
-        <text class="tn mid" x="312" y="34">27.04</text>
-        <text class="tn mid" x="376" y="34">27.05</text>
-        <text class="tn mid" x="440" y="34">27.06</text>
-        <text class="tn mid" x="504" y="34">27.07</text>
-        <text class="tn mid" x="568" y="34">27.08</text>
-        <text class="tn mid" x="632" y="34">27.09</text>
-        <text class="tn mid" x="696" y="34">27.10</text>
-        <text class="tn mid" x="760" y="34">27.11</text>
-        <text class="tn mid" x="824" y="34">27.12</text>
-        <text class="tn mid" x="888" y="34">28.01</text>
-        <text class="tn mid" x="952" y="34">28.02</text>
-        <text class="tn mid" x="1016" y="34">28.03</text>
-        <text class="tn mid" x="1080" y="34">28.04</text>
-
-        <path class="lh" d="M280 42V167M344 42V167M472 42V167M536 42V167M664 42V167M728 42V167M856 42V167M920 42V167M1048 42V167"/>
-        <path class="lmist" d="M408 42V167M600 42V167M792 42V167M984 42V167"/>
-        <path class="lh" d="M0 67H1112M0 92H1112M0 117H1112M0 142H1112"/>
-        <path class="lmist dash" d="M216 47V169M472 47V169M728 47V169M920 47V169M1048 47V169M1112 47V169"/>
-
-        <rect x="216" y="47.5" width="256" height="14" fill="#1D1B18"/>
-        <rect x="344" y="72.5" width="384" height="14" fill="#646360"/>
-        <rect x="536" y="97.5" width="384" height="14" fill="#989693"/>
-        <rect x="728" y="122.5" width="320" height="14" fill="#BEBCB9"/>
-        <rect x="920" y="147.5" width="192" height="14" fill="#EAE8E4"/>
-        <rect class="ln1" x="920" y="147.5" width="192" height="14"/>
-        <text class="tw mid" x="344" y="59">4 个月</text>
-        <text class="tw mid" x="536" y="84">6 个月</text>
-        <text class="tg mid ink" x="728" y="109">6 个月</text>
-        <text class="tg mid ink" x="888" y="134">5 个月</text>
-        <text class="tg mid ink" x="1016" y="159">3 个月</text>
-
-        <text class="tg t16 ink" x="24" y="60">测绘与结构加固</text>
-        <text class="tg t16 ink" x="24" y="85">屋面幕墙与门窗</text>
-        <text class="tg t16 ink" x="24" y="110">机电安装</text>
-        <text class="tg t16 ink" x="24" y="135">室内陈设与展陈</text>
-        <text class="tg t16 ink" x="24" y="160">调试与试运营</text>
-
-        <path class="ln" d="M216 42H1112M216 42V167M1112 42V167"/>
-        <path class="fc" d="M216 169L221 174L216 179L211 174ZM472 169L477 174L472 179L467 174ZM728 169L733 174L728 179L723 174ZM920 169L925 174L920 179L915 174ZM1048 169L1053 174L1048 179L1043 174ZM1112 169L1117 174L1112 179L1107 174Z"/>
-        <text class="tg ink mid" x="216" y="192">开工</text>
-        <text class="tg ink mid" x="472" y="192">结构验收</text>
-        <text class="tg ink mid" x="728" y="192">屋面闭合</text>
-        <text class="tg ink mid" x="920" y="192">机电调试</text>
-        <text class="tg ink mid" x="1048" y="192">竣工</text>
-        <text class="tg ink mid" x="1112" y="192">开放</text>
-      </svg>
-    </div>
-
-    <div class="tbl-wrap cost">
-      <table class="tbl cost">
-        <thead>
-          <tr><th>分项</th><th>说明</th><th class="r">金额（万元）</th><th class="r">占比</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><span class="chip" style="background:#1D1B18"></span>结构加固与局部拆除</td><td>原结构检测、粘钢与碳纤维加固</td><td class="r num">576</td><td class="r num">20.0%</td></tr>
-          <tr><td><span class="chip" style="background:#46433F"></span>屋面幕墙与门窗</td><td>天窗修复、屋面保温与新门窗</td><td class="r num">720</td><td class="r num">25.0%</td></tr>
-          <tr><td><span class="chip" style="background:#646360"></span>机电安装</td><td>暖通、给排水、电气与消防</td><td class="r num">432</td><td class="r num">15.0%</td></tr>
-          <tr><td><span class="chip" style="background:#85827E"></span>室内装修与陈设</td><td>书架、座椅、固定家具与展陈</td><td class="r num">576</td><td class="r num">20.0%</td></tr>
-          <tr><td><span class="chip" style="background:#989693"></span>景观与室外工程</td><td>林荫广场、滨江步道与照明</td><td class="r num">216</td><td class="r num">7.5%</td></tr>
-          <tr><td><span class="chip" style="background:#B4B2AE"></span>设计与咨询服务</td><td>建筑、结构、照明与造价咨询</td><td class="r num">216</td><td class="r num">7.5%</td></tr>
-          <tr><td><span class="chip" style="background:#CFCCC7"></span>预备费</td><td>按总概算 5% 计取</td><td class="r num">144</td><td class="r num">5.0%</td></tr>
-          <tr class="total"><td>合计</td><td>总建筑面积 6,400 m²</td><td class="r num big">2,880</td><td class="r num big">100.0%</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="sheet sum">
-      <p class="k">总投资概算</p>
-      <p class="big">¥2,880 万</p>
-      <p class="eq">= ¥4,500/m² × 6,400 m²</p>
-      <svg viewBox="0 0 368 12" aria-hidden="true">
-        <rect x="0" y="0" width="74" height="12" fill="#1D1B18"/>
-        <rect x="74" y="0" width="92" height="12" fill="#46433F"/>
-        <rect x="166" y="0" width="55" height="12" fill="#646360"/>
-        <rect x="221" y="0" width="74" height="12" fill="#85827E"/>
-        <rect x="295" y="0" width="28" height="12" fill="#989693"/>
-        <rect x="323" y="0" width="27" height="12" fill="#B4B2AE"/>
-        <rect x="350" y="0" width="18" height="12" fill="#CFCCC7"/>
-      </svg>
-      <p class="note">按现状建筑面积 6,400 m² 计取，含设计咨询与预备费。</p>
-    </div>
-
-    <footer class="tblock">
-      <span class="brand"><span class="tick"></span><span>青石建筑 · 南渡棉纺厂更新方案</span></span>
-      <span class="mid">工期与造价概算</span>
-      <span class="right">
-        <span class="pageno"><b>06</b> / 08</span>
-        <span class="nav">
-          <a href="05-program.html" aria-label="上一页"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5"/></svg></a>
-          <a href="07-sustainability.html" aria-label="下一页"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></a>
-        </span>
-      </span>
-    </footer>
-  </div>
+<main class="deck">
+<input class="vh" type="radio" name="step" id="s1" aria-label="第一步，加固老墙" checked><input class="vh" type="radio" name="step" id="s2" aria-label="第二步，立木屋架"><input class="vh" type="radio" name="step" id="s3" aria-label="第三步，封屋面"><input class="vh" type="radio" name="step" id="s4" aria-label="第四步，铺院子">
+<div class="shots">
+<img class="photo shot p1" src="assets/model-shell.webp" width="1920" height="1250" alt="第一步的模型：屋顶拆光，只剩一圈老砖墙">
+<img class="photo shot p2" src="assets/model-frame.webp" width="1920" height="1250" alt="第二步的模型：四道锯齿木屋架立起来了">
+<img class="photo shot p3" src="assets/model-roof.webp" width="1920" height="1250" alt="第三步的模型：屋面和天窗玻璃都装好了，院子还空着">
+<img class="photo shot p4" src="assets/model-whole.webp" width="2400" height="1562" alt="第四步的模型：院子里种了四棵树，红线从马路牵到江边">
+</div>
+<h1 class="at head"><svg class="word" viewBox="0 0 350 207" width="350" height="207" role="img" aria-label="427 天，分四步"><path d="M32.3 84.5V42Q32.3 38.8 32.5 34.4Q32.7 30 32.8 26.6H32.4Q31.1 29.6 29.7 32.6Q28.2 35.6 26.7 38.6L17.1 54.4H54.9V66.3H2.1V55.6L27.7 13.2H46.8V84.5ZM61.5 84.5V75.6Q70.8 67.1 77.7 59.9Q84.5 52.7 88.2 46.5Q91.9 40.2 91.9 34.9Q91.9 31.5 90.7 29.1Q89.6 26.7 87.3 25.4Q85.1 24.1 81.9 24.1Q78.1 24.1 75.1 26.2Q72 28.3 69.3 31.3L60.8 22.8Q65.9 17.4 71.2 14.6Q76.5 11.9 84 11.9Q90.8 11.9 96 14.6Q101.1 17.4 104 22.4Q106.8 27.4 106.8 34.1Q106.8 40.3 103.7 46.8Q100.5 53.4 95.4 59.8Q90.2 66.2 84.3 72.2Q87 71.9 90.2 71.6Q93.5 71.3 95.9 71.3H110.1V84.5ZM132.5 84.5Q133 75.5 134.1 67.8Q135.3 60.2 137.3 53.4Q139.4 46.6 142.8 39.9Q146.2 33.3 151.2 26.2H119.9V13.2H167.9V22.7Q161.8 30.1 158.1 36.9Q154.4 43.6 152.4 50.6Q150.4 57.6 149.6 65.8Q148.7 74 148.2 84.5ZM248.8 44.5Q253.4 57.8 263.2 67.2Q273 76.5 288.8 80.5Q287.3 82 285.6 84Q284 86.1 282.5 88.4Q281 90.6 280 92.4Q268.7 88.8 260.5 82.6Q252.3 76.4 246.6 67.6Q240.9 58.8 236.9 47.5ZM204.1 8.8H280.5V21.9H204.1ZM200.4 37.5H284.3V50.7H200.4ZM234.8 13.2H248.4V31.4Q248.4 37.3 247.5 44Q246.6 50.7 244.2 57.6Q241.7 64.4 236.9 70.9Q232.1 77.5 224.4 83.1Q216.7 88.7 205.2 92.7Q204.4 91.2 202.9 89.1Q201.5 87 199.9 85Q198.2 82.9 196.9 81.8Q207.1 78.3 213.9 73.6Q220.8 68.9 224.9 63.5Q229.1 58.1 231.2 52.4Q233.4 46.8 234.1 41.3Q234.8 35.8 234.8 31.2ZM310 98.5 306.6 90Q312.8 88.3 316 85.1Q319.2 81.8 319.2 78L318.8 68.2L324.2 77.2Q322.9 78.1 321.5 78.7Q320 79.3 318.3 79.3Q314.6 79.3 311.6 76.9Q308.5 74.5 308.5 70.2Q308.5 66 311.5 63.5Q314.5 61.1 318.6 61.1Q324 61.1 326.8 64.8Q329.7 68.5 329.7 74.9Q329.7 83.1 324.5 89.5Q319.3 95.8 310 98.5ZM18.9 149H70V161.6H18.9ZM65.9 149H79.2Q79.2 149 79.2 150Q79.1 151 79.1 152.3Q79.1 153.6 79 154.4Q78.7 165 78.2 172.7Q77.8 180.4 77.2 185.5Q76.6 190.7 75.8 193.7Q75 196.8 73.7 198.3Q71.8 200.8 69.6 201.8Q67.4 202.8 64.5 203.2Q62 203.6 58.2 203.7Q54.3 203.7 50.2 203.6Q50 200.8 48.9 197.1Q47.7 193.4 46 190.8Q49.8 191.1 53.1 191.2Q56.4 191.2 58.2 191.2Q60.7 191.2 62 189.9Q63.1 188.7 63.8 184.5Q64.5 180.3 65 172.2Q65.5 164.1 65.9 151.2ZM29.1 115.1 42.8 118.9Q39.5 127.3 34.8 135.2Q30.1 143 24.8 149.7Q19.4 156.3 13.6 161.2Q12.5 159.7 10.5 157.8Q8.4 155.9 6.4 154Q4.3 152.2 2.7 151Q8.4 147 13.3 141.3Q18.3 135.6 22.4 128.9Q26.4 122.2 29.1 115.1ZM66.5 114.9Q68.7 119.3 71.8 124.2Q74.9 129 78.5 133.6Q82.2 138.1 86.1 142.2Q90 146.3 93.8 149.5Q92.2 150.7 90.2 152.6Q88.2 154.5 86.4 156.5Q84.7 158.6 83.4 160.3Q79.6 156.4 75.6 151.7Q71.6 147 67.8 141.6Q64 136.2 60.6 130.7Q57.2 125.1 54.5 119.5ZM34.5 152.6H47.9Q47.2 160.7 45.7 168.4Q44.3 176.1 40.8 182.9Q37.2 189.7 30.7 195.3Q24.1 200.9 13.3 205Q12.7 203.2 11.3 201.2Q9.9 199.1 8.4 197Q6.8 195 5.3 193.6Q15 190.5 20.6 186Q26.2 181.6 29 176.3Q31.8 170.9 32.8 164.9Q33.9 158.9 34.5 152.6ZM103 122H184.8V200.7H171.4V134.2H115.9V201.5H103ZM109.8 183.1H178.5V195.4H109.8ZM127.1 130.8H139.6Q139.5 140.1 139 147.6Q138.4 155.1 136.8 161.1Q135.1 167.1 131.7 171.7Q128.4 176.3 122.5 179.5Q121.9 177.9 120.7 176Q119.4 174 117.9 172.3Q116.4 170.5 115 169.3Q119.4 166.8 121.9 163.4Q124.3 159.9 125.4 155.3Q126.5 150.7 126.8 144.6Q127.1 138.5 127.1 130.8ZM147.8 132.3H159.6V158.7Q159.6 161.1 160 162.2Q160.3 163.3 161.6 163.3Q162 163.3 162.8 163.3Q163.5 163.3 164.3 163.3Q165 163.3 165.7 163.3Q166.5 163.3 166.9 163.3Q168.3 163.3 170.2 163.1Q172 162.9 173.2 162.6Q173.4 165.2 173.5 168Q173.7 170.7 174 173.1Q172.9 173.6 171 173.7Q169.1 173.9 167.3 173.9Q166.7 173.9 165.6 173.9Q164.5 173.9 163.4 173.9Q162.2 173.9 161.2 173.9Q160.2 173.9 159.6 173.9Q154.7 173.9 152.2 172.2Q149.7 170.5 148.8 167Q147.8 163.6 147.8 158.3ZM217 155.6 229.2 159.8Q226.5 164.2 222.8 168.3Q219.2 172.5 215.1 176.2Q211.1 179.8 207.2 182.6Q206.1 181.3 204.4 179.6Q202.8 177.8 200.9 176Q199.1 174.1 197.7 173.1Q203.1 170 208.4 165.3Q213.7 160.6 217 155.6ZM266.7 156.3 279.2 162Q273.6 172.1 266 179.4Q258.4 186.6 248.9 191.5Q239.3 196.4 227.7 199.6Q216.1 202.8 202.6 204.7Q201.6 201.9 199.9 198.5Q198.1 195.1 196.1 192.6Q213.1 190.6 226.8 186.6Q240.5 182.6 250.6 175.3Q260.6 168.1 266.7 156.3ZM196.6 141.2H283.4V153.3H196.6ZM244.9 121H277.1V132.9H244.9ZM235.8 114H249.5V148.3H235.8ZM209.4 119.9H222.3V147.2H209.4ZM234.1 150.2H247.8V180.8H234.1Z"/></svg></h1>
+<p class="at total"><b>总概算 2,880 万元</b><br>每平方米 4,500 元，含设计咨询 216 万<br>和预备费 144 万</p>
+<div class="at step d1"><h2>加固老墙</h2><p>2027 年 3 月 1 日<br>到 6 月 30 日</p><p><span class="num">122</span> 天<br><span class="num">576</span> 万元</p><p class="why">朽坏的屋面和楼板拆光，老砖墙灌浆，补上缺口。</p></div>
+<div class="at step d2"><h2>立木屋架</h2><p>2027 年 7 月 1 日<br>到 9 月 30 日</p><p><span class="num">92</span> 天<br><span class="num">336</span> 万元</p><p class="why">先搭临时雨棚，再立屋架、铺二层楼板。锯齿照原坡度重做。</p></div>
+<div class="at step d3"><h2>封屋面</h2><p>2027 年 10 月 1 日<br>到 12 月 31 日</p><p><span class="num">92</span> 天<br><span class="num">816</span> 万元</p><p class="why">屋面、天窗和门窗 384 万，机电 432 万。</p></div>
+<div class="at step d4"><h2>铺院子</h2><p>2028 年 1 月 1 日<br>到 4 月 30 日</p><p><span class="num">121</span> 天<br><span class="num">792</span> 万元</p><p class="why">冬天水位低，先做临江那段，春节停工算在内。室内 576 万，院子和步道 216 万。</p></div>
+<div class="at ruler">
+  <ol><li class="y" style="left:0.0px"><span>3 月</span><b>2027 年</b></li><li style="left:126.6px"><span>4 月</span></li><li style="left:249.1px"><span>5 月</span></li><li style="left:375.8px"><span>6 月</span></li><li style="left:498.3px"><span>7 月</span></li><li style="left:624.9px"><span>8 月</span></li><li style="left:751.5px"><span>9 月</span></li><li style="left:874.0px"><span>10 月</span></li><li style="left:1000.7px"><span>11 月</span></li><li style="left:1123.2px"><span>12 月</span></li><li class="y" style="left:1249.8px"><span>1 月</span><b>2028 年</b></li><li style="left:1376.4px"><span>2 月</span></li><li style="left:1494.9px"><span>3 月</span></li><li style="left:1621.5px"><span>4 月</span></li></ol>
+  <div class="base"></div>
+  <div class="thread"><img src="assets/thread-long.webp" width="2400" height="64" alt=""></div>
+  <label class="k1" for="s1" style="left:0.0px;width:498.3px">加固老墙</label><label class="k2" for="s2" style="left:498.3px;width:375.8px">立木屋架</label><label class="k3" for="s3" style="left:874.0px;width:375.8px">封屋面</label><label class="k4" for="s4" style="left:1249.8px;width:494.2px">铺院子，接到江边</label>
+</div>
+<nav class="pager" aria-label="翻页"><span>6 / 8</span><a href="05-program.html" rel="prev"><u>上一页</u></a><a href="07-sustainability.html" rel="next"><u>下一页</u></a></nav>
 </main>
 </body>
 </html>

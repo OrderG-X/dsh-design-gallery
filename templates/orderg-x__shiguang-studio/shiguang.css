@@ -1,0 +1,343 @@
+/* 拾光静谧空间：夜里从天花板往下看。暗木地板、白蜡木桌、一张桌子一盏灯。 */
+@property --x2 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --x3 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --x4 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --sa { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --ea { syntax: "<number>"; inherits: true; initial-value: 0; }
+@view-transition { navigation: auto; }
+:root {
+  --night: #130d09;
+  --cream: #f1e4d0;
+  --dim: #bba78d;
+  --ash: #e3b57c;      /* 灯下的白蜡木 */
+  --ink: #21160e;
+  --cold: #a9c0e0;     /* 窗外 */
+  --miss: #ff9b66;
+  --line: rgb(241 228 208/.17);
+  --u: calc(min(100vw, 430px)/390);
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--night); scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
+body { background: var(--night); color: var(--cream); font: 400 15px/1.45 -apple-system, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+main { position: relative; display: flex; flex-direction: column; max-width: 430px; min-height: 100vh; min-height: 100svh; margin: 0 auto; }
+a { color: inherit; text-decoration: none; }
+i, em { font-style: normal; }
+ul { list-style: none; padding: 0; }
+fieldset { min-width: 0; padding: 0; border: 0; }
+img, svg { display: block; }
+svg { fill: currentColor; }
+label { cursor: pointer; }
+.ids { display: none; }
+.vh, input { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); opacity: 0; white-space: nowrap; }
+a:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+.top { position: relative; z-index: 5; }
+.status { height: 44px; padding: 0 22px 0 32px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
+.status b { font-weight: 600; }
+.status i { display: flex; gap: 5px; align-items: center; }
+.top h1 { height: 44px; padding: 0 106px 0 16px; display: flex; align-items: center; font-size: 17px; font-weight: 600; }
+.back:focus-visible { outline-width: 2px; outline-offset: -6px; border-radius: 6px; }
+.back { width: 44px; height: 44px; margin-left: -12px; display: grid; place-items: center; }
+.back svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.go { position: relative; display: flex; gap: 10px; }
+.cta { flex: 1; min-height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: var(--ash); color: var(--ink); font-size: 17px; font-weight: 600; }
+.cta.alt { background: none; box-shadow: inset 0 0 0 1.500px var(--ash); color: var(--ash); }
+.card { min-height: 48px; padding: 0 14px; display: grid; place-items: center; border-radius: 4px; box-shadow: inset 0 0 0 1.500px var(--line); font-size: 15px; }
+
+/* —— 选座：整间房 —— */
+.word { height: calc(25*var(--u)); width: auto; flex: none; }
+.p-seats .top h1 { padding-bottom: 6px; }
+.p-seats h1 span { margin-left: 10px; font-size: 12px; font-weight: 400; color: var(--dim); white-space: nowrap; }
+.room { position: relative; height: calc(590*var(--u)); margin-top: -88px; }
+.room img { width: 100%; height: 100%; }
+.room em { position: absolute; z-index: 1; left: calc(var(--x)*var(--u)); top: calc(var(--y)*var(--u)); font-size: 12px; line-height: 14px; color: var(--cream); text-shadow: 0 0 4px #000; pointer-events: none; }
+.room .cold { color: #d3e2f7; }
+.veil { position: absolute; inset: 0; background: #0b0705; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.seat { position: absolute; left: calc(var(--x)*var(--u)); top: calc(var(--y)*var(--u)); width: calc(74*var(--u)); height: calc(101.8*var(--u)); }
+.lamp { --t: 2; --b: 24; --side: 0%; --far: 100%; --cy: calc(14*var(--u)); position: absolute; left: calc(-12*var(--u)); right: calc(-12*var(--u)); top: calc(-1*var(--t)*var(--u)); bottom: calc(-1*var(--b)*var(--u)); opacity: 0; transition: opacity .55s cubic-bezier(.3, 0, .2, 1); pointer-events: none;
+  background: url(assets/room-lit.webp) calc((12 - var(--x))*var(--u)) calc((var(--t) - var(--y))*var(--u))/calc(390*var(--u)) calc(590*var(--u)) no-repeat;
+  --m: linear-gradient(#000 0 0) 50% var(--side)/calc(77*var(--u)) calc(66.500*var(--u)) no-repeat, radial-gradient(calc(49*var(--u)) calc(47*var(--u)) at 50% var(--cy), #000 58%, rgb(0 0 0/.36) 80%, transparent) 50% var(--far)/100% calc(100% - 66.400*var(--u)) no-repeat; -webkit-mask: var(--m); mask: var(--m); }
+.up .lamp { --t: 24; --b: 2; --side: 100%; --far: 0%; --cy: calc(100% - 14*var(--u)); }
+.seat:has(:checked) .lamp { opacity: 1; view-transition-name: desk; }
+.seat b { position: absolute; left: 50%; top: 40%; translate: -50% -50%; padding: 1px 6px; border-radius: 3px; font-size: 14px; line-height: 18px; font-weight: 600; transition: color .3s, opacity .3s; }
+.up b { top: 60%; }
+.busy b { opacity: 0; }
+.seat:has(:checked) b { opacity: 1; background: var(--cream); color: var(--ink); }
+.busy:has(:checked) b { top: 84%; }
+.busy.up:has(:checked) b { top: 16%; }
+.room .seat:has(#C3:checked) b { left: 74%; top: 85%; }   /* 别盖住椅背上的围巾 */
+.seat:has(:focus-visible) { outline: 3px solid var(--cream); outline-offset: 1px; border-radius: 3px; }
+/* 筛：不符合的暗下去，符合的空位灯先亮一半 */
+body:has(.want :checked) .veil { opacity: .74; }
+body:has(.want :checked) .free .lamp { opacity: .6; }
+body:has(#f-win:checked) .free:not(.win, :has(:checked)) .lamp, body:has(#f-plug:checked) .free:not(.plug, :has(:checked)) .lamp, body:has(#f-far:checked) .free:not(.far, :has(:checked)) .lamp { opacity: 0; }
+body:has(#f-win:checked) .free:not(.win, :has(:checked)) b, body:has(#f-plug:checked) .free:not(.plug, :has(:checked)) b, body:has(#f-far:checked) .free:not(.far, :has(:checked)) b { opacity: .45; }
+body .room .free:has(:checked) .lamp { opacity: 1; }
+
+.panel { position: relative; flex: 1; display: flex; flex-direction: column; padding: 0 16px 40px; }
+.want { display: flex; align-items: center; gap: 18px; height: 44px; border-bottom: 1px solid var(--line); }
+.want label { height: 44px; padding: 0 8px; margin: 0 -8px; display: flex; align-items: center; gap: 7px; font-size: 15px; color: var(--dim); white-space: nowrap; }
+.want i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1.500px var(--dim); }
+.want label:has(:checked) { color: var(--cream); font-weight: 600; }
+.want label:has(:checked) i { background: var(--ash); box-shadow: none; }
+.want label:has(:focus-visible) { outline: 2px solid var(--cream); outline-offset: -2px; border-radius: 6px; }
+.p-seats { counter-reset: n m; }
+.free { counter-increment: n m; }
+body:has(#f-win:checked) .free:not(.win), body:has(#f-plug:checked) .free:not(.plug), body:has(#f-far:checked) .free:not(.far) { counter-increment: n; }
+.count { margin-left: auto; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.count::before { content: "空 " counter(n) " 张"; }
+body:has(.want :checked) .count::before { content: counter(m) "/" counter(n) " 张符合"; }
+.info { display: none; gap: 16px; align-items: flex-start; padding: 13px 0 12px; min-height: 104px; }
+.info .no { flex: none; width: auto; height: 50px; margin-top: 3px; }
+.info h2 { display: flex; flex-wrap: wrap; column-gap: 14px; font-size: 17px; line-height: 24px; font-weight: 600; }
+.info p { font-size: 14px; line-height: 21px; color: var(--dim); }
+body:has(#f-win:checked) .miss.k-win, body:has(#f-plug:checked) .miss.k-plug, body:has(#f-far:checked) .miss.k-far { color: var(--miss); text-decoration: underline; text-underline-offset: 4px; }
+.p-seats .go { margin-top: auto; }
+.p-seats .cta { display: none; }
+body:has(#A1:checked) :is(.i-A1,.a-A1),body:has(#B1:checked) :is(.i-B1,.a-B1),body:has(#C1:checked) :is(.i-C1,.a-C1),body:has(#D1:checked) :is(.i-D1,.a-D1),body:has(#A2:checked) :is(.i-A2,.a-A2),body:has(#B2:checked) :is(.i-B2,.a-B2),body:has(#C2:checked) :is(.i-C2,.a-C2),body:has(#D2:checked) :is(.i-D2,.a-D2),body:has(#A3:checked) :is(.i-A3,.a-A3),body:has(#B3:checked) :is(.i-B3,.a-B3),body:has(#C3:checked) :is(.i-C3,.a-C3),body:has(#D3:checked) :is(.i-D3,.a-D3),body:has(#A4:checked) :is(.i-A4,.a-A4),body:has(#B4:checked) :is(.i-B4,.a-B4),body:has(#C4:checked) :is(.i-C4,.a-C4),body:has(#D4:checked) :is(.i-D4,.a-D4){display:flex}
+
+/* —— 时段：同一张桌子，光从左走到右 —— */
+body { --S: 14; --E: 19; --o: 0; --K: 0; --sn: "A2"; }
+.p-time .no { height: 27px; width: auto; }
+.who { display: flex; align-items: center; gap: 12px; }
+.who small { font-size: 14px; font-weight: 400; color: var(--cream); }
+.p-time .top { text-shadow: 0 1px 4px #000; }
+.stage { --h: calc(var(--E) - var(--S)); position: relative; height: calc(448.500*var(--u)); margin-top: -88px; overflow: hidden; isolation: isolate; view-transition-name: desk; transition: --x2 .7s, --x3 .7s, --x4 .7s, --sa .7s, --ea .7s; --sa: calc(var(--S) + var(--o)); --ea: var(--E);
+  --x2: clamp(0, calc((13 - var(--S) + var(--o)*-2)/var(--h)), 1); --x3: clamp(0, calc((16 - var(--S) - var(--o)*2)/var(--h)), 1); --x4: clamp(0, calc((18 - var(--S) - var(--o)*2)/var(--h)), 1); }
+.sl { position: absolute; inset: 0; }
+.sl img { width: 100%; height: 100%; }
+body:has(:is([id^="A3"], [id^="D1"]):target) .sl img { transform: scaleX(-1); }
+.s2, .s3, .s4 { --p: calc((.043 + var(--x)*.914 + max(0, var(--x) - .99)*10 - max(0, .01 - var(--x))*10)*100%); -webkit-mask: linear-gradient(90deg, transparent calc(var(--p) - .5%), #000 calc(var(--p) + .5%)); mask: linear-gradient(90deg, transparent calc(var(--p) - .5%), #000 calc(var(--p) + .5%)); }
+.s2, .t2 { --x: var(--x2); } .s3, .t3 { --x: var(--x3); } .s4, .t4 { --x: var(--x4); }
+.in { opacity: 0; mix-blend-mode: screen; }
+body:has(:is([id^="B4"], [id^="C4"], [id^="D1"], [id^="D2"]):target) .in { opacity: 1; }
+body:has(:is([id^="B4"], [id^="C4"], [id^="D1"], [id^="D2"]):target) :is(.d1, .s2, .s3) img { filter: brightness(.8) saturate(1.15); }
+.stage::after { content: ""; position: absolute; inset: auto 0 0; height: 70px; background: linear-gradient(transparent, var(--night) 88%); }
+.t0, .tk { position: absolute; z-index: 1; bottom: 12px; padding-left: 7px; border-left: 1.500px solid var(--cream); font-size: 13px; line-height: 16px; font-weight: 600; text-shadow: 0 0 4px #000, 0 1px 8px #000; }
+.t0 { left: 16px; }
+.t0::before { counter-reset: a var(--S); content: counter(a) ":00"; }
+.tk::before { content: ""; position: absolute; left: -1.500px; bottom: 100%; width: 1px; height: calc(300*var(--u)); background: linear-gradient(0deg, var(--cream), rgb(241 228 208/.28) 30%, transparent); }
+.tk { left: calc((.043 + var(--x)*.914)*100%); opacity: clamp(0, calc(min(var(--x), 1 - var(--x))*40), clamp(0, calc(1 - 25*max(var(--sa) - var(--S) - var(--o), var(--S) + var(--o) - var(--sa), var(--ea) - var(--E), var(--E) - var(--ea))), 1)); }   /* 换时段时光在走，旧刻度先藏掉，走到位再出来 */
+
+.time { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); margin: 4px 16px 0; }
+.d1, .d2 { font-size: 13px; color: var(--dim); white-space: nowrap; }
+.d1 b, .d2 b { margin-right: 8px; font-size: 15px; font-weight: 600; color: var(--cream); }
+.d1 { grid-column: 1/5; align-self: center; }
+.d2 { grid-column: 1/-1; padding: 8px 0 5px; }
+.d2 span { float: right; line-height: 22px; }
+.cell { --on: clamp(0, min(var(--i) - var(--S) + var(--o) + 1, var(--E) - var(--o) - var(--i)), 1); position: relative; grid-column: var(--g); height: 48px; background: url(assets/hours.webp) calc(var(--c)*100%/6) calc(var(--r)*100%)/700% 200%; }
+.cell::before { content: ""; position: absolute; inset: 0; background: #150e09; opacity: calc(.74*(1 - var(--on))); box-shadow: inset -1px -1px 0 rgb(241 228 208/.22); transition: opacity .3s; }
+.cell b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 17px; font-weight: 600; color: color-mix(in srgb, var(--ink) calc(var(--on)*100%), var(--cream)); }
+.cell label { position: absolute; inset: 0; }
+.cell label[class] { visibility: hidden; z-index: 1; }
+.time:has(:focus-visible) .cell { outline: calc(var(--on)*3px) solid #fff; outline-offset: -3px; }
+.time:has(:focus-visible) .cell { z-index: calc(var(--on)); }
+.bill { padding: 13px 16px 0; }
+.sum { display: flex; align-items: baseline; gap: 8px; font-size: 20px; line-height: 26px; font-weight: 600; }
+.sum b { font-weight: 600; }
+.day::before { content: "明天"; }
+.rng::before { counter-reset: a var(--S) b var(--E); content: counter(a) ":00 到 " counter(b) ":00"; }
+.hrs::before { counter-reset: h calc(var(--E) - var(--S)); content: counter(h) " 小时"; }
+.sum .hrs { margin-left: auto; }
+.pay { display: flex; align-items: center; gap: 14px; margin: 8px 0 12px; }
+.pay p { font-size: 14px; line-height: 20px; color: var(--dim); }
+.strip { flex: none; display: flex; padding: 4px 6px; background: url(assets/stub.webp) 0 0/auto 110%; box-shadow: 0 2px 5px #000; }
+.strip i { --p: clamp(0, var(--E) - var(--S) - var(--k) + 1, 1); position: relative; width: 28px; height: 32px; }
+.strip i::before { content: ""; position: absolute; left: 4px; top: 6px; width: 20px; height: 20px; border-radius: 50%; border: 1.500px dashed rgb(33 22 14/.55); }
+.strip i::after, .stub i::after, .holes i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 32px; height: 32px; margin: -16px; background: url(assets/punch.webp) calc(var(--v, var(--k))*-32px) 0/192px 32px; opacity: var(--p, 1); transition: opacity .18s; }
+.use::before { counter-reset: u min(4, calc(var(--E) - var(--S))); content: "抵 " counter(u) " 小时"; color: var(--cream); font-weight: 600; }
+.more, .rest, .just { display: none; }
+.more { color: var(--cream); font-weight: 600; }
+.more::before { counter-reset: q calc(var(--E) - var(--S) - 4) y calc((var(--E) - var(--S) - 4)*12); content: "另付 " counter(q) " 小时，¥" counter(y); }
+.rest::before { counter-reset: l calc(4 - var(--E) + var(--S)); content: "不用另付钱，抵完剩 " counter(l) " 小时"; }
+.p-time .go { margin-top: auto; padding: 0 16px 40px; }
+.cta-g { flex: 1; display: flex; }
+.cta-g a { display: none; flex: 1; min-height: 48px; align-items: center; justify-content: center; border-radius: 4px; background: var(--ash); color: var(--ink); font-size: 17px; font-weight: 600; }
+body:has(.ids [id*="-n"]:target){--o:24}
+body:has(.ids [id*="-n20-"]:target){--S:20}
+body:has(.ids [id*="-n21-"]:target){--S:21}
+body:has(.ids [id*="-n22-"]:target){--S:22}
+body:has(.ids [id*="-d9-"]:target){--S:9}
+body:has(.ids [id*="-d10-"]:target){--S:10}
+body:has(.ids [id*="-d11-"]:target){--S:11}
+body:has(.ids [id*="-d12-"]:target){--S:12}
+body:has(.ids [id*="-d13-"]:target){--S:13}
+body:has(.ids [id*="-d14-"]:target){--S:14}
+body:has(.ids [id*="-d15-"]:target){--S:15}
+body:has(.ids [id*="-d16-"]:target){--S:16}
+body:has(.ids [id*="-d17-"]:target){--S:17}
+body:has(.ids [id*="-d18-"]:target){--S:18}
+body:has(.ids [id*="-d19-"]:target){--S:19}
+body:has(.ids [id*="-d20-"]:target){--S:20}
+body:has(.ids [id*="-d21-"]:target){--S:21}
+body:has(.ids [id*="-d22-"]:target){--S:22}
+body:has(.ids [id$="-10"]:target){--E:10}
+body:has(.ids [id$="-11"]:target){--E:11}
+body:has(.ids [id$="-12"]:target){--E:12}
+body:has(.ids [id$="-13"]:target){--E:13}
+body:has(.ids [id$="-14"]:target){--E:14}
+body:has(.ids [id$="-15"]:target){--E:15}
+body:has(.ids [id$="-16"]:target){--E:16}
+body:has(.ids [id$="-17"]:target){--E:17}
+body:has(.ids [id$="-18"]:target){--E:18}
+body:has(.ids [id$="-19"]:target){--E:19}
+body:has(.ids [id$="-20"]:target){--E:20}
+body:has(.ids [id$="-21"]:target){--E:21}
+body:has(.ids [id$="-22"]:target){--E:22}
+body:has(.ids [id$="-23"]:target){--E:23}
+body:has(.time [id^="n2"]:checked){--o:24}
+body:has(.time [id^="d"]:checked){--o:0}
+body:has(.time [id^="n20-"]:checked){--S:20}
+.time:has(#n20-21:checked) .sn20{visibility:visible}
+body:has(.time [id^="n21-"]:checked){--S:21}
+.time:has(#n21-22:checked) .sn21{visibility:visible}
+body:has(.time [id^="n22-"]:checked){--S:22}
+.time:has(#n22-23:checked) .sn22{visibility:visible}
+body:has(.time [id^="d9-"]:checked){--S:9}
+.time:has(#d9-10:checked) .sd9{visibility:visible}
+body:has(.time [id^="d10-"]:checked){--S:10}
+.time:has(#d10-11:checked) .sd10{visibility:visible}
+body:has(.time [id^="d11-"]:checked){--S:11}
+.time:has(#d11-12:checked) .sd11{visibility:visible}
+body:has(.time [id^="d12-"]:checked){--S:12}
+.time:has(#d12-13:checked) .sd12{visibility:visible}
+body:has(.time [id^="d13-"]:checked){--S:13}
+.time:has(#d13-14:checked) .sd13{visibility:visible}
+body:has(.time [id^="d14-"]:checked){--S:14}
+.time:has(#d14-15:checked) .sd14{visibility:visible}
+body:has(.time [id^="d15-"]:checked){--S:15}
+.time:has(#d15-16:checked) .sd15{visibility:visible}
+body:has(.time [id^="d16-"]:checked){--S:16}
+.time:has(#d16-17:checked) .sd16{visibility:visible}
+body:has(.time [id^="d17-"]:checked){--S:17}
+.time:has(#d17-18:checked) .sd17{visibility:visible}
+body:has(.time [id^="d18-"]:checked){--S:18}
+.time:has(#d18-19:checked) .sd18{visibility:visible}
+body:has(.time [id^="d19-"]:checked){--S:19}
+.time:has(#d19-20:checked) .sd19{visibility:visible}
+body:has(.time [id^="d20-"]:checked){--S:20}
+.time:has(#d20-21:checked) .sd20{visibility:visible}
+body:has(.time [id^="d21-"]:checked){--S:21}
+.time:has(#d21-22:checked) .sd21{visibility:visible}
+body:has(.time [id^="d22-"]:checked){--S:22}
+.time:has(#d22-23:checked) .sd22{visibility:visible}
+body:has(.time [id$="-10"]:checked){--E:10}
+body:has(.time [id$="-11"]:checked){--E:11}
+body:has(.time [id$="-12"]:checked){--E:12}
+body:has(.time [id$="-13"]:checked){--E:13}
+body:has(.time [id$="-14"]:checked){--E:14}
+body:has(.time [id$="-15"]:checked){--E:15}
+body:has(.time [id$="-16"]:checked){--E:16}
+body:has(.time [id$="-17"]:checked){--E:17}
+body:has(.time [id$="-18"]:checked){--E:18}
+body:has(.time [id$="-19"]:checked){--E:19}
+body:has(.time [id$="-20"]:checked){--E:20}
+body:has(.time [id$="-21"]:checked){--E:21}
+body:has(.time [id$="-22"]:checked){--E:22}
+body:has(.time [id$="-23"]:checked){--E:23}
+body:has(#n20-21:checked) .n20-21,body:has(#n20-22:checked) .n20-22,body:has(#n20-23:checked) .n20-23,body:has(#n21-22:checked) .n21-22,body:has(#n21-23:checked) .n21-23,body:has(#n22-23:checked) .n22-23,body:has(#d9-10:checked) .d9-10,body:has(#d9-11:checked) .d9-11,body:has(#d9-12:checked) .d9-12,body:has(#d9-13:checked) .d9-13,body:has(#d9-14:checked) .d9-14,body:has(#d9-15:checked) .d9-15,body:has(#d10-11:checked) .d10-11,body:has(#d10-12:checked) .d10-12,body:has(#d10-13:checked) .d10-13,body:has(#d10-14:checked) .d10-14,body:has(#d10-15:checked) .d10-15,body:has(#d10-16:checked) .d10-16,body:has(#d11-12:checked) .d11-12,body:has(#d11-13:checked) .d11-13,body:has(#d11-14:checked) .d11-14,body:has(#d11-15:checked) .d11-15,body:has(#d11-16:checked) .d11-16,body:has(#d11-17:checked) .d11-17,body:has(#d12-13:checked) .d12-13,body:has(#d12-14:checked) .d12-14,body:has(#d12-15:checked) .d12-15,body:has(#d12-16:checked) .d12-16,body:has(#d12-17:checked) .d12-17,body:has(#d12-18:checked) .d12-18,body:has(#d13-14:checked) .d13-14,body:has(#d13-15:checked) .d13-15,body:has(#d13-16:checked) .d13-16,body:has(#d13-17:checked) .d13-17,body:has(#d13-18:checked) .d13-18,body:has(#d13-19:checked) .d13-19,body:has(#d14-15:checked) .d14-15,body:has(#d14-16:checked) .d14-16,body:has(#d14-17:checked) .d14-17,body:has(#d14-18:checked) .d14-18,body:has(#d14-19:checked) .d14-19,body:has(#d14-20:checked) .d14-20,body:has(#d15-16:checked) .d15-16,body:has(#d15-17:checked) .d15-17,body:has(#d15-18:checked) .d15-18,body:has(#d15-19:checked) .d15-19,body:has(#d15-20:checked) .d15-20,body:has(#d15-21:checked) .d15-21,body:has(#d16-17:checked) .d16-17,body:has(#d16-18:checked) .d16-18,body:has(#d16-19:checked) .d16-19,body:has(#d16-20:checked) .d16-20,body:has(#d16-21:checked) .d16-21,body:has(#d16-22:checked) .d16-22,body:has(#d17-18:checked) .d17-18,body:has(#d17-19:checked) .d17-19,body:has(#d17-20:checked) .d17-20,body:has(#d17-21:checked) .d17-21,body:has(#d17-22:checked) .d17-22,body:has(#d17-23:checked) .d17-23,body:has(#d18-19:checked) .d18-19,body:has(#d18-20:checked) .d18-20,body:has(#d18-21:checked) .d18-21,body:has(#d18-22:checked) .d18-22,body:has(#d18-23:checked) .d18-23,body:has(#d19-20:checked) .d19-20,body:has(#d19-21:checked) .d19-21,body:has(#d19-22:checked) .d19-22,body:has(#d19-23:checked) .d19-23,body:has(#d20-21:checked) .d20-21,body:has(#d20-22:checked) .d20-22,body:has(#d20-23:checked) .d20-23,body:has(#d21-22:checked) .d21-22,body:has(#d21-23:checked) .d21-23,body:has(#d22-23:checked) .d22-23{display:flex}
+body:not(:has(.time :checked:not(#z))):has([id$="-n20-21"]:target) .n20-21,body:not(:has(.time :checked:not(#z))):has([id$="-n20-22"]:target) .n20-22,body:not(:has(.time :checked:not(#z))):has([id$="-n20-23"]:target) .n20-23,body:not(:has(.time :checked:not(#z))):has([id$="-n21-22"]:target) .n21-22,body:not(:has(.time :checked:not(#z))):has([id$="-n21-23"]:target) .n21-23,body:not(:has(.time :checked:not(#z))):has([id$="-n22-23"]:target) .n22-23,body:not(:has(.time :checked:not(#z))):has([id$="-d9-10"]:target) .d9-10,body:not(:has(.time :checked:not(#z))):has([id$="-d9-11"]:target) .d9-11,body:not(:has(.time :checked:not(#z))):has([id$="-d9-12"]:target) .d9-12,body:not(:has(.time :checked:not(#z))):has([id$="-d9-13"]:target) .d9-13,body:not(:has(.time :checked:not(#z))):has([id$="-d9-14"]:target) .d9-14,body:not(:has(.time :checked:not(#z))):has([id$="-d9-15"]:target) .d9-15,body:not(:has(.time :checked:not(#z))):has([id$="-d10-11"]:target) .d10-11,body:not(:has(.time :checked:not(#z))):has([id$="-d10-12"]:target) .d10-12,body:not(:has(.time :checked:not(#z))):has([id$="-d10-13"]:target) .d10-13,body:not(:has(.time :checked:not(#z))):has([id$="-d10-14"]:target) .d10-14,body:not(:has(.time :checked:not(#z))):has([id$="-d10-15"]:target) .d10-15,body:not(:has(.time :checked:not(#z))):has([id$="-d10-16"]:target) .d10-16,body:not(:has(.time :checked:not(#z))):has([id$="-d11-12"]:target) .d11-12,body:not(:has(.time :checked:not(#z))):has([id$="-d11-13"]:target) .d11-13,body:not(:has(.time :checked:not(#z))):has([id$="-d11-14"]:target) .d11-14,body:not(:has(.time :checked:not(#z))):has([id$="-d11-15"]:target) .d11-15,body:not(:has(.time :checked:not(#z))):has([id$="-d11-16"]:target) .d11-16,body:not(:has(.time :checked:not(#z))):has([id$="-d11-17"]:target) .d11-17,body:not(:has(.time :checked:not(#z))):has([id$="-d12-13"]:target) .d12-13,body:not(:has(.time :checked:not(#z))):has([id$="-d12-14"]:target) .d12-14,body:not(:has(.time :checked:not(#z))):has([id$="-d12-15"]:target) .d12-15,body:not(:has(.time :checked:not(#z))):has([id$="-d12-16"]:target) .d12-16,body:not(:has(.time :checked:not(#z))):has([id$="-d12-17"]:target) .d12-17,body:not(:has(.time :checked:not(#z))):has([id$="-d12-18"]:target) .d12-18,body:not(:has(.time :checked:not(#z))):has([id$="-d13-14"]:target) .d13-14,body:not(:has(.time :checked:not(#z))):has([id$="-d13-15"]:target) .d13-15,body:not(:has(.time :checked:not(#z))):has([id$="-d13-16"]:target) .d13-16,body:not(:has(.time :checked:not(#z))):has([id$="-d13-17"]:target) .d13-17,body:not(:has(.time :checked:not(#z))):has([id$="-d13-18"]:target) .d13-18,body:not(:has(.time :checked:not(#z))):has([id$="-d13-19"]:target) .d13-19,body:not(:has(.time :checked:not(#z))):has([id$="-d14-15"]:target) .d14-15,body:not(:has(.time :checked:not(#z))):has([id$="-d14-16"]:target) .d14-16,body:not(:has(.time :checked:not(#z))):has([id$="-d14-17"]:target) .d14-17,body:not(:has(.time :checked:not(#z))):has([id$="-d14-18"]:target) .d14-18,body:not(:has(.time :checked:not(#z))):has([id$="-d14-19"]:target) .d14-19,body:not(:has(.time :checked:not(#z))):has([id$="-d14-20"]:target) .d14-20,body:not(:has(.time :checked:not(#z))):has([id$="-d15-16"]:target) .d15-16,body:not(:has(.time :checked:not(#z))):has([id$="-d15-17"]:target) .d15-17,body:not(:has(.time :checked:not(#z))):has([id$="-d15-18"]:target) .d15-18,body:not(:has(.time :checked:not(#z))):has([id$="-d15-19"]:target) .d15-19,body:not(:has(.time :checked:not(#z))):has([id$="-d15-20"]:target) .d15-20,body:not(:has(.time :checked:not(#z))):has([id$="-d15-21"]:target) .d15-21,body:not(:has(.time :checked:not(#z))):has([id$="-d16-17"]:target) .d16-17,body:not(:has(.time :checked:not(#z))):has([id$="-d16-18"]:target) .d16-18,body:not(:has(.time :checked:not(#z))):has([id$="-d16-19"]:target) .d16-19,body:not(:has(.time :checked:not(#z))):has([id$="-d16-20"]:target) .d16-20,body:not(:has(.time :checked:not(#z))):has([id$="-d16-21"]:target) .d16-21,body:not(:has(.time :checked:not(#z))):has([id$="-d16-22"]:target) .d16-22,body:not(:has(.time :checked:not(#z))):has([id$="-d17-18"]:target) .d17-18,body:not(:has(.time :checked:not(#z))):has([id$="-d17-19"]:target) .d17-19,body:not(:has(.time :checked:not(#z))):has([id$="-d17-20"]:target) .d17-20,body:not(:has(.time :checked:not(#z))):has([id$="-d17-21"]:target) .d17-21,body:not(:has(.time :checked:not(#z))):has([id$="-d17-22"]:target) .d17-22,body:not(:has(.time :checked:not(#z))):has([id$="-d17-23"]:target) .d17-23,body:not(:has(.time :checked:not(#z))):has([id$="-d18-19"]:target) .d18-19,body:not(:has(.time :checked:not(#z))):has([id$="-d18-20"]:target) .d18-20,body:not(:has(.time :checked:not(#z))):has([id$="-d18-21"]:target) .d18-21,body:not(:has(.time :checked:not(#z))):has([id$="-d18-22"]:target) .d18-22,body:not(:has(.time :checked:not(#z))):has([id$="-d18-23"]:target) .d18-23,body:not(:has(.time :checked:not(#z))):has([id$="-d19-20"]:target) .d19-20,body:not(:has(.time :checked:not(#z))):has([id$="-d19-21"]:target) .d19-21,body:not(:has(.time :checked:not(#z))):has([id$="-d19-22"]:target) .d19-22,body:not(:has(.time :checked:not(#z))):has([id$="-d19-23"]:target) .d19-23,body:not(:has(.time :checked:not(#z))):has([id$="-d20-21"]:target) .d20-21,body:not(:has(.time :checked:not(#z))):has([id$="-d20-22"]:target) .d20-22,body:not(:has(.time :checked:not(#z))):has([id$="-d20-23"]:target) .d20-23,body:not(:has(.time :checked:not(#z))):has([id$="-d21-22"]:target) .d21-22,body:not(:has(.time :checked:not(#z))):has([id$="-d21-23"]:target) .d21-23,body:not(:has(.time :checked:not(#z))):has([id$="-d22-23"]:target) .d22-23,body:not(:has(.time :checked:not(#z))):not(:has(.ids [id*="-"]:target)) .d14-19{display:flex}
+body:has(.time :is(.h5,.h6):checked) .more,body:not(:has(.time :checked:not(#z))):has(.ids :is(.h5,.h6):target) .more,body:not(:has(.time :checked:not(#z))):not(:has(.ids [id*="-"]:target)) .more{display:inline}
+body:has(.time :is(.h1,.h2,.h3):checked) .rest,body:not(:has(.time :checked:not(#z))):has(.ids :is(.h1,.h2,.h3):target) .rest{display:inline}
+body:has(.time :is(.h4):checked) .just,body:not(:has(.time :checked:not(#z))):has(.ids :is(.h4):target) .just{display:inline}
+body:has(.ids [id*="-n"]:target) .day::before,body:has(.time [id^="n2"]:checked) .day::before{content:"今晚"}
+body:has(.time [id^="d"]:checked) .day::before{content:"明天"}
+
+/* —— 凭证：厚纸卡夹在铜夹上 —— */
+.p-pass main { background: url(assets/card.webp) 0 0/100% auto no-repeat; }
+.p-pass main::before { content: ""; position: absolute; inset: calc(604*var(--u)) 0 0; background: linear-gradient(transparent, var(--night) calc(186*var(--u))); }
+.p-pass .top { text-shadow: 0 1px 4px #000; }
+.paper { position: relative; height: calc(536*var(--u)); color: var(--ink); }
+.paper > * { position: absolute; left: calc(38*var(--u)); }
+.when, .big, .paper dl, .rng3, .cardno { mix-blend-mode: multiply; }
+.paper::after { content: ""; position: absolute; left: calc(24*var(--u)); right: calc(24*var(--u)); top: calc(128*var(--u)); height: calc(216*var(--u)); background: url(assets/ink.webp) 0 0/180px; pointer-events: none; }
+.when { top: calc(104*var(--u)); font-size: 15px; }
+.when b { margin-right: 10px; }
+.when b::before { content: "明天 12 月 23 日 周三"; }
+body:has([id*="-n"]:target) .when b::before { content: "今晚 12 月 22 日 周二"; }
+.big { top: calc(140*var(--u)); height: calc(104*var(--u)); width: auto; }
+.paper dl { left: calc(240*var(--u)); top: calc(136*var(--u)); }
+dt { font-size: 13px; line-height: calc(16*var(--u)); }
+dd { height: calc(32*var(--u)); margin: calc(4*var(--u)) 0 calc(10*var(--u)); }
+.clk { height: 100%; width: auto; }
+.rng3 { top: calc(266*var(--u)); right: calc(38*var(--u)); display: grid; grid-template-columns: auto auto 1fr; column-gap: calc(9*var(--u)); font-size: clamp(18px, calc(21*var(--u)), 21px); line-height: 28px; font-weight: 600; white-space: nowrap; }
+.rng3 .paid { justify-self: end; font-size: clamp(14px, calc(15*var(--u)), 15px); }
+.paid::before { counter-reset: y calc((var(--E) - var(--S) - 4)*12); content: "已付 ¥" counter(y); }
+body:has(:is(.h1, .h2, .h3, .h4):target) .paid::before { content: "次卡全抵"; }
+.rng3 small { grid-column: 1/-1; font-size: 14px; line-height: 20px; font-weight: 400; }
+.cardno { top: calc(346*var(--u)); right: calc(38*var(--u)); display: flex; justify-content: space-between; padding-top: calc(10*var(--u)); border-top: 1.500px solid var(--ink); font-size: 15px; }
+.left3::before { counter-reset: l calc(4 - min(var(--K), 4)); content: "剩 " counter(l) " 孔"; font-weight: 600; }
+.holes { left: calc(35*var(--u)); top: calc(388*var(--u)); display: grid; grid-template-columns: repeat(10, calc(32*var(--u))); }
+.holes i { --p: 1; position: relative; height: calc(42*var(--u)); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--ink); }
+.holes .new { --p: clamp(0, var(--K) + 16 + 1 - var(--k), 1); --q: clamp(0, var(--E) - var(--S) + 16 + 1 - var(--k), 1); }
+.holes .new::before { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; border: 1.500px solid var(--ink); opacity: calc((.35 + .65*var(--q))*(1 - var(--p))); }
+.walk, .past { position: relative; padding: 0 16px; }
+.p-pass h2 { font-size: 17px; line-height: 24px; font-weight: 600; }
+.hours { display: flex; margin-top: 10px; }
+.hours label { flex: 1; --on: clamp(0, var(--K) - var(--j) + 1, 1); position: relative; height: 46px; display: grid; place-items: center; background: color-mix(in srgb, var(--ash) calc(var(--on)*100%), #21170f); color: color-mix(in srgb, var(--ink) calc(var(--on)*100%), var(--cream)); box-shadow: inset -1px 0 0 rgb(241 228 208/.18); transition: background .25s; }
+.hours b { font-size: 15px; font-weight: 600; }
+.hours label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; z-index: 1; }
+.k0 { --j: 0; } .k1 { --j: 1; } .k2 { --j: 2; } .k3 { --j: 3; } .k4 { --j: 4; } .k5 { --j: 5; } .k6 { --j: 6; }
+.hours b::before { counter-reset: t calc(var(--S) + var(--j)); content: counter(t) ":00"; }
+.say { margin-top: 10px; font-size: 15px; line-height: 22px; min-height: 22px; }
+.sn::before { content: var(--sn); }
+.y0 .st::before { counter-reset: t var(--S); content: counter(t) ":00"; }
+.y1, .y2, body:has(.hours :checked):not(:has(#k0:checked)) .y0 { display: none; }
+body:has(:is(#k1, #k2, #k3, #k4):checked) .y1, body:has(:is(#k5, #k6):checked) .y2 { display: inline; }
+.y1::before { counter-reset: a var(--K) b calc(16 + var(--K)) c calc(4 - var(--K)); content: "坐满 " counter(a) " 小时，打到第 " counter(b) " 孔，次卡剩 " counter(c) " 小时。"; }
+body:has(#k4:checked) .y1::before { counter-reset: a var(--K) b calc(16 + var(--K)); content: "坐满 " counter(a) " 小时，打到第 " counter(b) " 孔，次卡刚好打完。"; }
+.y2::before { counter-reset: a calc(var(--K) - 4) b calc((var(--K) - 4)*12); content: "次卡打完了。多坐的 " counter(a) " 小时付过 ¥" counter(b) "，不打孔。"; }
+.past { margin-top: 30px; padding-bottom: 40px; }
+.past li { display: grid; grid-template-columns: 186px 1fr; align-items: center; height: 58px; }
+.past ul { margin: 8px 0 18px -16px; }
+.stub { justify-self: start; display: flex; width: calc(var(--n)*30px + 22px); padding: 4px 8px 4px 14px; background: url(assets/stub.webp) calc(var(--n)*-37px) 0/auto 100%; box-shadow: 0 2px 6px #000; }
+.stub i { position: relative; width: 30px; height: 32px; }
+.past p { font-size: 13px; line-height: 19px; color: var(--dim); white-space: nowrap; }
+.past p b { display: block; font-size: 15px; line-height: 21px; font-weight: 600; color: var(--cream); }
+.p-pass .big, .p-pass .cta { display: flex; }
+body:not(:has([id*="-n9-"]:target,[id*="-d9-"]:target)) .c9{display:none}
+body:not(:has([id*="-n10-"]:target,[id*="-d10-"]:target)) .c10{display:none}
+body:not(:has([id*="-n11-"]:target,[id*="-d11-"]:target)) .c11{display:none}
+body:not(:has([id*="-n12-"]:target,[id*="-d12-"]:target)) .c12{display:none}
+body:not(:has([id*="-n13-"]:target,[id*="-d13-"]:target)) .c13{display:none}
+body:has(.ids :target):not(:has([id*="-d14-"]:target)) .c14{display:none}
+body:not(:has([id*="-n15-"]:target,[id*="-d15-"]:target)) .c15{display:none}
+body:not(:has([id*="-n16-"]:target,[id*="-d16-"]:target)) .c16{display:none}
+body:not(:has([id*="-n17-"]:target,[id*="-d17-"]:target)) .c17{display:none}
+body:not(:has([id*="-n18-"]:target,[id*="-d18-"]:target)) .c18{display:none}
+body:not(:has([id*="-n19-"]:target,[id*="-d19-"]:target)) .c19{display:none}
+body:not(:has([id*="-n20-"]:target,[id*="-d20-"]:target)) .c20{display:none}
+body:not(:has([id*="-n21-"]:target,[id*="-d21-"]:target)) .c21{display:none}
+body:not(:has([id*="-n22-"]:target,[id*="-d22-"]:target)) .c22{display:none}
+body:has(.h1:target) .k2,body:has(.h1:target) .k3,body:has(.h1:target) .k4,body:has(.h1:target) .k5,body:has(.h1:target) .k6{display:none}
+body:has(.h2:target) .k3,body:has(.h2:target) .k4,body:has(.h2:target) .k5,body:has(.h2:target) .k6{display:none}
+body:has(.h3:target) .k4,body:has(.h3:target) .k5,body:has(.h3:target) .k6{display:none}
+body:has(.h4:target) .k5,body:has(.h4:target) .k6{display:none}
+body:has(.h5:target) .k6{display:none}
+body:not(:has(.ids :target)) .k6{display:none}
+body:has(#k0:checked){--K:0}
+body:has(#k1:checked){--K:1}
+body:has(#k2:checked){--K:2}
+body:has(#k3:checked){--K:3}
+body:has(#k4:checked){--K:4}
+body:has(#k5:checked){--K:5}
+body:has(#k6:checked){--K:6}
+body:not(:has([id^="D1"]:target)) .g-D1{display:none}
+body:has([id^="D1"]:target){--sn:"D1"}
+body:has(.ids :target):not(:has([id^="A2"]:target)) .g-A2{display:none}
+body:has([id^="A2"]:target){--sn:"A2"}
+body:not(:has([id^="D2"]:target)) .g-D2{display:none}
+body:has([id^="D2"]:target){--sn:"D2"}
+body:not(:has([id^="A3"]:target)) .g-A3{display:none}
+body:has([id^="A3"]:target){--sn:"A3"}
+body:not(:has([id^="B4"]:target)) .g-B4{display:none}
+body:has([id^="B4"]:target){--sn:"B4"}
+body:not(:has([id^="C4"]:target)) .g-C4{display:none}
+body:has([id^="C4"]:target){--sn:"C4"}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  @view-transition { navigation: none; }
+}

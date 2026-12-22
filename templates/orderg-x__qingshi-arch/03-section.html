@@ -3,189 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="dsh-design" content="slides">
+<meta name="dsh-design" content="slides 1920x1080">
 <title>锯齿天窗与采光剖面 · 青石建筑滨江老厂房更新提案</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="qingshi.css">
 <style>
-  .sheet.sec { left: var(--margin); top: 164px; width: 1152px; height: 356px; }
-
-  .legend { position: absolute; left: var(--margin); top: 532px; display: flex; gap: 40px; }
-  .legend span { display: flex; align-items: center; gap: 10px; font-size: var(--text-label); color: var(--color-muted); white-space: nowrap; }
-  .legend i { display: inline-block; flex: none; width: 22px; height: 0; border-top: 2px solid var(--color-accent); }
-  .legend i.d { border-top: 2px dashed var(--color-text); }
-
-  .metrics {
-    position: absolute;
-    left: var(--margin);
-    top: 562px;
-    width: 1152px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .metric {
-    display: grid;
-    grid-template-columns: 122px 1fr;
-    align-items: center;
-    column-gap: 16px;
-    padding: 8px 24px 8px 28px;
-    border-left: var(--hair) solid var(--color-line);
-  }
-  .metric:first-child { padding-left: 0; border-left: none; }
-  .metric .v { font-family: var(--font-serif); font-size: var(--text-sub); font-weight: var(--weight-head); line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .metric .l { font-size: var(--text-small); font-weight: 700; line-height: 1.5; white-space: nowrap; }
-  .metric .n { font-size: var(--text-label); color: var(--color-muted); line-height: 1.6; white-space: nowrap; }
-
-  .ray { stroke: var(--color-accent); stroke-width: 1; fill: none; stroke-linecap: round; }
-  .flow { stroke: var(--color-text); stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
-  .fig { stroke: var(--color-text); stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  /* 选中的在上面淡入，换下去的等它盖满才归零，中途不露底色 */
+  .lamps { position: absolute; inset: 0; z-index: 0; }
+  .lamp { opacity: 0; z-index: 0; transition: opacity 0s .7s; }
+  .deck:has(#h9:checked) .l9, .deck:has(#h12:checked) .l12, .deck:has(#h15:checked) .l15 { opacity: 1; z-index: 1; transition: opacity .7s linear; }
+  .head { left: 88px; top: 72px; }
+  .why { left: 1130px; top: 142px; width: 700px; font-size: 27px; line-height: 1.6; }
+  .dir { font-size: 28px; font-weight: 600; top: 884px; }
+  .hours { left: 88px; top: 922px; display: flex; gap: 22px; }
+  .hours label { position: relative; display: flex; align-items: baseline; height: 118px; padding: 0 18px 0 6px; color: rgba(26, 27, 28, .62); transition: color .3s; }
+  .hours .num { font-size: 104px; line-height: 118px; letter-spacing: -.05em; }
+  .hours small { font-size: 28px; margin-left: 8px; font-weight: 600; }
+  .hours img { position: absolute; left: -8px; bottom: -14px; width: 190px; height: 33px; opacity: 0; transition: opacity .3s; }
+  #h9:checked ~ .hours .t9, #h12:checked ~ .hours .t12, #h15:checked ~ .hours .t15 { color: var(--ink); }
+  #h9:checked ~ .hours .t9 img, #h12:checked ~ .hours .t12 img, #h15:checked ~ .hours .t15 img { opacity: 1; }
+  #h9:focus-visible ~ .hours .t9, #h12:focus-visible ~ .hours .t12, #h15:focus-visible ~ .hours .t15 { outline: 4px solid var(--thread); }
+  .say { left: 830px; top: 934px; width: 1000px; font-size: 32px; line-height: 1.5; font-weight: 500; display: none; }
+  .say b { display: block; font-size: 32px; }
+  #h9:checked ~ .s9, #h12:checked ~ .s12, #h15:checked ~ .s15 { display: block; }
 </style>
 </head>
 <body>
-<main class="slide">
-  <svg class="grain" viewBox="0 0 1280 720" aria-hidden="true">
-    <filter id="paper" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
-      <feColorMatrix type="matrix" values="0 0 0 0 0.114 0 0 0 0 0.106 0 0 0 0 0.094 0 0 0 0.09 0"/>
-    </filter>
-    <rect width="1280" height="720" filter="url(#paper)"/>
-  </svg>
-
-  <div class="page">
-    <header class="mast">
-      <div class="mast-sec"><span class="no">03</span><span class="zh">锯齿天窗与采光剖面</span><span class="en">SECTION &amp; DAYLIGHT</span></div>
-      <span class="mast-note">1-1 纵剖面 · 北在左，江岸在南</span>
-    </header>
-    <h1 class="headline">北向天窗引入漫射天光，白天几乎不必开灯</h1>
-
-    <div class="sheet sec">
-      <svg viewBox="0 0 1150 354" role="img" aria-label="1# 大车间 1-1 纵剖面采光分析：五跨锯齿北向天窗引入漫射光，南侧挑檐挡住夏季 62 度直射，冬季 34 度日光深入室内，江风穿堂自天窗排出">
-        <path class="lh" d="M296 172V296M304 172V296M476 172V296M484 172V296M656 172V296M664 172V296M836 172V296M844 172V296"/>
-
-        <path class="fw2 ln1" stroke-width="1.2" d="M248 296V287H230V278H212V269H194V260H176V251H158V242H140V296Z"/>
-        <rect class="fi" x="300" y="288" width="120" height="3"/>
-        <path class="ln1" d="M304 291V296M416 291V296"/>
-        <g class="fig">
-          <circle cx="276" cy="262.6" r="3.4"/><path d="M276 266V282M276 282L272 296M276 282L280 296"/>
-          <circle cx="440" cy="262.6" r="3.4"/><path d="M440 266V282M440 282L436 296M440 282L444 296"/>
-        </g>
-        <g class="fw3 ln1">
-          <rect x="500" y="252" width="6" height="44"/><rect x="540" y="252" width="6" height="44"/><rect x="580" y="252" width="6" height="44"/><rect x="620" y="252" width="6" height="44"/><rect x="812" y="252" width="6" height="44"/>
-        </g>
-        <rect class="fi" x="700" y="281" width="90" height="3"/>
-        <path class="ln1" d="M704 284V296M786 284V296M733 289H741M735 289V296"/>
-        <g class="fig">
-          <circle cx="738" cy="272.5" r="3.4"/><path d="M738 276V289M738 289H746M746 289V296"/>
-        </g>
-        <rect class="fw1 ln1" x="940" y="206" width="64" height="40"/>
-        <rect class="fw2 ln1" x="975" y="216" width="30" height="26"/>
-
-        <path class="ray" d="M125 152L208.6 251.6M132 126L197 238.6M138.7 100.2L183.2 222.4"/>
-        <path class="ray" d="M305 152L388.6 251.6M312 126L377 238.6M318.7 100.2L363.2 222.4"/>
-        <path class="ray" d="M485 152L568.6 251.6M492 126L557 238.6M498.7 100.2L543.2 222.4"/>
-        <path class="ray" d="M665 152L748.6 251.6M672 126L737 238.6M678.7 100.2L723.2 222.4"/>
-        <path class="ray" d="M845 152L928.6 251.6M852 126L917 238.6M858.7 100.2L903.2 222.4"/>
-        <g class="fc">
-          <circle cx="208.6" cy="251.6" r="1.6"/><circle cx="197" cy="238.6" r="1.6"/><circle cx="183.2" cy="222.4" r="1.6"/>
-          <circle cx="388.6" cy="251.6" r="1.6"/><circle cx="377" cy="238.6" r="1.6"/><circle cx="363.2" cy="222.4" r="1.6"/>
-          <circle cx="568.6" cy="251.6" r="1.6"/><circle cx="557" cy="238.6" r="1.6"/><circle cx="543.2" cy="222.4" r="1.6"/>
-          <circle cx="748.6" cy="251.6" r="1.6"/><circle cx="737" cy="238.6" r="1.6"/><circle cx="723.2" cy="222.4" r="1.6"/>
-          <circle cx="928.6" cy="251.6" r="1.6"/><circle cx="917" cy="238.6" r="1.6"/><circle cx="903.2" cy="222.4" r="1.6"/>
-        </g>
-
-        <path class="flow" d="M1098 289H1045"/>
-        <path class="fi" d="M1036 289L1044 285.4V292.6Z"/>
-        <path class="flow" d="M464 258C450 228 424 196 404.1 174.6"/>
-        <path class="fi" d="M398 168L406.7 172.2L401.5 177Z"/>
-        <path class="flow" d="M836 258C822 228 796 196 776.1 174.6"/>
-        <path class="fi" d="M770 168L778.7 172.2L773.5 177Z"/>
-        <text class="tg end" x="1014" y="280">穿堂通风</text>
-
-        <rect class="fw3" x="120" y="296" width="900" height="6"/>
-        <path class="ln" d="M120 296H1020"/>
-        <rect class="fi" x="121" y="298" width="7" height="10"/>
-        <rect class="fi" x="1012" y="298" width="7" height="10"/>
-        <path class="ln" d="M44 300H116M1024 300H1150"/>
-        <path class="lmist" d="M54 303L48 309M66 303L60 309M78 303L72 309M90 303L84 309M102 303L96 309M1034 303L1028 309M1046 303L1040 309M1058 303L1052 309M1070 303L1064 309M1070 303L1064 309M1082 303L1076 309M1094 303L1088 309M1106 303L1100 309M1118 303L1112 309M1130 303L1124 309M1142 303L1136 309"/>
-        <text class="tg mid" x="82" y="327">澄波路</text>
-        <text class="tg mid" x="1086" y="327">滨江广场</text>
-
-        <path class="lh" d="M136 312H1010"/>
-        <path class="lh" d="M136 304V312M248 304V312M470 304V312M845 304V312M1010 304V312"/>
-        <text class="tg mid" x="192" y="331">阶梯报告厅</text>
-        <text class="tg mid" x="359" y="331">核心中庭</text>
-        <text class="tg mid" x="657" y="331">共享书屋</text>
-        <text class="tg mid" x="927" y="331">工坊与茶座</text>
-
-        <path class="ln15" d="M1020 172V296"/>
-        <path class="ln1" d="M1015 203.5H1025M1015 235H1025M1015 266.5H1025"/>
-        <path class="ln" d="M120 296V80H144"/>
-        <path class="ln1" d="M173 85L294 170M353 85L474 170M533 85L654 170M713 85L834 170M893 85L1014 170"/>
-        <path class="ln" stroke-width="3" d="M120 172L144 80M300 172L324 80M480 172L504 80M660 172L684 80M840 172L864 80"/>
-        <path class="ln1" d="M124.9 150.2L131.9 152.1M131.8 126L138.8 127.9M138.7 101.8L145.7 103.7M304.9 150.2L311.9 152.1M311.8 126L318.8 127.9M318.7 101.8L325.7 103.7M484.9 150.2L491.9 152.1M491.8 126L498.8 127.9M498.7 101.8L505.7 103.7M664.9 150.2L671.9 152.1M671.8 126L678.8 127.9M678.7 101.8L685.7 103.7M844.9 150.2L851.9 152.1M851.8 126L858.8 127.9M858.7 101.8L865.7 103.7"/>
-        <path class="ln" d="M144 80L300 172M324 80L480 172M504 80L660 172M684 80L840 172M864 80L1020 172"/>
-        <path class="fi" d="M1020 169.5L1090 173.5L1020 176.5Z"/>
-
-        <path class="ray" d="M1150 133.5L909 296M1150 61.2L1090 174"/>
-        <rect class="fc" x="909" y="287" width="111" height="9" opacity="0.22"/>
-        <path class="lc" d="M909 292H1020M909 288V296M1020 288V296"/>
-        <text class="tn acc end" x="902" y="297">5.5 m</text>
-        <circle class="fc" cx="909" cy="294" r="2.2"/>
-        <circle class="fc" cx="1090" cy="174" r="2.4"/>
-        <path class="ray" d="M1116 174A26 26 0 0 0 1102.2 151.05M1064 174A26 26 0 0 0 1068.4 188.5"/>
-        <text class="tn ink" x="1118" y="158">62°</text>
-        <text class="tn ink" x="1040" y="193">34°</text>
-
-        <path class="ln1" d="M572 64L584 126M760 64L850 123"/>
-        <circle class="fc" cx="584" cy="127" r="2.2"/>
-        <circle class="fc" cx="852" cy="126" r="2.2"/>
-        <circle class="fc" cx="1092" cy="176.5" r="1.8"/>
-        <text class="tg ink mid" x="572" y="58">1958 年锯齿钢屋架原样保留</text>
-        <text class="tg ink mid" x="752" y="58">北向天窗引入漫射天光</text>
-        <text class="tg" x="1096" y="203">外遮阳</text>
-        <text class="tg" x="1096" y="221">挑檐</text>
-
-        <text class="tg t16 ink" x="180" y="34">1-1 纵剖面图</text>
-        <rect class="fi" x="180" y="44" width="100" height="5"/>
-        <rect class="ln1" x="180" y="44" width="200" height="5"/>
-        <path class="ln1" d="M280 44V49"/>
-        <text class="tn mid" x="180" y="68">0</text>
-        <text class="tn mid" x="280" y="68">5</text>
-        <text class="tn mid" x="380" y="68">10 m</text>
-
-        <path class="lm" stroke-dasharray="2 3" d="M96 80H116M96 172H116M96 296H116"/>
-        <path class="fm" d="M112 76V84L118 80ZM112 168V176L118 172ZM112 292V300L118 296Z"/>
-        <text class="tn end" x="92" y="52">标高 m</text>
-        <text class="tn end" x="92" y="76">+10.80</text>
-        <text class="tn end" x="92" y="168">+6.40</text>
-        <text class="tn end" x="92" y="292">+0.00</text>
-      </svg>
-    </div>
-
-    <div class="legend">
-      <span><i></i><span>陶土线：天光与日照角度</span></span>
-      <span><i class="d"></i><span>虚线箭头：穿堂通风路径</span></span>
-      <span><span>夏季 62° 直射被挑檐挡在墙外，冬季 34° 日光深入室内</span></span>
-    </div>
-
-    <div class="metrics">
-      <div class="metric"><span class="v">76%</span><div><p class="l">自然采光覆盖率</p><p class="n">日间 300 lx 达标面积占比</p></div></div>
-      <div class="metric"><span class="v">4.8%</span><div><p class="l">平均采光系数</p><p class="n">改造前实测仅 1.7%</p></div></div>
-      <div class="metric"><span class="v">−58%</span><div><p class="l">日间照明能耗</p><p class="n">白天基本无需人工照明</p></div></div>
-    </div>
-
-    <footer class="tblock">
-      <span class="brand"><span class="tick"></span><span>青石建筑 · 南渡棉纺厂更新方案</span></span>
-      <span class="mid">锯齿天窗与采光剖面</span>
-      <span class="right">
-        <span class="pageno"><b>03</b> / 08</span>
-        <span class="nav">
-          <a href="02-site.html" aria-label="上一页"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5"/></svg></a>
-          <a href="04-materials.html" aria-label="下一页"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></a>
-        </span>
-      </span>
-    </footer>
-  </div>
+<main class="deck">
+<input class="vh" type="radio" name="hour" id="h9" checked><input class="vh" type="radio" name="hour" id="h12"><input class="vh" type="radio" name="hour" id="h15">
+<div class="lamps">
+<img class="photo lamp l12" style="left:0;top:-60px" src="assets/section-12.webp" width="1920" height="1200" alt="剖面模型，正午：楼上均匀的天光">
+<img class="photo lamp l9" style="left:0;top:-60px" src="assets/section-09.webp" width="1920" height="1200" alt="剖面模型，上午 9 点：地板上一格格窗形光斑">
+<img class="photo lamp l15" style="left:0;top:-60px" src="assets/section-15.webp" width="1920" height="1200" alt="剖面模型，下午 3 点：光从南端的窗照到墙上">
+</div>
+<h1 class="at head"><svg class="word" viewBox="0 0 607 233" width="607" height="233" role="img" aria-label="朝北的天窗，只收天光"><path d="M22 2.9H35.9V35.2H22ZM22 62.2H35.9V104.8H22ZM19.4 55.6V60.6H39.1V55.6ZM19.4 41V45.9H39.1V41ZM6.9 30.7H52.3V71H6.9ZM3.9 13.2H54.2V25.8H3.9ZM66.1 33.6H93.7V46.3H66.1ZM66.1 7.8H93.7V20.6H66.1ZM66.1 58.1H93.7V71.1H66.1ZM3.2 75.9H53.9V88.6H3.2ZM86.9 7.8H100.9V89Q100.9 94.2 99.7 97.3Q98.6 100.4 95.6 102.3Q92.4 104 88.1 104.4Q83.8 104.9 77.5 104.9Q77.3 102.9 76.7 100.3Q76 97.7 75.2 95.1Q74.3 92.6 73.3 90.7Q76.7 90.9 80.1 91Q83.6 91 84.8 90.9Q86 90.9 86.5 90.5Q86.9 90 86.9 88.8ZM59.1 7.8H72.8V44.3Q72.8 51.2 72.2 59.3Q71.6 67.4 70 75.7Q68.4 84 65.1 91.6Q61.9 99.1 56.7 105.1Q55.5 103.9 53.4 102.4Q51.2 101 48.9 99.6Q46.7 98.2 45 97.5Q49.9 91.9 52.7 85.3Q55.5 78.6 56.9 71.6Q58.3 64.5 58.7 57.5Q59.1 50.5 59.1 44.3ZM113.7 28.1H145.9V42.4H113.7ZM166.2 4.8H181.1V82Q181.1 86.6 181.9 87.8Q182.6 89 185.3 89Q186 89 187.3 89Q188.7 89 190.3 89Q191.9 89 193.3 89Q194.6 89 195.3 89Q197.2 89 198.2 87.2Q199.3 85.3 199.7 80.6Q200.2 75.9 200.6 67.3Q202.4 68.6 204.8 69.9Q207.1 71.3 209.7 72.3Q212.3 73.2 214.3 73.8Q213.6 84.2 211.9 90.7Q210.2 97.2 206.7 100.1Q203.1 103 196.8 103Q195.8 103 193.9 103Q192 103 189.8 103Q187.6 103 185.8 103Q184 103 183.1 103Q176.6 103 172.9 101.1Q169.2 99.3 167.7 94.6Q166.2 90 166.2 81.8ZM138.8 4.6H153.8V103.8H138.8ZM202.1 20.7 212.3 33.7Q206.5 37.5 200.2 41.1Q194 44.8 187.5 48.2Q181.1 51.6 175 54.6Q174.2 52.2 172.4 48.9Q170.6 45.6 169.1 43.3Q175.1 40.3 181 36.5Q186.8 32.6 192.2 28.5Q197.6 24.4 202.1 20.7ZM109.8 76.8Q114.3 75.6 120 73.7Q125.8 71.8 132.4 69.6Q138.9 67.3 145.4 65L148 78.1Q140 81.6 131.6 85.2Q123.2 88.7 116.1 91.6ZM231.9 20.5H265.1V94H231.9V81.3H252.2V33H231.9ZM223.6 20.5H236.5V101.7H223.6ZM231.3 49H258.3V61.5H231.3ZM238.6 2.9 254.2 5.2Q252.3 10.8 250.3 16.3Q248.4 21.7 246.8 25.5L235.3 23Q236 20.2 236.6 16.6Q237.3 13.1 237.8 9.5Q238.4 5.9 238.6 2.9ZM279.1 19.7H310.2V32.6H279.1ZM305.2 19.7H318.5Q318.5 19.7 318.5 20.8Q318.5 22 318.5 23.5Q318.5 25.1 318.4 25.9Q317.8 44.1 317.3 56.8Q316.8 69.4 316 77.7Q315.3 85.9 314.2 90.6Q313.1 95.3 311.4 97.4Q309 100.8 306.4 102.1Q303.8 103.4 300.3 103.9Q297.2 104.4 292.6 104.4Q287.9 104.4 283.2 104.2Q283.1 101.4 281.7 97.4Q280.4 93.3 278.4 90.4Q283.6 90.8 288.1 90.9Q292.6 91 294.6 91Q296.2 91 297.3 90.6Q298.3 90.2 299.4 89.1Q300.7 87.7 301.6 83.3Q302.6 78.9 303.2 71Q303.8 63 304.3 50.9Q304.9 38.9 305.2 22.4ZM278.9 3.1 292.6 6.4Q290.5 14.4 287.5 22.2Q284.5 30.1 281 37.1Q277.5 44.1 273.8 49.2Q272.5 48.1 270.3 46.4Q268.2 44.8 265.9 43.3Q263.6 41.8 262 40.9Q265.6 36.4 268.8 30.3Q271.9 24.2 274.5 17.2Q277.1 10.2 278.9 3.1ZM273.5 51.6 284.7 45.4Q287.2 49 290.1 53.5Q293.1 57.9 295.8 62Q298.5 66.2 300.1 69.4L287.9 76.8Q286.5 73.4 284 69.1Q281.6 64.8 278.7 60.2Q275.9 55.6 273.5 51.6ZM385.2 50.1Q390.4 65 401.4 75.5Q412.5 86.1 430.2 90.6Q428.5 92.2 426.7 94.6Q424.8 96.9 423.1 99.4Q421.4 102 420.3 104Q407.6 99.9 398.4 92.9Q389.1 86 382.7 76Q376.3 66.1 371.8 53.5ZM334.9 9.9H420.9V24.6H334.9ZM330.8 42.2H425.1V57H330.8ZM369.5 14.9H384.7V35.3Q384.7 42 383.7 49.5Q382.8 57 380 64.7Q377.2 72.5 371.8 79.8Q366.4 87.2 357.8 93.5Q349.1 99.8 336.1 104.3Q335.2 102.6 333.6 100.2Q332 97.8 330.2 95.6Q328.3 93.3 326.8 92Q338.3 88.1 346 82.8Q353.7 77.5 358.3 71.4Q363 65.3 365.4 59Q367.8 52.6 368.7 46.4Q369.5 40.3 369.5 35.1ZM447.1 45H525.3V104.3H510.1V55.1H461.7V105H447.1ZM476.4 34 491.7 36.5Q488.9 40.9 485.9 44.9Q483 48.8 480.6 51.5L468.7 48.7Q470.9 45.6 473 41.5Q475.1 37.4 476.4 34ZM453.1 92.3H519.8V102.4H453.1ZM497.4 60.6H499.4L501.4 60.3L508.5 63.4Q504.9 71.4 498.7 77.1Q492.5 82.7 484.5 86.5Q476.5 90.2 467.5 92.4Q466.7 90.5 464.9 88.1Q463.2 85.6 461.7 84Q469.6 82.5 476.7 79.5Q483.8 76.6 489.3 72.2Q494.7 67.8 497.4 62.2ZM474.1 55.7 484.3 57.3Q481.9 62.6 478.3 67.2Q474.7 71.7 469.2 75.6Q467.7 73.9 465.5 71.9Q463.3 70 461.5 69Q466.2 66.2 469.4 62.7Q472.5 59.2 474.1 55.7ZM478.3 60.6H500.5V68.7H471.9ZM471.7 76.4 478.2 69.7Q483.3 71.3 489 73.6Q494.7 75.9 500.1 78.4Q505.4 80.9 508.9 83.2L502 90.7Q498.7 88.5 493.6 85.9Q488.4 83.3 482.7 80.7Q476.9 78.2 471.7 76.4ZM438.6 10.8H533.5V29.6H518.4V21.7H453V30.7H438.6ZM472.3 21.7 482.3 29.1Q476.8 32.7 470.3 36Q463.9 39.3 457.2 42Q450.5 44.6 444.1 46.2L437.2 34.8Q442.7 33.6 448.8 31.7Q455 29.8 461.1 27.3Q467.1 24.8 472.3 21.7ZM491.2 29.2 499.9 21.2Q505.7 23 512.4 25.7Q519 28.4 525.4 31.3Q531.7 34.1 535.9 36.7L526.3 45.8Q522.6 43.3 516.6 40.2Q510.5 37.2 503.8 34.2Q497.1 31.3 491.2 29.2ZM474.9 5.5 490.4 2.2Q491.9 5.4 493.7 9.3Q495.5 13.3 496.4 16.2L479.8 20Q479.3 17.2 477.8 13Q476.4 8.9 474.9 5.5ZM562 110.8 558.3 101.3Q565.2 99.4 568.8 95.7Q572.4 92 572.4 87.8L572 76.7L578 86.8Q576.6 87.9 574.9 88.6Q573.3 89.2 571.4 89.2Q567.2 89.2 563.8 86.5Q560.4 83.8 560.4 78.9Q560.4 74.2 563.8 71.4Q567.1 68.7 571.8 68.7Q577.8 68.7 581 72.9Q584.2 77.1 584.2 84.2Q584.2 93.5 578.3 100.7Q572.5 107.8 562 110.8ZM61.6 202.8 74.1 195.5Q78.8 199.3 84.3 203.8Q89.9 208.4 94.9 213.1Q99.9 217.7 103.1 221.5L89.5 229.9Q86.8 226.3 82 221.5Q77.2 216.6 71.8 211.7Q66.4 206.8 61.6 202.8ZM34.3 195.9 49.7 201.7Q45.3 207 39.8 212.3Q34.3 217.6 28.5 222.3Q22.6 226.9 16.8 230.5Q15.4 229 13.3 227.1Q11.1 225.3 8.9 223.5Q6.7 221.7 5 220.5Q10.5 217.5 16.1 213.3Q21.8 209.1 26.6 204.5Q31.3 199.9 34.3 195.9ZM30.5 149.8V175.3H77.4V149.8ZM15.7 136.2H92.9V188.9H15.7ZM168.5 148.1H213V161.6H168.5ZM170.1 128.2 184.8 130.6Q183.1 141.5 180.1 151.7Q177.1 162 173 170.8Q168.8 179.6 163.2 186.2Q162.1 184.7 160.4 182.2Q158.7 179.8 156.8 177.4Q154.9 175.1 153.3 173.7Q157.8 168.5 161.1 161.3Q164.4 154.1 166.6 145.7Q168.8 137.3 170.1 128.2ZM193.9 155.6 207.8 157.4Q205.1 175.1 199.9 189.1Q194.6 203 186.1 213.4Q177.6 223.7 164.9 230.8Q164.2 229.3 162.5 227.1Q160.9 224.9 159.1 222.6Q157.2 220.4 155.7 219Q167.5 213.4 175.2 204.6Q183 195.7 187.4 183.4Q191.8 171.2 193.9 155.6ZM174.3 159.8Q177.4 172.5 182.7 183.8Q187.9 195.2 195.7 204Q203.5 212.9 213.8 218.1Q212.3 219.3 210.4 221.4Q208.5 223.5 206.9 225.7Q205.2 228 204.1 229.8Q193.1 223.3 185.2 213.4Q177.2 203.4 171.8 190.4Q166.4 177.4 162.8 162.4ZM140.8 129.9H155.1V230.4H140.8ZM118.2 213 116.4 199.6 121.7 194.8 147.5 187.4Q148.2 190.3 149.3 193.8Q150.4 197.3 151.4 199.6Q141.8 202.7 135.8 204.9Q129.7 207 126.3 208.5Q122.9 210 121.1 211Q119.2 212 118.2 213ZM118.2 213Q117.7 211.1 116.9 208.7Q116 206.2 115 203.7Q113.9 201.3 112.9 199.9Q114.4 198.9 115.6 197.1Q116.7 195.3 116.7 192V139.9H130.9V202.2Q130.9 202.2 129 203.1Q127 204.1 124.5 205.7Q121.9 207.4 120 209.2Q118.2 211.1 118.2 213ZM277.2 175.4Q282.4 190.3 293.4 200.8Q304.5 211.4 322.2 215.9Q320.5 217.5 318.7 219.8Q316.8 222.2 315.1 224.7Q313.4 227.2 312.3 229.3Q299.6 225.2 290.4 218.2Q281.1 211.2 274.7 201.3Q268.3 191.4 263.8 178.7ZM226.9 135.2H312.9V149.9H226.9ZM222.8 167.5H317.1V182.3H222.8ZM261.5 140.2H276.7V160.6Q276.7 167.3 275.7 174.8Q274.8 182.3 272 190Q269.2 197.7 263.8 205.1Q258.4 212.4 249.8 218.8Q241.1 225.1 228.1 229.6Q227.2 227.9 225.6 225.5Q224 223.1 222.2 220.9Q220.3 218.6 218.8 217.3Q230.3 213.4 238 208.1Q245.7 202.8 250.3 196.7Q255 190.6 257.4 184.2Q259.8 177.9 260.7 171.7Q261.5 165.6 261.5 160.4ZM384.4 178.3H398.8V211.9Q398.8 214.8 399.5 215.6Q400.1 216.4 402.7 216.4Q403.3 216.4 404.4 216.4Q405.5 216.4 406.9 216.4Q408.3 216.4 409.5 216.4Q410.7 216.4 411.5 216.4Q413.2 216.4 414 215.2Q414.8 214.1 415.3 210.4Q415.7 206.8 415.9 199.6Q417.3 200.8 419.7 201.9Q422.1 203 424.5 204Q427 204.9 428.9 205.4Q428.2 214.9 426.5 220.3Q424.9 225.7 421.6 227.8Q418.3 229.9 412.7 229.9Q411.8 229.9 410.1 229.9Q408.3 229.9 406.5 229.9Q404.7 229.9 403.1 229.9Q401.4 229.9 400.5 229.9Q394.1 229.9 390.6 228.2Q387.1 226.5 385.7 222.6Q384.4 218.7 384.4 212ZM355.1 178.8H370.4Q369.8 187.6 368.2 195.4Q366.7 203.1 363 209.7Q359.4 216.2 352.7 221.5Q345.9 226.7 334.9 230.5Q334 228.5 332.6 226.2Q331.2 223.8 329.5 221.6Q327.8 219.3 326.2 217.8Q335.8 215 341.4 211.1Q347 207.1 349.8 202.2Q352.5 197.3 353.5 191.4Q354.6 185.5 355.1 178.8ZM336.6 137.6 349.5 132.7Q352 136.7 354.3 141.4Q356.6 146 358.5 150.6Q360.4 155.1 361.3 158.8L347.3 164.4Q346.6 160.8 344.9 156.2Q343.2 151.5 341.1 146.7Q338.9 141.8 336.6 137.6ZM406.2 132 421.5 137.2Q419.1 142 416.6 146.9Q414 151.7 411.5 156.1Q409 160.4 406.7 163.6L394.1 158.9Q396.4 155.3 398.6 150.7Q400.9 146 402.9 141.2Q404.9 136.3 406.2 132ZM329.2 167.4H427.1V180.9H329.2ZM370.3 128.3H384.9V172.9H370.3Z"/></svg></h1>
+<p class="at why">按 3 月 21 日春分、北纬 30° 打的灯。正午太阳高 60°，天窗玻璃立着 72°，直射光一整天都进不来。到了夏天太阳会高过 72°，所以玻璃内侧装了卷帘。<br><span>剖面模型只用来看光，人和房子不按比例。</span></p>
+<p class="at dir" style="left:88px">← 北</p>
+<p class="at dir" style="left:1762px">南 →</p>
+<div class="at hours" role="group" aria-label="换一个时刻">
+  <label for="h9" class="t9"><span class="num">9</span><small>点</small><img src="assets/thread-tick.webp" width="420" height="72" alt=""></label>
+  <label for="h12" class="t12"><span class="num">12</span><small>点</small><img src="assets/thread-tick.webp" width="420" height="72" alt=""></label>
+  <label for="h15" class="t15"><span class="num">15</span><small>点</small><img src="assets/thread-tick.webp" width="420" height="72" alt=""></label>
+</div>
+<p class="at say s9"><b>太阳在东南。</b>光从背后那面墙的窗斜着进来，在地板上落成一格一格。</p>
+<p class="at say s12"><b>太阳在正南，最高。</b>它晒的是屋面缓坡。楼上靠天窗，光是匀的，看书不会有硬影子。</p>
+<p class="at say s15"><b>太阳绕到西南。</b>光从南头的窗照进来，停在最南那间的墙上，别的地方还是天光。</p>
+<nav class="pager" aria-label="翻页"><span>3 / 8</span><a href="02-site.html" rel="prev"><u>上一页</u></a><a href="04-materials.html" rel="next"><u>下一页</u></a></nav>
 </main>
 </body>
 </html>

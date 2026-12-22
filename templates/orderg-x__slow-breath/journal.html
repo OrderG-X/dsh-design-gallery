@@ -1,180 +1,21 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dsh-design" content="app">
 <title>记录 · 慢呼吸</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
-<style>
-  .j-top { display: flex; align-items: center; justify-content: space-between; padding-top: var(--space-4); }
-  .j-top h1 { font-size: var(--fs-h1); line-height: 1.3; letter-spacing: .3em; }
-  .pen { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-meta); letter-spacing: .12em; }
-  .pen .ico { width: 18px; height: 18px; }
-
-  .seg { margin-top: var(--space-5); display: flex; gap: var(--space-5); border-bottom: var(--hair); }
-  .seg a, .seg span { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-body); color: var(--muted); letter-spacing: .12em; }
-  .seg .on { color: var(--text); font-weight: 600; }
-  .seg .on::after { content: ""; position: absolute; left: 0; right: .12em; bottom: -1px; height: 2px; background: var(--primary); }
-
-  .chart-card { margin-top: var(--space-5); }
-  .chart-head { display: flex; align-items: flex-end; justify-content: space-between; }
-  .total { display: flex; align-items: baseline; gap: var(--space-1); margin-top: var(--space-1); }
-  .total b { font-family: var(--font-serif); font-weight: var(--w-head); font-size: var(--fs-num); line-height: 1.1; }
-  .delta { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--fs-meta); color: var(--muted); padding-bottom: var(--space-1); }
-  .delta .ico { width: 16px; height: 16px; }
-
-  .chart { position: relative; height: 166px; margin-top: var(--space-5); }
-  .gl { position: absolute; left: 24px; right: 0; height: 0; border-top: 1px solid var(--line); }
-  .gl em { position: absolute; left: -24px; top: 0; width: 16px; transform: translateY(-50%); font-style: normal; text-align: right; font-size: var(--fs-micro); line-height: 16px; color: var(--muted); }
-  .gl-20 { top: 20px; }
-  .gl-10 { top: 80px; }
-  .gl-0 { top: 140px; border-top-color: rgba(95, 91, 84, .5); }
-  .bars, .days { position: absolute; left: 24px; right: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); }
-  .bars { top: 0; height: 140px; }
-  .bars li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-  .bars .v { font-size: var(--fs-micro); line-height: 16px; color: var(--muted); margin-bottom: var(--space-1); font-variant-numeric: tabular-nums; }
-  .bars i { display: block; width: 10px; border-radius: 5px 5px 1px 1px; background: var(--primary); opacity: .88; }
-  .bars .today i { background: var(--accent); opacity: 1; }
-  .bars .today .v, .days .today { color: var(--accent); font-weight: 600; }
-  .bars .future i { height: 2px; width: 10px; border-radius: 1px; background: var(--line); opacity: 1; }
-  .days { top: 148px; text-align: center; font-size: var(--fs-micro); line-height: 16px; color: var(--muted); }
-  .h84 { height: 84px; } .h90 { height: 90px; } .h120 { height: 120px; } .h48 { height: 48px; } .h114 { height: 114px; } .h60 { height: 60px; }
-
-  .section-head.j-head { margin-top: var(--space-6); }
-  .kv { margin-top: var(--space-6); display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--hair); border-bottom: var(--hair); }
-  .kv div { padding: var(--space-4) 0 var(--space-4) var(--space-4); }
-  .kv div:first-child { padding-left: 0; }
-  .kv div + div { border-left: var(--hair); }
-  .kv b { display: block; font-family: var(--font-serif); font-weight: var(--w-head); font-size: var(--fs-h1); line-height: 1.3; }
-  .kv small { font-size: var(--fs-meta); color: var(--muted); }
-
-  .moods { list-style: none; margin: 0; padding: 0; }
-  .moods li { display: grid; grid-template-columns: 36px 44px 1fr; gap: var(--space-4); padding: var(--space-4) 0; border-top: var(--hair); }
-  .moods li:last-child { border-bottom: var(--hair); }
-  .m-date { text-align: center; line-height: 1.2; }
-  .m-date b { display: block; font-family: var(--font-serif); font-weight: var(--w-head); font-size: var(--fs-h1); }
-  .m-date span { font-size: var(--fs-micro); color: var(--muted); }
-  .m-ink { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-serif); font-size: var(--fs-h3); color: var(--text); background: radial-gradient(circle at 44% 46%, rgba(47, 59, 55, .16), rgba(47, 59, 55, .09) 45%, rgba(47, 59, 55, .03) 64%, transparent 71%); }
-  .m-txt { min-width: 0; }
-  .m-line { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
-  .m-src { display: inline-block; margin-top: var(--space-2); font-size: var(--fs-micro); color: var(--muted); letter-spacing: .08em; padding: 0 var(--space-2); line-height: 22px; border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--line); }
-  .m-line b { font-weight: 600; }
-  .note { margin-top: var(--space-1); line-height: 1.7; }
-</style>
 </head>
-<body>
-<svg class="sprite" aria-hidden="true">
-  <symbol id="i-today" viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 6.5v2.5M5.8 10.2l1.6 1.4M18.2 10.2l-1.6 1.4"/></symbol>
-  <symbol id="i-course" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
-  <symbol id="i-journal" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></symbol>
-  <symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M5 19l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L9 17.5z"/><path d="M13.5 7l3 3"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 18V6M7 11l5-5 5 5"/></symbol>
-</svg>
-
-<header class="status" aria-hidden="true">
-  <span class="status-time">9:41</span>
-  <span class="status-icons">
-    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
-    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
-    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
-  </span>
-</header>
-
-<main class="page">
-  <div class="j-top">
-    <h1 class="head">记录</h1>
-    <button class="pen" type="button"><svg class="ico"><use href="#i-pen"/></svg>记一笔</button>
-  </div>
-
-  <nav class="seg" aria-label="时间范围">
-    <span class="on" aria-current="true">本周</span>
-    <span>本月</span>
-    <span>全年</span>
-  </nav>
-
-  <section class="chart-card" aria-label="本周练习时长">
-    <div class="chart-head">
-      <div>
-        <p class="meta">11 月 2 日 – 8 日 · 练习时长</p>
-        <p class="total"><b>86</b><span class="meta">分钟</span></p>
-      </div>
-      <p class="delta"><svg class="ico"><use href="#i-up"/></svg>比上周多 14 分钟</p>
-    </div>
-    <div class="chart">
-      <div class="gl gl-20" aria-hidden="true"><em>20</em></div>
-      <div class="gl gl-10" aria-hidden="true"><em>10</em></div>
-      <div class="gl gl-0" aria-hidden="true"><em>0</em></div>
-      <ol class="bars">
-        <li><span class="v">14</span><i class="h84"></i></li>
-        <li><span class="v">15</span><i class="h90"></i></li>
-        <li><span class="v">20</span><i class="h120"></i></li>
-        <li><span class="v">8</span><i class="h48"></i></li>
-        <li><span class="v">19</span><i class="h114"></i></li>
-        <li class="today"><span class="v">10</span><i class="h60"></i></li>
-        <li class="future"><i></i></li>
-      </ol>
-      <ol class="days" aria-hidden="true"><li>一</li><li>二</li><li>三</li><li>四</li><li>五</li><li class="today">今天</li><li>日</li></ol>
-    </div>
-  </section>
-
-  <section class="kv" aria-label="本周概况">
-    <div><span class="meta">练习</span><b>9<small> 次</small></b></div>
-    <div><span class="meta">平均入睡</span><b>17<small> 分钟</small></b></div>
-    <div><span class="meta">连续</span><b>13<small> 天</small></b></div>
-  </section>
-
-  <div class="section-head j-head">
-    <h2 class="head">心情</h2>
-    <span class="more">十一月</span>
-  </div>
-  <ul class="moods">
-    <li>
-      <div class="m-date"><b>7</b><span>周六</span></div>
-      <span class="m-ink" aria-hidden="true">静</span>
-      <div class="m-txt">
-        <p class="m-line"><b>平静</b><span class="meta">09:41</span></p>
-        <p class="note">呼到第五轮，肩膀慢慢松下来了。窗外有鸟叫。</p>
-        <span class="m-src">山间晨雾 · 10 分钟</span>
-      </div>
-    </li>
-    <li>
-      <div class="m-date"><b>6</b><span>周五</span></div>
-      <span class="m-ink" aria-hidden="true">倦</span>
-      <div class="m-txt">
-        <p class="m-line"><b>疲惫</b><span class="meta">23:12</span></p>
-        <p class="note">加班到很晚。听着雨声，没几分钟就睡着了。</p>
-        <span class="m-src">听雨入眠 · 15 分钟</span>
-      </div>
-    </li>
-    <li>
-      <div class="m-date"><b>5</b><span>周四</span></div>
-      <span class="m-ink" aria-hidden="true">躁</span>
-      <div class="m-txt">
-        <p class="m-line"><b>烦躁</b><span class="meta">22:48</span></p>
-        <p class="note">脑子停不下来。数息数到四十几，才慢慢静了。</p>
-        <span class="m-src">月下数息 · 8 分钟</span>
-      </div>
-    </li>
-    <li>
-      <div class="m-date"><b>4</b><span>周三</span></div>
-      <span class="m-ink" aria-hidden="true">安</span>
-      <div class="m-txt">
-        <p class="m-line"><b>安稳</b><span class="meta">07:30</span></p>
-        <p class="note">睡够七个半小时，醒来不想动。躺在床上做完的。</p>
-        <span class="m-src">松风身体扫描 · 20 分钟</span>
-      </div>
-    </li>
-  </ul>
+<body class="journal">
+<i class="at" id="m5"></i><i class="at" id="m3"></i><i class="at" id="m10"></i>
+<main class="phone">
+<div class="bar"><span class="v0">21:36</span><span class="v3">21:39</span><span class="v5">21:41</span><span class="v10">21:46</span><svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 9h3v4H0zM5 6.500h3V13H5zM10 3.500h3V13h-3zM15 1h3v12h-3z"/><path d="M31 3c2.700 0 5.200 1 7 2.800l-1.500 1.600A8 8 0 0 0 31 5.200a8 8 0 0 0-5.500 2.200L24 5.800A10 10 0 0 1 31 3zm0 4.600c1.500 0 2.900.6 3.900 1.500L31 13l-3.900-3.900A5.700 5.700 0 0 1 31 7.600z"/><path d="M44 2h16v10H44zm1.500 1.500v7h13v-7zM61 5h1.600v4H61z"/><path d="M47 5h8v4h-8z"/></svg></div>
+<header><h1>十二月</h1><a href="home.html">今日</a><p class="v0">练了 27 天，一共 261 分钟。<br>到今天连着 7 天。</p><p class="v5">练了 27 天，一共 266 分钟。<br>到今天连着 7 天。</p><p class="v3">练了 27 天，一共 264 分钟。<br>到今天连着 7 天。</p><p class="v10">练了 27 天，一共 271 分钟。<br>到今天连着 7 天。</p></header>
+<div class="wk" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+<fieldset class="days"><legend class="vh">选一天，看那天写的话</legend><label style="grid-area:1/2;--jx:1.8;--jy:-1.4"><input type="radio" name="day" id="d1" aria-label="12 月 1 日，星期二，5 分钟"><i class="blot" style="--w:34.8;--x:50%;--y:100%;--r:315deg;--f:1"></i><span>1</span></label><label style="grid-area:1/3;--jx:2.7;--jy:1.3"><input type="radio" name="day" id="d2" aria-label="12 月 2 日，星期三，8 分钟"><i class="blot" style="--w:44.0;--x:75%;--y:0%;--r:15deg;--f:-1"></i><span>2</span></label><label style="grid-area:1/4;--jx:2.1;--jy:-2.2"><input type="radio" name="day" id="d3" aria-label="12 月 3 日，星期四，5 分钟"><i class="blot" style="--w:34.8;--x:25%;--y:100%;--r:0deg;--f:-1"></i><span>3</span></label><label style="grid-area:1/5;--jx:0.1;--jy:0.0"><input type="radio" name="day" id="d4" aria-label="12 月 4 日，星期五，没练"><i class="ring" style="--r:105deg;--p:0%"></i><span>4</span></label><label style="grid-area:1/6;--jx:0.1;--jy:0.2"><input type="radio" name="day" id="d5" aria-label="12 月 5 日，星期六，10 分钟"><i class="blot" style="--w:47.2;--x:50%;--y:0%;--r:15deg;--f:-1"></i><span>5</span></label><label style="grid-area:1/7;--jx:-2.1;--jy:0.2"><input type="radio" name="day" id="d6" aria-label="12 月 6 日，星期日，15 分钟"><i class="blot" style="--w:60.3;--x:75%;--y:0%;--r:195deg;--f:1"></i><span>6</span></label><label style="grid-area:2/1;--jx:-0.8;--jy:-1.1"><input type="radio" name="day" id="d7" aria-label="12 月 7 日，星期一，5 分钟"><i class="blot" style="--w:35.8;--x:25%;--y:0%;--r:0deg;--f:-1"></i><span>7</span></label><label style="grid-area:2/2;--jx:-1.8;--jy:-2.6"><input type="radio" name="day" id="d8" aria-label="12 月 8 日，星期二，8 分钟"><i class="blot" style="--w:44.9;--x:0%;--y:100%;--r:165deg;--f:-1"></i><span>8</span></label><label style="grid-area:2/3;--jx:-1.9;--jy:1.2"><input type="radio" name="day" id="d9" aria-label="12 月 9 日，星期三，3 分钟"><i class="blot" style="--w:28.7;--x:100%;--y:0%;--r:270deg;--f:1"></i><span>9</span></label><label style="grid-area:2/4;--jx:-0.2;--jy:-2.5"><input type="radio" name="day" id="d10" aria-label="12 月 10 日，星期四，13 分钟"><i class="blot" style="--w:56.1;--x:75%;--y:0%;--r:240deg;--f:1"></i><span>10</span></label><label style="grid-area:2/5;--jx:-0.3;--jy:-2.7"><input type="radio" name="day" id="d11" aria-label="12 月 11 日，星期五，没练"><i class="ring" style="--r:210deg;--p:100%"></i><span>11</span></label><label style="grid-area:2/6;--jx:2.0;--jy:0.1"><input type="radio" name="day" id="d12" aria-label="12 月 12 日，星期六，18 分钟"><i class="blot" style="--w:67.3;--x:0%;--y:100%;--r:60deg;--f:-1"></i><span>12</span></label><label style="grid-area:2/7;--jx:-2.9;--jy:0.8"><input type="radio" name="day" id="d13" aria-label="12 月 13 日，星期日，10 分钟"><i class="blot" style="--w:52.4;--x:100%;--y:0%;--r:270deg;--f:-1"></i><span>13</span></label><label style="grid-area:3/1;--jx:0.4;--jy:-1.4"><input type="radio" name="day" id="d14" aria-label="12 月 14 日，星期一，5 分钟"><i class="blot" style="--w:35.3;--x:0%;--y:0%;--r:300deg;--f:-1"></i><span>14</span></label><label style="grid-area:3/2;--jx:-0.0;--jy:1.6"><input type="radio" name="day" id="d15" aria-label="12 月 15 日，星期二，没练"><i class="ring" style="--r:75deg;--p:100%"></i><span>15</span></label><label style="grid-area:3/3;--jx:0.9;--jy:-1.9"><input type="radio" name="day" id="d16" aria-label="12 月 16 日，星期三，3 分钟"><i class="blot" style="--w:27.0;--x:25%;--y:100%;--r:30deg;--f:-1"></i><span>16</span></label><label style="grid-area:3/4;--jx:0.3;--jy:-0.2"><input type="radio" name="day" id="d17" aria-label="12 月 17 日，星期四，8 分钟"><i class="blot" style="--w:45.3;--x:25%;--y:0%;--r:90deg;--f:-1"></i><span>17</span></label><label style="grid-area:3/5;--jx:1.6;--jy:1.6"><input type="radio" name="day" id="d18" aria-label="12 月 18 日，星期五，10 分钟"><i class="blot" style="--w:47.2;--x:50%;--y:0%;--r:60deg;--f:1"></i><span>18</span></label><label style="grid-area:3/6;--jx:2.0;--jy:-0.4"><input type="radio" name="day" id="d19" aria-label="12 月 19 日，星期六，15 分钟"><i class="blot" style="--w:60.3;--x:75%;--y:0%;--r:345deg;--f:1"></i><span>19</span></label><label style="grid-area:3/7;--jx:0.1;--jy:-1.5"><input type="radio" name="day" id="d20" aria-label="12 月 20 日，星期日，18 分钟"><i class="blot" style="--w:67.3;--x:0%;--y:100%;--r:315deg;--f:-1"></i><span>20</span></label><label style="grid-area:4/1;--jx:-1.1;--jy:-1.5"><input type="radio" name="day" id="d21" aria-label="12 月 21 日，星期一，5 分钟"><i class="blot" style="--w:34.8;--x:25%;--y:100%;--r:120deg;--f:-1"></i><span>21</span></label><label style="grid-area:4/2;--jx:-2.2;--jy:1.7"><input type="radio" name="day" id="d22" aria-label="12 月 22 日，星期二，13 分钟"><i class="blot" style="--w:57.7;--x:25%;--y:0%;--r:120deg;--f:-1"></i><span>22</span></label><label style="grid-area:4/3;--jx:1.0;--jy:0.7"><input type="radio" name="day" id="d23" aria-label="12 月 23 日，星期三，8 分钟"><i class="blot" style="--w:46.3;--x:75%;--y:100%;--r:105deg;--f:1"></i><span>23</span></label><label style="grid-area:4/4;--jx:1.4;--jy:0.4"><input type="radio" name="day" id="d24" aria-label="12 月 24 日，星期四，没练"><i class="ring" style="--r:300deg;--p:0%"></i><span>24</span></label><label style="grid-area:4/5;--jx:2.5;--jy:-0.3"><input type="radio" name="day" id="d25" aria-label="12 月 25 日，星期五，10 分钟"><i class="blot" style="--w:47.9;--x:100%;--y:100%;--r:0deg;--f:-1"></i><span>25</span></label><label style="grid-area:4/6;--jx:0.6;--jy:2.9"><input type="radio" name="day" id="d26" aria-label="12 月 26 日，星期六，18 分钟"><i class="blot" style="--w:70.3;--x:100%;--y:0%;--r:345deg;--f:1"></i><span>26</span></label><label style="grid-area:4/7;--jx:-2.7;--jy:0.3"><input type="radio" name="day" id="d27" aria-label="12 月 27 日，星期日，15 分钟"><i class="blot" style="--w:63.4;--x:75%;--y:100%;--r:15deg;--f:-1"></i><span>27</span></label><label style="grid-area:5/1;--jx:-0.4;--jy:1.2"><input type="radio" name="day" id="d28" aria-label="12 月 28 日，星期一，5 分钟"><i class="blot" style="--w:34.8;--x:75%;--y:0%;--r:15deg;--f:1"></i><span>28</span></label><label style="grid-area:5/2;--jx:2.4;--jy:1.1"><input type="radio" name="day" id="d29" aria-label="12 月 29 日，星期二，13 分钟"><i class="blot" style="--w:57.2;--x:0%;--y:100%;--r:30deg;--f:1"></i><span>29</span></label><label style="grid-area:5/3;--jx:-2.6;--jy:-2.5"><input type="radio" name="day" id="d30" aria-label="12 月 30 日，星期三，10 分钟"><i class="blot" style="--w:49.2;--x:50%;--y:100%;--r:300deg;--f:-1"></i><span>30</span></label><label style="grid-area:5/4;--jx:-0.9;--jy:1.3"><input type="radio" name="day" id="d31" aria-label="12 月 31 日，星期四，5 分钟" checked><i class="blot v0" style="--w:35.8;--x:25%;--y:0%;--r:60deg;--f:1"></i><i class="blot v5" style="--w:50.6;--x:25%;--y:0%;--r:60deg;--f:1"></i><i class="blot v3" style="--w:45.3;--x:25%;--y:0%;--r:60deg;--f:1"></i><i class="blot v10" style="--w:62.0;--x:25%;--y:0%;--r:60deg;--f:1"></i><span>31</span></label></fieldset>
+<section class="notes" aria-live="polite"><div class="note" id="n1"><p><span>新的一月。</span><span>闹钟响了三遍才起，</span><span>边练边打哈欠。</span></p><small>12 月 1 日，星期二，练了 5 分钟</small></div><div class="note" id="n2"><p><span>中午躲在楼梯间练，</span><span>有人推门，</span><span>我假装系鞋带。</span></p><small>12 月 2 日，星期三，练了 8 分钟</small></div><div class="note" id="n3"><p><span>呼到第四秒就没气了，</span><span>六秒还是太长。</span></p><small>12 月 3 日，星期四，练了 5 分钟</small></div><div class="note" id="n4"><p><span>没练。</span><span>部门聚餐，</span><span>到家快一点了。</span></p><small>12 月 4 日，星期五，没练</small></div><div class="note" id="n5"><p><span>数到一半，</span><span>猫踩到肚子上，</span><span>重来。</span></p><small>12 月 5 日，星期六，练了 10 分钟</small></div><div class="note" id="n6"><p><span>早晚都练了。</span><span>晚上楼上挪椅子，</span><span>挪了四次。</span></p><small>12 月 6 日，星期日，练了 15 分钟</small></div><div class="note" id="n7"><p><span>大雪，</span><span>没下雪。</span><span>窗上一层雾，</span><span>拿手指划了两道。</span></p><small>12 月 7 日，星期一，练了 5 分钟</small></div><div class="note" id="n8"><p><span>中午把手机扣在桌上才开始，</span><span>省得老去看。</span></p><small>12 月 8 日，星期二，练了 8 分钟</small></div><div class="note" id="n9"><p><span>在小会议室练的，</span><span>投影仪还没关，</span><span>嗡嗡响。</span></p><small>12 月 9 日，星期三，练了 3 分钟</small></div><div class="note" id="n10"><p><span>方块呼吸最难的是呼完那一停，</span><span>老想偷吸一口。</span></p><small>12 月 10 日，星期四，练了 13 分钟</small></div><div class="note" id="n11"><p><span>忘了。</span><span>躺下才想起来，</span><span>懒得再坐起来。</span></p><small>12 月 11 日，星期五，没练</small></div><div class="note" id="n12"><p><span>三段都练了，</span><span>头一回。</span><span>加起来也就十八分钟。</span></p><small>12 月 12 日，星期六，练了 18 分钟</small></div><div class="note" id="n13"><p><span>跟妈打电话打到十点半，</span><span>挂了才练。</span></p><small>12 月 13 日，星期日，练了 10 分钟</small></div><div class="note" id="n14"><p><span>鼻子堵了一边，</span><span>吸气带哨音。</span></p><small>12 月 14 日，星期一，练了 5 分钟</small></div><div class="note" id="n15"><p><span>感冒，</span><span>睡了一整天。</span></p><small>12 月 15 日，星期二，没练</small></div><div class="note" id="n16"><p><span>鼻子通了一点，</span><span>先试三分钟。</span></p><small>12 月 16 日，星期三，练了 3 分钟</small></div><div class="note" id="n17"><p><span>早上在厨房练的，</span><span>水壶叫的时候刚好练完。</span></p><small>12 月 17 日，星期四，练了 8 分钟</small></div><div class="note" id="n18"><p><span>这次没数数，</span><span>看着墨就知道该呼了。</span></p><small>12 月 18 日，星期五，练了 10 分钟</small></div><div class="note" id="n19"><p><span>周末睡到九点，</span><span>晨起那段算是补的。</span><span>晚上照常。</span></p><small>12 月 19 日，星期六，练了 15 分钟</small></div><div class="note" id="n20"><p><span>教我爸练，</span><span>他嫌碗里的墨太黑，</span><span>问能不能换茶。</span></p><small>12 月 20 日，星期日，练了 18 分钟</small></div><div class="note" id="n21"><p><span>周一。</span><span>早一站下地铁，</span><span>在公司楼下长椅上练的。</span></p><small>12 月 21 日，星期一，练了 5 分钟</small></div><div class="note" id="n22"><p><span>冬至。</span><span>饺子吃多了，</span><span>吸气只能吸到一半。</span></p><small>12 月 22 日，星期二，练了 13 分钟</small></div><div class="note" id="n23"><p><span>中午那三分钟，</span><span>骑手打了两遍电话都没听见。</span></p><small>12 月 23 日，星期三，练了 8 分钟</small></div><div class="note" id="n24"><p><span>没练。</span><span>出去吃饭，</span><span>排队排到八点多。</span></p><small>12 月 24 日，星期四，没练</small></div><div class="note" id="n25"><p><span>耳机没电，</span><span>就听着空调声练的。</span></p><small>12 月 25 日，星期五，练了 10 分钟</small></div><div class="note" id="n26"><p><span>下午在图书馆练，</span><span>对面的人一直看我肚子。</span></p><small>12 月 26 日，星期六，练了 18 分钟</small></div><div class="note" id="n27"><p><span>六秒现在能呼满了，</span><span>月初只到四秒。</span></p><small>12 月 27 日，星期日，练了 15 分钟</small></div><div class="note" id="n28"><p><span>起晚了，</span><span>站着练完五分钟就出门。</span></p><small>12 月 28 日，星期一，练了 5 分钟</small></div><div class="note" id="n29"><p><span>换成方块，</span><span>停那四秒听得见冰箱响。</span></p><small>12 月 29 日，星期二，练了 13 分钟</small></div><div class="note" id="n30"><p><span>屋里只有十四度，</span><span>披着毯子练的。</span></p><small>12 月 30 日，星期三，练了 10 分钟</small></div><div class="note v0" id="n31v0"><p><span>早上练完出门，</span><span>天还没亮透。</span><span>睡前那段还没练。</span></p><small>12 月 31 日，星期四，今天练了 5 分钟</small></div><div class="note v5" id="n31v5"><p><span>晨起那段又练了一遍，</span><span>比早上顺。</span></p><small>12 月 31 日，星期四，今天练了 10 分钟</small></div><div class="note v3" id="n31v3"><p><span>把午后那三分钟补上了，</span><span>睡前的还没练。</span></p><small>12 月 31 日，星期四，今天练了 8 分钟</small></div><div class="note v10" id="n31v10"><p><span>早上五分钟，</span><span>睡前十分钟。</span><span>明天该换新日历了。</span></p><small>12 月 31 日，星期四，今天练了 15 分钟</small></div></section>
 </main>
-
-<nav class="tabbar" aria-label="主导航">
-  <a class="tab" href="home.html"><svg class="ico"><use href="#i-today"/></svg>今日</a>
-  <span class="tab"><svg class="ico"><use href="#i-course"/></svg>课程</span>
-  <a class="tab is-on" href="journal.html" aria-current="page"><svg class="ico"><use href="#i-journal"/></svg>记录</a>
-  <span class="tab"><svg class="ico"><use href="#i-me"/></svg>我的</span>
-</nav>
 </body>
 </html>
