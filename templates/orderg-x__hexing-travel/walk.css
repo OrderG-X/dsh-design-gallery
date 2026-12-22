@@ -1,0 +1,185 @@
+:root {
+  --ink:#182638;
+  --gold:#ffcc79;
+  --paper:#fffaef;
+  --bar:max(82px, calc(54px + env(safe-area-inset-bottom)));
+  --top:max(44px,env(safe-area-inset-top));
+  --numbers:"DIN Alternate","Helvetica Neue",Arial,sans-serif;
+}
+@view-transition {navigation:auto}
+* {box-sizing:border-box;margin:0;padding:0}
+html {background:#202933;-webkit-text-size-adjust:100%}
+body {
+  --base:var(--ink);--accent:var(--gold);
+  max-width:520px;margin:auto;position:relative;
+  color:var(--paper);background:var(--base);min-height:100vh;min-height:100dvh;
+  font:15px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;
+  padding-bottom:var(--bar);
+}
+a {text-decoration:none;color:inherit}
+label,summary {cursor:pointer}
+input {opacity:0;width:1px;height:1px;position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+a:focus-visible,summary:focus-visible,label:has(input:focus-visible) {outline:3px solid currentColor;outline-offset:-3px}
+img,svg {display:block}
+.icon {display:inline-block;width:23px;height:23px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+header,nav {width:100%;max-width:520px;display:flex;align-items:center;z-index:5}
+header {height:var(--top);padding:0 26px 0 31px;position:absolute;top:0;justify-content:space-between;font:600 15px system-ui,sans-serif;pointer-events:none}
+nav {position:fixed;bottom:0;color:#ece8dc;height:var(--bar);padding:0 8px calc(var(--bar) - 56px);background:var(--base);border-top:1px solid #ffffff35}
+nav a {flex:1;display:flex;align-items:center;justify-content:center;height:54px;flex-flow:column;gap:2px;font-size:12px;letter-spacing:.08em}
+nav a[aria-current] {color:var(--accent);font-weight:bold}
+nav a:active .icon {transform:translateY(-2px)}
+nav::after {content:"";position:absolute;width:128px;left:50%;transform:translateX(-50%);height:5px;border-radius:4px;bottom:8px;background:currentColor}
+
+/* 日程 */
+.today {--base:#182a37;--shade:24,42,55;transition:background .38s}
+.today:has(#wind:checked) {--base:#58301e;--shade:88,48,30;--accent:#ffdc91}
+.today:has(#snow:checked) {--base:#262b3c;--shade:38,43,60;--accent:#bfe4ff}
+.today main {height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));min-height:570px;position:relative}
+.forecast {position:absolute;inset:0 0 51px;opacity:0;visibility:hidden;transition:opacity .38s,visibility .38s}
+.today:has(#wind:checked) .wind,.today:has(#rain:checked) .rain,.today:has(#snow:checked) .snow {opacity:1;visibility:visible}
+.forecast img,.view img,.shower img {position:absolute;width:100%;height:100%;object-fit:cover}
+.forecast img {object-position:50% 70%;height:96%;top:1%}
+.wind img {object-position:46% 70%}
+.snow img {object-position:57% 70%}
+.forecast::after,.view::after,.shower::after {content:"";position:absolute;inset:0;pointer-events:none}
+.forecast::after {background:linear-gradient(to bottom,rgba(var(--shade),1) 1%,rgba(var(--shade),.8) 28%,rgba(var(--shade),0) 46%,transparent 78%,rgba(var(--shade),.16) 85%,var(--base) 95%)}
+.sky,.weather,.times {position:absolute;z-index:1}
+.sky {top:calc(var(--top) + 4.4%);left:6%}
+.sky p {font-size:15px;font-weight:500;letter-spacing:.05em}
+.sky h1 {font-size:clamp(22px,6.4vw,28px);font-weight:600;margin-top:14px;line-height:1.3}
+.sky .icon {width:27px;margin:0 1px}
+.distance {font:500 clamp(54px,16vw,74px)/1.16 var(--numbers);letter-spacing:-.04em}
+.distance span {margin-left:10px;font:500 16px system-ui}
+.weather {right:5%;top:10%;width:clamp(66px,21vw,95px);color:#fff9e6;display:grid;justify-items:center;transform:rotate(2deg)}
+.weather svg {width:100%}
+.weather b {width:45px;margin-top:6px;background:#942d1f;padding:3px;outline:1px solid #ffeedc;outline-offset:-2px;transform:rotate(-5deg)}
+.times {display:flex;align-items:center;bottom:9px;left:6%;right:6%;gap:8px;font-size:16px}
+.times span {margin-left:auto;font-size:15px}
+.times .icon {color:var(--accent);width:27px;height:27px}
+.days {display:flex;position:absolute;bottom:0;width:100%;padding:0 4%;height:51px}
+.days label {display:flex;align-items:center;justify-content:center;gap:7px;flex:1;color:#e2ded6;font-size:15px;border-top:1px solid #ffffff47}
+.days span {font-size:13px}
+.days label:has(:checked) {box-shadow:inset 0 2px;color:var(--accent);font-weight:650;border-color:currentColor}
+
+/* 全程 */
+.road {--base:#162c41}
+.road main {padding-top:var(--top);display:flex;flex-direction:column;min-height:calc(100dvh - var(--bar))}
+.roadhead {display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:18px 23px 20px}
+.roadhead h1 svg {width:124px}
+.roadhead p {font-size:14px}
+.roadhead .icon {width:18px}
+.odometer {grid-column:1/-1;color:#dedfdc}
+.odometer b {font:600 28px var(--numbers);color:var(--accent)}
+.progress {grid-column:1/-1;height:4px;background:linear-gradient(90deg,var(--accent) 81.38%,#607086 81.38%)}
+.scroll {display:flex;flex-flow:column;flex:1;isolation:isolate;overflow:hidden}
+.scroll section {position:relative;display:flex;align-items:center;flex:1;min-height:104px;padding-left:47px}
+.scroll img {position:absolute;right:0;top:0;width:56%;height:100%;object-fit:cover;object-position:center 62%;z-index:-1;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.25) 20%,#000 61%)}
+.scroll section+section img {top:-14px;height:calc(100% + 14px);clip-path:polygon(0 0,100% 14px,100% 100%,0 100%)}
+.scroll section::before,.scroll section::after {content:"";position:absolute;left:24px}
+.scroll section::before {height:100%;border-left:2px solid var(--gold)}
+.scroll section::after {width:10px;height:10px;border:2px solid var(--gold);border-radius:50%;left:18px;background:var(--gold)}
+.scroll .before::before {height:50%;bottom:0}
+.scroll .after::before {height:50%;top:0}
+.scroll .next::before,.scroll .after::before {border-left-style:dashed;border-color:#abb9c1}
+.scroll .next::after,.scroll .after::after {background:var(--base);border-color:#abb9c1}
+.scroll .now {flex:1.35;color:var(--accent)}
+.scroll .now::after {outline:2px solid;outline-offset:4px}
+.scroll .now::before {border:0;width:2px;background:linear-gradient(var(--gold) 50%,transparent 50%),repeating-linear-gradient(#abb9c1 0 5px,transparent 5px 9px)}
+.scroll a {display:block;padding:10px 0}
+.scroll small,.scroll summary span,.scroll p {font-size:14px;display:block}
+.scroll h2 {font-size:19px;margin:5px 0;font-weight:600}
+.now h2 {font-size:23px}
+.now .icon {width:17px}
+.scroll summary {list-style:none;font-size:17px;font-weight:600;min-height:52px}
+summary::-webkit-details-marker {display:none}
+.scroll summary span {margin-top:4px;font-weight:400}
+.scroll summary span::after {content:"＋";margin-left:8px}
+.scroll details[open] summary span::after {content:"－"}
+.scroll details[open] {padding:14px 0}
+.scroll section:has(details[open]) img {mask-image:linear-gradient(90deg,transparent,#0002 27%,#000 78%)}
+.scroll details span {white-space:nowrap}
+.scroll details:not([open]) p {display:none}
+.scroll details p {width:clamp(146px,45vw,210px);line-height:2.05;padding-top:6px;display:flex;gap:0 12px;flex-wrap:wrap}
+.scroll .before img {object-position:50% 0%}
+.scroll .now img {object-position:50% 78%}
+.scroll .done img {object-position:50% 72%}
+.scroll .next img {object-position:50% 100%}
+.scroll .after img {object-position:50% 80%}
+
+/* 关宿 */
+.seki {--base:#252d33;background:#e6e4db}
+.view,.shower {position:relative;isolation:isolate;overflow:hidden}
+.view {height:45dvh;min-height:275px;background:#262520}
+.view img {object-position:85.3% 62%;transition:transform .55s;transform-origin:74% 86%}
+.view::after {background:linear-gradient(145deg,#121c25db,transparent 53%),linear-gradient(#141c24a8,transparent 25%)}
+.station {position:absolute;top:calc(var(--top) + 12px);left:21px;z-index:1;transition:opacity .25s}
+.station svg {width:127px}
+.station span {display:inline-block;background:#28313b;padding:3px 8px;margin:6px 0 0 4px;letter-spacing:.1em;font-size:14px;font-weight:600}
+.view label {display:grid;place-items:center;position:absolute;width:46px;height:46px;background:var(--base);right:12px;bottom:12px;z-index:2;border-radius:50%}
+.view:has(:checked) img {transform:scale(1.64)}
+.view:has(:checked) .station {opacity:0}
+.view:has(:checked) .icon {display:none}
+.view:has(:checked) label::after {content:"−";font-size:28px}
+.guide {color:#242b2d;padding:20px 23px 14px}
+.guide h2 {display:flex;align-items:center;justify-content:space-between;font-size:23px;margin-bottom:11px}
+.guide time {font-size:16px;color:#19486b}
+dl>div {display:flex;border-top:1px solid #27333848;padding:15px 0;gap:18px}
+dt {font-weight:600;color:#1b4661}
+dd {flex:1}
+dd b {float:right;font-weight:500;font-size:14px}
+dd p {color:#4c4a42;font-size:14px;margin-top:4px}
+.go,.count a {display:flex;align-items:center;gap:10px;min-height:46px;font-weight:600}
+.go {border-top:1px solid #27333848;justify-content:space-between;color:#1b4661}
+
+/* 行囊 */
+.pack {--base:#123557;--accent:#ffd89b}
+.pack main {min-height:calc(100dvh - var(--bar));display:flex;flex-direction:column}
+.shower {height:38dvh;min-height:235px}
+.shower img {object-position:50% 2%}
+.shower::after {background:linear-gradient(#0b2b49be,transparent 25%),linear-gradient(220deg,#0b2b49fd,#0b2b49cc 30%,transparent 52%),linear-gradient(transparent 92%,var(--base))}
+.shower h1,.shower p {position:absolute;top:calc(var(--top) + 4px);left:auto;right:23px;z-index:1}
+.shower h1 svg {width:115px}
+.shower p {top:calc(var(--top) + 66px);right:22px;font-weight:600}
+.marks {display:flex;gap:5px;position:relative;padding:0 23px 10px}
+.marks i {flex:1;background:#456487;height:4px;transition:background .2s}
+.pack:has(.list input:nth-child(1 of :checked)) .marks i:nth-child(1) {background:var(--accent)}
+.pack:has(.list input:nth-child(2 of :checked)) .marks i:nth-child(2) {background:var(--accent)}
+.pack:has(.list input:nth-child(3 of :checked)) .marks i:nth-child(3) {background:var(--accent)}
+.pack:has(.list input:nth-child(4 of :checked)) .marks i:nth-child(4) {background:var(--accent)}
+.pack:has(.list input:nth-child(5 of :checked)) .marks i:nth-child(5) {background:var(--accent)}
+.pack:has(.list input:nth-child(6 of :checked)) .marks i:nth-child(6) {background:var(--accent)}
+.list {display:flex;flex:1;flex-direction:column;padding:0 23px}
+.list label {flex:1;min-height:53px;display:flex;gap:14px;align-items:center;border-bottom:1px solid #ffffff43}
+.list label:last-child {border:0}
+.list input:focus-visible+label {outline:3px solid currentColor;outline-offset:-3px}
+.list :checked+label {color:#c8d6dc}
+.list i {border:1.5px solid currentColor;display:grid;place-items:center;width:24px;height:24px;border-radius:4px}
+.list .icon {visibility:hidden}
+.list :checked+label i {background:var(--accent);border-color:var(--accent)}
+.list :checked+label i .icon {color:var(--base);visibility:visible;stroke-width:2.5}
+.list strong {font-size:17px;font-weight:550}
+.list :checked+label strong {text-decoration:line-through}
+.list span {margin-left:auto;font-size:14px}
+.count {display:flex;align-items:center;gap:8px;padding:0 23px 13px}
+.pack:has(.list input:nth-child(6 of :checked)) .count span {display:none}
+.pack:has(.list input:nth-child(6 of :checked)) .count::before {content:"全部装好"}
+.count b {font:500 19px var(--numbers)}
+.count i {display:none;font-style:normal;color:var(--accent);font-size:32px}
+.pack:not(:has(.list :checked)) .count .n0,
+.pack:has(.list input:nth-child(1 of :checked)):not(:has(.list input:nth-child(2 of :checked))) .count .n1,
+.pack:has(.list input:nth-child(2 of :checked)):not(:has(.list input:nth-child(3 of :checked))) .count .n2,
+.pack:has(.list input:nth-child(3 of :checked)):not(:has(.list input:nth-child(4 of :checked))) .count .n3,
+.pack:has(.list input:nth-child(4 of :checked)):not(:has(.list input:nth-child(5 of :checked))) .count .n4,
+.pack:has(.list input:nth-child(5 of :checked)):not(:has(.list input:nth-child(6 of :checked))) .count .n5,
+.pack:has(.list input:nth-child(6 of :checked)):not(:has(.list input:nth-child(7 of :checked))) .count .n6 {display:inline}
+.count a {margin-left:auto;color:var(--accent)}
+@media (max-width:360px) {
+  .list label {gap:8px}.list strong {font-size:15px}.list,.guide {padding-inline:16px}
+  .times,.times span {font-size:14px}.times {gap:4px}
+  .scroll section {padding-left:41px}.scroll h2 {font-size:17px}
+}
+@media (prefers-reduced-motion:reduce) {
+  * {transition:none!important;animation:none!important}
+  ::view-transition-new(root),::view-transition-old(root) {transition:none!important;animation:none!important}
+}

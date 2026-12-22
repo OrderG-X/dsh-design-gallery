@@ -1,188 +1,25 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dsh-design" content="app">
-<title>订阅库 · 声浪电台</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="app.css">
-<style>
-  .shelf-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 11px;
-  }
-  .shelf-item { display: block; position: relative; }
-  .shelf-art {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    position: relative;
-  }
-  .shelf-art svg { width: 100%; height: 100%; }
-  .new-pip {
-    position: absolute;
-    top: 7px;
-    right: 7px;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: var(--gold);
-    color: var(--on-gold);
-    font-size: 10px;
-    font-weight: 800;
-  }
-  .shelf-name { font-size: 12.5px; font-weight: 700; color: var(--text); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .resume-card {
-    display: flex;
-    gap: 12px;
-    padding: 13px;
-    align-items: center;
-  }
-  .res-art {
-    width: 64px;
-    height: 64px;
-    border-radius: 12px;
-    overflow: hidden;
-    flex: 0 0 64px;
-  }
-  .res-art svg { width: 100%; height: 100%; }
-  .res-main { flex: 1; min-width: 0; }
-  .res-kicker { font-size: 11px; font-weight: 700; color: var(--gold); }
-  .res-title { font-size: 14.5px; font-weight: 700; color: var(--text); margin-top: 2px; line-height: 1.35; }
-  .res-bar {
-    height: 4px;
-    border-radius: 2px;
-    background: var(--surface-2);
-    margin-top: 9px;
-    overflow: hidden;
-  }
-  .res-bar i { display: block; height: 100%; width: 42%; background: var(--gold); }
-  .res-meta { font-size: 11px; color: var(--muted); margin-top: 5px; }
-</style>
+<title>接着听 · 声浪电台</title>
+<link rel="stylesheet" href="radio.css">
+<link rel="stylesheet" href="waves.css">
 </head>
-<body>
-<svg class="sprite" aria-hidden="true">
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></symbol>
-  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 5.3-5.3 2.2 2.2-5.3z"/></symbol>
-  <symbol id="i-lib" viewBox="0 0 24 24"><rect x="4" y="5" width="4.5" height="14" rx="1"/><rect x="10" y="5" width="4.5" height="14" rx="1"/><path d="m16.5 6 3.5 12.5"/></symbol>
-  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 7h12M4 12h10M4 17h7M17 13v6l4.5-3z"/></symbol>
-</svg>
+<body class="library"><main>
+<div class="status" aria-hidden="true"><b>9:41</b><svg width="71" height="14" viewBox="0 0 71 14" fill="currentColor"><path d="M0 9h3v4H0zm5-3h3v7H5zm5-3h3v10h-3zm5-2h3v12h-3zM23 4Q31-3 40 4l-2 2q-6-5-13 0zm3 3q5-4 11 0l-2 2q-3-2-7 0zm3.2 3.2q2-2 4.6 0L31.5 13z"/><rect x="45" y="1.5" width="23" height="11" rx="3" stroke="currentColor" fill="none"/><rect x="47" y="3.5" width="19" height="7" rx="1.5"/><path d="M69 5q4 2.2 0 4z"/></svg></div>
+<nav><a href="discover.html" aria-label="回到今天听什么"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H3m7-7-7 7 7 7"/></svg></a><div>收听记录</div><a href="player.html" aria-label="正在放"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12v1m5-6v10m5-14v18m5-13v8m5-5v2"/></svg></a></nav>
+<h1><svg viewBox="0 0 272 100" fill="currentColor" role="img" aria-label="接着听"><path d="M63.5 33.9 68.6 26.1 39.1 25.9 39.2 16.5 54.5 16.6 53.4 11.8 62.5 9.5 64.2 16.7 84 16.8V26.1H79.7L71.4 39ZM6.9 30.1 16.5 27.8 16 14.9 25.4 14.5 25.8 25.6 33 23.9 35.1 33 26.2 35.2 26.7 47.7 29.5 46 34.5 54.1 27.2 58.7 28 78.9 25.9 83 12.9 91.8 7.6 84 18.5 76.6 18 64.4 11.1 68.6 6.1 60.6 17.5 53.5 16.9 37.4 9.1 39.3ZM37.9 47.4 38.2 37.9 47.5 38.3 43.6 31 52 26.6 58.4 38.6 58.1 38.8 81.9 39.8 81.5 49.1ZM32.9 58.4 44.7 57.6 48.4 49.4 57 53.3 55.4 56.8 84.4 54.6 85 64 50.9 66.5 49.1 70.6 59 74.2 72.6 66.1 77.5 74.3 70.6 78.4 85.9 83.8 82.6 92.6 60.1 84.6 43.1 94.6 38.2 86.5 48.4 80.4 41.1 77.8 38.4 71.4 40.2 67.3 33.5 67.8ZM106.8 77.2 113.7 76.7 112.6 65.4 103.4 80.8 95.4 76.1 109.6 52.1 101.7 52.2 101.5 42.8 115.3 42.6 115.7 41.8 110.4 42.1 109.9 32.6 121.6 31.9 122.9 29.7 103.2 31.1 102.4 21.7 118.9 20.5 114.8 15.6 121.9 9.5 130.5 19.6 130.4 19.7 143.6 18.8 154.3 7.7 161 14.3 157.6 17.8 172.5 16.7 173.2 26.1 134.3 28.9 132.9 31.2 168.4 29 168.9 38.3 127.1 41 126.3 42.4 176.3 41.5 176.5 50.8 120.6 51.9 119.8 53.3 166.5 53 171.3 58.1 168.4 89.6 164 94 120.2 96.3 115.2 92.2 114.6 86.1 107.5 86.6ZM121.9 63.7 152.9 63.6 153 73 122.8 73.1 123.1 76.1 156 73.7 156.7 83.1 124 85.5 124.2 86.8 159.4 84.8 161.4 62.5 121.8 62.7ZM268.2 49.7H259.9L258.9 93.8L249.4 93.5L250.6 49.6L232 49.5L232.7 73.9L232.3 75.9L223.8 94.5L215.2 90.7L223.2 73L221.9 22L225.7 17.4L263.3 9.5L265.2 18.8L231.4 25.8L231.8 40L268.2 40.2ZM210.3 76.8 191.5 75.2 187.2 71 183.9 37.9 187.8 32.8 212.4 28 218 32.9 215.4 72.3ZM196.2 66.2 206.3 66.9 208.3 38.4 193.8 41.3Z"/></svg></h1><a class="route sea ep0" href="player.html#e0-1" style="--x:25%;--y:58%">
+ <div><h2>四点，鱼市开灯</h2><p>趁潮出门　听到「开价」</p></div><span><b>18</b> 分钟未听</span>
+ <div class="water" aria-hidden="true"><div class="far"></div><div class="ship"><i></i></div><div class="surf"></div><div class="deep"></div></div><footer><time>06:00 / 24:00</time><b>继续 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg></b></footer></a>
+<a class="route river ep2" href="player.html#e2-3" style="--x:75%;--y:58%">
+ <div><h2>末班渡轮不靠岸？</h2><p>沿江慢车　听到「到站」</p></div><span><b>7</b> 分钟未听</span>
+ <div class="water" aria-hidden="true"><div class="far"></div><div class="ship"><i></i></div><div class="surf"></div><div class="deep"></div></div><footer><time>21:00 / 28:00</time><b>继续 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg></b></footer></a>
+<a class="route rain ep1" href="player.html#e1-2" style="--x:50%;--y:58%">
+ <div><h2>一场雨，三种屋顶</h2><p>檐下录音簿　听到「竹篷」</p></div><span><b>10</b> 分钟未听</span>
+ <div class="water" aria-hidden="true"><div class="far"></div><div class="ship"><i></i></div><div class="surf"></div><div class="deep"></div></div><footer><time>10:00 / 20:00</time><b>继续 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg></b></footer></a>
 
-<header class="status" aria-hidden="true">
-  <span class="status-time">9:41</span>
-  <span class="status-icons">
-    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
-    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0"/><path d="M4 7.1a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>
-    <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" fill-opacity=".4"/></svg>
-  </span>
-</header>
-
-<header class="topbar">
-  <span class="top-title">我的订阅库</span>
-  <a class="icon-btn" href="search.html" aria-label="搜索订阅"><svg class="ico"><use href="#i-search"/></svg></a>
-</header>
-
-<main class="page">
-  <div class="sec-head" style="margin-top:4px">
-    <h2>继续收听</h2>
-    <a class="sec-link" href="player.html">展开播放 ›</a>
-  </div>
-
-  <a class="card resume-card" href="player.html">
-    <div class="res-art"><svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#0F3542"/><circle cx="44" cy="18" r="11" fill="#F4BA4E"/><path d="M0 42q16-10 32 0t32 0v22H0z" fill="#3CC6AD"/></svg></div>
-    <div class="res-main">
-      <div class="res-kicker">海风与城市 · 正在播放</div>
-      <div class="res-title">EP.48 滨海旧码头的凌晨五点</div>
-      <div class="res-bar"><i></i></div>
-      <div class="res-meta tnum">已听 18:42 · 剩余 27:33</div>
-    </div>
-  </a>
-
-  <div class="sec-head">
-    <h2>已订阅节目（6）</h2>
-    <a class="sec-link" href="discover.html">发现更多 ›</a>
-  </div>
-
-  <div class="shelf-grid">
-    <a class="shelf-item" href="podcast.html">
-      <div class="shelf-art">
-        <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0F3542"/><circle cx="70" cy="28" r="16" fill="#F4BA4E"/><path d="M0 64q25-14 50 0t50 0v36H0z" fill="#3CC6AD"/></svg>
-        <span class="new-pip">新</span>
-      </div>
-      <div class="shelf-name">海风与城市</div>
-    </a>
-    <a class="shelf-item" href="podcast.html">
-      <div class="shelf-art">
-        <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1F2233"/><path d="M36 38 22 50l14 12M64 38l14 12-14 12" stroke="#F4BA4E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-        <span class="new-pip">新</span>
-      </div>
-      <div class="shelf-name">代码之外</div>
-    </a>
-    <a class="shelf-item" href="podcast.html">
-      <div class="shelf-art">
-        <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#5A1628"/><circle cx="50" cy="50" r="28" fill="#151014" stroke="#ED6A82" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="#F4BA4E"/></svg>
-      </div>
-      <div class="shelf-name">午夜胶片馆</div>
-    </a>
-    <a class="shelf-item" href="podcast.html">
-      <div class="shelf-art">
-        <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#293823"/><circle cx="50" cy="56" r="25" fill="#B2C97D"/><circle cx="50" cy="56" r="12" fill="#293823"/><path d="M40 24c4-6 8-6 12 0M52 24c4-6 8-6 12 0" stroke="#F4BA4E" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-      </div>
-      <div class="shelf-name">茶桌经济学</div>
-    </a>
-    <a class="shelf-item" href="podcast.html">
-      <div class="shelf-art">
-        <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1A1740"/><circle cx="50" cy="50" r="18" fill="#7C88FF"/><ellipse cx="50" cy="50" rx="38" ry="12" fill="none" stroke="#F4BA4E" stroke-width="3" transform="rotate(-22 50 50)"/></svg>
-      </div>
-      <div class="shelf-name">星轨笔记</div>
-    </a>
-    <a class="shelf-item" href="podcast.html">
-      <div class="shelf-art">
-        <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#16382C"/><path d="M50 82V22M50 38c14-2 22-10 24-20-12 2-20 8-24 20zm0 16c-14-2-22-10-24-20 12 2 20 8 24 20z" fill="#3CC6AD" stroke="#3CC6AD" stroke-width="3" stroke-linecap="round"/></svg>
-      </div>
-      <div class="shelf-name">植物园来信</div>
-    </a>
-  </div>
-
-  <div class="sec-head">
-    <h2>最近更新</h2>
-    <a class="sec-link" href="episode.html">离线管理</a>
-  </div>
-
-  <div>
-    <article class="ep-row">
-      <div class="ep-body">
-        <a href="episode.html"><h3 class="ep-title">EP.34 冬季阳台盆栽越冬清单：从迷迭香到龟背竹</h3></a>
-        <div class="ep-show">植物园来信 · 已缓存离线</div>
-        <div class="ep-foot">
-          <a class="play-mini" href="player.html"><svg class="ico fill"><use href="#i-play"/></svg><span class="tnum">33 分钟</span></a>
-          <span class="ep-date">2 天前</span>
-        </div>
-      </div>
-      <a class="ep-art" href="podcast.html"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#16382C"/><circle cx="30" cy="30" r="14" fill="#3CC6AD"/></svg></a>
-    </article>
-  </div>
-</main>
-
-<a class="mini-player" href="player.html" aria-label="展开播放器">
-  <div class="mp-cover"><svg viewBox="0 0 42 42"><rect width="42" height="42" fill="#0F3542"/><circle cx="30" cy="12" r="7" fill="#F4BA4E"/><path d="M0 28q11-7 21 0t21 0v14H0z" fill="#3CC6AD"/></svg></div>
-  <div class="mp-text">
-    <div class="mp-title">EP.48 滨海旧码头的凌晨五点</div>
-    <div class="mp-sub tnum">海风与城市 · 剩 27:33</div>
-  </div>
-  <span class="mp-btn" aria-hidden="true"><svg class="ico fill" style="width:18px;height:18px"><use href="#i-pause"/></svg></span>
-</a>
-
-<nav class="tabbar" aria-label="主导航">
-  <a class="tab" href="discover.html"><svg class="ico"><use href="#i-compass"/></svg><span>发现</span></a>
-  <a class="tab is-on" href="library.html" aria-current="page"><svg class="ico"><use href="#i-lib"/></svg><span>订阅库</span></a>
-  <a class="tab" href="queue.html"><svg class="ico"><use href="#i-queue"/></svg><span>队列</span></a>
-</nav>
-</body>
+</main></body>
 </html>

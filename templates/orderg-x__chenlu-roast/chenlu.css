@@ -1,0 +1,56 @@
+/* 晨炉焙坊：几点出炉，光就从哪边来。每张只有四样颜色，影子和没晒到的墙是同一个色：--lit 晒到的墙，--shade 影子，--num 晒到的字，--numd 影子里的字。 */
+* { box-sizing: border-box; margin: 0; }
+html { background: #cfcac4; overflow: auto; }
+body { position: relative; width: 1080px; height: 1350px; margin: 0 auto; overflow: hidden; background: var(--shade); color: var(--text); font: 600 30px/1.5 "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
+svg { display: block; fill: currentColor; }
+.art, .flat, .ground { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; }
+.art { isolation: isolate; overflow: hidden; background: var(--shade); }
+.bread { position: absolute; height: auto; display: block; }
+.ground { mix-blend-mode: soft-light; }
+.lit { fill: var(--lit); }
+.num { fill: var(--num); }
+.numd { fill: var(--numd); }
+.dim { fill: var(--dim); mix-blend-mode: multiply; }
+.flat:has(.dim) { mix-blend-mode: multiply; }
+
+header, h1, .fact, .ray { position: absolute; }
+header { left: 56px; right: 44px; top: 46px; display: flex; align-items: center; justify-content: space-between; }
+.brand { height: 58px; width: auto; }
+.addr { margin: 26px auto 0 22px; font-size: 24px; line-height: 34px; }
+.name { height: 112px; width: auto; }
+.ray { font-size: 24px; line-height: 34px; margin-top: -5px; white-space: nowrap; transform-origin: 0 100%; font-variant-numeric: tabular-nums; }
+
+/* 四炉：7、10、3、6，点一个去那一张 */
+nav { display: flex; align-items: center; gap: 4px; }
+nav span { margin: 26px 12px 0 0; font-size: 24px; line-height: 34px; }
+nav a { display: grid; place-items: center; min-width: 60px; height: 60px; padding: 0 12px; color: inherit; opacity: .8; }
+nav a svg { height: 38px; width: auto; }
+nav a:hover, nav a[aria-current] { opacity: 1; }
+nav a[aria-current] svg { height: 54px; }
+nav a:focus-visible { outline: 4px solid currentColor; outline-offset: -2px; border-radius: 14px; opacity: 1; }
+
+.seven { --lit: #f3b39c; --shade: #26344f; --num: #fff0da; --numd: #8d97b3; --dim: #7480ad; --text: #fff0da; }
+.seven h1 { left: 56px; bottom: 60px; }
+.seven .fact { left: 566px; bottom: 50px; }
+.seven .ray { left: 56px; top: 170px; transform: rotate(1.8deg); color: var(--shade); }
+
+.ten { --lit: #f7e6a4; --shade: #9cb79c; --num: #1d5b45; --numd: #123f32; --dim: #8fa3a0; --text: #123f32; }
+.ten h1 { left: 56px; top: 372px; }
+.ten .fact { left: 56px; top: 520px; }
+.ten .addr { position: absolute; left: 0; top: 73px; margin: 0; }
+.ten .ray { left: 452px; top: 15px; transform: rotate(41.7deg); }
+
+.three { --lit: #ff9068; --shade: #55204b; --num: #ffdbe4; --numd: #b5769c; --dim: #8a6a90; --text: #55204b; }
+.three h1 { left: 56px; bottom: 128px; }
+.three .fact { left: 560px; bottom: 124px; }
+.three header { top: auto; bottom: 40px; }
+.three .ray { left: 37px; top: 748px; color: var(--num); transform: rotate(-52.8deg); }
+
+.six { --lit: #f6a531; --shade: #4a1d1b; --num: #ffe9b8; --numd: #b4632d; --dim: #8a5550; --text: #ffe9b8; }
+.six h1, .six .fact { color: #3d1210; }
+.six h1 { left: 56px; bottom: 60px; }
+.six .fact { left: 556px; bottom: 50px; }
+.six .ray { left: 786px; top: 206px; transform: rotate(-10.8deg); }
+
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

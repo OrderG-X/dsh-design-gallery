@@ -1,0 +1,266 @@
+@view-transition{navigation:auto}
+:root{--ink:#38192e;--y:#ffdd54;--paper:#fffaf1;--studio:#eee7ee;--red:#a32443;color:var(--ink);background:var(--studio);font:16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{max-width:510px;margin:auto;position:relative}
+main,.sample{display:flex;flex-direction:column;min-height:max(744px,100svh)}
+a,label{cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+a:focus-visible,input:focus-visible+label,#ordered:focus-visible~footer label{outline:3px solid #3069d0!important;outline-offset:-4px;box-shadow:inset 0 0 0 6px white}
+input,.hash{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;top:0;left:0;margin:0}
+svg{display:block}
+.status,nav,footer,header,.spec,.summary .choice,.explain,.dims,.bill>.choice>div{display:flex;align-items:center;justify-content:space-between}
+.status{padding:13px 25px 5px;font:bold 15px/20px Arial,sans-serif;position:relative;z-index:2}
+.status svg{width:71px}
+nav{margin:0 18px;height:60px}
+nav h1{font-size:19px;letter-spacing:.06em}
+.brand,.back,.p-cut nav a{width:72px}
+.brand svg{width:62px;overflow:visible}
+.back,.p-cut nav a{justify-content:start;font-size:15px;gap:6px;font-weight:600}
+.arrow{width:23px;height:20px}
+footer{gap:16px;padding:18px 0 max(28px,env(safe-area-inset-bottom));border-top:1px dashed #38192e77}
+footer strong{font-size:28px;line-height:1.2;letter-spacing:-.03em}
+small{font-size:14px;font-weight:500;letter-spacing:0}
+.cta,.p-size .next{background:var(--ink);color:var(--y);font-size:17px;font-weight:650;min-height:54px;gap:20px;min-width:49%;padding:0 16px;justify-content:space-between}
+.cta:active,.next:active{transform:translateY(2px)}
+.choice,.tab,.shape0,.shape1,.next,.dress,.done{display:none}
+.p-wall{background:var(--y)}
+header{padding:13px 20px 25px}
+header h1{display:flex;align-items:center;gap:7px}
+header h1 svg{width:128px;overflow:visible}
+header .button{width:39px;transform:rotate(-16deg)}
+header strong{display:flex;font-size:16px;gap:8px;align-items:center}
+header .arrow{transform:rotate(58deg)}
+.bolts{display:grid;grid-template-rows:1.47fr 1.13fr .87fr 1.02fr .94fr 1.1fr;overflow:hidden;flex:1;clip-path:polygon(0 0,100% 2%,100% 100%,0 100%);margin-top:-10px}
+.bolt{position:relative;justify-content:start;padding:0 6%;isolation:isolate}
+.weave{position:absolute;inset:-6px -10% -52px;background:linear-gradient(180deg,#10040c70,transparent 4%,#fff2 7%,transparent 12%),linear-gradient(92deg,#1b020a66,transparent 14%,#fff2 29%,transparent 50%,#1b020a44 72%,#fff2 81%,#2205129c 94%),var(--cloth) center /var(--scale,68%) auto;transform:rotate(var(--a));box-shadow:0 -5px 12px #1c07117a;z-index:-1;transition:translate .3s}
+.bolt:nth-child(1){--a:2deg;--scale:85%}
+.bolt:nth-child(2){--a:-5deg;--scale:52%}
+.bolt:nth-child(3){--a:4deg;--scale:84%}
+.bolt:nth-child(4){--a:-3deg;--scale:57%}
+.bolt:nth-child(5){--a:5deg;--scale:72%}
+.bolt:nth-child(6){--a:-4deg;--scale:96%}
+.bolt:nth-child(even){justify-content:end}
+.bolt b{font-size:15px;font-weight:700;padding:10px 15px;display:flex;align-items:center;gap:11px;background:var(--paper);box-shadow:1px 3px 4px #19071e66;outline:1px dashed #79445394;outline-offset:-4px;transform:rotate(var(--a));transition:translate .3s}
+.bolt b svg{width:18px}
+.bolt:active :is(b,.weave){translate:0 -6px}
+.sample{display:none;position:relative;background:var(--ink);isolation:isolate;overflow:hidden}
+.sample:target{display:flex;animation:open .35s ease-out}
+@keyframes open{from{clip-path:inset(26% 0 26%)}to{clip-path:inset(0)}}
+.p-wall:has(:target) main,.zoom span+span,input:checked+.zoom span:first-child{display:none}
+.sample:before{content:"";position:absolute;inset:0;background:linear-gradient(#190917a6,transparent 12%),var(--cloth) center top/auto 78% repeat;z-index:-1;transition:transform .5s}
+.sample:has(:checked):before{transform:scale(1.75);transform-origin:center 32%}
+.sample .status{color:white}
+.close,.zoom{background:var(--paper);align-self:end;margin:16px 20px;padding:0 12px}
+.zoom{margin-top:auto;align-self:start;font-weight:600;font-size:14px}
+input:checked+.zoom span+span{display:block}
+.ticket,.drawer,.bill{background:var(--paper);padding:24px 20px 0;position:relative}
+.ticket:before,.drawer:before,.bill:before{position:absolute;content:"";height:8px;top:-7px;left:0;right:0;background:linear-gradient(135deg,transparent 50%,var(--paper) 51%) 0 0/14px 14px,linear-gradient(-135deg,transparent 50%,var(--paper) 51%) 0 0/14px 14px}
+.ticket h2{font-size:30px}
+.ticket p{margin:8px 0 14px;min-height:46px}
+.spec{font-size:14px;margin-bottom:20px}
+.tabs{display:flex;justify-content:center;gap:32px;margin-top:10px}
+.tab{font-weight:600;font-size:19px;color:#745a6c;border-bottom:3px solid transparent}
+.current{color:var(--ink);border-color:var(--ink)}
+.model{display:grid;place-items:center;flex:1;min-height:280px}
+.model svg{width:99%;height:auto;filter:drop-shadow(1px 9px 5px #38192e47)}
+.model .dress{max-height:44svh}
+.edge{stroke:#290e20;stroke-width:1;stroke-linejoin:round}
+.print{fill:var(--print)}
+.arm{fill:var(--arm)}
+.bias{fill:var(--bias)}
+.trim{fill:var(--trim)}
+.piping,.fine,.seam{stroke:#261124;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fine,.seam{stroke-width:.85;stroke:#ffdda2}
+.seam{stroke-dasharray:2 2;opacity:.85}
+.caption{font-size:14px;text-align:center;margin-bottom:32px}
+.caption .choice{justify-content:center}
+.drawer{padding-top:18px}
+.picked .choice{justify-content:space-between;align-items:baseline;font-size:14px}
+.picked h2{font-size:23px}
+.swatches{display:flex;justify-content:space-between;margin:20px 4px 24px}
+.sw,.chip{background:var(--cloth) center/cover;width:13%;aspect-ratio:1}
+footer .choice{flex:1;flex-direction:column;align-items:start;gap:3px}
+.drawer footer .choice{display:none;position:relative;min-height:56px}
+.drawer .cta{position:absolute;right:0;top:1px}
+.p-size{background:var(--ink);color:var(--paper)}
+.summary .choice{gap:10px}
+.summary .choice span{margin-left:auto}
+.chip{width:38px}
+.p-size .summary{margin:7px 20px 0;padding:12px 0;border-block:1px dashed #fffaef77}
+.board{flex:1;display:grid;place-items:center;background:radial-gradient(#fff3 .72px,transparent 1px) center/15px 15px;margin:14px 0}
+.drawing{width:95%;position:relative}
+.drawing.shape1{width:min(81%,31svh)}
+.draft{fill:none;stroke:var(--paper);stroke-width:1.25;width:100%}
+.stitches{stroke-dasharray:3 3;stroke-width:1}
+.line{stroke:#f4a5b9;stroke-width:1.6}
+circle.line{fill:currentColor}
+.part{position:absolute;transform:translate(-50%,-50%);background:var(--paper);color:var(--ink);padding:0 10px;gap:6px;font-size:14px;font-weight:600}
+.part b{font-size:18px}
+.part b span,.dims span span,.bed em{display:none}
+.bed span{white-space:pre}
+.bed em{font-style:normal}
+.same{margin:-5px 0 7px;font-size:13px;line-height:1.4}
+.part:hover,.part:active,input:checked+.part{background:var(--y)}
+.p0{top:10.6%;left:50%}
+.p1{top:50.6%;left:50%}
+.p2{left:86%;top:65%}
+.shape1 .p0{top:8%}
+.shape1 .p1{top:29%}
+.shape1 .p2{left:91%}
+.tape{background:var(--y);color:var(--ink)}
+.measure{flex-direction:column}
+.explain{padding:19px 20px;font-size:14px}
+.explain b{font-size:18px}
+.numbers{display:flex;justify-content:center;gap:10%;padding:25px 0 16px;border-top:1px solid;background:repeating-linear-gradient(to right,var(--ink) 0 1px,transparent 1px 2%) center top/100% 9px no-repeat,repeating-linear-gradient(to right,var(--ink) 0 2px,transparent 2px 10%) center top/100% 18px no-repeat}
+.numbers label{font:bold 28px/1 Arial;width:20%;height:50px}
+.p-size footer{margin:0 20px;padding-top:22px}
+.p-size .next{background:var(--y);color:var(--ink);justify-content:center}
+.p-cut{background:var(--y)}
+.table{flex:1;display:grid;place-items:center;padding:28px 22px 28px 0;background:repeating-linear-gradient(to right,#491b310f 0 1px,transparent 1px 19px),repeating-linear-gradient(#491b310f 0 1px,transparent 1px 19px)}
+.bed{position:relative;height:min(45svh,380px);background:linear-gradient(#210a226b,#210a226b),var(--fabric) center/cover;box-shadow:2px 3px 7px #491b3147}
+.bed b,.bed i,.bed span{position:absolute;text-align:center;font-size:13px}
+.bed b{width:100%;top:-24px}
+.bed i{writing-mode:vertical-rl;right:-25px;top:0;height:100%;font-weight:600;font-style:normal}
+.bed span{bottom:0;left:0;width:100%;height:11%;color:white;background:#321127cc;border-top:1px dashed;display:flex;align-items:center;justify-content:center}
+.bed.shape1 span{height:6%}
+.pattern{height:100%}
+.paper{fill:#fff3db;stroke:var(--ink);stroke-width:.6;stroke-dasharray:1.5 1}
+.grain{stroke:var(--ink);stroke-width:.6;fill:none}
+.pattern text{text-anchor:middle;font-size:7px;fill:var(--ink);font-weight:650}
+.bill>.choice{flex-direction:column;font-size:15px;gap:6px;margin-bottom:15px}
+.dims{font-size:14px;border-bottom:1px dashed #38192e77;padding:12px 0;margin-bottom:12px}
+#ordered:checked~.done{display:flex;position:absolute;inset:0;flex-direction:column;background:var(--paper);align-items:center;justify-content:center;gap:10px}
+.done .button{width:45px}
+.done p{font-size:14px}
+@media(max-width:380px){.sw{width:44px}.swatches{margin-inline:1px}.explain{padding-inline:14px}.drawing.shape1{width:min(76%,29svh)}}
+@media(max-height:775px){.model .dress{max-height:300px}.bed{height:315px}.drawing.shape1{width:225px}.caption{margin-bottom:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.summary .choice{display:none}
+input{width:44px;height:44px;opacity:0;pointer-events:none}
+.part{white-space:nowrap}
+.model .library{filter:none}
+.model .dress{max-height:min(46svh,404px)}
+.bolt:nth-child(1){--scale:69%}
+.bolt:nth-child(1) .weave{background-position:center,center,center 39%}
+.bolt:nth-child(6) .weave{background-position:center,center,center 43%}
+.weave{background-repeat:no-repeat,no-repeat,repeat}
+.bed{background:linear-gradient(#210a22ad,#210a22ad),var(--fabric) center/cover}
+.base{fill:var(--print);stroke:#351429;stroke-width:2}
+.paper{fill:#1c081636;stroke:#fff7db;stroke-width:.85;stroke-dasharray:2 1.2}
+.grain{stroke:white;stroke-width:.8;filter:drop-shadow(0px 0px .6px #160414)}
+.pattern text{font-size:7.3px}
+.bed.shape1 text{font-size:8px}
+.drawing .draft circle.line{fill:var(--ink)}
+@media(max-width:380px){.bed{height:min(43svh,365px)}}
+.library{position:absolute;height:0;width:0}
+.paper{fill:#240b2260}
+.bolt:nth-child(2){--scale:90%}
+.bolt:nth-child(3),.bolt:nth-child(4),.bolt:nth-child(5){--scale:91%}
+.bolt:nth-child(1){--scale:91%}
+.bolt:nth-child(1) .weave{background-position:center,center,center 42%}
+.sw{min-width:44px}
+.bed.shape1 text{font-size:8.3px}
+@media(max-height:830px){.model .dress{max-height:43svh}}
+.sample .status{background:linear-gradient(#210d1fcc,transparent);padding-bottom:14px}
+#ordered:checked:focus-visible~.done{outline:3px solid #3069d0;outline-offset:-5px}
+
+/* 布样与版型由链接片段选定 */
+.f0{--cloth:url("ikat.webp")}
+:is(body:not(:has(.hash:target)),body:has(:is(#j0,.hash.j0):target)){--print:url(#print0);--arm:url(#arm0);--bias:url(#bias0);--trim:url(#trim0);--fabric:url("ikat.webp")}
+:is(body:not(:has(.hash:target)),body:has(:is(#j0,.hash.j0):target)) :is(.choice,.tab,.next).j0{display:flex}
+:is(body:not(:has(.hash:target)),body:has(:is(#j0,.hash.j0):target)) .shape0{display:flex}
+:is(body:not(:has(.hash:target)),body:has(:is(#j0,.hash.j0):target)) .sw.f0{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d0,.hash.d0):target){--print:url(#print0);--arm:url(#arm0);--bias:url(#bias0);--trim:url(#trim0);--fabric:url("ikat.webp")}
+body:has(:is(#d0,.hash.d0):target) :is(.choice,.tab,.next).d0{display:flex}
+body:has(:is(#d0,.hash.d0):target) .shape1{display:flex}
+body:has(:is(#d0,.hash.d0):target) .sw.f0{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d0,.hash.d0):target) .coat{display:none}body:has(:is(#d0,.hash.d0):target) .dress{display:block}
+.f1{--cloth:url("blue-poppy.webp")}
+body:has(:is(#j1,.hash.j1):target){--print:url(#print1);--arm:url(#arm1);--bias:url(#bias1);--trim:url(#trim1);--fabric:url("blue-poppy.webp")}
+body:has(:is(#j1,.hash.j1):target) :is(.choice,.tab,.next).j1{display:flex}
+body:has(:is(#j1,.hash.j1):target) .shape0{display:flex}
+body:has(:is(#j1,.hash.j1):target) .sw.f1{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d1,.hash.d1):target){--print:url(#print1);--arm:url(#arm1);--bias:url(#bias1);--trim:url(#trim1);--fabric:url("blue-poppy.webp")}
+body:has(:is(#d1,.hash.d1):target) :is(.choice,.tab,.next).d1{display:flex}
+body:has(:is(#d1,.hash.d1):target) .shape1{display:flex}
+body:has(:is(#d1,.hash.d1):target) .sw.f1{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d1,.hash.d1):target) .coat{display:none}body:has(:is(#d1,.hash.d1):target) .dress{display:block}
+.f2{--cloth:url("gold-dot.webp")}
+body:has(:is(#j2,.hash.j2):target){--print:url(#print2);--arm:url(#arm2);--bias:url(#bias2);--trim:url(#trim2);--fabric:url("gold-dot.webp")}
+body:has(:is(#j2,.hash.j2):target) :is(.choice,.tab,.next).j2{display:flex}
+body:has(:is(#j2,.hash.j2):target) .shape0{display:flex}
+body:has(:is(#j2,.hash.j2):target) .sw.f2{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d2,.hash.d2):target){--print:url(#print2);--arm:url(#arm2);--bias:url(#bias2);--trim:url(#trim2);--fabric:url("gold-dot.webp")}
+body:has(:is(#d2,.hash.d2):target) :is(.choice,.tab,.next).d2{display:flex}
+body:has(:is(#d2,.hash.d2):target) .shape1{display:flex}
+body:has(:is(#d2,.hash.d2):target) .sw.f2{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d2,.hash.d2):target) .coat{display:none}body:has(:is(#d2,.hash.d2):target) .dress{display:block}
+.f3{--cloth:url("red-lattice.webp")}
+body:has(:is(#j3,.hash.j3):target){--print:url(#print3);--arm:url(#arm3);--bias:url(#bias3);--trim:url(#trim3);--fabric:url("red-lattice.webp")}
+body:has(:is(#j3,.hash.j3):target) :is(.choice,.tab,.next).j3{display:flex}
+body:has(:is(#j3,.hash.j3):target) .shape0{display:flex}
+body:has(:is(#j3,.hash.j3):target) .sw.f3{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d3,.hash.d3):target){--print:url(#print3);--arm:url(#arm3);--bias:url(#bias3);--trim:url(#trim3);--fabric:url("red-lattice.webp")}
+body:has(:is(#d3,.hash.d3):target) :is(.choice,.tab,.next).d3{display:flex}
+body:has(:is(#d3,.hash.d3):target) .shape1{display:flex}
+body:has(:is(#d3,.hash.d3):target) .sw.f3{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d3,.hash.d3):target) .coat{display:none}body:has(:is(#d3,.hash.d3):target) .dress{display:block}
+.f4{--cloth:url("navy-stripe.webp")}
+body:has(:is(#j4,.hash.j4):target){--print:url(#print4);--arm:url(#arm4);--bias:url(#bias4);--trim:url(#trim4);--fabric:url("navy-stripe.webp")}
+body:has(:is(#j4,.hash.j4):target) :is(.choice,.tab,.next).j4{display:flex}
+body:has(:is(#j4,.hash.j4):target) .shape0{display:flex}
+body:has(:is(#j4,.hash.j4):target) .sw.f4{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d4,.hash.d4):target){--print:url(#print4);--arm:url(#arm4);--bias:url(#bias4);--trim:url(#trim4);--fabric:url("navy-stripe.webp")}
+body:has(:is(#d4,.hash.d4):target) :is(.choice,.tab,.next).d4{display:flex}
+body:has(:is(#d4,.hash.d4):target) .shape1{display:flex}
+body:has(:is(#d4,.hash.d4):target) .sw.f4{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d4,.hash.d4):target) .coat{display:none}body:has(:is(#d4,.hash.d4):target) .dress{display:block}
+.f5{--cloth:url("sunburst.webp")}
+body:has(:is(#j5,.hash.j5):target){--print:url(#print5);--arm:url(#arm5);--bias:url(#bias5);--trim:url(#trim5);--fabric:url("sunburst.webp")}
+body:has(:is(#j5,.hash.j5):target) :is(.choice,.tab,.next).j5{display:flex}
+body:has(:is(#j5,.hash.j5):target) .shape0{display:flex}
+body:has(:is(#j5,.hash.j5):target) .sw.f5{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d5,.hash.d5):target){--print:url(#print5);--arm:url(#arm5);--bias:url(#bias5);--trim:url(#trim5);--fabric:url("sunburst.webp")}
+body:has(:is(#d5,.hash.d5):target) :is(.choice,.tab,.next).d5{display:flex}
+body:has(:is(#d5,.hash.d5):target) .shape1{display:flex}
+body:has(:is(#d5,.hash.d5):target) .sw.f5{outline:2px solid var(--ink);outline-offset:3px}
+body:has(:is(#d5,.hash.d5):target) .coat{display:none}body:has(:is(#d5,.hash.d5):target) .dress{display:block}
+:is(body:has([id^="v00c"]:checked),body:not(:has([name="num0"]:checked)):has(.hash.v00:target)) .next:not(.v00){display:none!important}
+:is(body:has([id^="v00c"]:checked),body:not(:has([name="num0"]:checked)):has(.hash.v00:target)) .n00{display:inline}
+:is(body:has([id^="v00c"]:checked),body:not(:has([name="num0"]:checked)):has(.hash.v00:target)) [for^="v00c"]{background:var(--ink);color:var(--y)}
+:is(body:has([id^="v01c"]:checked),body:not(:has([name="num0"]:checked)):has(.hash.v01:target),body:not(:has([name="num0"]:checked,.hash:target))) .next:not(.v01){display:none!important}
+:is(body:has([id^="v01c"]:checked),body:not(:has([name="num0"]:checked)):has(.hash.v01:target),body:not(:has([name="num0"]:checked,.hash:target))) .n01{display:inline}
+:is(body:has([id^="v01c"]:checked),body:not(:has([name="num0"]:checked)):has(.hash.v01:target),body:not(:has([name="num0"]:checked,.hash:target))) [for^="v01c"]{background:var(--ink);color:var(--y)}
+:is(body:has([id^="v02c"]:checked),body:not(:has([name="num0"]:checked)):has(.hash.v02:target)) .next:not(.v02){display:none!important}
+:is(body:has([id^="v02c"]:checked),body:not(:has([name="num0"]:checked)):has(.hash.v02:target)) .n02{display:inline}
+:is(body:has([id^="v02c"]:checked),body:not(:has([name="num0"]:checked)):has(.hash.v02:target)) [for^="v02c"]{background:var(--ink);color:var(--y)}
+body:has(#part00:checked) .measure.shape0:not(.m0){display:none}
+.drawing:has(#part00:checked) .l0{stroke:var(--y);stroke-width:2.6}
+body:has(#part10:checked) .measure.shape1:not(.m0){display:none}
+.drawing:has(#part10:checked) .l0{stroke:var(--y);stroke-width:2.6}
+:is(body:has([id^="v10c"]:checked),body:not(:has([name="num1"]:checked)):has(.hash.v10:target)) .next:not(.v10){display:none!important}
+:is(body:has([id^="v10c"]:checked),body:not(:has([name="num1"]:checked)):has(.hash.v10:target)) .n10{display:inline}
+:is(body:has([id^="v10c"]:checked),body:not(:has([name="num1"]:checked)):has(.hash.v10:target)) [for^="v10c"]{background:var(--ink);color:var(--y)}
+:is(body:has([id^="v11c"]:checked),body:not(:has([name="num1"]:checked)):has(.hash.v11:target),body:not(:has([name="num1"]:checked,.hash:target))) .next:not(.v11){display:none!important}
+:is(body:has([id^="v11c"]:checked),body:not(:has([name="num1"]:checked)):has(.hash.v11:target),body:not(:has([name="num1"]:checked,.hash:target))) .n11{display:inline}
+:is(body:has([id^="v11c"]:checked),body:not(:has([name="num1"]:checked)):has(.hash.v11:target),body:not(:has([name="num1"]:checked,.hash:target))) [for^="v11c"]{background:var(--ink);color:var(--y)}
+:is(body:has([id^="v12c"]:checked),body:not(:has([name="num1"]:checked)):has(.hash.v12:target)) .next:not(.v12){display:none!important}
+:is(body:has([id^="v12c"]:checked),body:not(:has([name="num1"]:checked)):has(.hash.v12:target)) .n12{display:inline}
+:is(body:has([id^="v12c"]:checked),body:not(:has([name="num1"]:checked)):has(.hash.v12:target)) [for^="v12c"]{background:var(--ink);color:var(--y)}
+body:has(#part01:checked) .measure.shape0:not(.m1){display:none}
+.drawing:has(#part01:checked) .l1{stroke:var(--y);stroke-width:2.6}
+body:has(#part11:checked) .measure.shape1:not(.m1){display:none}
+.drawing:has(#part11:checked) .l1{stroke:var(--y);stroke-width:2.6}
+:is(body:has([id^="v20c"]:checked),body:not(:has([name="num2"]:checked)):has(.hash.v20:target)) .next:not(.v20){display:none!important}
+:is(body:has([id^="v20c"]:checked),body:not(:has([name="num2"]:checked)):has(.hash.v20:target)) .n20{display:inline}
+:is(body:has([id^="v20c"]:checked),body:not(:has([name="num2"]:checked)):has(.hash.v20:target)) [for^="v20c"]{background:var(--ink);color:var(--y)}
+:is(body:has([id^="v21c"]:checked),body:not(:has([name="num2"]:checked)):has(.hash.v21:target),body:not(:has([name="num2"]:checked,.hash:target))) .next:not(.v21){display:none!important}
+:is(body:has([id^="v21c"]:checked),body:not(:has([name="num2"]:checked)):has(.hash.v21:target),body:not(:has([name="num2"]:checked,.hash:target))) .n21{display:inline}
+:is(body:has([id^="v21c"]:checked),body:not(:has([name="num2"]:checked)):has(.hash.v21:target),body:not(:has([name="num2"]:checked,.hash:target))) [for^="v21c"]{background:var(--ink);color:var(--y)}
+:is(body:has([id^="v22c"]:checked),body:not(:has([name="num2"]:checked)):has(.hash.v22:target)) .next:not(.v22){display:none!important}
+:is(body:has([id^="v22c"]:checked),body:not(:has([name="num2"]:checked)):has(.hash.v22:target)) .n22{display:inline}
+:is(body:has([id^="v22c"]:checked),body:not(:has([name="num2"]:checked)):has(.hash.v22:target)) [for^="v22c"]{background:var(--ink);color:var(--y)}
+body:has(#part02:checked) .measure.shape0:not(.m2){display:none}
+.drawing:has(#part02:checked) .l2{stroke:var(--y);stroke-width:2.6}
+body:has(#part12:checked) .measure.shape1:not(.m2){display:none}
+.drawing:has(#part12:checked) .l2{stroke:var(--y);stroke-width:2.6}

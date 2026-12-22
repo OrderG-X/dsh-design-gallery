@@ -1,240 +1,81 @@
 <!doctype html>
-<html lang="zh">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="dsh-design" content="desktop mac">
-<title>立刻收听 · 声汐音乐</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="app.css">
-<style>
-.row-4 {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 20px;
-}
-.row-5 {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-}
-.card-art {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-.cover-tall, .cover-sq {
-  position: relative;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-.cover-tall { height: 214px; }
-.cover-sq { height: 148px; }
-.cover-tall img, .cover-sq img { width: 100%; height: 100%; display: block; object-fit: cover; }
-.cover-badge {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  height: 20px;
-  padding: 0 7px;
-  border-radius: 99px;
-  background: rgba(16, 15, 21, 0.78);
-  border: 1px solid rgba(232, 168, 73, 0.45);
-  color: var(--primary);
-  font: 600 10px/1 var(--mono);
-  display: inline-flex;
-  align-items: center;
-}
-.card-art b {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.3;
-}
-.card-art span {
-  font-size: var(--fs-xs);
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.25;
-}
-</style>
-</head>
-<body>
-<div class="app">
-  <header class="menubar">
-    <a class="brand-name" href="listen.html"><svg class="i" aria-hidden="true"><use href="icons.svg#wave"></use></svg>声汐音乐</a>
-    <a class="mitem" href="listen.html">文件</a>
-    <a class="mitem" href="album.html">播放控制</a>
-    <a class="mitem" href="queue.html">声学视图</a>
-    <a class="mitem" href="podcasts.html">订阅管理</a>
-    <div class="mb-search"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>搜索专辑、艺人或播客…</div>
-    <span class="mb-badge"><i></i>DAC 直通输出</span>
-  </header>
-
-  <aside class="side" aria-label="音乐导航">
-    <div class="side-sec">
-      <h3>发现探索</h3>
-      <nav class="nav">
-        <a class="on" href="listen.html"><svg class="i" aria-hidden="true"><use href="icons.svg#play-c"></use></svg>立刻收听</a>
-        <a href="album.html"><svg class="i" aria-hidden="true"><use href="icons.svg#grid"></use></svg>曲库浏览</a>
-        <a href="podcasts.html"><svg class="i" aria-hidden="true"><use href="icons.svg#radio"></use></svg>播客电台<span class="cnt">12</span></a>
-      </nav>
-    </div>
-
-    <div class="side-sec">
-      <h3>我的资料库</h3>
-      <nav class="nav">
-        <a href="queue.html"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>待播队列<span class="cnt">14</span></a>
-        <a href="album.html"><svg class="i" aria-hidden="true"><use href="icons.svg#note"></use></svg>全部单曲</a>
-        <a href="album.html"><svg class="i" aria-hidden="true"><use href="icons.svg#disc"></use></svg>无损专辑<span class="cnt">68</span></a>
-        <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#heart"></use></svg>我喜欢的</a>
-      </nav>
-    </div>
-
-    <div class="side-sec">
-      <h3>自建歌单</h3>
-      <nav class="nav">
-        <a href="queue.html"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>深夜书房器乐</a>
-        <a href="album.html"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>冬日雨声与钢琴</a>
-        <a href="album.html"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>黑胶模拟母带精选</a>
-        <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>晨间咖啡爵士</a>
-        <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#list-m"></use></svg>长途列车窗景</a>
-      </nav>
-    </div>
-  </aside>
-
-  <main class="main">
-    <div class="top-strip">
-      <div class="tabs">
-        <a class="on" href="listen.html">音乐</a>
-        <a href="podcasts.html">播客</a>
-        <a href="queue.html">现场声景</a>
-      </div>
-      <span class="spacer"></span>
-      <a class="btn" href="queue.html"><svg class="i" aria-hidden="true"><use href="icons.svg#queue"></use></svg>播放队列</a>
-      <a class="btn primary" href="album.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg>导入本地唱片</a>
-    </div>
-
-    <div class="sec-head">
-      <div>
-        <h1>立刻收听</h1>
-        <p>根据你的近期聆听偏好每日更新</p>
-      </div>
-      <a class="more" href="album.html">查看全部专辑 ›</a>
-    </div>
-
-    <div class="row-4">
-      <a class="card-art" href="album.html">
-        <div class="cover-tall">
-          <img src="assets/cover-tide.svg" alt="潮汐与灯塔 专辑封面">
-          <span class="cover-badge">24-bit</span>
-        </div>
-        <b>潮汐与灯塔</b>
-        <span>海风室内乐团 · 2026</span>
-      </a>
-      <a class="card-art" href="album.html">
-        <div class="cover-tall">
-          <img src="assets/cover-dusk.svg" alt="暮色站台 专辑封面">
-          <span class="cover-badge">FLAC</span>
-        </div>
-        <b>暮色站台</b>
-        <span>林屿四重奏 · 2025</span>
-      </a>
-      <a class="card-art" href="album.html">
-        <div class="cover-tall">
-          <img src="assets/cover-rain.svg" alt="青苔雨谱 专辑封面">
-          <span class="cover-badge">MQA</span>
-        </div>
-        <b>青苔雨谱</b>
-        <span>周砚秋 · 钢琴独奏</span>
-      </a>
-      <a class="card-art" href="album.html">
-        <div class="cover-tall">
-          <img src="assets/cover-orbit.svg" alt="微光轨道 专辑封面">
-          <span class="cover-badge">24-bit</span>
-        </div>
-        <b>微光轨道</b>
-        <span>空谷合成器计划 · 2026</span>
-      </a>
-    </div>
-
-    <div class="sec-head" style="margin-bottom:12px;">
-      <div>
-        <h2>为你定制</h2>
-        <p>专属无损精选与模拟磁带辑录</p>
-      </div>
-      <a class="more" href="queue.html">随机连播 ›</a>
-    </div>
-
-    <div class="row-5">
-      <a class="card-art" href="album.html">
-        <div class="cover-sq"><img src="assets/cover-cedar.svg" alt="冬杉山脊 歌单封面"></div>
-        <b>冬杉山脊</b>
-        <span>原声民谣 · 18 首</span>
-      </a>
-      <a class="card-art" href="queue.html">
-        <div class="cover-sq"><img src="assets/cover-tape.svg" alt="九十年代磁带机 歌单封面"></div>
-        <b>磁带回响辑</b>
-        <span>复古合成器 · 22 首</span>
-      </a>
-      <a class="card-art" href="album.html">
-        <div class="cover-sq"><img src="assets/cover-tide.svg" alt="港口白噪音 歌单封面"></div>
-        <b>港口雾笛与大提琴</b>
-        <span>氛围纯音乐 · 15 首</span>
-      </a>
-      <a class="card-art" href="album.html">
-        <div class="cover-sq"><img src="assets/cover-rain.svg" alt="窗前听雨 歌单封面"></div>
-        <b>窗前听雨夜</b>
-        <span>新古典钢琴 · 20 首</span>
-      </a>
-      <a class="card-art" href="album.html">
-        <div class="cover-sq"><img src="assets/cover-dusk.svg" alt="城市微醺夜 歌单封面"></div>
-        <b>城市微醺爵士</b>
-        <span>萨克斯三重奏 · 16 首</span>
-      </a>
-    </div>
-  </main>
-
-  <footer class="player">
-    <a class="now-meta" href="queue.html">
-      <span class="now-thumb"><img src="assets/cover-tide.svg" alt="正在播放封面"></span>
-      <span class="now-txt">
-        <b>北岸雾灯（母带版）</b>
-        <span>海风室内乐团 · 潮汐与灯塔</span>
-      </span>
-    </a>
-
-    <div class="ctrl-col">
-      <div class="ctrl-btns">
-        <a class="ctrl-ib" href="#" title="随机播放"><svg class="i" aria-hidden="true"><use href="icons.svg#shuffle"></use></svg></a>
-        <a class="ctrl-ib" href="album.html" title="上一曲"><svg class="i" aria-hidden="true"><use href="icons.svg#prev"></use></svg></a>
-        <a class="ctrl-play" href="queue.html" title="暂停"><svg class="i" aria-hidden="true"><use href="icons.svg#pause"></use></svg></a>
-        <a class="ctrl-ib" href="queue.html" title="下一曲"><svg class="i" aria-hidden="true"><use href="icons.svg#next"></use></svg></a>
-        <a class="ctrl-ib" href="#" title="列表循环"><svg class="i" aria-hidden="true"><use href="icons.svg#repeat"></use></svg></a>
-      </div>
-      <div class="prog-row">
-        <span>02:18</span>
-        <div class="bar-track"><i></i></div>
-        <span>04:54</span>
-      </div>
-    </div>
-
-    <div class="vol-col">
-      <span class="hifi-pill">FLAC 96kHz</span>
-      <a class="ctrl-ib" href="queue.html" title="队列"><svg class="i" aria-hidden="true"><use href="icons.svg#queue"></use></svg></a>
-      <svg class="i" aria-hidden="true"><use href="icons.svg#vol"></use></svg>
-      <div class="vol-bar"><i></i></div>
-    </div>
-  </footer>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="desktop">
+<title>正在放 · 声汐音乐</title>
+<link rel="stylesheet" href="studio.css">
+</head><body class="listen">
+<span class="anchor" id="oud"></span><span class="anchor" id="lute"></span><span class="anchor" id="drum"></span><span class="anchor" id="pipa"></span><span class="anchor" id="flute"></span><span class="anchor" id="bell"></span>
+<header><div class="brand"><svg class="ic mark" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M2 10v5m5-9v12M12 3v18M17 8v8m5-7v6"/></svg><svg class="word" viewBox="0 0 162 100" fill="currentColor" role="img" aria-label="声汐"><path d="M72.7 22.5 71.8 31H19.1L20 22.5H42.2L43 14.7H15L15.9 6.2H43.8L44.6 -1.1H53.5L52.7 6.2H77.8L76.9 14.7H51.8L51 22.5ZM17.1 56 19.1 37.5H63Q67.1 37.5 69.2 39.6Q71.4 41.7 71 45.6L68.6 68.4H23.3Q21.6 76 18.7 82.8Q15.8 89.6 10.9 96L4.4 91.6Q10.2 83.9 13.1 75.3Q15.9 66.7 17.1 56ZM25.2 56.1Q25 58.1 24.7 60H38L39.4 45.9H26.2ZM46.2 60H60.5L61.9 45.9H47.6ZM109.4 96 104.2 88.8Q114.1 82.9 121.9 75.3Q129.7 67.8 135.6 58.6Q132.6 54.5 129.3 50.5Q126 46.5 122.6 42.8Q119.8 46.8 116.7 50.4L110.3 44Q115.4 38.5 119.8 31.2Q124.2 24 127.6 15.8Q131 7.6 133 -0.6L141.6 1Q140 6.9 138 12.5H152.4Q156.5 12.5 158.3 14.9Q160.2 17.4 159.4 21.2Q153.9 46.9 141.2 65.8Q128.6 84.6 109.4 96ZM114.6 19.5 106.5 23.1Q103.1 12.1 98.4 3.7L106.2 0Q111 8.4 114.6 19.5ZM127.2 35.8Q130.7 39.3 134 43.2Q137.3 47.2 140 50.9Q143.5 44.3 146.1 36.8Q148.7 29.4 150.5 21.2H134.6Q131.2 28.9 127.2 35.8ZM109.2 45.8 101.3 49.4Q99.6 44.2 97.5 39.4Q95.4 34.6 92.8 30.2L100.4 26.3Q103.1 30.9 105.3 35.7Q107.6 40.5 109.2 45.8ZM92.4 96.2 84.8 91.7Q91 83 95 74Q99 64.9 101.8 55.2L110 58.1Q107.2 68.3 103 77.9Q98.7 87.5 92.4 96.2Z"/></svg></div>
+<nav><a href="listen.html" aria-current="page" accesskey="1">正在放</a><a href="rack.html" accesskey="2">乐器架</a><a href="album.html" accesskey="3">录音册</a><a href="find.html" accesskey="4">找声音</a></nav>
+<div class="tools"><svg class="ic head" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4a9 9 0 1 1 18 0v4M3 14h4v7H5q-2 0-2-2ZM21 14h-4v7h2q2 0 2-2Z"/></svg><span>立体声</span><details><summary aria-label="窗口菜单"><svg class="ic more" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h.1m7.9 0h.1m7.9 0h.1" stroke-width="4"/></svg></summary><div class="menu"><a href="listen.html">正在放<kbd>⌃⌥1</kbd></a><a href="rack.html">乐器架<kbd>⌃⌥2</kbd></a><a href="album.html">录音册<kbd>⌃⌥3</kbd></a><a href="find.html">找声音<kbd>⌃⌥4</kbd></a><small>用 Tab 移动焦点，回车打开</small></div></details></div></header>
+<main class="player"><div class="canvas"><section class="current stage oud">
+<div class="song"><div><h1><svg class="word" viewBox="0 0 244 100" fill="currentColor" role="img" aria-label="蓝盐港"><path d="M27.4 20.4 28.1 13.6H12.6L13.5 5.9H28.9L29.6 -0.7H38.5L37.8 5.9H54.6L55.3 -0.7H64.2L63.5 5.9H79.1L78.2 13.6H62.7L62 20.4H53.1L53.8 13.6H37L36.3 20.4ZM56.4 23.6Q55.3 26.6 54.1 29.3H73.8L72.8 37.2H50.1Q46.3 43.9 41.1 49.7L35.8 43.2Q39.8 38.8 43 33.3Q46.1 27.8 48.5 21.5ZM23.6 56.7 27.1 23.6H35.7L32.2 56.7ZM11.4 52.9 14.2 26.7H22.1L19.4 52.9ZM68 51.4 62.9 57.3Q60.1 53.9 56.7 51Q53.3 48 50.9 46.2L55.9 40.5Q58.9 42.5 62.1 45.3Q65.2 48.1 68 51.4ZM71.5 87.4 70.6 96H3.5L4.4 87.4H10.6L13.4 60.4H59.4Q63.2 60.4 65.2 62.5Q67.2 64.5 66.8 68.2L64.7 87.4ZM19.4 87.4H26.4L28.3 69.3H21.3ZM34.2 87.4H41.1L43 69.3H36.1ZM48.9 87.4H56.2L58.1 69.3H50.8ZM92.8 53.4 90.5 45.4Q93.9 44.6 97.2 43.8Q100.5 42.9 103.8 41.9L105.9 22H94.6L95.5 13.7H106.8L108.3 -0.7H117.2L115.7 13.7H127.5L126.6 22H114.8L113.1 38.9Q118.6 37 123.6 34.8L126.4 42.7Q118.4 46 110 48.6Q101.6 51.2 92.8 53.4ZM128 53.3 133.6 0.1H142.8L137.2 53.3ZM150 16.5Q152.4 21.2 154.7 26.6Q157 32 158.4 37.9L151.2 41.5Q149.8 35.5 147.6 30.1Q145.3 24.7 142.8 20.1ZM153.5 87.4 152.6 96H85.5L86.4 87.4H91.5L94.6 57.4H142.8Q146.6 57.4 148.6 59.5Q150.6 61.5 150.2 65.2L147.8 87.4ZM100.3 87.4H107.6L109.9 66.3H102.5ZM115.8 87.4H123.2L125.5 66.3H118.1ZM131.4 87.4H139.3L141.5 66.3H133.7ZM227.9 76.4 235.4 77.9Q233.2 86.9 228 91.5Q222.8 96 212.7 96Q203.6 96 199.1 91.2Q194.5 86.3 195.6 75.4L198.3 50.1Q196.3 52.3 194.1 54.5Q191.8 56.7 189.2 58.9L184 52.5Q189.4 48.5 193.6 44Q197.7 39.5 200.7 34.6H189.8L190.6 26.8H202.5L203.6 15.4H194.7L195.5 7.6H204.3L205.1 -1H213.1L212.3 7.6H221.6L222.4 -1H230.4L229.6 7.6H238L237.2 15.4H228.9L227.8 26.8H239.8L239 34.6H227.4Q229.7 39.7 233.2 44Q236.7 48.4 241.6 52.1L236.4 58.5Q233.9 56.4 231.8 54.1Q229.7 51.9 227.9 49.7Q228.1 50.8 228 52.1L226.1 71H204.2L203.8 74.8Q203.2 80.6 204.2 83.4Q205.2 86.3 207.6 87.2Q210 88 213.5 88Q219.3 88 222.8 85.4Q226.2 82.8 227.9 76.4ZM191.3 18.8 183.2 22.5Q181.3 16.9 179.2 12Q177.1 7.1 174.7 3L182.6 -0.8Q185 3.4 187.2 8.3Q189.4 13.2 191.3 18.8ZM210.5 26.8H219.8L220.9 15.4H211.6ZM188.9 45.4 181 49.1Q179.2 43.8 177.1 39Q175 34.2 172.3 29.8L179.9 25.8Q182.7 30.4 184.9 35.2Q187.2 40.1 188.9 45.4ZM221.2 45.1Q223.6 45.1 225.2 46Q223.3 43.1 221.9 40.2Q220.5 37.4 219.5 34.6H209.1Q207.8 37.1 206.2 39.8Q204.5 42.4 202.5 45.1ZM205 63.4H219L220.1 52.8H206.1ZM187.7 59.4Q185.4 69.1 181.9 78.4Q178.4 87.8 173.4 96.4L165.7 91.8Q170.6 83.5 173.8 74.8Q177 66.2 179.4 57Z"/></svg></h1><p>黎珂　/　乌德琴</p></div>
+<div class="level"><div><small>L</small><i></i></div><div><small>R</small><i></i></div><small>24 bit　96 kHz</small></div></div>
+<div class="bench"><div class="photo" style="--ratio:0.43757;--x:10.5%;--w:81.800%;--y:50.080%;--angle:0.100deg"><img src="assets/oud.webp" alt="乌德琴">
+<div class="light"><img src="assets/oud.webp" alt=""></div>
+<div class="rail seek"><i class="wire"></i><div class="stops"><label title="跳到 00:00"><input type="radio" name="oudseek" aria-label="跳到 00:00"></label><label title="跳到 00:28"><input type="radio" name="oudseek" aria-label="跳到 00:28"></label><label title="跳到 00:56"><input type="radio" name="oudseek" aria-label="跳到 00:56"></label><label title="跳到 01:24"><input type="radio" name="oudseek" aria-label="跳到 01:24" checked></label><label title="跳到 01:52"><input type="radio" name="oudseek" aria-label="跳到 01:52"></label><label title="跳到 02:20"><input type="radio" name="oudseek" aria-label="跳到 02:20"></label><label title="跳到 02:48"><input type="radio" name="oudseek" aria-label="跳到 02:48"></label><label title="跳到 03:16"><input type="radio" name="oudseek" aria-label="跳到 03:16"></label><label title="跳到 03:44"><input type="radio" name="oudseek" aria-label="跳到 03:44"></label></div><div class="needle"><output><span>00:00</span><span>00:28</span><span>00:56</span><span>01:24</span><span>01:52</span><span>02:20</span><span>02:48</span><span>03:16</span><span>03:44</span><small> / 03:44</small></output></div></div>
+<div class="second" style="--x:10.5%;--w:81.800%;--y:58.850%;--angle:-1.464deg"><div class="rail volume"><i class="wire"></i><div class="stops"><label title="音量 0%"><input type="radio" name="oudvolume" aria-label="音量 0%"></label><label title="音量 13%"><input type="radio" name="oudvolume" aria-label="音量 13%"></label><label title="音量 25%"><input type="radio" name="oudvolume" aria-label="音量 25%"></label><label title="音量 38%"><input type="radio" name="oudvolume" aria-label="音量 38%"></label><label title="音量 50%"><input type="radio" name="oudvolume" aria-label="音量 50%"></label><label title="音量 63%"><input type="radio" name="oudvolume" aria-label="音量 63%"></label><label title="音量 75%"><input type="radio" name="oudvolume" aria-label="音量 75%" checked></label><label title="音量 88%"><input type="radio" name="oudvolume" aria-label="音量 88%"></label><label title="音量 100%"><input type="radio" name="oudvolume" aria-label="音量 100%"></label></div><div class="needle"><output><span>0%</span><span>13%</span><span>25%</span><span>38%</span><span>50%</span><span>63%</span><span>75%</span><span>88%</span><span>100%</span><small> 音量</small></output></div></div></div>
+</div></div>
+<div class="transport"><a class="source" href="album.html#oud"><svg class="ic disc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M6 12a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6"/></svg>同屋六曲<svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<div class="buttons"><a href="#bell" aria-label="上一首"><svg class="ic prev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4L7 12L20 20Z M4 4H7V20H4Z"/></svg></a><label class="switch" title="播放或暂停"><input type="checkbox" aria-label="暂停"><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg></label><a href="#lute" aria-label="下一首"><svg class="ic next" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4L17 12L4 20Z M17 4H20V20H17Z"/></svg></a></div>
+<label class="vol" title="在乐器上调节音量"><input type="checkbox" aria-label="切换到音量调节"><svg class="ic sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><i></i><span>返回进度</span></label></div></section>
+<section class="current stage lute">
+<div class="song"><div><h1><svg class="word" viewBox="0 0 244 100" fill="currentColor" role="img" aria-label="一尺海"><path d="M76.7 36.7 75.7 46H8.2L9.2 36.7ZM154.4 11.5 150.8 41.4H132.9Q133.6 52.1 136.6 61Q139.5 70 144 77.1Q148.5 84.2 153.7 89.4L146.4 96.4Q140.6 90.3 135.7 81.9Q130.8 73.6 127.7 63.3Q124.5 53.1 123.9 41.4H110.2Q108.3 57.8 103.6 71.5Q98.9 85.3 89.9 96L82.9 89.5Q90.9 80.3 95.3 67.8Q99.7 55.2 101.4 38.8L105.2 2.4H145.9Q150.6 2.4 152.8 4.8Q154.9 7.3 154.4 11.5ZM111.2 32.1H142.5L144.9 11.7H113.3ZM201.8 84.9 210.3 83.3Q210.8 86.6 212.2 88.2Q213.7 89.7 215.6 89.7Q218.3 89.7 219.6 87.9Q220.8 86.1 221.2 82.5L221.5 79.8H190.8L194.7 55.4H190.2L191.1 47.7H195.9L199.2 26.8Q197.5 28.6 195.6 30.4L189.7 24.8Q195.8 19.2 199.9 12.9Q204.1 6.6 207.1 -0.7L214.8 2.3Q213.4 5.8 211.6 9.2H242L241.1 17.3H206.8Q204.2 21.1 201.3 24.5H229.5Q233 24.5 234.7 26.4Q236.4 28.4 235.9 32L234.1 47.7H240.7L240 55.4H233.2L231.2 72.2H236.8L236 79.8H230.3L229.9 83.5Q229.1 90.3 225.3 94.2Q221.5 98 215.8 98Q210.1 98 206.3 94.5Q202.6 91 201.8 84.9ZM193.1 19.7 184.9 22.9Q183.4 17.3 181.7 12.3Q179.9 7.4 177.8 3.2L185.7 -0.1Q187.8 4.2 189.7 9.1Q191.5 14.1 193.1 19.7ZM189.5 46 181.5 49.3Q180 44 178.2 39.1Q176.3 34.3 173.9 29.8L181.6 26.2Q184.1 30.8 186.1 35.7Q188 40.6 189.5 46ZM206.8 32.1 204.3 47.7H225.4L227.3 32.1ZM222.8 42 217.8 46.7Q215.9 44.5 213.9 42.5Q211.8 40.6 209.3 38.7L214.3 33.9Q216.8 35.8 218.9 37.9Q221 40 222.8 42ZM174.5 96.1 166.9 91.9Q171.6 83 174.6 73.9Q177.5 64.8 179.4 55L187.8 57.1Q185.8 67.5 182.6 77.3Q179.3 87.2 174.5 96.1ZM200.5 72.2H222.4L224.5 55.4H203.1ZM219.7 65.6 214.7 70.3Q212.7 68 210.4 66Q208.1 63.9 205.4 61.9L210.4 57.1Q213 59.1 215.3 61.2Q217.7 63.4 219.7 65.6Z"/></svg></h1><p>卓怀舟　/　琉特琴</p></div>
+<div class="level"><div><small>L</small><i></i></div><div><small>R</small><i></i></div><small>24 bit　96 kHz</small></div></div>
+<div class="bench"><div class="photo" style="--ratio:0.2911;--x:7.3%;--w:82.000%;--y:27.482%;--angle:2.095deg"><img src="assets/lute.webp" alt="琉特琴">
+<div class="light"><img src="assets/lute.webp" alt=""></div>
+<div class="rail seek"><i class="wire"></i><div class="stops"><label title="跳到 00:00"><input type="radio" name="luteseek" aria-label="跳到 00:00"></label><label title="跳到 00:23"><input type="radio" name="luteseek" aria-label="跳到 00:23"></label><label title="跳到 00:46"><input type="radio" name="luteseek" aria-label="跳到 00:46"></label><label title="跳到 01:09"><input type="radio" name="luteseek" aria-label="跳到 01:09" checked></label><label title="跳到 01:32"><input type="radio" name="luteseek" aria-label="跳到 01:32"></label><label title="跳到 01:55"><input type="radio" name="luteseek" aria-label="跳到 01:55"></label><label title="跳到 02:18"><input type="radio" name="luteseek" aria-label="跳到 02:18"></label><label title="跳到 02:41"><input type="radio" name="luteseek" aria-label="跳到 02:41"></label><label title="跳到 03:04"><input type="radio" name="luteseek" aria-label="跳到 03:04"></label></div><div class="needle"><output><span>00:00</span><span>00:23</span><span>00:46</span><span>01:09</span><span>01:32</span><span>01:55</span><span>02:18</span><span>02:41</span><span>03:04</span><small> / 03:04</small></output></div></div>
+<div class="second" style="--x:7.3%;--w:82.000%;--y:34.009%;--angle:1.607deg"><div class="rail volume"><i class="wire"></i><div class="stops"><label title="音量 0%"><input type="radio" name="lutevolume" aria-label="音量 0%"></label><label title="音量 13%"><input type="radio" name="lutevolume" aria-label="音量 13%"></label><label title="音量 25%"><input type="radio" name="lutevolume" aria-label="音量 25%"></label><label title="音量 38%"><input type="radio" name="lutevolume" aria-label="音量 38%"></label><label title="音量 50%"><input type="radio" name="lutevolume" aria-label="音量 50%"></label><label title="音量 63%"><input type="radio" name="lutevolume" aria-label="音量 63%"></label><label title="音量 75%"><input type="radio" name="lutevolume" aria-label="音量 75%" checked></label><label title="音量 88%"><input type="radio" name="lutevolume" aria-label="音量 88%"></label><label title="音量 100%"><input type="radio" name="lutevolume" aria-label="音量 100%"></label></div><div class="needle"><output><span>0%</span><span>13%</span><span>25%</span><span>38%</span><span>50%</span><span>63%</span><span>75%</span><span>88%</span><span>100%</span><small> 音量</small></output></div></div></div>
+</div></div>
+<div class="transport"><a class="source" href="album.html#lute"><svg class="ic disc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M6 12a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6"/></svg>同屋六曲<svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<div class="buttons"><a href="#oud" aria-label="上一首"><svg class="ic prev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4L7 12L20 20Z M4 4H7V20H4Z"/></svg></a><label class="switch" title="播放或暂停"><input type="checkbox" aria-label="暂停"><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg></label><a href="#drum" aria-label="下一首"><svg class="ic next" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4L17 12L4 20Z M17 4H20V20H17Z"/></svg></a></div>
+<label class="vol" title="在乐器上调节音量"><input type="checkbox" aria-label="切换到音量调节"><svg class="ic sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><i></i><span>返回进度</span></label></div></section>
+<section class="current stage drum">
+<div class="song"><div><h1><svg class="word" viewBox="0 0 244 100" fill="currentColor" role="img" aria-label="南岸渡"><path d="M13.7 28.1H38.7L39.9 16.6H12.3L13.1 8H40.8L41.7 -0.8H51.2L50.3 8H79L78.1 16.6H49.5L48.3 28.1H67.1Q70.1 28.1 71.7 29.3Q73.3 30.6 73.9 32.4Q74.5 34.2 74.3 35.9L69 85.2Q68.3 91.4 65.2 94.2Q62 97 57.3 97Q53 97 50.3 94.5Q47.6 92 46.4 88.5L53.5 85.2Q54 86.6 54.9 87.7Q55.7 88.8 56.9 88.8Q58 88.8 58.8 87.9Q59.6 87.1 59.8 85.2L64.9 36.8H22L15.8 96H6.7ZM41.5 92.6H33.6L35.4 73.3H20.3L21 66.1H36.1L36.8 58.4H23.7L24.4 51.2H31.5Q29.8 46.5 27.3 42L34.7 39.8Q37.8 45.6 39.6 51.2H43.1Q44.8 48.3 46.8 45.4Q48.8 42.6 51 39.7L58.2 42.7Q54.5 47 51.4 51.2H59.2L58.5 58.4H44.6L43.9 66.1H59.5L58.8 73.3H43.3ZM111.8 2.2 110.5 14.6H125.2L126.9 -0.8H135.8L134.2 14.6H147.9L149.3 2.2H157.8L155.6 22.8H101.1L103.3 2.2ZM157.9 29 157 37.5H107.8L106.2 51.9Q104.8 65.6 101.5 77Q98.2 88.4 91.4 96.9L84.2 92Q90 84.6 93 74.7Q96 64.7 97.4 51.8L99.8 29ZM123.2 96 125.4 74.4H106.1L107 65.9H126.3L127.5 54.3H110.7L111.7 45.8H152.5L151.6 54.3H136.2L135 65.9H153.8L152.9 74.4H134.1L131.8 96ZM218.4 19.5 217.7 26.3H227.2L228 19.5H235.9L235.2 26.3H240.2L239.3 34.3H234.3L232.8 48.2H207.5L209 34.3H202.8L202 42.1Q200.8 53.6 199.2 63.2Q197.6 72.8 195.4 81Q193.3 89.3 190.3 97.1L182.2 94.2Q185 86.9 187.1 79.1Q189.1 71.2 190.6 62.1Q192.2 53 193.3 42L196.9 8H217.1L218 -0.9H227L226 8H241.8L240.9 16.4H204.7L203.7 26.3H209.8L210.5 19.5ZM192.6 20.5 184.4 23.1Q183.3 17.3 181.9 12.2Q180.5 7.2 178.7 2.9L186.8 0.2Q188.5 4.6 190 9.7Q191.5 14.8 192.6 20.5ZM189.5 46.8 181.4 49.5Q180.3 44.2 178.8 39.2Q177.3 34.3 175.3 29.7L183 26.5Q187.1 35.9 189.5 46.8ZM216.2 40.8H225.6L226.3 34.3H216.9ZM200.5 96 195.9 88.9Q205 86.3 212.2 80.4Q209.5 76.3 207.8 71.5Q206.2 66.7 205.6 61.3H202.4L203.4 53.1H227.2Q232 53.1 233.3 55.7Q234.7 58.2 233.4 62.2Q231.6 67.4 229 72.2Q226.3 76.9 222.8 81Q228.2 86.4 235.1 88.5L231.7 96Q223.4 93.2 217.1 86.7Q213.6 89.7 209.4 92.1Q205.3 94.4 200.5 96ZM175 96 167.6 91.8Q172.3 82.8 175.4 73.5Q178.5 64.3 180.7 54.5L188.8 56.8Q186.6 67.2 183.2 77.2Q179.8 87.1 175 96ZM213.6 61.3Q213.9 64.9 215.1 68.3Q216.2 71.7 218 74.7Q220.4 71.8 222.2 68.4Q224.1 65.1 225.2 61.3Z"/></svg></h1><p>祁桑　/　细腰鼓</p></div>
+<div class="level"><div><small>L</small><i></i></div><div><small>R</small><i></i></div><small>24 bit　96 kHz</small></div></div>
+<div class="bench"><div class="photo" style="--ratio:0.78115;--x:34.8%;--w:61.700%;--y:56.600%;--angle:-0.220deg"><img src="assets/drum.webp" alt="细腰鼓">
+<div class="light"><img src="assets/drum.webp" alt=""></div>
+<div class="rail seek"><i class="wire"></i><div class="stops"><label title="跳到 00:00"><input type="radio" name="drumseek" aria-label="跳到 00:00"></label><label title="跳到 00:17"><input type="radio" name="drumseek" aria-label="跳到 00:17"></label><label title="跳到 00:34"><input type="radio" name="drumseek" aria-label="跳到 00:34"></label><label title="跳到 00:51"><input type="radio" name="drumseek" aria-label="跳到 00:51" checked></label><label title="跳到 01:08"><input type="radio" name="drumseek" aria-label="跳到 01:08"></label><label title="跳到 01:25"><input type="radio" name="drumseek" aria-label="跳到 01:25"></label><label title="跳到 01:42"><input type="radio" name="drumseek" aria-label="跳到 01:42"></label><label title="跳到 01:59"><input type="radio" name="drumseek" aria-label="跳到 01:59"></label><label title="跳到 02:16"><input type="radio" name="drumseek" aria-label="跳到 02:16"></label></div><div class="needle"><output><span>00:00</span><span>00:17</span><span>00:34</span><span>00:51</span><span>01:08</span><span>01:25</span><span>01:42</span><span>01:59</span><span>02:16</span><small> / 02:16</small></output></div></div>
+<div class="second" style="--x:34.8%;--w:61.700%;--y:56.600%;--angle:-0.220deg"><div class="rail volume"><i class="wire"></i><div class="stops"><label title="音量 0%"><input type="radio" name="drumvolume" aria-label="音量 0%"></label><label title="音量 13%"><input type="radio" name="drumvolume" aria-label="音量 13%"></label><label title="音量 25%"><input type="radio" name="drumvolume" aria-label="音量 25%"></label><label title="音量 38%"><input type="radio" name="drumvolume" aria-label="音量 38%"></label><label title="音量 50%"><input type="radio" name="drumvolume" aria-label="音量 50%"></label><label title="音量 63%"><input type="radio" name="drumvolume" aria-label="音量 63%"></label><label title="音量 75%"><input type="radio" name="drumvolume" aria-label="音量 75%" checked></label><label title="音量 88%"><input type="radio" name="drumvolume" aria-label="音量 88%"></label><label title="音量 100%"><input type="radio" name="drumvolume" aria-label="音量 100%"></label></div><div class="needle"><output><span>0%</span><span>13%</span><span>25%</span><span>38%</span><span>50%</span><span>63%</span><span>75%</span><span>88%</span><span>100%</span><small> 音量</small></output></div></div></div>
+</div></div>
+<div class="transport"><a class="source" href="album.html#drum"><svg class="ic disc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M6 12a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6"/></svg>同屋六曲<svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<div class="buttons"><a href="#lute" aria-label="上一首"><svg class="ic prev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4L7 12L20 20Z M4 4H7V20H4Z"/></svg></a><label class="switch" title="播放或暂停"><input type="checkbox" aria-label="暂停"><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg></label><a href="#pipa" aria-label="下一首"><svg class="ic next" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4L17 12L4 20Z M17 4H20V20H17Z"/></svg></a></div>
+<label class="vol" title="在乐器上调节音量"><input type="checkbox" aria-label="切换到音量调节"><svg class="ic sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><i></i><span>返回进度</span></label></div></section>
+<section class="current stage pipa">
+<div class="song"><div><h1><svg class="word" viewBox="0 0 244 100" fill="currentColor" role="img" aria-label="夜泊灯"><path d="M78.4 7.9 77.5 16.6H14L14.9 7.9H42.6L43.6 -1.4H52L51 7.9ZM21.9 96H13.3L18.3 52.3Q17 54.4 15.7 56.5Q14.3 58.6 12.9 60.6L6.8 55.7Q13.1 47.4 18.1 37.5Q23 27.6 26.6 17.9L34.1 21.4Q32.9 24.8 31.4 28.2Q29.8 31.6 28.1 35ZM32.8 59.8 26.9 53.9Q33.1 46.2 37.4 37.2Q41.7 28.2 44.9 18.6L53 20.8Q52.3 22.9 51.5 25Q50.7 27.1 50 29.2H64.8Q69.7 29.2 71.2 31.9Q72.8 34.7 71.8 38.6Q69.6 47.3 66.2 55.5Q62.9 63.8 57.3 71.6Q60.6 76.1 64.7 80.3Q68.7 84.5 73.5 88.7L67.9 96Q63 91.9 58.9 87.6Q54.8 83.3 51.4 78.8Q47.2 83.3 41.8 87.7Q36.4 92 29.6 96.2L25.3 88.5Q32 84.5 37.2 80.2Q42.4 75.9 46.4 71.4Q41.2 62.7 38.1 52.6Q35.6 56.3 32.8 59.8ZM43.7 43.2Q46.8 54.6 52.2 63.9Q56.5 57.4 59.1 50.7Q61.7 44 63.2 37.5H46.5Q45.1 40.5 43.7 43.2ZM53.1 39.9Q54.2 42.4 55.2 45.2Q56.3 48 57.2 51L51.1 53.7Q50.2 50.5 49.2 47.8Q48.1 45 47 42.4ZM156.9 23.1 149.3 93.9H107.8L116.2 14.4H128.7Q130.6 10.8 132.1 7.1Q133.7 3.4 134.9 -0.4L143.7 1.5Q142.7 4.7 141.4 7.9Q140.2 11.1 138.5 14.4H149.5Q153.6 14.4 155.5 16.8Q157.3 19.3 156.9 23.1ZM111.6 20 103.4 23.2Q101.9 17.6 100.2 12.6Q98.4 7.7 96.2 3.5L104.2 0.2Q106.3 4.5 108.2 9.4Q110 14.4 111.6 20ZM121.8 48.6H145L147.7 23.4H124.4ZM108.8 46.3 100.8 49.6Q99.3 44.3 97.4 39.4Q95.6 34.6 93.2 30.1L100.9 26.5Q103.4 31.1 105.3 36Q107.3 40.9 108.8 46.3ZM94.2 96.4 86.6 92.2Q91.3 83.3 94.2 74.2Q97.2 65.1 99.2 55.3L107.5 57.5Q105.5 67.8 102.3 77.7Q99.1 87.5 94.2 96.4ZM118 84.9H141.2L144.2 56.8H121ZM171 96.3 164.9 90Q171.7 81.8 175.6 71.3Q179.4 60.8 181.4 48.9Q183.5 37 184.8 24.7L187.6 -0.8H195.9L193.1 24.7Q192.8 27.2 192.5 29.7Q192.2 32.3 191.9 34.8Q193.9 29.4 195.4 24.1Q197 18.8 198.4 13.3L205.5 15.3Q203.6 22.1 201.4 28.4Q199.2 34.7 196.8 40.9L191.4 38.7Q191 42 190.5 45.3Q190 48.6 189.4 51.8Q192.3 56.8 195 61.8Q197.7 66.7 200.5 72.6L193.3 77.6Q191.7 73.5 190.1 70Q188.5 66.4 186.9 63.1Q184.5 72.3 180.7 80.8Q176.9 89.2 171 96.3ZM195.9 81 204.5 79.2Q204.8 82.8 205.9 85Q207.1 87.2 209.5 87.2Q212.2 87.2 213.8 84.9Q215.5 82.6 216.1 76.8L223.1 12.2H205.1L206 3.7H242.6L241.7 12.2H232.3L225.3 77.9Q224.4 86.1 220.7 91Q216.9 96 209.5 96Q204.8 96 201.9 93.8Q199 91.6 197.6 88.2Q196.2 84.7 195.9 81ZM182.1 43.5 175 44.8Q175.1 37.5 174.8 30.1Q174.4 22.8 173.9 16.7L181 15.6Q181.5 21.5 181.8 28.8Q182 36.1 182.1 43.5Z"/></svg></h1><p>叶双溪　/　琵琶</p></div>
+<div class="level"><div><small>L</small><i></i></div><div><small>R</small><i></i></div><small>24 bit　96 kHz</small></div></div>
+<div class="bench"><div class="photo" style="--ratio:0.2872;--x:6.4%;--w:78.700%;--y:36.560%;--angle:3.273deg"><img src="assets/pipa.webp" alt="琵琶">
+<div class="light"><img src="assets/pipa.webp" alt=""></div>
+<div class="rail seek"><i class="wire"></i><div class="stops"><label title="跳到 00:00"><input type="radio" name="pipaseek" aria-label="跳到 00:00"></label><label title="跳到 00:32"><input type="radio" name="pipaseek" aria-label="跳到 00:32"></label><label title="跳到 01:04"><input type="radio" name="pipaseek" aria-label="跳到 01:04"></label><label title="跳到 01:36"><input type="radio" name="pipaseek" aria-label="跳到 01:36" checked></label><label title="跳到 02:08"><input type="radio" name="pipaseek" aria-label="跳到 02:08"></label><label title="跳到 02:40"><input type="radio" name="pipaseek" aria-label="跳到 02:40"></label><label title="跳到 03:12"><input type="radio" name="pipaseek" aria-label="跳到 03:12"></label><label title="跳到 03:44"><input type="radio" name="pipaseek" aria-label="跳到 03:44"></label><label title="跳到 04:16"><input type="radio" name="pipaseek" aria-label="跳到 04:16"></label></div><div class="needle"><output><span>00:00</span><span>00:32</span><span>01:04</span><span>01:36</span><span>02:08</span><span>02:40</span><span>03:12</span><span>03:44</span><span>04:16</span><small> / 04:16</small></output></div></div>
+<div class="second" style="--x:6.4%;--w:78.700%;--y:64.763%;--angle:-1.965deg"><div class="rail volume"><i class="wire"></i><div class="stops"><label title="音量 0%"><input type="radio" name="pipavolume" aria-label="音量 0%"></label><label title="音量 13%"><input type="radio" name="pipavolume" aria-label="音量 13%"></label><label title="音量 25%"><input type="radio" name="pipavolume" aria-label="音量 25%"></label><label title="音量 38%"><input type="radio" name="pipavolume" aria-label="音量 38%"></label><label title="音量 50%"><input type="radio" name="pipavolume" aria-label="音量 50%"></label><label title="音量 63%"><input type="radio" name="pipavolume" aria-label="音量 63%"></label><label title="音量 75%"><input type="radio" name="pipavolume" aria-label="音量 75%" checked></label><label title="音量 88%"><input type="radio" name="pipavolume" aria-label="音量 88%"></label><label title="音量 100%"><input type="radio" name="pipavolume" aria-label="音量 100%"></label></div><div class="needle"><output><span>0%</span><span>13%</span><span>25%</span><span>38%</span><span>50%</span><span>63%</span><span>75%</span><span>88%</span><span>100%</span><small> 音量</small></output></div></div></div>
+</div></div>
+<div class="transport"><a class="source" href="album.html#pipa"><svg class="ic disc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M6 12a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6"/></svg>同屋六曲<svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<div class="buttons"><a href="#drum" aria-label="上一首"><svg class="ic prev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4L7 12L20 20Z M4 4H7V20H4Z"/></svg></a><label class="switch" title="播放或暂停"><input type="checkbox" aria-label="暂停"><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg></label><a href="#flute" aria-label="下一首"><svg class="ic next" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4L17 12L4 20Z M17 4H20V20H17Z"/></svg></a></div>
+<label class="vol" title="在乐器上调节音量"><input type="checkbox" aria-label="切换到音量调节"><svg class="ic sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><i></i><span>返回进度</span></label></div></section>
+<section class="current stage flute">
+<div class="song"><div><h1><svg class="word" viewBox="0 0 244 100" fill="currentColor" role="img" aria-label="苇间雪"><path d="M25.5 22.6 26.3 14.9H12.7L13.6 6.7H27.1L27.9 -0.7H36.7L35.9 6.7H56.4L57.2 -0.7H66L65.2 6.7H79.2L78.3 14.9H64.3L63.5 22.6H54.8L55.6 14.9H35L34.2 22.6ZM32.6 96 35.5 68.1H8.2L9.1 60H36.4L37.2 51.9H15.9L16.8 43.8H38.1L38.9 35.9H13.1L14 27.8H39.8L40.5 20.7H49.1L48.4 27.8H75L74.1 35.9H47.5L46.7 43.8H68.5L67.6 51.9H45.8L45 60H65.3Q68.6 60 70.4 62Q72.1 64 71.7 67.6L70.8 76.3Q70.2 82.2 68.3 85.6Q66.5 88.9 63.8 90.3Q61.1 91.7 57.9 91.7Q53.3 91.7 50.1 88.3Q46.9 85 45.9 78.8L52.5 77Q53.3 80.7 54.7 82.2Q56 83.7 57.6 83.7Q59.9 83.7 61.1 81.5Q62.3 79.3 62.8 73.8L63.4 68.1H44.1L41.2 96ZM116.2 13.3 108.9 18.7Q106.7 14.9 104.2 11.6Q101.6 8.3 98.7 5L105.8 -0.3Q108.8 2.9 111.3 6.3Q113.9 9.7 116.2 13.3ZM130.4 81.1Q132.2 87.6 136.2 87.6Q138.5 87.6 140.2 85.6Q141.9 83.6 142.6 77.1L149.3 14H121.2L122.2 5.1H150.4Q154.2 5.1 156.6 6.9Q158.9 8.8 158.5 12.5L151.2 79.3Q150.5 86.3 148.1 90Q145.7 93.8 142.4 95.2Q139.2 96.6 135.8 96.6Q130.8 96.6 127.2 93.3Q123.5 90.1 122.1 83.8ZM90 96 97.9 21.1H106.5L98.6 96ZM140.5 32 135.8 75.7H108.2L113.6 24.1H133.9Q137.5 24.1 139.2 26.3Q140.9 28.6 140.5 32ZM119.6 44.8H130.9L132.2 32.6H120.9ZM117.3 67.2H128.5L130.1 52.5H118.8ZM183 43.2H174.7L177.6 16H205L205.6 10H181.4L182.2 2H238.5L237.6 10H213.9L213.3 16H234.5Q238.1 16 239.8 17.9Q241.5 19.8 241.2 23.1L239 43.2H230.8L232.9 23.7H212.5L210 47.2H201.7L204.2 23.7H185.1ZM200.6 28.2 199.9 34.8H187.2L187.9 28.2ZM228 28.2 227.3 34.8H214.6L215.3 28.2ZM199.4 40.4 198.7 47H186L186.7 40.4ZM226.6 40.4 225.9 47H213.2L213.9 40.4ZM177.7 52.3H223.7Q227.5 52.3 229.7 54.2Q231.9 56.2 231.4 60L227.8 94.7H171.9L172.7 86.6H219.9L220.9 77.1H177.9L178.7 69.4H221.7L222.6 60.4H176.8Z"/></svg></h1><p>尹澄禾　/　一节切</p></div>
+<div class="level"><div><small>L</small><i></i></div><div><small>R</small><i></i></div><small>24 bit　96 kHz</small></div></div>
+<div class="bench"><div class="photo" style="--ratio:0.0958;--x:2%;--w:95.000%;--y:63.674%;--angle:0.060deg"><img src="assets/flute.webp" alt="一节切">
+<div class="light"><img src="assets/flute.webp" alt=""></div>
+<div class="rail seek"><i class="wire"></i><div class="stops"><label title="跳到 00:00"><input type="radio" name="fluteseek" aria-label="跳到 00:00"></label><label title="跳到 00:21"><input type="radio" name="fluteseek" aria-label="跳到 00:21"></label><label title="跳到 00:42"><input type="radio" name="fluteseek" aria-label="跳到 00:42"></label><label title="跳到 01:03"><input type="radio" name="fluteseek" aria-label="跳到 01:03" checked></label><label title="跳到 01:24"><input type="radio" name="fluteseek" aria-label="跳到 01:24"></label><label title="跳到 01:45"><input type="radio" name="fluteseek" aria-label="跳到 01:45"></label><label title="跳到 02:06"><input type="radio" name="fluteseek" aria-label="跳到 02:06"></label><label title="跳到 02:27"><input type="radio" name="fluteseek" aria-label="跳到 02:27"></label><label title="跳到 02:48"><input type="radio" name="fluteseek" aria-label="跳到 02:48"></label></div><div class="needle"><output><span>00:00</span><span>00:21</span><span>00:42</span><span>01:03</span><span>01:24</span><span>01:45</span><span>02:06</span><span>02:27</span><span>02:48</span><small> / 02:48</small></output></div></div>
+<div class="second" style="--x:2%;--w:95.000%;--y:15.658%;--angle:0.060deg"><div class="rail volume"><i class="wire"></i><div class="stops"><label title="音量 0%"><input type="radio" name="flutevolume" aria-label="音量 0%"></label><label title="音量 13%"><input type="radio" name="flutevolume" aria-label="音量 13%"></label><label title="音量 25%"><input type="radio" name="flutevolume" aria-label="音量 25%"></label><label title="音量 38%"><input type="radio" name="flutevolume" aria-label="音量 38%"></label><label title="音量 50%"><input type="radio" name="flutevolume" aria-label="音量 50%"></label><label title="音量 63%"><input type="radio" name="flutevolume" aria-label="音量 63%"></label><label title="音量 75%"><input type="radio" name="flutevolume" aria-label="音量 75%" checked></label><label title="音量 88%"><input type="radio" name="flutevolume" aria-label="音量 88%"></label><label title="音量 100%"><input type="radio" name="flutevolume" aria-label="音量 100%"></label></div><div class="needle"><output><span>0%</span><span>13%</span><span>25%</span><span>38%</span><span>50%</span><span>63%</span><span>75%</span><span>88%</span><span>100%</span><small> 音量</small></output></div></div></div>
+</div></div>
+<div class="transport"><a class="source" href="album.html#flute"><svg class="ic disc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M6 12a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6"/></svg>同屋六曲<svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<div class="buttons"><a href="#pipa" aria-label="上一首"><svg class="ic prev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4L7 12L20 20Z M4 4H7V20H4Z"/></svg></a><label class="switch" title="播放或暂停"><input type="checkbox" aria-label="暂停"><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg></label><a href="#bell" aria-label="下一首"><svg class="ic next" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4L17 12L4 20Z M17 4H20V20H17Z"/></svg></a></div>
+<label class="vol" title="在乐器上调节音量"><input type="checkbox" aria-label="切换到音量调节"><svg class="ic sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><i></i><span>返回进度</span></label></div></section>
+<section class="current stage bell">
+<div class="song"><div><h1><svg class="word" viewBox="0 0 326 100" fill="currentColor" role="img" aria-label="深湾回信"><path d="M26.9 20.4 18.6 23.1Q17.5 17.3 16.1 12.2Q14.7 7.2 12.9 2.9L20.9 0.2Q24.5 8.9 26.9 20.4ZM37.7 21.3H29.1L31.1 2.8H71.4Q75.3 2.8 77.1 4.9Q78.9 7 78.6 10.5L77.4 21.3H68.9L69.9 11H38.8ZM32.3 41.6 27.3 35.1Q32.8 31.5 37.1 26.7Q41.4 21.9 44 16.3L50.9 20.2Q47.7 26.4 42.9 31.9Q38 37.5 32.3 41.6ZM76.5 38 69.7 42.4Q66.6 35.8 63.1 30.4Q59.6 25 55.8 20.7L62.3 16.6Q66 20.9 69.7 26.3Q73.4 31.8 76.5 38ZM23.8 46.7 15.7 49.5Q14.5 44.2 13 39.2Q11.5 34.3 9.5 29.7L17.2 26.5Q19.3 31.3 21 36.2Q22.6 41.2 23.8 46.7ZM41.5 96 45.4 58.9Q42.2 67.6 36.6 75.7Q31 83.7 23.7 90.4L17.9 83.7Q25.3 78.2 30.9 70.4Q36.4 62.6 39.6 54.5H26.5L27.4 46.2H46.7L48.2 32.4H57L55.5 46.2H74.5L73.6 54.5H59.9Q60.9 59.4 63.1 64.7Q65.3 70 68.5 75Q71.6 80 75.3 84.2L69 90.1Q63.6 84.1 60 76Q56.5 68 54.2 58.9L50.3 96ZM10.4 96.4 2.8 92.6Q7 83.4 9.6 74.2Q12.2 65 13.9 55.1L22.1 57.1Q20.5 67.5 17.6 77.4Q14.8 87.3 10.4 96.4ZM121.7 34.8 124 15.7H112.5L113.4 7.2H130.5L131.4 -0.8H140.4L139.5 7.2H160.8L159.9 15.7H145.3L143.2 34.8H134.9L137 15.7H132.3L130 34.8ZM109.6 20.6 101.4 23Q100.4 17.2 99.1 12.1Q97.8 7.1 96.1 2.8L104.1 0.2Q105.8 4.6 107.2 9.7Q108.6 14.9 109.6 20.6ZM113 36.1 106.9 32.5Q109.2 29.2 111.2 25.6Q113.2 22.1 114.5 18.4L121 20.9Q119.7 24.6 117.8 28.3Q115.9 32.1 113 36.1ZM157.6 33.5 150.7 35.7Q149.7 31.9 148.8 28Q148 24.1 147.5 20.6L154.4 18.9Q155 22.6 155.8 26.3Q156.6 30.1 157.6 33.5ZM106.6 46.9 98.6 49.5Q97.5 44.2 96.1 39.2Q94.7 34.2 92.8 29.6L100.5 26.5Q102.5 31.3 104 36.3Q105.6 41.3 106.6 46.9ZM129 82.8Q130 85.8 131.8 87.2Q133.7 88.7 136 88.7Q139 88.7 140.7 86.7Q142.4 84.6 143.1 80L143.7 75.7H107.1L112.2 53H142.7L143.6 46.4H110.3L111.2 38.5H144.5Q153 38.5 151.9 47.1L150.1 60.8H118.9L117.2 68H145.4Q149.2 68 151.2 69.8Q153.1 71.6 152.6 75.2L151.6 82.2Q150.6 89.2 147.2 93.1Q143.7 96.9 136.1 96.9Q130.3 96.9 126.4 94Q122.4 91 120.6 84.4ZM93.3 96.4 85.7 92.7Q90.4 83.4 93.2 74.2Q96.1 65 98 55.1L106.1 57.2Q104.2 67.6 101.1 77.5Q98 87.4 93.3 96.4ZM169.9 95 179.8 3.5H233Q237.2 3.5 239.3 5.8Q241.5 8.1 241 12.4L232.1 95ZM180 86H224L232 12.5H188.1ZM186.9 71.9 192.1 25.7H216.9Q221 25.7 222.8 27.7Q224.7 29.7 224.3 32.9L219.7 71.9ZM196.6 64H211.9L215.5 33.6H200.2ZM267.8 96H258.9L265 39.9Q261.4 45.6 257.5 51.2L250.7 45.1Q258.7 34.9 264.8 22.8Q270.9 10.8 275.4 -1L283.2 2.7Q280 11.6 275.6 20.6ZM324.7 9.8 323.8 18.3H281.9L282.8 9.8H298.9L300 -0.8H309.2L308.1 9.8ZM320.2 25.7 319.3 34.2H282L282.9 25.7ZM318.2 42.4 317.3 50.9H280L280.9 42.4ZM316.7 67.1 313.8 94.3H274.7L278.5 59H309.2Q313.6 59 315.4 61.2Q317.2 63.5 316.7 67.1ZM284.3 85.7H306L308 67.5H286.2Z"/></svg></h1><p>贺岑之　/　青铜钟</p></div>
+<div class="level"><div><small>L</small><i></i></div><div><small>R</small><i></i></div><small>24 bit　96 kHz</small></div></div>
+<div class="bench"><div class="photo" style="--ratio:0.6664;--x:26.5%;--w:52.000%;--y:61.000%;--angle:-1.370deg"><img src="assets/bell.webp" alt="青铜钟">
+<div class="light"><img src="assets/bell.webp" alt=""></div>
+<div class="rail seek"><i class="wire"></i><div class="stops"><label title="跳到 00:00"><input type="radio" name="bellseek" aria-label="跳到 00:00"></label><label title="跳到 00:26"><input type="radio" name="bellseek" aria-label="跳到 00:26"></label><label title="跳到 00:52"><input type="radio" name="bellseek" aria-label="跳到 00:52"></label><label title="跳到 01:18"><input type="radio" name="bellseek" aria-label="跳到 01:18" checked></label><label title="跳到 01:44"><input type="radio" name="bellseek" aria-label="跳到 01:44"></label><label title="跳到 02:10"><input type="radio" name="bellseek" aria-label="跳到 02:10"></label><label title="跳到 02:36"><input type="radio" name="bellseek" aria-label="跳到 02:36"></label><label title="跳到 03:02"><input type="radio" name="bellseek" aria-label="跳到 03:02"></label><label title="跳到 03:28"><input type="radio" name="bellseek" aria-label="跳到 03:28"></label></div><div class="needle"><output><span>00:00</span><span>00:26</span><span>00:52</span><span>01:18</span><span>01:44</span><span>02:10</span><span>02:36</span><span>03:02</span><span>03:28</span><small> / 03:28</small></output></div></div>
+<div class="second" style="--x:26.5%;--w:52.000%;--y:39.100%;--angle:2.500deg"><div class="rail volume"><i class="wire"></i><div class="stops"><label title="音量 0%"><input type="radio" name="bellvolume" aria-label="音量 0%"></label><label title="音量 13%"><input type="radio" name="bellvolume" aria-label="音量 13%"></label><label title="音量 25%"><input type="radio" name="bellvolume" aria-label="音量 25%"></label><label title="音量 38%"><input type="radio" name="bellvolume" aria-label="音量 38%"></label><label title="音量 50%"><input type="radio" name="bellvolume" aria-label="音量 50%"></label><label title="音量 63%"><input type="radio" name="bellvolume" aria-label="音量 63%"></label><label title="音量 75%"><input type="radio" name="bellvolume" aria-label="音量 75%" checked></label><label title="音量 88%"><input type="radio" name="bellvolume" aria-label="音量 88%"></label><label title="音量 100%"><input type="radio" name="bellvolume" aria-label="音量 100%"></label></div><div class="needle"><output><span>0%</span><span>13%</span><span>25%</span><span>38%</span><span>50%</span><span>63%</span><span>75%</span><span>88%</span><span>100%</span><small> 音量</small></output></div></div></div>
+</div></div>
+<div class="transport"><a class="source" href="album.html#bell"><svg class="ic disc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M6 12a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6"/></svg>同屋六曲<svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<div class="buttons"><a href="#flute" aria-label="上一首"><svg class="ic prev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4L7 12L20 20Z M4 4H7V20H4Z"/></svg></a><label class="switch" title="播放或暂停"><input type="checkbox" aria-label="暂停"><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg></label><a href="#oud" aria-label="下一首"><svg class="ic next" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4L17 12L4 20Z M17 4H20V20H17Z"/></svg></a></div>
+<label class="vol" title="在乐器上调节音量"><input type="checkbox" aria-label="切换到音量调节"><svg class="ic sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><i></i><span>返回进度</span></label></div></section>
 </div>
-</body>
-</html>
+<aside><h2><svg class="ic list" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h11M3 19h9M17 13l5 3-5 3z"/></svg>播放队列 <small>6 首</small></h2><a class="q oud" href="#oud"><span class="thumb"><img src="assets/oud.webp" alt="乌德琴"></span><span><b>蓝盐港</b><small>乌德琴　黎珂</small></span><time>03:44</time><i class="eq" aria-label="当前曲目"><i></i></i></a><a class="q lute" href="#lute"><span class="thumb"><img src="assets/lute.webp" alt="琉特琴"></span><span><b>一尺海</b><small>琉特琴　卓怀舟</small></span><time>03:04</time><i class="eq" aria-label="当前曲目"><i></i></i></a><a class="q drum" href="#drum"><span class="thumb"><img src="assets/drum.webp" alt="细腰鼓"></span><span><b>南岸渡</b><small>细腰鼓　祁桑</small></span><time>02:16</time><i class="eq" aria-label="当前曲目"><i></i></i></a><a class="q pipa" href="#pipa"><span class="thumb"><img src="assets/pipa.webp" alt="琵琶"></span><span><b>夜泊灯</b><small>琵琶　叶双溪</small></span><time>04:16</time><i class="eq" aria-label="当前曲目"><i></i></i></a><a class="q flute" href="#flute"><span class="thumb"><img src="assets/flute.webp" alt="一节切"></span><span><b>苇间雪</b><small>一节切　尹澄禾</small></span><time>02:48</time><i class="eq" aria-label="当前曲目"><i></i></i></a><a class="q bell" href="#bell"><span class="thumb"><img src="assets/bell.webp" alt="青铜钟"></span><span><b>深湾回信</b><small>青铜钟　贺岑之</small></span><time>03:28</time><i class="eq" aria-label="当前曲目"><i></i></i></a><a class="morelink" href="find.html">按声音找歌 <svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></aside></main>
+</body></html>
