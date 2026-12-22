@@ -1,265 +1,46 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <meta name="dsh-design" content="bigscreen">
 <title>故障告警 · 清源新能源电站监控</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="qingyuan.css">
 </head>
 <body>
-<div class="board">
-  <header class="scada-bar">
-    <div class="brand">
-      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
-        <rect x="2" y="2" width="34" height="34" rx="6" fill="#182213" stroke="#A3E635" stroke-width="2"/>
-        <polygon points="21,6 10,21 18,21 16,32 28,17 20,17" fill="#A3E635"/>
-      </svg>
-      <span class="brand-title">清源绿能</span>
-      <span class="brand-sub">设备故障告警与消缺台账</span>
-    </div>
-    <nav class="nav" aria-label="电站监控切换">
-      <a class="nav-btn" href="01-overview.html">发电总览</a>
-      <a class="nav-btn" href="02-storage.html">储能并网</a>
-      <a class="nav-btn active" href="03-faults.html">故障告警</a>
-    </nav>
-    <div class="meta-right">
-      <span class="meteo-pill">设备完好率 98.8%</span>
-      <span class="clock num">2026-12-01 14:30:00</span>
-    </div>
-  </header>
-
-  <main class="sub-layout">
-    <section class="kpi-4">
-      <div class="kpi-box fault">
-        <span class="kpi-label">一级严重故障</span>
-        <div class="kpi-line">
-          <span class="kpi-num xl num" style="color:var(--fault)">1<span class="kpi-unit">条</span></span>
-          <span class="pill pill-fault">已派现场抢修</span>
-        </div>
-      </div>
-      <div class="kpi-box solar">
-        <span class="kpi-label">二级一般告警</span>
-        <div class="kpi-line">
-          <span class="kpi-num xl num" style="color:var(--solar)">5<span class="kpi-unit">条</span></span>
-          <span class="pill pill-solar">限功率运行</span>
-        </div>
-      </div>
-      <div class="kpi-box wind">
-        <span class="kpi-label">待巡检消缺工单</span>
-        <div class="kpi-line">
-          <span class="kpi-num xl num" style="color:var(--wind)">8<span class="kpi-unit">条</span></span>
-          <span class="pill pill-wind">当日共 14 条</span>
-        </div>
-      </div>
-      <div class="kpi-box">
-        <span class="kpi-label">全场设备完好率</span>
-        <div class="kpi-line">
-          <span class="kpi-num xl num" style="color:var(--lime)">98.8<span class="kpi-unit">%</span></span>
-          <span class="pill pill-lime">162 / 164 台</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="faults-body">
-      <div class="faults-left">
-        <section class="card">
-          <div class="card-head">
-            <h2 class="card-title">告警设备类型分布</h2>
-            <span class="card-tag num">共 14 条</span>
-          </div>
-          <div class="donut-wrap">
-            <svg width="176" height="176" viewBox="0 0 176 176" aria-label="告警设备类型环图">
-              <circle cx="88" cy="88" r="64" fill="none" stroke="#222B34" stroke-width="20"/>
-              <circle cx="88" cy="88" r="64" fill="none" stroke="#FACC15" stroke-width="20" stroke-dasharray="143.6 258.5" stroke-dashoffset="100.5"/>
-              <circle cx="88" cy="88" r="64" fill="none" stroke="#38BDF8" stroke-width="20" stroke-dasharray="86.2 315.9" stroke-dashoffset="-43.1"/>
-              <circle cx="88" cy="88" r="64" fill="none" stroke="#FB7185" stroke-width="20" stroke-dasharray="57.4 344.7" stroke-dashoffset="-129.3"/>
-              <circle cx="88" cy="88" r="64" fill="none" stroke="#A3E635" stroke-width="20" stroke-dasharray="114.9 287.2" stroke-dashoffset="-186.7"/>
-              <text x="88" y="84" text-anchor="middle" fill="#F1F5F9" font-size="34" font-weight="800" font-family="SF Mono, Menlo, monospace">14</text>
-              <text x="88" y="108" text-anchor="middle" fill="#98A6B6" font-size="15">当日记录</text>
-            </svg>
-            <div class="legend-col">
-              <div class="legend-tile solar">
-                <span>逆变器</span>
-                <strong class="num" style="color:var(--solar)">5 条 · 35.7%</strong>
-              </div>
-              <div class="legend-tile wind">
-                <span>箱变升压</span>
-                <strong class="num" style="color:var(--wind)">3 条 · 21.4%</strong>
-              </div>
-              <div class="legend-tile fault">
-                <span>风机变桨</span>
-                <strong class="num" style="color:var(--fault)">2 条 · 14.3%</strong>
-              </div>
-              <div class="legend-tile">
-                <span>储能汇流</span>
-                <strong class="num" style="color:var(--lime)">4 条 · 28.6%</strong>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="card-head">
-            <h2 class="card-title solar">近 30 日场区可用率</h2>
-            <span class="card-tag">全场均值 99.1%</span>
-          </div>
-          <div class="rank-stack">
-            <div class="rank-item">
-              <div class="rank-row"><span>东坡光伏一区</span><strong class="num" style="color:var(--lime)">99.6%</strong></div>
-              <div class="bar-rail"><div class="bar-seg" style="width:99.6%"></div></div>
-            </div>
-            <div class="rank-item">
-              <div class="rank-row"><span>电化学储能站</span><strong class="num" style="color:var(--lime)">99.4%</strong></div>
-              <div class="bar-rail"><div class="bar-seg" style="width:99.4%"></div></div>
-            </div>
-            <div class="rank-item">
-              <div class="rank-row"><span>南洼光伏二区</span><strong class="num" style="color:var(--solar)">99.1%</strong></div>
-              <div class="bar-rail"><div class="bar-seg solar" style="width:99.1%"></div></div>
-            </div>
-            <div class="rank-item">
-              <div class="rank-row"><span>西岭山地风场</span><strong class="num" style="color:var(--wind)">98.9%</strong></div>
-              <div class="bar-rail"><div class="bar-seg wind" style="width:98.9%"></div></div>
-            </div>
-            <div class="rank-item">
-              <div class="rank-row"><span>北麓分散风场</span><strong class="num" style="color:var(--wind)">98.5%</strong></div>
-              <div class="bar-rail"><div class="bar-seg wind" style="width:98.5%"></div></div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <section class="card">
-        <div class="card-head">
-          <h2 class="card-title">SCADA 实时设备告警与消缺明细</h2>
-          <span class="card-tag">按故障等级与上报时间排序</span>
-        </div>
-        <div style="flex:1;overflow:hidden">
-          <table class="scada-table">
-            <thead>
-              <tr>
-                <th>告警号</th>
-                <th>所属场区</th>
-                <th>设备编号</th>
-                <th>故障 / 告警描述</th>
-                <th>等级</th>
-                <th>触发时间</th>
-                <th>处置状态</th>
-                <th>运维班组</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="num">QY-4019</td>
-                <td>北麓分散风场</td>
-                <td class="num">WT-09</td>
-                <td>2 号叶片变桨电机驱动报过流停机</td>
-                <td><span class="pill pill-fault">严重故障</span></td>
-                <td class="num">14:18:06</td>
-                <td><span class="pill pill-fault">抢修中</span></td>
-                <td>风电一班</td>
-              </tr>
-              <tr>
-                <td class="num">QY-4018</td>
-                <td>南洼光伏二区</td>
-                <td class="num">INV-B14</td>
-                <td>IGBT 模块温度升至 74℃，自动降额</td>
-                <td><span class="pill pill-solar">一般告警</span></td>
-                <td class="num">14:09:42</td>
-                <td><span class="pill pill-solar">处置中</span></td>
-                <td>光伏二班</td>
-              </tr>
-              <tr>
-                <td class="num">QY-4017</td>
-                <td>电化学储能站</td>
-                <td class="num">BMS-03</td>
-                <td>3# 舱 6 号电池簇最高电芯温差 2.8℃</td>
-                <td><span class="pill pill-solar">一般告警</span></td>
-                <td class="num">13:54:15</td>
-                <td><span class="pill pill-solar">处置中</span></td>
-                <td>储能运维组</td>
-              </tr>
-              <tr>
-                <td class="num">QY-4016</td>
-                <td>东坡光伏一区</td>
-                <td class="num">INV-A22</td>
-                <td>直流侧 4 号组串电流零值，疑似熔丝断</td>
-                <td><span class="pill pill-solar">一般告警</span></td>
-                <td class="num">13:31:20</td>
-                <td><span class="pill pill-solar">处置中</span></td>
-                <td>光伏一班</td>
-              </tr>
-              <tr>
-                <td class="num">QY-4015</td>
-                <td>西岭山地风场</td>
-                <td class="num">WT-04</td>
-                <td>机舱齿轮箱润滑油滤芯压差预警</td>
-                <td><span class="pill pill-solar">一般告警</span></td>
-                <td class="num">13:12:50</td>
-                <td><span class="pill pill-wind">待消缺</span></td>
-                <td>风电二班</td>
-              </tr>
-              <tr>
-                <td class="num">QY-4014</td>
-                <td>220kV 升压站</td>
-                <td class="num">TR-02</td>
-                <td>2# 主变有载分接开关动作次数预警</td>
-                <td><span class="pill pill-solar">一般告警</span></td>
-                <td class="num">12:44:08</td>
-                <td><span class="pill pill-wind">待消缺</span></td>
-                <td>变电检修班</td>
-              </tr>
-              <tr>
-                <td class="num">QY-4013</td>
-                <td>东坡光伏一区</td>
-                <td class="num">CB-A07</td>
-                <td>汇流箱无线采集节点信号弱波动</td>
-                <td><span class="pill pill-wind">巡检提示</span></td>
-                <td class="num">11:50:19</td>
-                <td><span class="pill pill-wind">待消缺</span></td>
-                <td>二次通信组</td>
-              </tr>
-              <tr>
-                <td class="num">QY-4012</td>
-                <td>南洼光伏二区</td>
-                <td class="num">INV-B03</td>
-                <td>散热风扇积灰转速偏低，计划晚间清扫</td>
-                <td><span class="pill pill-wind">巡检提示</span></td>
-                <td class="num">11:16:33</td>
-                <td><span class="pill pill-wind">待消缺</span></td>
-                <td>光伏二班</td>
-              </tr>
-              <tr>
-                <td class="num">QY-4011</td>
-                <td>西岭山地风场</td>
-                <td class="num">BT-11</td>
-                <td>箱变门禁行程开关误报，现场已复归</td>
-                <td><span class="pill pill-wind">巡检提示</span></td>
-                <td class="num">10:28:40</td>
-                <td><span class="pill pill-lime">已闭环</span></td>
-                <td>风电二班</td>
-              </tr>
-              <tr>
-                <td class="num">QY-4010</td>
-                <td>电化学储能站</td>
-                <td class="num">PCS-01</td>
-                <td>液冷机组补液压力低，已完成补液校验</td>
-                <td><span class="pill pill-wind">巡检提示</span></td>
-                <td class="num">09:42:11</td>
-                <td><span class="pill pill-lime">已闭环</span></td>
-                <td>储能运维组</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;margin-top:auto;border-top:1px solid rgba(163,230,53,0.18);color:var(--text-sub);font-size:16px">
-          <span>当日记录 14 条：严重故障 <strong class="num" style="color:var(--fault)">1</strong> · 一般告警 <strong class="num" style="color:var(--solar)">5</strong> · 巡检待消缺 <strong class="num" style="color:var(--wind)">8</strong></span>
-          <span>集控中心当值主值：陈景尧 · 并网安全连续运行 612 天</span>
-        </div>
-      </section>
-    </section>
-  </main>
+<main class="stage s3">
+<h1 class="vh">清源电站故障告警</h1>
+<img class="bg" src="assets/pv.webp" width="1920" height="1080" alt="光伏一区东头，六排板子的正俯拍">
+<div class="patch c4"><span class="good" style="left:9.646rem;top:3.946rem;width:1.408rem;height:1.338rem;background-position:-14.135rem -3.946rem"></span><span class="good" style="left:11.135rem;top:3.946rem;width:1.419rem;height:1.338rem;background-position:-15.635rem -3.946rem"></span><span class="good" style="left:12.635rem;top:3.946rem;width:1.408rem;height:1.338rem;background-position:-17.135rem -3.946rem"></span><span class="good" style="left:5.158rem;top:7.281rem;width:1.419rem;height:1.338rem;background-position:-6.658rem -7.281rem"></span></div>
+<div class="tally" aria-hidden="true"><i class="z0"></i><i class="z z1"></i><i class="z z2"></i><i class="z z3"></i><i class="z z4"></i><i class="z z5"></i></div>
+<div class="veil"></div>
+<a class="brand" href="01-overview.html" aria-label="清源"><svg class="word" viewBox="0 0 160 100" fill="currentColor" role="img" aria-label="清源"><path d="M76.7 32 75.9 39.8H27.4L28.2 32H48.3L48.9 26.2H32.9L33.8 18.7H49.7L50.2 13.4H31.1L31.9 5.6H51L51.7 -0.8H60.2L59.5 5.6H78.7L77.9 13.4H58.7L58.2 18.7H74.1L73.3 26.2H57.4L56.8 32ZM29.6 19.6 21.8 23.1Q20 17.5 18 12.7Q16 7.9 13.6 3.8L21.1 0.2Q23.5 4.4 25.6 9.2Q27.8 14.1 29.6 19.6ZM26.2 46 18.6 49.5Q16.9 44.3 14.8 39.5Q12.7 34.7 10 30.3L17.3 26.6Q20.1 31.1 22.3 35.9Q24.5 40.7 26.2 46ZM27.1 96 32.6 44.2H61.9Q69.9 44.2 69.3 51.2L66.1 83.7Q65.5 90.1 62.5 93.2Q59.5 96.3 54.5 96.3Q50.3 96.3 47.1 94Q43.8 91.7 42.5 85.2L49.8 83.2Q50.4 85.5 51.4 87Q52.3 88.4 54 88.4Q57.2 88.4 57.8 83L58.3 77.5H37.6L35.7 96ZM39.7 57.2H60.2L60.7 51.7H40.3ZM10.3 96.4 2.6 92Q7.9 83.4 11.2 74.3Q14.5 65.3 16.7 55.5L24.8 57.4Q22.6 67.7 19.1 77.6Q15.5 87.5 10.3 96.4ZM38.4 70.5H59L59.6 64.2H39ZM109.6 19.8 102 22.9Q100.4 17.3 98.6 12.4Q96.7 7.5 94.4 3.4L101.7 0.2Q104 4.5 106 9.4Q108 14.2 109.6 19.8ZM117.1 90.7 110.5 86.7Q114.6 79.6 117 72.8Q119.5 65.9 121.1 58.7L128.1 60.7Q126.6 67.4 124.5 73.8Q122.5 80.2 119 87.2L125.2 85.2Q125.5 87.7 127 87.7Q127.6 87.7 128.1 86.8Q128.6 85.9 128.9 83.2L132.3 55H120L124 17H133.9Q135.2 13.8 136.2 10.6H121L118 39.4Q116.7 51.6 115 61.5Q113.2 71.5 110.9 80.1Q108.6 88.7 105.4 97L97.6 93.8Q101.9 83.8 104.8 70.7Q107.8 57.5 109.4 41.3L113.3 2.4H159.3L158.4 10.6H144.2Q143.7 12.2 143.2 13.8Q142.7 15.4 142 17H148.9Q152.4 17 153.9 19Q155.4 21 155.1 23.9L151.8 55H140.6L137.2 84.2Q136.7 89.1 135 91.8Q133.3 94.5 131.2 95.5Q129 96.6 127 96.6Q123.3 96.6 121.2 94Q119.1 91.5 118.4 88.2Q117.8 89.4 117.1 90.7ZM129.9 33.1H146.6L147.5 24.7H130.8ZM105.8 46.3 98.4 49.4Q96.8 44.1 94.8 39.3Q92.9 34.5 90.4 30.1L97.4 26.6Q100 31.2 102.1 36.1Q104.2 41 105.8 46.3ZM128.4 47.4H145L145.8 40.1H129.2ZM90.1 96.4 83.1 92.4Q87.9 83.6 91.1 74.5Q94.2 65.5 96.3 55.6L103.9 57.6Q101.8 67.9 98.4 77.7Q95.1 87.5 90.1 96.4ZM142 61.5 149.1 60.2Q149.8 68.7 151 75.9Q152.2 83.1 153.6 89.6L146.2 91.1Q144.7 84.6 143.8 77.2Q142.8 69.9 142 61.5Z"/></svg></a>
+<nav class="nav" aria-label="三块屏"><a href="01-overview.html">发电总览</a><a href="02-storage.html">储能并网</a><a href="03-faults.html" aria-current="page">故障告警<b></b></a></nav><p class="clock">12 月 23 日 周三 <b>14:00</b></p>
+<p class="n1"><b class="cnt"></b><span>处没修好</span></p>
+<p class="n2"><b class="los"></b><span class="i0">度，今天要少送这么多</span><span class="i1">度，今天已经少送了这么多</span></p>
+<p class="n3"><span class="u u1">最急的：今天 15:30 前，丁守川、贺临去搬鸟窝</span><span class="u u2">最急的：今天 16:30 前，祝小满去换接头</span><span class="u u3">最急的：今天 16:30 前，闵冬去清滤网</span><span class="u u4">最急的：明天 09:30 前，邵一舟去擦板子换板子</span><span class="u u5">最急的：明天 12:00 前，贺临带两名攀爬员去补叶片</span><span class="u u0">五处都修完了</span></p>
+<div class="mark c4"><span class="ring no dust" style="left:9.576rem;top:3.876rem;width:4.536rem;height:1.478rem"></span><span class="ring no" style="left:5.118rem;top:7.241rem;width:1.499rem;height:1.418rem"></span>
+<em class="flag no dust" style="left:9.576rem;top:3.506rem">积灰三块</em><em class="flag no" style="left:5.118rem;top:6.871rem">裂了一块</em></div>
+<div class="list" role="radiogroup" aria-label="五条故障">
+<label class="tk tk1 c1" style="left:0.623rem;top:2.25rem;width:4.454rem;height:1.35rem"><input type="radio" name="v" id="v1" class="vh"><img src="assets/t-bird.webp" alt="" width="272" height="260"><span class="tt"><b>绝缘子边上有鸟窝</b><span>升压站进线架横梁</span><span class="no">15:30 前修好</span><span class="yes">修好了</span></span></label>
+<label class="tk tk2 c2" style="left:0.623rem;top:3.946rem;width:4.454rem;height:1.338rem"><input type="radio" name="v" id="v2" class="vh"><img src="assets/t-cable.webp" alt="" width="272" height="260"><span class="tt"><b>电缆接头护套裂了</b><span>光伏三区 2 号汇流箱</span><span class="no">16:30 前修好</span><span class="yes">修好了</span></span></label>
+<label class="tk tk3 c3" style="left:0.623rem;top:5.619rem;width:4.454rem;height:1.338rem"><input type="radio" name="v" id="v3" class="vh"><img src="assets/t-fan.webp" alt="" width="272" height="260"><span class="tt"><b>滤网堵了一半</b><span>储能 3 号柜进风口</span><span class="no">16:30 前修好</span><span class="yes">修好了</span></span></label>
+<label class="tk tk4 c4" style="left:0.623rem;top:7.281rem;width:4.454rem;height:1.338rem"><input type="radio" name="v" id="v4" class="vh" checked><img src="assets/t-panel.webp" alt="" width="272" height="260"><span class="tt"><b>四块板子坏了</b><span>光伏一区东头这一片</span><span class="no">明天 09:30 前</span><span class="yes">修好了</span></span></label>
+<label class="tk tk5 c5" style="left:0.623rem;top:8.931rem;width:4.454rem;height:1.35rem"><input type="radio" name="v" id="v5" class="vh"><img src="assets/t-blade.webp" alt="" width="272" height="260"><span class="tt"><b>叶片前缘磨掉一块</b><span>2 号风机</span><span class="no">明天 12:00 前</span><span class="yes">修好了</span></span></label>
 </div>
+<figure class="v v1 c1" style="left:6.658rem;top:2.25rem;width:11.919rem;height:6.369rem"><img src="assets/e-bird.webp" alt="绝缘子边上有鸟窝，升压站进线架横梁" width="1280" height="684"><span class="ring no" style="left:26.5%;top:44.0%;width:30.0%;height:33.0%"></span><figcaption><span class="no">窝是空的。树枝搭上绝缘子会跳闸，全站停一小时就少送 3.7 万度。</span><span class="yes big">14:00 修好了</span></figcaption></figure><figure class="v v2 c2" style="left:6.658rem;top:2.25rem;width:11.919rem;height:6.369rem"><img src="assets/e-cable.webp" alt="电缆接头护套裂了，光伏三区 2 号汇流箱" width="1280" height="684"><span class="ring no" style="left:35.5%;top:28.999999999999996%;width:12.0%;height:44.0%"></span><figcaption><span class="no">背阴处雪还没化，接头尾部冻裂了，怕进水。11:30 停掉这一路，当时正发 208 千瓦。</span><span class="yes big">14:00 修好了</span></figcaption></figure><figure class="v v3 c3" style="left:6.658rem;top:2.25rem;width:11.919rem;height:6.369rem"><img src="assets/e-fan.webp" alt="滤网堵了一半，储能 3 号柜进风口" width="1280" height="684"><span class="ring no" style="left:16.0%;top:5.5%;width:35.0%;height:91.5%"></span><figcaption><span class="no">10:00 一开始充电，风扇就一直开最大，多耗 6 千瓦。柜里上下还是差 6.4 度。</span><span class="yes big">14:00 修好了</span></figcaption></figure><figure class="v v4 c4 pan" style="left:14.135rem;top:2.25rem;width:4.442rem;height:6.369rem"><img src="assets/e-panel.webp" alt="电池片上一块褐色热斑" width="640" height="914"><span class="ring no" style="left:20.0%;top:21.0%;width:57.99999999999999%;height:42.0%"></span><figcaption><span class="no">中间那块，灰擦开以后</span><span class="yes">这块换下来了</span></figcaption></figure><p class="why v v4 c4" style="left:6.658rem;top:5.619rem;width:7.385rem;height:3rem"><span class="no">第三排三块积灰，擦开一看，中间那块烧出了热斑。第五排一块玻璃裂了。同串的板子都被拖慢。</span><span class="yes">灰擦干净了，烧出热斑的和裂了的两块换了新板子。</span></p><figure class="v v5 c5" style="left:6.658rem;top:2.25rem;width:11.919rem;height:6.369rem"><img src="assets/e-blade.webp" alt="叶片前缘磨掉一块，2 号风机" width="1280" height="684"><span class="ring no" style="left:44.0%;top:45.5%;width:26.0%;height:36.5%"></span><figcaption><span class="no">漆皮掉了，露出里面的玻璃钢。风机照转，出力少 3%。预报明天上午风小，停机补。</span><span class="yes big">14:00 修好了</span></figcaption></figure>
+<div class="dt v v1 c1" style="left:6.658rem;top:8.931rem;width:11.919rem;height:1.35rem"><p class="w1"><b>绝缘子边上有鸟窝</b><span>升压站进线架横梁</span><span>08:15 巡检看到</span></p><p class="w2"><b>0<small>度</small></b><span>到现在没少送电</span><span><span class="no">拖下去怕跳闸</span><span class="yes">一直没少送电</span></span></p><p class="w3"><b>丁守川、贺临</b><span class="no">今天 15:30 前修好</span><span class="yes">14:00 修好</span></p>
+<label class="fix"><input type="checkbox" id="f1" class="vh"><span class="no">标成修好了</span><span class="yes">改回没修好</span></label></div>
+<div class="dt v v2 c2" style="left:6.658rem;top:8.931rem;width:11.919rem;height:1.35rem"><p class="w1"><b>电缆接头护套裂了</b><span>光伏三区 2 号汇流箱</span><span>11:30 巡检看到</span></p><p class="w2"><b>508<small>度</small></b><span>11:30 起平均少 203 千瓦，2.5 小时</span><span><span class="no">拖到 16:30 还要少 308 度</span><span class="yes">省下 308 度</span></span></p><p class="w3"><b>祝小满</b><span class="no">今天 16:30 前修好</span><span class="yes">14:00 修好</span></p>
+<label class="fix"><input type="checkbox" id="f2" class="vh"><span class="no">标成修好了</span><span class="yes">改回没修好</span></label></div>
+<div class="dt v v3 c3" style="left:6.658rem;top:8.931rem;width:11.919rem;height:1.35rem"><p class="w1"><b>滤网堵了一半</b><span>储能 3 号柜进风口</span><span>12:40 温差报警</span></p><p class="w2"><b>24<small>度</small></b><span>10:00 起平均少 6 千瓦，4 小时</span><span><span class="no">拖到 16:30 还要少 15 度</span><span class="yes">省下 15 度</span></span></p><p class="w3"><b>闵冬</b><span class="no">今天 16:30 前修好</span><span class="yes">14:00 修好</span></p>
+<label class="fix"><input type="checkbox" id="f3" class="vh"><span class="no">标成修好了</span><span class="yes">改回没修好</span></label></div>
+<div class="dt v v4 c4" style="left:6.658rem;top:8.931rem;width:11.919rem;height:1.35rem"><p class="w1"><b>四块板子坏了</b><span>光伏一区东头这一片</span><span>09:10 无人机拍到</span></p><p class="w2"><b>31<small>度</small></b><span>07:30 起平均少 4.7 千瓦，6.5 小时</span><span><span class="no">今天还要少 10 度</span><span class="yes">省下 10 度</span></span></p><p class="w3"><b>邵一舟</b><span class="no">明天 09:30 前修好</span><span class="yes">14:00 修好</span></p>
+<label class="fix"><input type="checkbox" id="f4" class="vh"><span class="no">标成修好了</span><span class="yes">改回没修好</span></label></div>
+<div class="dt v v5 c5" style="left:6.658rem;top:8.931rem;width:11.919rem;height:1.35rem"><p class="w1"><b>叶片前缘磨掉一块</b><span>2 号风机</span><span>10:25 无人机拍到</span></p><p class="w2"><b>966<small>度</small></b><span>0 点起平均少 69 千瓦，14 小时</span><span><span class="no">今天还要少 820 度</span><span class="yes">省下 820 度</span></span></p><p class="w3"><b>贺临带两名攀爬员</b><span class="no">明天 12:00 前修好</span><span class="yes">14:00 修好</span></p>
+<label class="fix"><input type="checkbox" id="f5" class="vh"><span class="no">标成修好了</span><span class="yes">改回没修好</span></label></div>
+
+</main>
 </body>
 </html>

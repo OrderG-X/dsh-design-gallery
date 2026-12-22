@@ -4,276 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="desktop windows">
+<meta name="dsh-capsule" content="white">
 <title>任务详情 · 行序任务</title>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
-<style>
-.split {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 336px minmax(0, 1fr);
-  gap: 16px;
-}
-.mini-list {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.ml-head {
-  height: 44px;
-  padding: 0 14px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-}
-.ml-body { padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
-.mi {
-  padding: 10px 12px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--line-soft);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.mi.on {
-  background: var(--primary-soft);
-  border-color: rgba(22, 101, 52, 0.35);
-}
-.mi-top { display: flex; align-items: center; justify-content: space-between; }
-.mi b { font-size: var(--fs-sm); font-weight: 600; line-height: 1.4; }
-.mi-sub { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
-
-.detail-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.d-top {
-  padding: 16px 22px 14px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.d-top-main { flex: 1; min-width: 0; }
-.d-crumb { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.d-top h1 { font-size: 19px; font-weight: 700; line-height: 1.3; }
-
-.props-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  padding: 12px 22px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
-}
-.prop .plbl { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-.prop div { font-size: var(--fs-xs); font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; }
-
-.d-body {
-  flex: 1;
-  min-height: 0;
-  padding: 16px 22px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) 310px;
-  gap: 20px;
-  overflow: hidden;
-}
-.sec-t { font-size: var(--fs-xs); font-weight: 700; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 8px; }
-.desc { font-size: var(--fs-sm); color: var(--text-2); line-height: 1.7; margin-bottom: 16px; }
-.chk-list { display: flex; flex-direction: column; gap: 7px; }
-.chk-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: var(--radius-xs);
-  background: var(--surface-2);
-  border: 1px solid var(--line-soft);
-  font-size: var(--fs-xs);
-}
-.chk-row.done span { text-decoration: line-through; color: var(--muted); }
-.cbox {
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
-  border: 1.5px solid #B5C2BB;
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-.chk-row.done .cbox { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-.cbox svg.i { width: 10px; height: 10px; stroke-width: 2.6; }
-
-.act-col {
-  border-left: 1px solid var(--line-soft);
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.cmt {
-  padding: 10px 12px;
-  border-radius: var(--radius-xs);
-  background: var(--surface-2);
-  border: 1px solid var(--line-soft);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.cmt-h { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); }
-.cmt-h b { font-weight: 600; }
-.cmt-h .ctm { margin-left: auto; font-size: 11px; color: var(--muted); }
-.cmt p { font-size: var(--fs-xs); color: var(--text-2); line-height: 1.55; }
-.cmt-box {
-  margin-top: auto;
-  padding: 10px 12px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  font-size: var(--fs-xs);
-  color: var(--muted);
-}
-</style>
+<link rel="stylesheet" href="detail.css">
 </head>
 <body>
-<div class="app">
-  <header class="titlebar">
-    <a class="brand" href="list.html">
-      <span class="brand-box"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
-      行序任务
-    </a>
-    <span class="ws-pill"><i></i>云杉引擎 · Sprint 24</span>
-    <nav class="top-nav" aria-label="主视图">
-      <a href="list.html"><svg class="i" aria-hidden="true"><use href="icons.svg#table"></use></svg>任务清单</a>
-      <a href="board.html"><svg class="i" aria-hidden="true"><use href="icons.svg#board"></use></svg>看板视图</a>
-      <a class="on" href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#doc"></use></svg>任务详情</a>
-      <a href="sprint.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chart"></use></svg>迭代燃尽</a>
-    </nav>
-    <span class="spacer"></span>
-    <span class="user-chip"><span class="av">周砚</span>周砚 · 研发负责</span>
-  </header>
-
-  <main class="workspace">
-    <div class="split">
-      <aside class="mini-list" aria-label="待办队列">
-        <div class="ml-head">
-          <span>当前迭代高优任务</span>
-          <a style="color:var(--primary);display:inline-flex;align-items:center;height:26px;" href="list.html">全部 48 ›</a>
-        </div>
-        <div class="ml-body">
-          <a class="mi on" href="detail.html">
-            <div class="mi-top"><span class="code">XX-4021</span><span class="tag bug">缺陷</span></div>
-            <b>修复高分屏缩放切换后侧栏模糊与偏移</b>
-            <div class="mi-sub"><span class="pri high">高优</span><span>·</span><span>周砚</span><span>·</span><span>3/4 子项</span></div>
-          </a>
-          <a class="mi" href="detail.html">
-            <div class="mi-top"><span class="code">XX-4019</span><span class="tag feat">功能</span></div>
-            <b>支持批量导出 CSV 并保留中文列名</b>
-            <div class="mi-sub"><span class="pri high">高优</span><span>·</span><span>苏禾</span><span>·</span><span>待评审</span></div>
-          </a>
-          <a class="mi" href="detail.html">
-            <div class="mi-top"><span class="code">XX-4009</span><span class="tag bug">缺陷</span></div>
-            <b>解决连续快速拖拽泳道卡片时偶发序号错乱的问题</b>
-            <div class="mi-sub"><span class="pri high">高优</span><span>·</span><span>周砚</span><span>·</span><span>待评审</span></div>
-          </a>
-          <a class="mi" href="detail.html">
-            <div class="mi-top"><span class="code">XX-4018</span><span class="tag opt">优化</span></div>
-            <b>将离线缓存数据库索引查询耗时压缩至 30 毫秒内</b>
-            <div class="mi-sub"><span class="pri med">中优</span><span>·</span><span>陆川</span><span>·</span><span>进行中</span></div>
-          </a>
-          <a class="mi" href="detail.html">
-            <div class="mi-top"><span class="code">XX-4012</span><span class="tag feat">功能</span></div>
-            <b>新增周期性重复任务模板与节假日自动顺延规则</b>
-            <div class="mi-sub"><span class="pri med">中优</span><span>·</span><span>顾明</span><span>·</span><span>进行中</span></div>
-          </a>
-        </div>
-      </aside>
-
-      <section class="detail-card" aria-label="任务详细内容">
-        <div class="d-top">
-          <div class="d-top-main">
-            <div class="d-crumb">
-              <span class="code">XX-4021</span>
-              <span class="tag bug">缺陷</span>
-              <span class="tag opt">桌面端渲染</span>
-            </div>
-            <h1>修复高分屏切换缩放比例后侧栏文字模糊与偏移问题</h1>
-          </div>
-          <a class="btn" href="board.html">移至待评审</a>
-          <a class="btn primary" href="list.html">标记已完成</a>
-        </div>
-
-        <div class="props-grid">
-          <div class="prop"><span class="plbl">当前状态</span><div><span class="st prog"><svg class="i" aria-hidden="true"><use href="icons.svg#st-prog"></use></svg>进行中</span></div></div>
-          <div class="prop"><span class="plbl">优先级</span><div><span class="pri high"><svg class="i" aria-hidden="true"><use href="icons.svg#p-high"></use></svg>高优先级</span></div></div>
-          <div class="prop"><span class="plbl">负责人</span><div><span class="av xs">周砚</span>周砚</div></div>
-          <div class="prop"><span class="plbl">截止日期</span><div><svg class="i" style="color:var(--bug);" aria-hidden="true"><use href="icons.svg#cal"></use></svg><span style="color:var(--bug);">2026-12-02</span></div></div>
-        </div>
-
-        <div class="d-body">
-          <div>
-            <div class="sec-t">问题描述与复现路径</div>
-            <p class="desc">在 Windows 11 双屏环境（主屏 150% 缩放，副屏 100% 缩放）下，将应用窗口从主屏拖拽至副屏后，左侧导航栏因亚像素缓存未刷新，会出现 1px 竖线偏移与汉字边缘发虚，需要重新触发一次布局重算。</p>
-
-            <div class="sec-t">子任务检查清单（已完成 3 / 4）</div>
-            <div class="chk-list">
-              <div class="chk-row done">
-                <span class="cbox"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
-                <span>复现 125% / 150% / 200% 三档缩放切换并录制帧率日志</span>
-              </div>
-              <div class="chk-row done">
-                <span class="cbox"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
-                <span>移除侧栏容器多余的浮点位移变换，改为整数像素网格对齐</span>
-              </div>
-              <div class="chk-row done">
-                <span class="cbox"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
-                <span>在 DPI 变更事件回调中主动失效旧字形缓存纹理</span>
-              </div>
-              <div class="chk-row">
-                <span class="cbox"></span>
-                <span>补齐双屏热插拔回归测试用例并交由测试同事验证签收</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="act-col">
-            <div class="sec-t">讨论与流转记录</div>
-            <div class="cmt">
-              <div class="cmt-h"><span class="av xs blue">苏禾</span><b>苏禾</b><span class="ctm">昨天 17:40</span></div>
-              <p>实测 150% 切 100% 后发虚已经消失，不过副屏切回主屏时顶栏阴影还闪了一下，可以顺手清掉过渡动画。</p>
-            </div>
-            <div class="cmt">
-              <div class="cmt-h"><span class="av xs">周砚</span><b>周砚</b><span class="ctm">今天 09:25</span></div>
-              <p>已收到，刚才提交了修订补丁 #418，移除了窗口缩放期间的阴影过渡，正在跑最后一组回归测试。</p>
-            </div>
-            <div class="cmt">
-              <div class="cmt-h"><span class="av xs plum">陈汐</span><b>陈汐</b><span class="ctm">今天 10:05</span></div>
-              <p>确认通过后我把修复说明同步写进 2.4 冬季稳定版更新日志里。</p>
-            </div>
-            <div class="cmt-box">输入评论或 @提及成员（按 Ctrl+Enter 发送）…</div>
-          </div>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="statusbar">
-    <span class="ok"><i></i>关联分支：fix/dpi-sidebar-4021</span>
-    <span>故事点：5 pts · 耗时：6.5 小时</span>
-    <span class="spacer"></span>
-    <span>最后更新：2026-12-01 10:05</span>
-  </footer>
+<header class="bar"><a class="logo" href="board.html"><svg class="w" viewBox="0 0 245 80" fill="currentColor" role="img" aria-label="行序任务"><path d="M13.9 5.3H15.8Q17 5.3 17.8 6.1Q18.6 6.9 18.6 8V14.6Q18.6 15.7 18 17Q17.4 18.4 16.6 19.4L14.6 21.3Q13.8 22.2 12.4 22.7Q11 23.3 9.8 23.3H6.6Q5.5 23.3 4.7 22.5Q3.9 21.7 3.9 20.5V18.7Q3.9 17.5 4.7 16.7Q5.5 15.9 6.6 15.9H8.4Q9.5 15.9 10.3 15.1Q11.1 14.2 11.1 13V8Q11.1 6.9 12 6.1Q12.8 5.3 13.9 5.3ZM54.6 12.6H26.6Q25.5 12.6 24.7 11.8Q23.9 11 23.9 9.8V8Q23.9 6.9 24.7 6.1Q25.5 5.3 26.6 5.3H54.6Q55.7 5.3 56.5 6.1Q57.3 6.9 57.3 8V9.8Q57.3 11 56.5 11.8Q55.7 12.6 54.6 12.6ZM6.6 35.9H8.4Q9.5 35.9 10.3 35.1Q11.1 34.3 11.1 33.1V28.9Q11.1 27.7 12 26.9Q12.8 26.1 13.9 26.1H15.8Q17 26.1 17.8 26.9Q18.6 27.7 18.6 28.9V34.6Q18.6 35.9 18.2 36.8Q17.8 37.8 17.1 38.9Q16.3 40.2 16 41Q15.6 41.9 15.6 43.1V75.9Q15.6 77 14.8 77.9Q14 78.7 12.9 78.7H11Q9.8 78.7 9 77.9Q8.2 77 8.2 75.9V46.1Q8.2 45 7.6 44.2Q7 43.4 6.1 43.4Q5.2 43.4 4.6 42.6Q3.9 41.8 3.9 40.6V38.7Q3.9 37.6 4.7 36.8Q5.5 35.9 6.6 35.9ZM26.6 30.6H54.6Q55.7 30.6 56.5 31.4Q57.3 32.2 57.3 33.4V35.1Q57.3 36.3 56.6 37.1Q55.8 37.9 54.7 37.9Q53.7 37.9 52.9 38.8Q52.2 39.6 52.2 40.7V70.1Q52.2 71.3 51.6 72.6Q51 74 50.2 74.7L48.2 76.7Q47.4 77.6 46 78.2Q44.6 78.7 43.4 78.7H29.2Q28.1 78.7 27.3 77.9Q26.5 77 26.5 75.9V74.1Q26.5 72.9 27.3 72.1Q28.1 71.3 29.2 71.3H41.9Q43.1 71.3 43.9 70.5Q44.7 69.7 44.7 68.5V40.7Q44.7 39.6 43.9 38.8Q43.1 37.9 41.9 37.9H26.6Q25.5 37.9 24.7 37.1Q23.9 36.2 23.9 35.1V33.4Q23.9 32.2 24.7 31.4Q25.5 30.6 26.6 30.6ZM113.9 5.3H115.6Q116.8 5.3 117.6 5.8Q118.4 6.3 118.4 7.1Q118.4 7.8 117.8 9Q117.3 10.1 116.4 10.8L114.6 12.7Q113.7 13.6 112.3 14.2Q111 14.7 109.8 14.7H70.6Q69.4 14.7 68.6 13.9Q67.8 13 67.8 11.9V10.1Q67.8 9 68.6 8.1Q69.4 7.3 70.6 7.3H108.2Q109.4 7.3 110.2 7Q111 6.7 111 6.3Q111 5.8 111.9 5.6Q112.7 5.3 113.9 5.3ZM66.4 71.3Q66.9 71.3 67.3 70.5Q67.7 69.7 67.7 68.5V20.1Q67.7 19 68.4 18.2Q69.1 17.4 70.1 17.4H115.6Q116.8 17.4 117.6 18.2Q118.4 19 118.4 20.1V21.9Q118.4 23.1 117.6 24Q116.8 24.8 115.6 24.8H77.9Q76.8 24.8 75.9 25.6Q75 26.4 75 27.5V70.1Q75 71.3 74.5 72.6Q74 74 73.1 74.7L71.1 76.7Q70.2 77.6 69.1 78.2Q67.9 78.7 67 78.7Q66.2 78.7 65.7 77.9Q65.1 77 65.1 75.9V74.1Q65.1 72.9 65.5 72.1Q65.8 71.3 66.4 71.3ZM116.4 40.5 110.9 45.5Q109.9 46.3 109.9 47Q109.9 47.4 110.6 47.4H115.8Q116.9 47.4 117.7 48.2Q118.5 49 118.5 50.2V70.1Q118.5 71.2 117.7 72Q116.9 72.9 115.8 72.9H113.9Q112.7 72.9 111.9 72Q111 71.2 111 70.1V57.6Q111 56.5 110.2 55.7Q109.4 54.9 108.2 54.9H108Q106.8 54.9 106 55.7Q105.1 56.5 105.1 57.6V70.1Q105.1 71.3 104.6 72.6Q104 74 103.1 74.7L101.2 76.7Q100.3 77.6 98.9 78.2Q97.5 78.7 96.3 78.7H81.6Q80.4 78.7 79.6 77.9Q78.7 77 78.7 75.9V74.1Q78.7 72.9 79.6 72.1Q80.4 71.3 81.6 71.3H95Q96.1 71.3 96.9 70.5Q97.8 69.7 97.8 68.5V57.6Q97.8 56.5 96.9 55.7Q96.1 54.9 95 54.9H81.6Q80.5 54.9 79.6 54Q78.8 53.1 78.8 52V50.2Q78.8 49 79.6 48.2Q80.5 47.4 81.6 47.4H82Q82.9 47.4 83.4 47Q84 46.5 84 45.8Q84 45.2 83.8 44.7L83.3 43.3Q83.1 42.6 83.1 42.4Q83.1 41.6 83.7 41.1Q84.2 40.6 85.2 40.6H87.7Q88.9 40.6 90 41.4Q91 42.2 91.4 43.3L91.9 44.7Q92.4 45.8 93.4 46.6Q94.4 47.4 95.4 47.4Q96.3 47.4 97.6 46.9Q99 46.3 99.8 45.5L107.8 38.3Q108.6 37.6 108.6 37Q108.6 36.4 107.2 36.4H81.6Q80.5 36.4 79.6 35.6Q78.8 34.7 78.8 33.5V31.8Q78.8 30.6 79.6 29.8Q80.5 29 81.6 29H115.8Q116.9 29 117.7 29.8Q118.5 30.6 118.5 31.8V35.8Q118.5 37 117.9 38.3Q117.3 39.7 116.4 40.5ZM129 22.6H129.4Q130.6 22.6 131.4 21.7Q132.2 20.8 132.2 19.7V8Q132.2 6.9 133 6.1Q133.8 5.3 135 5.3H136.8Q138 5.3 138.8 6.1Q139.6 6.9 139.6 8V21.2Q139.6 22.4 139.3 23.6Q139 24.7 138.5 25.2Q138.1 25.6 137.8 26.8Q137.4 27.9 137.4 29.2V75.9Q137.4 77 136.6 77.9Q135.8 78.7 134.6 78.7H132.7Q131.6 78.7 130.8 77.9Q130 77 130 75.9V32.9Q130 31.6 129.5 30.7Q129 29.8 128.1 29.8Q127.4 29.8 126.8 29Q126.3 28.2 126.3 27.1V25.4Q126.3 24.2 127.1 23.4Q127.9 22.6 129 22.6ZM179.8 7.7Q179.8 8.6 179.2 9.8Q178.6 11 177.8 11.8L175.8 13.8Q175 14.6 173.6 15.2Q172.2 15.8 171 15.8H167.8Q166.6 15.8 165.8 16.6Q164.9 17.4 164.9 18.6V35.2Q164.9 36.3 165.8 37.1Q166.6 37.9 167.8 37.9H177Q178.1 37.9 178.9 38.8Q179.8 39.8 179.8 40.9V42.6Q179.8 43.8 178.9 44.6Q178.1 45.5 177 45.5H167.8Q166.6 45.5 165.8 46.3Q164.9 47.1 164.9 48.2V68.5Q164.9 69.7 165.7 70.5Q166.6 71.3 167.8 71.3H177Q178.1 71.3 178.9 72.1Q179.8 72.9 179.8 74.1V75.9Q179.8 77 178.9 77.9Q178.1 78.7 177 78.7H145Q143.8 78.7 143 77.9Q142.1 77 142.1 75.9V74.1Q142.1 72.9 142.9 72.1Q143.8 71.3 145 71.3H154.7Q155.8 71.3 156.7 70.5Q157.5 69.7 157.5 68.5V48.2Q157.5 47.1 156.7 46.3Q155.8 45.5 154.7 45.5H145Q143.8 45.5 143 44.6Q142.1 43.8 142.1 42.6V40.9Q142.1 39.8 143 38.8Q143.8 37.9 145 37.9H154.7Q155.8 37.9 156.7 37.1Q157.5 36.3 157.5 35.2V18.6Q157.5 17.4 156.7 16.6Q155.8 15.8 154.7 15.8H145Q143.8 15.8 143 15Q142.1 14.2 142.1 13V11.1Q142.1 10 143 9.2Q143.8 8.4 145 8.4H169.4Q170.6 8.4 171.5 8Q172.3 7.5 172.3 6.9Q172.3 6.2 173.2 5.8Q174 5.4 175.1 5.4H177Q178.1 5.4 178.9 6Q179.8 6.7 179.8 7.7ZM240.7 11.4V19.7Q240.7 20.8 240 22Q239.3 23.3 238.2 23.8L223.8 31.1Q222.7 31.6 222.7 32.3Q222.7 33 223.8 33.5L227.5 35.3Q228.6 35.8 230.1 36.2Q231.7 36.6 232.8 36.6H237.8Q239 36.6 239.9 37.4Q240.7 38.2 240.7 39.4V41.1Q240.7 42.2 239.9 43Q239 43.8 237.8 43.8H231.2Q230.1 43.8 228.6 43.5Q227 43.2 226 42.7L215.7 37.8Q214.6 37.2 213.1 37.2Q211.6 37.2 210.6 37.8L201 42.6Q199.9 43.2 198.4 43.5Q196.9 43.8 195.7 43.8H190.4Q189.2 43.8 188.4 43Q187.6 42.2 187.6 41.1V39.4Q187.6 38.2 188.4 37.4Q189.2 36.6 190.4 36.6H194.2Q195.3 36.6 196.9 36.2Q198.5 35.8 199.4 35.2L202.3 33.8Q203.3 33.3 203.3 32.5Q203.3 31.8 202.3 31.3L197 28.8Q196.1 28.2 194.5 27.9Q193 27.6 191.7 27.6H190.4Q189.2 27.6 188.4 26.7Q187.6 25.8 187.6 24.8V23Q187.6 21.8 188.4 21Q189.2 20.2 190.4 20.2H193.4Q194.6 20.2 196.2 20.6Q197.8 20.9 198.8 21.4L210.5 27Q211.4 27.5 212.9 27.5Q214.4 27.5 215.4 27L230.9 19Q233.4 17.7 233.4 16.7Q233.4 16.4 232.5 16.2Q231.7 15.9 230.5 15.9H196.2Q195.1 15.9 193.7 15.4Q192.2 14.9 191.4 14.1L189.7 12.6Q188.8 11.9 188.2 10.6Q187.5 9.2 187.5 8Q187.5 6.9 188.3 6.1Q189.1 5.3 190.2 5.3H192.1Q193.3 5.3 194.1 5.8Q194.9 6.2 194.9 6.9Q194.9 7.6 195.7 8.1Q196.6 8.6 197.8 8.6H238.6Q239.5 8.6 240.1 9.4Q240.7 10.2 240.7 11.4ZM204.6 47.9Q204.6 48.6 205.4 49.1Q206.2 49.6 207.4 49.6H237.8Q239.1 49.6 239.9 49.8Q240.7 50.1 240.7 50.5V70Q240.7 71.2 240.2 72.6Q239.6 74 238.7 74.6L236.8 76.7Q235.9 77.6 234.6 78.2Q233.2 78.7 232 78.7H212.8Q211.7 78.7 210.8 77.9Q209.8 77 209.8 75.9V74.2Q209.8 73 210.7 72.2Q211.6 71.4 212.8 71.4H230.5Q231.7 71.4 232.5 70.5Q233.4 69.7 233.4 68.5V59.8Q233.4 58.6 232.5 57.8Q231.7 57 230.5 57H207.4Q206.2 57 205.4 57.8Q204.6 58.6 204.6 59.8V70Q204.6 71.2 204 72.6Q203.4 74 202.5 74.6L200.6 76.7Q199.8 77.6 198.4 78.2Q197 78.7 195.8 78.7H190.2Q189.1 78.7 188.3 77.9Q187.5 77 187.5 75.9V74.2Q187.5 73 188.3 72.2Q189.1 71.4 190.2 71.4H194.3Q195.5 71.4 196.3 70.5Q197.1 69.7 197.1 68.5V59.8Q197.1 58.6 196.3 57.8Q195.5 57 194.3 57H190.2Q189.1 57 188.3 56.1Q187.5 55.3 187.5 54.2V52.3Q187.5 51.2 188.3 50.4Q189.1 49.6 190.2 49.6H194.3Q195.5 49.6 196.3 49.1Q197.1 48.6 197.1 47.9Q197.1 47.2 197.9 46.7Q198.7 46.2 199.9 46.2H201.8Q203 46.2 203.8 46.7Q204.6 47.2 204.6 47.9Z"/></svg></a><nav aria-label="四个视图"><a href="list.html">任务清单</a><a href="board.html">看板视图</a><a href="detail.html" aria-current="page"><img class="loco" src="assets/s-loco.webp" alt="">任务详情</a><a href="sprint.html">迭代燃尽</a></nav><time datetime="2026-12-23T17:40"><span class="yr">2026 年 </span>12 月 23 日周三 17:40</time></header>
+<main>
+<section class="stage" aria-label="平板车上码了几块木头">
+<div class="title"><h1>地图三秒内<br>标出车桩</h1><p>24-11 优化，平板车，2 点<br>苏禾，截止 24 日周四<br><span class="road">在途，17 日开工</span><span class="gone">待检，等何岚检</span></p></div>
+<p class="say"><span class="wait">还差 <span class="num" style="--v:calc(5 - var(--n))"></span> 块</span><span class="ready">码齐了</span></p>
+<div class="strip"></div>
+<div class="wagon"><img src="assets/flat.webp" alt="一节平板车"><label class="blk b1" style="--k:0" for="t1"><img src="assets/b-red.webp" alt="车桩数据按网格分批取"></label><label class="blk b2" style="--k:1" for="t2"><img src="assets/b-blue.webp" alt="图标合成一张大图"></label><label class="blk b3" style="--k:2" for="t3"><img src="assets/b-yellow.webp" alt="底图先出低清再补高清"></label><label class="blk b4" style="--k:3" for="t4"><img src="assets/b-green.webp" alt="低配机只画一半图标"></label><label class="blk b5" style="--k:4" for="t5"><img src="assets/b-beech.webp" alt="三台机各录一遍打开过程"></label></div>
+<div class="lip"></div>
+<img class="sig red" src="assets/signal-red.webp" alt="红灯，不能送检"><img class="sig ready" src="assets/signal-green.webp" alt="绿灯，可以送检"><img class="sig gone" src="assets/signal-green.webp" alt="绿灯，已经送检">
+</section>
+<div class="desk">
+<section><h2>子任务 5 件，码上 <span class="num" style="--v:var(--n)"></span> 块</h2><div class="jobs"><label><input class="hid" type="checkbox" id="t1" checked><i><img src="assets/b-red.webp" alt=""></i><b>车桩数据按网格分批取</b><small><span class="y">18 日 14:40</span><span class="n">还没做完</span></small></label><label><input class="hid" type="checkbox" id="t2" checked><i><img src="assets/b-blue.webp" alt=""></i><b>图标合成一张大图</b><small><span class="y">21 日 17:20</span><span class="n">还没做完</span></small></label><label><input class="hid" type="checkbox" id="t3" checked><i><img src="assets/b-yellow.webp" alt=""></i><b>底图先出低清再补高清</b><small><span class="y">22 日 15:05</span><span class="n">还没做完</span></small></label><label><input class="hid" type="checkbox" id="t4"><i><img src="assets/b-green.webp" alt=""></i><b>低配机只画一半图标</b><small><span class="y">23 日 17:40</span><span class="n">苏禾，今天</span></small></label><label><input class="hid" type="checkbox" id="t5"><i><img src="assets/b-beech.webp" alt=""></i><b>三台机各录一遍打开过程</b><small><span class="y">23 日 17:40</span><span class="n">何岚，24 日上午</span></small></label></div>
+<div class="send"><input class="vh" type="checkbox" id="sent" aria-label="把 24-11 送去待检"><span class="btn off wait">送去待检</span><label class="btn ready" for="sent">送去待检</label><label class="btn back gone" for="sent">撤回到在途</label><p class="wait">还差 <span class="num" style="--v:calc(5 - var(--n))"></span> 块，码齐了信号牌才变绿。</p><p class="ready">待检停了 4 节，已经满了，送过去超 1 节。</p><p class="gone"><span class="nb">待检现在 5 节，</span><span class="nb">超 1 节。</span><span class="nb">何岚先检 24-07。</span><span class="nb">要改子任务，先撤回。</span></p></div></section>
+<section><h2>为什么要做</h2><p>早高峰打开首页，地图先白屏，车桩图标要 5 到 8 秒才出齐。上周 31 个人留言说附近没车，其实<span class="nb">街对面就有。</span></p>
+<h3>做到什么算完</h3><ul class="checks"><li>冷启动到车桩出齐，三台机都在 3 秒内</li><li>拖动地图不低于每秒 50 帧</li></ul>
+<h3>22 日测的打开时间</h3><table><thead><tr><th>测试机</th><th>改之前</th><th>码上三块后</th></tr></thead><tbody><tr><td>A 机，4 GB 内存</td><td>7.9 秒</td><td class="bad">3.4 秒，没过</td></tr><tr><td>B 机，6 GB 内存</td><td>5.6 秒</td><td>2.7 秒</td></tr><tr><td>C 机，8 GB 内存</td><td>5.1 秒</td><td>2.5 秒</td></tr></tbody></table></section>
+<section><h2>讨论</h2><ul class="talk"><li><b>何岚</b><time>22 日 15:34</time><p>4 GB 那台还慢 0.4 秒，拖动掉到 41 帧，图标太密了。</p></li><li><b>孟野</b><time>22 日 16:10</time><p>24-08 明天到站，接口就能只回 500 米内的车桩，你那边少取一大截。</p></li><li><b>苏禾</b><time>23 日 10:18</time><p>低配机先画一半，点开聚合的数字再展开。今天下班前推上去。</p></li></ul></section>
+<section><h2>改动记录</h2><ul class="log"><li class="add a9"><time>23 日 17:40</time><span>苏禾 从在途送到待检</span></li><li class="add a5"><time>23 日 17:40</time><span>何岚 码上第 5 件事</span></li><li class="add a4"><time>23 日 17:40</time><span>苏禾 码上第 4 件事</span></li><li><time>23 日 16:52</time><span>苏禾 提交代码：按内存大小决定画多少图标</span></li><li><time>22 日 15:30</time><span>何岚 测了三台机，4 GB 那台没过</span></li><li><time>22 日 15:05</time><span>苏禾 码上第 3 件事</span></li><li><time>21 日 17:20</time><span>苏禾 码上第 2 件事</span></li><li><time>18 日 14:40</time><span>苏禾 码上第 1 件事</span></li><li><time>17 日 09:30</time><span>苏禾 从待发推到在途</span></li></ul></section>
 </div>
+</main>
 </body>
 </html>

@@ -4,291 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="desktop windows">
+<meta name="dsh-capsule" content="black">
 <title>任务清单 · 行序任务</title>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
-<style>
-.tbl-card {
-  flex: 1;
-  min-height: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.trow {
-  display: grid;
-  grid-template-columns: 38px 94px minmax(0, 1fr) 114px 86px 110px 92px 40px;
-  align-items: center;
-  gap: 10px;
-  padding: 0 14px;
-  border-bottom: 1px solid var(--line-soft);
-}
-.trow.head {
-  height: 38px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  letter-spacing: 0.03em;
-  flex: none;
-}
-.trow.item { height: 47px; }
-.trow.item:last-child { border-bottom: 0; }
-.trow.item:hover { background: var(--hover); }
-.trow.item.sel { background: rgba(22, 101, 52, 0.05); }
-
-.chk {
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
-  border: 1.5px solid #B5C2BB;
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-}
-.chk.on {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
-}
-.chk svg.i { width: 11px; height: 11px; stroke-width: 2.5; }
-
-.t-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-.t-title b {
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.owner {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: var(--fs-xs);
-  color: var(--text-2);
-  white-space: nowrap;
-}
-.due { font: 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
-.due.soon { color: var(--bug); font-weight: 600; }
-
-.pager {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: var(--fs-xs);
-  color: var(--muted);
-}
-.pbtns { display: flex; align-items: center; gap: 6px; margin-left: auto; }
-.pbtn {
-  height: 28px;
-  min-width: 28px;
-  padding: 0 8px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-xs);
-}
-.pbtn.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
-</style>
+<link rel="stylesheet" href="list.css">
 </head>
 <body>
-<div class="app">
-  <header class="titlebar">
-    <a class="brand" href="list.html">
-      <span class="brand-box"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
-      行序任务
-    </a>
-    <span class="ws-pill"><i></i>云杉引擎 · Sprint 24</span>
-    <nav class="top-nav" aria-label="主视图">
-      <a class="on" href="list.html"><svg class="i" aria-hidden="true"><use href="icons.svg#table"></use></svg>任务清单</a>
-      <a href="board.html"><svg class="i" aria-hidden="true"><use href="icons.svg#board"></use></svg>看板视图</a>
-      <a href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#doc"></use></svg>任务详情</a>
-      <a href="sprint.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chart"></use></svg>迭代燃尽</a>
-    </nav>
-    <span class="spacer"></span>
-    <span class="user-chip"><span class="av">周砚</span>周砚 · 研发负责</span>
-  </header>
-
-  <main class="workspace">
-    <div class="page-head">
-      <div>
-        <h1>欢迎回来，周砚</h1>
-        <p>本月 Sprint 24 共 48 项任务，当前已完成 23 项，剩余 4 个工作日封版</p>
-      </div>
-      <span class="spacer"></span>
-      <a class="btn" href="sprint.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chart"></use></svg>查看燃尽图</a>
-      <a class="btn primary" href="detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg>新建任务</a>
-    </div>
-
-    <div class="filter-bar">
-      <div class="finput"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>筛选任务标题或编号…</div>
-      <a class="facet" href="board.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus-c"></use></svg>状态<span class="facet-sep"></span><span class="facet-val">进行中</span><span class="facet-val">待评审</span></a>
-      <a class="facet" href="list.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus-c"></use></svg>优先级<span class="facet-sep"></span><span class="facet-val">高</span><span class="facet-val">中</span></a>
-      <a class="btn" style="border-color:transparent;background:transparent;color:var(--muted);" href="list.html">重置<svg class="i" aria-hidden="true"><use href="icons.svg#x"></use></svg></a>
-      <span class="spacer"></span>
-      <a class="btn" href="board.html"><svg class="i" aria-hidden="true"><use href="icons.svg#sliders"></use></svg>视图列 (7/8)</a>
-    </div>
-
-    <section class="tbl-card" aria-label="任务数据表">
-      <div class="trow head">
-        <span class="chk"></span>
-        <span>任务编号</span>
-        <span>类型与标题</span>
-        <span>状态</span>
-        <span>优先级</span>
-        <span>负责人</span>
-        <span>截止日期</span>
-        <span></span>
-      </div>
-
-      <a class="trow item sel" href="detail.html">
-        <span class="chk on"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
-        <span class="code">XX-4021</span>
-        <span class="t-title"><span class="tag bug">缺陷</span><b>修复高分屏切换缩放比例后侧栏文字模糊与偏移问题</b></span>
-        <span class="st prog"><svg class="i" aria-hidden="true"><use href="icons.svg#st-prog"></use></svg>进行中</span>
-        <span class="pri high"><svg class="i" aria-hidden="true"><use href="icons.svg#p-high"></use></svg>高</span>
-        <span class="owner"><span class="av xs">周砚</span>周砚</span>
-        <span class="due soon">12-02</span>
-        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
-      </a>
-
-      <a class="trow item sel" href="detail.html">
-        <span class="chk on"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span>
-        <span class="code">XX-4019</span>
-        <span class="t-title"><span class="tag feat">功能</span><b>支持导出批量任务清单为 CSV 并保留中文列名编码</b></span>
-        <span class="st rev"><svg class="i" aria-hidden="true"><use href="icons.svg#st-rev"></use></svg>待评审</span>
-        <span class="pri high"><svg class="i" aria-hidden="true"><use href="icons.svg#p-high"></use></svg>高</span>
-        <span class="owner"><span class="av xs blue">苏禾</span>苏禾</span>
-        <span class="due soon">12-03</span>
-        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
-      </a>
-
-      <a class="trow item" href="detail.html">
-        <span class="chk"></span>
-        <span class="code">XX-4018</span>
-        <span class="t-title"><span class="tag opt">优化</span><b>将离线缓存数据库索引查询耗时压缩至 30 毫秒内</b></span>
-        <span class="st prog"><svg class="i" aria-hidden="true"><use href="icons.svg#st-prog"></use></svg>进行中</span>
-        <span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span>
-        <span class="owner"><span class="av xs amber">陆川</span>陆川</span>
-        <span class="due">12-04</span>
-        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
-      </a>
-
-      <a class="trow item" href="detail.html">
-        <span class="chk"></span>
-        <span class="code">XX-4015</span>
-        <span class="t-title"><span class="tag doc">文档</span><b>补充桌面端快捷键冲突排查手册与插件接入示例</b></span>
-        <span class="st done"><svg class="i" aria-hidden="true"><use href="icons.svg#st-done"></use></svg>已完成</span>
-        <span class="pri low"><svg class="i" aria-hidden="true"><use href="icons.svg#p-low"></use></svg>低</span>
-        <span class="owner"><span class="av xs plum">陈汐</span>陈汐</span>
-        <span class="due">12-01</span>
-        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
-      </a>
-
-      <a class="trow item" href="detail.html">
-        <span class="chk"></span>
-        <span class="code">XX-4012</span>
-        <span class="t-title"><span class="tag feat">功能</span><b>新增周期性重复任务模板与节假日自动顺延规则</b></span>
-        <span class="st prog"><svg class="i" aria-hidden="true"><use href="icons.svg#st-prog"></use></svg>进行中</span>
-        <span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span>
-        <span class="owner"><span class="av xs slate">顾明</span>顾明</span>
-        <span class="due">12-05</span>
-        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
-      </a>
-
-      <a class="trow item" href="detail.html">
-        <span class="chk"></span>
-        <span class="code">XX-4009</span>
-        <span class="t-title"><span class="tag bug">缺陷</span><b>解决连续快速拖拽泳道卡片时偶发序号错乱的问题</b></span>
-        <span class="st rev"><svg class="i" aria-hidden="true"><use href="icons.svg#st-rev"></use></svg>待评审</span>
-        <span class="pri high"><svg class="i" aria-hidden="true"><use href="icons.svg#p-high"></use></svg>高</span>
-        <span class="owner"><span class="av xs">周砚</span>周砚</span>
-        <span class="due">12-03</span>
-        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
-      </a>
-
-      <a class="trow item" href="detail.html">
-        <span class="chk"></span>
-        <span class="code">XX-4006</span>
-        <span class="t-title"><span class="tag opt">优化</span><b>重构看板列虚拟滚动容器以降低万条记录内存占用</b></span>
-        <span class="st todo"><svg class="i" aria-hidden="true"><use href="icons.svg#st-todo"></use></svg>待排期</span>
-        <span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span>
-        <span class="owner"><span class="av xs amber">陆川</span>陆川</span>
-        <span class="due">12-08</span>
-        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
-      </a>
-
-      <a class="trow item" href="detail.html">
-        <span class="chk"></span>
-        <span class="code">XX-4003</span>
-        <span class="t-title"><span class="tag feat">功能</span><b>集成提交记录自动关联任务编号与状态流转回写</b></span>
-        <span class="st done"><svg class="i" aria-hidden="true"><use href="icons.svg#st-done"></use></svg>已完成</span>
-        <span class="pri med"><svg class="i" aria-hidden="true"><use href="icons.svg#p-med"></use></svg>中</span>
-        <span class="owner"><span class="av xs blue">苏禾</span>苏禾</span>
-        <span class="due">11-29</span>
-        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
-      </a>
-
-      <a class="trow item" href="detail.html">
-        <span class="chk"></span>
-        <span class="code">XX-3998</span>
-        <span class="t-title"><span class="tag doc">文档</span><b>整理冬季稳定版变更日志与旧版数据迁移注意事项</b></span>
-        <span class="st todo"><svg class="i" aria-hidden="true"><use href="icons.svg#st-todo"></use></svg>待排期</span>
-        <span class="pri low"><svg class="i" aria-hidden="true"><use href="icons.svg#p-low"></use></svg>低</span>
-        <span class="owner"><span class="av xs plum">陈汐</span>陈汐</span>
-        <span class="due">12-09</span>
-        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
-      </a>
-
-      <a class="trow item" href="detail.html">
-        <span class="chk"></span>
-        <span class="code">XX-3994</span>
-        <span class="t-title"><span class="tag opt">优化</span><b>统一通知栏桌面弹窗样式并支持免打扰时段配置</b></span>
-        <span class="st done"><svg class="i" aria-hidden="true"><use href="icons.svg#st-done"></use></svg>已完成</span>
-        <span class="pri low"><svg class="i" aria-hidden="true"><use href="icons.svg#p-low"></use></svg>低</span>
-        <span class="owner"><span class="av xs slate">顾明</span>顾明</span>
-        <span class="due">11-28</span>
-        <svg class="i" style="color:var(--muted);" aria-hidden="true"><use href="icons.svg#more"></use></svg>
-      </a>
-    </section>
-
-    <div class="pager">
-      <span>已选中 2 / 48 项任务</span>
-      <span>·</span>
-      <span>每页显示 10 条</span>
-      <div class="pbtns">
-        <span style="margin-right:8px;">第 1 页，共 5 页</span>
-        <a class="pbtn" href="#">上一页</a>
-        <a class="pbtn on" href="list.html">1</a>
-        <a class="pbtn" href="#">2</a>
-        <a class="pbtn" href="#">3</a>
-        <a class="pbtn" href="#">下一页</a>
-      </div>
-    </div>
-  </main>
-
-  <footer class="statusbar">
-    <span class="ok"><i></i>本地工作区已同步</span>
-    <span>当前迭代：Sprint 24（11月24日 – 12月5日）</span>
-    <span class="spacer"></span>
-    <span>快捷键：N 新建任务 · F 筛选 · V 切换看板</span>
-  </footer>
-</div>
+<header class="bar"><a class="logo" href="board.html"><svg class="w" viewBox="0 0 245 80" fill="currentColor" role="img" aria-label="行序任务"><path d="M13.9 5.3H15.8Q17 5.3 17.8 6.1Q18.6 6.9 18.6 8V14.6Q18.6 15.7 18 17Q17.4 18.4 16.6 19.4L14.6 21.3Q13.8 22.2 12.4 22.7Q11 23.3 9.8 23.3H6.6Q5.5 23.3 4.7 22.5Q3.9 21.7 3.9 20.5V18.7Q3.9 17.5 4.7 16.7Q5.5 15.9 6.6 15.9H8.4Q9.5 15.9 10.3 15.1Q11.1 14.2 11.1 13V8Q11.1 6.9 12 6.1Q12.8 5.3 13.9 5.3ZM54.6 12.6H26.6Q25.5 12.6 24.7 11.8Q23.9 11 23.9 9.8V8Q23.9 6.9 24.7 6.1Q25.5 5.3 26.6 5.3H54.6Q55.7 5.3 56.5 6.1Q57.3 6.9 57.3 8V9.8Q57.3 11 56.5 11.8Q55.7 12.6 54.6 12.6ZM6.6 35.9H8.4Q9.5 35.9 10.3 35.1Q11.1 34.3 11.1 33.1V28.9Q11.1 27.7 12 26.9Q12.8 26.1 13.9 26.1H15.8Q17 26.1 17.8 26.9Q18.6 27.7 18.6 28.9V34.6Q18.6 35.9 18.2 36.8Q17.8 37.8 17.1 38.9Q16.3 40.2 16 41Q15.6 41.9 15.6 43.1V75.9Q15.6 77 14.8 77.9Q14 78.7 12.9 78.7H11Q9.8 78.7 9 77.9Q8.2 77 8.2 75.9V46.1Q8.2 45 7.6 44.2Q7 43.4 6.1 43.4Q5.2 43.4 4.6 42.6Q3.9 41.8 3.9 40.6V38.7Q3.9 37.6 4.7 36.8Q5.5 35.9 6.6 35.9ZM26.6 30.6H54.6Q55.7 30.6 56.5 31.4Q57.3 32.2 57.3 33.4V35.1Q57.3 36.3 56.6 37.1Q55.8 37.9 54.7 37.9Q53.7 37.9 52.9 38.8Q52.2 39.6 52.2 40.7V70.1Q52.2 71.3 51.6 72.6Q51 74 50.2 74.7L48.2 76.7Q47.4 77.6 46 78.2Q44.6 78.7 43.4 78.7H29.2Q28.1 78.7 27.3 77.9Q26.5 77 26.5 75.9V74.1Q26.5 72.9 27.3 72.1Q28.1 71.3 29.2 71.3H41.9Q43.1 71.3 43.9 70.5Q44.7 69.7 44.7 68.5V40.7Q44.7 39.6 43.9 38.8Q43.1 37.9 41.9 37.9H26.6Q25.5 37.9 24.7 37.1Q23.9 36.2 23.9 35.1V33.4Q23.9 32.2 24.7 31.4Q25.5 30.6 26.6 30.6ZM113.9 5.3H115.6Q116.8 5.3 117.6 5.8Q118.4 6.3 118.4 7.1Q118.4 7.8 117.8 9Q117.3 10.1 116.4 10.8L114.6 12.7Q113.7 13.6 112.3 14.2Q111 14.7 109.8 14.7H70.6Q69.4 14.7 68.6 13.9Q67.8 13 67.8 11.9V10.1Q67.8 9 68.6 8.1Q69.4 7.3 70.6 7.3H108.2Q109.4 7.3 110.2 7Q111 6.7 111 6.3Q111 5.8 111.9 5.6Q112.7 5.3 113.9 5.3ZM66.4 71.3Q66.9 71.3 67.3 70.5Q67.7 69.7 67.7 68.5V20.1Q67.7 19 68.4 18.2Q69.1 17.4 70.1 17.4H115.6Q116.8 17.4 117.6 18.2Q118.4 19 118.4 20.1V21.9Q118.4 23.1 117.6 24Q116.8 24.8 115.6 24.8H77.9Q76.8 24.8 75.9 25.6Q75 26.4 75 27.5V70.1Q75 71.3 74.5 72.6Q74 74 73.1 74.7L71.1 76.7Q70.2 77.6 69.1 78.2Q67.9 78.7 67 78.7Q66.2 78.7 65.7 77.9Q65.1 77 65.1 75.9V74.1Q65.1 72.9 65.5 72.1Q65.8 71.3 66.4 71.3ZM116.4 40.5 110.9 45.5Q109.9 46.3 109.9 47Q109.9 47.4 110.6 47.4H115.8Q116.9 47.4 117.7 48.2Q118.5 49 118.5 50.2V70.1Q118.5 71.2 117.7 72Q116.9 72.9 115.8 72.9H113.9Q112.7 72.9 111.9 72Q111 71.2 111 70.1V57.6Q111 56.5 110.2 55.7Q109.4 54.9 108.2 54.9H108Q106.8 54.9 106 55.7Q105.1 56.5 105.1 57.6V70.1Q105.1 71.3 104.6 72.6Q104 74 103.1 74.7L101.2 76.7Q100.3 77.6 98.9 78.2Q97.5 78.7 96.3 78.7H81.6Q80.4 78.7 79.6 77.9Q78.7 77 78.7 75.9V74.1Q78.7 72.9 79.6 72.1Q80.4 71.3 81.6 71.3H95Q96.1 71.3 96.9 70.5Q97.8 69.7 97.8 68.5V57.6Q97.8 56.5 96.9 55.7Q96.1 54.9 95 54.9H81.6Q80.5 54.9 79.6 54Q78.8 53.1 78.8 52V50.2Q78.8 49 79.6 48.2Q80.5 47.4 81.6 47.4H82Q82.9 47.4 83.4 47Q84 46.5 84 45.8Q84 45.2 83.8 44.7L83.3 43.3Q83.1 42.6 83.1 42.4Q83.1 41.6 83.7 41.1Q84.2 40.6 85.2 40.6H87.7Q88.9 40.6 90 41.4Q91 42.2 91.4 43.3L91.9 44.7Q92.4 45.8 93.4 46.6Q94.4 47.4 95.4 47.4Q96.3 47.4 97.6 46.9Q99 46.3 99.8 45.5L107.8 38.3Q108.6 37.6 108.6 37Q108.6 36.4 107.2 36.4H81.6Q80.5 36.4 79.6 35.6Q78.8 34.7 78.8 33.5V31.8Q78.8 30.6 79.6 29.8Q80.5 29 81.6 29H115.8Q116.9 29 117.7 29.8Q118.5 30.6 118.5 31.8V35.8Q118.5 37 117.9 38.3Q117.3 39.7 116.4 40.5ZM129 22.6H129.4Q130.6 22.6 131.4 21.7Q132.2 20.8 132.2 19.7V8Q132.2 6.9 133 6.1Q133.8 5.3 135 5.3H136.8Q138 5.3 138.8 6.1Q139.6 6.9 139.6 8V21.2Q139.6 22.4 139.3 23.6Q139 24.7 138.5 25.2Q138.1 25.6 137.8 26.8Q137.4 27.9 137.4 29.2V75.9Q137.4 77 136.6 77.9Q135.8 78.7 134.6 78.7H132.7Q131.6 78.7 130.8 77.9Q130 77 130 75.9V32.9Q130 31.6 129.5 30.7Q129 29.8 128.1 29.8Q127.4 29.8 126.8 29Q126.3 28.2 126.3 27.1V25.4Q126.3 24.2 127.1 23.4Q127.9 22.6 129 22.6ZM179.8 7.7Q179.8 8.6 179.2 9.8Q178.6 11 177.8 11.8L175.8 13.8Q175 14.6 173.6 15.2Q172.2 15.8 171 15.8H167.8Q166.6 15.8 165.8 16.6Q164.9 17.4 164.9 18.6V35.2Q164.9 36.3 165.8 37.1Q166.6 37.9 167.8 37.9H177Q178.1 37.9 178.9 38.8Q179.8 39.8 179.8 40.9V42.6Q179.8 43.8 178.9 44.6Q178.1 45.5 177 45.5H167.8Q166.6 45.5 165.8 46.3Q164.9 47.1 164.9 48.2V68.5Q164.9 69.7 165.7 70.5Q166.6 71.3 167.8 71.3H177Q178.1 71.3 178.9 72.1Q179.8 72.9 179.8 74.1V75.9Q179.8 77 178.9 77.9Q178.1 78.7 177 78.7H145Q143.8 78.7 143 77.9Q142.1 77 142.1 75.9V74.1Q142.1 72.9 142.9 72.1Q143.8 71.3 145 71.3H154.7Q155.8 71.3 156.7 70.5Q157.5 69.7 157.5 68.5V48.2Q157.5 47.1 156.7 46.3Q155.8 45.5 154.7 45.5H145Q143.8 45.5 143 44.6Q142.1 43.8 142.1 42.6V40.9Q142.1 39.8 143 38.8Q143.8 37.9 145 37.9H154.7Q155.8 37.9 156.7 37.1Q157.5 36.3 157.5 35.2V18.6Q157.5 17.4 156.7 16.6Q155.8 15.8 154.7 15.8H145Q143.8 15.8 143 15Q142.1 14.2 142.1 13V11.1Q142.1 10 143 9.2Q143.8 8.4 145 8.4H169.4Q170.6 8.4 171.5 8Q172.3 7.5 172.3 6.9Q172.3 6.2 173.2 5.8Q174 5.4 175.1 5.4H177Q178.1 5.4 178.9 6Q179.8 6.7 179.8 7.7ZM240.7 11.4V19.7Q240.7 20.8 240 22Q239.3 23.3 238.2 23.8L223.8 31.1Q222.7 31.6 222.7 32.3Q222.7 33 223.8 33.5L227.5 35.3Q228.6 35.8 230.1 36.2Q231.7 36.6 232.8 36.6H237.8Q239 36.6 239.9 37.4Q240.7 38.2 240.7 39.4V41.1Q240.7 42.2 239.9 43Q239 43.8 237.8 43.8H231.2Q230.1 43.8 228.6 43.5Q227 43.2 226 42.7L215.7 37.8Q214.6 37.2 213.1 37.2Q211.6 37.2 210.6 37.8L201 42.6Q199.9 43.2 198.4 43.5Q196.9 43.8 195.7 43.8H190.4Q189.2 43.8 188.4 43Q187.6 42.2 187.6 41.1V39.4Q187.6 38.2 188.4 37.4Q189.2 36.6 190.4 36.6H194.2Q195.3 36.6 196.9 36.2Q198.5 35.8 199.4 35.2L202.3 33.8Q203.3 33.3 203.3 32.5Q203.3 31.8 202.3 31.3L197 28.8Q196.1 28.2 194.5 27.9Q193 27.6 191.7 27.6H190.4Q189.2 27.6 188.4 26.7Q187.6 25.8 187.6 24.8V23Q187.6 21.8 188.4 21Q189.2 20.2 190.4 20.2H193.4Q194.6 20.2 196.2 20.6Q197.8 20.9 198.8 21.4L210.5 27Q211.4 27.5 212.9 27.5Q214.4 27.5 215.4 27L230.9 19Q233.4 17.7 233.4 16.7Q233.4 16.4 232.5 16.2Q231.7 15.9 230.5 15.9H196.2Q195.1 15.9 193.7 15.4Q192.2 14.9 191.4 14.1L189.7 12.6Q188.8 11.9 188.2 10.6Q187.5 9.2 187.5 8Q187.5 6.9 188.3 6.1Q189.1 5.3 190.2 5.3H192.1Q193.3 5.3 194.1 5.8Q194.9 6.2 194.9 6.9Q194.9 7.6 195.7 8.1Q196.6 8.6 197.8 8.6H238.6Q239.5 8.6 240.1 9.4Q240.7 10.2 240.7 11.4ZM204.6 47.9Q204.6 48.6 205.4 49.1Q206.2 49.6 207.4 49.6H237.8Q239.1 49.6 239.9 49.8Q240.7 50.1 240.7 50.5V70Q240.7 71.2 240.2 72.6Q239.6 74 238.7 74.6L236.8 76.7Q235.9 77.6 234.6 78.2Q233.2 78.7 232 78.7H212.8Q211.7 78.7 210.8 77.9Q209.8 77 209.8 75.9V74.2Q209.8 73 210.7 72.2Q211.6 71.4 212.8 71.4H230.5Q231.7 71.4 232.5 70.5Q233.4 69.7 233.4 68.5V59.8Q233.4 58.6 232.5 57.8Q231.7 57 230.5 57H207.4Q206.2 57 205.4 57.8Q204.6 58.6 204.6 59.8V70Q204.6 71.2 204 72.6Q203.4 74 202.5 74.6L200.6 76.7Q199.8 77.6 198.4 78.2Q197 78.7 195.8 78.7H190.2Q189.1 78.7 188.3 77.9Q187.5 77 187.5 75.9V74.2Q187.5 73 188.3 72.2Q189.1 71.4 190.2 71.4H194.3Q195.5 71.4 196.3 70.5Q197.1 69.7 197.1 68.5V59.8Q197.1 58.6 196.3 57.8Q195.5 57 194.3 57H190.2Q189.1 57 188.3 56.1Q187.5 55.3 187.5 54.2V52.3Q187.5 51.2 188.3 50.4Q189.1 49.6 190.2 49.6H194.3Q195.5 49.6 196.3 49.1Q197.1 48.6 197.1 47.9Q197.1 47.2 197.9 46.7Q198.7 46.2 199.9 46.2H201.8Q203 46.2 203.8 46.7Q204.6 47.2 204.6 47.9Z"/></svg></a><nav aria-label="四个视图"><a href="list.html" aria-current="page"><img class="loco" src="assets/s-loco.webp" alt="">任务清单</a><a href="board.html">看板视图</a><a href="detail.html">任务详情</a><a href="sprint.html">迭代燃尽</a></nav><time datetime="2026-12-23T17:40"><span class="yr">2026 年 </span>12 月 23 日周三 17:40</time></header>
+<main style="display:contents">
+<div class="top"><h1><svg class="w" viewBox="0 0 184 80" fill="currentColor" role="img" aria-label="编组单"><path d="M15.8 62.3H6.6Q5.5 62.3 4.7 61.5Q3.9 60.6 3.9 59.5V58.3Q3.9 57.2 4.2 55.6Q4.6 54 5 53L10.5 40.2Q10.6 39.9 10.6 39.4Q10.6 38.6 10.1 38.2Q9.6 37.8 8.7 37.8H6.6Q5.5 37.8 4.7 37Q3.9 36.2 3.9 35V33Q3.9 30.6 4.6 27.5L9 8Q9.3 6.9 10.3 6.1Q11.4 5.3 12.5 5.3H14.4Q15.6 5.3 16.2 6.1Q16.8 6.9 16.6 8L11.7 27.6Q11.6 27.8 11.6 28.3Q11.6 29.2 12.1 29.7Q12.6 30.2 13.4 30.2Q14.3 30.2 15.4 31Q16.5 31.7 17.1 32.7L17.8 33.8Q18.6 34.8 18.6 36.6Q18.6 37.9 18.2 38.8L13 52.2Q12.8 52.7 12.8 53.3Q12.8 54 13.3 54.4Q13.8 54.9 14.7 54.9H15.8Q16.9 54.9 17.7 55.7Q18.5 56.6 18.5 57.8V59.5Q18.5 60.6 17.7 61.5Q16.9 62.3 15.8 62.3ZM23.4 7.8H47Q48.2 7.8 49.1 7.5Q49.9 7.1 49.9 6.6Q49.9 5.9 50.7 5.6Q51.5 5.3 52.7 5.3H54.6Q55.8 5.3 56.6 5.9Q57.4 6.5 57.4 7.3V12.6Q57.4 13.7 56.6 14.5Q55.8 15.3 54.6 15.3H23.4Q22.2 15.3 21.4 14.5Q20.6 13.7 20.6 12.6V10.7Q20.6 9.6 21.4 8.7Q22.2 7.8 23.4 7.8ZM19.7 46.6Q20.2 46.6 20.4 45.8Q20.7 45 20.7 43.8V20.7Q20.7 19.6 21.6 18.8Q22.4 18 23.5 18H54.6Q55.8 18 56.6 18.8Q57.4 19.6 57.4 20.7V36.6Q57.4 37.7 56.6 38.5Q55.8 39.4 54.6 39.4H31Q29.8 39.4 29 40.1Q28.2 40.8 28.2 41.9Q28.2 43 29 43.7Q29.8 44.4 31 44.4H54.6Q55.8 44.4 56.6 45.2Q57.4 46 57.4 47.1V75.9Q57.4 77 56.6 77.9Q55.8 78.7 54.6 78.7H53.4Q52.3 78.7 51.5 77.9Q50.6 77 50.6 75.9V70.6Q50.7 69.4 50.2 68.7Q49.6 68 48.7 68Q47.9 68 47.4 68.7Q46.8 69.4 46.9 70.6V75.8Q46.9 77 46 77.8Q45.1 78.6 44 78.6H43.7Q42.5 78.6 41.7 77.8Q40.9 77 40.9 75.8V70.6Q40.9 69.4 40.4 68.7Q39.9 68 39.2 68Q38.6 68 38 68.7Q37.5 69.4 37.5 70.6V75.8Q37.5 77 36.7 77.8Q35.9 78.6 34.7 78.6H34.3Q33.2 78.6 32.4 77.8Q31.5 77 31.5 75.8V70.6Q31.5 69.5 31 68.7Q30.4 67.9 29.7 67.9Q28.9 67.9 28.3 68.7Q27.8 69.5 27.8 70.6V75.8Q27.8 77 26.9 77.8Q26.1 78.6 25 78.6H23.9Q22.8 78.6 22 77.8Q21.1 77 21.1 75.8V56.7Q21.1 55.6 20.8 54.8Q20.4 53.9 19.8 53.9Q19.4 53.9 19 53.1Q18.7 52.3 18.7 51.2V49.4Q18.7 48.2 19 47.4Q19.3 46.6 19.7 46.6ZM28.2 28.2V29.2Q28.2 30.3 29 31.1Q29.8 31.9 31 31.9H47Q48.2 31.9 49 31.1Q49.8 30.3 49.8 29.2V28.2Q49.8 27 49 26.2Q48.2 25.4 47 25.4H31Q29.8 25.4 29 26.2Q28.2 27 28.2 28.2ZM31.5 57.8V54.6Q31.5 53.4 31 52.6Q30.4 51.8 29.7 51.8Q28.9 51.8 28.3 52.6Q27.8 53.4 27.8 54.6V57.8Q27.8 58.9 28.3 59.7Q28.9 60.5 29.7 60.5Q30.4 60.5 31 59.7Q31.5 58.9 31.5 57.8ZM39.2 51.9Q38.6 51.9 38 52.6Q37.5 53.4 37.5 54.6V57.8Q37.5 59 38 59.7Q38.6 60.4 39.2 60.4Q39.9 60.4 40.4 59.7Q40.9 59 40.9 57.8V54.6Q40.9 53.4 40.4 52.6Q39.9 51.9 39.2 51.9ZM48.8 51.9Q48 51.9 47.4 52.6Q46.9 53.4 46.9 54.6V57.8Q46.8 59 47.4 59.7Q47.9 60.4 48.7 60.4Q49.6 60.4 50.2 59.7Q50.7 59 50.6 57.8V54.6Q50.6 53.4 50.1 52.6Q49.5 51.9 48.8 51.9ZM15.8 78.6H6.6Q5.5 78.6 4.7 77.8Q3.9 77 3.9 75.8V74.1Q3.9 72.9 4.7 72.1Q5.5 71.3 6.6 71.3H15.8Q16.9 71.3 17.7 72.1Q18.5 72.9 18.5 74.1V75.8Q18.5 77 17.7 77.8Q16.9 78.6 15.8 78.6ZM80.5 36.2Q80.5 37.2 80.1 38.2L75 51.6Q74.7 52.1 74.7 52.6Q74.7 53.4 75.3 53.8Q75.8 54.2 76.7 54.2H77.6Q78.7 54.2 79.6 55.1Q80.4 55.9 80.4 57V58.8Q80.4 60 79.6 60.8Q78.7 61.6 77.6 61.6H67.8Q66.7 61.6 65.9 60.8Q65.1 60 65.1 58.8V58.4Q65.1 57.2 65.4 55.7Q65.7 54.2 66.2 53L71.7 39.7Q71.8 39 71.8 38.9Q71.8 38.1 71.3 37.6Q70.7 37.1 69.8 37.1H67.8Q66.7 37.1 65.9 36.3Q65.1 35.4 65.1 34.3V28.9Q65.1 27.7 65.3 26Q65.5 24.4 65.8 23.3L70.1 8Q70.5 6.9 71.5 6.1Q72.6 5.3 73.7 5.3H76.3Q77.3 5.3 77.8 5.8Q78.4 6.4 78.4 7.3Q78.4 7.8 78.3 8L73 27Q72.9 27.2 72.9 27.7Q72.9 28.6 73.4 29.2Q74 29.8 75 29.8Q76.1 29.8 77.2 30.4Q78.4 31.1 79 32.1L79.7 33.3Q80.5 34.3 80.5 36.2ZM115.4 8V68.5Q115.4 69.6 115.8 70.4Q116.3 71.3 116.8 71.3Q117.4 71.3 117.9 72.1Q118.3 73 118.3 74.2V75.9Q118.3 77 117.5 77.9Q116.7 78.7 115.5 78.7H86.9Q85.8 78.7 84.9 77.9Q84.1 77 84.1 75.9V74.2Q84.1 73 84.6 72.1Q85 71.3 85.7 71.3Q86.3 71.3 86.8 70.5Q87.2 69.7 87.2 68.5V8Q87.2 6.9 88 6.1Q88.8 5.3 89.9 5.3H112.6Q113.8 5.3 114.6 6.1Q115.4 6.9 115.4 8ZM94.6 15.4V24.7Q94.6 25.8 95.4 26.6Q96.2 27.4 97.4 27.4H105.2Q106.3 27.4 107.2 26.6Q108.1 25.8 108.1 24.7V15.4Q108.1 14.3 107.2 13.5Q106.3 12.6 105.2 12.6H97.4Q96.2 12.6 95.4 13.5Q94.6 14.3 94.6 15.4ZM105.2 34.9H97.4Q96.2 34.9 95.4 35.7Q94.6 36.5 94.6 37.6V46.6Q94.6 47.7 95.4 48.5Q96.2 49.3 97.4 49.3H105.2Q106.3 49.3 107.2 48.5Q108.1 47.7 108.1 46.6V37.6Q108.1 36.5 107.2 35.7Q106.3 34.9 105.2 34.9ZM97.4 71.3H105.2Q106.4 71.3 107.2 70.5Q108.1 69.7 108.1 68.5V59.5Q108.1 58.3 107.2 57.5Q106.4 56.7 105.2 56.7H97.4Q96.2 56.7 95.4 57.5Q94.6 58.3 94.6 59.5V68.5Q94.6 69.7 95.4 70.5Q96.2 71.3 97.4 71.3ZM77.6 78.7H67.8Q66.7 78.7 65.9 77.9Q65.1 77 65.1 75.9V74.2Q65.1 73 65.9 72.1Q66.7 71.3 67.8 71.3H77.6Q78.7 71.3 79.6 72.1Q80.4 73 80.4 74.2V75.9Q80.4 77 79.6 77.9Q78.7 78.7 77.6 78.7ZM133.7 7.2Q133.7 8 134.5 8.6Q135.3 9.2 136.4 9.2H146.2Q147.3 9.2 148.1 10Q148.9 10.8 148.9 11.9V13.8Q148.9 14.9 148.1 15.8Q147.3 16.6 146.2 16.6H129Q127.9 16.6 127.1 15.8Q126.3 14.9 126.3 13.8V8Q126.3 6.9 127.1 6.1Q127.9 5.3 129 5.3H131Q132.2 5.3 133 5.8Q133.8 6.4 133.7 7.2ZM179.6 8V13.8Q179.6 15 178.8 15.8Q178 16.6 176.8 16.6H159.7Q158.6 16.6 157.8 15.8Q157 14.9 157 13.8V11.9Q157 10.8 157.8 10Q158.6 9.2 159.7 9.2H169.4Q170.6 9.2 171.4 8.6Q172.2 8 172.2 7.2Q172.2 6.4 173 5.8Q173.8 5.3 175 5.3H176.8Q178 5.3 178.8 6.1Q179.6 6.9 179.6 8ZM146.5 58.3H129Q127.9 58.3 127.1 57.5Q126.3 56.6 126.3 55.5V21.9Q126.3 20.7 127.1 19.9Q127.9 19.1 129 19.1H176.8Q178 19.1 178.8 19.9Q179.6 20.7 179.6 21.9V55.5Q179.6 56.6 178.8 57.5Q178 58.3 176.8 58.3H159.4Q158.3 58.3 157.5 59.1Q156.6 59.9 156.6 61V61.5Q156.6 62.6 157.5 63.4Q158.3 64.2 159.4 64.2H176.8Q178 64.2 178.8 65Q179.6 65.8 179.6 67V68.8Q179.6 70 178.8 70.8Q178 71.7 176.8 71.7H159.4Q158.3 71.7 157.5 72.5Q156.6 73.3 156.6 74.5V75.9Q156.6 77 155.8 77.9Q155 78.7 153.8 78.7H152.1Q150.9 78.7 150.1 77.9Q149.3 77 149.3 75.9V74.5Q149.3 73.3 148.4 72.5Q147.6 71.7 146.5 71.7H129Q127.9 71.7 127.1 70.8Q126.3 70 126.3 68.8V67Q126.3 65.8 127.1 65Q127.9 64.2 129 64.2H146.5Q147.6 64.2 148.4 63.4Q149.3 62.6 149.3 61.5V61Q149.3 59.9 148.4 59.1Q147.6 58.3 146.5 58.3ZM133.8 29.4V32.6Q133.8 33.8 134.6 34.6Q135.4 35.4 136.6 35.4H146.5Q147.6 35.4 148.4 34.6Q149.3 33.8 149.3 32.6V29.4Q149.3 28.2 148.4 27.4Q147.6 26.6 146.5 26.6H136.6Q135.4 26.6 134.6 27.4Q133.8 28.2 133.8 29.4ZM169.4 26.6H159.4Q158.3 26.6 157.5 27.4Q156.6 28.2 156.6 29.4V32.6Q156.6 33.8 157.5 34.6Q158.3 35.4 159.4 35.4H169.4Q170.6 35.4 171.4 34.6Q172.2 33.8 172.2 32.6V29.4Q172.2 28.2 171.4 27.4Q170.6 26.6 169.4 26.6ZM149.3 48.1V45.6Q149.3 44.4 148.4 43.6Q147.6 42.8 146.5 42.8H136.6Q135.4 42.8 134.6 43.6Q133.8 44.4 133.8 45.6V48.1Q133.8 49.3 134.6 50.1Q135.4 50.9 136.6 50.9H146.5Q147.6 50.9 148.4 50.1Q149.3 49.3 149.3 48.1ZM172.2 48.1V45.6Q172.2 44.4 171.4 43.6Q170.6 42.8 169.4 42.8H159.4Q158.3 42.8 157.5 43.6Q156.6 44.4 156.6 45.6V48.1Q156.6 49.3 157.5 50.1Q158.3 50.9 159.4 50.9H169.4Q170.6 50.9 171.4 50.1Q172.2 49.3 172.2 48.1Z"/></svg></h1><p>第 24 趟，12 月 14 日周一到 25 日周五<br>车停在哪一格，就是走到哪一步</p>
+<fieldset class="pick"><legend>停在</legend><label><input class="hid" type="radio" name="st" id="s0" checked>全部</label><label><input class="hid" type="radio" name="st" id="s1">待发</label><label><input class="hid" type="radio" name="st" id="s2">在途</label><label><input class="hid" type="radio" name="st" id="s3">待检</label><label><input class="hid" type="radio" name="st" id="s4">到站</label></fieldset><fieldset class="pick"><legend>谁的</legend><label><input class="hid" type="radio" name="who" id="w-all" checked>所有人</label><label><input class="hid" type="radio" name="who" id="w-zy">周砚</label><label><input class="hid" type="radio" name="who" id="w-cx">陈汐</label><label><input class="hid" type="radio" name="who" id="w-sh">苏禾</label><label><input class="hid" type="radio" name="who" id="w-ts">唐杉</label><label><input class="hid" type="radio" name="who" id="w-my">孟野</label><label><input class="hid" type="radio" name="who" id="w-gn">顾宁</label><label><input class="hid" type="radio" name="who" id="w-hl">何岚</label></fieldset></div>
+<table class="sheet" role="table" aria-label="第 24 趟编组单">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" class="rail"><b>待发 <span class="tl" style="--z:var(--z1)"></span></b><b>在途 <span class="tl" style="--z:var(--z2)"></span></b><b>待检 <span class="tl" style="--z:var(--z3)"></span></b><b>到站 <span class="tl" style="--z:var(--z4)"></span></b></th><th role="columnheader"><label><input class="hid" type="radio" name="ord" id="o-on" aria-label="按编号排">编号</label></th><th role="columnheader">标题</th><th role="columnheader">类型</th><th role="columnheader">负责人</th><th role="columnheader"><label><input class="hid" type="radio" name="ord" id="o-op" aria-label="按点数排">点数</label></th><th role="columnheader"><label><input class="hid" type="radio" name="ord" id="o-os" checked aria-label="按状态排">状态</label></th><th role="columnheader"><label><input class="hid" type="radio" name="ord" id="o-od" aria-label="按截止排">截止</label></th><th role="columnheader" class="last">最近一次动静</th></tr></thead>
+<tbody role="rowgroup" tabindex="0" aria-label="18 节车">
+<tr role="row" class="t4 cx" style="--st:4;--p:3;--hr:0.526;--on:1;--op:4;--os:12;--od:2"><td role="cell" class="rail"><img src="assets/s-box.webp" alt="棚车，到站"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k01" aria-label="展开 24-01"></label>24-01</td><td role="cell" class="ti">车桩满了就近指空位</td><td role="cell">新功能，棚车</td><td role="cell">陈汐</td><td role="cell">3 点</td><td role="cell">到站</td><td role="cell">16 日周三</td><td role="cell" class="last">16 日 16:40 何岚检过</td><td role="cell" class="more">还车时车桩全满，就在地图上指最近的三个空位，写明走过去几分钟。</td></tr>
+<tr role="row" class="t4 zy" style="--st:4;--p:5;--hr:0.526;--on:2;--op:1;--os:13;--od:3"><td role="cell" class="rail"><img src="assets/s-box.webp" alt="棚车，到站"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k02" aria-label="展开 24-02"></label>24-02</td><td role="cell" class="ti">一个账号最多租三辆</td><td role="cell">新功能，棚车</td><td role="cell">周砚</td><td role="cell">5 点</td><td role="cell">到站</td><td role="cell">17 日周四</td><td role="cell" class="last">17 日 17:15 何岚检过</td><td role="cell" class="more">一家人出门不用各自注册，一个账号同时最多租三辆。三辆分开计时，合在一张账单里。</td></tr>
+<tr role="row" class="t4 zy" style="--st:4;--p:2;--hr:0.383;--on:3;--op:7;--os:11;--od:1"><td role="cell" class="rail"><img src="assets/s-open.webp" alt="敞车，到站"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k03" aria-label="展开 24-03"></label>24-03</td><td role="cell" class="ti">还车后多计两分钟</td><td role="cell">修毛病，敞车</td><td role="cell">周砚</td><td role="cell">2 点</td><td role="cell">到站</td><td role="cell">15 日周二</td><td role="cell" class="last">15 日 14:20 何岚检过</td><td role="cell" class="more">锁舌落下，后台两分钟后才收到还车，这两分钟也算了钱。改成按锁舌落下的时刻停表。</td></tr>
+<tr role="row" class="t4 ts" style="--st:4;--p:5;--hr:0.526;--on:4;--op:2;--os:15;--od:5"><td role="cell" class="rail"><img src="assets/s-box.webp" alt="棚车，到站"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k04" aria-label="展开 24-04"></label>24-04</td><td role="cell" class="ti">坏车扫码报修并停租</td><td role="cell">新功能，棚车</td><td role="cell">唐杉</td><td role="cell">5 点</td><td role="cell">到站</td><td role="cell">21 日周一<em class="late">晚 1 天到</em></td><td role="cell" class="last">22 日 17:05 何岚第二遍检过</td><td role="cell" class="more">扫坏车的码，选哪儿坏了，提交后这辆车马上停租，单子派给最近的维修员。</td></tr>
+<tr role="row" class="t4 sh" style="--st:4;--p:3;--hr:0.383;--on:5;--op:5;--os:14;--od:4"><td role="cell" class="rail"><img src="assets/s-open.webp" alt="敞车，到站"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k05" aria-label="展开 24-05"></label>24-05</td><td role="cell" class="ti">安卓扫码偶尔黑屏</td><td role="cell">修毛病，敞车</td><td role="cell">苏禾</td><td role="cell">3 点</td><td role="cell">到站</td><td role="cell">18 日周五</td><td role="cell" class="last">18 日 11:30 何岚检过</td><td role="cell" class="more">连着扫两次码，相机没放开，画面就黑。改成切到后台先关相机，回来再打开。</td></tr>
+<tr role="row" class="t4 gn" style="--st:4;--p:3;--hr:0.612;--on:6;--op:6;--os:16;--od:6"><td role="cell" class="rail"><img src="assets/s-tank.webp" alt="罐车，到站"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k06" aria-label="展开 24-06"></label>24-06</td><td role="cell" class="ti">2.7.4 热修版上架</td><td role="cell">发版，罐车</td><td role="cell">顾宁</td><td role="cell">3 点</td><td role="cell">到站</td><td role="cell">21 日周一</td><td role="cell" class="last">21 日 15:00 顾宁放给全部用户</td><td role="cell" class="more">只带两处修复：24-03 多计费、24-05 扫码黑屏。21 日 15:00 放给全部用户。</td></tr>
+<tr role="row" class="t3 cx" style="--st:3;--p:1;--hr:0.383;--on:7;--op:11;--os:7;--od:8"><td role="cell" class="rail"><img src="assets/s-open.webp" alt="敞车，待检"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k07" aria-label="展开 24-07"></label>24-07</td><td role="cell" class="ti">夜里还车误报出围栏</td><td role="cell">修毛病，敞车</td><td role="cell">陈汐</td><td role="cell">1 点</td><td role="cell">待检</td><td role="cell">22 日周二<em class="late">超了 1 天</em></td><td role="cell" class="last">22 日 17:30 陈汐送检</td><td role="cell" class="more">夜里定位会漂，车停在围栏里也提示出了围栏，还不了车。改成连取五次定位，去掉最偏的两次再判。</td></tr>
+<tr role="row" class="t4 my" style="--st:4;--p:5;--hr:0.413;--on:8;--op:3;--os:18;--od:10"><td role="cell" class="rail"><img src="assets/s-flat.webp" alt="平板车，到站"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k08" aria-label="展开 24-08"></label>24-08</td><td role="cell" class="ti">车桩心跳合并上报</td><td role="cell">优化，平板车</td><td role="cell">孟野</td><td role="cell">5 点</td><td role="cell">到站</td><td role="cell">23 日周三</td><td role="cell" class="last">23 日 16:20 何岚检过</td><td role="cell" class="more">每个车桩三十秒报一次心跳，早高峰把接口挤慢了。改成一个站点攒齐一起报。</td></tr>
+<tr role="row" class="t3 sh" style="--st:3;--p:1;--hr:0.383;--on:9;--op:12;--os:8;--od:11"><td role="cell" class="rail"><img src="assets/s-open.webp" alt="敞车，待检"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k09" aria-label="展开 24-09"></label>24-09</td><td role="cell" class="ti">退押金连点发了两笔</td><td role="cell">修毛病，敞车</td><td role="cell">苏禾</td><td role="cell">1 点</td><td role="cell">待检</td><td role="cell">23 日周三</td><td role="cell" class="last">23 日 09:50 苏禾送检</td><td role="cell" class="more">退押金的按钮连点两下，会发两笔退款。改成按一次就锁住，后台再按退款单号对一次，退过的不再退。</td></tr>
+<tr role="row" class="t3 cx" style="--st:3;--p:1;--hr:0.413;--on:10;--op:13;--os:9;--od:12"><td role="cell" class="rail"><img src="assets/s-flat.webp" alt="平板车，待检"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k10" aria-label="展开 24-10"></label>24-10</td><td role="cell" class="ti">账单列表滑动不卡</td><td role="cell">优化，平板车</td><td role="cell">陈汐</td><td role="cell">1 点</td><td role="cell">待检</td><td role="cell">23 日周三</td><td role="cell" class="last">23 日 14:10 陈汐送检</td><td role="cell" class="more">账单超过两百条，往下滑会一顿一顿。改成只画屏幕里看得见的那几行。</td></tr>
+<tr role="row" class="t2 sh" style="--st:2;--p:2;--hr:0.413;--on:11;--op:8;--os:5;--od:14"><td role="cell" class="rail"><img src="assets/s-flat.webp" alt="平板车，在途"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k11" aria-label="展开 24-11"></label>24-11</td><td role="cell" class="ti">地图三秒内标出车桩</td><td role="cell">优化，平板车</td><td role="cell">苏禾</td><td role="cell">2 点</td><td role="cell">在途</td><td role="cell">24 日周四</td><td role="cell" class="last">23 日 16:52 苏禾提交代码</td><td role="cell" class="more">冷启动后，车桩图标要 5 到 8 秒才出齐。三台测试机都要在 3 秒内标出 500 米内的全部车桩。 <a href="detail.html">打开任务详情</a></td></tr>
+<tr role="row" class="t3 ts" style="--st:3;--p:1;--hr:0.526;--on:12;--op:14;--os:10;--od:13"><td role="cell" class="rail"><img src="assets/s-box.webp" alt="棚车，待检"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k12" aria-label="展开 24-12"></label>24-12</td><td role="cell" class="ti">报修能附三张照片</td><td role="cell">新功能，棚车</td><td role="cell">唐杉</td><td role="cell">1 点</td><td role="cell">待检</td><td role="cell">23 日周三</td><td role="cell" class="last">23 日 15:35 唐杉送检</td><td role="cell" class="more">报修时能附三张照片，每张先压到 300 KB 以内再传，弱网也传得上去。</td></tr>
+<tr role="row" class="t2 my" style="--st:2;--p:2;--hr:.742;--sc:.84;--on:13;--op:9;--os:4;--od:9"><td role="cell" class="rail"><img src="assets/fallen.webp" alt="棚车，在途"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k13" checked aria-label="展开 24-13"></label>24-13</td><td role="cell" class="ti">新锁固件空中升级</td><td role="cell">新功能，棚车</td><td role="cell">孟野</td><td role="cell">2 点</td><td role="cell">在途 <span class="warn">脱轨</span></td><td role="cell">22 日周二<em class="late">超了 1 天</em></td><td role="cell" class="last">21 日 10:05 孟野催过锁厂</td><td role="cell" class="more">锁的新固件改走手机蓝牙升级，不用拆锁。 <span class="warn">脱轨第 3 天，卡在锁厂固件组，等 3.2 版固件的签名包。锁厂说 24 日中午前给。</span></td></tr>
+<tr role="row" class="t2 zy" style="--st:2;--p:1;--hr:0.383;--on:14;--op:15;--os:6;--od:15"><td role="cell" class="rail"><img src="assets/s-open.webp" alt="敞车，在途"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k14" aria-label="展开 24-14"></label>24-14</td><td role="cell" class="ti">发票抬头带空格报错</td><td role="cell">修毛病，敞车</td><td role="cell">周砚</td><td role="cell">1 点</td><td role="cell">在途</td><td role="cell">24 日周四</td><td role="cell" class="last">23 日 11:20 周砚提交代码</td><td role="cell" class="more">公司名前后多打一个空格，开票接口就退回来。保存之前先去掉首尾空格。</td></tr>
+<tr role="row" class="t4 ts" style="--st:4;--p:2;--hr:0.526;--on:15;--op:10;--os:17;--od:7"><td role="cell" class="rail"><img src="assets/s-box.webp" alt="棚车，到站"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k15" aria-label="展开 24-15"></label>24-15</td><td role="cell" class="ti">雨雪天提示慢骑</td><td role="cell">新功能，棚车</td><td role="cell">唐杉</td><td role="cell">2 点</td><td role="cell">到站</td><td role="cell">21 日周一</td><td role="cell" class="last">21 日 10:45 何岚检过</td><td role="cell" class="more">下雨下雪的早上，首页顶上提示路滑慢骑，写明是哪个区。</td></tr>
+<tr role="row" class="t1 gn" style="--st:1;--p:1;--hr:0.612;--on:16;--op:16;--os:1;--od:16"><td role="cell" class="rail"><img src="assets/s-tank.webp" alt="罐车，待发"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k16" aria-label="展开 24-16"></label>24-16</td><td role="cell" class="ti">2.8 版送商店审核</td><td role="cell">发版，罐车</td><td role="cell">顾宁</td><td role="cell">1 点</td><td role="cell">待发</td><td role="cell">24 日周四</td><td role="cell" class="last">14 日 10:00 排进本趟</td><td role="cell" class="more">打包送审，带齐截图和更新说明。24 日 15:00 封包，没到站的改动不进这个包。</td></tr>
+<tr role="row" class="t1 gn" style="--st:1;--p:1;--hr:0.612;--on:17;--op:17;--os:2;--od:17"><td role="cell" class="rail"><img src="assets/s-tank.webp" alt="罐车，待发"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k17" aria-label="展开 24-17"></label>24-17</td><td role="cell" class="ti">2.8 版先放一成用户</td><td role="cell">发版，罐车</td><td role="cell">顾宁</td><td role="cell">1 点</td><td role="cell">待发</td><td role="cell">25 日周五</td><td role="cell" class="last">14 日 10:00 排进本趟</td><td role="cell" class="more">审核过了先放给一成用户，看一晚崩溃率，没事再放给所有人。</td></tr>
+<tr role="row" class="t1 hl" style="--st:1;--p:1;--hr:0.383;--on:18;--op:18;--os:3;--od:18"><td role="cell" class="rail"><img src="assets/s-open.webp" alt="敞车，待发"></td><td role="cell" class="id"><label class="hit"><input class="hid" type="checkbox" id="k18" aria-label="展开 24-18"></label>24-18</td><td role="cell" class="ti">学生票早到期一天</td><td role="cell">修毛病，敞车</td><td role="cell">何岚</td><td role="cell">1 点</td><td role="cell">待发</td><td role="cell">25 日周五</td><td role="cell" class="last">14 日 10:00 排进本趟</td><td role="cell" class="more">学生票写着 1 月 31 日到期，30 日晚上就不能用了。改成算到当天 23:59。</td></tr>
+<tr role="row" class="none"><td role="cell" class="rail"></td><td role="cell">这个人在这一格没有车。<label for="s0">看另外几格</label></td></tr>
+</tbody>
+<tfoot role="rowgroup"><tr role="row"><td role="cell" class="rail">合计</td><td role="cell"><b class="tr"></b> 节 <b class="tp"></b> 点<span>到站 <b class="td"></b> 点</span><span>还差 <b class="te"></b> 点</span></td></tr></tfoot>
+</table>
+</main>
 </body>
 </html>

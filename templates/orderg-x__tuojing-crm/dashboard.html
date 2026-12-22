@@ -1,308 +1,49 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="desktop windows">
 <title>销售仪表盘 · 拓径 CRM</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="app.css">
-<style>
-.kpis {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  flex: none;
-}
-.kpi {
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.kpi-top { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-xs); color: var(--muted); }
-.kpi-ico {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  display: grid;
-  place-items: center;
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-.kpi-ico.teal { background: var(--teal-soft); color: var(--teal); }
-.kpi-ico.indigo { background: var(--indigo-soft); color: var(--indigo); }
-.kpi-ico.amber { background: var(--amber-soft); color: var(--amber); }
-.kpi-val { display: flex; align-items: baseline; gap: 8px; }
-.kpi-val b { font-size: 22px; font-weight: 700; line-height: 1.1; }
-.kpi-val span { font-size: 11px; font-weight: 600; color: var(--teal); }
-.kpi-bar { height: 5px; border-radius: 99px; background: var(--line-soft); overflow: hidden; }
-.kpi-bar i { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
-
-.mid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) 360px;
-  gap: 14px;
-  flex: none;
-}
-.chart-body { padding: 12px 16px 14px; }
-.funnel { padding: 14px 16px; display: flex; flex-direction: column; gap: 11px; }
-.frow { display: flex; flex-direction: column; gap: 4px; }
-.frow-top { display: flex; justify-content: space-between; font-size: var(--fs-xs); }
-.frow-top b { font-weight: 600; color: var(--text); }
-.frow-top span { color: var(--muted); font-family: var(--mono); }
-.fbar { height: 9px; border-radius: 99px; background: var(--line-soft); overflow: hidden; }
-.fbar i { display: block; height: 100%; border-radius: 99px; }
-
-.bot {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) 360px;
-  gap: 14px;
-}
-.deals-tbl { display: flex; flex-direction: column; }
-.drow {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) 96px 94px 86px;
-  align-items: center;
-  gap: 10px;
-  height: 44px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--line-soft);
-  font-size: var(--fs-xs);
-}
-.drow:last-child { border-bottom: 0; }
-.drow:hover { background: var(--hover); }
-.dco { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.dco b { display: block; font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dco span { display: block; font-size: 11px; color: var(--muted); }
-.damt { font: 600 13px/1 var(--mono); text-align: right; color: var(--text); }
-
-.reps { padding: 10px 16px; display: flex; flex-direction: column; gap: 10px; }
-.rep { display: flex; align-items: center; gap: 10px; }
-.rep-info { flex: 1; min-width: 0; }
-.rep-top { display: flex; justify-content: space-between; font-size: var(--fs-xs); margin-bottom: 4px; }
-.rep-top b { font-weight: 600; }
-.rep-top span { font-family: var(--mono); color: var(--text-2); }
-.rbar { height: 6px; border-radius: 99px; background: var(--line-soft); overflow: hidden; }
-.rbar i { display: block; height: 100%; background: var(--teal); border-radius: 99px; }
-</style>
+<link rel="stylesheet" href="snow.css">
+<style>body:has(#o0:checked):has(#k1:checked) .f1,body:has(#o3:checked):not(:has(#k12:checked)) .f1{display:block}body:has(#o0:checked):has(#k1:checked) .d1,body:has(#o3:checked):not(:has(#k12:checked)) .d1{display:grid}body:has(#o0:checked):has(#k1:checked) .t1,body:has(#o3:checked):not(:has(#k12:checked)) .t1{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k1:checked) .t1 b,body:has(#o3:checked):not(:has(#k12:checked)) .t1 b{text-decoration-color:var(--flag)}body:has(#o0:checked):has(#k2:checked) .f2,body:has(#o4:checked):not(:has(#k8:checked)) .f2{display:block}body:has(#o0:checked):has(#k2:checked) .d2,body:has(#o4:checked):not(:has(#k8:checked)) .d2{display:grid}body:has(#o0:checked):has(#k2:checked) .t2,body:has(#o4:checked):not(:has(#k8:checked)) .t2{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k2:checked) .t2 b,body:has(#o4:checked):not(:has(#k8:checked)) .t2 b{text-decoration-color:var(--flag)}body:has(#o0:checked):has(#k3:checked) .f3,body:has(#o1:checked):not(:has(#k9:checked)) .f3{display:block}body:has(#o0:checked):has(#k3:checked) .d3,body:has(#o1:checked):not(:has(#k9:checked)) .d3{display:grid}body:has(#o0:checked):has(#k3:checked) .t3,body:has(#o1:checked):not(:has(#k9:checked)) .t3{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k3:checked) .t3 b,body:has(#o1:checked):not(:has(#k9:checked)) .t3 b{text-decoration-color:var(--flag)}body:has(#o0:checked):has(#k4:checked) .f4,body:has(#o5:checked):not(:has(#k10:checked)) .f4{display:block}body:has(#o0:checked):has(#k4:checked) .d4,body:has(#o5:checked):not(:has(#k10:checked)) .d4{display:grid}body:has(#o0:checked):has(#k4:checked) .t4,body:has(#o5:checked):not(:has(#k10:checked)) .t4{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k4:checked) .t4 b,body:has(#o5:checked):not(:has(#k10:checked)) .t4 b{text-decoration-color:var(--flag)}body:has(#o0:checked):has(#k5:checked) .f5,body:has(#o2:checked):not(:has(#k7:checked)) .f5{display:block}body:has(#o0:checked):has(#k5:checked) .d5,body:has(#o2:checked):not(:has(#k7:checked)) .d5{display:grid}body:has(#o0:checked):has(#k5:checked) .t5,body:has(#o2:checked):not(:has(#k7:checked)) .t5{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k5:checked) .t5 b,body:has(#o2:checked):not(:has(#k7:checked)) .t5 b{text-decoration-color:var(--flag)}body:has(#o0:checked):has(#k6:checked) .f6,body:has(#o6:checked):not(:has(#k11:checked)) .f6{display:block}body:has(#o0:checked):has(#k6:checked) .d6,body:has(#o6:checked):not(:has(#k11:checked)) .d6{display:grid}body:has(#o0:checked):has(#k6:checked) .t6,body:has(#o6:checked):not(:has(#k11:checked)) .t6{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k6:checked) .t6 b,body:has(#o6:checked):not(:has(#k11:checked)) .t6 b{text-decoration-color:var(--flag)}body:has(#o0:checked):has(#k7:checked) .f7,body:has(#o2:checked):has(#k7:checked) .f7{display:block}body:has(#o0:checked):has(#k7:checked) .d7,body:has(#o2:checked):has(#k7:checked) .d7{display:grid}body:has(#o0:checked):has(#k7:checked) .t7,body:has(#o2:checked):has(#k7:checked) .t7{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k7:checked) .t7 b,body:has(#o2:checked):has(#k7:checked) .t7 b{text-decoration-color:var(--flag)}body:has(#o0:checked):has(#k8:checked) .f8,body:has(#o4:checked):has(#k8:checked) .f8{display:block}body:has(#o0:checked):has(#k8:checked) .d8,body:has(#o4:checked):has(#k8:checked) .d8{display:grid}body:has(#o0:checked):has(#k8:checked) .t8,body:has(#o4:checked):has(#k8:checked) .t8{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k8:checked) .t8 b,body:has(#o4:checked):has(#k8:checked) .t8 b{text-decoration-color:var(--flag)}body:has(#o0:checked):has(#k9:checked) .f9,body:has(#o1:checked):has(#k9:checked) .f9{display:block}body:has(#o0:checked):has(#k9:checked) .d9,body:has(#o1:checked):has(#k9:checked) .d9{display:grid}body:has(#o0:checked):has(#k9:checked) .t9,body:has(#o1:checked):has(#k9:checked) .t9{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k9:checked) .t9 b,body:has(#o1:checked):has(#k9:checked) .t9 b{text-decoration-color:var(--flag)}body:has(#o0:checked):has(#k10:checked) .f10,body:has(#o5:checked):has(#k10:checked) .f10{display:block}body:has(#o0:checked):has(#k10:checked) .d10,body:has(#o5:checked):has(#k10:checked) .d10{display:grid}body:has(#o0:checked):has(#k10:checked) .t10,body:has(#o5:checked):has(#k10:checked) .t10{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k10:checked) .t10 b,body:has(#o5:checked):has(#k10:checked) .t10 b{text-decoration-color:var(--flag)}body:has(#o0:checked):has(#k11:checked) .f11,body:has(#o6:checked):has(#k11:checked) .f11{display:block}body:has(#o0:checked):has(#k11:checked) .d11,body:has(#o6:checked):has(#k11:checked) .d11{display:grid}body:has(#o0:checked):has(#k11:checked) .t11,body:has(#o6:checked):has(#k11:checked) .t11{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k11:checked) .t11 b,body:has(#o6:checked):has(#k11:checked) .t11 b{text-decoration-color:var(--flag)}body:has(#o0:checked):has(#k12:checked) .f12,body:has(#o3:checked):has(#k12:checked) .f12{display:block}body:has(#o0:checked):has(#k12:checked) .d12,body:has(#o3:checked):has(#k12:checked) .d12{display:grid}body:has(#o0:checked):has(#k12:checked) .t12,body:has(#o3:checked):has(#k12:checked) .t12{--sel:var(--img);z-index:2}body:has(#o0:checked):has(#k12:checked) .t12 b,body:has(#o3:checked):has(#k12:checked) .t12 b{text-decoration-color:var(--flag)}body:has(#o1:checked) .trail:not(.w1){opacity:.16}body:has(#o1:checked) .trail:not(.w1)>*{pointer-events:none}body:has(#o1:checked) .s0{display:none}body:has(#o1:checked) .s1{display:block}body:has(#o2:checked) .trail:not(.w2){opacity:.16}body:has(#o2:checked) .trail:not(.w2)>*{pointer-events:none}body:has(#o2:checked) .s0{display:none}body:has(#o2:checked) .s2{display:block}body:has(#o3:checked) .trail:not(.w3){opacity:.16}body:has(#o3:checked) .trail:not(.w3)>*{pointer-events:none}body:has(#o3:checked) .s0{display:none}body:has(#o3:checked) .s3{display:block}body:has(#o4:checked) .trail:not(.w4){opacity:.16}body:has(#o4:checked) .trail:not(.w4)>*{pointer-events:none}body:has(#o4:checked) .s0{display:none}body:has(#o4:checked) .s4{display:block}body:has(#o5:checked) .trail:not(.w5){opacity:.16}body:has(#o5:checked) .trail:not(.w5)>*{pointer-events:none}body:has(#o5:checked) .s0{display:none}body:has(#o5:checked) .s5{display:block}body:has(#o6:checked) .trail:not(.w6){opacity:.16}body:has(#o6:checked) .trail:not(.w6)>*{pointer-events:none}body:has(#o6:checked) .s0{display:none}body:has(#o6:checked) .s6{display:block}</style>
 </head>
-<body>
-<div class="app">
-  <aside class="side" aria-label="系统导航">
-    <a class="brand" href="dashboard.html">
-      <span class="brand-mark"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
-      拓径 CRM
-    </a>
-
-    <div class="side-sec">销售主线</div>
-    <nav class="nav">
-      <a class="on" href="dashboard.html"><svg class="i" aria-hidden="true"><use href="icons.svg#dash"></use></svg>销售仪表盘</a>
-      <a href="customers.html"><svg class="i" aria-hidden="true"><use href="icons.svg#users"></use></svg>客户列表<span class="cnt">148</span></a>
-      <a href="customer-detail.html"><svg class="i" aria-hidden="true"><use href="icons.svg#brief"></use></svg>重点商机<span class="cnt">24</span></a>
-      <a href="invoice.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inv"></use></svg>发票与对账<span class="cnt">9</span></a>
-    </nav>
-
-    <div class="side-sec">团队配置</div>
-    <nav class="nav">
-      <a href="settings.html"><svg class="i" aria-hidden="true"><use href="icons.svg#gear"></use></svg>系统设置</a>
-    </nav>
-
-    <div class="side-foot">
-      <span class="av sm navy">韩明</span>
-      <div>
-        <b>韩明轩</b>
-        <span>华东销售总监</span>
-      </div>
-    </div>
-  </aside>
-
-  <header class="topbar">
-    <div class="crumb"><span>拓径 CRM</span><span>/</span><b>销售仪表盘</b></div>
-    <div class="search"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>搜索客户名、合同号或发票…</div>
-    <span class="tb-badge"><i></i>Q4 目标达成 86%</span>
-  </header>
-
-  <main class="main">
-    <div class="phead">
-      <div>
-        <h1>销售总览</h1>
-        <p>2026 年 12 月第 1 周 · 华东与华南两大战区实时汇总</p>
-      </div>
-      <span class="spacer"></span>
-      <a class="btn" href="invoice.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inv"></use></svg>开具发票</a>
-      <a class="btn primary" href="customers.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg>新建客户档案</a>
-    </div>
-
-    <section class="kpis" aria-label="核心指标">
-      <div class="card kpi">
-        <div class="kpi-top"><span>本月预计回款</span><span class="kpi-ico"><svg class="i" aria-hidden="true"><use href="icons.svg#up"></use></svg></span></div>
-        <div class="kpi-val"><b>¥684,200</b><span>+14.2%</span></div>
-        <div class="kpi-bar"><i style="width:86%;"></i></div>
-      </div>
-      <div class="card kpi">
-        <div class="kpi-top"><span>在途商机总额</span><span class="kpi-ico teal"><svg class="i" aria-hidden="true"><use href="icons.svg#brief"></use></svg></span></div>
-        <div class="kpi-val"><b>¥4,120,000</b><span>+9.8%</span></div>
-        <div class="kpi-bar"><i style="width:74%;background:var(--teal);"></i></div>
-      </div>
-      <div class="card kpi">
-        <div class="kpi-top"><span>本月签约成单</span><span class="kpi-ico indigo"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span></div>
-        <div class="kpi-val"><b>34 笔</b><span>较上月 +6</span></div>
-        <div class="kpi-bar"><i style="width:81%;background:var(--indigo);"></i></div>
-      </div>
-      <div class="card kpi">
-        <div class="kpi-top"><span>线索商机转化率</span><span class="kpi-ico amber"><svg class="i" aria-hidden="true"><use href="icons.svg#users"></use></svg></span></div>
-        <div class="kpi-val"><b>18.6%</b><span>+1.4%</span></div>
-        <div class="kpi-bar"><i style="width:62%;background:#D97706;"></i></div>
-      </div>
-    </section>
-
-    <section class="mid">
-      <div class="card">
-        <div class="card-h">
-          <h2>近八月新签与续费回款趋势（万元）</h2>
-          <span style="font-size:11px;color:var(--muted);">柱状：新签合同 · 折线：累计回款率</span>
-        </div>
-        <div class="chart-body">
-          <svg viewBox="0 0 600 186" style="width:100%;height:184px;display:block;" aria-label="月度销售趋势图">
-            <g stroke="#EBF0F5" stroke-width="1">
-              <line x1="36" y1="16" x2="586" y2="16"/><line x1="36" y1="56" x2="586" y2="56"/>
-              <line x1="36" y1="96" x2="586" y2="96"/><line x1="36" y1="136" x2="586" y2="136"/>
-              <line x1="36" y1="162" x2="586" y2="162" stroke="#CBD5E1"/>
-            </g>
-            <g fill="#64748B" font-size="10" font-family="ui-monospace, Menlo, monospace" text-anchor="end">
-              <text x="28" y="20">80</text><text x="28" y="60">60</text><text x="28" y="100">40</text><text x="28" y="140">20</text><text x="28" y="166">0</text>
-            </g>
-            <g fill="#2563EB" opacity="0.88">
-              <rect x="56" y="96" width="24" height="66" rx="3"/><rect x="122" y="84" width="24" height="78" rx="3"/>
-              <rect x="188" y="92" width="24" height="70" rx="3"/><rect x="254" y="68" width="24" height="94" rx="3"/>
-              <rect x="320" y="60" width="24" height="102" rx="3"/><rect x="386" y="48" width="24" height="114" rx="3"/>
-              <rect x="452" y="40" width="24" height="122" rx="3"/><rect x="518" y="26" width="24" height="136" rx="3"/>
-            </g>
-            <g fill="#93C5FD">
-              <rect x="82" y="118" width="16" height="44" rx="3"/><rect x="148" y="112" width="16" height="50" rx="3"/>
-              <rect x="214" y="106" width="16" height="56" rx="3"/><rect x="280" y="98" width="16" height="64" rx="3"/>
-              <rect x="346" y="90" width="16" height="72" rx="3"/><rect x="412" y="86" width="16" height="76" rx="3"/>
-              <rect x="478" y="76" width="16" height="86" rx="3"/><rect x="544" y="68" width="16" height="94" rx="3"/>
-            </g>
-            <polyline points="74,88 140,78 206,82 272,62 338,54 404,42 470,35 536,22" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linejoin="round"/>
-            <g fill="#FFFFFF" stroke="#0D9488" stroke-width="2">
-              <circle cx="74" cy="88" r="3.5"/><circle cx="140" cy="78" r="3.5"/><circle cx="206" cy="82" r="3.5"/>
-              <circle cx="272" cy="62" r="3.5"/><circle cx="338" cy="54" r="3.5"/><circle cx="404" cy="42" r="3.5"/>
-              <circle cx="470" cy="35" r="3.5"/><circle cx="536" cy="22" r="4"/>
-            </g>
-            <g fill="#55657A" font-size="10" text-anchor="middle">
-              <text x="76" y="179">5月</text><text x="142" y="179">6月</text><text x="208" y="179">7月</text><text x="274" y="179">8月</text>
-              <text x="340" y="179">9月</text><text x="406" y="179">10月</text><text x="472" y="179">11月</text><text x="538" y="179">12月</text>
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-h">
-          <h2>商机转化漏斗</h2>
-          <a class="more" href="customers.html">查看明细 ›</a>
-        </div>
-        <div class="funnel">
-          <div class="frow">
-            <div class="frow-top"><b>初步建联</b><span>184 家 · ¥680万</span></div>
-            <div class="fbar"><i style="width:100%;background:#3B82F6;"></i></div>
-          </div>
-          <div class="frow">
-            <div class="frow-top"><b>需求调研</b><span>96 家 · ¥412万</span></div>
-            <div class="fbar"><i style="width:74%;background:#2563EB;"></i></div>
-          </div>
-          <div class="frow">
-            <div class="frow-top"><b>方案报价</b><span>52 家 · ¥248万</span></div>
-            <div class="fbar"><i style="width:52%;background:#4F46E5;"></i></div>
-          </div>
-          <div class="frow">
-            <div class="frow-top"><b>合同法务审阅</b><span>21 家 · ¥136万</span></div>
-            <div class="fbar"><i style="width:34%;background:#0D9488;"></i></div>
-          </div>
-          <div class="frow">
-            <div class="frow-top"><b>本月赢单回款</b><span>14 家 · ¥68.4万</span></div>
-            <div class="fbar"><i style="width:22%;background:#10B981;"></i></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bot">
-      <div class="card" style="overflow:hidden;">
-        <div class="card-h">
-          <h2>重点跟进大单</h2>
-          <a class="more" href="customer-detail.html">全部商机 ›</a>
-        </div>
-        <div class="deals-tbl">
-          <a class="drow" href="customer-detail.html">
-            <div class="dco"><span class="av">海岳</span><div><b>海岳精密制造有限公司</b><span>年度企业版 + 私有部署</span></div></div>
-            <span class="pill blue">方案报价</span>
-            <span style="color:var(--muted);">负责人：林致远</span>
-            <span class="damt">¥248,000</span>
-          </a>
-          <a class="drow" href="customer-detail.html">
-            <div class="dco"><span class="av teal">栖林</span><div><b>栖林医疗器械科技</b><span>区域渠道管理 120 席位</span></div></div>
-            <span class="pill teal">法务审阅</span>
-            <span style="color:var(--muted);">负责人：许嘉禾</span>
-            <span class="damt">¥192,000</span>
-          </a>
-          <a class="drow" href="invoice.html">
-            <div class="dco"><span class="av indigo">远帆</span><div><b>远帆冷链物流集团</b><span>三年期框架续约协议</span></div></div>
-            <span class="pill indigo">待开发票</span>
-            <span style="color:var(--muted);">负责人：沈知行</span>
-            <span class="damt">¥315,000</span>
-          </a>
-          <a class="drow" href="customer-detail.html">
-            <div class="dco"><span class="av amber">明禾</span><div><b>明禾新材料研究院</b><span>研发项目与客户联动模块</span></div></div>
-            <span class="pill amber">需求调研</span>
-            <span style="color:var(--muted);">负责人：赵安宁</span>
-            <span class="damt">¥128,000</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-h">
-          <h2>本月销售业绩排行</h2>
-          <span style="font-size:11px;color:var(--muted);">目标达成率</span>
-        </div>
-        <div class="reps">
-          <div class="rep">
-            <span class="av sm">林致</span>
-            <div class="rep-info">
-              <div class="rep-top"><b>林致远</b><span>¥24.8万 · 112%</span></div>
-              <div class="rbar"><i style="width:100%;"></i></div>
-            </div>
-          </div>
-          <div class="rep">
-            <span class="av sm teal">许嘉</span>
-            <div class="rep-info">
-              <div class="rep-top"><b>许嘉禾</b><span>¥19.2万 · 96%</span></div>
-              <div class="rbar"><i style="width:96%;"></i></div>
-            </div>
-          </div>
-          <div class="rep">
-            <span class="av sm indigo">沈知</span>
-            <div class="rep-info">
-              <div class="rep-top"><b>沈知行</b><span>¥14.6万 · 81%</span></div>
-              <div class="rbar"><i style="width:81%;background:var(--primary);"></i></div>
-            </div>
-          </div>
-          <div class="rep">
-            <span class="av sm amber">赵安</span>
-            <div class="rep-info">
-              <div class="rep-top"><b>赵安宁</b><span>¥9.8万 · 68%</span></div>
-              <div class="rbar"><i style="width:68%;background:#D97706;"></i></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<body class="dash">
+<main>
+<div class="scene"><svg class="arcs" viewBox="0 0 1600 1000" aria-hidden="true"><path d="M350.1 866.0A850 850 0 0 1 393.7 68.0"/><path d="M542.9 866.0A680 680 0 0 1 602.5 68.0"/><path d="M757.8 866.0A510 510 0 0 1 863.1 68.0"/><path d="M1027.3 834.8A340 340 0 0 1 1027.3 181.2"/><path d="M1074.1 671.4A170 170 0 0 1 1074.1 344.6"/></svg><span class="st" style="left:21.88%;top:86.60%">初访</span><span class="st" style="left:33.93%;top:86.60%">需求</span><span class="st" style="left:47.36%;top:86.60%">方案</span><span class="st" style="left:64.21%;top:83.48%">报价</span><span class="st" style="left:67.13%;top:67.14%">合同</span>
+<div role="radiogroup" aria-label="在跟的 12 家客户，选一家看下一步">
+<label class="trail t1 w3" style="--a:0"><input type="radio" name="who" id="k1" checked><i class="p" style="--c:10;--f:0;rotate:3.2deg;left:14.58%;top:58.78%"></i><i class="p" style="--c:11;--f:1;rotate:-5.1deg;left:18.28%;top:60.50%"></i><i class="p" style="--c:10;--f:0;rotate:0.6deg;left:21.48%;top:56.95%"></i><i class="p" style="--c:11;--f:1;rotate:0.2deg;left:25.18%;top:58.80%"></i><i class="p" style="--c:11;--f:0;rotate:-3.4deg;left:28.63%;top:56.05%"></i><i class="p" style="--c:12;--f:1;rotate:-3.4deg;left:32.02%;top:59.06%"></i><i class="p" style="--c:11;--f:0;rotate:3.0deg;left:35.69%;top:57.23%"></i><i class="p" style="--c:12;--f:1;rotate:-4.8deg;left:39.01%;top:60.50%"></i><i class="p" style="--c:11;--f:0;rotate:-5.7deg;left:42.57%;top:58.14%"></i><i class="p" style="--c:11;--f:1;rotate:-1.7deg;left:46.17%;top:60.35%"></i><i class="p" style="--c:10;--f:0;rotate:-0.1deg;left:49.40%;top:56.93%"></i><i class="p" style="--c:11;--f:1;rotate:-4.4deg;left:53.15%;top:58.50%"></i><i class="p" style="--c:10;--f:0;rotate:5.2deg;left:56.45%;top:55.20%"></i><i class="p" style="--c:11;--f:1;rotate:6.5deg;left:59.99%;top:57.63%"></i><span class="tag" style="left:62.39%;top:56.33%"><b>礁岸冻品</b><em>29.03 万</em></span></label>
+<label class="trail t2 w4" style="--a:0"><input type="radio" name="who" id="k2"><i class="p" style="--c:10;--f:0;rotate:4.2deg;left:21.70%;top:43.82%"></i><i class="p" style="--c:11;--f:1;rotate:-1.0deg;left:25.37%;top:45.80%"></i><i class="p" style="--c:10;--f:0;rotate:6.7deg;left:28.74%;top:42.74%"></i><i class="p" style="--c:11;--f:1;rotate:6.1deg;left:32.27%;top:45.22%"></i><i class="p" style="--c:11;--f:0;rotate:-0.1deg;left:35.85%;top:42.93%"></i><i class="p" style="--c:12;--f:1;rotate:-3.4deg;left:39.19%;top:46.11%"></i><i class="p" style="--c:11;--f:0;rotate:0.2deg;left:42.86%;top:44.12%"></i><i class="p" style="--c:11;--f:1;rotate:6.4deg;left:46.26%;top:47.05%"></i><i class="p" style="--c:10;--f:0;rotate:7.1deg;left:49.74%;top:44.38%"></i><i class="p" style="--c:11;--f:1;rotate:-0.8deg;left:53.36%;top:46.52%"></i><i class="p" style="--c:10;--f:0;rotate:4.1deg;left:56.70%;top:43.33%"></i><i class="p" style="--c:11;--f:1;rotate:1.8deg;left:60.33%;top:45.46%"></i><span class="tag" style="left:62.66%;top:44.16%"><b>丰穗冷饮</b><em>14.84 万</em></span></label>
+<label class="trail t3 w1" style="--a:0"><input type="radio" name="who" id="k3"><i class="p" style="--c:10;--f:0;rotate:4.8deg;left:19.51%;top:30.86%"></i><i class="p" style="--c:12;--f:1;rotate:-7.3deg;left:23.05%;top:33.31%"></i><i class="p" style="--c:11;--f:0;rotate:6.7deg;left:26.72%;top:31.45%"></i><i class="p" style="--c:12;--f:1;rotate:7.4deg;left:29.72%;top:35.42%"></i><i class="p" style="--c:12;--f:0;rotate:-2.1deg;left:33.56%;top:34.70%"></i><i class="p" style="--c:12;--f:1;rotate:3.1deg;left:36.50%;top:38.74%"></i><i class="p" style="--c:11;--f:0;rotate:-0.6deg;left:40.21%;top:37.06%"></i><i class="p" style="--c:11;--f:1;rotate:0.9deg;left:43.71%;top:39.64%"></i><i class="p" style="--c:10;--f:0;rotate:1.9deg;left:47.04%;top:36.42%"></i><i class="p" style="--c:11;--f:1;rotate:-0.8deg;left:50.73%;top:38.26%"></i><span class="tag" style="left:53.02%;top:36.97%"><b>鲅湾水饺</b><em>27.92 万</em></span></label>
+<label class="trail t4 w5" style="--a:2"><input type="radio" name="who" id="k4"><i class="p" style="--c:11;--f:1;rotate:-0.1deg;left:22.88%;top:65.50%"></i><i class="p" style="--c:11;--f:0;rotate:-6.7deg;left:26.28%;top:62.56%"></i><i class="p" style="--c:12;--f:1;rotate:-7.3deg;left:29.77%;top:65.21%"></i><i class="p" style="--c:11;--f:0;rotate:1.1deg;left:33.39%;top:63.06%"></i><i class="p" style="--c:12;--f:1;rotate:-3.2deg;left:36.71%;top:66.30%"></i><i class="p" style="--c:11;--f:0;rotate:-0.5deg;left:40.37%;top:64.29%"></i><i class="p" style="--c:11;--f:1;rotate:5.4deg;left:43.80%;top:67.14%"></i><i class="p" style="--c:10;--f:0;rotate:6.3deg;left:47.25%;top:64.37%"></i><i class="p" style="--c:11;--f:1;rotate:-0.9deg;left:50.89%;top:66.46%"></i><span class="tag" style="left:53.18%;top:65.17%"><b>泊安医药仓</b><em>39.05 万</em></span></label>
+<label class="trail t5 w2" style="--a:0"><input type="radio" name="who" id="k5"><i class="p" style="--c:11;--f:0;rotate:-2.2deg;left:19.09%;top:17.76%"></i><i class="p" style="--c:11;--f:1;rotate:3.6deg;left:22.57%;top:20.40%"></i><i class="p" style="--c:11;--f:0;rotate:-6.8deg;left:26.02%;top:17.61%"></i><i class="p" style="--c:11;--f:1;rotate:6.6deg;left:29.53%;top:20.17%"></i><i class="p" style="--c:11;--f:0;rotate:2.3deg;left:33.15%;top:18.02%"></i><i class="p" style="--c:12;--f:1;rotate:2.4deg;left:36.34%;top:21.56%"></i><i class="p" style="--c:12;--f:0;rotate:-5.3deg;left:40.13%;top:20.37%"></i><i class="p" style="--c:12;--f:1;rotate:3.4deg;left:43.14%;top:24.29%"></i><span class="tag" style="left:45.70%;top:23.02%"><b>北埠生鲜仓</b><em>23.22 万</em></span></label>
+<label class="trail t6 w6" style="--a:1"><input type="radio" name="who" id="k6"><i class="p" style="--c:12;--f:1;rotate:-7.4deg;left:21.85%;top:78.04%"></i><i class="p" style="--c:11;--f:0;rotate:0.6deg;left:25.46%;top:75.86%"></i><i class="p" style="--c:12;--f:1;rotate:-4.1deg;left:28.80%;top:79.04%"></i><i class="p" style="--c:11;--f:0;rotate:-1.7deg;left:32.43%;top:76.92%"></i><i class="p" style="--c:11;--f:1;rotate:4.0deg;left:35.90%;top:79.64%"></i><i class="p" style="--c:10;--f:0;rotate:5.1deg;left:39.31%;top:76.74%"></i><i class="p" style="--c:11;--f:1;rotate:-1.7deg;left:42.98%;top:78.74%"></i><span class="tag" style="left:45.26%;top:77.45%"><b>石槐肉食</b><em>23.86 万</em></span></label>
+<label class="trail t7 w2" style="--a:0"><input type="radio" name="who" id="k7"><i class="p" style="--c:11;--f:1;rotate:1.7deg;left:16.46%;top:26.81%"></i><i class="p" style="--c:11;--f:0;rotate:-6.8deg;left:19.89%;top:23.94%"></i><i class="p" style="--c:11;--f:1;rotate:7.0deg;left:23.39%;top:26.54%"></i><i class="p" style="--c:11;--f:0;rotate:1.4deg;left:27.01%;top:24.36%"></i><i class="p" style="--c:12;--f:1;rotate:-0.9deg;left:30.26%;top:27.71%"></i><span class="tag" style="left:32.76%;top:26.43%"><b>果满坡果库</b><em>18.00 万<small> 估</small></em></span></label>
+<label class="trail t8 w4" style="--a:1"><input type="radio" name="who" id="k8"><i class="p" style="--c:10;--f:0;rotate:-4.6deg;left:18.86%;top:71.43%"></i><i class="p" style="--c:11;--f:1;rotate:-6.3deg;left:22.63%;top:72.66%"></i><i class="p" style="--c:10;--f:0;rotate:6.8deg;left:25.90%;top:69.36%"></i><i class="p" style="--c:12;--f:1;rotate:-4.1deg;left:29.36%;top:72.09%"></i><span class="tag" style="left:31.82%;top:70.79%"><b>青麦面点</b><em>12.00 万<small> 估</small></em></span></label>
+<label class="trail t9 w1" style="--a:2"><input type="radio" name="who" id="k9"><i class="p" style="--c:11;--f:0;rotate:-1.8deg;left:10.17%;top:51.54%"></i><i class="p" style="--c:11;--f:1;rotate:5.4deg;left:13.62%;top:54.34%"></i><i class="p" style="--c:10;--f:0;rotate:5.6deg;left:17.06%;top:51.55%"></i><i class="p" style="--c:11;--f:1;rotate:-3.7deg;left:20.75%;top:53.48%"></i><i class="p" style="--c:10;--f:0;rotate:-0.7deg;left:23.94%;top:49.94%"></i><i class="p" style="--c:11;--f:1;rotate:-4.4deg;left:27.70%;top:51.49%"></i><span class="tag" style="left:29.94%;top:50.21%"><b>芷安药品仓</b><em>26.00 万<small> 估</small></em></span></label>
+<label class="trail t10 w5" style="--a:1"><input type="radio" name="who" id="k10"><i class="p" style="--c:10;--f:0;rotate:-1.8deg;left:17.56%;top:83.80%"></i><i class="p" style="--c:11;--f:1;rotate:-4.3deg;left:21.29%;top:85.30%"></i><span class="tag" style="left:23.54%;top:84.01%"><b>东篱蔬菜仓</b><em>9.00 万<small> 估</small></em></span></label>
+<label class="trail t11 w6" style="--a:1"><input type="radio" name="who" id="k11"><i class="p" style="--c:11;--f:1;rotate:6.9deg;left:15.45%;top:14.64%"></i><i class="p" style="--c:10;--f:0;rotate:7.4deg;left:18.94%;top:11.96%"></i><i class="p" style="--c:11;--f:1;rotate:3.4deg;left:22.50%;top:14.31%"></i><span class="tag" style="left:24.85%;top:13.01%"><b>沂岸豆制品</b><em>7.00 万<small> 估</small></em></span></label>
+<label class="trail t12 w3" style="--a:2"><input type="radio" name="who" id="k12"><i class="p" style="--c:11;--f:1;rotate:-2.2deg;left:17.64%;top:39.38%"></i><span class="tag" style="left:19.91%;top:38.09%"><b>矶头水产</b><em>15.00 万<small> 估</small></em></span></label>
 </div>
+<img class="flag f1" src="assets/flag.webp" alt="" style="left:61.89%;top:55.73%"><img class="flag f2" src="assets/flag.webp" alt="" style="left:62.16%;top:43.56%"><img class="flag f3" src="assets/flag.webp" alt="" style="left:52.52%;top:36.37%"><img class="flag f4" src="assets/flag.webp" alt="" style="left:52.68%;top:64.57%"><img class="flag f5" src="assets/flag.webp" alt="" style="left:45.20%;top:22.42%"><img class="flag f6" src="assets/flag.webp" alt="" style="left:44.76%;top:76.85%"><img class="flag f7" src="assets/flag.webp" alt="" style="left:32.26%;top:25.83%"><img class="flag f8" src="assets/flag.webp" alt="" style="left:31.32%;top:70.19%"><img class="flag f9" src="assets/flag.webp" alt="" style="left:29.44%;top:49.61%"><img class="flag f10" src="assets/flag.webp" alt="" style="left:23.04%;top:83.41%"><img class="flag f11" src="assets/flag.webp" alt="" style="left:24.35%;top:12.41%"><img class="flag f12" src="assets/flag.webp" alt="" style="left:19.41%;top:37.49%"></div>
+<header class="top"><a class="mark" href="dashboard.html"><svg viewBox="0 0 184 100" fill="currentColor" role="img" aria-label="拓径 CRM，回到仪表盘"><path d="M6.5 29.7 18 28.7 17.5 11.8 26.8 11.5 27.3 27.9 34.3 27.3 35.1 36.7 27.7 37.3 28 45.3 33.3 42.9 37.2 51.5 28.3 55.5 29.2 80 27 84.3 13.2 92.5 8.3 84.5 19.7 77.7 19.1 59.6 8 64.5 4.2 55.9 18.7 49.4 18.3 38.1 7.2 39ZM64.5 23.8 51.8 49.3 82.2 43.5 87.8 48.7 84.3 85 79.6 89.3 51.5 89.4 46.7 85.3 44.1 64.6 38.3 76.3 29.8 72.2 54.2 23.2 37.5 22.3 38 12.8 86.8 15.4 86.3 24.9ZM55.6 80 75.3 79.9 77.8 54 53 58.5ZM101.8 35 95 28.6 113.7 8.4 120.6 14.9ZM157 33.6 182.7 49.8 177.7 57.8 148.9 39.5 127.3 55.3 121.7 47.6 154.3 23.9 128.3 21.6 129.2 12.3 167.7 15.5 170.1 24ZM107.3 95.6 104.1 57.8 100.3 62.3 93.2 56.1 117.7 27.4 124.8 33.5 112.8 47.6 116.7 94.8ZM154.8 65.5V83.2L178.8 83.9L178.6 93.3L122.3 91.6L122.6 82.3L145.3 83V66L129.8 66.8L129.3 57.4L169.3 55.1L169.8 64.6Z"/></svg></a><nav aria-label="主导航"><a href="dashboard.html" aria-current="page"><i class="p" style="--c:11;--f:0"></i>仪表盘</a><a href="customers.html"><i class="p" style="--c:11;--f:1"></i>客户</a><a href="invoice.html"><i class="p" style="--c:11;--f:0"></i>发票</a><a href="settings.html"><i class="p" style="--c:11;--f:1"></i>设置</a></nav></header>
+<section class="sum" aria-label="本月小结"><div class="s s0"><h1>12 月签了 2 单，44.16 万元<br><a href="customers.html#d21">3 家超过 21 天没联系</a></h1><p>签的是岚口水产 31.06 万、榛岭乳品 13.10 万。<br>还在跟 12 家，244.93 万元。</p></div><div class="s s1"><p class="h">宋立冬 12 月还没签单<br><span class="red">芷安药品仓 29 天没联系</span></p><p>还在跟 2 家，53.92 万元。</p></div><div class="s s2"><p class="h">何晓棠 12 月还没签单<br>2 家都在 21 天内联系过</p><p>还在跟 2 家，41.22 万元。</p></div><div class="s s3"><p class="h">梁克勤 12 月还没签单<br><span class="red">矶头水产 37 天没联系</span></p><p>还在跟 2 家，44.03 万元。</p></div><div class="s s4"><p class="h">于淑敏 12 月还没签单<br>2 家都在 21 天内联系过</p><p>还在跟 2 家，26.84 万元。</p></div><div class="s s5"><p class="h">丁海波 12 月签了 1 单<br><span class="red">泊安医药仓 23 天没联系</span></p><p>签的是榛岭乳品，13.10 万元。<br>还在跟 2 家，48.05 万元。</p></div><div class="s s6"><p class="h">邵文清 12 月签了 1 单<br>2 家都在 21 天内联系过</p><p>签的是岚口水产，31.06 万元。<br>还在跟 2 家，30.86 万元。</p></div></section>
+<ul class="legend" aria-label="脚印深浅的意思"><li><i class="p" style="--c:11;--f:1;--a:0"></i>7 天内联系过</li><li><i class="p" style="--c:11;--f:0;--a:1"></i>8 到 21 天</li><li><i class="p" style="--c:11;--f:1;--a:2"></i>超过 21 天</li></ul>
+<fieldset class="own"><legend>看谁的脚印</legend><label><input type="radio" name="own" id="o0" checked><b>全部</b><span>12 家</span><em>244.93 万</em></label><label><input type="radio" name="own" id="o1"><b>宋立冬</b><span>2 家</span><em>53.92 万</em></label><label><input type="radio" name="own" id="o2"><b>何晓棠</b><span>2 家</span><em>41.22 万</em></label><label><input type="radio" name="own" id="o3"><b>梁克勤</b><span>2 家</span><em>44.03 万</em></label><label><input type="radio" name="own" id="o4"><b>于淑敏</b><span>2 家</span><em>26.84 万</em></label><label><input type="radio" name="own" id="o5"><b>丁海波</b><span>2 家</span><em>48.05 万</em></label><label><input type="radio" name="own" id="o6"><b>邵文清</b><span>2 家</span><em>30.86 万</em></label></fieldset>
+<section class="strip" aria-label="选中的客户">
+<div class="d d1"><div class="nm"><h2>礁岸冻品</h2><p>食品厂，威海荣成，梁克勤负责</p></div><dl><div><dt>谈到</dt><dd>合同</dd></div><div><dt>多久没联系</dt><dd>昨天刚联系过<small>上次 12 月 22 日 周二</small></dd></div><div class="nx"><dt>下一步</dt><dd><time datetime="2026-12-25">12/25 周五</time> 送两份盖章合同</dd></div></dl><a class="btn" href="customer-detail.html#c1">看这 14 步</a></div>
+<div class="d d2"><div class="nm"><h2>丰穗冷饮</h2><p>食品厂，潍坊，于淑敏负责</p></div><dl><div><dt>谈到</dt><dd>合同</dd></div><div><dt>多久没联系</dt><dd>前天刚联系过<small>上次 12 月 21 日 周一</small></dd></div><div class="nx"><dt>下一步</dt><dd><time datetime="2026-12-24">12/24 周四</time> 发改好的合同</dd></div></dl><a class="btn" href="customer-detail.html#c2">看这 12 步</a></div>
+<div class="d d3"><div class="nm"><h2>鲅湾水饺</h2><p>食品厂，青岛，宋立冬负责</p></div><dl><div><dt>谈到</dt><dd>报价</dd></div><div><dt>多久没联系</dt><dd>昨天刚联系过<small>上次 12 月 22 日 周二</small></dd></div><div class="nx"><dt>下一步</dt><dd><time datetime="2026-12-28">12/28 周一</time> 带改好的报价单去厂里</dd></div></dl><a class="btn" href="customer-detail.html#c3">看这 10 步</a></div>
+<div class="d d4"><div class="nm"><h2>泊安医药仓</h2><p>药品仓，济南，丁海波负责</p></div><dl><div><dt>谈到</dt><dd>报价</dd></div><div><dt>多久没联系</dt><dd>23 天<small>上次 11 月 30 日 周一</small></dd></div><div class="nx"><dt>下一步</dt><dd>没约，今天先打电话</dd></div></dl><a class="btn" href="customer-detail.html#c4">看这 9 步</a></div>
+<div class="d d5"><div class="nm"><h2>北埠生鲜仓</h2><p>生鲜仓，烟台，何晓棠负责</p></div><dl><div><dt>谈到</dt><dd>方案</dd></div><div><dt>多久没联系</dt><dd>6 天<small>上次 12 月 17 日 周四</small></dd></div><div class="nx"><dt>下一步</dt><dd><time datetime="2026-12-29">12/29 周二</time> 送方案第 2 版</dd></div></dl><a class="btn" href="customer-detail.html#c5">看这 8 步</a></div>
+<div class="d d6"><div class="nm"><h2>石槐肉食</h2><p>食品厂，临沂，邵文清负责</p></div><dl><div><dt>谈到</dt><dd>方案</dd></div><div><dt>多久没联系</dt><dd>12 天<small>上次 12 月 11 日 周五</small></dd></div><div class="nx"><dt>下一步</dt><dd><time datetime="2026-12-24">12/24 周四</time> 打电话问改造批没批</dd></div></dl><a class="btn" href="customer-detail.html#c6">看这 7 步</a></div>
+<div class="d d7"><div class="nm"><h2>果满坡果库</h2><p>生鲜仓，烟台栖霞，何晓棠负责</p></div><dl><div><dt>谈到</dt><dd>需求</dd></div><div><dt>多久没联系</dt><dd>5 天<small>上次 12 月 18 日 周五</small></dd></div><div class="nx"><dt>下一步</dt><dd><time datetime="2026-12-30">12/30 周三</time> 上门量 3 号库</dd></div></dl><a class="btn" href="customer-detail.html#c7">看这 5 步</a></div>
+<div class="d d8"><div class="nm"><h2>青麦面点</h2><p>食品厂，潍坊，于淑敏负责</p></div><dl><div><dt>谈到</dt><dd>需求</dd></div><div><dt>多久没联系</dt><dd>16 天<small>上次 12 月 7 日 周一</small></dd></div><div class="nx"><dt>下一步</dt><dd><time datetime="2026-12-25">12/25 周五</time> 打电话问房东答应没有</dd></div></dl><a class="btn" href="customer-detail.html#c8">看这 4 步</a></div>
+<div class="d d9"><div class="nm"><h2>芷安药品仓</h2><p>药品仓，青岛，宋立冬负责</p></div><dl><div><dt>谈到</dt><dd>需求</dd></div><div><dt>多久没联系</dt><dd>29 天<small>上次 11 月 24 日 周二</small></dd></div><div class="nx"><dt>下一步</dt><dd>没约，今天先打电话</dd></div></dl><a class="btn" href="customer-detail.html#c9">看这 6 步</a></div>
+<div class="d d10"><div class="nm"><h2>东篱蔬菜仓</h2><p>生鲜仓，济南，丁海波负责</p></div><dl><div><dt>谈到</dt><dd>初访</dd></div><div><dt>多久没联系</dt><dd>9 天<small>上次 12 月 14 日 周一</small></dd></div><div class="nx"><dt>下一步</dt><dd><time datetime="2027-01-05">1/5 周二</time> 带两份估价再去一趟</dd></div></dl><a class="btn" href="customer-detail.html#c10">看这 2 步</a></div>
+<div class="d d11"><div class="nm"><h2>沂岸豆制品</h2><p>食品厂，日照，邵文清负责</p></div><dl><div><dt>谈到</dt><dd>初访</dd></div><div><dt>多久没联系</dt><dd>19 天<small>上次 12 月 4 日 周五</small></dd></div><div class="nx"><dt>下一步</dt><dd><time datetime="2026-12-28">12/28 周一</time> 打电话问年前量不量尺寸</dd></div></dl><a class="btn" href="customer-detail.html#c11">看这 3 步</a></div>
+<div class="d d12"><div class="nm"><h2>矶头水产</h2><p>食品厂，威海，梁克勤负责</p></div><dl><div><dt>谈到</dt><dd>初访</dd></div><div><dt>多久没联系</dt><dd>37 天<small>上次 11 月 16 日 周一</small></dd></div><div class="nx"><dt>下一步</dt><dd>没约，今天先打电话</dd></div></dl><a class="btn" href="customer-detail.html#c12">看这 1 步</a></div>
+</section>
+</main>
 </body>
 </html>

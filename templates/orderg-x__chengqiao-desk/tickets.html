@@ -1,236 +1,27 @@
-<!doctype html>
-<html lang="zh">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <meta name="dsh-design" content="desktop mac">
 <title>工单池 · 澄桥客服台</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="app.css">
-<style>
-.tk-body {
-  flex: 1;
-  min-height: 0;
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  overflow: hidden;
-}
-.kpi-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  flex: none;
-}
-.kbox {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.kbox span { display: block; font-size: var(--fs-xs); color: var(--muted); }
-.kbox b { display: block; font-size: 21px; font-weight: 700; margin-top: 2px; line-height: 1.15; }
-
-.gcard {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-.ghead {
-  height: 42px;
-  padding: 0 16px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.ghead h2 { font-size: var(--fs-md); font-weight: 700; }
-
-.tkrow {
-  display: grid;
-  grid-template-columns: 28px 86px minmax(0, 1.8fr) 136px 110px 104px 76px 76px;
-  align-items: center;
-  gap: 10px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--line-soft);
-  font-size: var(--fs-xs);
-}
-.tkrow.th {
-  height: 34px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-  background: var(--surface);
-}
-.tkrow.tr { height: 48px; }
-.tkrow.tr:last-child { border-bottom: 0; }
-.tkrow.tr:hover { background: var(--surface-2); }
-.chk { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid #C5BCD4; display: inline-block; }
-.tk-id { font: 600 12px/1 var(--mono); color: var(--plum); }
-.tk-subj { font-size: var(--fs-sm); font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tk-agent { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
-.sla-cnt { font: 600 11px/1 var(--mono); color: var(--mint); white-space: nowrap; }
-.sla-cnt.hot { color: var(--primary); }
-</style>
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="tickets.css">
 </head>
-<body>
-<div class="app">
-  <aside class="rail" aria-label="主导航">
-    <a class="rail-logo" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></a>
-    <nav class="rail-nav">
-      <a class="rail-a" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inbox"></use></svg>收件箱<span class="rail-badge">9</span></a>
-      <a class="rail-a" href="chat.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chat"></use></svg>聊天<span class="rail-badge">4</span></a>
-      <a class="rail-a on" href="tickets.html"><svg class="i" aria-hidden="true"><use href="icons.svg#ticket"></use></svg>工单</a>
-      <a class="rail-a" href="settings.html"><svg class="i" aria-hidden="true"><use href="icons.svg#gear"></use></svg>设置</a>
-    </nav>
-    <div class="rail-foot">
-      <span class="av sm solid">沈念</span>
-      <span class="status-pill"><i></i>在线</span>
-    </div>
-  </aside>
-
-  <div class="content">
-    <header class="topbar">
-      <h1>工单处理池</h1>
-      <span class="sub">按 SLA 紧迫程度分组 · 与研发缺陷库双向联动</span>
-      <span class="spacer"></span>
-      <div class="search"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>按工单号、客户或坐席筛选…</div>
-      <a class="btn primary" href="chat.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg>新建工单</a>
-    </header>
-
-    <main class="tk-body">
-      <section class="kpi-strip" aria-label="工单概览">
-        <div class="kbox">
-          <div><span>当前待解决工单</span><b>18 件</b></div>
-          <span class="pill coral">3 件紧急</span>
-        </div>
-        <div class="kbox">
-          <div><span>平均首次响应</span><b>3m 42s</b></div>
-          <span class="pill mint">快于目标</span>
-        </div>
-        <div class="kbox">
-          <div><span>本月 SLA 达标率</span><b>98.4%</b></div>
-          <span class="pill plum">目标 ≥ 96%</span>
-        </div>
-        <div class="kbox">
-          <div><span>今日已闭环关闭</span><b>41 件</b></div>
-          <span class="pill sky">好评 99%</span>
-        </div>
-      </section>
-
-      <section class="gcard" aria-label="紧急与高优处理队列">
-        <div class="ghead">
-          <h2>紧急处理队列</h2>
-          <span class="pill coral">3 件需在 1 小时内处理</span>
-          <span class="spacer"></span>
-          <a class="btn" style="height:26px;" href="chat.html">进入会话协作</a>
-        </div>
-        <div class="tkrow th">
-          <span></span><span>工单号</span><span>问题主题</span><span>提交客户</span><span>处理坐席</span><span>SLA 倒计时</span><span>优先级</span><span style="text-align:right;">操作</span>
-        </div>
-        <a class="tkrow tr" href="chat.html">
-          <span class="chk"></span>
-          <span class="tk-id">CQ-2084</span>
-          <span class="tk-subj">macOS 2.4.0 导出高清 PDF 提示字体嵌入失败</span>
-          <span>栖云空间设计</span>
-          <span class="tk-agent"><span class="av sm solid">沈念</span>沈念</span>
-          <span class="sla-cnt hot">余 08 分钟</span>
-          <span class="pill coral">紧急</span>
-          <span style="text-align:right;color:var(--plum);font-weight:600;">处理 ›</span>
-        </a>
-        <a class="tkrow tr" href="inbox.html">
-          <span class="chk"></span>
-          <span class="tk-id">CQ-2083</span>
-          <span class="tk-subj">11 月年度账单电子专票税号更正与重开申请</span>
-          <span>蓝港贸易</span>
-          <span class="tk-agent"><span class="av sm sky">程安</span>程安</span>
-          <span class="sla-cnt hot">余 12 分钟</span>
-          <span class="pill coral">紧急</span>
-          <span style="text-align:right;color:var(--plum);font-weight:600;">处理 ›</span>
-        </a>
-        <a class="tkrow tr" href="chat.html">
-          <span class="chk"></span>
-          <span class="tk-id">CQ-2081</span>
-          <span class="tk-subj">企业版增购 15 席位后部门审批角色隔离配置</span>
-          <span>禾木文创</span>
-          <span class="tk-agent"><span class="av sm mint">林溪</span>林溪</span>
-          <span class="sla-cnt hot">余 24 分钟</span>
-          <span class="pill amber">高优</span>
-          <span style="text-align:right;color:var(--plum);font-weight:600;">处理 ›</span>
-        </a>
-      </section>
-
-      <section class="gcard" style="flex:1;" aria-label="常规跟进工单队列">
-        <div class="ghead">
-          <h2>常规跟进队列</h2>
-          <span class="pill plum">共 15 件 · 显示前 5 件</span>
-          <span class="spacer"></span>
-          <a class="btn" style="height:26px;" href="settings.html">调整分配规则</a>
-        </div>
-        <div class="tkrow th">
-          <span></span><span>工单号</span><span>问题主题</span><span>提交客户</span><span>处理坐席</span><span>SLA 倒计时</span><span>优先级</span><span style="text-align:right;">操作</span>
-        </div>
-        <a class="tkrow tr" href="inbox.html">
-          <span class="chk"></span>
-          <span class="tk-id">CQ-2079</span>
-          <span class="tk-subj">私有化部署节点定时备份脚本权限目录核对</span>
-          <span>远山建材</span>
-          <span class="tk-agent"><span class="av sm amber">陆远</span>陆远</span>
-          <span class="sla-cnt">余 46 分钟</span>
-          <span class="pill amber">高优</span>
-          <span style="text-align:right;color:var(--plum);font-weight:600;">查看 ›</span>
-        </a>
-        <a class="tkrow tr" href="chat.html">
-          <span class="chk"></span>
-          <span class="tk-id">CQ-2076</span>
-          <span class="tk-subj">门店预约高峰期消息推送偶发延迟两分钟排查</span>
-          <span>晴昼茶室</span>
-          <span class="tk-agent"><span class="av sm solid">沈念</span>沈念</span>
-          <span class="sla-cnt">余 1 小时</span>
-          <span class="pill sky">常规</span>
-          <span style="text-align:right;color:var(--plum);font-weight:600;">查看 ›</span>
-        </a>
-        <a class="tkrow tr" href="inbox.html">
-          <span class="chk"></span>
-          <span class="tk-id">CQ-2074</span>
-          <span class="tk-subj">历史项目归档包导入新工作区后附件索引重建</span>
-          <span>辰光测绘</span>
-          <span class="tk-agent"><span class="av sm sky">程安</span>程安</span>
-          <span class="sla-cnt">余 2 小时</span>
-          <span class="pill sky">常规</span>
-          <span style="text-align:right;color:var(--plum);font-weight:600;">查看 ›</span>
-        </a>
-        <a class="tkrow tr" href="inbox.html">
-          <span class="chk"></span>
-          <span class="tk-id">CQ-2071</span>
-          <span class="tk-subj">新增每周五定时汇总周报并邮件发送给团队负责人</span>
-          <span>南风咨询</span>
-          <span class="tk-agent"><span class="av sm mint">林溪</span>林溪</span>
-          <span class="sla-cnt">余 3 小时</span>
-          <span class="pill mint">建议</span>
-          <span style="text-align:right;color:var(--plum);font-weight:600;">查看 ›</span>
-        </a>
-        <a class="tkrow tr" href="inbox.html">
-          <span class="chk"></span>
-          <span class="tk-id">CQ-2068</span>
-          <span class="tk-subj">离线草稿多端同步冲突保留策略与清理周期确认</span>
-          <span>东岸律所</span>
-          <span class="tk-agent"><span class="av sm amber">陆远</span>陆远</span>
-          <span class="sla-cnt">余 4 小时</span>
-          <span class="pill mint">咨询</span>
-          <span style="text-align:right;color:var(--plum);font-weight:600;">查看 ›</span>
-        </a>
-      </section>
-    </main>
-  </div>
-</div>
+<body class="tickets ">
+<header class="bar"><a class="brand" href="inbox.html" aria-label="澄桥客服台"><svg class="word" viewBox="0 0 155 100" fill="currentColor" role="img" aria-label="澄桥"><path d="M23.8 6.6H40.6Q42 6.6 43 7.6Q44 8.6 44 10V40.1Q44 41.6 43.2 42.5Q42.3 43.5 40.9 43.5H23.8Q22.3 43.5 21.3 42.5Q20.3 41.5 20.3 40.1V38.6Q20.3 37.2 21.3 36.1Q22.3 35.1 23.8 35.1H32.2Q33.7 35.1 34.7 34.5Q35.7 33.9 35.7 33.1Q35.7 32.2 34.7 31.6Q33.7 31 32.2 31H24Q22.5 31 21.5 29.9Q20.5 28.9 20.5 27.5V21.7Q20.5 20.2 21.5 19.1Q22.5 18.1 24 18.1H25.4Q26.9 18.1 27.9 18.7Q28.9 19.4 28.9 20.4Q28.9 21.4 29.9 22Q30.8 22.7 32.2 22.7Q33.7 22.7 34.7 21.6Q35.7 20.6 35.7 19.1V18.4Q35.7 16.9 34.7 15.9Q33.7 14.9 32.2 14.9H23.8Q22.3 14.9 21.3 13.9Q20.3 12.9 20.3 11.5V10Q20.3 8.6 21.3 7.6Q22.3 6.6 23.8 6.6ZM51.4 6.6H68.3Q69.7 6.6 70.7 7.6Q71.7 8.6 71.7 10V11.5Q71.7 12.9 70.7 13.9Q69.7 14.9 68.3 14.9H59.8Q58.3 14.9 57.3 15.9Q56.3 16.9 56.3 18.4V19.1Q56.3 20.8 57.5 21.8Q58.6 22.7 60.2 22.7Q61.4 22.7 62.3 22.1Q63.3 21.4 63.3 20.4Q63.3 19.4 64.4 18.7Q65.4 18.1 66.8 18.1H68.3Q69.7 18.1 70.7 19.1Q71.7 20.2 71.7 21.7V27.5Q71.7 28.9 70.8 29.9Q69.8 31 68.4 31H59.8Q58.3 31 57.3 31.6Q56.3 32.2 56.3 33.1Q56.3 33.9 57.3 34.5Q58.3 35.1 59.8 35.1H68.3Q69.7 35.1 70.7 36.1Q71.7 37.2 71.7 38.6V40.1Q71.7 41.5 70.7 42.5Q69.7 43.5 68.3 43.5H51.2Q49.8 43.5 48.9 42.5Q47.9 41.5 47.9 40.1V10Q47.9 8.6 49 7.6Q50 6.6 51.4 6.6ZM7 13.1Q7 11.7 8.1 10.6L9.7 9Q10.7 8 12.2 8Q13.7 8 14.6 9L16.2 10.6Q17.2 11.6 17.2 13.1Q17.2 14.5 16.2 15.6L14.6 17.2Q13.7 18.3 12.2 18.3Q10.8 18.3 9.7 17.2L8.1 15.6Q7 14.3 7 13.1ZM7 32.3Q7 30.8 8.1 29.9L9.7 28.2Q10.7 27.1 12.2 27.1Q13.8 27.1 14.6 28.2L16.2 29.9Q17.2 30.8 17.2 32.3Q17.2 33.7 16.2 34.7L14.6 36.3Q13.7 37.4 12.2 37.4Q10.8 37.4 9.7 36.3L8.1 34.7Q7 33.6 7 32.3ZM6.2 88.8Q6.8 88.8 7.2 87.8Q7.5 86.8 7.5 85.3V47.5Q7.5 46.1 8.5 45.1Q9.5 44.1 10.9 44.1H13.3Q14.7 44.1 15.7 45.1Q16.7 46.1 16.7 47.5V94.6Q16.7 96 15.7 97Q14.7 98 13.3 98H7.1Q6.2 98 5.6 97Q4.9 96 4.9 94.6V92.3Q4.9 90.8 5.2 89.8Q5.6 88.8 6.2 88.8ZM23.8 46.3H68.3Q69.7 46.3 70.7 47.3Q71.7 48.4 71.7 49.8V51.1Q71.7 52.6 70.7 53.6Q69.7 54.7 68.3 54.7H23.8Q22.3 54.7 21.3 53.6Q20.3 52.6 20.3 51.1V49.8Q20.3 48.4 21.3 47.3Q22.3 46.3 23.8 46.3ZM27.4 86.5V86.2Q27.4 84.8 26.3 83.8Q25.2 82.7 23.8 82.7Q22.3 82.7 21.3 81.7Q20.3 80.7 20.3 79.3V61.3Q20.3 59.9 21.3 58.9Q22.3 57.9 23.8 57.9H68.2Q69.6 57.9 70.6 58.9Q71.6 59.9 71.6 61.3V79.3Q71.6 80.7 70.6 81.7Q69.6 82.7 68.2 82.7H67.9Q66.5 82.7 65.5 83.8Q64.4 84.8 64.4 86.2V86.5Q64.4 88 65.5 89Q66.5 90 67.9 90H68.3Q69.7 90 70.7 91Q71.7 92 71.7 93.4V94.9Q71.7 96.3 70.7 97.3Q69.7 98.4 68.3 98.4H23.8Q22.3 98.4 21.3 97.3Q20.3 96.3 20.3 94.9V93.4Q20.3 92 21.3 91Q22.3 90 23.8 90Q25.3 90 26.4 89Q27.4 88 27.4 86.5ZM33.1 74.4H58.8Q60.3 74.4 61.3 73.4Q62.3 72.4 62.3 70.9V69.7Q62.3 68.3 61.3 67.2Q60.3 66.2 58.8 66.2H33.1Q31.6 66.2 30.6 67.2Q29.6 68.3 29.6 69.7V70.9Q29.6 72.4 30.6 73.4Q31.6 74.4 33.1 74.4ZM39.2 90H52.6Q54.1 90 55.1 89Q56.1 88 56.1 86.5V86.2Q56.1 84.8 55.1 83.8Q54.1 82.7 52.6 82.7H39.2Q37.7 82.7 36.7 83.8Q35.6 84.8 35.6 86.2V86.5Q35.6 88 36.7 89Q37.7 90 39.2 90ZM105 25.9V26.5Q105 27.9 105.5 28.9Q106.1 30 106.7 30Q107.5 30 108 31.1Q108.5 32.2 108.5 33.7V35.8Q108.5 37.3 108 38.3Q107.5 39.3 106.7 39.3Q106.1 39.3 105.5 40.4Q105 41.5 105 42.9V94.8Q105 96.2 104 97.2Q103 98.3 101.5 98.3H99.3Q97.9 98.3 96.8 97.2Q95.8 96.2 95.8 94.8V42.9Q95.8 41.5 95.2 40.4Q94.7 39.3 94 39.3Q93.2 39.3 92.7 40.3Q92.2 41.4 92.2 42.9V94.9Q92.2 96.3 91.2 97.3Q90.2 98.4 88.7 98.4H87.3Q85.9 98.4 84.8 97.3Q83.8 96.3 83.8 94.9V33.7Q83.8 32.2 84.8 31.1Q85.9 30 87.3 30H92.3Q93.7 30 94.8 29Q95.8 28 95.8 26.5V25.9Q95.8 24.3 94.8 23.3Q93.8 22.3 92.3 22.3H86.8Q85.4 22.3 84.4 21.3Q83.4 20.3 83.4 18.8V16.4Q83.4 15 84.4 14Q85.4 13 86.8 13H92.3Q93.8 13 94.8 12.1Q95.8 11.2 95.8 9.8Q95.8 8.4 96.8 7.5Q97.8 6.6 99.3 6.6H101.5Q103.4 6.5 104.1 7.5Q104.8 8.6 105.2 10.6Q105.5 12 105.8 12.5Q106 13.1 106.7 13Q107.5 13 108 13.9Q108.5 14.9 108.5 16.4V18.8Q108.5 20.3 108 21.3Q107.5 22.3 106.7 22.3Q106.1 22.3 105.5 23.3Q105 24.4 105 25.9ZM135.4 24.9V29.1Q135.4 30.5 136.4 31.5Q137.5 32.6 138.8 32.6H146.7Q148.1 32.6 149.2 33.6Q150.2 34.7 150.2 36.1V38.3Q150.2 39.7 149.2 40.8Q148.1 41.8 146.7 41.8H138.8L136.5 41.9H135.4L136.1 42.7Q137.3 44.2 137.7 44.6L143.4 51.4Q144.4 52.5 145.8 53.2Q147.1 54 148 54Q148.9 54 149.6 55Q150.2 56.1 150.2 57.6V59.7Q150.2 61.1 149.2 62.2Q148.1 63.3 146.7 63.3H144.3Q142.8 63.3 141.2 62.5Q139.5 61.7 138.5 60.5L133 53.9Q132.2 52.8 130.7 52.8Q129.3 52.8 128.5 53.9L123 60.5Q122 61.7 120.3 62.5Q118.6 63.3 117.2 63.3H114.9Q113.5 63.3 112.4 62.2Q111.3 61.1 111.3 59.7V57.6Q111.3 56.1 111.9 55Q112.5 54 113.5 54Q114.5 54 115.8 53.2Q117.1 52.5 117.9 51.4L123.8 44.6Q124.2 44.2 125.4 42.7Q125.9 42.2 126 41.9H125L122.5 41.8H114.8Q113.3 41.8 112.2 40.8Q111.2 39.7 111.2 38.3V36.1Q111.2 34.7 112.2 33.6Q113.3 32.6 114.8 32.6H122.5Q124 32.6 125 31.5Q126 30.5 126 29.1V24.9Q126 23.4 125 22.4Q124 21.4 122.5 21.4H114.8Q113.3 21.4 112.2 20.3Q111.2 19.3 111.2 17.9V15.6Q111.2 14.1 112.2 13.1Q113.3 12.1 114.8 12.1H137.3Q138.8 12.1 139.9 11.2Q140.9 10.4 140.9 9.3Q140.9 8.2 141.9 7.4Q143 6.6 144.4 6.6H146.7Q148.1 6.6 149.2 7.6Q150.2 8.6 150.2 10V10.5Q150.2 11.9 149.4 13.6Q148.7 15.4 147.8 16.3L145.3 18.9Q144.1 19.9 142.4 20.6Q140.6 21.4 139.2 21.4H138.8Q137.5 21.4 136.4 22.4Q135.4 23.4 135.4 24.9ZM113 89Q113.7 89 114.2 88Q114.6 87 114.6 85.5L114.5 69.8Q114.5 68.3 115.5 67.3Q116.6 66.3 118.1 66.3H120.3Q121.8 66.3 122.8 67.3Q123.8 68.3 123.8 69.8V87.3Q123.8 88.8 123.1 90.5Q122.4 92.2 121.3 93.3L118.9 95.8Q118 96.9 116.5 97.6Q114.9 98.3 113.9 98.3Q112.7 98.3 112 97.3Q111.2 96.3 111.2 94.8V92.4Q111.2 91 111.8 90Q112.3 89 113 89ZM148.4 69.8V94.8Q148.4 96.2 147.4 97.2Q146.3 98.3 144.8 98.3H142.6Q141.2 98.3 140.1 97.2Q139.1 96.2 139.1 94.8V69.8Q139.1 68.3 140.1 67.3Q141.2 66.3 142.6 66.3H144.8Q146.3 66.3 147.4 67.3Q148.4 68.3 148.4 69.8Z"/></svg><span>客服台</span></a><nav aria-label="四屏"><a href="inbox.html" accesskey="1">收件箱</a><a href="chat.html" accesskey="2">会话</a><a href="tickets.html" aria-current="page" accesskey="3">工单</a><a href="settings.html" accesskey="4">设置</a></nav><p class="now"><b>沈念</b>在班<time datetime="2026-12-23T10:20">12 月 23 日 周三 10:20</time></p></header>
+<div class="tools steel"><fieldset class="pick"><legend>状态</legend><label><input type="radio" name="st" id="st-all" checked>全部</label><label><input type="radio" name="st" id="st-open">要回话</label><label><input type="radio" name="st" id="st-wait">等客人</label><label><input type="radio" name="st" id="st-done">拿走了</label></fieldset><fieldset class="pick"><legend>还剩多久</legend><label><input type="radio" name="tm" id="tm-all" checked>不限</label><label><input type="radio" name="tm" id="tm-late">超时了</label><label><input type="radio" name="tm" id="tm-h1">不到 1 小时</label><label><input type="radio" name="tm" id="tm-h8">1 到 8 小时</label><label><input type="radio" name="tm" id="tm-more">8 小时以上</label></fieldset></div>
+<main><section class="sheet"><h1>今天回了 5 张，平均让客人等 19 分钟，<mark>2 张已经超时</mark></h1>
+<div class="scroll" tabindex="0" role="region" aria-label="全部工单"><table><thead><tr><th></th><th>单号</th><th>客人</th><th>机器</th><th>毛病</th><th>从哪儿来</th><th>谁在跟</th><th>保修</th><th>今天回话</th><th class="tm"><span>还剩多久</span><i class="lg"><b>超</b><b>剩</b></i></th><th>架位</th><th></th></tr></thead>
+<tbody class="x-open z-h1 z-late"><tr class="beam steel"><th colspan="12" scope="rowgroup"><b>最下层，一小时内</b><span>这层 3 台</span></th></tr><tr class="m x-open y-late" id="r-dryer"><td class="th"><img src="assets/m-dryer.webp" alt="" style="width:27px;height:32px"></td><td>1222-09</td><td><b>小唐</b></td><td>吹风机 D22</td><td class="ft">出风口冒火星</td><td>网店</td><td>江晚</td><td class="">还剩 323 天</td><td class="rp"><s>还没回</s></td><td class="tm"><span>超了 25 分</span><i class="tr ov"><u style="left:0.833%;width:29.167%"></u></i></td><td><a class="spot" href="#r-dryer">第 1 格</a></td><td><a class="go" href="chat.html#k-dryer">回话</a></td></tr><tr class="m x-open y-late" id="r-heater"><td class="th"><img src="assets/m-heater.webp" alt="" style="width:31px;height:32px"></td><td>1223-06</td><td><b>魏师傅</b></td><td>暖风机 H08</td><td class="ft">插头烫手，插线板也热</td><td>电话</td><td>何川</td><td class="">还剩 311 天</td><td class="rp"><s>还没回</s></td><td class="tm"><span>超了 18 分</span><i class="tr ov"><u style="left:9%;width:21%"></u></i></td><td><a class="spot" href="#r-heater">第 4 格</a></td><td><a class="go" href="chat.html#k-heater">回话</a></td></tr><tr class="m x-open y-h1" id="r-kettle"><td class="th"><img src="assets/m-kettle.webp" alt="" style="width:25px;height:32px"></td><td>1223-07</td><td><b>顾女士</b></td><td>电水壶 K17</td><td class="ft">不通电，底座触点发黑</td><td>小程序</td><td>沈念</td><td class="">还剩 53 天</td><td class="rp">09:31，用了 11 分</td><td class="tm"><span>还剩 28 分</span><i class="tr"><u style="left:30%;width:32.667%"></u></i></td><td><a class="spot" href="#r-kettle">第 2 格</a></td><td><a class="go" href="chat.html#k-kettle">回话</a></td></tr></tbody>
+<tbody class="x-open z-h8"><tr class="beam steel"><th colspan="12" scope="rowgroup"><b>第二层，今天内</b><span>这层 3 台</span></th></tr><tr class="m x-open y-h8" id="r-toaster"><td class="th"><img src="assets/m-toaster.webp" alt="" style="width:40px;height:32px"></td><td>1223-02</td><td><b>陶先生</b></td><td>多士炉 T12</td><td class="ft">按杆压下去弹不起来</td><td>小程序</td><td>江晚</td><td class="">还剩 148 天</td><td class="rp"><s>还没回</s></td><td class="tm"><span>还剩 3 小时 50 分</span><i class="tr"><u style="left:30%;width:33.542%"></u></i></td><td><a class="spot" href="#r-toaster">第 3 格</a></td><td><a class="go" href="chat.html#k-toaster">回话</a></td></tr><tr class="m x-open y-h8" id="r-fan"><td class="th"><img src="assets/m-fan.webp" alt="" style="width:24px;height:32px"></td><td>1223-03</td><td><b>裴小姐</b></td><td>台扇 F15</td><td class="ft">有一片扇叶裂了</td><td>小程序</td><td>罗青</td><td class="bad">过保 188 天</td><td class="rp"><s>还没回</s></td><td class="tm"><span>还剩 4 小时 45 分</span><i class="tr"><u style="left:30%;width:41.562%"></u></i></td><td><a class="spot" href="#r-fan">第 5 格</a></td><td><a class="go" href="chat.html#k-fan">回话</a></td></tr><tr class="m x-open y-h8" id="r-rice"><td class="th"><img src="assets/m-rice.webp" alt="" style="width:33px;height:32px"></td><td>1223-05</td><td><b>孟阿姨</b></td><td>电饭煲 R30</td><td class="ft">内胆掉了三块皮</td><td>网店</td><td>沈念</td><td class="">还剩 7 天</td><td class="rp">08:22，用了 17 分</td><td class="tm"><span>还剩 6 小时 20 分</span><i class="tr"><u style="left:30%;width:55.417%"></u></i></td><td><a class="spot" href="#r-rice">第 1 格</a></td><td><a class="go" href="chat.html#k-rice">回话</a></td></tr></tbody>
+<tbody class="x-open z-more"><tr class="beam steel"><th colspan="12" scope="rowgroup"><b>第三层，明天前</b><span>这层 4 台</span></th></tr><tr class="m x-open y-more" id="r-lamp"><td class="th"><img src="assets/m-lamp.webp" alt="" style="width:14px;height:32px"></td><td>1223-01</td><td><b>程同学</b></td><td>台灯 L06</td><td class="ft">一碰灯头就闪</td><td>小程序</td><td>沈念</td><td class="">还剩 252 天</td><td class="rp"><s>还没回</s></td><td class="tm"><span>还剩 13 小时 55 分</span><i class="tr"><u style="left:30%;width:40.59%"></u></i></td><td><a class="spot" href="#r-lamp">第 2 格</a></td><td><a class="go" href="chat.html#k-lamp">回话</a></td></tr><tr class="m x-open y-more" id="r-blender"><td class="th"><img src="assets/m-blender.webp" alt="" style="width:16px;height:32px"></td><td>1223-04</td><td><b>乔女士</b></td><td>搅拌机 B09</td><td class="ft">杯底漏水</td><td>网店</td><td>何川</td><td class="">还剩 165 天</td><td class="rp"><s>还没回</s></td><td class="tm"><span>还剩 21 小时 25 分</span><i class="tr"><u style="left:30%;width:62.465%"></u></i></td><td><a class="spot" href="#r-blender">第 5 格</a></td><td><a class="go" href="chat.html#k-blender">回话</a></td></tr><tr class="m x-open y-more" id="r-humid"><td class="th"><img src="assets/m-humid.webp" alt="" style="width:19px;height:32px"></td><td>1222-11</td><td><b>蒋先生</b></td><td>加湿器 M21</td><td class="ft">水箱渗水，桌上一摊</td><td>网店</td><td>丁禾</td><td class="">还剩 347 天</td><td class="rp"><s>还没回</s></td><td class="tm"><span>还剩 21 小时 50 分</span><i class="tr"><u style="left:30%;width:63.681%"></u></i></td><td><a class="spot" href="#r-humid">第 1 格</a></td><td><a class="go" href="chat.html#k-humid">回话</a></td></tr><tr class="m x-open y-more" id="r-vac"><td class="th"><img src="assets/m-vac.webp" alt="" style="width:31px;height:32px"></td><td>1221-03</td><td><b>岑女士</b></td><td>扫地机 V40</td><td class="ft">找不到充电座</td><td>电话</td><td>何川</td><td class="">还剩 88 天</td><td class="rp">09:04，用了 14 分</td><td class="tm"><span>还剩 23 小时</span><i class="tr"><u style="left:30%;width:67.083%"></u></i></td><td><a class="spot" href="#r-vac">第 3 格</a></td><td><a class="go" href="chat.html#k-vac">回话</a></td></tr></tbody>
+<tbody class="x-wait z-more"><tr class="beam steel"><th colspan="12" scope="rowgroup"><b>最上层，等客人回话</b><span>这层 2 台</span></th></tr><tr class="m x-wait y-more" id="r-iron"><td class="th"><img src="assets/m-iron.webp" alt="" style="width:14px;height:32px"></td><td>1219-02</td><td><b>苏先生</b></td><td>电熨斗 E11</td><td class="ft">底板粘了化纤</td><td>电话</td><td>罗青</td><td class="bad">过保 42 天</td><td class="rp"><s>没有</s></td><td class="tm"><span>明天 09:30 打电话</span><i class="tr wt"><u style="left:30%;width:22.523%"></u></i></td><td><a class="spot" href="#r-iron">第 4 格</a></td><td><a class="go" href="chat.html#k-iron">回话</a></td></tr><tr class="m x-wait y-more" id="r-grind"><td class="th"><img src="assets/m-grind.webp" alt="" style="width:14px;height:32px"></td><td>1221-08</td><td><b>夏先生</b></td><td>磨豆机 G05</td><td class="ft">磨到一半卡住</td><td>小程序</td><td>沈念</td><td class="">还剩 236 天</td><td class="rp"><s>没有</s></td><td class="tm"><span>25 日 15:40 打电话</span><i class="tr wt"><u style="left:30%;width:51.852%"></u></i></td><td><a class="spot" href="#r-grind">第 2 格</a></td><td><a class="go" href="chat.html#k-grind">回话</a></td></tr></tbody>
+<tbody class="x-done"><tr class="beam steel"><th colspan="12" scope="rowgroup"><b>已经拿走</b><span>最近修好的 6 台</span></th></tr><tr class="m x-done"><td class="th"><img src="assets/m-humid.webp" alt="" style="width:19px;height:32px"></td><td>1220-01</td><td><b>莫先生</b></td><td>加湿器 M21</td><td class="ft">开机不出雾</td><td>小程序</td><td>丁禾</td><td class="">还剩 289 天</td><td class="rp">09:39，用了 29 分</td><td class="tm" colspan="3"><span>12 月 23 日 修好，拿走了</span></td></tr><tr class="m x-done"><td class="th"><img src="assets/m-blender.webp" alt="" style="width:16px;height:32px"></td><td>1219-06</td><td><b>尹小姐</b></td><td>搅拌机 B09</td><td class="ft">刀头转不动</td><td>网店</td><td>何川</td><td class="">还剩 100 天</td><td class="rp">08:55，用了 24 分</td><td class="tm" colspan="3"><span>12 月 23 日 修好，拿走了</span></td></tr><tr class="m x-done"><td class="th"><img src="assets/m-lamp.webp" alt="" style="width:14px;height:32px"></td><td>1218-05</td><td><b>方女士</b></td><td>台灯 L06</td><td class="ft">按开关没反应</td><td>小程序</td><td>沈念</td><td class="">还剩 208 天</td><td class="rp"><s>没有</s></td><td class="tm" colspan="3"><span>12 月 22 日 修好，拿走了</span></td></tr><tr class="m x-done"><td class="th"><img src="assets/m-dryer.webp" alt="" style="width:27px;height:32px"></td><td>1217-07</td><td><b>葛先生</b></td><td>吹风机 D22</td><td class="ft">只出冷风</td><td>电话</td><td>江晚</td><td class="">还剩 75 天</td><td class="rp"><s>没有</s></td><td class="tm" colspan="3"><span>12 月 21 日 修好，拿走了</span></td></tr><tr class="m x-done"><td class="th"><img src="assets/m-rice.webp" alt="" style="width:33px;height:32px"></td><td>1216-02</td><td><b>纪女士</b></td><td>电饭煲 R30</td><td class="ft">煮好了不跳保温</td><td>网店</td><td>罗青</td><td class="">还剩 32 天</td><td class="rp"><s>没有</s></td><td class="tm" colspan="3"><span>12 月 20 日 修好，拿走了</span></td></tr><tr class="m x-done"><td class="th"><img src="assets/m-toaster.webp" alt="" style="width:40px;height:32px"></td><td>1215-04</td><td><b>白先生</b></td><td>多士炉 T12</td><td class="ft">只有一面烤得黄</td><td>小程序</td><td>江晚</td><td class="">还剩 250 天</td><td class="rp"><s>没有</s></td><td class="tm" colspan="3"><span>12 月 19 日 修好，拿走了</span></td></tr></tbody></table><p class="none">没有这样的工单，状态或者时间放宽一点。</p></div>
+<p class="foot"><b class="all"></b><span class="c1"></span><span class="c2"></span><span class="c3"></span></p></section>
+<aside><h2>在架上哪一格</h2><div class="mini"><div class="row"><i class="k p0 r4" style="grid-area:1/2"></i><i class="k jo p0 b4" style="grid-area:2/2"></i><i class="k p1 r4" style="grid-area:1/4"></i><i class="k jo p1 b4" style="grid-area:2/4"></i><i class="k p2 r4" style="grid-area:1/6"></i><i class="k jo p2 b4" style="grid-area:2/6"></i><i class="k p3 r4" style="grid-area:1/8"></i><i class="k jo p3 b4" style="grid-area:2/8"></i><i class="k p4 r4" style="grid-area:1/10"></i><i class="k jo p4 b4" style="grid-area:2/10"></i><i class="k p5 r4" style="grid-area:1/12"></i><i class="k jo p5 b4" style="grid-area:2/12"></i><i class="k be o1 b4" style="grid-area:2/3"></i><i class="k be o2 b4" style="grid-area:2/5"></i><i class="k be o3 b4" style="grid-area:2/7"></i><i class="k be o4 b4" style="grid-area:2/9"></i><i class="k be o5 b4" style="grid-area:2/11"></i><ul><li class="k o1 r4" style="grid-area:1/3"></li><li class="k o2 r4" style="grid-area:1/5"><a class="g g-grind x-wait y-more" href="#r-grind" aria-label="夏先生的磨豆机"><img class="mi " src="assets/m-grind.webp" style="--w:445;--h:1031" alt="" draggable="false"></a></li><li class="k o3 r4" style="grid-area:1/7"></li><li class="k o4 r4" style="grid-area:1/9"><a class="g g-iron x-wait y-more" href="#r-iron" aria-label="苏先生的电熨斗"><img class="mi " src="assets/m-iron.webp" style="--w:497;--h:1116" alt="" draggable="false"></a></li><li class="k o5 r4" style="grid-area:1/11"></li></ul></div><div class="row"><i class="k p0 r3" style="grid-area:1/2"></i><i class="k jo p0 b3" style="grid-area:2/2"></i><i class="k p1 r3" style="grid-area:1/4"></i><i class="k jo p1 b3" style="grid-area:2/4"></i><i class="k p2 r3" style="grid-area:1/6"></i><i class="k jo p2 b3" style="grid-area:2/6"></i><i class="k p3 r3" style="grid-area:1/8"></i><i class="k jo p3 b3" style="grid-area:2/8"></i><i class="k p4 r3" style="grid-area:1/10"></i><i class="k jo p4 b3" style="grid-area:2/10"></i><i class="k p5 r3" style="grid-area:1/12"></i><i class="k jo p5 b3" style="grid-area:2/12"></i><i class="k be o1 b3" style="grid-area:2/3"></i><i class="k be o2 b3" style="grid-area:2/5"></i><i class="k be o3 b3" style="grid-area:2/7"></i><i class="k be o4 b3" style="grid-area:2/9"></i><i class="k be o5 b3" style="grid-area:2/11"></i><ul><li class="k o1 r3" style="grid-area:1/3"><a class="g g-humid x-open y-more" href="#r-humid" aria-label="蒋先生的加湿器"><img class="mi " src="assets/m-humid.webp" style="--w:594;--h:998" alt="" draggable="false"></a></li><li class="k o2 r3" style="grid-area:1/5"><a class="g g-lamp x-open y-more" href="#r-lamp" aria-label="程同学的台灯"><img class="mi " src="assets/m-lamp.webp" style="--w:540;--h:1243" alt="" draggable="false"></a></li><li class="k o3 r3" style="grid-area:1/7"><a class="g g-vac x-open y-more" href="#r-vac" aria-label="岑女士的扫地机"><img class="mi " src="assets/m-vac.webp" style="--w:861;--h:886" alt="" draggable="false"></a></li><li class="k o4 r3" style="grid-area:1/9"></li><li class="k o5 r3" style="grid-area:1/11"><a class="g g-blender x-open y-more" href="#r-blender" aria-label="乔女士的搅拌机"><img class="mi " src="assets/m-blender.webp" style="--w:586;--h:1175" alt="" draggable="false"></a></li></ul></div><div class="row"><i class="k p0 r2" style="grid-area:1/2"></i><i class="k jo p0 b2" style="grid-area:2/2"></i><i class="k p1 r2" style="grid-area:1/4"></i><i class="k jo p1 b2" style="grid-area:2/4"></i><i class="k p2 r2" style="grid-area:1/6"></i><i class="k jo p2 b2" style="grid-area:2/6"></i><i class="k p3 r2" style="grid-area:1/8"></i><i class="k jo p3 b2" style="grid-area:2/8"></i><i class="k p4 r2" style="grid-area:1/10"></i><i class="k jo p4 b2" style="grid-area:2/10"></i><i class="k p5 r2" style="grid-area:1/12"></i><i class="k jo p5 b2" style="grid-area:2/12"></i><i class="k be o1 b2" style="grid-area:2/3"></i><i class="k be o2 b2" style="grid-area:2/5"></i><i class="k be o3 b2" style="grid-area:2/7"></i><i class="k be o4 b2" style="grid-area:2/9"></i><i class="k be o5 b2" style="grid-area:2/11"></i><ul><li class="k o1 r2" style="grid-area:1/3"><a class="g g-rice x-open y-h8" href="#r-rice" aria-label="孟阿姨的电饭煲"><img class="mi " src="assets/m-rice.webp" style="--w:806;--h:772" alt="" draggable="false"></a></li><li class="k o2 r2" style="grid-area:1/5"></li><li class="k o3 r2" style="grid-area:1/7"><a class="g g-toaster x-open y-h8" href="#r-toaster" aria-label="陶先生的多士炉"><img class="mi " src="assets/m-toaster.webp" style="--w:746;--h:600" alt="" draggable="false"></a></li><li class="k o4 r2" style="grid-area:1/9"></li><li class="k o5 r2" style="grid-area:1/11"><a class="g g-fan x-open y-h8" href="#r-fan" aria-label="裴小姐的台扇"><img class="mi " src="assets/m-fan.webp" style="--w:687;--h:921" alt="" draggable="false"></a></li></ul></div><div class="row"><i class="k p0 r1" style="grid-area:1/2"></i><i class="k jo p0 b1" style="grid-area:2/2"></i><i class="k p1 r1" style="grid-area:1/4"></i><i class="k jo p1 b1" style="grid-area:2/4"></i><i class="k p2 r1" style="grid-area:1/6"></i><i class="k jo p2 b1" style="grid-area:2/6"></i><i class="k p3 r1" style="grid-area:1/8"></i><i class="k jo p3 b1" style="grid-area:2/8"></i><i class="k p4 r1" style="grid-area:1/10"></i><i class="k jo p4 b1" style="grid-area:2/10"></i><i class="k p5 r1" style="grid-area:1/12"></i><i class="k jo p5 b1" style="grid-area:2/12"></i><i class="k be o1 b1" style="grid-area:2/3"></i><i class="k be o2 b1" style="grid-area:2/5"></i><i class="k be o3 b1" style="grid-area:2/7"></i><i class="k be o4 b1" style="grid-area:2/9"></i><i class="k be o5 b1" style="grid-area:2/11"></i><ul><li class="k o1 r1" style="grid-area:1/3"><a class="g g-dryer x-open y-late red" href="#r-dryer" aria-label="小唐的吹风机"><img class="mi " src="assets/m-dryer.webp" style="--w:682;--h:816" alt="" draggable="false"></a></li><li class="k o2 r1" style="grid-area:1/5"><a class="g g-kettle x-open y-h1 red" href="#r-kettle" aria-label="顾女士的电水壶"><img class="mi " src="assets/m-kettle.webp" style="--w:643;--h:820" alt="" draggable="false"></a></li><li class="k o3 r1" style="grid-area:1/7"></li><li class="k o4 r1" style="grid-area:1/9"><a class="g g-heater x-open y-late red" href="#r-heater" aria-label="魏师傅的暖风机"><img class="mi " src="assets/m-heater.webp" style="--w:722;--h:748" alt="" draggable="false"></a></li><li class="k o5 r1" style="grid-area:1/11"></li></ul></div></div><div class="where"><p class="w0">点架上一台，表里那一行会亮。</p><p class="w w-dryer"><b>小唐的吹风机</b>最下层第 1 格</p><p class="w w-kettle"><b>顾女士的电水壶</b>最下层第 2 格</p><p class="w w-heater"><b>魏师傅的暖风机</b>最下层第 4 格</p><p class="w w-rice"><b>孟阿姨的电饭煲</b>第二层第 1 格</p><p class="w w-toaster"><b>陶先生的多士炉</b>第二层第 3 格</p><p class="w w-fan"><b>裴小姐的台扇</b>第二层第 5 格</p><p class="w w-humid"><b>蒋先生的加湿器</b>第三层第 1 格</p><p class="w w-lamp"><b>程同学的台灯</b>第三层第 2 格</p><p class="w w-vac"><b>岑女士的扫地机</b>第三层第 3 格</p><p class="w w-blender"><b>乔女士的搅拌机</b>第三层第 5 格</p><p class="w w-grind"><b>夏先生的磨豆机</b>最上层第 2 格</p><p class="w w-iron"><b>苏先生的电熨斗</b>最上层第 4 格</p></div>
+<h2>今天回的 5 张</h2><ul class="gantt"><li><b>孟阿姨</b><span class="ax"><i style="left:4.167%;width:14.167%"></i></span><em>17 分</em></li><li><b>尹小姐</b><span class="ax"><i style="left:25.833%;width:20%"></i></span><em>24 分</em></li><li><b>岑女士</b><span class="ax"><i style="left:41.667%;width:11.667%"></i></span><em>14 分</em></li><li><b>顾女士</b><span class="ax"><i style="left:66.667%;width:9.167%"></i></span><em>11 分</em></li><li><b>莫先生</b><span class="ax"><i style="left:58.333%;width:24.167%"></i></span><em>29 分</em></li></ul><p class="scale"><span>08:00</span><span>09:00</span><span>10:00</span></p>
+<h2 class="cw">谁手上几台</h2><ul class="crew"><li><b>沈念</b><span><img src="assets/m-kettle.webp" alt="" style="width:19px;height:24px"><img src="assets/m-rice.webp" alt="" style="width:25px;height:24px"><img src="assets/m-lamp.webp" alt="" style="width:10px;height:24px"><img src="assets/m-grind.webp" alt="" style="width:10px;height:24px"></span><em>4 台</em></li><li><b>何川</b><span><img src="assets/m-heater.webp" alt="" style="width:23px;height:24px"><img src="assets/m-blender.webp" alt="" style="width:12px;height:24px"><img src="assets/m-vac.webp" alt="" style="width:23px;height:24px"></span><em>3 台</em></li><li><b>江晚</b><span><img src="assets/m-dryer.webp" alt="" style="width:20px;height:24px"><img src="assets/m-toaster.webp" alt="" style="width:26px;height:21px"></span><em>2 台</em></li><li><b>罗青</b><span><img src="assets/m-fan.webp" alt="" style="width:18px;height:24px"><img src="assets/m-iron.webp" alt="" style="width:11px;height:24px"></span><em>2 台</em></li><li><b>丁禾</b><span><img src="assets/m-humid.webp" alt="" style="width:14px;height:24px"></span><em>1 台</em></li></ul></aside></main>
 </body>
 </html>

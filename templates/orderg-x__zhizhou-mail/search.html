@@ -1,273 +1,137 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="desktop mac">
 <title>高级检索 · 纸舟邮</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="boat.css">
 <style>
-.filter-strip {
-  padding: 0 14px 10px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  border-bottom: 1px solid var(--line-soft);
-  flex: none;
-}
-.fchip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 24px;
-  padding: 0 8px;
-  border-radius: 99px;
-  font-size: 11px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-weight: 500;
-  white-space: nowrap;
-}
-.fchip.dim {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--muted);
-  font-weight: 400;
-}
-.fchip svg.i { width: 11px; height: 11px; }
+body{background:var(--shore);display:flex;flex-direction:column}
+body>*{flex:none}
+.ask{padding:58px 34px 14px}
+.often{display:flex;align-items:center;gap:4px;margin-left:-12px}
+.often label{position:relative;padding:7px 12px;font-size:16px;line-height:24px;color:var(--ink2)}
+.often label b{margin-left:6px;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.often label::after{content:"";position:absolute;left:10px;right:10px;bottom:1px;height:3px;border-radius:2px;background:repeating-linear-gradient(112deg,#fdfdfb 0 2.6px,#8f9c99 2.6px 4.2px);box-shadow:0 1px 1px rgba(16,48,61,.5);opacity:0}
+.often .own{margin-left:auto}
+.cond{display:grid;grid-template-columns:1.55fr 1.25fr .62fr 1.25fr;gap:26px;margin-top:10px}
+.g{border:0;min-width:0;border-top:1px solid #b4c1c1;padding-top:7px}
+.g legend{float:left;width:100%;font-size:13px;line-height:18px;color:var(--ink2);padding:7px 0 0}
+.live{clear:both;display:none;flex-wrap:wrap;gap:2px 4px;margin-left:-7px}
+.live label{padding:3px 7px;font-size:15px;line-height:22px;border-radius:2px}
+.live label:hover{background:#d3dbda}
+.live input:checked+label{background:var(--ink);color:#fff}
+.live input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+.fix{clear:both;font-size:17px;font-weight:600;line-height:28px}.fix span{display:none}
+body:has(#g0:checked) .live{display:flex}body:has(#g0:checked) .fix{display:none}
 
-.res-meta {
-  padding: 8px 16px 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  color: var(--muted);
-  flex: none;
-}
+.sea{position:relative;flex:1 0 max(236px,37vh);overflow:hidden;color:#fff;box-shadow:inset 0 4px 9px rgba(0,22,28,.5),inset 0 -4px 9px rgba(0,22,28,.4)}
+.lanes{position:absolute;left:34px;top:12px;bottom:34px;width:96px;display:grid;grid-template-rows:repeat(5,1fr);align-items:center;font-size:14px;text-shadow:0 1px 3px rgba(0,26,32,.7)}
+.plot{position:absolute;left:128px;right:52px;top:12px;bottom:34px}
+.days{position:absolute;left:128px;right:52px;bottom:7px;display:grid;grid-template-columns:repeat(16,1fr);text-align:center;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
+.days i{font-style:normal;opacity:.82}.days .td{opacity:1;font-weight:600}
+.b{position:absolute;width:clamp(76px,7vw,118px);transform:translate(-50%,-50%) translateY(14px) scale(.8);opacity:0;visibility:hidden;transition:opacity var(--t),transform var(--t) var(--ease),visibility 0s var(--t)}
+.b img{display:block;width:100%;aspect-ratio:900/533}
+.b:hover{z-index:4}.b:hover img{filter:brightness(1.08)}
+.b span{position:absolute;left:92%;top:50%;transform:translateY(-50%);padding:4px 10px;background:#fdfdfb;color:var(--ink);font-size:14px;line-height:20px;white-space:nowrap;box-shadow:0 2px 5px rgba(0,22,28,.5);opacity:0;visibility:hidden}
+.b span b{font-weight:600;margin-right:8px}
+.b.lft span{left:auto;right:92%}
+.none{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:6px;font-size:16px;line-height:26px;text-align:center;text-shadow:0 1px 3px rgba(0,26,32,.7)}
+.none strong{font-size:24px;line-height:34px;font-weight:600}
+.none .btn{background:#fdfdfb;color:var(--ink);text-shadow:none;margin-top:8px}.none p.two{display:flex;gap:12px}
 
-.summary-strip {
-  margin: 14px 24px 0;
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--pane-list);
-  border: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  flex: none;
-}
-.stat-cell span { display: block; font-size: 11px; color: var(--muted); }
-.stat-cell b { display: block; font-size: 16px; font-weight: 700; color: var(--primary); margin-top: 2px; }
-
-.hit-card {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
-  background: var(--surface-soft);
-}
-.hit-card h3 { font-size: var(--fs-xs); font-weight: 600; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
-.hit-files { display: flex; flex-direction: column; gap: 6px; }
-.hit-file {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: var(--radius-xs);
-  background: var(--surface);
-  border: 1px solid var(--line-soft);
-  font-size: var(--fs-xs);
-}
-.hit-file b { font-weight: 600; color: var(--text); }
-.hit-file span { margin-left: auto; color: var(--muted); font-size: 11px; }
+.found{display:flex;align-items:baseline;gap:16px;padding:12px 34px 8px;border-bottom:1px solid #b4c1c1;font-size:14px;color:var(--ink2)}
+.found h2{font-size:18px;font-weight:600;line-height:26px;color:var(--ink)}
+.num{counter-reset:n var(--n)}.num::after{content:counter(n)}
+.res{flex:0 1 auto;min-height:0;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#aab6b5 transparent}
+.r{position:relative;display:none;border-bottom:1px solid var(--line)}
+.r label{display:grid;grid-template-columns:46px 104px minmax(0,1.05fr) minmax(0,1.75fr) 118px 132px;align-items:center;gap:12px;min-height:42px;padding:0 112px 0 30px;font-size:15px;line-height:22px}
+.r label:hover{background:#eef1f0}
+.r img{width:42px;filter:drop-shadow(0 1px 1.5px rgba(16,48,61,.5))}
+.r b{font-weight:600;white-space:nowrap}.r small{font-size:13px;font-weight:400;margin-left:5px;color:var(--ink2)}
+.ti,.sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn{font-size:14px;color:var(--ink2)}.sn:not(.d){display:none}
+.at,.r time{font-size:13px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}.at i{font-style:normal}.at .clip{width:13px;height:13px;vertical-align:-2px;margin-right:3px}.r time{text-align:right}
+.r a{position:absolute;right:34px;top:0;line-height:42px;padding:0 6px;font-size:14px}
+.r:has(input:checked) label{background:#fdfdfb}
+.r:has(input:focus-visible) label{outline:3px solid var(--ink);outline-offset:-3px}
+mark{background:none;color:inherit}
+@media (max-width:1180px){.ask{padding-inline:24px}.often label{font-size:14.5px;padding-inline:9px}.cond{gap:18px}.live label{font-size:14px;padding-inline:5px}.r label{grid-template-columns:42px 92px minmax(0,1fr) minmax(0,1.1fr) 44px 118px;padding:0 74px 0 18px;gap:10px}.at i{display:none}.r a{right:18px}.found{padding-inline:24px}.lanes{left:20px;font-size:13px}.plot,.days{left:104px;right:40px}.days{font-size:12px}}
+@media (max-height:820px){.ask{padding-bottom:8px}.found{padding-block:7px 5px}.cond{margin-top:6px}}
+body:has(#g0:checked) .often [for=g0]{color:var(--ink);font-weight:600}body:has(#g0:checked) .often [for=g0]::after{opacity:1}body:has(#g0:focus-visible) .often [for=g0]{outline:3px solid var(--ink);outline-offset:-1px}body:has(#g0:checked) .fix .g0{display:block}
+body:has(#g1:checked) .often [for=g1]{color:var(--ink);font-weight:600}body:has(#g1:checked) .often [for=g1]::after{opacity:1}body:has(#g1:focus-visible) .often [for=g1]{outline:3px solid var(--ink);outline-offset:-1px}body:has(#g1:checked) .fix .g1{display:block}
+body:has(#g2:checked) .often [for=g2]{color:var(--ink);font-weight:600}body:has(#g2:checked) .often [for=g2]::after{opacity:1}body:has(#g2:focus-visible) .often [for=g2]{outline:3px solid var(--ink);outline-offset:-1px}body:has(#g2:checked) .fix .g2{display:block}
+body:has(#g3:checked) .often [for=g3]{color:var(--ink);font-weight:600}body:has(#g3:checked) .often [for=g3]::after{opacity:1}body:has(#g3:focus-visible) .often [for=g3]{outline:3px solid var(--ink);outline-offset:-1px}body:has(#g3:checked) .fix .g3{display:block}
+body:has(#g4:checked) .often [for=g4]{color:var(--ink);font-weight:600}body:has(#g4:checked) .often [for=g4]::after{opacity:1}body:has(#g4:focus-visible) .often [for=g4]{outline:3px solid var(--ink);outline-offset:-1px}body:has(#g4:checked) .fix .g4{display:block}
+body:has(#g5:checked) .often [for=g5]{color:var(--ink);font-weight:600}body:has(#g5:checked) .often [for=g5]::after{opacity:1}body:has(#g5:focus-visible) .often [for=g5]{outline:3px solid var(--ink);outline-offset:-1px}body:has(#g5:checked) .fix .g5{display:block}
+body:has(#g6:checked) .often [for=g5]{color:var(--ink);font-weight:600}body:has(#g6:checked) .often [for=g5]::after{opacity:1}body:has(#g6:focus-visible) .often [for=g5]{outline:3px solid var(--ink);outline-offset:-1px}body:has(#g6:checked) .fix .g6{display:block}
+body{--h0:0;--h1:0;--h2:0;--h3:0;--h4:0;--h5:0;--h6:0;--h7:0;--h8:0;--h9:0;--h10:0;--h11:0;--h12:0;--h13:0;--h14:0;--h15:0;--h16:0;--h17:0;--h18:0;--h19:0;--h20:0;--h21:0;--n:calc(var(--h0) + var(--h1) + var(--h2) + var(--h3) + var(--h4) + var(--h5) + var(--h6) + var(--h7) + var(--h8) + var(--h9) + var(--h10) + var(--h11) + var(--h12) + var(--h13) + var(--h14) + var(--h15) + var(--h16) + var(--h17) + var(--h18) + var(--h19) + var(--h20) + var(--h21))}
+body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k2,#k4):checked)){--h0:1}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k2,#k4):checked)) .r.m1{display:block}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k2,#k4):checked)) .b.m1{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g1,#g2):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1,#k2,#k3,#k4):checked)){--h1:1}body:is(:has(:is(#g1,#g2):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1,#k2,#k3,#k4):checked)) .r.m2{display:block}body:is(:has(:is(#g1,#g2):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1,#k2,#k3,#k4):checked)) .b.m2{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)){--h2:1}body:is(:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .r.o2{display:block}body:is(:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .b.o2{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)){--h3:1}body:is(:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .r.o1{display:block}body:is(:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .b.o1{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g2,#g6):checked),:has(#g0:checked):has(:is(#p0,#p4):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked)){--h4:1}body:is(:has(:is(#g2,#g6):checked),:has(#g0:checked):has(:is(#p0,#p4):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked)) .r.m3{display:block}body:is(:has(:is(#g2,#g6):checked),:has(#g0:checked):has(:is(#p0,#p4):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked)) .b.m3{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)){--h5:1}body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .r.m4{display:block}body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .b.m4{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k4):checked)){--h6:1}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k4):checked)) .r.m5{display:block}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k4):checked)) .b.m5{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)){--h7:1}body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .r.m6{display:block}body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .b.m6{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1):checked)){--h8:1}body:is(:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1):checked)) .r.m7{display:block}body:is(:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1):checked)) .b.m7{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k3):checked)){--h9:1}body:is(:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k3):checked)) .r.m8{display:block}body:is(:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k3):checked)) .b.m8{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k4):checked)){--h10:1}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k4):checked)) .r.m9{display:block}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k4):checked)) .b.m9{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)){--h11:1}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .r.t6{display:block}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .b.t6{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked)){--h12:1}body:is(:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked)) .r.m10{display:block}body:is(:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked)) .b.m10{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k2):checked)){--h13:1}body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k2):checked)) .r.m11{display:block}body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k2):checked)) .b.m11{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0):checked)){--h14:1}body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .r.m12{display:block}body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .b.m12{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)){--h15:1}body:is(:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .r.t5{display:block}body:is(:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .b.t5{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)){--h16:1}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .r.t4{display:block}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .b.t4{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d4):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked)){--h17:1}body:is(:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d4):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked)) .r.m13{display:block}body:is(:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d4):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked)) .b.m13{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)){--h18:1}body:is(:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .r.t3{display:block}body:is(:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .b.t3{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0):checked)){--h19:1}body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .r.m14{display:block}body:is(:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0):checked)) .b.m14{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)){--h20:1}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .r.t2{display:block}body:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .b.t2{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:is(:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)){--h21:1}body:is(:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .r.t1{display:block}body:is(:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked)) .b.t1{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t),transform var(--t) var(--ease)}
+body:has(#s-m1:checked) .b.m1{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m1:checked) .b.m1 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m1:checked) .b.m1.lft span{transform-origin:100% 50%}
+body:has(#s-m2:checked) .b.m2{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m2:checked) .b.m2 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m2:checked) .b.m2.lft span{transform-origin:100% 50%}
+body:has(#s-o2:checked) .b.o2{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-o2:checked) .b.o2 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-o2:checked) .b.o2.lft span{transform-origin:100% 50%}
+body:has(#s-o1:checked) .b.o1{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-o1:checked) .b.o1 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-o1:checked) .b.o1.lft span{transform-origin:100% 50%}
+body:has(#s-m3:checked) .b.m3{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m3:checked) .b.m3 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m3:checked) .b.m3.lft span{transform-origin:100% 50%}
+body:has(#s-m4:checked) .b.m4{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m4:checked) .b.m4 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m4:checked) .b.m4.lft span{transform-origin:100% 50%}
+body:has(#s-m5:checked) .b.m5{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m5:checked) .b.m5 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m5:checked) .b.m5.lft span{transform-origin:100% 50%}
+body:has(#s-m6:checked) .b.m6{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m6:checked) .b.m6 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m6:checked) .b.m6.lft span{transform-origin:100% 50%}
+body:has(#s-m7:checked) .b.m7{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m7:checked) .b.m7 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m7:checked) .b.m7.lft span{transform-origin:100% 50%}
+body:has(#s-m8:checked) .b.m8{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m8:checked) .b.m8 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m8:checked) .b.m8.lft span{transform-origin:100% 50%}
+body:has(#s-m9:checked) .b.m9{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m9:checked) .b.m9 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m9:checked) .b.m9.lft span{transform-origin:100% 50%}
+body:has(#s-t6:checked) .b.t6{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-t6:checked) .b.t6 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-t6:checked) .b.t6.lft span{transform-origin:100% 50%}
+body:has(#s-m10:checked) .b.m10{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m10:checked) .b.m10 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m10:checked) .b.m10.lft span{transform-origin:100% 50%}
+body:has(#s-m11:checked) .b.m11{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m11:checked) .b.m11 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m11:checked) .b.m11.lft span{transform-origin:100% 50%}
+body:has(#s-m12:checked) .b.m12{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m12:checked) .b.m12 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m12:checked) .b.m12.lft span{transform-origin:100% 50%}
+body:has(#s-t5:checked) .b.t5{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-t5:checked) .b.t5 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-t5:checked) .b.t5.lft span{transform-origin:100% 50%}
+body:has(#s-t4:checked) .b.t4{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-t4:checked) .b.t4 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-t4:checked) .b.t4.lft span{transform-origin:100% 50%}
+body:has(#s-m13:checked) .b.m13{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m13:checked) .b.m13 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m13:checked) .b.m13.lft span{transform-origin:100% 50%}
+body:has(#s-t3:checked) .b.t3{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-t3:checked) .b.t3 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-t3:checked) .b.t3.lft span{transform-origin:100% 50%}
+body:has(#s-m14:checked) .b.m14{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-m14:checked) .b.m14 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-m14:checked) .b.m14.lft span{transform-origin:100% 50%}
+body:has(#s-t2:checked) .b.t2{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-t2:checked) .b.t2 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-t2:checked) .b.t2.lft span{transform-origin:100% 50%}
+body:has(#s-t1:checked) .b.t1{z-index:5;transform:translate(-50%,-54%) scale(1.42)!important}body:has(#s-t1:checked) .b.t1 span{opacity:1;visibility:inherit;transform:translateY(-50%) scale(.704);transform-origin:0 50%}body:has(#s-t1:checked) .b.t1.lft span{transform-origin:100% 50%}
+body:is(:has(#g0:checked):has(#k1:checked)) mark.k1{background:#ffdf7e;color:var(--ink);padding:1px 2px;margin:0 -2px}body:is(:has(#g0:checked):has(#k1:checked)) .r:has(.sn.k1) .sn.d{display:none}body:is(:has(#g0:checked):has(#k1:checked)) .sn.k1{display:block}
+body:is(:has(#g0:checked):has(#k2:checked)) mark.k2{background:#ffdf7e;color:var(--ink);padding:1px 2px;margin:0 -2px}body:is(:has(#g0:checked):has(#k2:checked)) .r:has(.sn.k2) .sn.d{display:none}body:is(:has(#g0:checked):has(#k2:checked)) .sn.k2{display:block}
+body:is(:has(#g0:checked):has(#k3:checked)) mark.k3{background:#ffdf7e;color:var(--ink);padding:1px 2px;margin:0 -2px}body:is(:has(#g0:checked):has(#k3:checked)) .r:has(.sn.k3) .sn.d{display:none}body:is(:has(#g0:checked):has(#k3:checked)) .sn.k3{display:block}
+body:is(:has(#g0:checked):has(#k4:checked),:has(#g1:checked)) mark.k4{background:#ffdf7e;color:var(--ink);padding:1px 2px;margin:0 -2px}body:is(:has(#g0:checked):has(#k4:checked),:has(#g1:checked)) .r:has(.sn.k4) .sn.d{display:none}body:is(:has(#g0:checked):has(#k4:checked),:has(#g1:checked)) .sn.k4{display:block}
+body:has(#g5:checked) .none.x5{display:grid}body:has(#g5:checked) .found p,body:has(#g0:checked):not(:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k2,#k4):checked),:has(:is(#g1,#g2):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1,#k2,#k3,#k4):checked),:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g2,#g6):checked),:has(#g0:checked):has(:is(#p0,#p4):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k4):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1):checked),:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k3):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k4):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d4):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked),:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked))) .found p{display:none}body:has(#g0:checked):not(:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k2,#k4):checked),:has(:is(#g1,#g2):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1,#k2,#k3,#k4):checked),:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g2,#g6):checked),:has(#g0:checked):has(:is(#p0,#p4):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k4):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1):checked),:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k3):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k4):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d4):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked),:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked))) .none.x0{display:grid}
+body:has(#g5:checked) .days,body:has(#g0:checked):not(:is(:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k2,#k4):checked),:has(:is(#g1,#g2):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1,#k2,#k3,#k4):checked),:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g2,#g6):checked),:has(#g0:checked):has(:is(#p0,#p4):checked):has(:is(#d0,#d1,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0,#k4):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k1):checked),:has(:is(#g2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d2):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k3):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p3):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0,#k4):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d3):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k2):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d3):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g4):checked),:has(#g0:checked):has(:is(#p0,#p2):checked):has(:is(#d0,#d4):checked):has(:is(#a0,#a1):checked):has(:is(#k0):checked),:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(#g0:checked):has(:is(#p0):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0):checked),:has(:is(#g1):checked),:has(#g0:checked):has(:is(#p0,#p1):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked),:has(:is(#g1,#g3):checked),:has(#g0:checked):has(:is(#p0,#p5):checked):has(:is(#d0,#d4):checked):has(:is(#a0):checked):has(:is(#k0,#k1,#k2,#k4):checked))) .days{opacity:.75}
+body:has(#p0:checked) .x0 [for=p0],body:has(#d0:checked) .x0 [for=d0],body:has(#a0:checked) .x0 [for=a0],body:has(#k0:checked) .x0 [for=k0]{display:none}
 </style>
 </head>
 <body>
-<div class="win">
-  <aside class="side" aria-label="邮件目录">
-    <a class="acct-btn" href="inbox.html">
-      <span class="acct-mark"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
-      <span class="acct-meta">
-        <b>林知微 · 纸舟邮</b>
-        <span>zhiwei@example.com</span>
-      </span>
-      <svg class="i chev" aria-hidden="true"><use href="icons.svg#chev-ud"></use></svg>
-    </a>
-
-    <a class="compose-cta" href="compose.html"><svg class="i" aria-hidden="true"><use href="icons.svg#pen"></use></svg>写新邮件</a>
-
-    <nav class="nav-group" aria-label="主文件夹">
-      <a class="nav-item" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inbox"></use></svg>收件箱<span class="cnt">18</span></a>
-      <a class="nav-item" href="compose.html"><svg class="i" aria-hidden="true"><use href="icons.svg#file"></use></svg>草稿箱<span class="cnt">4</span></a>
-      <a class="nav-item" href="thread.html"><svg class="i" aria-hidden="true"><use href="icons.svg#send"></use></svg>已发送</a>
-      <a class="nav-item on" href="search.html"><svg class="i" aria-hidden="true"><use href="icons.svg#star"></use></svg>星标邮件<span class="cnt">6</span></a>
-      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#archive"></use></svg>已归档</a>
-      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#junk"></use></svg>垃圾箱<span class="cnt">3</span></a>
-      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#trash"></use></svg>废纸篓</a>
-    </nav>
-
-    <div class="nav-div"></div>
-    <div class="nav-sec">邮件标签</div>
-    <nav class="nav-group" aria-label="邮件标签">
-      <a class="nav-item" href="search.html"><i class="dot indigo"></i>项目推进<span class="cnt">24</span></a>
-      <a class="nav-item" href="thread.html"><i class="dot terra"></i>设计评审<span class="cnt">9</span></a>
-      <a class="nav-item" href="#"><i class="dot sage"></i>合作洽谈<span class="cnt">11</span></a>
-      <a class="nav-item" href="#"><i class="dot ochre"></i>财务对账<span class="cnt">5</span></a>
-      <a class="nav-item" href="#"><i class="dot plum"></i>系统通知<span class="cnt">32</span></a>
-    </nav>
-
-    <div class="side-foot">
-      <div class="quota-row"><span>云端邮箱容量</span><span>5.7 GB / 15 GB</span></div>
-      <div class="quota-bar"><i></i></div>
-    </div>
-  </aside>
-
-  <section class="list-pane" aria-label="检索结果">
-    <header class="pane-head">
-      <h1>高级检索</h1>
-      <a class="tb-btn" style="margin-left:auto;height:26px;padding:0 8px;" href="inbox.html">清空条件</a>
-    </header>
-
-    <div class="search-wrap">
-      <div class="search-box active">
-        <svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>
-        <span>版面 方案</span>
-        <kbd>12 封</kbd>
-      </div>
-    </div>
-
-    <div class="filter-strip">
-      <span class="fchip">含附件<svg class="i" aria-hidden="true"><use href="icons.svg#x"></use></svg></span>
-      <span class="fchip">近 30 天<svg class="i" aria-hidden="true"><use href="icons.svg#x"></use></svg></span>
-      <span class="fchip">标签：设计评审<svg class="i" aria-hidden="true"><use href="icons.svg#x"></use></svg></span>
-      <span class="fchip dim">+ 发件人</span>
-    </div>
-
-    <div class="res-meta">
-      <span>按相关度排序</span>
-      <span>命中 12 封 · 9 份附件</span>
-    </div>
-
-    <div class="mail-list">
-      <a class="mcard on" href="search.html">
-        <div class="mcard-top">
-          <span class="mcard-name">程远山</span>
-          <span class="mcard-time">10:42</span>
-        </div>
-        <div class="mcard-sub">春季<mark>版面</mark>改版终稿确认与上线排期</div>
-        <div class="mcard-snip">附件已打包最终标注与组件规范<mark>方案</mark>，重点调整了列表间距与暗色阶对比度。</div>
-        <div class="mcard-tags">
-          <span class="pill primary">2 份附件</span>
-          <span class="pill accent">设计评审</span>
-        </div>
-      </a>
-
-      <a class="mcard" href="thread.html">
-        <div class="mcard-top">
-          <span class="mcard-name">宋清禾</span>
-          <span class="mcard-time">09:18</span>
-        </div>
-        <div class="mcard-sub">南岸展厅空间导视印刷打样意见</div>
-        <div class="mcard-snip">入口导览牌与前言墙丝网直印<mark>方案</mark>已完成二次打样，工期比原计划缩短两天。</div>
-        <div class="mcard-tags">
-          <span class="pill primary">1 份附件</span>
-          <span class="pill accent">设计评审</span>
-        </div>
-      </a>
-
-      <a class="mcard" href="#">
-        <div class="mcard-top">
-          <span class="mcard-name">陆景明</span>
-          <span class="mcard-time">11月26日</span>
-        </div>
-        <div class="mcard-sub">官网产品图集<mark>版面</mark>色彩校准规范</div>
-        <div class="mcard-snip">针对高饱和暖灰在桌面端偏色的问题，已给出统一导出<mark>方案</mark>与校色预设包。</div>
-        <div class="mcard-tags">
-          <span class="pill primary">1 份附件</span>
-          <span class="pill accent">设计评审</span>
-        </div>
-      </a>
-
-      <a class="mcard" href="#">
-        <div class="mcard-top">
-          <span class="mcard-name">许宁远</span>
-          <span class="mcard-time">11月19日</span>
-        </div>
-        <div class="mcard-sub">冬季刊专题折页<mark>版面</mark>网格草案</div>
-        <div class="mcard-snip">附件是十二栏与八栏两套排版<mark>方案</mark>对比，建议周四例会一起定稿。</div>
-        <div class="mcard-tags">
-          <span class="pill primary">3 份附件</span>
-          <span class="pill sage">合作洽谈</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <main class="read-pane" aria-label="检索结果预览">
-    <header class="toolbar">
-      <svg class="i" style="color:var(--primary);margin-right:4px;" aria-hidden="true"><use href="icons.svg#filter"></use></svg>
-      <span style="font-size:var(--fs-xs);color:var(--muted);">检索条件：<b style="color:var(--text);">版面 方案</b> · 含附件 · 近 30 天</span>
-      <span class="spacer"></span>
-      <a class="tb-btn" href="inbox.html">在收件箱中打开</a>
-      <a class="tb-btn primary" href="compose.html"><svg class="i" aria-hidden="true"><use href="icons.svg#forward"></use></svg>汇总转发</a>
-    </header>
-
-    <div class="summary-strip">
-      <div class="stat-cell"><span>命中邮件</span><b>12 封</b></div>
-      <div class="stat-cell"><span>相关附件</span><b>9 份（21.4 MB）</b></div>
-      <div class="stat-cell"><span>主要往来人</span><b>程远山、宋清禾</b></div>
-    </div>
-
-    <div class="mail-head" style="padding-top:16px;">
-      <span class="av">程远</span>
-      <div class="mail-head-info">
-        <h2 class="mail-subj">春季<mark>版面</mark>改版终稿确认与上线排期</h2>
-        <div class="mail-from">
-          <b>程远山</b>
-          <span>&lt;yuanshan.cheng@example.com&gt;</span>
-          <span>·</span>
-          <span>2026 年 12 月 1 日 10:42</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="mail-body">
-      <p>知微你好，昨天评审会上围绕春季<mark>版面</mark>提出的三处视觉细节已经全部修订完毕。针对列表密度与阅读区的留白比例，我们采用了第二套克制<mark>方案</mark>，目前在 1280×800 常规屏和视网膜屏上都已完成实机验收。</p>
-      <p>若今天下午三点前确认无误，研发组将在周三上午向全体内测用户推送更新包。</p>
-
-      <div class="hit-card">
-        <h3><svg class="i" style="color:var(--primary);width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#clip"></use></svg>该检索结果关联附件（快速预览）</h3>
-        <div class="hit-files">
-          <div class="hit-file">
-            <svg class="i" style="color:var(--primary);width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#file"></use></svg>
-            <b>春季改版视觉终稿标注.pdf</b>
-            <span>4.8 MB · 命中「版面」3 处</span>
-          </div>
-          <div class="hit-file">
-            <svg class="i" style="color:var(--accent);width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#file"></use></svg>
-            <b>上线检查清单-v2.4.xlsx</b>
-            <span>620 KB · 更新于今日 10:15</span>
-          </div>
-          <div class="hit-file">
-            <svg class="i" style="color:var(--sage);width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#file"></use></svg>
-            <b>组件间距与字体变量对照.pdf</b>
-            <span>1.9 MB · 命中「方案」5 处</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="reply-dock">
-      <div class="reply-foot" style="margin-top:0;">
-        <span style="font-size:var(--fs-xs);color:var(--muted);">提示：保存此检索条件后，新收到的同类邮件会自动归入智能视图。</span>
-        <span class="spacer"></span>
-        <a class="tb-btn" href="thread.html">查看关联会话</a>
-        <a class="tb-btn primary" href="inbox.html">存为智能视图</a>
-      </div>
-    </div>
-  </main>
-</div>
+<input class="vh" type="radio" name="g" id="g1" autocomplete="off" checked aria-label="提到“盐场”"><input class="vh" type="radio" name="g" id="g2" autocomplete="off" aria-label="这周带附件"><input class="vh" type="radio" name="g" id="g3" autocomplete="off" aria-label="我寄出去的"><input class="vh" type="radio" name="g" id="g4" autocomplete="off" aria-label="祁远帆的信"><input class="vh" type="radio" name="g" id="g5" autocomplete="off" aria-label="妈妈上周发的附件"><input class="vh" type="radio" name="g" id="g6" autocomplete="off" aria-label="妈妈发的附件"><input class="vh" type="radio" name="g" id="g0" autocomplete="off" aria-label="自己挑条件">
+<h1 class="logo"><svg viewBox="0 0 284 100" fill="currentColor" role="img" aria-label="纸舟邮"><path d="M78.2 54 87.9 92.4 78.7 94.8 68.8 55.3 47.5 58.2 48.7 80.8 59.1 73.8 64.4 81.7 47.2 93.2 39.9 89.6 36.2 23.7 39.9 18.8 81 9.2 83.1 18.3 70 21.4 75.9 44.7 85 43.4 86.4 52.8ZM10.6 76.9 5.6 69.9 18.5 47.4 6.5 43.2 4.1 36.1 21.9 11.1 29.6 16.6 15.5 36.4 23.3 39.2 26 34.4 34.2 39.1 19 65.6 32.4 62.9 34.2 72.2ZM47 48.9 66.5 46.1 60.9 23.6 45.9 27.2ZM11.2 94.9 7.6 86.2 32.7 75.8 36.4 84.6ZM100.1 54.8 112.8 54.2 115.4 25.4 119.7 21.2 128.5 20.7 133.5 9 142.2 12.8 139 20 162.1 18.5 167.1 22.9 169.4 51.6 183.5 50.9 183.9 60.4 170.2 61 172.1 83.8 169.4 88.5 154.1 95 150.4 86.5 162.5 81.3 160.8 61.5 121.5 63.3 118.9 92.9 109.5 92 112 63.8 100.5 64.3ZM122.3 53.8 160 52 158.1 28.3 124.4 30.3ZM131.6 36.8 139.4 31.7 148.7 45.7 140.9 50.9ZM128.4 72.2 134.9 65.3 151.5 80.8 145 87.7ZM206.2 93.7 201.3 89.7 197.6 61.8 194.6 62.1 193.5 52.7 196.4 52.4 193.2 28.2 198 22.9 216.4 23.1 216.5 10.2H225.8L225.7 23.2L239.7 23.4L244.3 28.2L242.7 88.4L238.1 92.9ZM257.7 92.5 248.3 92.2 249.5 18.7 254.6 14.1 276.1 15.9 280.2 22 272.2 46.7 282.7 60.5V66.2L268 84.7L260.6 78.9L273 63.2L263.2 50.5L262.5 46.1L269.5 24.7L258.8 23.9ZM205.7 51.2 216.3 49.9 216.4 32.6 203.2 32.4ZM225.7 32.7V48.8L232 48L233.2 57.4L225.7 58.3V83.8L233.3 83.6L234.8 32.7ZM210.2 84.2 216.2 84.1 216.3 59.5 207 60.6Z"/></svg></h1>
+<section class="ask" aria-label="查信的条件"><div class="often"><label for="g1">提到“盐场”<b>10</b></label><label for="g2">这周带附件<b>4</b></label><label for="g3">我寄出去的<b>5</b></label><label for="g4">祁远帆的信<b>2</b></label><label for="g5">妈妈上周发的附件<b>0</b></label><label class="own" for="g0">自己挑条件</label></div>
+<div class="cond"><fieldset class="g"><legend>谁</legend><div class="live"><input class="vh" type="radio" name="p" id="p0" autocomplete="off" checked><label for="p0">不限</label><input class="vh" type="radio" name="p" id="p1" autocomplete="off"><label for="p1">梁满仓</label><input class="vh" type="radio" name="p" id="p2" autocomplete="off"><label for="p2">祁远帆</label><input class="vh" type="radio" name="p" id="p3" autocomplete="off"><label for="p3">宋栀</label><input class="vh" type="radio" name="p" id="p4" autocomplete="off"><label for="p4">妈妈</label><input class="vh" type="radio" name="p" id="p5" autocomplete="off"><label for="p5">我寄的</label></div><p class="fix"><span class="g1">不限</span><span class="g2">不限</span><span class="g3">我寄的</span><span class="g4">祁远帆</span><span class="g5">妈妈</span><span class="g6">妈妈</span></p></fieldset><fieldset class="g"><legend>什么时候</legend><div class="live"><input class="vh" type="radio" name="d" id="d0" autocomplete="off" checked><label for="d0">不限</label><input class="vh" type="radio" name="d" id="d1" autocomplete="off"><label for="d1">今天</label><input class="vh" type="radio" name="d" id="d2" autocomplete="off"><label for="d2">这周</label><input class="vh" type="radio" name="d" id="d3" autocomplete="off"><label for="d3">上周</label><input class="vh" type="radio" name="d" id="d4" autocomplete="off"><label for="d4">再往前</label></div><p class="fix"><span class="g1">不限</span><span class="g2">这周</span><span class="g3">不限</span><span class="g4">不限</span><span class="g5">上周</span><span class="g6">不限</span></p></fieldset><fieldset class="g"><legend>附件</legend><div class="live"><input class="vh" type="radio" name="a" id="a0" autocomplete="off" checked><label for="a0">不限</label><input class="vh" type="radio" name="a" id="a1" autocomplete="off"><label for="a1">带附件</label></div><p class="fix"><span class="g1">不限</span><span class="g2">带附件</span><span class="g3">不限</span><span class="g4">不限</span><span class="g5">带附件</span><span class="g6">带附件</span></p></fieldset><fieldset class="g"><legend>提到</legend><div class="live"><input class="vh" type="radio" name="k" id="k0" autocomplete="off" checked><label for="k0">不限</label><input class="vh" type="radio" name="k" id="k1" autocomplete="off"><label for="k1">封面</label><input class="vh" type="radio" name="k" id="k2" autocomplete="off"><label for="k2">棉纹纸</label><input class="vh" type="radio" name="k" id="k3" autocomplete="off"><label for="k3">签字</label><input class="vh" type="radio" name="k" id="k4" autocomplete="off"><label for="k4">盐场</label></div><p class="fix"><span class="g1">盐场</span><span class="g2">不限</span><span class="g3">不限</span><span class="g4">不限</span><span class="g5">不限</span><span class="g6">不限</span></p></fieldset></div></section>
+<section class="sea water on-water" aria-label="查到的信在水面上">
+<ul class="lanes"><li>印厂和纸行</li><li>作者和画家</li><li>社里</li><li>家里</li><li>书店和物业</li></ul><div class="plot"><label class="b t1" for="s-t1" style="left:3.12%;top:10.00%" title="我给梁满仓：《盐场的冬天》封面想换棉纹纸"><img src="assets/boat-1.webp" alt="我给梁满仓" style="transform:rotate(12deg)"><span><b>我给梁满仓</b>《盐场的冬天》封面想换棉纹纸</span></label><label class="b t2" for="s-t2" style="left:9.38%;top:10.00%" title="梁满仓：回：《盐场的冬天》封面想换棉纹纸"><img src="assets/boat-3.webp" alt="梁满仓" style="transform:scaleX(-1) rotate(18deg)"><span><b>梁满仓</b>回：《盐场的冬天》封面想换棉纹纸</span></label><label class="b t3" for="s-t3" style="left:15.62%;top:10.00%" title="我给梁满仓：回：《盐场的冬天》封面想换棉纹纸"><img src="assets/boat-1.webp" alt="我给梁满仓" style="transform:rotate(6deg)"><span><b>我给梁满仓</b>回：《盐场的冬天》封面想换棉纹纸</span></label><label class="b t4" for="s-t4" style="left:40.62%;top:10.00%" title="梁满仓：回：《盐场的冬天》封面想换棉纹纸"><img src="assets/boat-3.webp" alt="梁满仓" style="transform:rotate(6deg)"><span><b>梁满仓</b>回：《盐场的冬天》封面想换棉纹纸</span></label><label class="b t5" for="s-t5" style="left:46.88%;top:10.00%" title="我给梁满仓：回：《盐场的冬天》封面想换棉纹纸"><img src="assets/boat-1.webp" alt="我给梁满仓" style="transform:scaleX(-1) rotate(15deg)"><span><b>我给梁满仓</b>回：《盐场的冬天》封面想换棉纹纸</span></label><label class="b m11" for="s-m11" style="left:59.38%;top:10.00%" title="廖白：560 张棉纹纸明天到印厂"><img src="assets/boat-1.webp" alt="廖白" style="transform:scaleX(-1) rotate(18deg)"><span><b>廖白</b>560 张棉纹纸明天到印厂</span></label><label class="b t6" for="s-t6" style="left:65.62%;top:10.00%" title="梁满仓：回：《盐场的冬天》封面想换棉纹纸"><img src="assets/boat-3.webp" alt="梁满仓" style="transform:rotate(6deg)"><span><b>梁满仓</b>回：《盐场的冬天》封面想换棉纹纸</span></label><label class="b m2 lft" for="s-m2" style="left:96.88%;top:10.00%" title="梁满仓：《盐场的冬天》封面上机，等你签字"><img src="assets/boat-3.webp" alt="梁满仓" style="transform:scaleX(-1) rotate(15deg)"><span><b>梁满仓</b>《盐场的冬天》封面上机，等你签字</span></label><label class="b m13" for="s-m13" style="left:21.88%;top:30.00%" title="祁远帆：合同签好寄回去了"><img src="assets/boat-1.webp" alt="祁远帆" style="transform:rotate(18deg)"><span><b>祁远帆</b>合同签好寄回去了</span></label><label class="b m10" for="s-m10" style="left:59.38%;top:30.00%" title="祁远帆：底片重扫好了，扉页用哪张"><img src="assets/boat-6.webp" alt="祁远帆" style="transform:rotate(15deg)"><span><b>祁远帆</b>底片重扫好了，扉页用哪张</span></label><label class="b m7 lft" for="s-m7" style="left:84.38%;top:30.00%" title="邱棉：小样三张，你挑一张"><img src="assets/boat-1.webp" alt="邱棉" style="transform:rotate(15deg)"><span><b>邱棉</b>小样三张，你挑一张</span></label><label class="b m4 lft" for="s-m4" style="left:90.62%;top:30.00%" title="乔一苇：第 63 页那只手，我画反了"><img src="assets/boat-5.webp" alt="乔一苇" style="transform:scaleX(-1) rotate(12deg)"><span><b>乔一苇</b>第 63 页那只手，我画反了</span></label><label class="b m9" for="s-m9" style="left:65.62%;top:50.00%" title="宋栀：《盐场的冬天》三校看完了"><img src="assets/boat-1.webp" alt="宋栀" style="transform:rotate(6deg)"><span><b>宋栀</b>《盐场的冬天》三校看完了</span></label><label class="b m8 lft" for="s-m8" style="left:83.08%;top:46.00%" title="邹敏：两张稿费单等你签字"><img src="assets/boat-1.webp" alt="邹敏" style="transform:scaleX(-1) rotate(18deg)"><span><b>邹敏</b>两张稿费单等你签字</span></label><label class="b m6 lft" for="s-m6" style="left:85.67%;top:54.00%" title="俞乐：桌签多裁了 6 张"><img src="assets/boat-1.webp" alt="俞乐" style="transform:scaleX(-1) rotate(18deg)"><span><b>俞乐</b>桌签多裁了 6 张</span></label><label class="b o1 lft" for="s-o1" style="left:94.28%;top:42.00%" title="我给邹敏：两张稿费单签好了"><img src="assets/boat-1.webp" alt="我给邹敏" style="transform:scaleX(-1) rotate(15deg)"><span><b>我给邹敏</b>两张稿费单签好了</span></label><label class="b o2 lft" for="s-o2" style="left:96.88%;top:50.00%" title="我给俞乐：桌签留 4 张备用"><img src="assets/boat-1.webp" alt="我给俞乐" style="transform:scaleX(-1) rotate(15deg)"><span><b>我给俞乐</b>桌签留 4 张备用</span></label><label class="b m1 lft" for="s-m1" style="left:99.47%;top:58.00%" title="宋栀：三点的会挪到四点，去二楼"><img src="assets/boat-1.webp" alt="宋栀" style="transform:scaleX(-1) rotate(15deg)"><span><b>宋栀</b>三点的会挪到四点，去二楼</span></label><label class="b m12" for="s-m12" style="left:46.88%;top:70.00%" title="程见山：妈的手机换了"><img src="assets/boat-2.webp" alt="程见山" style="transform:rotate(18deg)"><span><b>程见山</b>妈的手机换了</span></label><label class="b m3 lft" for="s-m3" style="left:96.88%;top:70.00%" title="妈妈：冬至的羊肉给你留了"><img src="assets/boat-4.webp" alt="妈妈" style="transform:rotate(18deg)"><span><b>妈妈</b>冬至的羊肉给你留了</span></label><label class="b m14" for="s-m14" style="left:15.62%;top:90.00%" title="何师傅：28 号上午停电两小时"><img src="assets/boat-1.webp" alt="何师傅" style="transform:rotate(6deg)"><span><b>何师傅</b>28 号上午停电两小时</span></label><label class="b m5 lft" for="s-m5" style="left:90.62%;top:90.00%" title="贺青：1 月 23 日签售，海报要两张"><img src="assets/boat-2.webp" alt="贺青" style="transform:rotate(6deg)"><span><b>贺青</b>1 月 23 日签售，海报要两张</span></label></div><div class="days"><i>12月8日</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i class=td>今天</i></div>
+<div class="none x5"><strong>水面上什么都没有</strong><p>妈妈上周没写信，她的第一封是今天 07:48 到的。</p><label class="btn" for="g6">不限时间再找</label></div>
+<div class="none x0"><strong>水面上什么都没有</strong><p>这几个条件凑不到一起，放开一个试试。</p><p class="two"><label class="btn" for="p0">不限谁</label><label class="btn" for="d0">不限时间</label><label class="btn" for="a0">不限附件</label><label class="btn" for="k0">不限词</label></p></div>
+</section>
+<div class="found"><h2>找到 <span class="num"></span> 封</h2><p>一共 22 封，点一行，水面上那只会靠过来</p></div>
+<ul class="res"><li class="r m1"><input class="vh" type="radio" name="s" id="s-m1" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m1"><img src="assets/mini-1.webp" alt=""><b>宋栀</b><span class="ti">三点的会挪到四点，去二楼</span><span class="sn d">三点的选题会改到四点。一楼会议室的暖气坏了，去二楼靠楼梯那个小间。</span><span class="sn k2">把《<mark class="k4">盐场</mark>的冬天》那张<mark class="k2">棉纹纸</mark>样带上，主任想自己折一下看看。</span><span class="sn k4">把《<mark class="k4">盐场</mark>的冬天》那张<mark class="k2">棉纹纸</mark>样带上，主任想自己折一下看看。</span><span class="at"></span><time>今天 13:05</time></label><a class="lk" href="inbox.html#m1">打开</a></li><li class="r m2"><input class="vh" type="radio" name="s" id="s-m2" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m2"><img src="assets/mini-3.webp" alt=""><b>梁满仓</b><span class="ti">《<mark class="k4">盐场</mark>的冬天》<mark class="k1">封面</mark>上机，等你<mark class="k3">签字</mark></span><span class="sn d">封面今天上午上机，试了 10 张，挑一张最稳的拍给你。盐堆那块灰比数码样深一点，棉纹纸吃墨就这样，我看着倒像刚下过雪。</span><span class="sn k1"><mark class="k1">封面</mark>今天上午上机，试了 10 张，挑一张最稳的拍给你。盐堆那块灰比数码样深一点，<mark class="k2">棉纹纸</mark>吃墨就这样，我看着倒像刚下过雪。</span><span class="sn k2">…<mark class="k2">棉纹纸</mark>吃墨就这样，我看着倒像刚下过雪。</span><span class="sn k3"><mark class="k1">封面</mark>今天上午上机，试了 10 张，挑一张最稳的拍给你。盐堆那块灰比数码样深一点，<mark class="k2">棉纹纸</mark>吃墨就这样，我看着倒像刚下过雪。</span><span class="sn k4"><mark class="k1">封面</mark>今天上午上机，试了 10 张，挑一张最稳的拍给你。盐堆那块灰比数码样深一点，<mark class="k2">棉纹纸</mark>吃墨就这样，我看着倒像刚下过雪。</span><span class="at"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>2 件<i>，3.7 MB</i></span><time>今天 11:20</time></label><a class="lk" href="inbox.html#m2">打开</a></li><li class="r o2"><input class="vh" type="radio" name="s" id="s-o2" autocomplete="off" aria-label="在水面上指出这封"><label for="s-o2"><img src="assets/mini-1.webp" alt=""><b>我<small>给俞乐</small></b><span class="ti">桌签留 4 张备用</span><span class="sn d">多的 6 张留 4 张备用，剩下 2 张你拿去当便签。</span><span class="at"></span><time>今天 10:40</time></label><a class="lk" href="compose.html">打开</a></li><li class="r o1"><input class="vh" type="radio" name="s" id="s-o1" autocomplete="off" aria-label="在水面上指出这封"><label for="s-o1"><img src="assets/mini-1.webp" alt=""><b>我<small>给邹敏</small></b><span class="ti">两张稿费单签好了</span><span class="sn d">两张都签了，3200 元和 5000 元，合计 8200 元，放在你桌上的蓝夹子里。</span><span class="at"></span><time>今天 09:12</time></label><a class="lk" href="compose.html">打开</a></li><li class="r m3"><input class="vh" type="radio" name="s" id="s-m3" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m3"><img src="assets/mini-4.webp" alt=""><b>妈妈</b><span class="ti">冬至的羊肉给你留了</span><span class="sn d">昨天冬至，你爸五点半就去排队，买了三斤羊腿肉。炖了一大锅，你那份冻在冰箱第二格，用你小时候装饼干的铁盒装着，拍给你看看。</span><span class="at"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件<i>，1.1 MB</i></span><time>今天 07:48</time></label><a class="lk" href="inbox.html#m3">打开</a></li><li class="r m4"><input class="vh" type="radio" name="s" id="s-m4" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m4"><img src="assets/mini-5.webp" alt=""><b>乔一苇</b><span class="ti">第 63 页那只手，我画反了</span><span class="sn d">《住在堤上的人》第 63 页画的是我外婆的手。上周翻到她的旧照片才发现画反了，她少一截的是左手食指。</span><span class="at"></span><time>昨天 21:36</time></label><a class="lk" href="inbox.html#m4">打开</a></li><li class="r m5"><input class="vh" type="radio" name="s" id="s-m5" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m5"><img src="assets/mini-2.webp" alt=""><b>贺青</b><span class="ti">1 月 23 日签售，海报要两张</span><span class="sn d">1 月 23 日周六下午两点，祁老师来店里签《盐场的冬天》。椅子借齐了，能坐 40 个人。</span><span class="sn k4">…祁老师来店里签《<mark class="k4">盐场</mark>的冬天》。椅子借齐了，能坐 40 个人。</span><span class="at"></span><time>昨天 10:14</time></label><a class="lk" href="inbox.html#m5">打开</a></li><li class="r m6"><input class="vh" type="radio" name="s" id="s-m6" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m6"><img src="assets/mini-1.webp" alt=""><b>俞乐</b><span class="ti">桌签多裁了 6 张</span><span class="sn d">书展桌签要 10 张，我看成 16 张，多裁了 6 张。纸是普通的 160 克，没浪费好纸。</span><span class="at"></span><time>12月21日 周一 18:20</time></label><a class="lk" href="inbox.html#m6">打开</a></li><li class="r m7"><input class="vh" type="radio" name="s" id="s-m7" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m7"><img src="assets/mini-1.webp" alt=""><b>邱棉</b><span class="ti">小样三张，你挑一张</span><span class="sn d">《住在堤上的人》封面小样画了三张，在附件里。第一张是堤，第二张是晾着的渔网，第三张只有一扇窗。</span><span class="sn k1">《住在堤上的人》<mark class="k1">封面</mark>小样画了三张，在附件里。第一张是堤，第二张是晾着的渔网，第三张只有一扇窗。</span><span class="at"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件<i>，5.2 MB</i></span><time>12月21日 周一 16:52</time></label><a class="lk" href="inbox.html#m7">打开</a></li><li class="r m8"><input class="vh" type="radio" name="s" id="s-m8" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m8"><img src="assets/mini-1.webp" alt=""><b>邹敏</b><span class="ti">两张稿费单等你<mark class="k3">签字</mark></span><span class="sn d">十二月两张稿费单：邱棉，插图 8 张，每张 400 元，3200 元；乔一苇，预付稿酬 5000 元。合计 8200 元。</span><span class="sn k3">…打出来<mark class="k3">签字</mark>，放我桌上的蓝夹子。周四下午我一起送去打款。</span><span class="at"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件<i>，0.4 MB</i></span><time>12月21日 周一 09:30</time></label><a class="lk" href="inbox.html#m8">打开</a></li><li class="r m9"><input class="vh" type="radio" name="s" id="s-m9" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m9"><img src="assets/mini-1.webp" alt=""><b>宋栀</b><span class="ti">《<mark class="k4">盐场</mark>的冬天》三校看完了</span><span class="sn d">三校看完了，错字 11 处，都标黄了。第 88 页图注把“卤水”写成“露水”，是我自己打的，脸红。</span><span class="sn k4">三校看完了，错字 11 处，都标黄了。第 88 页图注把“卤水”写成“露水”，是我自己打的，脸红。</span><span class="at"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件<i>，12.4 MB</i></span><time>12月18日 周五 17:40</time></label><a class="lk" href="inbox.html#m9">打开</a></li><li class="r t6"><input class="vh" type="radio" name="s" id="s-t6" autocomplete="off" aria-label="在水面上指出这封"><label for="s-t6"><img src="assets/mini-3.webp" alt=""><b>梁满仓</b><span class="ti">回：《<mark class="k4">盐场</mark>的冬天》<mark class="k1">封面</mark>想换<mark class="k2">棉纹纸</mark></span><span class="sn d">你算得对，一张出 4 个。2000 册要 500 张，加放 60 张，一共 560 张，2576 元，比第一次报的还省 828 </span><span class="sn k1">你算得对，一张出 4 个。2000 册要 500 张，加放 60 张，一共 560 张，2576 元，比第一次报的还省 828 </span><span class="sn k2">你算得对，一张出 4 个。2000 册要 500 张，加放 60 张，一共 560 张，2576 元，比第一次报的还省 828 </span><span class="sn k4">你算得对，一张出 4 个。2000 册要 500 张，加放 60 张，一共 560 张，2576 元，比第一次报的还省 828 </span><span class="at"></span><time>12月18日 周五 15:30</time></label><a class="lk" href="thread.html#t6">打开</a></li><li class="r m10"><input class="vh" type="radio" name="s" id="s-m10" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m10"><img src="assets/mini-6.webp" alt=""><b>祁远帆</b><span class="ti">底片重扫好了，扉页用哪张</span><span class="sn d">12 张底片都重扫了，原图太大发不了邮件，刻成两张盘，快递 19 号到你们前台。附件是小样。</span><span class="at"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件<i>，8.6 MB</i></span><time>12月17日 周四 20:11</time></label><a class="lk" href="inbox.html#m10">打开</a></li><li class="r m11"><input class="vh" type="radio" name="s" id="s-m11" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m11"><img src="assets/mini-1.webp" alt=""><b>廖白</b><span class="ti">560 张<mark class="k2">棉纹纸</mark>明天到印厂</span><span class="sn d">石桥湾印厂要的 560 张棉纹纸今天下午装车，明天上午到。300 克，短纹，和你手上的样张是同一批。</span><span class="sn k2">石桥湾印厂要的 560 张<mark class="k2">棉纹纸</mark>今天下午装车，明天上午到。300 克，短纹，和你手上的样张是同一批。</span><span class="at"></span><time>12月17日 周四 15:02</time></label><a class="lk" href="inbox.html#m11">打开</a></li><li class="r m12"><input class="vh" type="radio" name="s" id="s-m12" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m12"><img src="assets/mini-2.webp" alt=""><b>程见山</b><span class="ti">妈的手机换了</span><span class="sn d">妈的旧手机充不进电，我周日给她换了一个，字调到最大，还教她写邮件。</span><span class="at"></span><time>12月15日 周二 22:05</time></label><a class="lk" href="inbox.html#m12">打开</a></li><li class="r t5"><input class="vh" type="radio" name="s" id="s-t5" autocomplete="off" aria-label="在水面上指出这封"><label for="s-t5"><img src="assets/mini-1.webp" alt=""><b>我<small>给梁满仓</small></b><span class="ti">回：《<mark class="k4">盐场</mark>的冬天》<mark class="k1">封面</mark>想换<mark class="k2">棉纹纸</mark></span><span class="sn d">还换。勒口不要了，封面展开变成 441 × 291 毫米。我算着转过方向一张能出 4 个，你核一下张数和价钱。</span><span class="sn k1">…<mark class="k1">封面</mark>展开变成 441 × 291 毫米。我算着转过方向一张能出 4 个，你核一下张数和价钱。</span><span class="sn k2">还换。勒口不要了，<mark class="k1">封面</mark>展开变成 441 × 291 毫米。我算着转过方向一张能出 4 个，你核一下张数和价钱。</span><span class="sn k4">还换。勒口不要了，<mark class="k1">封面</mark>展开变成 441 × 291 毫米。我算着转过方向一张能出 4 个，你核一下张数和价钱。</span><span class="at"></span><time>12月15日 周二 14:50</time></label><a class="lk" href="thread.html#t5">打开</a></li><li class="r t4"><input class="vh" type="radio" name="s" id="s-t4" autocomplete="off" aria-label="在水面上指出这封"><label for="s-t4"><img src="assets/mini-3.webp" alt=""><b>梁满仓</b><span class="ti">回：《<mark class="k4">盐场</mark>的冬天》<mark class="k1">封面</mark>想换<mark class="k2">棉纹纸</mark></span><span class="sn d">裂了。这批棉纹纸的纹路顺着 787 毫米那边，照我原来的排法，书脊正好把纹路压断，折三次就露白。</span><span class="sn k1">裂了。这批<mark class="k2">棉纹纸</mark>的纹路顺着 787 毫米那边，照我原来的排法，书脊正好把纹路压断，折三次就露白。</span><span class="sn k2">…这批<mark class="k2">棉纹纸</mark>的纹路顺着 787 毫米那边，照我原来的排法，书脊正好把纹路压断，折三次就露白。</span><span class="sn k4">裂了。这批<mark class="k2">棉纹纸</mark>的纹路顺着 787 毫米那边，照我原来的排法，书脊正好把纹路压断，折三次就露白。</span><span class="at"></span><time>12月14日 周一 11:08</time></label><a class="lk" href="thread.html#t4">打开</a></li><li class="r m13"><input class="vh" type="radio" name="s" id="s-m13" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m13"><img src="assets/mini-1.webp" alt=""><b>祁远帆</b><span class="ti">合同签好寄回去了</span><span class="sn d">合同签了两份，我留一份，另一份昨天寄出，扫描件先给你。第 5 条写的样书 20 本，我没意见。</span><span class="at"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件<i>，2.1 MB</i></span><time>12月11日 周五 10:26</time></label><a class="lk" href="inbox.html#m13">打开</a></li><li class="r t3"><input class="vh" type="radio" name="s" id="s-t3" autocomplete="off" aria-label="在水面上指出这封"><label for="s-t3"><img src="assets/mini-1.webp" alt=""><b>我<small>给梁满仓</small></b><span class="ti">回：《<mark class="k4">盐场</mark>的冬天》<mark class="k1">封面</mark>想换<mark class="k2">棉纹纸</mark></span><span class="sn d">就用棉纹纸，740 张、3404 元，社里批了。</span><span class="sn k1">…<mark class="k1">封面</mark>底色深，裂一道白口子就全看见了。</span><span class="sn k2">就用<mark class="k2">棉纹纸</mark>，740 张、3404 元，社里批了。</span><span class="sn k4">就用<mark class="k2">棉纹纸</mark>，740 张、3404 元，社里批了。</span><span class="at"></span><time>12月10日 周四 09:25</time></label><a class="lk" href="thread.html#t3">打开</a></li><li class="r m14"><input class="vh" type="radio" name="s" id="s-m14" autocomplete="off" aria-label="在水面上指出这封"><label for="s-m14"><img src="assets/mini-1.webp" alt=""><b>何师傅</b><span class="ti">28 号上午停电两小时</span><span class="sn d">12 月 28 日周一上午 9 点到 11 点换楼里的电表，停电两小时，电梯也停。</span><span class="at"></span><time>12月10日 周四 09:00</time></label><a class="lk" href="inbox.html#m14">打开</a></li><li class="r t2"><input class="vh" type="radio" name="s" id="s-t2" autocomplete="off" aria-label="在水面上指出这封"><label for="s-t2"><img src="assets/mini-3.webp" alt=""><b>梁满仓</b><span class="ti">回：《<mark class="k4">盐场</mark>的冬天》<mark class="k1">封面</mark>想换<mark class="k2">棉纹纸</mark></span><span class="sn d">封面带书脊、勒口和出血，展开 621 × 291 毫米，一张全开出 3 个。2000 册要 667 张，加放 73 张，一共 7</span><span class="sn k1"><mark class="k1">封面</mark>带书脊、勒口和出血，展开 621 × 291 毫米，一张全开出 3 个。2000 册要 667 张，加放 73 张，一共 7</span><span class="sn k2"><mark class="k2">棉纹纸</mark> 4.6 元一张，3404 元。白卡 2.1 元一张，1554 元。换纸多花 1850 元。</span><span class="sn k4"><mark class="k1">封面</mark>带书脊、勒口和出血，展开 621 × 291 毫米，一张全开出 3 个。2000 册要 667 张，加放 73 张，一共 7</span><span class="at"></span><time>12月9日 周三 16:40</time></label><a class="lk" href="thread.html#t2">打开</a></li><li class="r t1"><input class="vh" type="radio" name="s" id="s-t1" autocomplete="off" aria-label="在水面上指出这封"><label for="s-t1"><img src="assets/mini-1.webp" alt=""><b>我<small>给梁满仓</small></b><span class="ti">《<mark class="k4">盐场</mark>的冬天》<mark class="k1">封面</mark>想换<mark class="k2">棉纹纸</mark></span><span class="sn d">《盐场的冬天》定了，2000 册，成品 210 × 285 毫米，书脊 15 毫米，前后勒口各 90 毫米。封面原来说用 250</span><span class="sn k1">…<mark class="k1">封面</mark>原来说用 250 克白卡，祁老师想换成 300 克<mark class="k2">棉纹纸</mark>，摸着像盐壳。</span><span class="sn k2">…祁老师想换成 300 克<mark class="k2">棉纹纸</mark>，摸着像盐壳。</span><span class="sn k4">《<mark class="k4">盐场</mark>的冬天》定了，2000 册，成品 210 × 285 毫米，书脊 15 毫米，前后勒口各 90 毫米。<mark class="k1">封面</mark>原来说用 250</span><span class="at"></span><time>12月8日 周二 10:12</time></label><a class="lk" href="thread.html#t1">打开</a></li></ul>
+<nav class="nav dark" aria-label="主导航"><a href="inbox.html">收件箱</a><a href="compose.html">写信</a><a href="thread.html">往来</a><a href="search.html" aria-current=page>查信</a></nav>
 </body>
 </html>

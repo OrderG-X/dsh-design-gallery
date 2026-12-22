@@ -1,318 +1,129 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="desktop mac">
 <title>代码评审 · 锻炉 AI 工作台</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="forge.css">
 <style>
-.body { grid-template-columns: 300px minmax(0, 1fr); }
-
-.rv-card { padding: 12px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; }
-.rv-top { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-.rv-top .faint { font-family: var(--font-mono); font-size: var(--fs-12); margin-left: auto; }
-.rv-card h2 { font-size: var(--fs-14); line-height: 1.45; }
-.rv-stats { display: grid; gap: 6px; }
-.rv-stats div { display: flex; align-items: center; gap: 8px; font-size: var(--fs-12); color: var(--muted); white-space: nowrap; }
-.rv-stats div b { margin-left: auto; font-weight: 500; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text); }
-.rv-stats svg.i { color: var(--faint); }
-.rv-stats .okc svg.i { color: var(--ok); }
-.rv-stats .acc svg.i { color: var(--accent); }
-
-.ftree { display: grid; gap: 1px; }
-.fdir {
-  height: 28px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 8px 0 6px;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: var(--fs-12);
-  white-space: nowrap;
-}
-.fdir svg.i { color: var(--faint); }
-.frow {
-  height: 30px;
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr) auto 18px;
-  align-items: center;
-  gap: 8px;
-  padding: 0 8px 0 26px;
-  border-radius: var(--r-sm);
-  white-space: nowrap;
-  position: relative;
-}
-.frow:hover { background: var(--surface-2); }
-.frow.on { background: var(--surface-3); box-shadow: var(--hl); }
-.frow.on::before { content: ""; position: absolute; left: 12px; top: 8px; bottom: 8px; width: 2px; border-radius: 1px; background: var(--accent); }
-.frow svg.i { color: var(--faint); }
-.frow code { color: var(--text); overflow: hidden; text-overflow: ellipsis; }
-.frow .st { font-family: var(--font-mono); font-size: var(--fs-12); font-weight: 600; color: var(--warn); text-align: center; }
-.frow .st.a { color: var(--ok); }
-.frow .seen { color: var(--ok); }
-
-.who { display: grid; gap: 6px; }
-.who div { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 8px; white-space: nowrap; }
-.who div span:nth-child(2) { flex: 1; }
-.who small { font-size: var(--fs-12); }
-
-.main { display: grid; grid-template-rows: auto auto minmax(0, 1fr) 240px; min-height: 0; min-width: 0; background: var(--surface); }
-.rh { padding: 12px 20px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
-.rh-l { flex: 1; min-width: 0; display: grid; gap: 6px; }
-.rh h1 { font-size: var(--fs-16); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
-.rh h1 .faint { font-family: var(--font-mono); font-size: var(--fs-14); font-weight: 500; }
-.rh-meta { display: flex; align-items: center; gap: 8px; font-size: var(--fs-12); color: var(--muted); white-space: nowrap; }
-.rh-meta .arrow { color: var(--faint); }
-.rh-act { display: flex; gap: 8px; }
-
-.fbar {
-  height: 44px;
-  padding: 0 12px 0 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-2);
-  white-space: nowrap;
-}
-.fbar code { font-size: var(--fs-13); color: var(--text); }
-.fbar .sp { flex: 1; }
-.seg { display: flex; padding: 2px; gap: 2px; border-radius: 7px; background: var(--surface); border: 1px solid var(--line); }
-.seg button { height: 24px; padding: 0 10px; border-radius: 5px; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-12); }
-.seg button.on { background: var(--surface-3); color: var(--text); box-shadow: var(--hl); }
-.viewed { height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--ok-line); background: var(--ok-soft); color: var(--ok); display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-12); }
-
-.diff {
-  background: var(--bg-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-13);
-  line-height: 20px;
-  overflow: hidden;
-  min-height: 0;
-  padding-bottom: 6px;
-}
-.ln {
-  display: grid;
-  grid-template-columns: 46px 46px 22px minmax(0, 1fr);
-  white-space: pre;
-  color: var(--text);
-}
-.ln .o, .ln .n { text-align: right; padding-right: 10px; color: var(--diff-num); font-size: var(--fs-12); user-select: none; }
-.ln .s { text-align: center; color: var(--faint); }
-.ln.add { background: var(--diff-add-bg); }
-.ln.add .o, .ln.add .n { background: var(--diff-add-gutter); }
-.ln.add .s { color: var(--diff-add-sign); }
-.ln.del { background: var(--diff-del-bg); }
-.ln.del .o, .ln.del .n { background: var(--diff-del-gutter); }
-.ln.del .s { color: var(--diff-del-sign); }
-.ln.hunk { background: var(--diff-hunk-bg); color: var(--diff-hunk-ink); }
-.ln.hunk .c { padding: 4px 0; }
-.ln.hunk { line-height: 28px; }
-.ln.hunk .c { padding: 0; }
-.ln.hl { box-shadow: inset 2px 0 0 var(--accent); }
-.k { color: var(--syn-kw); }
-.f { color: var(--syn-fn); }
-.t { color: var(--syn-type); }
-.q { color: var(--syn-str); }
-.m { color: var(--syn-num); }
-.p { color: var(--syn-prop); }
-.cm { color: var(--syn-com); }
-
-.note {
-  margin: 6px 20px 6px 114px;
-  font-family: var(--font-sans);
-  font-size: var(--fs-13);
-  line-height: 1.5;
-  border: 1px solid var(--accent-line);
-  border-radius: var(--r-lg);
-  background: var(--surface-2);
-  box-shadow: var(--shadow-pop);
-  overflow: hidden;
-}
-.note-h { height: 36px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.note-h b { font-weight: 600; }
-.note-h .faint { font-size: var(--fs-12); margin-left: auto; }
-.note-b { padding: 8px 12px; display: grid; gap: 8px; }
-.note-b p { color: var(--text); }
-.sugg { border-radius: var(--r-sm); background: var(--bg-2); border: 1px solid var(--line); font-family: var(--font-mono); font-size: var(--fs-12); line-height: 20px; padding: 4px 0; }
-.sugg div { white-space: pre; padding: 0 10px; }
-.sugg .add { background: var(--diff-add-bg); color: var(--text); }
-.sugg .add span:first-child { color: var(--diff-add-sign); }
-.note-f { display: flex; align-items: center; gap: 8px; padding: 0 12px 10px; }
-.note-f .faint { margin-left: auto; font-size: var(--fs-12); white-space: nowrap; }
-
-.termp { display: grid; grid-template-rows: 38px minmax(0, 1fr); background: var(--term); border-top: 1px solid var(--line-2); min-height: 0; }
-.term-h { display: flex; align-items: center; gap: 2px; padding: 0 10px 0 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.term-h .tab { height: 28px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; color: var(--muted); font-size: var(--fs-12); }
-.term-h .tab.on { background: var(--surface-2); color: var(--text); box-shadow: var(--hl); }
-.term-h .tab .n { font-family: var(--font-mono); color: var(--faint); }
-.term-h .sp { flex: 1; }
-.term-h .stat-ok { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-size: var(--fs-12); margin-right: 8px; }
-.term-b { padding: 8px 16px; font-family: var(--font-mono); font-size: var(--fs-12); line-height: 20px; color: var(--term-text); overflow: hidden; }
-.term-b div { white-space: pre; display: flex; gap: 10px; }
-.term-b .pr { color: var(--term-prompt); }
-.term-b .dim { color: var(--term-dim); }
-.term-b .ok { color: var(--ok); }
-.term-b .tm { margin-left: auto; color: var(--term-dim); }
-.term-b .row { display: grid; grid-template-columns: 16px 280px minmax(0, 1fr) 64px; gap: 10px; }
-.term-b .row .tm { text-align: right; }
-.term-b .sumr { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
-.term-b .sep { height: 6px; }
-.term-b .cur { display: inline-block; width: 8px; height: 16px; margin-top: 2px; background: var(--term-text); }
+main{display:grid;grid-template-columns:224px minmax(0,1fr) calc(16px + 262*var(--k)) 300px;min-height:calc(100vh - 48px);overflow:clip;isolation:isolate;--z:calc(var(--k)*.62)}
+.files{position:sticky;top:48px;align-self:start;height:calc(100vh - 48px);overflow:auto;padding:18px 0 0;background:#c3c4c1;border-right:2px solid var(--coal);z-index:1}
+.files h2{font-size:14px;padding:0 16px 10px}
+.files ul{list-style:none;border-top:1px solid #8f918e}
+.files li{display:grid;grid-template-columns:minmax(0,1fr) 44px;border-bottom:1px solid #8f918e}
+.f{display:block;padding:9px 0 9px 16px;min-height:58px}
+.f b{display:block;font:650 13.5px/1.4 var(--mono)}
+.f span{font-size:13px}
+.f em{font-style:normal;margin-left:10px;font-weight:650}
+.f:hover,.seen:hover{background:#ffffff4d}
+.files li:has(.f :checked){background:var(--coal);color:var(--white)}
+.files li:has(.f :checked) label:hover{background:#ffffff1c}
+.seen{display:grid;place-items:center}
+.seen i{width:18px;height:18px;border:2px solid currentColor}
+.seen i{position:relative}
+.seen :checked+i::after{content:"";position:absolute;left:4px;top:0;width:6px;height:11px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.files ul{counter-reset:seen}
+.seen :checked{counter-increment:seen}
+.files .sum{padding:12px 16px;font-size:14px}
+.files ul+.sum::after{content:counter(seen)" / 6"}
+.sheet{background:var(--sheet);border-right:2px solid var(--coal);min-width:0;padding-bottom:24px}
+.pr{padding:18px 22px 14px}
+.pr h1{font-size:26px;line-height:1.25;letter-spacing:-.01em}
+.pr p{margin-top:4px;color:var(--mut)}
+.pane{display:none;position:relative}
+body:has(#f-queue:checked) .p-queue,body:has(#f-back:checked) .p-back,body:has(#f-box:checked) .p-box,body:has(#f-svc:checked) .p-svc,body:has(#f-test:checked) .p-test,body:has(#f-doc:checked) .p-doc{display:block}
+.pane h2{display:flex;justify-content:space-between;align-items:center;gap:12px;height:40px;padding:0 22px;font-size:14px;font-weight:650;background:var(--dim);border-block:1px solid var(--line)}
+.pane summary{height:30px;line-height:30px;padding:0 22px 0 74px;font-size:13px;color:var(--mut);list-style:none;text-decoration:underline;text-underline-offset:4px}
+.pane summary::-webkit-details-marker{display:none}
+.pane summary:hover{background:var(--dim);color:var(--coal)}
+.l{display:grid;grid-template-columns:34px 34px 16px minmax(0,1fr);min-height:22px;font:13px/22px var(--mono);padding-right:8px}
+.l small{text-align:right;color:var(--mut);font-size:12px;user-select:none}
+.l small:nth-child(3){text-align:center;font-size:14px;color:inherit}
+.l code{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.l i{font-style:normal;color:#5b5f5c}
+.l var{font-style:normal;color:#7c300c}
+.l.a{background:var(--white)}
+.l.d{background:#bcbdba;color:#2f3130}
+.l.d var{color:#5f2509}.l.d :is(i,small){color:#3d403e}
+.ok{display:none}
+body:has(#take:checked) .ok{display:revert}
+body:has(#take:checked) .btn.ok{display:inline-flex}
+body:has(#take:checked) .bad{display:none}
+.bug{position:relative}
+.bug .bad{background:var(--coal);margin-right:-2px;padding-right:2px}
+.bug .bad .l{background:none;color:var(--white)}
+.bug .bad small{color:#c4c6c3}
+.bug .bad var{color:#ffb27a}
+.bug .bad::after{content:"";position:absolute;z-index:-2;inset:0 -60px 0 100%;background:var(--coal)}
+.bug .ok .l{background:#fff;box-shadow:inset 0 1px 0 var(--coal)}
+.bug .ok .l+.l{box-shadow:none}
+.bug::before,.bug::after,.pane:not(.p-queue)::before,.pane:not(.p-queue)::after{content:"";position:absolute;z-index:-1;left:100%;pointer-events:none}
+.bug::before,.pane::before{margin:calc(-824*var(--z)) 0 0 calc(16px - 293*var(--z));width:calc(936*var(--z));height:calc(1664*var(--z));background:url(assets/slab.webp) 0 0/100% 100%}
+.bug::after,.pane::after{margin:calc((316 - 824)*var(--z)) 0 0 calc(16px + (301 - 293)*var(--z));width:calc(333*var(--z));height:calc(984*var(--z));background:url(assets/mend.webp) 0 0/100% 100%;opacity:0;transition:opacity .5s}
+.bug::before,.bug::after{top:50%}
+.pane:not(.p-queue)::before,.pane:not(.p-queue)::after{top:411px}
+body:has(#take:checked) :is(.bug,.pane)::after{opacity:1}
+.fix{grid-column:4;position:sticky;top:48px;align-self:start;height:calc(100vh - 48px);overflow:auto;padding:22px 24px 20px 4px;display:flex;flex-direction:column}
+.fix h2{font-size:24px;line-height:1.25;letter-spacing:-.01em}
+.fix p{margin-top:8px}
+.fix ol{list-style:none;margin-top:12px;border-top:2px solid var(--coal)}
+.fix li{display:grid;grid-template-columns:30px 1fr;padding:7px 0;border-bottom:1px solid #6f7170;font-size:14px;line-height:1.45}
+.fix li span{font:650 13px/20px var(--mono)}
+.fix .btn{margin-top:14px;width:100%}
+.jump{display:none}
+body:not(:has(#f-queue:checked)) .jump{display:flex}
+.t{margin-top:auto;padding-top:18px}
+.t h3{display:flex;align-items:baseline;gap:8px;font-size:15px}
+.t h3 b{font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ticks{position:relative;height:18px;margin-top:8px}
+.ticks::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--coal) 0 calc(100%/42 - 2.5px),transparent 0 calc(100%/42));clip-path:inset(0 calc(100%/42) 0 0)}
+.ticks::after{content:"";position:absolute;inset:0 2.5px 0 calc(100%*41/42 - 1px);border:1.5px solid var(--coal)}
+body:has(#take:checked) .ticks::before{clip-path:none}
+body:has(#take:checked) .ticks::after{display:none}
+.bank{margin-top:22px;font-size:14px}
+.bank caption{text-align:left;font-weight:650;padding-bottom:4px}
+.bank td{padding:6px 0;border-top:1px solid #6f7170}
+.bank td:last-child{text-align:right;white-space:nowrap}
+.bank td code{font-size:13px}
+.bank td small{display:block;font-size:13px}
+.bank tr:last-child td{border-top:2px solid var(--coal);font-weight:650}
+.t p{font-size:14px;line-height:1.45}
+.no{background:none;color:var(--coal);box-shadow:inset 0 0 0 2px #55585699;cursor:default;font-weight:500}
+.no:hover{background:none}
+.merged{display:none}
+body:has(#take:checked):has(#merge:checked) .merged{display:revert}
+body:has(#take:checked):has(#merge:checked) .btn.merged{display:inline-flex}
+body:has(#take:checked):has(#merge:checked) :is(.open,.undo){display:none}
+@media(max-height:860px){.fix{padding-block:14px 12px}.fix p{margin-top:5px;line-height:1.5}.fix ol{margin-top:8px}.fix li{padding:4px 0}.fix .btn{margin-top:9px}.bank{margin-top:13px}.bank td{padding:3px 0;line-height:1.4}.t{padding-top:10px}.t h3 b{font-size:28px}.ticks{height:14px;margin-top:5px}}
+@media(max-width:1300px){main{grid-template-columns:196px minmax(0,1fr) calc(16px + 262*var(--k)) 262px}.fix{padding-right:18px}.fix h2{font-size:21px}.pr h1{font-size:23px}.f{padding-left:12px}.files h2,.files .sum{padding-inline:12px}}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,1fr) calc(14px + 262*var(--k)) 250px}.fix{padding-right:14px}.fix h2{font-size:19px}.files{grid-column:1;position:static;height:auto;border-right:2px solid var(--coal);padding-top:12px}.files ul{display:grid;grid-template-columns:repeat(3,1fr)}.files li{border-right:1px solid #8f918e}.f{min-height:52px;padding:6px 0 6px 10px}.f b{font-size:12.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f em{margin-left:6px}.files .sum{padding-block:6px}.files h2{padding-bottom:6px}.sheet{grid-column:1}.fix{grid-column:3;grid-row:1/3}.pr{padding-top:12px}main{grid-template-rows:auto 1fr}}
 </style>
 </head>
 <body>
-<div class="win">
-  <header class="titlebar">
-    <div class="tb-left">
-      <div class="brand"><span class="brand-mark"><svg class="i solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h13c.3 2.3 2.2 3.8 5 3.8v2.2h-5.2L14 15v2.5h3V20H7v-2.5h3V15l-2.2-2.5H6.5A3.5 3.5 0 0 1 3 9z"/></svg></span>锻炉</div>
-      <span class="tb-sep"></span>
-      <a class="ws-switch" href="#"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 8 4v9l-8 4-8-4v-9z"/><path d="m4 7.5 8 4 8-4M12 11.5v9"/></svg>forge-core<span class="br">main</span><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></a>
-    </div>
-    <nav class="tabs" aria-label="主导航">
-      <a href="workspace.html"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4 20z"/></svg>智能体对话</a>
-      <a class="on" href="review.html"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M6 8.4V21"/><path d="M18 15.6V10a3 3 0 0 0-3-3h-4.5"/><path d="M12.8 4.6 10.4 7l2.4 2.4"/></svg>代码评审</a>
-      <a href="fleet.html"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>模型编排</a>
-    </nav>
-    <div class="tb-right">
-      <button class="cmd" type="button"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>搜索或运行命令</span><kbd class="kbd">⌘K</kbd></button>
-      <button class="ibtn" type="button" aria-label="通知"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 16v-5a5.5 5.5 0 0 1 11 0v5l1.5 2h-14z"/><path d="M10 20.5h4"/></svg><i class="pip"></i></button>
-      <button class="ibtn" type="button" aria-label="偏好设置"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17.5 7H20M4 17h3.5M12 17h8"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="9.8" cy="17" r="2.2"/></svg></button>
-      <span class="avatar">林</span>
-    </div>
-  </header>
-
-  <div class="body">
-    <aside class="side">
-      <nav class="nav" aria-label="侧栏导航">
-        <a href="workspace.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4 20z"/></svg>智能体对话<span class="n">6</span></a>
-        <a class="on" href="review.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M6 8.4V21"/><path d="M18 15.6V10a3 3 0 0 0-3-3h-4.5"/><path d="M12.8 4.6 10.4 7l2.4 2.4"/></svg>代码评审<span class="n hot">3</span></a>
-        <a href="fleet.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>模型编排<span class="n">8</span></a>
-      </nav>
-
-      <div class="rv-card">
-        <div class="rv-top"><span class="chip acc"><i class="ring"></i>实时草稿评审</span><span class="faint">#128</span></div>
-        <h2>计费重试队列改为指数退避</h2>
-        <div class="rv-stats">
-          <div><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M13.5 3.5v4.5h4.5"/></svg>变更文件<b>6 个</b></div>
-          <div><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/></svg>增删行数<b><span class="add">+188</span> <span class="del">−47</span></b></div>
-          <div class="acc"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.6 4.3 2.7 6.4 7 7-4.3.6-6.4 2.7-7 7-.6-4.3-2.7-6.4-7-7 4.3-.6 6.4-2.7 7-7z"/></svg>锻炉预审<b>1 条建议 · 0 阻断</b></div>
-          <div class="okc"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.6 2.6 5-5.4"/></svg>自动测试<b>42 / 42 通过</b></div>
-        </div>
-      </div>
-
-      <div class="ftree">
-        <div class="sec-h">变更文件<button class="ibtn" type="button" aria-label="筛选"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16l-6 7v6l-4-2v-4z"/></svg></button></div>
-        <div class="fdir"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>src/billing</div>
-        <a class="frow on" href="#"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M13.5 3.5v4.5h4.5"/></svg><code>retry_queue.ts</code><span class="stat"><span class="add">+84</span><span class="del">−31</span></span><span class="st">M</span></a>
-        <a class="frow" href="#"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M13.5 3.5v4.5h4.5"/></svg><code>dead_letter.ts</code><span class="stat"><span class="add">+46</span><span class="del">−0</span></span><span class="st a">A</span></a>
-        <a class="frow" href="#"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M13.5 3.5v4.5h4.5"/></svg><code>idempotency.ts</code><span class="stat"><span class="add">+21</span><span class="del">−4</span></span><span class="st">M</span></a>
-        <a class="frow" href="#"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M13.5 3.5v4.5h4.5"/></svg><code>billing.service.ts</code><span class="stat"><span class="add">+9</span><span class="del">−12</span></span><span class="st">M</span></a>
-        <div class="fdir"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>tests/billing</div>
-        <a class="frow" href="#"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M13.5 3.5v4.5h4.5"/></svg><code>retry.spec.ts</code><span class="stat"><span class="add">+12</span><span class="del">−0</span></span><span class="st">M</span></a>
-        <div class="fdir"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>docs/adr</div>
-        <a class="frow" href="#"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2 2 0 0 1 7 3.5h12v14H7a2 2 0 0 0-2 2z"/><path d="M5 19.5a2 2 0 0 0 2 2h12v-4"/></svg><code>0042-退避策略.md</code><span class="stat"><span class="add">+16</span><span class="del">−0</span></span><span class="st a">A</span></a>
-      </div>
-
-      <div class="side-foot">
-        <div class="who">
-          <div class="sec-h">评审人</div>
-          <div><span class="avatar sm">林</span><span>林舟</span><small class="faint">待评审</small></div>
-          <div><span class="avatar sm forge"><svg class="i solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h13c.3 2.3 2.2 3.8 5 3.8v2.2h-5.2L14 15v2.5h3V20H7v-2.5h3V15l-2.2-2.5H6.5A3.5 3.5 0 0 1 3 9z"/></svg></span><span>锻炉审阅</span><small class="add">已预审</small></div>
-        </div>
-      </div>
-    </aside>
-
-    <main class="main">
-      <div class="rh">
-        <div class="rh-l">
-          <h1>计费重试队列改为指数退避<span class="faint">#128</span><span class="chip acc">待评审</span></h1>
-          <div class="rh-meta">
-            <span class="avatar sm forge"><svg class="i solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h13c.3 2.3 2.2 3.8 5 3.8v2.2h-5.2L14 15v2.5h3V20H7v-2.5h3V15l-2.2-2.5H6.5A3.5 3.5 0 0 1 3 9z"/></svg></span>计费重构员 发起于 14:08
-            <span class="chip mono"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="5.5" r="2.2"/><circle cx="6.5" cy="18.5" r="2.2"/><circle cx="17.5" cy="7.5" r="2.2"/><path d="M6.5 7.7v8.6"/><path d="M17.5 9.7c0 4.3-5 4.3-9.3 7.2"/></svg>agent/billing-retry</span><span class="arrow"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5"/></svg></span><span class="chip mono">main</span>
-            <span>· 3 次提交 · 由会话「重构计费重试队列」生成</span>
-          </div>
-        </div>
-        <div class="rh-act">
-          <a class="btn" href="workspace.html"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4 20z"/></svg>回到会话</a>
-          <button class="btn" type="button"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 4.5 9.5l5-5"/><path d="M4.5 9.5h9.5a6 6 0 0 1 6 6v3.5"/></svg>请求修改</button>
-          <button class="btn pri" type="button"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="5.5" r="2.2"/><circle cx="6.5" cy="18.5" r="2.2"/><circle cx="17.5" cy="12" r="2.2"/><path d="M6.5 7.7v8.6M6.5 7.7c0 3 3.5 4.3 8.8 4.3"/></svg>批准并合并</button>
-        </div>
-      </div>
-
-      <div class="fbar">
-        <svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M13.5 3.5v4.5h4.5"/></svg><code>src/billing/retry_queue.ts</code>
-        <span class="stat"><span class="add">+84</span><span class="del">−31</span></span>
-        <span class="sp"></span>
-        <div class="seg"><button class="on" type="button"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><path d="M3.5 12h17"/></svg>统一</button><button type="button"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><path d="M12 4.5v15"/></svg>分栏</button></div>
-        <button class="viewed" type="button"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已查看</button>
-        <button class="ibtn" type="button" aria-label="复制路径"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V5.5a1.5 1.5 0 0 0-1.5-1.5H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5h3"/></svg></button>
-        <button class="ibtn" type="button" aria-label="更多"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></svg></button>
-      </div>
-
-      <div class="diff">
-        <div class="ln hunk"><span class="o"></span><span class="n"></span><span class="s"></span><span class="c">@@ -18,12 +18,19 @@ export class RetryQueue {</span></div>
-        <div class="ln del"><span class="o">19</span><span class="n"></span><span class="s">−</span><span class="c">  <span class="k">private</span> <span class="p">timer</span> = <span class="f">setInterval</span>(() =&gt; <span class="k">this</span>.<span class="f">poll</span>(), <span class="m">5_000</span>)</span></div>
-        <div class="ln add"><span class="o"></span><span class="n">19</span><span class="s">+</span><span class="c">  <span class="k">private readonly</span> <span class="p">base</span> = <span class="m">2_000</span>       <span class="cm">// 首次重试间隔</span></span></div>
-        <div class="ln add"><span class="o"></span><span class="n">20</span><span class="s">+</span><span class="c">  <span class="k">private readonly</span> <span class="p">cap</span> = <span class="m">300_000</span>      <span class="cm">// 退避上限 5 分钟</span></span></div>
-        <div class="ln"><span class="o">20</span><span class="n">21</span><span class="s"> </span><span class="c">  <span class="k">async</span> <span class="f">enqueue</span>(job: <span class="t">ChargeJob</span>) {</span></div>
-        <div class="ln del"><span class="o">21</span><span class="n"></span><span class="s">−</span><span class="c">    <span class="k">this</span>.<span class="p">pending</span>.<span class="f">push</span>(job)</span></div>
-        <div class="ln add"><span class="o"></span><span class="n">22</span><span class="s">+</span><span class="c">    <span class="k">const</span> key = <span class="f">idempotencyKey</span>(job.<span class="p">orderId</span>, job.<span class="p">batchId</span>)</span></div>
-        <div class="ln add"><span class="o"></span><span class="n">23</span><span class="s">+</span><span class="c">    <span class="k">if</span> (<span class="k">await this</span>.<span class="p">ledger</span>.<span class="f">has</span>(key)) <span class="k">return</span></span></div>
-        <div class="ln add"><span class="o"></span><span class="n">24</span><span class="s">+</span><span class="c">    <span class="k">await this</span>.<span class="f">schedule</span>(job, <span class="m">0</span>)</span></div>
-        <div class="ln"><span class="o">22</span><span class="n">25</span><span class="s"> </span><span class="c">  }</span></div>
-        <div class="ln add"><span class="o"></span><span class="n">26</span><span class="s">+</span><span class="c">  <span class="k">private</span> <span class="f">delayFor</span>(attempt: <span class="t">number</span>) {</span></div>
-        <div class="ln add"><span class="o"></span><span class="n">27</span><span class="s">+</span><span class="c">    <span class="k">const</span> raw = <span class="t">Math</span>.<span class="f">min</span>(<span class="k">this</span>.<span class="p">cap</span>, <span class="k">this</span>.<span class="p">base</span> * <span class="m">2</span> ** attempt)</span></div>
-        <div class="ln add hl"><span class="o"></span><span class="n">28</span><span class="s">+</span><span class="c">    <span class="k">return</span> raw * (<span class="m">0.8</span> + <span class="t">Math</span>.<span class="f">random</span>() * <span class="m">0.4</span>)</span></div>
-
-        <div class="note">
-          <div class="note-h"><span class="avatar sm forge"><svg class="i solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h13c.3 2.3 2.2 3.8 5 3.8v2.2h-5.2L14 15v2.5h3V20H7v-2.5h3V15l-2.2-2.5H6.5A3.5 3.5 0 0 1 3 9z"/></svg></span><b>锻炉审阅</b><span class="chip acc">建议 · 可测试性</span><span class="chip mono plain">第 28 行</span><span class="faint">2 分钟前</span></div>
-          <div class="note-b">
-            <p>抖动直接调用了全局随机数，单测里的退避时间无法复现。建议把随机源注入构造函数，测试时传入固定种子。</p>
-            <div class="sugg">
-              <div class="add"><span>+ </span><span class="k">constructor</span>(<span class="k">private readonly</span> <span class="p">rand</span>: () =&gt; <span class="t">number</span> = <span class="t">Math</span>.<span class="f">random</span>) {}</div>
-              <div class="add"><span>+ </span>    <span class="k">return</span> raw * (<span class="m">0.8</span> + <span class="k">this</span>.<span class="f">rand</span>() * <span class="m">0.4</span>)</div>
-            </div>
-          </div>
-          <div class="note-f">
-            <button class="btn pri sm" type="button"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 11-11M14 4v3M19.5 9.5h-3M17.8 5.8l-2 2"/></svg>应用建议</button>
-            <button class="btn sm" type="button"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 4.5 9.5l5-5"/><path d="M4.5 9.5h9.5a6 6 0 0 1 6 6v3.5"/></svg>回复</button>
-            <button class="btn ghost sm" type="button">忽略</button>
-            <span class="faint">应用后会自动重跑相关单测</span>
-          </div>
-        </div>
-
-        <div class="ln add"><span class="o"></span><span class="n">29</span><span class="s">+</span><span class="c">  }</span></div>
-      </div>
-
-      <section class="termp">
-        <div class="term-h">
-          <button class="tab on" type="button"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6M10 3.5v5.5L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3.5"/><path d="M7.4 15h9.2"/></svg>测试输出</button>
-          <button class="tab" type="button"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></svg>终端</button>
-          <button class="tab" type="button"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 19.5h18z"/><path d="M12 10v4.2M12 17h.01"/></svg>问题<span class="n">0</span></button>
-          <span class="sp"></span>
-          <span class="stat-ok"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.6 2.6 5-5.4"/></svg>全部通过 · 3.84 秒</span>
-          <button class="ibtn" type="button" aria-label="重新运行"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11.5A7.5 7.5 0 0 1 17.6 7l2 2"/><path d="M19.8 4.5V9h-4.5"/><path d="M19.5 12.5A7.5 7.5 0 0 1 6.4 17l-2-2"/><path d="M4.2 19.5V15h4.5"/></svg></button>
-          <button class="ibtn" type="button" aria-label="收起面板"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></button>
-        </div>
-        <div class="term-b">
-          <div><span class="pr">wt-03 ❯</span><span>forge test billing --reporter compact</span></div>
-          <div class="row"><span class="ok">✓</span><span>retry_queue › 首次失败 2 秒后重试</span><span class="dim">退避基数</span><span class="tm">12 ms</span></div>
-          <div class="row"><span class="ok">✓</span><span>retry_queue › 退避不超过 5 分钟上限</span><span class="dim">第 8 次仍为 300 000 ms</span><span class="tm">4 ms</span></div>
-          <div class="row"><span class="ok">✓</span><span>retry_queue › 第 6 次失败转入死信</span><span class="dim">dlq.size = 1</span><span class="tm">9 ms</span></div>
-          <div class="row"><span class="ok">✓</span><span>idempotency › 同一订单批次只扣费一次</span><span class="dim">重复请求返回首单结果</span><span class="tm">6 ms</span></div>
-          <div class="row"><span class="ok">✓</span><span>dead_letter › 人工重放后清除死信标记</span><span class="dim">另有 37 个用例通过</span><span class="tm">11 ms</span></div>
-          <div class="sep"></div>
-          <div class="sumr"><span class="dim">测试文件</span><span><span class="ok">4 通过</span> <span class="dim">(4)</span></span></div>
-          <div class="sumr"><span class="dim">用例</span><span><span class="ok">42 通过</span> <span class="dim">(42) · 0 失败 · 0 跳过</span></span></div>
-          <div class="sumr"><span class="dim">耗时</span><span>3.84 s <span class="dim">（准备 0.61 s · 执行 3.23 s）</span></span></div>
-        </div>
-      </section>
-    </main>
-  </div>
-</div>
+<header class="bar"><a class="brand" href="fleet.html" aria-label="锻炉，回到炉膛"><svg viewBox="0 0 153 100" fill="currentColor" aria-hidden="true"><path d="M8.3 6.6H10.7Q12.2 6.6 13.2 7.5Q14.2 8.4 14.2 9.6Q14.2 10.8 15.2 11.7Q16.2 12.6 17.7 12.6H19.7Q21.1 12.6 22.1 13.6Q23.1 14.6 23.1 16.1V18.3Q23.1 19.7 22.1 20.8Q21.1 21.8 19.7 21.8H8.3Q6.9 21.8 5.9 20.8Q4.9 19.7 4.9 18.3V10Q4.9 8.6 5.9 7.6Q6.9 6.6 8.3 6.6ZM43.7 10V17.6Q43.7 19 42.7 20Q41.6 21 40.2 21H38.1Q36.6 21 35.6 22Q34.6 23.1 34.6 24.5V29.1Q34.6 30.5 35.6 31.5Q36.6 32.6 38.1 32.6H39.3Q40.7 32.6 41.8 33.6Q42.8 34.6 42.8 36.1V38.3Q42.8 39.7 41.8 40.8Q40.7 41.8 39.3 41.8H38.1Q36.6 41.8 35.6 42.8Q34.6 43.9 34.6 45.3V51.1Q34.6 52.6 35.6 53.6Q36.6 54.7 38.1 54.7H39.3Q40.7 54.7 41.8 55.7Q42.8 56.7 42.8 58.2V60.5Q42.8 61.9 41.8 63Q40.7 64 39.3 64H38.1Q36.6 64 35.6 65Q34.6 66 34.6 67.4V75Q34.6 76.5 35.6 77.5Q36.6 78.6 38.1 78.6H39.3Q40.7 78.6 41.8 79.6Q42.8 80.6 42.8 82V84.3Q42.8 85.7 41.8 86.8Q40.7 87.8 39.3 87.8H38.1Q36.6 87.8 35.6 88.8Q34.6 89.9 34.6 91.3V94.9Q34.6 96.3 33.5 97.3Q32.5 98.4 31 98.4H28.7Q27.3 98.4 26.3 97.3Q25.3 96.3 25.3 94.9V91.3Q25.3 89.9 24.9 88.8Q24.4 87.8 23.9 87.8Q23.3 87.8 22.9 86.8Q22.5 85.7 22.5 84.3V82Q22.5 80.6 22.9 79.6Q23.3 78.6 23.9 78.6Q24.4 78.6 24.9 77.5Q25.3 76.4 25.3 75V15.3Q25.3 13.9 26.3 12.8Q27.3 11.7 28.7 11.7H30.9Q32.3 11.7 33.3 11Q34.3 10.3 34.3 9.2Q34.3 8.1 35.4 7.3Q36.4 6.6 37.8 6.6H40.2Q41.6 6.6 42.7 7.6Q43.7 8.6 43.7 10ZM69.4 10V33.3Q69.4 34.8 69.7 35.8Q70 36.7 70.5 36.7Q71 36.7 71.3 37.7Q71.6 38.7 71.6 40.2V42.6Q71.6 44 71 45Q70.4 46 69.5 46H64.2Q62.8 46 61.9 45Q61 44 61 42.6V19.3Q61 17.9 60.2 16.8Q59.5 15.8 58.6 15.8Q57.6 15.8 56.9 16.8Q56.2 17.9 56.2 19.3V42.6Q56.2 44 55.2 45Q54.3 46 53 46H47.5Q46.7 46 46.2 45Q45.6 44 45.6 42.6V40.2Q45.6 38.8 45.9 37.8Q46.2 36.7 46.6 36.7Q47.1 36.7 47.5 35.7Q47.9 34.7 47.9 33.3V10Q47.9 8.6 48.9 7.6Q49.9 6.6 51.3 6.6H65.9Q67.3 6.6 68.3 7.6Q69.4 8.6 69.4 10ZM9 54.3V42.9Q9 41.5 8.4 40.5Q7.8 39.5 7 39.5Q6.1 39.5 5.5 38.5Q4.9 37.5 4.9 36.1V33.7Q4.9 32.3 5.9 31.2Q6.9 30.2 8.3 30.2H19.7Q21.1 30.2 22.1 31.2Q23.1 32.3 23.1 33.7V36.1Q23.1 37.5 22.4 38.5Q21.7 39.5 20.7 39.5Q19.6 39.5 18.9 40.5Q18.2 41.4 18.2 42.9V54.3Q18.2 55.7 18.9 56.7Q19.6 57.7 20.7 57.7Q21.7 57.7 22.4 58.8Q23.1 59.8 23.1 61.2V63.6Q23.1 65.1 22.4 66.1Q21.7 67.1 20.7 67.1Q19.6 67.1 18.9 68.1Q18.2 69.1 18.2 70.5V85.6Q18.2 87.1 18.9 88.1Q19.6 89.1 20.7 89.1Q21.7 89.1 22.4 90.1Q23.1 91.1 23.1 92.6V94.9Q23.1 96.3 22.1 97.3Q21.1 98.4 19.7 98.4H12.4Q11 98.4 10 97.3Q9 96.3 9 94.9V70.5Q9 69.1 8.4 68.1Q7.8 67.1 7 67.1Q6.1 67.1 5.5 66.1Q4.9 65.1 4.9 63.6V61.2Q4.9 59.8 5.5 58.8Q6.1 57.7 7 57.7Q7.8 57.7 8.4 56.7Q9 55.7 9 54.3ZM51.4 85.5Q51.4 84.2 50.3 82.6L47.9 80.1Q46.9 79 46.2 77.2Q45.6 75.4 45.6 74V64.5Q45.6 63.1 46.6 62Q47.6 61 49 61H51.3Q52.7 61 53.8 62Q54.9 63.1 54.9 64.5V71.2Q54.9 72.7 55.4 74.3Q55.9 75.9 56.7 76.9Q57.5 77.7 58.5 77.7Q59.7 77.7 60.3 76.9Q61.2 75.9 61.8 74.3Q62.3 72.7 62.3 71.2V61.7Q62.3 60.3 61.3 59.2Q60.3 58.2 58.8 58.2H49Q47.5 58.2 46.5 57.2Q45.5 56.2 45.5 54.8V52.5Q45.5 51 46.5 50Q47.5 49 49 49H68.2Q69.6 49 70.6 50Q71.6 51 71.6 52.5V74Q71.6 75.4 70.9 77.1Q70.2 78.8 69.3 80L66.8 82.7Q65.5 84 65.5 85.5Q65.5 86.4 66.1 87.2Q66.7 87.9 67.3 88.2Q68 88.6 69 88.9Q70.3 89.3 71 89.9Q71.6 90.6 71.6 92.6V94.9Q71.6 96.3 70.6 97.3Q69.6 98.4 68.2 98.4H67.7Q66.2 98.4 64.6 97.7Q62.9 96.9 61.9 95.8L60.8 94.5Q59.9 93.4 58.5 93.4Q57.4 93.4 56.1 94.5L55 95.8Q54 96.9 52.3 97.7Q50.6 98.4 49.1 98.4H48.9Q47.4 98.4 46.4 97.3Q45.4 96.3 45.4 94.9V92.6Q45.4 90.6 46.1 89.9Q46.7 89.3 48 88.9Q49 88.6 49.7 88.2Q50.3 87.9 50.9 87.1Q51.4 86.6 51.4 85.5ZM86.1 98.4H84.8Q83.4 98.4 82.4 97.3Q81.4 96.3 81.4 94.9V92.6Q81.4 91.1 81.8 90.1Q82.2 89.1 82.8 89.1Q83.5 89.1 84.4 88.2Q85.3 87.3 85.8 86L88.2 80.5Q88.9 79.2 88.9 78.2Q88.9 77.4 88.3 77.4Q87.3 77.4 84.8 74.5L83.6 72.8Q82.6 71.6 82 69.8Q81.4 67.9 81.4 66.4V14.1Q81.4 12.7 82.4 11.6Q83.4 10.6 84.8 10.6H85.3Q86.8 10.6 87.8 11.6Q88.8 12.7 88.8 14.1V64.6Q88.8 66.2 89.2 67.1Q89.6 68 90.2 68Q90.7 68 91.1 67Q91.5 66.1 91.5 64.6V10Q91.5 8.6 92.5 7.6Q93.5 6.6 94.9 6.6H96.4Q97.8 6.6 98.8 7.6Q99.9 8.6 99.9 10V64.6Q99.9 66.1 100.2 67.1Q100.6 68.1 101.1 68.1Q101.7 68.1 102.1 67.1Q102.5 66.1 102.5 64.6V14.1Q102.5 12.7 103.5 11.6Q104.5 10.6 106 10.6H106.5Q108 10.6 109 11.6Q110 12.7 110 14.1V66.4Q110 67.9 109.4 69.8Q108.8 71.6 107.8 72.8L106.5 74.5Q104 77.4 103.4 77.4Q103 77.4 103 78.1Q103 78.9 103.6 80.6L105.7 85.8Q106.3 87.3 107 88.2Q107.8 89.1 108.5 89.1Q109.1 89.1 109.5 90.1Q110 91.1 110 92.6V94.9Q110 96.3 109 97.3Q108 98.4 106.5 98.4H105.2Q103.8 98.4 102.4 97.5Q101 96.5 100.5 95.2L97.3 87.1Q96.7 85.8 95.9 85.8Q95.2 85.8 94.5 87.1L90.9 95.2Q90.4 96.5 89 97.5Q87.6 98.4 86.1 98.4ZM118.7 11H135.3Q136.8 11 137.8 10.3Q138.8 9.7 138.8 8.9Q138.8 8 139.9 7.3Q140.9 6.6 142.4 6.6H144.7Q146.4 6.6 147.2 7.4Q148 8.2 148 9.6Q148 12.1 145.7 14.4L143.2 16.8Q142.1 17.9 140.4 18.6Q138.6 19.3 137.1 19.3H118.7Q117.2 19.3 116.2 18.3Q115.2 17.3 115.2 15.8V14.4Q115.2 13 116.2 12Q117.2 11 118.7 11ZM114.6 98.4Q113.5 98.4 112.8 97.4Q112.1 96.4 112.1 94.9V92.6Q112.1 91.1 112.5 90.1Q113 89.1 113.6 89.1Q114.2 89.1 114.7 88.1Q115.2 87.1 115.2 85.6V27Q115.2 25.5 116.2 24.5Q117.2 23.5 118.7 23.5H144.7Q146.1 23.5 147.1 24.5Q148.1 25.5 148.1 27V66.8Q148.1 68.3 147.4 69.9Q146.6 71.6 145.4 72.7L143.3 74.6Q142.2 75.6 140.4 76.2Q138.6 76.9 137.2 76.9H127.9Q126.5 76.9 125.5 78Q124.4 79 124.4 80.4V87.5Q124.4 88.9 123.7 90.7Q123 92.4 122 93.3L119.5 95.9Q118.6 97 117.1 97.7Q115.6 98.4 114.6 98.4ZM127.9 68.6H135.3Q136.8 68.6 137.8 67.5Q138.8 66.5 138.8 65V35.3Q138.8 33.9 137.8 32.9Q136.8 31.9 135.3 31.9H127.9Q126.5 31.9 125.5 32.9Q124.4 33.9 124.4 35.3V65Q124.4 66.4 125.5 67.5Q126.5 68.6 127.9 68.6Z"/></svg></a><nav aria-label="切换画面"><a href="fleet.html"><i></i>模型编排</a><a href="workspace.html"><i class="mid"></i>智能体对话</a><a href="review.html" aria-current="page"><i class="end"></i>代码评审</a></nav><p class="num">12 月 23 日 周三 14:11<b>林舟</b></p></header>
+<main>
+<nav class="files" aria-label="改动的文件"><h2>6 个文件 <span class="num">+144 −39</span></h2><ul><li><label class="f"><input type="radio" name="f" id="f-queue" checked><b>retry-queue.ts</b><span class="num">+20 −23<em class="bad">有裂口</em><em class="ok">合上了</em></span></label><label class="seen"><input type="checkbox" aria-label="retry-queue.ts 看过了"><i></i></label></li><li><label class="f"><input type="radio" name="f" id="f-back"><b>backoff.ts</b><span class="num">+8 −0</span></label><label class="seen"><input type="checkbox" aria-label="backoff.ts 看过了"><i></i></label></li><li><label class="f"><input type="radio" name="f" id="f-box"><b>failed-box.ts</b><span class="num">+26 −0</span></label><label class="seen"><input type="checkbox" aria-label="failed-box.ts 看过了"><i></i></label></li><li><label class="f"><input type="radio" name="f" id="f-svc"><b>billing-service.ts</b><span class="num">+12 −7</span></label><label class="seen"><input type="checkbox" aria-label="billing-service.ts 看过了"><i></i></label></li><li><label class="f"><input type="radio" name="f" id="f-test"><b>retry.test.ts</b><span class="num">+64 −9</span></label><label class="seen"><input type="checkbox" aria-label="retry.test.ts 看过了"><i></i></label></li><li><label class="f"><input type="radio" name="f" id="f-doc"><b>扣费重试.md</b><span class="num">+14 −0</span></label><label class="seen"><input type="checkbox" aria-label="扣费重试.md 看过了"><i></i></label></li></ul><p class="sum num">看过了 </p></nav>
+<div class="sheet"><div class="pr"><h1>扣费重试改成等待翻倍</h1><p class="num"><span class="open">草稿 #128，圆头锤 14:08 提的，要合进 main</span><span class="merged">#128，林舟 14:11 合进了 main</span></p></div>
+<section class="pane p-queue" aria-label="src/billing/retry-queue.ts"><h2><code>src/billing/retry-queue.ts</code><span class="num"><span class="bad">第 27 到 29 行有裂口</span><span class="ok">第 27 到 29 行合上了</span></span></h2><details><summary>展开前面 23 行：引用、字段和构造函数，+10 −4</summary><div class="l a"><small></small><small>1</small><small>+</small><code><b>import</b> { MAX_RETRIES, waitBefore } <b>from</b> <var>'./backoff.ts'</var></code></div><div class="l a"><small></small><small>2</small><small>+</small><code><b>import</b> <b>type</b> { FailedBox } <b>from</b> <var>'./failed-box.ts'</var></code></div><div class="l"><small>1</small><small>3</small><small></small><code><b>import</b> <b>type</b> { Ledger } <b>from</b> <var>'./ledger.ts'</var></code></div><div class="l"><small>2</small><small>4</small><small></small><code><b>import</b> <b>type</b> { Bank, ChargeJob } <b>from</b> <var>'./types.ts'</var></code></div><div class="l"><small>3</small><small>5</small><small></small><code></code></div><div class="l d"><small>4</small><small></small><small>−</small><code><i>/** 没扣成的订单先排在这里，每 5 秒再扣一次。 */</i></code></div><div class="l a"><small></small><small>6</small><small>+</small><code><b>type</b> Sleep = (ms: number) =&gt; Promise&lt;unknown&gt;</code></div><div class="l a"><small></small><small>7</small><small>+</small><code></code></div><div class="l a"><small></small><small>8</small><small>+</small><code><i>/** 没扣成就等一会儿再扣，等待时间每次翻倍。 */</i></code></div><div class="l"><small>5</small><small>9</small><small></small><code><b>export</b> <b>class</b> RetryQueue {</code></div><div class="l"><small>6</small><small>10</small><small></small><code>  <b>private</b> bank: Bank</code></div><div class="l"><small>7</small><small>11</small><small></small><code>  <b>private</b> book: Ledger</code></div><div class="l d"><small>8</small><small></small><small>−</small><code>  <b>private</b> waiting: ChargeJob[] = []</code></div><div class="l d"><small>9</small><small></small><small>−</small><code>  <b>private</b> timer?: NodeJS.Timeout</code></div><div class="l a"><small></small><small>12</small><small>+</small><code>  <b>private</b> failed: FailedBox</code></div><div class="l a"><small></small><small>13</small><small>+</small><code>  <b>private</b> sleep: Sleep</code></div><div class="l"><small>10</small><small>14</small><small></small><code></code></div><div class="l d"><small>11</small><small></small><small>−</small><code>  <b>constructor</b>(bank: Bank, book: Ledger) {</code></div><div class="l a"><small></small><small>15</small><small>+</small><code>  <b>constructor</b>(bank: Bank, book: Ledger, failed: FailedBox, sleep: Sleep) {</code></div><div class="l"><small>12</small><small>16</small><small></small><code>    <b>this</b>.bank = bank</code></div><div class="l"><small>13</small><small>17</small><small></small><code>    <b>this</b>.book = book</code></div><div class="l a"><small></small><small>18</small><small>+</small><code>    <b>this</b>.failed = failed</code></div><div class="l a"><small></small><small>19</small><small>+</small><code>    <b>this</b>.sleep = sleep</code></div></details><div class="l"><small>14</small><small>20</small><small></small><code>  }</code></div><div class="l"><small>15</small><small>21</small><small></small><code></code></div><div class="l d"><small>16</small><small></small><small>−</small><code>  <b>async</b> poll() {</code></div><div class="l d"><small>17</small><small></small><small>−</small><code>    <b>for</b> (<b>const</b> job <b>of</b> <b>this</b>.waiting.splice(<var>0</var>)) {</code></div><div class="l a"><small></small><small>22</small><small>+</small><code>  <b>async</b> run(job: ChargeJob) {</code></div><div class="l a"><small></small><small>23</small><small>+</small><code>    <b>const</b> { bank, book } = <b>this</b></code></div><div class="l a"><small></small><small>24</small><small>+</small><code>    <b>for</b> (<b>let</b> n = <var>0</var>; n &lt;= MAX_RETRIES; n++) {</code></div><div class="l a"><small></small><small>25</small><small>+</small><code>      <b>if</b> (n &gt; <var>0</var>) <b>await</b> <b>this</b>.sleep(waitBefore(n))</code></div><div class="l"><small>18</small><small>26</small><small></small><code>      <b>try</b> {</code></div><div class="l d"><small>19</small><small></small><small>−</small><code>        <b>const</b> key = <var>`${job.orderId}:${Date.now()}`</var></code></div><div class="l d"><small>20</small><small></small><small>−</small><code>        <b>const</b> paid = <b>await</b> <b>this</b>.bank.charge(job, key)</code></div><div class="l d"><small>21</small><small></small><small>−</small><code>        <b>this</b>.book.record(key, paid)</code></div><div class="l d"><small>22</small><small></small><small>−</small><code>      } <b>catch</b> {</code></div><div class="l d"><small>23</small><small></small><small>−</small><code>        <b>this</b>.waiting.push(job)</code></div><div class="bug" id="crack"><div class="bad"><div class="l a"><small></small><small>27</small><small>+</small><code>        <b>const</b> key = <var>`${job.orderId}:${job.batchId}:${n}`</var></code></div><div class="l a"><small></small><small>28</small><small>+</small><code>        <b>const</b> paid = <b>await</b> bank.charge(job, key)</code></div><div class="l a"><small></small><small>29</small><small>+</small><code>        book.record(key, paid)</code></div></div><div class="ok"><div class="l a"><small></small><small>27</small><small>+</small><code>        <b>const</b> key = <var>`${job.orderId}:${job.batchId}`</var></code></div><div class="l a"><small></small><small>28</small><small>+</small><code>        <b>const</b> paid = book.find(key) ?? <b>await</b> bank.charge(job, key)</code></div><div class="l a"><small></small><small>29</small><small>+</small><code>        book.recordOnce(key, paid)</code></div></div></div><div class="l a"><small></small><small>30</small><small>+</small><code>        <b>return</b></code></div><div class="l a"><small></small><small>31</small><small>+</small><code>      } <b>catch</b> (error) {</code></div><div class="l a"><small></small><small>32</small><small>+</small><code>        <b>if</b> (n === MAX_RETRIES) <b>this</b>.failed.put(job, error)</code></div><div class="l"><small>24</small><small>33</small><small></small><code>      }</code></div><div class="l"><small>25</small><small>34</small><small></small><code>    }</code></div><div class="l"><small>26</small><small>35</small><small></small><code>  }</code></div><div class="l d"><small>27</small><small></small><small>−</small><code></code></div><div class="l d"><small>28</small><small></small><small>−</small><code>  start() {</code></div><div class="l d"><small>29</small><small></small><small>−</small><code>    <b>this</b>.timer = setInterval(() =&gt; <b>this</b>.poll(), <var>5_000</var>)</code></div><div class="l d"><small>30</small><small></small><small>−</small><code>  }</code></div><div class="l d"><small>31</small><small></small><small>−</small><code></code></div><div class="l d"><small>32</small><small></small><small>−</small><code>  stop() {</code></div><div class="l d"><small>33</small><small></small><small>−</small><code>    clearInterval(<b>this</b>.timer)</code></div><div class="l d"><small>34</small><small></small><small>−</small><code>  }</code></div><div class="l d"><small>35</small><small></small><small>−</small><code></code></div><div class="l d"><small>36</small><small></small><small>−</small><code>  add(job: ChargeJob) {</code></div><div class="l d"><small>37</small><small></small><small>−</small><code>    <b>this</b>.waiting.push(job)</code></div><div class="l d"><small>38</small><small></small><small>−</small><code>  }</code></div><div class="l"><small>39</small><small>36</small><small></small><code>}</code></div></section><section class="pane p-back" aria-label="src/billing/backoff.ts"><h2><code>src/billing/backoff.ts</code><span class="num">新文件</span></h2><div class="l a"><small></small><small>1</small><small>+</small><code><b>export</b> <b>const</b> FIRST_WAIT = <var>2_000</var></code></div><div class="l a"><small></small><small>2</small><small>+</small><code><b>export</b> <b>const</b> LONGEST_WAIT = <var>300_000</var></code></div><div class="l a"><small></small><small>3</small><small>+</small><code><b>export</b> <b>const</b> MAX_RETRIES = <var>6</var></code></div><div class="l a"><small></small><small>4</small><small>+</small><code></code></div><div class="l a"><small></small><small>5</small><small>+</small><code><i>/** 第 n 次重试前等几毫秒：2 秒起，每次翻倍，封顶 5 分钟。 */</i></code></div><div class="l a"><small></small><small>6</small><small>+</small><code><b>export</b> <b>function</b> waitBefore(n: number) {</code></div><div class="l a"><small></small><small>7</small><small>+</small><code>  <b>return</b> Math.min(LONGEST_WAIT, FIRST_WAIT * <var>2</var> ** (n - <var>1</var>))</code></div><div class="l a"><small></small><small>8</small><small>+</small><code>}</code></div></section><section class="pane p-box" aria-label="src/billing/failed-box.ts"><h2><code>src/billing/failed-box.ts</code><span class="num">新文件</span></h2><div class="l a"><small></small><small>1</small><small>+</small><code><b>import</b> <b>type</b> { ChargeJob } <b>from</b> <var>'./types.ts'</var></code></div><div class="l a"><small></small><small>2</small><small>+</small><code></code></div><div class="l a"><small></small><small>3</small><small>+</small><code><b>export</b> <b>interface</b> FailedCharge {</code></div><div class="l a"><small></small><small>4</small><small>+</small><code>  job: ChargeJob</code></div><div class="l a"><small></small><small>5</small><small>+</small><code>  reason: string</code></div><div class="l a"><small></small><small>6</small><small>+</small><code>}</code></div><div class="l a"><small></small><small>7</small><small>+</small><code></code></div><div class="l a"><small></small><small>8</small><small>+</small><code><i>/** 重试 6 次还没扣成的放这里，等人看过再重扣。 */</i></code></div><div class="l a"><small></small><small>9</small><small>+</small><code><b>export</b> <b>class</b> FailedBox {</code></div><div class="l a"><small></small><small>10</small><small>+</small><code>  <b>private</b> items = <b>new</b> Map&lt;string, FailedCharge&gt;()</code></div><div class="l a"><small></small><small>11</small><small>+</small><code></code></div><div class="l a"><small></small><small>12</small><small>+</small><code>  put(job: ChargeJob, error: unknown) {</code></div><div class="l a"><small></small><small>13</small><small>+</small><code>    <b>const</b> reason = error <b>instanceof</b> Error ? error.message : String(error)</code></div><div class="l a"><small></small><small>14</small><small>+</small><code>    <b>this</b>.items.set(<var>`${job.orderId}:${job.batchId}`</var>, { job, reason })</code></div><div class="l a"><small></small><small>15</small><small>+</small><code>  }</code></div><div class="l a"><small></small><small>16</small><small>+</small><code></code></div><div class="l a"><small></small><small>17</small><small>+</small><code>  take(key: string) {</code></div><div class="l a"><small></small><small>18</small><small>+</small><code>    <b>const</b> item = <b>this</b>.items.<b>get</b>(key)</code></div><div class="l a"><small></small><small>19</small><small>+</small><code>    <b>this</b>.items.delete(key)</code></div><div class="l a"><small></small><small>20</small><small>+</small><code>    <b>return</b> item?.job</code></div><div class="l a"><small></small><small>21</small><small>+</small><code>  }</code></div><div class="l a"><small></small><small>22</small><small>+</small><code></code></div><div class="l a"><small></small><small>23</small><small>+</small><code>  list() {</code></div><div class="l a"><small></small><small>24</small><small>+</small><code>    <b>return</b> [...<b>this</b>.items.values()]</code></div><div class="l a"><small></small><small>25</small><small>+</small><code>  }</code></div><div class="l a"><small></small><small>26</small><small>+</small><code>}</code></div></section><section class="pane p-svc" aria-label="src/billing/billing-service.ts"><h2><code>src/billing/billing-service.ts</code><span class="num"></span></h2><div class="l a"><small></small><small>1</small><small>+</small><code><b>import</b> { setTimeout <b>as</b> sleep } <b>from</b> <var>'node:timers/promises'</var></code></div><div class="l a"><small></small><small>2</small><small>+</small><code><b>import</b> { FailedBox } <b>from</b> <var>'./failed-box.ts'</var></code></div><div class="l"><small>1</small><small>3</small><small></small><code><b>import</b> { Ledger } <b>from</b> <var>'./ledger.ts'</var></code></div><div class="l"><small>2</small><small>4</small><small></small><code><b>import</b> { RetryQueue } <b>from</b> <var>'./retry-queue.ts'</var></code></div><div class="l"><small>3</small><small>5</small><small></small><code><b>import</b> <b>type</b> { Bank, ChargeJob } <b>from</b> <var>'./types.ts'</var></code></div><div class="l"><small>4</small><small>6</small><small></small><code></code></div><div class="l"><small>5</small><small>7</small><small></small><code><b>export</b> <b>class</b> BillingService {</code></div><div class="l"><small>6</small><small>8</small><small></small><code>  <b>readonly</b> book = <b>new</b> Ledger()</code></div><div class="l a"><small></small><small>9</small><small>+</small><code>  <b>readonly</b> failed = <b>new</b> FailedBox()</code></div><div class="l"><small>7</small><small>10</small><small></small><code>  <b>private</b> queue: RetryQueue</code></div><div class="l"><small>8</small><small>11</small><small></small><code></code></div><div class="l d"><small>9</small><small></small><small>−</small><code>  <b>constructor</b>(bank: Bank) {</code></div><div class="l d"><small>10</small><small></small><small>−</small><code>    <b>this</b>.queue = <b>new</b> RetryQueue(bank, <b>this</b>.book)</code></div><div class="l d"><small>11</small><small></small><small>−</small><code>    <b>this</b>.queue.start()</code></div><div class="l a"><small></small><small>12</small><small>+</small><code>  <b>constructor</b>(bank: Bank, wait: (ms: number) =&gt; Promise&lt;unknown&gt; = sleep) {</code></div><div class="l a"><small></small><small>13</small><small>+</small><code>    <b>this</b>.queue = <b>new</b> RetryQueue(bank, <b>this</b>.book, <b>this</b>.failed, wait)</code></div><div class="l"><small>12</small><small>14</small><small></small><code>  }</code></div><div class="l"><small>13</small><small>15</small><small></small><code></code></div><div class="l"><small>14</small><small>16</small><small></small><code>  <b>async</b> charge(job: ChargeJob) {</code></div><div class="l"><small>15</small><small>17</small><small></small><code>    <b>if</b> (!job.orderId) <b>throw</b> <b>new</b> Error(<var>'没有订单号'</var>)</code></div><div class="l"><small>16</small><small>18</small><small></small><code>    <b>if</b> (!job.batchId) <b>throw</b> <b>new</b> Error(<var>'没有批次号'</var>)</code></div><div class="l"><small>17</small><small>19</small><small></small><code>    <b>if</b> (job.amount &lt;= <var>0</var>) <b>throw</b> <b>new</b> Error(<var>'金额要大于 0'</var>)</code></div><div class="l d"><small>18</small><small></small><small>−</small><code>    <b>this</b>.queue.add(job)</code></div><div class="l d"><small>19</small><small></small><small>−</small><code>    <b>await</b> <b>this</b>.queue.poll()</code></div><div class="l a"><small></small><small>20</small><small>+</small><code>    <b>await</b> <b>this</b>.queue.run(job)</code></div><div class="l"><small>20</small><small>21</small><small></small><code>  }</code></div><div class="l"><small>21</small><small>22</small><small></small><code></code></div><div class="l d"><small>22</small><small></small><small>−</small><code>  close() {</code></div><div class="l d"><small>23</small><small></small><small>−</small><code>    <b>this</b>.queue.stop()</code></div><div class="l a"><small></small><small>23</small><small>+</small><code>  <b>async</b> replay(key: string) {</code></div><div class="l a"><small></small><small>24</small><small>+</small><code>    <b>const</b> job = <b>this</b>.failed.take(key)</code></div><div class="l a"><small></small><small>25</small><small>+</small><code>    <b>if</b> (job) <b>await</b> <b>this</b>.queue.run(job)</code></div><div class="l a"><small></small><small>26</small><small>+</small><code>    <b>return</b> Boolean(job)</code></div><div class="l"><small>24</small><small>27</small><small></small><code>  }</code></div><div class="l a"><small></small><small>28</small><small>+</small><code></code></div><div class="l a"><small></small><small>29</small><small>+</small><code>  close() {}</code></div><div class="l"><small>25</small><small>30</small><small></small><code>}</code></div></section><section class="pane p-test" aria-label="tests/billing/retry.test.ts"><h2><code>tests/billing/retry.test.ts</code><span class="num"></span></h2><div class="l"><small>1</small><small>1</small><small></small><code><b>import</b> assert <b>from</b> <var>'node:assert/strict'</var></code></div><div class="l"><small>2</small><small>2</small><small></small><code><b>import</b> { test } <b>from</b> <var>'node:test'</var></code></div><div class="l d"><small>3</small><small></small><small>−</small><code><b>import</b> { Ledger } <b>from</b> <var>'../../src/billing/ledger.ts'</var></code></div><div class="l d"><small>4</small><small></small><small>−</small><code><b>import</b> { RetryQueue } <b>from</b> <var>'../../src/billing/retry-queue.ts'</var></code></div><div class="l a"><small></small><small>3</small><small>+</small><code><b>import</b> { waitBefore } <b>from</b> <var>'../../src/billing/backoff.ts'</var></code></div><div class="l a"><small></small><small>4</small><small>+</small><code><b>import</b> { BillingService } <b>from</b> <var>'../../src/billing/billing-service.ts'</var></code></div><div class="l"><small>5</small><small>5</small><small></small><code><b>import</b> { FakeBank } <b>from</b> <var>'./fake-bank.ts'</var></code></div><div class="l"><small>6</small><small>6</small><small></small><code></code></div><div class="l"><small>7</small><small>7</small><small></small><code><b>const</b> job = { orderId: <var>'S1007'</var>, batchId: <var>'1223'</var>, amount: <var>68</var> }</code></div><div class="l"><small>8</small><small>8</small><small></small><code></code></div><div class="l d"><small>9</small><small></small><small>−</small><code>test(<var>'没扣成的下一轮再扣'</var>, <b>async</b> () =&gt; {</code></div><div class="l d"><small>10</small><small></small><small>−</small><code>  <b>const</b> book = <b>new</b> Ledger()</code></div><div class="l d"><small>11</small><small></small><small>−</small><code>  <b>const</b> queue = <b>new</b> RetryQueue(<b>new</b> FakeBank(<var>'refuse'</var>), book)</code></div><div class="l d"><small>12</small><small></small><small>−</small><code>  queue.add(job)</code></div><div class="l d"><small>13</small><small></small><small>−</small><code>  <b>await</b> queue.poll()</code></div><div class="l d"><small>14</small><small></small><small>−</small><code>  <b>await</b> queue.poll()</code></div><div class="l d"><small>15</small><small></small><small>−</small><code>  assert.equal(book.total(), <var>68</var>)</code></div><div class="l a"><small></small><small>9</small><small>+</small><code><i>/** 不真的等，只把每次要等的秒数记下来。 */</i></code></div><div class="l a"><small></small><small>10</small><small>+</small><code><b>function</b> setup(...script: ConstructorParameters&lt;typeof FakeBank&gt;) {</code></div><div class="l a"><small></small><small>11</small><small>+</small><code>  <b>const</b> bank = <b>new</b> FakeBank(...script)</code></div><div class="l a"><small></small><small>12</small><small>+</small><code>  <b>const</b> waits: number[] = []</code></div><div class="l a"><small></small><small>13</small><small>+</small><code>  <b>const</b> service = <b>new</b> BillingService(bank, <b>async</b> (ms) =&gt; waits.push(ms / <var>1000</var>))</code></div><div class="l a"><small></small><small>14</small><small>+</small><code>  <b>return</b> { bank, waits, service }</code></div><div class="l a"><small></small><small>15</small><small>+</small><code>}</code></div><div class="l a"><small></small><small>16</small><small>+</small><code><b>const</b> refuse = (times: number) =&gt; Array(times).fill(<var>'refuse'</var> <b>as</b> <b>const</b>)</code></div><div class="l a"><small></small><small>17</small><small>+</small><code></code></div><div class="l a"><small></small><small>18</small><small>+</small><code><b>for</b> (<b>const</b> [n, seconds] <b>of</b> [[<var>1</var>, <var>2</var>], [<var>2</var>, <var>4</var>], [<var>3</var>, <var>8</var>], [<var>4</var>, <var>16</var>], [<var>5</var>, <var>32</var>], [<var>6</var>, <var>64</var>]]) {</code></div><div class="l a"><small></small><small>19</small><small>+</small><code>  test(<var>`第 ${n} 次重试前等 ${seconds} 秒`</var>, () =&gt; {</code></div><div class="l a"><small></small><small>20</small><small>+</small><code>    assert.equal(waitBefore(n), seconds * <var>1000</var>)</code></div><div class="l a"><small></small><small>21</small><small>+</small><code>  })</code></div><div class="l a"><small></small><small>22</small><small>+</small><code>}</code></div><div class="l a"><small></small><small>23</small><small>+</small><code></code></div><div class="l a"><small></small><small>24</small><small>+</small><code>test(<var>'等待时间封顶 5 分钟'</var>, () =&gt; {</code></div><div class="l a"><small></small><small>25</small><small>+</small><code>  assert.equal(waitBefore(<var>8</var>), <var>256_000</var>)</code></div><div class="l a"><small></small><small>26</small><small>+</small><code>  assert.equal(waitBefore(<var>9</var>), <var>300_000</var>)</code></div><div class="l a"><small></small><small>27</small><small>+</small><code>})</code></div><div class="l a"><small></small><small>28</small><small>+</small><code></code></div><div class="l a"><small></small><small>29</small><small>+</small><code>test(<var>'一次扣成就不等'</var>, <b>async</b> () =&gt; {</code></div><div class="l a"><small></small><small>30</small><small>+</small><code>  <b>const</b> { service, waits } = setup()</code></div><div class="l a"><small></small><small>31</small><small>+</small><code>  <b>await</b> service.charge(job)</code></div><div class="l a"><small></small><small>32</small><small>+</small><code>  assert.deepEqual(waits, [])</code></div><div class="l a"><small></small><small>33</small><small>+</small><code>})</code></div><div class="l a"><small></small><small>34</small><small>+</small><code></code></div><div class="l a"><small></small><small>35</small><small>+</small><code>test(<var>'没扣成的，等 2 秒再扣'</var>, <b>async</b> () =&gt; {</code></div><div class="l a"><small></small><small>36</small><small>+</small><code>  <b>const</b> { service, waits } = setup(<var>'refuse'</var>)</code></div><div class="l a"><small></small><small>37</small><small>+</small><code>  <b>await</b> service.charge(job)</code></div><div class="l a"><small></small><small>38</small><small>+</small><code>  assert.deepEqual(waits, [<var>2</var>])</code></div><div class="l a"><small></small><small>39</small><small>+</small><code>  assert.equal(service.book.total(), <var>68</var>)</code></div><div class="l a"><small></small><small>40</small><small>+</small><code>})</code></div><div class="l a"><small></small><small>41</small><small>+</small><code></code></div><div class="l a"><small></small><small>42</small><small>+</small><code>test(<var>'第 6 次重试扣成，不进失败箱'</var>, <b>async</b> () =&gt; {</code></div><div class="l a"><small></small><small>43</small><small>+</small><code>  <b>const</b> { service } = setup(...refuse(<var>6</var>))</code></div><div class="l a"><small></small><small>44</small><small>+</small><code>  <b>await</b> service.charge(job)</code></div><div class="l a"><small></small><small>45</small><small>+</small><code>  assert.equal(service.failed.list().length, <var>0</var>)</code></div><div class="l a"><small></small><small>46</small><small>+</small><code>})</code></div><div class="l a"><small></small><small>47</small><small>+</small><code></code></div><div class="l a"><small></small><small>48</small><small>+</small><code>test(<var>'6 次都没成，一共等 126 秒'</var>, <b>async</b> () =&gt; {</code></div><div class="l a"><small></small><small>49</small><small>+</small><code>  <b>const</b> { service, waits } = setup(...refuse(<var>7</var>))</code></div><div class="l a"><small></small><small>50</small><small>+</small><code>  <b>await</b> service.charge(job)</code></div><div class="l a"><small></small><small>51</small><small>+</small><code>  assert.equal(waits.reduce((a, b) =&gt; a + b, <var>0</var>), <var>126</var>)</code></div><div class="l a"><small></small><small>52</small><small>+</small><code>})</code></div><div class="l a"><small></small><small>53</small><small>+</small><code></code></div><div class="l a"><small></small><small>54</small><small>+</small><code>test(<var>'6 次都没成，放进失败箱'</var>, <b>async</b> () =&gt; {</code></div><div class="l a"><small></small><small>55</small><small>+</small><code>  <b>const</b> { service } = setup(...refuse(<var>7</var>))</code></div><div class="l a"><small></small><small>56</small><small>+</small><code>  <b>await</b> service.charge(job)</code></div><div class="l a"><small></small><small>57</small><small>+</small><code>  assert.equal(service.failed.list()[<var>0</var>].reason, <var>'余额不足'</var>)</code></div><div class="l a"><small></small><small>58</small><small>+</small><code>})</code></div><div class="l a"><small></small><small>59</small><small>+</small><code></code></div><div class="l a"><small></small><small>60</small><small>+</small><code>test(<var>'失败箱里的能重扣'</var>, <b>async</b> () =&gt; {</code></div><div class="l a"><small></small><small>61</small><small>+</small><code>  <b>const</b> { service } = setup(...refuse(<var>7</var>))</code></div><div class="l a"><small></small><small>62</small><small>+</small><code>  <b>await</b> service.charge(job)</code></div><div class="l a"><small></small><small>63</small><small>+</small><code>  assert.equal(<b>await</b> service.replay(<var>'S1007:1223'</var>), <b>true</b>)</code></div><div class="l a"><small></small><small>64</small><small>+</small><code>  assert.equal(service.book.total(), <var>68</var>)</code></div><div class="l a"><small></small><small>65</small><small>+</small><code>})</code></div><div class="l a"><small></small><small>66</small><small>+</small><code></code></div><div class="l a"><small></small><small>67</small><small>+</small><code>test(<var>'网关超时但钱已扣，只扣一次'</var>, <b>async</b> () =&gt; {</code></div><div class="l a"><small></small><small>68</small><small>+</small><code>  <b>const</b> { bank, service } = setup(<var>'timeout'</var>)</code></div><div class="l a"><small></small><small>69</small><small>+</small><code>  <b>await</b> service.charge(job)</code></div><div class="l a"><small></small><small>70</small><small>+</small><code>  assert.equal(bank.charges.size, <var>1</var>)</code></div><div class="l"><small>16</small><small>71</small><small></small><code>})</code></div></section><section class="pane p-doc" aria-label="docs/扣费重试.md"><h2><code>docs/扣费重试.md</code><span class="num">新文件</span></h2><div class="l a"><small></small><small>1</small><small>+</small><code><b># 扣费重试</b></code></div><div class="l a"><small></small><small>2</small><small>+</small><code></code></div><div class="l a"><small></small><small>3</small><small>+</small><code>没扣成的订单不再每 5 秒扣一次，改成越等越久：</code></div><div class="l a"><small></small><small>4</small><small>+</small><code>第 1 次等 2 秒，之后 4、8、16、32、64 秒，加起来 126 秒。</code></div><div class="l a"><small></small><small>5</small><small>+</small><code>单次最多等 5 分钟。现在只试 6 次，还碰不到这个上限。</code></div><div class="l a"><small></small><small>6</small><small>+</small><code></code></div><div class="l a"><small></small><small>7</small><small>+</small><code><b>## 6 次都没成</b></code></div><div class="l a"><small></small><small>8</small><small>+</small><code></code></div><div class="l a"><small></small><small>9</small><small>+</small><code>放进失败箱，记下订单和原因。</code></div><div class="l a"><small></small><small>10</small><small>+</small><code>有人看过以后调 `replay('订单号:批次号')`，从头再扣。</code></div><div class="l a"><small></small><small>11</small><small>+</small><code></code></div><div class="l a"><small></small><small>12</small><small>+</small><code><b>## 同一笔只扣一次</b></code></div><div class="l a"><small></small><small>13</small><small>+</small><code></code></div><div class="l a"><small></small><small>14</small><small>+</small><code>银行按 key 认是不是同一笔，key 要用「订单号:批次号」，不带第几次。</code></div></section></div>
+<aside class="fix" aria-label="圆头锤的建议">
+<h2><span class="bad">这三行会让同一笔扣两次</span><span class="ok">裂口锻合了</span></h2>
+<p class="bad">key 末尾带着第几次重试。网关超时、钱其实已经扣了，再试时 key 变了，银行就当成新的一笔。</p>
+<p class="ok">重试 6 次用的都是同一个 key，银行只认一笔，账上也只记一行。</p>
+<ol class="num"><li><span>27</span><p style="margin:0"><span class="bad">去掉</span><span class="ok">去掉了</span> key 末尾的 <code>:${n}</code></p></li><li><span>28</span><p style="margin:0">先查账，账上有这笔就不找银行</p></li><li><span>29</span><p style="margin:0"><code>record</code> 换成 <code>recordOnce</code></p></li></ol>
+<p class="bad">圆头锤：这三行管收钱，等你定。</p>
+<label class="btn plain jump" for="f-queue">看那三行</label>
+<label class="btn undo"><input type="checkbox" id="take"><span class="bad">采纳这三行</span><span class="ok">撤回，先不改</span></label>
+<table class="bank num"><caption>银行那边收到的</caption>
+<tbody class="bad"><tr><td><code>S1007:1223:0</code><small>扣了，网关没回话</small></td><td>68 元</td></tr><tr><td><code>S1007:1223:1</code><small>2 秒后再试，又扣</small></td><td>68 元</td></tr><tr><td>2 笔</td><td>136 元</td></tr></tbody>
+<tbody class="ok"><tr><td><code>S1007:1223</code><small>扣了，网关没回话</small></td><td>68 元</td></tr><tr><td><code>S1007:1223</code><small>2 秒后再试，认出是同一笔</small></td><td>0 元</td></tr><tr><td>1 笔</td><td>68 元</td></tr></tbody></table>
+<section class="t"><h3><b class="bad">41 / 42</b><b class="ok">42 / 42</b>条测试过了</h3><div class="ticks"></div>
+<p class="bad">没过：网关超时但钱已扣，只扣一次<br>应该 1 笔，实际 2 笔</p>
+<p class="ok">重跑了一遍，超时那条也只扣 1 笔。</p>
+<span class="btn no bad" role="button" aria-disabled="true">还差 1 条，不能合</span>
+<label class="btn ok open go"><input type="checkbox" id="merge">批准并合并</label>
+<a class="btn merged plain" href="fleet.html">合好了，回炉膛</a></section>
+</aside>
+</main>
 </body>
 </html>

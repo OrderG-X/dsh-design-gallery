@@ -4,251 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="desktop windows">
+<meta name="dsh-capsule" content="white">
 <title>Incident · Strobewatch</title>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
-<style>
-.inc { height: 100%; display: grid; grid-template-columns: 272px minmax(0, 1fr) 256px; grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 16px 20px; }
-.ihead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 16px; }
-.ihead .rt { display: flex; align-items: flex-end; gap: 16px; }
-.ihead .rb2 { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
-.crumb { display: flex; align-items: center; gap: 6px; }
-.crumb a { color: var(--link); display: inline-flex; align-items: center; height: 24px; }
-.crumb svg.i { width: 12px; height: 12px; color: var(--muted); }
-.ihead .h1 { margin-top: 2px; }
-.meta { margin-top: 10px; display: flex; align-items: center; gap: 10px; font: var(--fs-sm)/1 var(--mono); color: var(--muted); white-space: nowrap; }
-.meta b { color: var(--text); font-weight: 400; }
-.meta .dot { width: 4px; height: 4px; background: var(--line); box-shadow: inset 0 0 0 1px var(--muted); }
-.ihead .spacer { flex: 1; }
-.elapsed { text-align: right; padding-right: 4px; }
-.elapsed b { display: block; margin-top: 6px; font: 700 var(--fs-xl)/1 var(--mono); color: var(--primary); text-shadow: var(--glow-m); letter-spacing: .04em; }
-.stack { display: flex; align-items: center; }
-.stack .av { box-shadow: 0 0 0 2px var(--bg); }
-.stack { gap: 4px; }
-.stack .more-av { width: 26px; height: 26px; display: grid; place-items: center; font: var(--fs-xs)/1 var(--mono); color: var(--muted); background: var(--surface-2); box-shadow: 0 0 0 2px var(--bg); }
-.acts { display: flex; gap: 8px; }
-
-.tl { grid-column: 1; grid-row: 2 / 4; }
-.events { position: relative; flex: 1; padding: 12px 12px 0 0; overflow: hidden; }
-.events::before { content: ""; position: absolute; left: 76px; top: 18px; bottom: 0; width: 1px; background: linear-gradient(var(--line), var(--line) 85%, transparent); }
-.e { position: relative; display: grid; grid-template-columns: 64px 26px minmax(0, 1fr); align-items: start; min-height: 54px; }
-.e .t { padding-top: 1px; text-align: right; font: var(--fs-sm)/1.4 var(--mono); color: var(--muted); }
-.e .n { justify-self: center; margin-top: 4px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--muted); position: relative; z-index: 1; }
-.e .c { min-width: 0; padding-right: 4px; }
-.e .c b { display: block; font-weight: 600; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.e .c span { display: block; font: var(--fs-xs)/1.45 var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.e.bad .n { background: var(--primary); border-color: var(--primary); box-shadow: var(--glow-m); }
-.e.acc .n { border-color: var(--accent); }
-.e.warn .n { border-color: var(--warn); background: var(--warn); }
-.e.ok .n { border-color: var(--ok); }
-.e.now { margin-top: 2px; }
-.e.now .t { color: var(--accent); }
-.e.now .n { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(34, 225, 255, .18), var(--glow-c); }
-.e.now .c b { color: var(--accent); }
-
-.impact { grid-column: 2; grid-row: 2; }
-.plot { position: relative; flex: 1; margin: 22px 48px 26px 40px; }
-.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.plot .yl { position: absolute; transform: translateY(-50%); font: var(--fs-xs)/1 var(--mono); color: var(--muted); white-space: nowrap; }
-.plot .yl.l { right: calc(100% + 8px); }
-.plot .yl.r { left: calc(100% + 8px); color: var(--accent); }
-.plot .xl { position: absolute; bottom: -20px; transform: translateX(-50%); font: var(--fs-xs)/1 var(--mono); color: var(--muted); white-space: nowrap; }
-.plot .xl.first { transform: none; }
-.plot .xl.last { transform: translateX(-100%); }
-.plot .mk { position: absolute; top: -18px; font: var(--fs-xs)/1 var(--mono); white-space: nowrap; }
-.plot .mk.lft { transform: translateX(calc(-100% - 4px)); }
-.plot .mk.rgt { transform: translateX(4px); }
-
-.logs { grid-column: 2; grid-row: 3; }
-.q { display: flex; align-items: center; gap: 8px; height: 32px; margin: 10px 12px 6px; padding: 0 8px; background: var(--bg); border: 1px solid var(--line); font: var(--fs-sm)/1 var(--mono); white-space: nowrap; overflow: hidden; }
-.q svg.i { width: 14px; height: 14px; color: var(--muted); }
-.q .k { color: var(--accent); }
-.q .op { color: var(--muted); }
-.q .hits { margin-left: auto; color: var(--muted); font-size: var(--fs-xs); }
-.ll { flex: 1; overflow: hidden; padding: 0 0 6px; font: var(--fs-sm)/20px var(--mono); }
-.ll div { display: grid; grid-template-columns: 58px 28px 124px minmax(0, 1fr); gap: 8px; padding: 0 12px; white-space: nowrap; }
-.ll div:hover { background: var(--hover); }
-.ll span { overflow: hidden; text-overflow: ellipsis; }
-.ll .t { color: var(--muted); }
-.ll .h { color: #C9C4F5; }
-.ll .ERR { color: var(--primary); font-weight: 700; }
-.ll .WRN { color: var(--warn); font-weight: 700; }
-.ll .INF { color: var(--accent); }
-.ll .sel { background: rgba(255, 46, 136, .12); box-shadow: inset 2px 0 0 var(--primary); }
-.tog { display: inline-flex; align-items: center; gap: 6px; font: var(--fs-xs)/1 var(--mono); color: var(--ok); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; height: 24px; }
-.tog i { width: 22px; height: 12px; border: 1px solid var(--ok); position: relative; }
-.tog i::after { content: ""; position: absolute; right: 2px; top: 2px; width: 6px; height: 6px; background: var(--ok); box-shadow: 0 0 6px var(--ok); }
-
-.aff { grid-column: 3; grid-row: 2; }
-.big { padding: 12px 12px 10px; border-bottom: 1px solid var(--line-soft); }
-.big b { display: block; margin-top: 6px; font: 700 var(--fs-xl)/1 var(--mono); color: var(--primary); text-shadow: var(--glow-m); white-space: nowrap; }
-.big span { display: block; margin-top: 6px; font: var(--fs-xs)/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
-.svc a { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-bottom: 1px solid var(--line-soft); font: var(--fs-sm)/1 var(--mono); white-space: nowrap; }
-.svc a:hover { background: var(--hover); }
-.svc a .r { margin-left: auto; color: var(--muted); font-size: var(--fs-xs); }
-
-.rb { grid-column: 3; grid-row: 3; }
-.prog { display: flex; align-items: center; gap: 8px; padding: 10px 12px 4px; font: var(--fs-xs)/1 var(--mono); color: var(--muted); white-space: nowrap; }
-.prog .bar { flex: 1; height: 4px; background: var(--line); }
-.prog .bar i { display: block; height: 100%; width: 57%; background: var(--accent); box-shadow: var(--glow-c); }
-.steps { padding: 4px 4px 8px; }
-.steps a { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; padding: 6px 8px; align-items: start; }
-.steps a:hover { background: var(--hover); }
-.box { width: 14px; height: 14px; margin-top: 2px; border: 1px solid var(--muted); display: grid; place-items: center; }
-.box svg.i { width: 12px; height: 12px; stroke-width: 2.4; color: var(--on); }
-.steps .done .box { background: var(--accent); border-color: var(--accent); }
-.steps .done b { color: var(--muted); font-weight: 400; text-decoration: line-through; text-decoration-color: rgba(160, 156, 200, .6); }
-.steps b { display: block; font-weight: 600; font-size: var(--fs-sm); line-height: 1.4; }
-.steps span { display: block; font: var(--fs-xs)/1.4 var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.steps .cur .box { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
-.steps .cur span { color: var(--warn); }
-</style>
+<link rel="stylesheet" href="incident.css">
 </head>
 <body>
-<div class="app">
-  <header class="title">
-    <div class="brand"><svg class="i" aria-hidden="true"><use href="icons.svg#logo"></use></svg><b>STROBEWATCH</b></div>
-    <a class="env" href="#"><i></i>prod-global<svg class="i" aria-hidden="true"><use href="icons.svg#chev-d"></use></svg></a>
-    <div class="cmd"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg><span>Search services, hosts, incidents…</span><kbd>Ctrl K</kbd></div>
-    <div class="tb-r">
-      <a class="ib" href="#" title="Notifications"><svg class="i" aria-hidden="true"><use href="icons.svg#bell"></use></svg><i class="badge"></i></a>
-      <span class="av" title="Rina Okafor">RO</span>
-    </div>
-  </header>
-
-  <aside class="side" aria-label="Navigation">
-    <nav class="nav">
-      <a href="overview.html"><svg class="i" aria-hidden="true"><use href="icons.svg#overview"></use></svg>Overview</a>
-      <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#services"></use></svg>Services<span class="n">48</span></a>
-      <a href="incident.html" class="on"><svg class="i" aria-hidden="true"><use href="icons.svg#incident"></use></svg>Incidents<span class="n hot">2</span></a>
-      <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#hosts"></use></svg>Hosts<span class="n">312</span></a>
-      <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#logs"></use></svg>Logs</a>
-      <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#traces"></use></svg>Traces</a>
-      <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#bell"></use></svg>Alert rules<span class="n">17</span></a>
-      <a href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#globe"></use></svg>Status page</a>
-    </nav>
-    <h4 class="caps">Open incidents</h4>
-    <div class="pins">
-      <a href="incident.html" style="background:var(--hover)"><i class="sq bad"></i>INC-2291<span class="n">24m</span></a>
-      <a href="#"><i class="sq warn"></i>INC-2290<span class="n">33m</span></a>
-    </div>
-    <h4 class="caps">Pinned</h4>
-    <div class="pins">
-      <a href="#"><i class="sq warn"></i>pay-adapter<span class="n">340ms</span></a>
-      <a href="#"><i class="sq ok"></i>api-gateway<span class="n">88ms</span></a>
-    </div>
-    <div class="oncall">
-      <div class="caps">On call now</div>
-      <div class="who"><span class="av">RO</span><div><b>Rina Okafor</b><span>Primary · until 18:00</span></div></div>
-      <div class="who"><span class="av v">DK</span><div><b>Dev Kim</b><span>Secondary · payments</span></div></div>
-    </div>
-  </aside>
-
-  <main class="main">
-    <div class="inc">
-      <div class="ihead">
-        <div>
-          <div class="crumb caps"><a href="overview.html">Incidents</a><svg class="i" aria-hidden="true"><use href="icons.svg#chev-r"></use></svg>INC-2291</div>
-          <h1 class="h1">Elevated 5xx on checkout</h1>
-        </div>
-        <div class="rt">
-          <div class="elapsed"><span class="caps">Elapsed</span><b>00:24:11</b></div>
-          <div class="acts">
-            <a class="btn" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#page"></use></svg>Page</a>
-            <a class="btn" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#msg"></use></svg>Post update</a>
-            <a class="btn primary" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg>Resolve</a>
-          </div>
-        </div>
-        <div class="meta"><span class="chip bad">sev-2</span><span class="chip acc">monitoring</span><span>opened <b>14:18 UTC</b></span><i class="dot"></i><span>IC <b>Rina Okafor</b></span><i class="dot"></i><span>region <b>ne-2</b></span><i class="dot"></i><span>channel <b>#inc-2291</b></span></div>
-        <div class="rb2 meta"><span>responders</span><div class="stack"><span class="av">RO</span><span class="av v">DK</span><span class="av m">TL</span><span class="av g">MA</span><span class="more-av">+2</span></div></div>
-      </div>
-
-      <section class="panel tl">
-        <div class="ph"><h2>Timeline</h2><div class="r"><span class="lg">9 events</span><a class="ib" href="#" title="Filter" style="width:24px;height:24px"><svg class="i" aria-hidden="true"><use href="icons.svg#filter"></use></svg></a></div></div>
-        <div class="events">
-          <div class="e bad"><span class="t">14:18:04</span><i class="n"></i><div class="c"><b>Alert fired · chk-5xx-burn</b><span>5xx &gt; 2% for 3m · ne-2</span></div></div>
-          <div class="e"><span class="t">14:18:40</span><i class="n"></i><div class="c"><b>Paged Rina Okafor</b><span>primary on-call</span></div></div>
-          <div class="e acc"><span class="t">14:20:12</span><i class="n"></i><div class="c"><b>Acknowledged</b><span>Rina · from mobile</span></div></div>
-          <div class="e bad"><span class="t">14:24:30</span><i class="n"></i><div class="c"><b>Declared SEV-2</b><span>IC Rina · comms Dev Kim</span></div></div>
-          <div class="e warn"><span class="t">14:27:55</span><i class="n"></i><div class="c"><b>Matches deploy v5.12.0</b><span>by Tomás · rolled 14:15</span></div></div>
-          <div class="e acc"><span class="t">14:31:10</span><i class="n"></i><div class="c"><b>Rollback to v5.11.4</b><span>pipeline #8841</span></div></div>
-          <div class="e acc"><span class="t">14:33:20</span><i class="n"></i><div class="c"><b>Drain api-03 requested</b><span>by Tomás · via lb-1</span></div></div>
-          <div class="e"><span class="t">14:36:02</span><i class="n"></i><div class="c"><b>Status page updated</b><span>by Dev Kim · public</span></div></div>
-          <div class="e ok"><span class="t">14:39:47</span><i class="n"></i><div class="c"><b>5xx down to 1.4%</b><span>from 6.1% peak at 14:26</span></div></div>
-          <div class="e now"><span class="t">now</span><i class="n"></i><div class="c"><b>Monitoring</b><span>hold &lt; 0.5% for 10 min</span></div></div>
-        </div>
-      </section>
-
-      <section class="panel impact">
-        <div class="ph"><h2>Impact · 14:00–14:42</h2><div class="r"><span class="lg"><i style="background:#FF2E88"></i>5xx %</span><span class="lg"><i style="background:#22E1FF"></i>p95 ms</span></div></div>
-        <div class="plot">
-          <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="ia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF2E88" stop-opacity=".45"/><stop offset="1" stop-color="#FF2E88" stop-opacity="0"/></linearGradient></defs>
-            <g stroke="#2E2B52" stroke-width="1"><path d="M0 0H600" vector-effect="non-scaling-stroke"/><path d="M0 50H600" vector-effect="non-scaling-stroke"/><path d="M0 100H600" vector-effect="non-scaling-stroke"/><path d="M0 150H600" vector-effect="non-scaling-stroke"/><path d="M0 200H600" vector-effect="non-scaling-stroke"/></g>
-            <path d="M0.0 192.0 L14.3 190.9 L28.6 191.0 L42.9 191.1 L57.1 192.0 L71.4 193.2 L85.7 191.6 L100.0 192.6 L114.3 191.4 L128.6 190.5 L142.9 192.1 L157.1 192.5 L171.4 190.9 L185.7 191.1 L200.0 193.0 L214.3 193.6 L228.6 195.3 L242.9 185.4 L257.1 175.7 L271.4 168.7 L285.7 152.2 L300.0 135.8 L314.3 122.2 L328.6 108.6 L342.9 91.0 L357.1 76.1 L371.4 47.5 L385.7 53.3 L400.0 55.9 L414.3 58.4 L428.6 53.4 L442.9 59.0 L457.1 66.5 L471.4 77.7 L485.7 93.1 L500.0 106.2 L514.3 118.7 L528.6 131.5 L542.9 142.2 L557.1 155.9 L571.4 168.0 L585.7 173.1 L600.0 170.5 L600 200 L0 200 Z" fill="url(#ia)"/>
-            <path d="M0.0 192.0 L14.3 190.9 L28.6 191.0 L42.9 191.1 L57.1 192.0 L71.4 193.2 L85.7 191.6 L100.0 192.6 L114.3 191.4 L128.6 190.5 L142.9 192.1 L157.1 192.5 L171.4 190.9 L185.7 191.1 L200.0 193.0 L214.3 193.6 L228.6 195.3 L242.9 185.4 L257.1 175.7 L271.4 168.7 L285.7 152.2 L300.0 135.8 L314.3 122.2 L328.6 108.6 L342.9 91.0 L357.1 76.1 L371.4 47.5 L385.7 53.3 L400.0 55.9 L414.3 58.4 L428.6 53.4 L442.9 59.0 L457.1 66.5 L471.4 77.7 L485.7 93.1 L500.0 106.2 L514.3 118.7 L528.6 131.5 L542.9 142.2 L557.1 155.9 L571.4 168.0 L585.7 173.1 L600.0 170.5" fill="none" stroke="#FF2E88" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
-            <path d="M0.0 157.9 L14.3 158.8 L28.6 159.4 L42.9 159.8 L57.1 156.8 L71.4 158.6 L85.7 158.7 L100.0 158.1 L114.3 155.7 L128.6 158.5 L142.9 157.7 L157.1 157.0 L171.4 155.3 L185.7 154.9 L200.0 154.6 L214.3 157.2 L228.6 157.8 L242.9 149.4 L257.1 132.4 L271.4 116.6 L285.7 109.2 L300.0 97.2 L314.3 83.3 L328.6 78.4 L342.9 74.4 L357.1 72.0 L371.4 74.2 L385.7 77.3 L400.0 74.6 L414.3 74.1 L428.6 72.1 L442.9 76.0 L457.1 84.5 L471.4 94.2 L485.7 103.2 L500.0 112.0 L514.3 123.9 L528.6 130.2 L542.9 136.0 L557.1 137.5 L571.4 138.4 L585.7 140.6 L600.0 141.3" fill="none" stroke="#22E1FF" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
-            <g fill="none" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M214.3 0V200" stroke="#FFC53D" vector-effect="non-scaling-stroke"/><path d="M257.1 0V200" stroke="#FF2E88" vector-effect="non-scaling-stroke"/><path d="M442.9 0V200" stroke="#3CF0B4" vector-effect="non-scaling-stroke"/></g>
-          </svg>
-          <span class="mk lft c-warn" style="left:35.7%">deploy 14:15</span>
-          <span class="mk rgt c-bad" style="left:42.9%">alert 14:18</span>
-          <span class="mk rgt c-ok" style="left:73.8%">rollback 14:31</span>
-          <span class="yl l" style="top:0">8%</span><span class="yl l" style="top:50%">4%</span><span class="yl l" style="top:100%">0</span>
-          <span class="yl r" style="top:0">800</span><span class="yl r" style="top:50%">400</span><span class="yl r" style="top:100%">0</span>
-          <span class="xl first" style="left:0">14:00</span><span class="xl" style="left:35.7%">14:15</span><span class="xl" style="left:71.4%">14:30</span><span class="xl last" style="left:100%">14:42</span>
-        </div>
-      </section>
-
-      <section class="panel logs">
-        <div class="ph"><h2>Logs</h2><span class="lg">checkout · last 5 min</span><div class="r"><span class="tog"><i></i>Live tail</span></div></div>
-        <div class="q"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg><span><span class="k">service</span><span class="op">:</span>checkout <span class="k">level</span><span class="op">&gt;=</span>warn <span class="k">host</span><span class="op">:</span>api-*</span><span class="hits">1,284 lines</span></div>
-        <div class="ll">
-          <div><span class="t">14:41:58</span><span class="ERR">ERR</span><span class="h">api-03.internal</span><span>502 POST /cart/confirm 3001ms</span></div>
-          <div><span class="t">14:41:57</span><span class="WRN">WRN</span><span class="h">api-03.internal</span><span>retry 2/3 pay-adapter reset</span></div>
-          <div><span class="t">14:41:55</span><span class="INF">INF</span><span class="h">api-07.internal</span><span>200 POST /cart/confirm 418ms</span></div>
-          <div class="sel"><span class="t">14:41:54</span><span class="ERR">ERR</span><span class="h">api-03.internal</span><span>pool exhausted 64/64 wait=37</span></div>
-          <div><span class="t">14:41:52</span><span class="INF">INF</span><span class="h">lb-1.internal</span><span>drain api-03 by t.lind</span></div>
-          <div><span class="t">14:41:51</span><span class="WRN">WRN</span><span class="h">db-ro-2.internal</span><span>slow query orders_by_cart 1.8s</span></div>
-          <div><span class="t">14:41:49</span><span class="INF">INF</span><span class="h">api-05.internal</span><span>200 POST /cart/confirm 377ms</span></div>
-          <div><span class="t">14:41:47</span><span class="ERR">ERR</span><span class="h">api-03.internal</span><span>502 POST /cart/confirm 3000ms</span></div>
-          <div><span class="t">14:41:46</span><span class="INF">INF</span><span class="h">ops-04.internal</span><span>rollback v5.11.4 · 9/12 ready</span></div>
-          <div><span class="t">14:41:44</span><span class="WRN">WRN</span><span class="h">cache-11.internal</span><span>evictions 2.1k/s &gt; baseline</span></div>
-        </div>
-      </section>
-
-      <section class="panel aff">
-        <div class="ph"><h2>Affected</h2><div class="r"><span class="lg">5 services</span></div></div>
-        <div class="big"><span class="caps">Failed checkouts</span><b>≈ 1,140</b><span>3.2% of attempts since 14:18</span></div>
-        <div class="svc">
-          <a href="#"><i class="sq bad"></i>checkout<span class="r c-bad">5xx 1.4%</span></a>
-          <a href="#"><i class="sq warn"></i>pay-adapter<span class="r c-warn">t/o 0.9%</span></a>
-          <a href="#"><i class="sq warn"></i>cart<span class="r">upstream</span></a>
-          <a href="#"><i class="sq ok"></i>notify<span class="r">queued 1.2k</span></a>
-          <a href="#"><i class="sq ok"></i>ledger<span class="r">healthy</span></a>
-        </div>
-      </section>
-
-      <section class="panel rb">
-        <div class="ph"><h2>Runbook · RB-014</h2><div class="r"><a class="ib" href="#" title="Open runbook" style="width:24px;height:24px"><svg class="i" aria-hidden="true"><use href="icons.svg#book"></use></svg></a></div></div>
-        <div class="prog"><span>4 / 7</span><span class="bar"><i></i></span></div>
-        <div class="steps">
-          <a class="done" href="#"><span class="box"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span><span><b>Rule out a false alarm</b></span></a>
-          <a class="done" href="#"><span class="box"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span><span><b>Check pay-adapter &amp; ledger</b></span></a>
-          <a class="done" href="#"><span class="box"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span><span><b>Diff against last deploy</b></span></a>
-          <a class="done" href="#"><span class="box"><svg class="i" aria-hidden="true"><use href="icons.svg#check"></use></svg></span><span><b>Roll back to v5.11.4</b></span></a>
-          <a class="cur" href="#"><span class="box"></span><span><b>Drain api-03.internal</b><span>in progress · Tomás</span></span></a>
-          <a href="#"><span class="box"></span><span><b>Hold 5xx &lt; 0.5% for 10 min</b></span></a>
-          <a href="#"><span class="box"></span><span><b>Post update, open postmortem</b></span></a>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="status">
-    <span class="live"><i></i>Connected · stream lag 0.8s</span>
-    <span>INC-2291 · 6 responders · 3 runbook steps left</span>
-    <div class="r"><span>Synced 14:42:07 UTC</span><span>Strobewatch 3.9.2</span></div>
-  </footer>
-</div>
+<style>body:has(#f1:checked){--cx:10.133;--cy:99.831}body:has(#f1:checked) .o1{display:block}body:has(#f1:checked) .tl li:nth-child(1){background:#f3f3f1;color:#000;--red:#ad2317}body:has(#f2:checked){--cx:11.733;--cy:99.429}body:has(#f2:checked) .o2{display:block}body:has(#f2:checked) .tl li:nth-child(2){background:#f3f3f1;color:#000;--red:#ad2317}body:has(#f3:checked){--cx:13.033;--cy:97.000}body:has(#f3:checked) .o3{display:block}body:has(#f3:checked) .tl li:nth-child(3){background:#f3f3f1;color:#000;--red:#ad2317}body:has(#f4:checked){--cx:14.067;--cy:91.143}body:has(#f4:checked) .o4{display:block}body:has(#f4:checked) .tl li:nth-child(4){background:#f3f3f1;color:#000;--red:#ad2317}body:has(#f5:checked){--cx:14.967;--cy:85.000}body:has(#f5:checked) .o5{display:block}body:has(#f5:checked) .tl li:nth-child(5){background:#f3f3f1;color:#000;--red:#ad2317}body:has(#f6:checked){--cx:15.800;--cy:77.429}body:has(#f6:checked) .o6{display:block}body:has(#f6:checked) .tl li:nth-child(6){background:#f3f3f1;color:#000;--red:#ad2317}body:has(#f7:checked){--cx:16.400;--cy:71.143}body:has(#f7:checked) .o7{display:block}body:has(#f7:checked) .tl li:nth-child(7){background:#f3f3f1;color:#000;--red:#ad2317}body:has(#f8:checked){--cx:22.333;--cy:42.857}body:has(#f8:checked) .o8{display:block}body:has(#f8:checked) .tl li:nth-child(8){background:#f3f3f1;color:#000;--red:#ad2317}body:has(#f9:checked){--cx:32.000;--cy:12.857}body:has(#f9:checked) .o9{display:block}body:has(#f9:checked) .tl li:nth-child(9){background:#f3f3f1;color:#000;--red:#ad2317}body:has(#f10:checked){--cx:43.333;--cy:48.571}body:has(#f10:checked) .o10{display:block}body:has(#f10:checked) .tl li:nth-child(10){background:#f3f3f1;color:#000;--red:#ad2317}body:has(#f11:checked){--cx:84.000;--cy:99.714}body:has(#f11:checked) .o11{display:block}body:has(#f11:checked) .tl li:nth-child(11){background:#f3f3f1;color:#000;--red:#ad2317}body:has(#k1:not(:checked)) .n1{display:inline}body:has(#k1:checked):has(#k2:not(:checked)) .n2{display:inline}body:has(#k1:checked):has(#k2:checked):has(#k3:not(:checked)) .n3{display:inline}body:has(#k1:checked):has(#k2:checked):has(#k3:checked):has(#k4:not(:checked)) .n4{display:inline}body:has(#k1:checked):has(#k2:checked):has(#k3:checked):has(#k4:checked):has(#k5:not(:checked)) .n5{display:inline}body:has(#k1:checked):has(#k2:checked):has(#k3:checked):has(#k4:checked):has(#k5:checked):has(#k6:not(:checked)) .n6{display:inline}body:has(#k1:checked):has(#k2:checked):has(#k3:checked):has(#k4:checked):has(#k5:checked):has(#k6:checked):has(#k7:not(:checked)) .n7{display:inline}body:has(#k1:checked):has(#k2:checked):has(#k3:checked):has(#k4:checked):has(#k5:checked):has(#k6:checked):has(#k7:checked):has(#k8:not(:checked)) .n8{display:inline}body:has(#k1:checked):has(#k2:checked):has(#k3:checked):has(#k4:checked):has(#k5:checked):has(#k6:checked):has(#k7:checked):has(#k8:checked) .n9{display:inline}</style>
+<header class="bar"><a class="brand" href="overview.html"><svg class="mark" viewBox="0 -76 600 78" role="img" aria-label="Strobewatch" fill="currentColor"><path d="M27.6 1.1Q19.1 1.1 13 -1.9Q7 -4.8 2.1 -10.6L11.1 -19.6Q14.2 -15.5 18.3 -13.2Q22.4 -11 28.2 -11Q33.6 -11 36.7 -13.1Q39.9 -15.2 39.9 -18.9Q39.9 -22.1 38 -24.1Q36.2 -26.1 33.3 -27.5Q30.4 -28.9 26.8 -30Q23.2 -31.2 19.7 -32.7Q16.2 -34.2 13.2 -36.5Q10.3 -38.7 8.5 -42.3Q6.7 -45.8 6.7 -51.2Q6.7 -57.6 9.8 -62.1Q12.9 -66.6 18.3 -69Q23.7 -71.4 30.5 -71.4Q37.7 -71.4 43.5 -68.7Q49.3 -66 53 -61.7L44 -52.7Q40.9 -56.1 37.6 -57.7Q34.4 -59.3 30.2 -59.3Q25.6 -59.3 22.9 -57.5Q20.2 -55.7 20.2 -52.3Q20.2 -49.4 22 -47.6Q23.8 -45.8 26.8 -44.5Q29.7 -43.2 33.3 -42Q36.8 -40.8 40.4 -39.3Q43.9 -37.8 46.9 -35.4Q49.8 -33 51.6 -29.2Q53.4 -25.5 53.4 -20Q53.4 -10.2 46.5 -4.6Q39.6 1.1 27.6 1.1ZM70.8 0V-68.4H83.9V0ZM59.5 -36.8V-48.3H95.2V-36.8ZM103.6 0V-48.3H116.7V0ZM116.7 -26.7 111.6 -30.1Q112.5 -39 116.8 -44.1Q121.1 -49.3 129.2 -49.3Q132.7 -49.3 135.5 -48.1Q138.3 -47 140.6 -44.4L132.4 -35Q131.2 -36.2 129.7 -36.8Q128.2 -37.4 126.2 -37.4Q122 -37.4 119.3 -34.8Q116.7 -32.1 116.7 -26.7ZM232.7 1Q227.5 1 223.3 -1.2Q219.1 -3.4 216.6 -7.2Q214.1 -11 213.9 -15.7V-32.9Q214.1 -37.6 216.6 -41.3Q219.2 -45.1 223.4 -47.2Q227.6 -49.3 232.7 -49.3Q239.4 -49.3 244.7 -46Q250 -42.7 253.1 -37Q256.1 -31.3 256.1 -24.1Q256.1 -16.9 253.1 -11.3Q250 -5.6 244.7 -2.3Q239.4 1 232.7 1ZM205.9 0V-72.3H219V-36.4L216.8 -24.8L218.9 -13V0ZM230.5 -11.1Q234.1 -11.1 236.8 -12.8Q239.6 -14.4 241.1 -17.4Q242.7 -20.3 242.7 -24.2Q242.7 -28 241.1 -30.9Q239.6 -33.9 236.8 -35.5Q234 -37.2 230.4 -37.2Q226.8 -37.2 224 -35.5Q221.3 -33.9 219.7 -30.9Q218.2 -28 218.2 -24.2Q218.2 -20.3 219.7 -17.4Q221.3 -14.4 224.1 -12.8Q226.9 -11.1 230.5 -11.1ZM288.8 1.1Q281.2 1.1 275.3 -2.2Q269.4 -5.5 265.9 -11.2Q262.5 -16.9 262.5 -24.2Q262.5 -31.4 265.9 -37Q269.2 -42.7 275 -46Q280.8 -49.4 287.9 -49.4Q294.9 -49.4 300.2 -46.2Q305.6 -43.1 308.6 -37.7Q311.7 -32.2 311.7 -25.2Q311.7 -24 311.5 -22.6Q311.4 -21.3 311 -19.6L270.4 -19.5V-29.3L304.9 -29.4L299.6 -25.3Q299.4 -29.6 298 -32.5Q296.7 -35.4 294.1 -36.9Q291.6 -38.5 287.9 -38.5Q284 -38.5 281.1 -36.7Q278.2 -35 276.7 -31.9Q275.1 -28.7 275.1 -24.4Q275.1 -20 276.8 -16.7Q278.4 -13.5 281.5 -11.7Q284.6 -10 288.7 -10Q292.4 -10 295.4 -11.3Q298.4 -12.5 300.6 -15L308.3 -7.3Q304.8 -3.2 299.7 -1.1Q294.7 1.1 288.8 1.1ZM333.7 0 315.6 -48.3H328.8L340.6 -13.2L336.6 -13.1L348.7 -48.3H358.2L370.3 -13.1L366.3 -13.2L378.1 -48.3H391.3L373.3 0H363.8L351.6 -33.4H355.3L343.1 0ZM418.9 1Q412.3 1 407 -2.3Q401.7 -5.6 398.7 -11.3Q395.7 -16.9 395.7 -24.1Q395.7 -31.3 398.7 -37Q401.7 -42.7 407 -46Q412.3 -49.3 418.9 -49.3Q424.1 -49.3 428.2 -47.2Q432.3 -45.1 434.7 -41.3Q437.2 -37.6 437.4 -32.9V-15.5Q437.2 -10.7 434.8 -7Q432.3 -3.2 428.2 -1.1Q424.1 1 418.9 1ZM421.3 -11.1Q426.8 -11.1 430.2 -14.8Q433.6 -18.4 433.6 -24.2Q433.6 -28 432 -30.9Q430.5 -33.9 427.8 -35.5Q425 -37.2 421.3 -37.2Q417.7 -37.2 415 -35.5Q412.2 -33.9 410.6 -30.9Q409.1 -28 409.1 -24.2Q409.1 -20.3 410.6 -17.4Q412.2 -14.4 415 -12.8Q417.7 -11.1 421.3 -11.1ZM432.9 0V-13L435 -24.8L432.9 -36.4V-48.3H445.9V0ZM465.6 0V-68.4H478.7V0ZM454.3 -36.8V-48.3H490V-36.8ZM521.2 1.1Q513.8 1.1 507.9 -2.3Q502 -5.6 498.6 -11.3Q495.2 -17 495.2 -24.1Q495.2 -31.3 498.6 -37Q502 -42.7 508 -46Q513.9 -49.4 521.2 -49.4Q526.9 -49.4 531.7 -47.3Q536.5 -45.2 540 -41.3L531.6 -32.8Q529.7 -34.9 527 -36Q524.4 -37.1 521.2 -37.1Q517.6 -37.1 514.7 -35.5Q511.9 -33.8 510.2 -30.9Q508.6 -28.1 508.6 -24.2Q508.6 -20.4 510.2 -17.4Q511.9 -14.5 514.7 -12.9Q517.6 -11.2 521.2 -11.2Q524.5 -11.2 527.1 -12.3Q529.8 -13.5 531.7 -15.7L540.2 -7.2Q536.5 -3.2 531.7 -1.1Q526.9 1.1 521.2 1.1ZM581.1 0V-27.7Q581.1 -32 578.4 -34.7Q575.7 -37.4 571.4 -37.4Q568.6 -37.4 566.4 -36.2Q564.2 -35 562.9 -32.8Q561.7 -30.6 561.7 -27.7L556.6 -30.3Q556.6 -36 559 -40.2Q561.4 -44.5 565.7 -46.9Q569.9 -49.3 575.4 -49.3Q580.9 -49.3 585.2 -46.9Q589.4 -44.5 591.8 -40.3Q594.2 -36.1 594.2 -30.6V0ZM548.6 0V-72.3H561.7V0Z"/><image href="assets/bead.webp" x="142.8" y="-52.0" width="55.7" height="55.7"/></svg></a><nav aria-label="Screens"><a href="overview.html">Overview at 14:42</a><a href="incident.html" aria-current="page">INC-2291</a></nav><p class="when">Wed 23 Dec 2026, <time datetime="2026-12-23T14:58Z">14:58 UTC</time></p></header>
+<main class="plate">
+<section class="stage" aria-label="Eleven exposures">
+<img class="floor" src="assets/floor.webp" alt=""><img class="shelf" src="assets/shelf.webp" alt="">
+<div class="hd"><h1>checkout returned 5xx for 37 minutes</h1>
+<p>INC-2291, SEV-2, closed at 14:52.<span class="wide"> 1,555 checkouts failed.</span></p></div>
+<fieldset class="fall"><legend class="vh">Pick an exposure</legend>
+<label class="fr sh" style="--x:22.5;--sx:22.5;--y:46;--g:0.42;--ax:148;--ay:371;--w:296;--h:374;--low:0"><input type="radio" name="f" id="f1" aria-label="14:15:04, 4.18.0 starts rolling out"><img src="assets/f01.webp" alt="Glass of milk standing on a shelf"><time>14:15:04</time></label>
+<label class="fr sh" style="--x:30;--sx:30;--y:46;--g:0.42;--ax:170;--ay:383;--w:348;--h:414;--low:0"><input type="radio" name="f" id="f2" aria-label="14:15:52, Connections held 10× longer"><img src="assets/f02.webp" alt="Glass tipping over the shelf edge"><time>14:15:52</time></label>
+<label class="fr air" style="--x:38;--sx:40;--y:41.5;--g:0.42;--ax:208;--ay:241;--w:422;--h:482;--low:224"><input type="radio" name="f" id="f3" aria-label="14:16:31, Half the pods run 4.18.0"><img src="assets/f03.webp" alt="Glass leaving the shelf"><time>14:16:31</time></label>
+<label class="fr air" style="--x:45.6;--sx:45.6;--y:48;--g:0.42;--ax:215;--ay:274;--w:790;--h:408;--low:124"><input type="radio" name="f" id="f4" aria-label="14:17:02, Requests start to queue"><img src="assets/f04.webp" alt="Glass on its side, milk flying out"><time>14:17:02</time></label>
+<label class="fr air" style="--x:53;--sx:53;--y:59.5;--g:0.42;--ax:151;--ay:504;--w:298;--h:686;--low:176"><input type="radio" name="f" id="f5" aria-label="14:17:29, Rollout done, no old pods left"><img src="assets/f05.webp" alt="Glass upside down in the air"><time>14:17:29</time></label>
+<label class="fr" style="--x:60.3;--sx:60.3;--y:90.5;--g:0.42;--ax:212;--ay:950;--w:358;--h:956;--low:0"><input type="radio" name="f" id="f6" aria-label="14:17:54, Shoppers see “Payment failed”"><img src="assets/f06.webp" alt="Glass just above the floor"><time>14:17:54</time></label>
+<label class="fr" style="--x:67.3;--sx:67.3;--y:90.5;--g:0.42;--ax:155;--ay:762;--w:408;--h:848;--low:0"><input type="radio" name="f" id="f7" aria-label="14:18:12, 5xx passes 2%, the pager fires"><img src="assets/f07.webp" alt="Glass touching the floor, a crack in its base"><time>14:18:12</time></label>
+<label class="fr" style="--x:75.5;--sx:75.5;--y:90.5;--g:0.36;--ax:446;--ay:480;--w:810;--h:524;--low:0"><input type="radio" name="f" id="f8" aria-label="14:21:10, INC-2291 opened"><img src="assets/f08.webp" alt="Glass breaking apart"><time>14:21:10</time></label>
+<label class="fr" style="--x:84.5;--sx:80.5;--y:90.5;--g:0.3;--ax:862;--ay:866;--w:1368;--h:910;--low:0"><input type="radio" name="f" id="f9" checked aria-label="14:26:00, Peak: 6.1% of checkouts fail"><img src="assets/f09.webp" alt="Glass and milk thrown wide"><time>14:26:00</time></label>
+<label class="fr" style="--x:94;--sx:81;--y:90.5;--g:0.36;--ax:467;--ay:108;--w:920;--h:182;--low:0"><input type="radio" name="f" id="f10" aria-label="14:31:40, Rollback finished"><img src="assets/f10.webp" alt="Glass lying in a puddle"><time>14:31:40</time></label>
+<label class="fr sh" style="--x:12.5;--sx:12.5;--y:46;--g:0.42;--ax:148;--ay:371;--w:296;--h:374;--low:0"><input type="radio" name="f" id="f11" aria-label="14:52:00, Recovered"><img src="assets/f11.webp" alt="An intact glass back on the shelf"><time>back 14:52</time></label>
+</fieldset>
+<article class="on o1"><p class="t"><time>14:15:04</time> <span>the deploy starts</span></p><h2>4.18.0 starts rolling out</h2><p>Tomas Lind from Payments merged it at 14:12. The pipeline starts with 4 of 40 pods.</p><ol class="log"><li><time>14:15:04</time> <b class="info">INFO</b> deploy checkout 4.18.0, started by t.lind</li><li><time>14:15:05</time> <b class="info">INFO</b> config pay_adapter.timeout_ms 800 -&gt; 8000</li><li><time>14:15:31</time> <b class="info">INFO</b> rollout 4/40 pods ready</li></ol></article>
+<article class="on o2"><p class="t"><time>14:15:52</time> <span>48 s after the deploy</span></p><h2>Connections held 10× longer</h2><p>Nobody is involved yet. The canary check reads CPU and memory, and both look fine.</p><ol class="log"><li><time>14:15:52</time> <b class="info">INFO</b> canary cpu 41% mem 62%, pass</li><li><time>14:15:55</time> <b class="info">INFO</b> rollout 10/40 pods ready</li><li><time>14:15:58</time> <b class="warn">WARN</b> pay-adapter call took 3120 ms, kept open</li></ol></article>
+<article class="on o3"><p class="t"><time>14:16:31</time> <span>1 min 27 s after the deploy</span></p><h2>Half the pods run 4.18.0</h2><p>The pipeline keeps going. Every new pod already has all 64 of its payment connections in use.</p><ol class="log"><li><time>14:16:31</time> <b class="info">INFO</b> rollout 20/40 pods ready</li><li><time>14:16:33</time> <b class="warn">WARN</b> pool 64/64 in use on 20 pods</li><li><time>14:16:40</time> <b class="warn">WARN</b> p95 425 ms, target is 300 ms</li></ol></article>
+<article class="on o4"><p class="t"><time>14:17:02</time> <span>1 min 58 s after the deploy</span></p><h2>Requests start to queue</h2><p>No one is looking. A checkout now waits for a free connection before it can charge a card.</p><ol class="log"><li><time>14:17:02</time> <b class="warn">WARN</b> pool wait 410 ms, 118 requests queued</li><li><time>14:17:05</time> <b class="error">ERROR</b> 503 POST /v2/checkout pool_exhausted</li><li><time>14:17:09</time> <b class="error">ERROR</b> 503 POST /v2/checkout pool_exhausted</li></ol></article>
+<article class="on o5"><p class="t"><time>14:17:29</time> <span>2 min 25 s after the deploy</span></p><h2>Rollout done, no old pods left</h2><p>The pipeline reports success and scales 4.17.3 down to zero.</p><ol class="log"><li><time>14:17:29</time> <b class="info">INFO</b> rollout 40/40 pods ready</li><li><time>14:17:30</time> <b class="info">INFO</b> checkout 4.17.3 scaled to 0</li><li><time>14:17:33</time> <b class="error">ERROR</b> 503 POST /v2/checkout pool_exhausted</li><li><time>14:17:41</time> <b class="warn">WARN</b> pool wait 1180 ms, 460 requests queued</li></ol></article>
+<article class="on o6"><p class="t"><time>14:17:54</time> <span>2 min 50 s after the deploy</span></p><h2>Shoppers see “Payment failed”</h2><p>The storefront tells them to try again. The pager rule waits for 2%.</p><ol class="log"><li><time>14:17:54</time> <b class="error">ERROR</b> 503 POST /v2/checkout pool_exhausted</li><li><time>14:17:55</time> <b class="info">INFO</b> storefront shows payment_failed banner</li><li><time>14:17:58</time> <b class="warn">WARN</b> 5xx 1.68%, pager rule is 2.00%</li></ol></article>
+<article class="on o7"><p class="t"><time>14:18:12</time> <span>3 min 8 s after the deploy</span></p><h2>5xx passes 2%, the pager fires</h2><p>Rina Okafor, primary on call, is paged and acknowledges at 14:18:41.</p><ol class="log"><li><time>14:18:12</time> <b class="alert">ALERT</b> 5xx 2.02% over 2.00%, checkout</li><li><time>14:18:13</time> <b class="page">PAGE</b> r.okafor, primary</li><li><time>14:18:41</time> <b class="page">PAGE</b> r.okafor acknowledged</li></ol></article>
+<article class="on o8"><p class="t"><time>14:21:10</time> <span>6 min 6 s after the deploy</span></p><h2>INC-2291 opened</h2><p>Rina Okafor leads and pulls in Dana Kim from Payments. Meanwhile cart and <span class="nb">pay-adapter</span> have slowed down too.</p><ol class="log"><li><time>14:21:10</time> <b class="info">INFO</b> INC-2291 opened, SEV-2, lead r.okafor</li><li><time>14:21:14</time> <b class="info">INFO</b> d.kim joined</li><li><time>14:21:20</time> <b class="warn">WARN</b> cart p95 143 ms, waiting on checkout</li><li><time>14:21:26</time> <b class="warn">WARN</b> pay-adapter 2560/2560 connections held</li></ol></article>
+<article class="on o9"><p class="t"><time>14:26:00</time> <span>10 min 56 s after the deploy</span></p><h2>Peak: 6.1% of checkouts fail</h2><p>Dana Kim finds the timeout change in the 4.18.0 diff. Rina Okafor approves the rollback at 14:26:48.</p><ol class="log"><li><time>14:26:00</time> <b class="error">ERROR</b> 5xx 6.10%, p95 2898 ms</li><li><time>14:26:12</time> <b class="info">INFO</b> d.kim diff 4.17.3..4.18.0 timeout_ms</li><li><time>14:26:48</time> <b class="info">INFO</b> r.okafor approved rollback</li><li><time>14:26:55</time> <b class="info">INFO</b> rollback to 4.17.3 started</li></ol></article>
+<article class="on o10"><p class="t"><time>14:31:40</time> <span>16 min 36 s after the deploy</span></p><h2>Rollback finished</h2><p>Dana Kim has all 40 pods back on 4.17.3. The held connections start to drain.</p><ol class="log"><li><time>14:31:40</time> <b class="info">INFO</b> rollback 40/40 pods on 4.17.3</li><li><time>14:31:44</time> <b class="info">INFO</b> config pay_adapter.timeout_ms 8000 -&gt; 800</li><li><time>14:31:58</time> <b class="info">INFO</b> pool 51/64 in use, draining</li></ol></article>
+<article class="on o11"><p class="t"><time>14:52:00</time> <span>36 min 56 s after the deploy</span></p><h2>Recovered</h2><p>Rina Okafor closes the incident after 5xx stays under 0.05% for five minutes.</p><ol class="log"><li><time>14:52:00</time> <b class="info">INFO</b> 5xx 0.02%, under 0.05% for 5 min</li><li><time>14:52:06</time> <b class="info">INFO</b> checkout marked recovered</li><li><time>14:52:30</time> <b class="info">INFO</b> INC-2291 closed by r.okafor</li></ol></article>
+<dl class="met on o1"><div class="big"><dt>5xx</dt><dd>0.01%</dd></div><div><dt>p95</dt><dd>180 ms</dd></div><div><dt>Failed so far</dt><dd>0</dd></div><div><dt>Budget used</dt><dd>0.00 min</dd></div></dl>
+<dl class="met on o2"><div class="big"><dt>5xx</dt><dd>0.04%</dd></div><div><dt>p95</dt><dd>225 ms</dd></div><div><dt>Failed so far</dt><dd>0</dd></div><div><dt>Budget used</dt><dd>0.00 min</dd></div></dl>
+<dl class="met on o3"><div class="big"><dt>5xx</dt><dd>0.21%</dd></div><div><dt>p95</dt><dd>360 ms</dd></div><div><dt>Failed so far</dt><dd>2</dd></div><div><dt>Budget used</dt><dd>0.00 min</dd></div></dl>
+<dl class="met on o4"><div class="big"><dt>5xx</dt><dd>0.62%</dd></div><div><dt>p95</dt><dd>648 ms</dd></div><div><dt>Failed so far</dt><dd>5</dd></div><div><dt>Budget used</dt><dd>0.00 min</dd></div></dl>
+<dl class="met on o5"><div class="big"><dt>5xx</dt><dd>1.05%</dd></div><div><dt>p95</dt><dd>882 ms</dd></div><div><dt>Failed so far</dt><dd>12</dd></div><div><dt>Budget used</dt><dd>0.01 min</dd></div></dl>
+<dl class="met on o6"><div class="big"><dt>5xx</dt><dd>1.58%</dd></div><div><dt>p95</dt><dd>1,098 ms</dd></div><div><dt>Failed so far</dt><dd>22</dd></div><div><dt>Budget used</dt><dd>0.01 min</dd></div></dl>
+<dl class="met on o7"><div class="big bad"><dt>5xx</dt><dd>2.02%</dd></div><div><dt>p95</dt><dd>1,260 ms</dd></div><div><dt>Failed so far</dt><dd>33</dd></div><div><dt>Budget used</dt><dd>0.02 min</dd></div></dl>
+<dl class="met on o8"><div class="big bad"><dt>5xx</dt><dd>4.00%</dd></div><div><dt>p95</dt><dd>2,052 ms</dd></div><div><dt>Failed so far</dt><dd>204</dd></div><div><dt>Budget used</dt><dd>0.11 min</dd></div></dl>
+<dl class="met on o9"><div class="big bad"><dt>5xx</dt><dd>6.10%</dd></div><div><dt>p95</dt><dd>2,898 ms</dd></div><div><dt>Failed so far</dt><dd>677</dd></div><div><dt>Budget used</dt><dd>0.36 min</dd></div></dl>
+<dl class="met on o10"><div class="big bad"><dt>5xx</dt><dd>3.60%</dd></div><div><dt>p95</dt><dd>1,908 ms</dd></div><div><dt>Failed so far</dt><dd>1,204</dd></div><div><dt>Budget used</dt><dd>0.65 min</dd></div></dl>
+<dl class="met on o11"><div class="big"><dt>5xx</dt><dd>0.02%</dd></div><div><dt>p95</dt><dd>185 ms</dd></div><div><dt>Failed so far</dt><dd>1,555</dd></div><div><dt>Budget used</dt><dd>0.84 min</dd></div></dl>
+</section>
+<section class="tl" aria-label="Timeline"><ol><li><label for="f1"><time>14:15:04</time><span>4.18.0 starts rolling out</span><b class="">0.01%</b></label></li><li><label for="f2"><time>14:15:52</time><span>Connections held 10× longer</span><b class="">0.04%</b></label></li><li><label for="f3"><time>14:16:31</time><span>Half the pods run 4.18.0</span><b class="">0.21%</b></label></li><li><label for="f4"><time>14:17:02</time><span>Requests start to queue</span><b class="">0.62%</b></label></li><li><label for="f5"><time>14:17:29</time><span>Rollout done, no old pods left</span><b class="">1.05%</b></label></li><li><label for="f6"><time>14:17:54</time><span>Shoppers see “Payment failed”</span><b class="">1.58%</b></label></li><li><label for="f7"><time>14:18:12</time><span>5xx passes 2%, the pager fires</span><b class="bad">2.02%</b></label></li><li><label for="f8"><time>14:21:10</time><span>INC-2291 opened</span><b class="bad">4.00%</b></label></li><li><label for="f9"><time>14:26:00</time><span>Peak: 6.1% of checkouts fail</span><b class="bad">6.10%</b></label></li><li><label for="f10"><time>14:31:40</time><span>Rollback finished</span><b class="bad">3.60%</b></label></li><li><label for="f11"><time>14:52:00</time><span>Recovered</span><b class="">0.02%</b></label></li></ol></section>
+<section class="cv"><h2>checkout, 5xx share</h2><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="hot"><rect x="0" y="-5" width="100" height="76.43"/></clipPath><clipPath id="calm"><rect x="0" y="71.43" width="100" height="60"/></clipPath></defs><path d="M0,71.43H100" class="rule"/><path d="M0,100H100" class="base"/><path d="M0.00,99.83 0.33,99.83 0.67,99.83 1.00,99.83 1.33,99.83 1.67,99.83 2.00,99.83 2.33,99.83 2.67,99.83 3.00,99.83 3.33,99.83 3.67,99.83 4.00,99.83 4.33,99.83 4.67,99.83 5.00,99.83 5.33,99.83 5.67,99.83 6.00,99.83 6.33,99.83 6.67,99.83 7.00,99.83 7.33,99.83 7.67,99.83 8.00,99.83 8.33,99.83 8.67,99.83 9.00,99.83 9.33,99.83 9.67,99.83 10.00,99.83 10.33,99.82 10.67,99.78 11.00,99.70 11.33,99.59 11.67,99.46 12.00,99.21 12.33,98.70 12.67,97.98 13.00,97.09 13.33,95.76 13.67,93.76 14.00,91.56 14.33,89.46 14.67,87.22 15.00,84.74 15.33,81.88 15.67,78.73 16.00,75.25 16.33,71.68 16.67,69.25 17.00,67.03 17.33,64.96 17.67,63.03 18.00,61.22 18.33,59.52 18.67,57.91 19.00,56.39 19.33,54.94 19.67,53.54 20.00,52.19 20.33,50.87 20.67,49.57 21.00,48.27 21.33,46.96 21.67,45.63 22.00,44.27 22.33,42.86 22.67,41.41 23.00,39.95 23.33,38.49 23.67,37.03 24.00,35.58 24.33,34.15 24.67,32.75 25.00,31.38 25.33,30.05 25.67,28.77 26.00,27.55 26.33,26.39 26.67,25.30 27.00,24.29 27.33,23.29 27.67,22.27 28.00,21.23 28.33,20.19 28.67,19.17 29.00,18.17 29.33,17.21 29.67,16.31 30.00,15.48 30.33,14.74 30.67,14.10 31.00,13.58 31.33,13.19 31.67,12.94 32.00,12.86 32.33,12.96 32.67,13.25 33.00,13.72 33.33,14.33 33.67,15.09 34.00,15.95 34.33,16.91 34.67,17.95 35.00,19.04 35.33,20.17 35.67,21.32 36.00,22.47 36.33,23.60 36.67,24.68 37.00,25.71 37.33,26.73 37.67,27.80 38.00,28.90 38.33,30.04 38.67,31.21 39.00,32.41 39.33,33.63 39.67,34.88 40.00,36.13 40.33,37.40 40.67,38.67 41.00,39.95 41.33,41.22 41.67,42.49 42.00,43.74 42.33,44.98 42.67,46.21 43.00,47.40 43.33,48.57 43.67,49.73 44.00,50.91 44.33,52.10 44.67,53.29 45.00,54.49 45.33,55.69 45.67,56.89 46.00,58.08 46.33,59.27 46.67,60.44 47.00,61.59 47.33,62.73 47.67,63.84 48.00,64.93 48.33,65.99 48.67,67.01 49.00,68.00 49.33,68.95 49.67,69.86 50.00,70.71 50.33,71.54 50.67,72.35 51.00,73.15 51.33,73.92 51.67,74.68 52.00,75.42 52.33,76.15 52.67,76.86 53.00,77.54 53.33,78.21 53.67,78.86 54.00,79.49 54.33,80.10 54.67,80.70 55.00,81.27 55.33,81.82 55.67,82.35 56.00,82.86 56.33,83.35 56.67,83.83 57.00,84.29 57.33,84.74 57.67,85.19 58.00,85.62 58.33,86.04 58.67,86.45 59.00,86.85 59.33,87.24 59.67,87.62 60.00,88.00 60.33,88.37 60.67,88.73 61.00,89.09 61.33,89.44 61.67,89.79 62.00,90.13 62.33,90.47 62.67,90.81 63.00,91.15 63.33,91.48 63.67,91.81 64.00,92.14 64.33,92.48 64.67,92.81 65.00,93.14 65.33,93.47 65.67,93.80 66.00,94.13 66.33,94.45 66.67,94.76 67.00,95.07 67.33,95.38 67.67,95.67 68.00,95.96 68.33,96.23 68.67,96.50 69.00,96.75 69.33,96.99 69.67,97.22 70.00,97.43 70.33,97.64 70.67,97.85 71.00,98.06 71.33,98.27 71.67,98.47 72.00,98.66 72.33,98.84 72.67,98.99 73.00,99.13 73.33,99.24 73.67,99.31 74.00,99.36 74.33,99.38 74.67,99.41 75.00,99.43 75.33,99.45 75.67,99.47 76.00,99.49 76.33,99.50 76.67,99.52 77.00,99.54 77.33,99.55 77.67,99.56 78.00,99.58 78.33,99.59 78.67,99.60 79.00,99.61 79.33,99.62 79.67,99.63 80.00,99.64 80.33,99.65 80.67,99.65 81.00,99.66 81.33,99.67 81.67,99.68 82.00,99.68 82.33,99.69 82.67,99.69 83.00,99.70 83.33,99.70 83.67,99.71 84.00,99.71 84.33,99.72 84.67,99.72 85.00,99.73 85.33,99.73 85.67,99.74 86.00,99.74 86.33,99.75 86.67,99.75 87.00,99.76 87.33,99.76 87.67,99.77 88.00,99.77 88.33,99.78 88.67,99.78 89.00,99.78 89.33,99.79 89.67,99.79 90.00,99.80 90.33,99.80 90.67,99.80 91.00,99.81 91.33,99.81 91.67,99.81 92.00,99.81 92.33,99.82 92.67,99.82 93.00,99.82 93.33,99.82 93.67,99.83 94.00,99.83 94.33,99.83 94.67,99.83 95.00,99.83 95.33,99.83 95.67,99.83 96.00,99.83" class="ln" clip-path="url(#calm)"/><path d="M0.00,99.83 0.33,99.83 0.67,99.83 1.00,99.83 1.33,99.83 1.67,99.83 2.00,99.83 2.33,99.83 2.67,99.83 3.00,99.83 3.33,99.83 3.67,99.83 4.00,99.83 4.33,99.83 4.67,99.83 5.00,99.83 5.33,99.83 5.67,99.83 6.00,99.83 6.33,99.83 6.67,99.83 7.00,99.83 7.33,99.83 7.67,99.83 8.00,99.83 8.33,99.83 8.67,99.83 9.00,99.83 9.33,99.83 9.67,99.83 10.00,99.83 10.33,99.82 10.67,99.78 11.00,99.70 11.33,99.59 11.67,99.46 12.00,99.21 12.33,98.70 12.67,97.98 13.00,97.09 13.33,95.76 13.67,93.76 14.00,91.56 14.33,89.46 14.67,87.22 15.00,84.74 15.33,81.88 15.67,78.73 16.00,75.25 16.33,71.68 16.67,69.25 17.00,67.03 17.33,64.96 17.67,63.03 18.00,61.22 18.33,59.52 18.67,57.91 19.00,56.39 19.33,54.94 19.67,53.54 20.00,52.19 20.33,50.87 20.67,49.57 21.00,48.27 21.33,46.96 21.67,45.63 22.00,44.27 22.33,42.86 22.67,41.41 23.00,39.95 23.33,38.49 23.67,37.03 24.00,35.58 24.33,34.15 24.67,32.75 25.00,31.38 25.33,30.05 25.67,28.77 26.00,27.55 26.33,26.39 26.67,25.30 27.00,24.29 27.33,23.29 27.67,22.27 28.00,21.23 28.33,20.19 28.67,19.17 29.00,18.17 29.33,17.21 29.67,16.31 30.00,15.48 30.33,14.74 30.67,14.10 31.00,13.58 31.33,13.19 31.67,12.94 32.00,12.86 32.33,12.96 32.67,13.25 33.00,13.72 33.33,14.33 33.67,15.09 34.00,15.95 34.33,16.91 34.67,17.95 35.00,19.04 35.33,20.17 35.67,21.32 36.00,22.47 36.33,23.60 36.67,24.68 37.00,25.71 37.33,26.73 37.67,27.80 38.00,28.90 38.33,30.04 38.67,31.21 39.00,32.41 39.33,33.63 39.67,34.88 40.00,36.13 40.33,37.40 40.67,38.67 41.00,39.95 41.33,41.22 41.67,42.49 42.00,43.74 42.33,44.98 42.67,46.21 43.00,47.40 43.33,48.57 43.67,49.73 44.00,50.91 44.33,52.10 44.67,53.29 45.00,54.49 45.33,55.69 45.67,56.89 46.00,58.08 46.33,59.27 46.67,60.44 47.00,61.59 47.33,62.73 47.67,63.84 48.00,64.93 48.33,65.99 48.67,67.01 49.00,68.00 49.33,68.95 49.67,69.86 50.00,70.71 50.33,71.54 50.67,72.35 51.00,73.15 51.33,73.92 51.67,74.68 52.00,75.42 52.33,76.15 52.67,76.86 53.00,77.54 53.33,78.21 53.67,78.86 54.00,79.49 54.33,80.10 54.67,80.70 55.00,81.27 55.33,81.82 55.67,82.35 56.00,82.86 56.33,83.35 56.67,83.83 57.00,84.29 57.33,84.74 57.67,85.19 58.00,85.62 58.33,86.04 58.67,86.45 59.00,86.85 59.33,87.24 59.67,87.62 60.00,88.00 60.33,88.37 60.67,88.73 61.00,89.09 61.33,89.44 61.67,89.79 62.00,90.13 62.33,90.47 62.67,90.81 63.00,91.15 63.33,91.48 63.67,91.81 64.00,92.14 64.33,92.48 64.67,92.81 65.00,93.14 65.33,93.47 65.67,93.80 66.00,94.13 66.33,94.45 66.67,94.76 67.00,95.07 67.33,95.38 67.67,95.67 68.00,95.96 68.33,96.23 68.67,96.50 69.00,96.75 69.33,96.99 69.67,97.22 70.00,97.43 70.33,97.64 70.67,97.85 71.00,98.06 71.33,98.27 71.67,98.47 72.00,98.66 72.33,98.84 72.67,98.99 73.00,99.13 73.33,99.24 73.67,99.31 74.00,99.36 74.33,99.38 74.67,99.41 75.00,99.43 75.33,99.45 75.67,99.47 76.00,99.49 76.33,99.50 76.67,99.52 77.00,99.54 77.33,99.55 77.67,99.56 78.00,99.58 78.33,99.59 78.67,99.60 79.00,99.61 79.33,99.62 79.67,99.63 80.00,99.64 80.33,99.65 80.67,99.65 81.00,99.66 81.33,99.67 81.67,99.68 82.00,99.68 82.33,99.69 82.67,99.69 83.00,99.70 83.33,99.70 83.67,99.71 84.00,99.71 84.33,99.72 84.67,99.72 85.00,99.73 85.33,99.73 85.67,99.74 86.00,99.74 86.33,99.75 86.67,99.75 87.00,99.76 87.33,99.76 87.67,99.77 88.00,99.77 88.33,99.78 88.67,99.78 89.00,99.78 89.33,99.79 89.67,99.79 90.00,99.80 90.33,99.80 90.67,99.80 91.00,99.81 91.33,99.81 91.67,99.81 92.00,99.81 92.33,99.82 92.67,99.82 93.00,99.82 93.33,99.82 93.67,99.83 94.00,99.83 94.33,99.83 94.67,99.83 95.00,99.83 95.33,99.83 95.67,99.83 96.00,99.83" class="ln hot" clip-path="url(#hot)"/></svg><i class="tk" style="left:10.133%"></i><i class="tk" style="left:11.733%"></i><i class="tk" style="left:13.033%"></i><i class="tk" style="left:14.067%"></i><i class="tk" style="left:14.967%"></i><i class="tk" style="left:15.800%"></i><i class="tk" style="left:16.400%"></i><i class="tk" style="left:22.333%"></i><i class="tk" style="left:32.000%"></i><i class="tk" style="left:43.333%"></i><i class="tk" style="left:84.000%"></i><span class="yl" style="top:71.43%">Pager at 2%</span><span class="yl pk" style="left:32.00%;top:12.86%">6.10% at 14:26</span><time class="xl" style="left:0.0%">14:10</time><time class="xl alt" style="left:20.0%">14:20</time><time class="xl" style="left:40.0%">14:30</time><time class="xl alt" style="left:60.0%">14:40</time><time class="xl" style="left:80.0%">14:50</time><time class="xl alt" style="left:100.0%">15:00</time><i class="cur"></i><i class="dot"></i></div></section>
+<section class="run"><h2>Runbook <span>as of 14:58</span></h2><ol><li><label><input type="checkbox" id="k1" checked><span>Acknowledge the page</span><em>Rina, 14:18</em></label></li><li><label><input type="checkbox" id="k2" checked><span>Open incident, name a lead</span><em>Rina, 14:21</em></label></li><li><label><input type="checkbox" id="k3" checked><span>Post to the status page</span><em>Dana, 14:23</em></label></li><li><label><input type="checkbox" id="k4" checked><span>Roll back to 4.17.3</span><em>Dana, 14:31</em></label></li><li><label><input type="checkbox" id="k5" checked><span>5xx under 0.05% for 5 min</span><em>Rina, 14:52</em></label></li><li><label><input type="checkbox" id="k6"><span>Clear the status page</span><em>Dana</em></label></li><li><label><input type="checkbox" id="k7"><span>Check for double charges</span><em>Tomas</em></label></li><li><label><input type="checkbox" id="k8"><span>Book the review, Mon 28 Dec</span><em>Rina</em></label></li></ol><p class="done"><b></b><span class="nx n1">Next: acknowledge the page.</span><span class="nx n2">Next: open the incident and name a lead.</span><span class="nx n3">Next: post to the status page.</span><span class="nx n4">Next: roll back to 4.17.3.</span><span class="nx n5">Next: hold 5xx under 0.05% for five minutes.</span><span class="nx n6">Next: clear the status page.</span><span class="nx n7">Next: check for double charges with Payments.</span><span class="nx n8">Next: book the review for Mon 28 Dec.</span><span class="nx n9">Nothing left to do.</span></p></section>
+</main>
 </body>
 </html>

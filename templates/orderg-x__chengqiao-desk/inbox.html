@@ -1,281 +1,109 @@
-<!doctype html>
-<html lang="zh">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <meta name="dsh-design" content="desktop mac">
 <title>客服收件箱 · 澄桥客服台</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="app.css">
-<style>
-.inb-body {
-  flex: 1;
-  min-height: 0;
-  padding: 16px 20px;
-  display: grid;
-  grid-template-columns: 224px minmax(0, 1fr);
-  gap: 16px;
-}
-.q-side {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.q-sec h3 { font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 10px 6px; letter-spacing: 0.05em; }
-.q-nav { display: flex; flex-direction: column; gap: 2px; }
-.q-nav a {
-  height: 32px;
-  padding: 0 10px;
-  border-radius: var(--radius-xs);
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: var(--fs-sm);
-  color: var(--text-2);
-}
-.q-nav a:hover { background: var(--hover); }
-.q-nav a.on { background: var(--primary-soft); color: var(--primary-ink); font-weight: 600; }
-.q-nav .c { margin-left: auto; font-size: 11px; color: var(--muted); font-family: var(--mono); }
-.q-nav a.on .c { color: var(--primary-ink); }
-.ch-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-
-.sla-box {
-  margin-top: auto;
-  padding: 12px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  border: 1px solid var(--line-soft);
-}
-.sla-box b { display: block; font-size: var(--fs-xs); color: var(--text); margin-bottom: 6px; }
-.sla-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin-bottom: 6px; }
-.sla-bar i { display: block; height: 100%; width: 92%; background: var(--mint); border-radius: 99px; }
-.sla-box span { font-size: 11px; color: var(--muted); }
-
-.mail-box {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.mb-bar {
-  height: 48px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
-}
-.mrows { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
-.mrow {
-  display: grid;
-  grid-template-columns: 22px 22px 132px minmax(0, 1fr) 86px 96px 76px;
-  align-items: center;
-  gap: 10px;
-  height: 58px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--line-soft);
-  font-size: var(--fs-xs);
-}
-.mrow:last-child { border-bottom: 0; }
-.mrow:hover { background: var(--surface-2); }
-.mrow.unread { background: rgba(196, 64, 48, 0.035); }
-.chk { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid #C5BCD4; display: inline-block; }
-.star { color: #C5BCD4; }
-.star.on { color: #D97706; }
-.who { font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.subj { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.subj b { color: var(--text); font-weight: 600; }
-.subj span { color: var(--muted); margin-left: 6px; }
-.sla-t { font: 600 11px/1 var(--mono); text-align: right; color: var(--mint); white-space: nowrap; }
-.sla-t.hot { color: var(--primary); }
-.tm { font-size: 11px; color: var(--muted); text-align: right; white-space: nowrap; }
-
-.mb-foot {
-  height: 40px;
-  padding: 0 16px;
-  border-top: 1px solid var(--line);
-  background: var(--surface-2);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  color: var(--muted);
-  flex: none;
-}
-</style>
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="inbox.css">
 </head>
-<body>
-<div class="app">
-  <aside class="rail" aria-label="主导航">
-    <a class="rail-logo" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></a>
-    <nav class="rail-nav">
-      <a class="rail-a on" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inbox"></use></svg>收件箱<span class="rail-badge">9</span></a>
-      <a class="rail-a" href="chat.html"><svg class="i" aria-hidden="true"><use href="icons.svg#chat"></use></svg>聊天<span class="rail-badge">4</span></a>
-      <a class="rail-a" href="tickets.html"><svg class="i" aria-hidden="true"><use href="icons.svg#ticket"></use></svg>工单</a>
-      <a class="rail-a" href="settings.html"><svg class="i" aria-hidden="true"><use href="icons.svg#gear"></use></svg>设置</a>
-    </nav>
-    <div class="rail-foot">
-      <span class="av sm solid">沈念</span>
-      <span class="status-pill"><i></i>在线</span>
-    </div>
-  </aside>
-
-  <div class="content">
-    <header class="topbar">
-      <h1>客服收件箱</h1>
-      <span class="sub">汇总网页会话、售后邮箱与工单提醒 · 今日新增 46 条</span>
-      <span class="spacer"></span>
-      <div class="search"><svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>搜索客户名、订单号或主题…</div>
-      <a class="btn primary" href="tickets.html"><svg class="i" aria-hidden="true"><use href="icons.svg#plus"></use></svg>新建工单</a>
-    </header>
-
-    <main class="inb-body">
-      <aside class="q-side" aria-label="队列与渠道">
-        <div class="q-sec">
-          <h3>分配队列</h3>
-          <nav class="q-nav">
-            <a class="on" href="inbox.html">全部待处理<span class="c">23</span></a>
-            <a href="chat.html">未分配新消息<span class="c" style="color:var(--primary);font-weight:700;">6</span></a>
-            <a href="inbox.html">分配给我的<span class="c">14</span></a>
-            <a href="tickets.html">即将超出 SLA<span class="c" style="color:var(--primary);">3</span></a>
-            <a href="#">已星标跟进<span class="c">5</span></a>
-            <a href="#">已归档关闭<span class="c">182</span></a>
-          </nav>
-        </div>
-
-        <div class="q-sec">
-          <h3>来源渠道</h3>
-          <nav class="q-nav">
-            <a href="chat.html"><i class="ch-dot" style="background:var(--primary);"></i>网页在线客服<span class="c">11</span></a>
-            <a href="inbox.html"><i class="ch-dot" style="background:var(--plum);"></i>支持邮箱<span class="c">7</span></a>
-            <a href="tickets.html"><i class="ch-dot" style="background:var(--sky);"></i>自助工单<span class="c">4</span></a>
-            <a href="#"><i class="ch-dot" style="background:var(--mint);"></i>团队协聊<span class="c">1</span></a>
-          </nav>
-        </div>
-
-        <div class="sla-box">
-          <b>今日团队 SLA 达标率</b>
-          <div class="sla-bar"><i></i></div>
-          <span>98.4% 按时响应 · 均耗 3m40s</span>
-        </div>
-      </aside>
-
-      <section class="mail-box" aria-label="收件箱消息列表">
-        <div class="mb-bar">
-          <a class="btn" href="chat.html">一键认领</a>
-          <a class="btn" href="tickets.html">批量转工单</a>
-          <a class="btn" href="#"><svg class="i" style="width:14px;height:14px;" aria-hidden="true"><use href="icons.svg#archive"></use></svg>归档</a>
-          <span class="spacer"></span>
-          <span class="pill coral">3 条不足 15 分钟超时</span>
-          <a class="btn" href="inbox.html">按紧急度排序</a>
-        </div>
-
-        <div class="mrows">
-          <a class="mrow unread" href="chat.html">
-            <span class="chk"></span>
-            <svg class="i star on" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
-            <span class="who">林语堂 · 栖云设计</span>
-            <span class="subj"><b>企业版导出高分辨率 PDF 报字体缺失</b><span>— 升级后批量导出异常</span></span>
-            <span class="pill coral">网页客服</span>
-            <span class="sla-t hot">余 08 分钟</span>
-            <span class="tm">10:44</span>
-          </a>
-
-          <a class="mrow unread" href="tickets.html">
-            <span class="chk"></span>
-            <svg class="i star on" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
-            <span class="who">郑思远 · 蓝港贸易</span>
-            <span class="subj"><b>11 月年度账单电子专票抬头信息更正申请</b><span>— 税号末位需调整并重新发送邮箱</span></span>
-            <span class="pill plum">支持邮箱</span>
-            <span class="sla-t hot">余 12 分钟</span>
-            <span class="tm">10:36</span>
-          </a>
-
-          <a class="mrow unread" href="chat.html">
-            <span class="chk"></span>
-            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
-            <span class="who">许清欢 · 禾木文创</span>
-            <span class="subj"><b>团队新增 15 个成员席位后如何分配审批角色</b><span>— 希望按部门隔离项目可见范围</span></span>
-            <span class="pill coral">网页客服</span>
-            <span class="sla-t hot">余 14 分钟</span>
-            <span class="tm">10:29</span>
-          </a>
-
-          <a class="mrow" href="tickets.html">
-            <span class="chk"></span>
-            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
-            <span class="who">顾承泽 · 远山建材</span>
-            <span class="subj"><b>私有化部署节点定时备份脚本权限说明咨询</b><span>— 请提供最新运维文档和目录清单</span></span>
-            <span class="pill sky">自助工单</span>
-            <span class="sla-t">余 46 分钟</span>
-            <span class="tm">10:12</span>
-          </a>
-
-          <a class="mrow" href="chat.html">
-            <span class="chk"></span>
-            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
-            <span class="who">陈若微 · 晴昼茶室</span>
-            <span class="subj"><b>小程序门店预约通知延迟约两分钟收到</b><span>— 仅在晚间高峰期偶尔出现推送排队</span></span>
-            <span class="pill mint">团队协聊</span>
-            <span class="sla-t">余 1 小时</span>
-            <span class="tm">09:54</span>
-          </a>
-
-          <a class="mrow" href="tickets.html">
-            <span class="chk"></span>
-            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
-            <span class="who">周北辰 · 辰光测绘</span>
-            <span class="subj"><b>历史归档包导入新工作区附件失效</b><span>— 已附详细报错日志</span></span>
-            <span class="pill plum">支持邮箱</span>
-            <span class="sla-t">余 2 小时</span>
-            <span class="tm">09:30</span>
-          </a>
-
-          <a class="mrow" href="tickets.html">
-            <span class="chk"></span>
-            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
-            <span class="who">方静怡 · 南风咨询</span>
-            <span class="subj"><b>希望增加周报自动汇总至指定团队邮箱</b><span>— 每周五定时触发</span></span>
-            <span class="pill sky">自助工单</span>
-            <span class="sla-t">余 3 小时</span>
-            <span class="tm">09:15</span>
-          </a>
-
-          <a class="mrow" href="chat.html">
-            <span class="chk"></span>
-            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
-            <span class="who">陆鸣谦 · 东岸律所</span>
-            <span class="subj"><b>多端同步开启后离线草稿合并规则确认</b><span>— 核对本地保留天数</span></span>
-            <span class="pill plum">支持邮箱</span>
-            <span class="sla-t">余 4 小时</span>
-            <span class="tm">08:48</span>
-          </a>
-
-          <a class="mrow" href="tickets.html">
-            <span class="chk"></span>
-            <svg class="i star" style="width:15px;height:15px;" aria-hidden="true"><use href="icons.svg#star"></use></svg>
-            <span class="who">温舒雅 · 景行教育</span>
-            <span class="subj"><b>年度企业订阅续费报价单与合同用印流程</b><span>— 需要本周内走完校方采购审批</span></span>
-            <span class="pill plum">支持邮箱</span>
-            <span class="sla-t">余 5 小时</span>
-            <span class="tm">昨天 18:20</span>
-          </a>
-        </div>
-
-        <div class="mb-foot">
-          <span>显示 1–9 / 共 23 条待处理客户消息</span>
-          <span>当前值班坐席：6 人在线 · 自动负载均衡开启中</span>
-        </div>
-      </section>
-    </main>
-  </div>
+<body class="inbox ">
+<header class="bar"><a class="brand" href="inbox.html" aria-label="澄桥客服台"><svg class="word" viewBox="0 0 155 100" fill="currentColor" role="img" aria-label="澄桥"><path d="M23.8 6.6H40.6Q42 6.6 43 7.6Q44 8.6 44 10V40.1Q44 41.6 43.2 42.5Q42.3 43.5 40.9 43.5H23.8Q22.3 43.5 21.3 42.5Q20.3 41.5 20.3 40.1V38.6Q20.3 37.2 21.3 36.1Q22.3 35.1 23.8 35.1H32.2Q33.7 35.1 34.7 34.5Q35.7 33.9 35.7 33.1Q35.7 32.2 34.7 31.6Q33.7 31 32.2 31H24Q22.5 31 21.5 29.9Q20.5 28.9 20.5 27.5V21.7Q20.5 20.2 21.5 19.1Q22.5 18.1 24 18.1H25.4Q26.9 18.1 27.9 18.7Q28.9 19.4 28.9 20.4Q28.9 21.4 29.9 22Q30.8 22.7 32.2 22.7Q33.7 22.7 34.7 21.6Q35.7 20.6 35.7 19.1V18.4Q35.7 16.9 34.7 15.9Q33.7 14.9 32.2 14.9H23.8Q22.3 14.9 21.3 13.9Q20.3 12.9 20.3 11.5V10Q20.3 8.6 21.3 7.6Q22.3 6.6 23.8 6.6ZM51.4 6.6H68.3Q69.7 6.6 70.7 7.6Q71.7 8.6 71.7 10V11.5Q71.7 12.9 70.7 13.9Q69.7 14.9 68.3 14.9H59.8Q58.3 14.9 57.3 15.9Q56.3 16.9 56.3 18.4V19.1Q56.3 20.8 57.5 21.8Q58.6 22.7 60.2 22.7Q61.4 22.7 62.3 22.1Q63.3 21.4 63.3 20.4Q63.3 19.4 64.4 18.7Q65.4 18.1 66.8 18.1H68.3Q69.7 18.1 70.7 19.1Q71.7 20.2 71.7 21.7V27.5Q71.7 28.9 70.8 29.9Q69.8 31 68.4 31H59.8Q58.3 31 57.3 31.6Q56.3 32.2 56.3 33.1Q56.3 33.9 57.3 34.5Q58.3 35.1 59.8 35.1H68.3Q69.7 35.1 70.7 36.1Q71.7 37.2 71.7 38.6V40.1Q71.7 41.5 70.7 42.5Q69.7 43.5 68.3 43.5H51.2Q49.8 43.5 48.9 42.5Q47.9 41.5 47.9 40.1V10Q47.9 8.6 49 7.6Q50 6.6 51.4 6.6ZM7 13.1Q7 11.7 8.1 10.6L9.7 9Q10.7 8 12.2 8Q13.7 8 14.6 9L16.2 10.6Q17.2 11.6 17.2 13.1Q17.2 14.5 16.2 15.6L14.6 17.2Q13.7 18.3 12.2 18.3Q10.8 18.3 9.7 17.2L8.1 15.6Q7 14.3 7 13.1ZM7 32.3Q7 30.8 8.1 29.9L9.7 28.2Q10.7 27.1 12.2 27.1Q13.8 27.1 14.6 28.2L16.2 29.9Q17.2 30.8 17.2 32.3Q17.2 33.7 16.2 34.7L14.6 36.3Q13.7 37.4 12.2 37.4Q10.8 37.4 9.7 36.3L8.1 34.7Q7 33.6 7 32.3ZM6.2 88.8Q6.8 88.8 7.2 87.8Q7.5 86.8 7.5 85.3V47.5Q7.5 46.1 8.5 45.1Q9.5 44.1 10.9 44.1H13.3Q14.7 44.1 15.7 45.1Q16.7 46.1 16.7 47.5V94.6Q16.7 96 15.7 97Q14.7 98 13.3 98H7.1Q6.2 98 5.6 97Q4.9 96 4.9 94.6V92.3Q4.9 90.8 5.2 89.8Q5.6 88.8 6.2 88.8ZM23.8 46.3H68.3Q69.7 46.3 70.7 47.3Q71.7 48.4 71.7 49.8V51.1Q71.7 52.6 70.7 53.6Q69.7 54.7 68.3 54.7H23.8Q22.3 54.7 21.3 53.6Q20.3 52.6 20.3 51.1V49.8Q20.3 48.4 21.3 47.3Q22.3 46.3 23.8 46.3ZM27.4 86.5V86.2Q27.4 84.8 26.3 83.8Q25.2 82.7 23.8 82.7Q22.3 82.7 21.3 81.7Q20.3 80.7 20.3 79.3V61.3Q20.3 59.9 21.3 58.9Q22.3 57.9 23.8 57.9H68.2Q69.6 57.9 70.6 58.9Q71.6 59.9 71.6 61.3V79.3Q71.6 80.7 70.6 81.7Q69.6 82.7 68.2 82.7H67.9Q66.5 82.7 65.5 83.8Q64.4 84.8 64.4 86.2V86.5Q64.4 88 65.5 89Q66.5 90 67.9 90H68.3Q69.7 90 70.7 91Q71.7 92 71.7 93.4V94.9Q71.7 96.3 70.7 97.3Q69.7 98.4 68.3 98.4H23.8Q22.3 98.4 21.3 97.3Q20.3 96.3 20.3 94.9V93.4Q20.3 92 21.3 91Q22.3 90 23.8 90Q25.3 90 26.4 89Q27.4 88 27.4 86.5ZM33.1 74.4H58.8Q60.3 74.4 61.3 73.4Q62.3 72.4 62.3 70.9V69.7Q62.3 68.3 61.3 67.2Q60.3 66.2 58.8 66.2H33.1Q31.6 66.2 30.6 67.2Q29.6 68.3 29.6 69.7V70.9Q29.6 72.4 30.6 73.4Q31.6 74.4 33.1 74.4ZM39.2 90H52.6Q54.1 90 55.1 89Q56.1 88 56.1 86.5V86.2Q56.1 84.8 55.1 83.8Q54.1 82.7 52.6 82.7H39.2Q37.7 82.7 36.7 83.8Q35.6 84.8 35.6 86.2V86.5Q35.6 88 36.7 89Q37.7 90 39.2 90ZM105 25.9V26.5Q105 27.9 105.5 28.9Q106.1 30 106.7 30Q107.5 30 108 31.1Q108.5 32.2 108.5 33.7V35.8Q108.5 37.3 108 38.3Q107.5 39.3 106.7 39.3Q106.1 39.3 105.5 40.4Q105 41.5 105 42.9V94.8Q105 96.2 104 97.2Q103 98.3 101.5 98.3H99.3Q97.9 98.3 96.8 97.2Q95.8 96.2 95.8 94.8V42.9Q95.8 41.5 95.2 40.4Q94.7 39.3 94 39.3Q93.2 39.3 92.7 40.3Q92.2 41.4 92.2 42.9V94.9Q92.2 96.3 91.2 97.3Q90.2 98.4 88.7 98.4H87.3Q85.9 98.4 84.8 97.3Q83.8 96.3 83.8 94.9V33.7Q83.8 32.2 84.8 31.1Q85.9 30 87.3 30H92.3Q93.7 30 94.8 29Q95.8 28 95.8 26.5V25.9Q95.8 24.3 94.8 23.3Q93.8 22.3 92.3 22.3H86.8Q85.4 22.3 84.4 21.3Q83.4 20.3 83.4 18.8V16.4Q83.4 15 84.4 14Q85.4 13 86.8 13H92.3Q93.8 13 94.8 12.1Q95.8 11.2 95.8 9.8Q95.8 8.4 96.8 7.5Q97.8 6.6 99.3 6.6H101.5Q103.4 6.5 104.1 7.5Q104.8 8.6 105.2 10.6Q105.5 12 105.8 12.5Q106 13.1 106.7 13Q107.5 13 108 13.9Q108.5 14.9 108.5 16.4V18.8Q108.5 20.3 108 21.3Q107.5 22.3 106.7 22.3Q106.1 22.3 105.5 23.3Q105 24.4 105 25.9ZM135.4 24.9V29.1Q135.4 30.5 136.4 31.5Q137.5 32.6 138.8 32.6H146.7Q148.1 32.6 149.2 33.6Q150.2 34.7 150.2 36.1V38.3Q150.2 39.7 149.2 40.8Q148.1 41.8 146.7 41.8H138.8L136.5 41.9H135.4L136.1 42.7Q137.3 44.2 137.7 44.6L143.4 51.4Q144.4 52.5 145.8 53.2Q147.1 54 148 54Q148.9 54 149.6 55Q150.2 56.1 150.2 57.6V59.7Q150.2 61.1 149.2 62.2Q148.1 63.3 146.7 63.3H144.3Q142.8 63.3 141.2 62.5Q139.5 61.7 138.5 60.5L133 53.9Q132.2 52.8 130.7 52.8Q129.3 52.8 128.5 53.9L123 60.5Q122 61.7 120.3 62.5Q118.6 63.3 117.2 63.3H114.9Q113.5 63.3 112.4 62.2Q111.3 61.1 111.3 59.7V57.6Q111.3 56.1 111.9 55Q112.5 54 113.5 54Q114.5 54 115.8 53.2Q117.1 52.5 117.9 51.4L123.8 44.6Q124.2 44.2 125.4 42.7Q125.9 42.2 126 41.9H125L122.5 41.8H114.8Q113.3 41.8 112.2 40.8Q111.2 39.7 111.2 38.3V36.1Q111.2 34.7 112.2 33.6Q113.3 32.6 114.8 32.6H122.5Q124 32.6 125 31.5Q126 30.5 126 29.1V24.9Q126 23.4 125 22.4Q124 21.4 122.5 21.4H114.8Q113.3 21.4 112.2 20.3Q111.2 19.3 111.2 17.9V15.6Q111.2 14.1 112.2 13.1Q113.3 12.1 114.8 12.1H137.3Q138.8 12.1 139.9 11.2Q140.9 10.4 140.9 9.3Q140.9 8.2 141.9 7.4Q143 6.6 144.4 6.6H146.7Q148.1 6.6 149.2 7.6Q150.2 8.6 150.2 10V10.5Q150.2 11.9 149.4 13.6Q148.7 15.4 147.8 16.3L145.3 18.9Q144.1 19.9 142.4 20.6Q140.6 21.4 139.2 21.4H138.8Q137.5 21.4 136.4 22.4Q135.4 23.4 135.4 24.9ZM113 89Q113.7 89 114.2 88Q114.6 87 114.6 85.5L114.5 69.8Q114.5 68.3 115.5 67.3Q116.6 66.3 118.1 66.3H120.3Q121.8 66.3 122.8 67.3Q123.8 68.3 123.8 69.8V87.3Q123.8 88.8 123.1 90.5Q122.4 92.2 121.3 93.3L118.9 95.8Q118 96.9 116.5 97.6Q114.9 98.3 113.9 98.3Q112.7 98.3 112 97.3Q111.2 96.3 111.2 94.8V92.4Q111.2 91 111.8 90Q112.3 89 113 89ZM148.4 69.8V94.8Q148.4 96.2 147.4 97.2Q146.3 98.3 144.8 98.3H142.6Q141.2 98.3 140.1 97.2Q139.1 96.2 139.1 94.8V69.8Q139.1 68.3 140.1 67.3Q141.2 66.3 142.6 66.3H144.8Q146.3 66.3 147.4 67.3Q148.4 68.3 148.4 69.8Z"/></svg><span>客服台</span></a><nav aria-label="四屏"><a href="inbox.html" aria-current="page" accesskey="1">收件箱</a><a href="chat.html" accesskey="2">会话</a><a href="tickets.html" accesskey="3">工单</a><a href="settings.html" accesskey="4">设置</a></nav><p class="now"><b>沈念</b>在班<time datetime="2026-12-23T10:20">12 月 23 日 周三 10:20</time></p></header>
+<input type="radio" name="p" id="p0" checked aria-label="不看哪一台">
+<div class="tools steel"><fieldset class="pick"><legend>从哪儿来</legend><label><input type="radio" name="f" id="f-all" checked>全部</label><label><input type="radio" name="f" id="f-app">小程序</label><label><input type="radio" name="f" id="f-shop">网店</label><label><input type="radio" name="f" id="f-tel">电话</label></fieldset><fieldset class="pick"><legend>谁在跟</legend><label><input type="radio" name="w" id="w-all" checked>全部</label><label><input type="radio" name="w" id="w-shen">沈念</label><label><input type="radio" name="w" id="w-he">何川</label><label><input type="radio" name="w" id="w-jiang">江晚</label><label><input type="radio" name="w" id="w-luo">罗青</label><label><input type="radio" name="w" id="w-ding">丁禾</label></fieldset></div>
+<main><h1 class="hid">客服收件箱</h1><div class="rack">
+<section class="row" aria-label="最上层：等客人回话"><i class="k p0 r4" style="grid-area:1/2"></i><i class="k jo p0 b4" style="grid-area:2/2"></i><i class="k p1 r4" style="grid-area:1/4"></i><i class="k jo p1 b4" style="grid-area:2/4"></i><i class="k p2 r4" style="grid-area:1/6"></i><i class="k jo p2 b4" style="grid-area:2/6"></i><i class="k p3 r4" style="grid-area:1/8"></i><i class="k jo p3 b4" style="grid-area:2/8"></i><i class="k p4 r4" style="grid-area:1/10"></i><i class="k jo p4 b4" style="grid-area:2/10"></i><i class="k p5 r4" style="grid-area:1/12"></i><i class="k jo p5 b4" style="grid-area:2/12"></i><i class="k be o1 b4" style="grid-area:2/3"></i><i class="k be o2 b4" style="grid-area:2/5"></i><i class="k be o3 b4" style="grid-area:2/7"></i><i class="k be o4 b4" style="grid-area:2/9"></i><i class="k be o5 b4" style="grid-area:2/11"></i><ul><li class="cell k o1 r4" style="grid-area:1/3"></li><li class="cell k o2 r4 m m-grind s-app" style="grid-area:1/5"><label><input type="radio" name="p" id="p-grind" aria-label="夏先生的磨豆机，磨到一半卡住，等客人回话"><span class="stage"><img class="mi " src="assets/m-grind.webp" style="--w:445;--h:1031" alt="" draggable="false"></span><span class="tag" style="--t:-1deg"><b>夏先生</b><span>磨到一半卡住</span><em>等客人回话</em></span></label></li>
+<li class="lab m-grind" style="grid-area:2/5"><span>磨豆机 G05</span><span class="own-grind"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li><li class="cell k o3 r4" style="grid-area:1/7"></li><li class="cell k o4 r4 m m-iron s-tel" style="grid-area:1/9"><label><input type="radio" name="p" id="p-iron" aria-label="苏先生的电熨斗，底板粘了化纤，等客人回话"><span class="stage"><img class="mi " src="assets/m-iron.webp" style="--w:497;--h:1116" alt="" draggable="false"></span><span class="tag" style="--t:0.9deg"><b>苏先生</b><span>底板粘了化纤</span><em>等客人回话</em></span></label></li>
+<li class="lab m-iron" style="grid-area:2/9"><span>电熨斗 E11</span><span class="own-iron"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li><li class="cell k o5 r4" style="grid-area:1/11"></li></ul><h2 class="sign"><svg class="word" viewBox="0 0 234 100" fill="currentColor" role="img" aria-label="等客人"><path d="M8.3 6.6H33.3Q34.8 6.6 35.8 7.6Q36.8 8.6 36.8 10V12.3Q36.8 13.8 35.8 14.8Q34.8 15.8 33.3 15.8H31.1Q29.7 15.8 28.7 16.6Q27.6 17.4 27.6 18.4Q27.6 19.5 28.6 20.2Q29.6 20.9 31.1 20.9H33.3Q34.8 20.9 35.8 21.9Q36.8 23 36.8 24.5V25.9Q36.8 27.3 35.8 28.3Q34.8 29.3 33.3 29.3H21.8Q20.4 29.3 19.4 28.3Q18.4 27.3 18.4 25.9V19.3Q18.4 17.9 17.8 16.8Q17.1 15.8 16.3 15.8Q15.4 15.8 14.8 16.8Q14.2 17.9 14.2 19.3V25.9Q14.2 27.3 13.2 28.3Q12.2 29.3 10.7 29.3H8.3Q6.9 29.3 5.9 28.3Q4.9 27.3 4.9 25.9V10Q4.9 8.6 5.9 7.6Q6.9 6.6 8.3 6.6ZM53 25.9V19.3Q53 17.9 52.4 16.8Q51.8 15.8 51 15.8Q50.2 15.8 49.6 16.8Q49 17.9 49 19.3V25.9Q49 27.3 48 28.3Q46.9 29.3 45.5 29.3H43.2Q41.7 29.3 40.7 28.3Q39.7 27.3 39.7 25.9V10Q39.7 8.6 40.7 7.6Q41.7 6.6 43.2 6.6H68.2Q69.6 6.6 70.6 7.6Q71.6 8.6 71.6 10V12.3Q71.6 13.8 70.6 14.8Q69.6 15.8 68.2 15.8H65.9Q64.4 15.8 63.4 16.6Q62.3 17.4 62.3 18.4Q62.3 19.5 63.4 20.2Q64.4 20.9 65.9 20.9H68.2Q69.6 20.9 70.6 21.9Q71.6 23 71.6 24.5V25.9Q71.6 27.3 70.6 28.3Q69.6 29.3 68.2 29.3H56.6Q55.2 29.3 54.1 28.3Q53 27.3 53 25.9ZM58.2 60.5Q58.2 59.4 57.4 58.6Q56.5 57.8 54.9 57.9H8.3Q6.9 57.9 5.9 56.9Q4.9 55.9 4.9 54.4V53Q4.9 51.6 5.9 50.5Q6.9 49.5 8.3 49.5H30.6Q32.2 49.5 33.1 48.7Q34 47.9 34 46.8Q34 45.7 33.1 44.9Q32.2 44.2 30.6 44.2H8.3Q6.9 44.2 5.9 43.2Q4.9 42.2 4.9 40.7V39.3Q4.9 37.8 5.9 36.8Q6.9 35.8 8.3 35.8H30.6Q32.1 35.8 33.1 35.3Q34.1 34.9 34.1 34.2Q34.1 33.5 35.1 33Q36.1 32.6 37.6 32.6H39.9Q41.3 32.6 42.3 33Q43.3 33.5 43.3 34.2Q43.3 34.9 44.4 35.3Q45.4 35.8 46.8 35.8H68.2Q69.6 35.8 70.6 36.8Q71.6 37.8 71.6 39.3V40.7Q71.6 42.2 70.6 43.2Q69.6 44.2 68.2 44.2H46.8Q45.4 44.2 44.4 45Q43.3 45.8 43.3 46.9Q43.3 48 44.4 48.8Q45.4 49.5 46.8 49.5H68.2Q69.6 49.5 70.6 50.5Q71.6 51.6 71.6 53V54.4Q71.6 55.9 71 56.9Q70.4 57.9 69.5 57.9Q68.7 57.9 68.2 58.6Q67.7 59.4 67.7 60.5Q67.7 61.6 68.2 62.3Q68.7 63.1 69.5 63.1Q70.4 63.1 71 64.2Q71.6 65.2 71.6 66.7V67.9Q71.6 69.4 71 70.4Q70.4 71.4 69.5 71.4Q68.7 71.4 68.2 72.5Q67.7 73.5 67.7 75V95.2Q67.7 96.5 66.6 97.5Q65.5 98.4 64.1 98.4H16.4Q14.9 98.4 13.9 97.3Q12.9 96.3 12.9 94.9V93.4Q12.9 92 13.9 91Q14.9 90 16.4 90H54.9Q56.3 90 57.3 89Q58.3 88 58.3 86.5V75Q58.3 73.5 57.3 72.5Q56.3 71.4 54.9 71.4H8.3Q6.9 71.4 5.9 70.4Q4.9 69.4 4.9 67.9V66.7Q4.9 65.2 5.9 64.2Q6.9 63.1 8.3 63.1H54.9Q56.4 63.2 57.3 62.4Q58.2 61.6 58.2 60.5ZM8.3 75.3H11.6Q13.1 75.3 14.1 75.6Q15.1 75.9 15.1 76.3Q15.1 77.1 18.5 77.1H52.1Q52.9 77.1 53.5 78.1Q54 79.1 54 80.6V82Q54 83.5 53 84.5Q51.9 85.5 50.5 85.5H8.3Q6.9 85.5 5.9 84.6Q4.9 83.7 4.9 82.4V77.3Q4.9 76.4 5.9 75.8Q6.9 75.3 8.3 75.3ZM86.8 10.1H137.2Q138.7 10.1 139.7 9.6Q140.7 9.1 140.7 8.4Q140.7 7.6 141.8 7.1Q142.9 6.6 144.4 6.6H146.5Q148.2 6.6 149.1 7.4Q149.9 8.2 149.9 9.5Q149.9 10.7 149.2 12Q148.5 13.3 147.3 14.3L145.3 16.3Q144.1 17.2 142.3 17.9Q140.5 18.5 139.1 18.5H86.8Q85.4 18.5 84.4 17.5Q83.4 16.5 83.4 15.1V13.6Q83.4 12.2 84.4 11.1Q85.4 10.1 86.8 10.1ZM86.8 22.9H146.5Q148 22.9 149 23.9Q150 25 150 26.4V31.9Q150 33.4 149 34.5Q148 35.5 146.5 35.5H144.4Q142.9 35.5 141.8 34.8Q140.7 34.2 140.7 33.3Q140.7 32.4 139.7 31.8Q138.7 31.2 137.2 31.2H96.2Q94.8 31.2 93.8 31.6Q92.7 32.1 92.7 32.7Q92.7 33.5 91.7 34Q90.7 34.5 89.2 34.5H86.8Q85.4 34.5 84.4 33.5Q83.4 32.4 83.4 31V26.4Q83.4 25 84.4 23.9Q85.4 22.9 86.8 22.9ZM101.3 61.2Q102.5 60.7 102.5 60Q102.5 59.2 101 58.6L100.3 58.4Q98.9 57.8 96.9 57.4Q94.9 57.1 93.4 57.1H86.8Q85.2 57.2 84.3 56.2Q83.5 55.3 83.5 54Q83.5 52.7 84.3 51.8Q85.2 50.8 86.8 50.9H96Q97.6 50.9 99.5 51.2Q101.5 51.5 102.9 52L110.5 54.5Q111.4 54.9 112.9 54.9Q115.3 54.9 116.9 54.1L127.5 49.3Q128.8 48.9 128.8 48.5Q128.8 48 127.1 48H94.2Q92.8 48 91 47.3Q89.3 46.6 88.1 45.7L86.1 43.8Q83.5 41.2 83.5 39.6Q83.5 37.7 86.8 37.7H89.1Q90.6 37.7 91.6 37.9Q92.6 38.2 92.6 38.6Q92.6 39.6 96 39.6H146.5Q148 39.6 149 40.6Q150 41.7 150 43.1V44.7Q150 46.1 149.1 47.6Q148.1 49.1 146.8 49.6L128.1 57.9Q126.8 58.4 126.8 59.2Q126.8 59.8 128.1 60.3L131.9 61.6Q133.3 62.1 135.2 62.4Q137.2 62.7 138.8 62.7H146.5Q148 62.7 149 63.8Q150 64.8 150 66.2V67.6Q150 69 149 70Q148 71 146.5 71H137.8Q136.3 71 134.2 70.7Q132.2 70.3 131 69.8L117.9 64.9Q117 64.5 115.3 64.5Q113.2 64.5 111.5 65.1L101.4 69.6Q100 70.2 98.1 70.6Q96.2 71 94.7 71H86.8Q85.4 71 84.4 70Q83.4 69 83.4 67.6V66.2Q83.4 64.8 84.4 63.8Q85.4 62.7 86.8 62.7H94.7Q98.7 62.7 101.3 61.2ZM86.8 74.4H146.5Q148 74.4 149 75.5Q150 76.5 150 78V88.3Q150 89.8 149.2 91.4Q148.5 93.1 147.3 94.2L145.3 96.2Q144.1 97.1 142.3 97.8Q140.5 98.4 139.1 98.4H86.8Q85.4 98.4 84.4 97.3Q83.4 96.3 83.4 94.9V78Q83.4 76.5 84.4 75.5Q85.4 74.4 86.8 74.4ZM96.2 90H137.2Q138.7 90 139.7 89Q140.7 88 140.7 86.5V86.2Q140.7 84.8 139.7 83.8Q138.7 82.7 137.2 82.7H96.2Q94.7 82.7 93.7 83.8Q92.7 84.8 92.7 86.2V86.5Q92.7 88 93.7 89Q94.7 90 96.2 90ZM165.3 89.1H167.2Q168.7 89.1 170.1 88.2Q171.4 87.2 171.9 85.8L189.5 37Q190 35.6 190.3 33.6Q190.7 31.6 190.7 30.1V10Q190.7 8.6 191.7 7.6Q192.7 6.6 194.1 6.6H196.4Q197.8 6.6 198.9 7.6Q199.9 8.6 199.9 10V30.1Q199.9 31.7 200.2 33.6Q200.5 35.6 201 37L218.6 85.8Q219.1 87.2 220.4 88.2Q221.8 89.1 223.3 89.1H225Q226.5 89.1 227.5 90.1Q228.5 91.1 228.5 92.6V94.9Q228.5 96.3 227.5 97.3Q226.5 98.4 225 98.4H216.7Q215.2 98.4 213.8 97.5Q212.5 96.5 212 95.1L196.4 51.4Q196 50 195.3 50Q194.7 50 194.1 51.4L178.4 95.1Q177.9 96.5 176.6 97.5Q175.2 98.4 173.7 98.4H165.3Q163.9 98.4 162.9 97.3Q161.9 96.3 161.9 94.9V92.6Q161.9 91.1 162.9 90.1Q163.9 89.1 165.3 89.1Z"/></svg><svg class="word" viewBox="0 0 155 100" fill="currentColor" role="img" aria-label="回话"><path d="M8.3 6.6H68.2Q69.6 6.6 70.6 7.6Q71.6 8.6 71.6 10V87.5Q71.6 88.9 71 90.7Q70.3 92.4 69.4 93.6L67.4 95.7Q66.4 96.8 64.8 97.6Q63.1 98.4 61.6 98.4H8.3Q6.9 98.4 5.9 97.3Q4.9 96.3 4.9 94.9V10Q4.9 8.6 5.9 7.6Q6.9 6.6 8.3 6.6ZM14.2 19.3V85.6Q14.2 87.1 15.2 88.1Q16.2 89.1 17.7 89.1H58.8Q60.3 89.1 61.3 88.1Q62.3 87.1 62.3 85.6V19.3Q62.3 17.9 61.3 16.8Q60.3 15.8 58.8 15.8H17.7Q16.2 15.8 15.2 16.8Q14.2 17.9 14.2 19.3ZM21.8 77.4V28Q21.8 26.5 22.6 25.5Q23.4 24.5 24.6 24.5H51.8Q53.1 24.5 54 25.5Q54.9 26.5 54.9 28V69.9Q54.9 71.4 54.2 73.1Q53.5 74.8 52.4 75.9L50 78.4Q48.8 79.4 47.1 80.2Q45.3 80.9 43.9 80.9H25.2Q23.8 80.9 22.8 79.8Q21.8 78.8 21.8 77.4ZM34.5 71.5H42.2Q43.6 71.5 44.7 70.5Q45.7 69.5 45.7 68.1V37.2Q45.7 35.8 44.7 34.8Q43.6 33.7 42.2 33.7H34.5Q33.1 33.7 32 34.8Q31 35.8 31 37.2V68.1Q31 69.5 32 70.5Q33.1 71.5 34.5 71.5ZM150.1 9.3Q150.1 10.4 149.4 11.9Q148.7 13.4 147.7 14.6L145.2 17.1Q144 18.1 142.3 18.8Q140.6 19.5 139.1 19.5H134.6Q133.1 19.5 132.1 20.5Q131.1 21.5 131.1 23V31Q131.1 32.3 132.1 33.3Q133.1 34.4 134.6 34.4H146.7Q148.1 34.4 149.1 35.4Q150.1 36.4 150.1 37.8V40.1Q150.1 41.6 149.1 42.6Q148.1 43.7 146.7 43.7H134.6Q133.1 43.7 132.1 44.7Q131.1 45.7 131.1 47.2V53.4Q131.1 54.9 132.1 55.9Q133.1 56.9 134.6 56.9H146.5Q148 56.9 149 57.9Q150 58.9 150 60.3V87.5Q150 89 149.3 90.7Q148.6 92.4 147.5 93.3L145.2 95.9Q144.1 97 142.4 97.7Q140.6 98.4 139.1 98.4L114.3 98.3Q113.3 98.3 113.3 98.4H104V60.3Q104 58.9 105 57.9Q106.1 56.9 107.6 56.9H118.4Q119.8 56.9 120.8 55.9Q121.8 54.9 121.8 53.4V47.2Q121.8 45.7 120.8 44.7Q119.8 43.7 118.4 43.7H107.5Q106 43.7 105 42.6Q104 41.6 104 40.1V37.8Q104 36.4 105 35.4Q106 34.4 107.5 34.4H118.4Q119.8 34.4 120.8 33.3Q121.8 32.3 121.8 31V23Q121.8 21.5 120.8 20.5Q119.8 19.5 118.4 19.5H107.5Q106 19.5 105 18.5Q104 17.5 104 16.1V13.7Q104 12.2 105 11.2Q106 10.2 107.5 10.2H137.2Q138.7 10.2 139.7 9.7Q140.7 9.2 140.7 8.4Q140.7 7.6 141.8 7.1Q142.8 6.6 144.3 6.6H146.7Q148.1 6.6 149.1 7.4Q150.1 8.2 150.1 9.3ZM90.3 8Q91.8 8 92.8 9L94.3 10.6Q95.4 11.6 95.4 13.1Q95.4 14.5 94.3 15.6L92.8 17.2Q91.7 18.3 90.3 18.3Q89.1 18.3 87.8 17.2L86.2 15.6Q85.1 14.3 85.1 13.1Q85.1 11.7 86.2 10.6L87.8 9Q88.9 8 90.3 8ZM94.4 93.3 91.9 95.9Q91 97 89.4 97.7Q87.8 98.4 86.5 98.4Q85.1 98.4 84.2 97.4Q83.4 96.4 83.4 94.9V92.4Q83.4 91 84 90Q84.6 89 85.6 89Q86.4 89 87 88Q87.6 87 87.6 85.5V36Q87.6 34.5 87 33.5Q86.4 32.5 85.6 32.5Q84.6 32.5 84 31.5Q83.4 30.5 83.4 29V26.6Q83.4 25.2 84.4 24.2Q85.4 23.2 86.8 23.2H93.4Q94.8 23.2 95.8 24.2Q96.9 25.2 96.9 26.6V87.3Q96.9 88.9 96.2 90.7Q95.5 92.4 94.4 93.3ZM137.2 66.1H116.8Q115.4 66.1 114.4 67.2Q113.3 68.2 113.3 69.6V85.5Q113.3 87 114.4 88Q115.4 89 116.8 89H137.2Q138.7 89 139.7 88Q140.7 87 140.7 85.5V69.6Q140.7 68.2 139.7 67.2Q138.7 66.1 137.2 66.1Z"/></svg><span class="cnt"></span></h2></section>
+<section class="row" aria-label="第三层：明天前"><i class="k p0 r3" style="grid-area:1/2"></i><i class="k jo p0 b3" style="grid-area:2/2"></i><i class="k p1 r3" style="grid-area:1/4"></i><i class="k jo p1 b3" style="grid-area:2/4"></i><i class="k p2 r3" style="grid-area:1/6"></i><i class="k jo p2 b3" style="grid-area:2/6"></i><i class="k p3 r3" style="grid-area:1/8"></i><i class="k jo p3 b3" style="grid-area:2/8"></i><i class="k p4 r3" style="grid-area:1/10"></i><i class="k jo p4 b3" style="grid-area:2/10"></i><i class="k p5 r3" style="grid-area:1/12"></i><i class="k jo p5 b3" style="grid-area:2/12"></i><i class="k be o1 b3" style="grid-area:2/3"></i><i class="k be o2 b3" style="grid-area:2/5"></i><i class="k be o3 b3" style="grid-area:2/7"></i><i class="k be o4 b3" style="grid-area:2/9"></i><i class="k be o5 b3" style="grid-area:2/11"></i><ul><li class="cell k o1 r3 m m-humid s-shop" style="grid-area:1/3"><label><input type="radio" name="p" id="p-humid" aria-label="蒋先生的加湿器，水箱渗水，桌上一摊，还剩 21 小时 50 分"><span class="stage"><img class="mi " src="assets/m-humid.webp" style="--w:594;--h:998" alt="" draggable="false"></span><span class="tag" style="--t:-0.6deg"><b>蒋先生</b><span>水箱渗水，桌上一摊</span><em>明天 08:10<u> 前</u></em></span></label></li>
+<li class="lab m-humid" style="grid-area:2/3"><span>加湿器 M21</span><span class="own-humid"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li><li class="cell k o2 r3 m m-lamp s-app" style="grid-area:1/5"><label><input type="radio" name="p" id="p-lamp" aria-label="程同学的台灯，一碰灯头就闪，还剩 13 小时 55 分"><span class="stage"><img class="mi " src="assets/m-lamp.webp" style="--w:540;--h:1243" alt="" draggable="false"></span><span class="tag" style="--t:1.1deg"><b>程同学</b><span>一碰灯头就闪</span><em>明天 00:15<u> 前</u></em></span></label></li>
+<li class="lab m-lamp" style="grid-area:2/5"><span>台灯 L06</span><span class="own-lamp"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li><li class="cell k o3 r3 m m-vac s-tel" style="grid-area:1/7"><label><input type="radio" name="p" id="p-vac" aria-label="岑女士的扫地机，找不到充电座，还剩 23 小时"><span class="stage"><img class="mi " src="assets/m-vac.webp" style="--w:861;--h:886" alt="" draggable="false"></span><span class="tag" style="--t:1deg"><b>岑女士</b><span>找不到充电座</span><em>明天 09:20<u> 前</u></em></span></label></li>
+<li class="lab m-vac" style="grid-area:2/7"><span>扫地机 V40</span><span class="own-vac"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li><li class="cell k o4 r3" style="grid-area:1/9"></li><li class="cell k o5 r3 m m-blender s-shop" style="grid-area:1/11"><label><input type="radio" name="p" id="p-blender" aria-label="乔女士的搅拌机，杯底漏水，还剩 21 小时 25 分"><span class="stage"><img class="mi " src="assets/m-blender.webp" style="--w:586;--h:1175" alt="" draggable="false"></span><span class="tag" style="--t:-1.4deg"><b>乔女士</b><span>杯底漏水</span><em>明天 07:45<u> 前</u></em></span></label></li>
+<li class="lab m-blender" style="grid-area:2/11"><span>搅拌机 B09</span><span class="own-blender"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li></ul><h2 class="sign"><svg class="word" viewBox="0 0 234 100" fill="currentColor" role="img" aria-label="明天前"><path d="M22.8 98.4H8.3Q6.9 98.4 5.9 97.3Q4.9 96.3 4.9 94.9V10.1Q4.9 8.7 5.9 7.6Q6.9 6.6 8.3 6.6H30.1Q31.5 6.6 32.5 7.6Q33.6 8.7 33.6 10.1V87.6Q33.6 89.1 32.9 90.8Q32.1 92.5 31 93.4L28.6 95.9Q27.7 97 26 97.7Q24.3 98.4 22.8 98.4ZM68.4 93.4 66 95.9Q65.1 97 63.4 97.7Q61.7 98.4 60.2 98.4H53.6Q52.2 98.4 51.2 97.3Q50.1 96.3 50.1 94.9V92.7Q50.1 91.2 51.2 90.2Q52.2 89.2 53.6 89.2H58.2Q59.7 89.2 60.7 88.2Q61.7 87.2 61.7 85.7V74Q61.7 72.5 60.7 71.5Q59.7 70.4 58.2 70.4H50.1Q48.6 70.4 47.6 71.5Q46.6 72.5 46.6 74V94.9Q46.6 96.3 45.5 97.3Q44.5 98.4 43 98.4H40.9Q39.4 98.4 38.4 97.3Q37.4 96.3 37.4 94.9V10Q37.4 8.6 38.4 7.6Q39.4 6.6 40.9 6.6H67.4Q68.9 6.6 69.9 7.6Q70.9 8.6 70.9 10V87.6Q70.9 89.1 70.2 90.8Q69.5 92.5 68.4 93.4ZM58.2 15.7H50.1Q48.6 15.7 47.6 16.8Q46.6 17.8 46.6 19.2V30.7Q46.6 32.2 47.6 33.2Q48.6 34.2 50.1 34.2H58.2Q59.7 34.2 60.7 33.2Q61.7 32.2 61.7 30.7V19.2Q61.7 17.8 60.7 16.8Q59.7 15.7 58.2 15.7ZM14.1 19.3V44.8Q14.1 46.2 15.1 47.3Q16.1 48.4 17.5 48.4H20.9Q22.3 48.4 23.4 47.3Q24.4 46.2 24.4 44.8V19.3Q24.4 17.9 23.4 16.8Q22.3 15.8 20.9 15.8H17.5Q16.1 15.8 15.1 16.8Q14.1 17.9 14.1 19.3ZM58.2 43.4H50.1Q48.6 43.4 47.6 44.4Q46.6 45.4 46.6 46.9V57.7Q46.6 59.2 47.6 60.2Q48.6 61.2 50.1 61.2H58.2Q59.7 61.2 60.7 60.2Q61.7 59.2 61.7 57.7V46.9Q61.7 45.4 60.7 44.4Q59.7 43.4 58.2 43.4ZM24.4 85.7V61Q24.4 59.6 23.4 58.6Q22.3 57.6 20.9 57.6H17.5Q16.1 57.6 15.1 58.6Q14.1 59.6 14.1 61V85.7Q14.1 87.2 15.1 88.2Q16.1 89.2 17.5 89.2H20.9Q22.3 89.2 23.4 88.2Q24.4 87.2 24.4 85.7ZM86.8 6.6H146.7Q148.1 6.6 149.1 7.6Q150.1 8.6 150.1 10V12.3Q150.1 13.8 149.1 14.8Q148.1 15.8 146.7 15.8H124.9Q123.5 15.8 122.5 16.8Q121.4 17.9 121.4 19.3V36.1Q121.4 37.6 122.5 38.6Q123.5 39.6 124.9 39.6H146.7Q148.1 39.6 149.1 40.6Q150.1 41.7 150.1 43.1V45.4Q150.1 46.9 149.1 47.9Q148.1 48.9 146.7 48.9H124.9Q123.5 48.9 122.5 49.3Q121.4 49.7 121.4 50.3Q121.4 51.4 123 54.8L139.2 86Q139.9 87.3 141.4 88.2Q142.9 89.1 144.4 89.1H146.7Q148.1 89.1 149.1 90.1Q150.1 91.1 150.1 92.6V94.9Q150.1 96.3 149.1 97.3Q148.1 98.4 146.7 98.4H138.8Q137.3 98.4 135.8 97.5Q134.3 96.6 133.6 95.2L118.4 66.1Q117.7 64.7 116.6 64.7Q115.7 64.7 115.1 66.1L99.9 95.2Q99.2 96.6 97.8 97.5Q96.3 98.4 94.8 98.4H86.8Q85.4 98.4 84.4 97.3Q83.4 96.3 83.4 94.9V92.6Q83.4 91.1 84.4 90.1Q85.4 89.1 86.8 89.1H89.2Q90.7 89.1 92.2 88.2Q93.6 87.3 94.3 86L110.5 54.9Q110.7 54.4 111.5 52.6Q112.2 50.9 112.2 50.3Q112.2 49.7 111.2 49.3Q110.1 48.9 108.6 48.9H86.8Q85.4 48.9 84.4 47.9Q83.4 46.9 83.4 45.4V43.1Q83.4 41.7 84.4 40.6Q85.4 39.6 86.8 39.6H108.6Q110.1 39.6 111.2 38.6Q112.2 37.6 112.2 36.1V19.3Q112.2 17.9 111.1 16.8Q110 15.8 108.6 15.8H86.8Q85.4 15.8 84.4 14.8Q83.4 13.8 83.4 12.3V10Q83.4 8.6 84.4 7.6Q85.4 6.6 86.8 6.6ZM171.1 8.9Q171.1 9.9 172.1 10.6Q173.2 11.3 174.7 11.3H186.6Q188 11.3 189.1 12.3Q190.1 13.4 190.1 14.8V17.1Q190.1 18.5 189.1 19.5Q188 20.5 186.6 20.5H172.7Q171.3 20.5 169.6 19.8Q167.8 19.1 166.8 18.1L164.3 15.7Q163.3 14.5 162.6 12.8Q161.9 11.2 161.9 9.8Q161.9 8.4 162.9 7.5Q163.9 6.6 165.3 6.6H167.6Q169.1 6.6 170.1 7.3Q171.1 8 171.1 8.9ZM222.4 6.6H224.7Q226.2 6.6 227.2 7.5Q228.2 8.4 228.2 9.8Q228.2 11.2 227.4 12.8Q226.7 14.5 225.7 15.7L223.3 18.1Q222.2 19.1 220.4 19.8Q218.7 20.5 217.3 20.5H203.5Q202 20.5 200.9 19.5Q199.9 18.5 199.9 17.1V14.8Q199.9 13.4 200.9 12.3Q202 11.3 203.5 11.3H215.6Q216.9 11.3 217.9 10.6Q219 9.9 219 8.9Q219 8 220 7.3Q221 6.6 222.4 6.6ZM224.7 33.7H165.3Q163.9 33.7 162.9 32.6Q161.9 31.5 161.9 30V27.9Q161.9 26.4 162.9 25.4Q163.9 24.4 165.3 24.4H224.7Q226.1 24.4 227.2 25.4Q228.2 26.4 228.2 27.9V30Q228.2 31.5 227.2 32.6Q226.1 33.7 224.7 33.7ZM165.3 38.4H194.7Q196.1 38.4 197.1 39.5Q198.1 40.5 198.1 41.9V87.5Q198.1 89 197.4 90.8Q196.8 92.5 195.7 93.4L193.3 95.9Q192.2 97 190.5 97.7Q188.8 98.4 187.3 98.4H181.6Q180.2 98.4 179.2 97.3Q178.2 96.3 178.2 94.9V92.7Q178.2 91.2 179.2 90.2Q180.2 89.2 181.6 89.2H185.4Q186.8 89.2 187.9 88.2Q189 87.1 189 85.6V85Q189 83.6 187.9 82.5Q186.8 81.4 185.4 81.4H174.7Q173.2 81.4 172.1 82.5Q171.1 83.6 171.1 85V94.9Q171.1 96.3 170.1 97.3Q169.1 98.4 167.6 98.4H165.3Q163.9 98.4 162.9 97.3Q161.9 96.3 161.9 94.9V41.9Q161.9 40.5 162.9 39.5Q163.9 38.4 165.3 38.4ZM213 41.9V81Q213 82.5 212 83.5Q211 84.5 209.5 84.5H207.3Q205.9 84.5 204.9 83.5Q203.8 82.5 203.8 81V41.9Q203.8 40.5 204.9 39.5Q205.9 38.4 207.3 38.4H209.5Q211 38.4 212 39.5Q213 40.5 213 41.9ZM217.3 98.4H207.3Q205.9 98.4 204.9 97.3Q203.8 96.3 203.8 94.9V92.7Q203.8 91.2 204.9 90.2Q205.9 89.2 207.3 89.2H215.6Q216.9 89.2 217.9 88.2Q219 87.1 219 85.6V41.9Q219 40.5 220 39.5Q221 38.4 222.4 38.4H224.7Q226.1 38.4 227.2 39.5Q228.2 40.5 228.2 41.9V87.5Q228.2 88.9 227.4 90.7Q226.7 92.5 225.7 93.3L223.3 95.9Q222.2 97 220.5 97.7Q218.8 98.4 217.3 98.4ZM174.7 55.1H185.4Q186.9 55.1 187.9 54.1Q189 53.1 189 51.6V51.1Q189 49.7 187.9 48.7Q186.8 47.7 185.4 47.7H174.7Q173.2 47.7 172.1 48.7Q171.1 49.7 171.1 51.1V51.6Q171.1 53.1 172.1 54.1Q173.2 55.1 174.7 55.1ZM174.7 72.3H185.4Q186.8 72.3 187.9 71.2Q189 70.2 189 68.7V67.8Q189 66.4 187.9 65.4Q186.8 64.4 185.4 64.4H174.7Q173.2 64.4 172.1 65.4Q171.1 66.4 171.1 67.8V68.7Q171.1 70.2 172.1 71.2Q173.2 72.3 174.7 72.3Z"/></svg><span class="cnt"></span></h2></section>
+<section class="row" aria-label="第二层：今天内"><i class="k p0 r2" style="grid-area:1/2"></i><i class="k jo p0 b2" style="grid-area:2/2"></i><i class="k p1 r2" style="grid-area:1/4"></i><i class="k jo p1 b2" style="grid-area:2/4"></i><i class="k p2 r2" style="grid-area:1/6"></i><i class="k jo p2 b2" style="grid-area:2/6"></i><i class="k p3 r2" style="grid-area:1/8"></i><i class="k jo p3 b2" style="grid-area:2/8"></i><i class="k p4 r2" style="grid-area:1/10"></i><i class="k jo p4 b2" style="grid-area:2/10"></i><i class="k p5 r2" style="grid-area:1/12"></i><i class="k jo p5 b2" style="grid-area:2/12"></i><i class="k be o1 b2" style="grid-area:2/3"></i><i class="k be o2 b2" style="grid-area:2/5"></i><i class="k be o3 b2" style="grid-area:2/7"></i><i class="k be o4 b2" style="grid-area:2/9"></i><i class="k be o5 b2" style="grid-area:2/11"></i><ul><li class="cell k o1 r2 m m-rice s-shop" style="grid-area:1/3"><label><input type="radio" name="p" id="p-rice" aria-label="孟阿姨的电饭煲，内胆掉了三块皮，还剩 6 小时 20 分"><span class="stage"><img class="mi " src="assets/m-rice.webp" style="--w:806;--h:772" alt="" draggable="false"></span><span class="tag" style="--t:-1deg"><b>孟阿姨</b><span>内胆掉了三块皮</span><em>今天 16:40<u> 前</u></em></span></label></li>
+<li class="lab m-rice" style="grid-area:2/3"><span>电饭煲 R30</span><span class="own-rice"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li><li class="cell k o2 r2" style="grid-area:1/5"></li><li class="cell k o3 r2 m m-toaster s-app" style="grid-area:1/7"><label><input type="radio" name="p" id="p-toaster" aria-label="陶先生的多士炉，按杆压下去弹不起来，还剩 3 小时 50 分"><span class="stage"><img class="mi " src="assets/m-toaster.webp" style="--w:746;--h:600" alt="" draggable="false"></span><span class="tag" style="--t:1.3deg"><b>陶先生</b><span>按杆压下去弹不起来</span><em>今天 14:10<u> 前</u></em></span></label></li>
+<li class="lab m-toaster" style="grid-area:2/7"><span>多士炉 T12</span><span class="own-toaster"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li><li class="cell k o4 r2" style="grid-area:1/9"></li><li class="cell k o5 r2 m m-fan s-app" style="grid-area:1/11"><label><input type="radio" name="p" id="p-fan" aria-label="裴小姐的台扇，有一片扇叶裂了，还剩 4 小时 45 分"><span class="stage"><img class="mi " src="assets/m-fan.webp" style="--w:687;--h:921" alt="" draggable="false"></span><span class="tag" style="--t:-0.8deg"><b>裴小姐</b><span>有一片扇叶裂了</span><em>今天 15:05<u> 前</u></em></span></label></li>
+<li class="lab m-fan" style="grid-area:2/11"><span>台扇 F15</span><span class="own-fan"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li></ul><h2 class="sign"><svg class="word" viewBox="0 0 234 100" fill="currentColor" role="img" aria-label="今天内"><path d="M68.7 34.1Q67.3 34.1 65.7 33.3Q64.1 32.6 63.2 31.6L60.7 29.1Q59.6 28.2 58.9 26.4Q58.2 24.6 58.2 23.1V19.4Q58.2 17.9 57.2 16.8Q56.2 15.8 54.7 15.8H22Q20.6 15.8 19.5 16.8Q18.4 17.9 18.4 19.4V23.1Q18.4 24.5 17.7 26.3Q17 28.1 16 29.1L13.6 31.6Q12.4 32.6 10.9 33.3Q9.3 34.1 8.1 34.1Q6.7 34.1 5.8 33Q4.9 32 4.9 30.5V28.3Q4.9 26.9 5.6 25.8Q6.2 24.8 7.1 24.8Q7.9 24.8 8.6 23.8Q9.2 22.7 9.2 21.3V10Q9.2 8.6 10.2 7.6Q11.3 6.6 12.7 6.6H64.1Q65.5 6.6 66.5 7.6Q67.5 8.6 67.5 10V21.3Q67.5 22.7 68.1 23.8Q68.7 24.8 69.5 24.8Q70.5 24.8 71.1 25.8Q71.7 26.8 71.7 28.3V30.5Q71.7 32 70.8 33Q70 34.1 68.7 34.1ZM25.3 36.2Q25.3 37.3 26.4 38.1Q27.4 38.9 28.9 38.9H61.3Q62.7 38.9 63.8 39.9Q64.9 40.9 64.9 42.3V44.7Q64.9 46.1 63.8 47.1Q62.7 48.2 61.3 48.2H26.9Q25.5 48.2 23.8 47.4Q22.1 46.7 20.9 45.7L18.4 43.2Q17.4 42.1 16.8 40.5Q16.1 38.9 16.1 37.4Q16.1 35.7 17 34.6Q17.8 33.6 19.5 33.7H21.8Q23.3 33.7 24.3 34.4Q25.3 35.1 25.3 36.2ZM69.5 68.4 53.9 95.3Q53.2 96.6 51.6 97.5Q50 98.4 48.5 98.4H18.2Q16.7 98.4 15.7 97.3Q14.6 96.3 14.6 94.9V92.6Q14.6 91.1 15.7 90.1Q16.7 89.1 18.2 89.1H42.9Q44.4 89.1 46 88.2Q47.6 87.3 48.4 86L59.5 67.7Q60 66.9 60 66.3Q60 65.6 59.4 65.2Q58.8 64.7 57.8 64.7H8.3Q6.9 64.7 5.9 63.6Q4.9 62.6 4.9 61.2V58.9Q4.9 57.5 5.9 56.5Q6.9 55.4 8.3 55.4H67.7Q69.2 55.4 70.2 56.5Q71.3 57.5 71.3 58.9V61.8Q71.3 63.4 70.8 65.3Q70.3 67.2 69.5 68.4ZM86.8 6.6H146.7Q148.1 6.6 149.1 7.6Q150.1 8.6 150.1 10V12.3Q150.1 13.8 149.1 14.8Q148.1 15.8 146.7 15.8H124.9Q123.5 15.8 122.5 16.8Q121.4 17.9 121.4 19.3V36.1Q121.4 37.6 122.5 38.6Q123.5 39.6 124.9 39.6H146.7Q148.1 39.6 149.1 40.6Q150.1 41.7 150.1 43.1V45.4Q150.1 46.9 149.1 47.9Q148.1 48.9 146.7 48.9H124.9Q123.5 48.9 122.5 49.3Q121.4 49.7 121.4 50.3Q121.4 51.4 123 54.8L139.2 86Q139.9 87.3 141.4 88.2Q142.9 89.1 144.4 89.1H146.7Q148.1 89.1 149.1 90.1Q150.1 91.1 150.1 92.6V94.9Q150.1 96.3 149.1 97.3Q148.1 98.4 146.7 98.4H138.8Q137.3 98.4 135.8 97.5Q134.3 96.6 133.6 95.2L118.4 66.1Q117.7 64.7 116.6 64.7Q115.7 64.7 115.1 66.1L99.9 95.2Q99.2 96.6 97.8 97.5Q96.3 98.4 94.8 98.4H86.8Q85.4 98.4 84.4 97.3Q83.4 96.3 83.4 94.9V92.6Q83.4 91.1 84.4 90.1Q85.4 89.1 86.8 89.1H89.2Q90.7 89.1 92.2 88.2Q93.6 87.3 94.3 86L110.5 54.9Q110.7 54.4 111.5 52.6Q112.2 50.9 112.2 50.3Q112.2 49.7 111.2 49.3Q110.1 48.9 108.6 48.9H86.8Q85.4 48.9 84.4 47.9Q83.4 46.9 83.4 45.4V43.1Q83.4 41.7 84.4 40.6Q85.4 39.6 86.8 39.6H108.6Q110.1 39.6 111.2 38.6Q112.2 37.6 112.2 36.1V19.3Q112.2 17.9 111.1 16.8Q110 15.8 108.6 15.8H86.8Q85.4 15.8 84.4 14.8Q83.4 13.8 83.4 12.3V10Q83.4 8.6 84.4 7.6Q85.4 6.6 86.8 6.6ZM165.3 16.8H186.7Q188.1 16.8 189.1 15.8Q190.1 14.8 190.1 13.4V10Q190.1 8.6 191.1 7.6Q192.2 6.6 193.6 6.6H195.8Q197.3 6.6 198.3 7.6Q199.3 8.6 199.3 10V13.4Q199.3 14.8 200.4 15.8Q201.4 16.8 202.8 16.8H224.3Q225.7 16.8 226.7 17.8Q227.7 18.9 227.7 20.3V87.7Q227.7 89.1 227 90.8Q226.3 92.4 225.3 93.6L222.9 95.9Q222 97 220.2 97.7Q218.5 98.4 217 98.4H209.6Q208.2 98.4 207.1 97.3Q206.1 96.3 206.1 94.9V92.7Q206.1 91.2 207.1 90.2Q208.2 89.2 209.6 89.2H215.1Q216.6 89.2 217.6 88.2Q218.6 87.2 218.6 85.7V29.4Q218.6 28 217.6 27Q216.6 26 215.1 26H202.8Q201.4 26 200.4 27Q199.3 28 199.3 29.4V48.4Q199.3 49.8 199.9 51.7Q200.4 53.6 201 54.9L210.1 70.4Q210.9 71.8 212.1 72.6Q213.2 73.4 214.2 73.4Q215.3 73.4 215.9 74.4Q216.5 75.4 216.5 76.9V79.1Q216.5 80.5 215.5 81.5Q214.5 82.6 213 82.6H210.1Q208.7 82.6 207.2 81.7Q205.8 80.8 204.9 79.6L196.4 65.3Q195.7 64.1 194.6 64.1Q193.8 64.1 193 65.3L184.6 79.6Q183.9 80.8 182.4 81.7Q180.9 82.6 179.4 82.6H176.5Q175.2 82.6 174.1 81.5Q173.1 80.5 173.1 79.1V76.9Q173.1 75.5 173.8 74.5Q174.5 73.4 175.4 73.4Q176.4 73.4 177.5 72.6Q178.6 71.8 179.4 70.4L188.4 54.9Q189.2 53.8 189.6 51.9Q190.1 50 190.1 48.4V29.4Q190.1 28 189.1 27Q188.1 26 186.7 26H174.5Q173.1 26 172.1 27Q171.1 28 171.1 29.4V94.9Q171.1 96.3 170.1 97.3Q169.1 98.4 167.6 98.4H165.3Q163.9 98.4 162.9 97.3Q161.9 96.3 161.9 94.9V20.3Q161.9 18.9 162.9 17.8Q163.9 16.8 165.3 16.8Z"/></svg><span class="cnt"></span></h2></section>
+<section class="row" aria-label="最下层：一小时内"><i class="k p0 r1" style="grid-area:1/2"></i><i class="k jo p0 b1" style="grid-area:2/2"></i><i class="k p1 r1" style="grid-area:1/4"></i><i class="k jo p1 b1" style="grid-area:2/4"></i><i class="k p2 r1" style="grid-area:1/6"></i><i class="k jo p2 b1" style="grid-area:2/6"></i><i class="k p3 r1" style="grid-area:1/8"></i><i class="k jo p3 b1" style="grid-area:2/8"></i><i class="k p4 r1" style="grid-area:1/10"></i><i class="k jo p4 b1" style="grid-area:2/10"></i><i class="k p5 r1" style="grid-area:1/12"></i><i class="k jo p5 b1" style="grid-area:2/12"></i><i class="k be o1 b1" style="grid-area:2/3"></i><i class="k be o2 b1" style="grid-area:2/5"></i><i class="k be o3 b1" style="grid-area:2/7"></i><i class="k be o4 b1" style="grid-area:2/9"></i><i class="k be o5 b1" style="grid-area:2/11"></i><ul><li class="cell k o1 r1 m m-dryer s-shop" style="grid-area:1/3"><label><input type="radio" name="p" id="p-dryer" aria-label="小唐的吹风机，出风口冒火星，超了 25 分"><span class="stage"><img class="mi " src="assets/m-dryer.webp" style="--w:682;--h:816" alt="" draggable="false"></span><span class="tag red" style="--t:1deg"><b>小唐</b><span>出风口冒火星</span><em>超了 25 分</em></span></label></li>
+<li class="lab m-dryer" style="grid-area:2/3"><span>吹风机 D22</span><span class="own-dryer"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li><li class="cell k o2 r1 m m-kettle s-app" style="grid-area:1/5"><label><input type="radio" name="p" id="p-kettle" aria-label="顾女士的电水壶，不通电，底座触点发黑，还剩 28 分"><span class="stage"><img class="mi " src="assets/m-kettle.webp" style="--w:643;--h:820" alt="" draggable="false"></span><span class="tag red" style="--t:-1.2deg"><b>顾女士</b><span>不通电，底座触点发黑</span><em>还剩 28 分</em></span></label></li>
+<li class="lab m-kettle" style="grid-area:2/5"><span>电水壶 K17</span><span class="own-kettle"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li><li class="cell k o3 r1" style="grid-area:1/7"></li><li class="cell k o4 r1 m m-heater s-tel" style="grid-area:1/9"><label><input type="radio" name="p" id="p-heater" aria-label="魏师傅的暖风机，插头烫手，插线板也热，超了 18 分"><span class="stage"><img class="mi " src="assets/m-heater.webp" style="--w:722;--h:748" alt="" draggable="false"></span><span class="tag red" style="--t:0.8deg"><b>魏师傅</b><span>插头烫手，插线板也热</span><em>超了 18 分</em></span></label></li>
+<li class="lab m-heater" style="grid-area:2/9"><span>暖风机 H08</span><span class="own-heater"><span class="ow a-shen">沈念</span><span class="ow a-he">何川</span><span class="ow a-jiang">江晚</span><span class="ow a-luo">罗青</span><span class="ow a-ding">丁禾</span></span></li><li class="cell k o5 r1" style="grid-area:1/11"></li></ul><h2 class="sign"><svg class="word" viewBox="0 0 312 100" fill="currentColor" role="img" aria-label="一小时内"><path d="M8.5 42.8H67.9Q69.4 42.8 70.4 43.8Q71.4 44.8 71.4 46.3V47.4Q71.4 48.9 70.4 50Q69.4 51 67.9 51H8.5Q7 51 6 50Q5 48.9 5 47.4V46.3Q5 44.8 6 43.8Q7 42.8 8.5 42.8ZM115.7 6.6H117.9Q119.4 6.6 120.4 7.6Q121.4 8.6 121.4 10V87.5Q121.4 89 120.8 90.7Q120.1 92.4 119 93.3L116.6 95.9Q115.5 97 113.8 97.7Q112 98.4 110.5 98.4H105.9Q104.5 98.4 103.5 97.3Q102.4 96.3 102.4 94.9V92.6Q102.4 91.1 103.5 90.1Q104.5 89.1 105.9 89.1H108.7Q110.1 89.1 111.2 88.1Q112.2 87.1 112.2 85.6V10Q112.2 8.6 113.2 7.6Q114.3 6.6 115.7 6.6ZM86 87.2Q87.1 87.2 87.9 86.2Q88.7 85.2 88.8 83.7L91.6 16.3Q91.7 14.9 92.8 13.8Q93.8 12.8 95.2 12.8H97.5Q98.9 12.8 99.9 13.8Q100.9 14.9 100.9 16.3L97.7 93.1Q97.5 94.6 96.5 95.5Q95.4 96.5 94 96.5H86.8Q85.4 96.5 84.4 95.5Q83.4 94.5 83.4 93.1V90.7Q83.4 89.3 84.2 88.2Q84.9 87.2 86 87.2ZM147.4 87.2Q148.6 87.2 149.4 88.2Q150.1 89.2 150.1 90.7V93.1Q150.1 94.5 149.1 95.5Q148.1 96.5 146.7 96.5H139.5Q138.1 96.5 137.1 95.5Q136 94.6 135.8 93.1L132.6 16.3Q132.6 14.9 133.6 13.8Q134.6 12.8 136 12.8H138.3Q139.7 12.8 140.8 13.8Q141.8 14.9 141.9 16.3L144.7 83.7Q144.8 85.1 145.7 86.2Q146.5 87.2 147.4 87.2ZM177.1 98.4H165.3Q163.9 98.4 162.9 97.3Q161.9 96.3 161.9 94.9V10Q161.9 8.6 162.9 7.6Q163.9 6.6 165.3 6.6H184.5Q186 6.6 187 7.6Q188 8.6 188 10V87.6Q188 89.1 187.3 90.8Q186.7 92.5 185.6 93.4L183.1 95.9Q182 97 180.3 97.7Q178.6 98.4 177.1 98.4ZM223.8 10V10.6Q223.8 12.1 224.5 13Q225.2 14 226.3 14Q227.2 14 227.9 15Q228.6 16 228.6 17.4V19.8Q228.6 21.3 227.9 22.3Q227.2 23.3 226.3 23.3Q225.2 23.3 224.5 24.3Q223.8 25.3 223.8 26.9V87.6Q223.8 89.1 223.1 90.8Q222.4 92.5 221.3 93.4L219 95.9Q217.9 97 216.2 97.7Q214.4 98.4 212.9 98.4H203.6Q202.2 98.4 201.1 97.3Q199.9 96.3 199.9 94.9V92.6Q199.9 91.1 201 90.1Q202.1 89.1 203.6 89.1H211Q212.5 89.1 213.6 88.1Q214.6 87.1 214.6 85.6V26.9Q214.6 25.4 213.6 24.3Q212.5 23.3 211 23.3H195.2Q193.8 23.3 192.8 22.3Q191.7 21.3 191.7 19.8V17.4Q191.7 16 192.8 15Q193.8 14 195.2 14H211Q212.4 14 213.5 13Q214.6 12 214.6 10.6V10Q214.6 8.6 215.6 7.6Q216.7 6.6 218.1 6.6H220.2Q221.7 6.6 222.8 7.6Q223.8 8.6 223.8 10ZM171.2 19.4V44Q171.2 45.4 172.2 46.4Q173.2 47.4 174.7 47.4H175.3Q176.7 47.4 177.8 46.4Q178.8 45.4 178.8 44V19.4Q178.8 17.9 177.8 16.8Q176.7 15.8 175.3 15.8H174.7Q173.2 15.8 172.2 16.8Q171.2 17.9 171.2 19.4ZM205.1 36.5V66.8Q205.1 68.4 205.9 69.4Q206.7 70.4 207.8 70.4Q208.9 70.4 209.7 71.5Q210.4 72.5 210.4 74V76.3Q210.4 77.7 209.4 78.7Q208.3 79.7 206.9 79.7Q205.4 79.7 203.7 79Q201.9 78.3 200.9 77.3L198.3 74.8Q197.3 73.6 196.6 71.8Q195.8 70.1 195.8 68.7V36.5Q195.8 35 196.9 33.8Q198 32.7 199.4 32.7H201.7Q203.1 32.7 204.1 33.8Q205.1 35 205.1 36.5ZM178.8 85.6V60.3Q178.8 58.9 177.8 57.9Q176.7 56.9 175.3 56.9H174.7Q173.2 56.9 172.2 57.9Q171.2 58.9 171.2 60.3V85.6Q171.2 87.1 172.2 88.1Q173.2 89.1 174.7 89.1H175.3Q176.7 89.1 177.8 88.1Q178.8 87.1 178.8 85.6ZM243.8 16.8H265.2Q266.6 16.8 267.6 15.8Q268.6 14.8 268.6 13.4V10Q268.6 8.6 269.6 7.6Q270.7 6.6 272.1 6.6H274.3Q275.8 6.6 276.8 7.6Q277.8 8.6 277.8 10V13.4Q277.8 14.8 278.9 15.8Q279.9 16.8 281.3 16.8H302.8Q304.2 16.8 305.2 17.8Q306.2 18.9 306.2 20.3V87.7Q306.2 89.1 305.5 90.8Q304.8 92.4 303.8 93.6L301.4 95.9Q300.5 97 298.8 97.7Q297 98.4 295.5 98.4H288.1Q286.7 98.4 285.6 97.3Q284.6 96.3 284.6 94.9V92.7Q284.6 91.2 285.6 90.2Q286.7 89.2 288.1 89.2H293.6Q295.1 89.2 296.1 88.2Q297.1 87.2 297.1 85.7V29.4Q297.1 28 296.1 27Q295.1 26 293.6 26H281.3Q279.9 26 278.9 27Q277.8 28 277.8 29.4V48.4Q277.8 49.8 278.4 51.7Q278.9 53.6 279.5 54.9L288.6 70.4Q289.4 71.8 290.5 72.6Q291.7 73.4 292.7 73.4Q293.8 73.4 294.4 74.4Q295 75.4 295 76.9V79.1Q295 80.5 294 81.5Q293 82.6 291.5 82.6H288.6Q287.2 82.6 285.8 81.7Q284.3 80.8 283.4 79.6L274.9 65.3Q274.2 64.1 273.1 64.1Q272.3 64.1 271.5 65.3L263.1 79.6Q262.4 80.8 260.9 81.7Q259.4 82.6 257.9 82.6H255Q253.7 82.6 252.6 81.5Q251.6 80.5 251.6 79.1V76.9Q251.6 75.5 252.3 74.5Q253 73.4 253.9 73.4Q254.9 73.4 256 72.6Q257.1 71.8 257.9 70.4L266.9 54.9Q267.7 53.8 268.1 51.9Q268.6 50 268.6 48.4V29.4Q268.6 28 267.6 27Q266.6 26 265.2 26H253Q251.6 26 250.6 27Q249.6 28 249.6 29.4V94.9Q249.6 96.3 248.6 97.3Q247.6 98.4 246.1 98.4H243.8Q242.4 98.4 241.4 97.3Q240.4 96.3 240.4 94.9V20.3Q240.4 18.9 241.4 17.8Q242.4 16.8 243.8 16.8Z"/></svg><span class="cnt"></span></h2></section>
 </div>
+<p class="tally"><span class="hit">符合 <b></b> 台<em class="zero">，换个人或者换个来路看看</em></span><span class="on">在架 <b></b> 台</span></p>
+<aside aria-label="这一台的来龙去脉"><label class="shut" for="p0" title="收起">收起</label><article class="slip sl-dryer hot"><input type="checkbox" id="d-dryer" aria-label="小唐的吹风机修好了，拿走">
+<div class="in"><h2>小唐</h2><p class="no">1222-09</p><p class="what">吹风机 D22，出风口冒火星</p>
+<p class="left late"><b>超了 25 分</b><span>今天 09:55 前回</span><i style="--v:41.667%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>网店</dd></div><div><dt>报修</dt><dd>12 月 22 日</dd></div><div><dt>购买</dt><dd>2026 年 11 月 11 日</dd></div><div><dt>保修</dt><dd class="">到 2027 年 11 月 11 日，<span class="nw">还剩 323 天</span></dd></div><div><dt>以前</dt><dd>第一次报修</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>12 月 22 日<br>19:40</time><p><b>小唐</b>吹风机开着开着，出风口闪了一下火星，吓我一跳。以后还敢用吗？</p></li><li><time>12 月 22 日<br>19:52</time><p><b>江晚</b>先别用了，插头拔掉。对着光往出风口里看，有没有缠着头发或者绒毛？</p></li><li><time>今天<br>08:55</time><p><b>小唐</b>拔了。里面是有一小团头发，我能拿镊子夹出来吗？</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-dryer" id="o-dryer-shen">沈念</label><label><input type="radio" name="o-dryer" id="o-dryer-he">何川</label><label><input type="radio" name="o-dryer" id="o-dryer-jiang" checked>江晚</label><label><input type="radio" name="o-dryer" id="o-dryer-luo">罗青</label><label><input type="radio" name="o-dryer" id="o-dryer-ding">丁禾</label></fieldset><a class="btn" href="chat.html#k-dryer">给小唐回话</a><label class="btn line" for="d-dryer">修好了，拿走</label></div>
+<div class="gone"><h2>小唐的吹风机拿走了</h2><p>最下层第 1 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-dryer">拿错了，放回架上</label></div></article><article class="slip sl-kettle hot"><input type="checkbox" id="d-kettle" aria-label="顾女士的电水壶修好了，拿走">
+<div class="in"><h2>顾女士</h2><p class="no">1223-07</p><p class="what">电水壶 K17，不通电，底座触点发黑</p>
+<p class="left"><b>还剩 28 分</b><span>今天 10:48 前回</span><i style="--v:46.667%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>小程序</dd></div><div><dt>报修</dt><dd>12 月 23 日</dd></div><div><dt>购买</dt><dd>2026 年 2 月 14 日</dd></div><div><dt>保修</dt><dd class="">到 2027 年 2 月 14 日，<span class="nw">还剩 53 天</span></dd></div><div><dt>以前</dt><dd>第一次报修</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>今天<br>09:20</time><p><b>顾女士</b>早上烧水，按下去灯不亮。昨晚还好好的。</p></li><li><time>今天<br>09:31</time><p><b>沈念</b>换个插座试过没有？方便的话把壶拿起来，拍一张底座中间给我。</p></li><li><time>今天<br>09:33</time><p><b>何川</b>（内部备注）这批 K17 触点座偏软，前两周修过三台一样的。真发黑就直接换，别让她反复插。</p></li><li><time>今天<br>09:46</time><p><b>顾女士</b>发来一张照片。换过了，厨房和客厅的插座都不行。</p></li><li><time>今天<br>09:48</time><p><b>顾女士</b>中间这圈是不是黑了？我闻着有点糊味，还能用吗？</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-kettle" id="o-kettle-shen" checked>沈念</label><label><input type="radio" name="o-kettle" id="o-kettle-he">何川</label><label><input type="radio" name="o-kettle" id="o-kettle-jiang">江晚</label><label><input type="radio" name="o-kettle" id="o-kettle-luo">罗青</label><label><input type="radio" name="o-kettle" id="o-kettle-ding">丁禾</label></fieldset><a class="btn" href="chat.html#k-kettle">给顾女士回话</a><label class="btn line" for="d-kettle">修好了，拿走</label></div>
+<div class="gone"><h2>顾女士的电水壶拿走了</h2><p>最下层第 2 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-kettle">拿错了，放回架上</label></div></article><article class="slip sl-heater hot"><input type="checkbox" id="d-heater" aria-label="魏师傅的暖风机修好了，拿走">
+<div class="in"><h2>魏师傅</h2><p class="no">1223-06</p><p class="what">暖风机 H08，插头烫手，插线板也热</p>
+<p class="left late"><b>超了 18 分</b><span>今天 10:02 前回</span><i style="--v:30%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>电话</dd></div><div><dt>报修</dt><dd>12 月 23 日</dd></div><div><dt>购买</dt><dd>2026 年 10 月 30 日</dd></div><div><dt>保修</dt><dd class="">到 2027 年 10 月 30 日，<span class="nw">还剩 311 天</span></dd></div><div><dt>以前</dt><dd>第一次报修</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>今天<br>09:02</time><p><b>魏师傅</b>（电话留言）我姓魏。你们那个暖风机，开十来分钟插头就烫手，插线板也热。这个能不能用？给我回个电话。</p></li><li><time>今天<br>09:06</time><p><b>何川</b>（内部备注）听着是跟别的电器挤一个插线板。回电话先让他拔插头，再问插脚黑没黑。</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-heater" id="o-heater-shen">沈念</label><label><input type="radio" name="o-heater" id="o-heater-he" checked>何川</label><label><input type="radio" name="o-heater" id="o-heater-jiang">江晚</label><label><input type="radio" name="o-heater" id="o-heater-luo">罗青</label><label><input type="radio" name="o-heater" id="o-heater-ding">丁禾</label></fieldset><a class="btn" href="chat.html#k-heater">给魏师傅回话</a><label class="btn line" for="d-heater">修好了，拿走</label></div>
+<div class="gone"><h2>魏师傅的暖风机拿走了</h2><p>最下层第 4 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-heater">拿错了，放回架上</label></div></article><article class="slip sl-rice"><input type="checkbox" id="d-rice" aria-label="孟阿姨的电饭煲修好了，拿走">
+<div class="in"><h2>孟阿姨</h2><p class="no">1223-05</p><p class="what">电饭煲 R30，内胆掉了三块皮</p>
+<p class="left"><b>还剩 6 小时 20 分</b><span>今天 16:40 前回</span><i style="--v:79.167%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>网店</dd></div><div><dt>报修</dt><dd>12 月 23 日</dd></div><div><dt>购买</dt><dd>2025 年 12 月 30 日</dd></div><div><dt>保修</dt><dd class="">到 2026 年 12 月 30 日，<span class="nw">还剩 7 天</span></dd></div><div><dt>以前</dt><dd>6 月修过，发热盘沾水，罗青修的</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>今天<br>08:05</time><p><b>孟阿姨</b>发来一张照片。内胆掉皮了，大的一块有指甲盖那么大。煮出来的饭还能吃不？</p></li><li><time>今天<br>08:22</time><p><b>沈念</b>先别用这个胆煮了。平时洗它用不用钢丝球？</p></li><li><time>今天<br>08:40</time><p><b>孟阿姨</b>钢丝球擦过几回。我这个是不是快过保了，来得及换吗？</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-rice" id="o-rice-shen" checked>沈念</label><label><input type="radio" name="o-rice" id="o-rice-he">何川</label><label><input type="radio" name="o-rice" id="o-rice-jiang">江晚</label><label><input type="radio" name="o-rice" id="o-rice-luo">罗青</label><label><input type="radio" name="o-rice" id="o-rice-ding">丁禾</label></fieldset><a class="btn" href="chat.html#k-rice">给孟阿姨回话</a><label class="btn line" for="d-rice">修好了，拿走</label></div>
+<div class="gone"><h2>孟阿姨的电饭煲拿走了</h2><p>第二层第 1 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-rice">拿错了，放回架上</label></div></article><article class="slip sl-toaster"><input type="checkbox" id="d-toaster" aria-label="陶先生的多士炉修好了，拿走">
+<div class="in"><h2>陶先生</h2><p class="no">1223-02</p><p class="what">多士炉 T12，按杆压下去弹不起来</p>
+<p class="left"><b>还剩 3 小时 50 分</b><span>今天 14:10 前回</span><i style="--v:47.917%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>小程序</dd></div><div><dt>报修</dt><dd>12 月 23 日</dd></div><div><dt>购买</dt><dd>2026 年 5 月 20 日</dd></div><div><dt>保修</dt><dd class="">到 2027 年 5 月 20 日，<span class="nw">还剩 148 天</span></dd></div><div><dt>以前</dt><dd>第一次报修</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>今天<br>06:08</time><p><b>陶先生</b>发来一张照片。按杆歪了，压下去就弹不回来，面包烤糊了一片。</p></li><li><time>今天<br>06:10</time><p><b>陶先生</b>今晚下班前能给个说法吗？明早还想用。</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-toaster" id="o-toaster-shen">沈念</label><label><input type="radio" name="o-toaster" id="o-toaster-he">何川</label><label><input type="radio" name="o-toaster" id="o-toaster-jiang" checked>江晚</label><label><input type="radio" name="o-toaster" id="o-toaster-luo">罗青</label><label><input type="radio" name="o-toaster" id="o-toaster-ding">丁禾</label></fieldset><a class="btn" href="chat.html#k-toaster">给陶先生回话</a><label class="btn line" for="d-toaster">修好了，拿走</label></div>
+<div class="gone"><h2>陶先生的多士炉拿走了</h2><p>第二层第 3 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-toaster">拿错了，放回架上</label></div></article><article class="slip sl-fan"><input type="checkbox" id="d-fan" aria-label="裴小姐的台扇修好了，拿走">
+<div class="in"><h2>裴小姐</h2><p class="no">1223-03</p><p class="what">台扇 F15，有一片扇叶裂了</p>
+<p class="left"><b>还剩 4 小时 45 分</b><span>今天 15:05 前回</span><i style="--v:59.375%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>小程序</dd></div><div><dt>报修</dt><dd>12 月 23 日</dd></div><div><dt>购买</dt><dd>2025 年 6 月 18 日</dd></div><div><dt>保修</dt><dd class="bad">到 2026 年 6 月 18 日，<span class="nw">过保 188 天</span></dd></div><div><dt>以前</dt><dd>第一次报修</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>今天<br>07:05</time><p><b>裴小姐</b>发来一张照片。收起来之前擦了一遍，发现右边那片扇叶裂了个口子。明年夏天还能用吗？</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-fan" id="o-fan-shen">沈念</label><label><input type="radio" name="o-fan" id="o-fan-he">何川</label><label><input type="radio" name="o-fan" id="o-fan-jiang">江晚</label><label><input type="radio" name="o-fan" id="o-fan-luo" checked>罗青</label><label><input type="radio" name="o-fan" id="o-fan-ding">丁禾</label></fieldset><a class="btn" href="chat.html#k-fan">给裴小姐回话</a><label class="btn line" for="d-fan">修好了，拿走</label></div>
+<div class="gone"><h2>裴小姐的台扇拿走了</h2><p>第二层第 5 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-fan">拿错了，放回架上</label></div></article><article class="slip sl-humid"><input type="checkbox" id="d-humid" aria-label="蒋先生的加湿器修好了，拿走">
+<div class="in"><h2>蒋先生</h2><p class="no">1222-11</p><p class="what">加湿器 M21，水箱渗水，桌上一摊</p>
+<p class="left"><b>还剩 21 小时 50 分</b><span>明天 08:10 前回</span><i style="--v:90.972%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>网店</dd></div><div><dt>报修</dt><dd>12 月 22 日</dd></div><div><dt>购买</dt><dd>2026 年 12 月 5 日</dd></div><div><dt>保修</dt><dd class="">到 2027 年 12 月 5 日，<span class="nw">还剩 347 天</span></dd></div><div><dt>以前</dt><dd>第一次报修</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>12 月 22 日<br>21:30</time><p><b>蒋先生</b>加湿器用了半个多月，水箱开始渗水，早上桌上一摊。</p></li><li><time>12 月 22 日<br>21:41</time><p><b>丁禾</b>先拔插头。水箱拎起来，看看底下的盖子有没有拧歪。</p></li><li><time>今天<br>08:10</time><p><b>蒋先生</b>盖子拧紧了还渗。桌子已经泡白了一块，怎么办？</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-humid" id="o-humid-shen">沈念</label><label><input type="radio" name="o-humid" id="o-humid-he">何川</label><label><input type="radio" name="o-humid" id="o-humid-jiang">江晚</label><label><input type="radio" name="o-humid" id="o-humid-luo">罗青</label><label><input type="radio" name="o-humid" id="o-humid-ding" checked>丁禾</label></fieldset><a class="btn" href="chat.html#k-humid">给蒋先生回话</a><label class="btn line" for="d-humid">修好了，拿走</label></div>
+<div class="gone"><h2>蒋先生的加湿器拿走了</h2><p>第三层第 1 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-humid">拿错了，放回架上</label></div></article><article class="slip sl-lamp"><input type="checkbox" id="d-lamp" aria-label="程同学的台灯修好了，拿走">
+<div class="in"><h2>程同学</h2><p class="no">1223-01</p><p class="what">台灯 L06，一碰灯头就闪</p>
+<p class="left"><b>还剩 13 小时 55 分</b><span>明天 00:15 前回</span><i style="--v:57.986%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>小程序</dd></div><div><dt>报修</dt><dd>12 月 23 日</dd></div><div><dt>购买</dt><dd>2026 年 9 月 1 日</dd></div><div><dt>保修</dt><dd class="">到 2027 年 9 月 1 日，<span class="nw">还剩 252 天</span></dd></div><div><dt>以前</dt><dd>第一次报修</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>今天<br>00:15</time><p><b>程同学</b>台灯一碰灯头就闪，摆正了又好一会儿。这周复习天天要用。</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-lamp" id="o-lamp-shen" checked>沈念</label><label><input type="radio" name="o-lamp" id="o-lamp-he">何川</label><label><input type="radio" name="o-lamp" id="o-lamp-jiang">江晚</label><label><input type="radio" name="o-lamp" id="o-lamp-luo">罗青</label><label><input type="radio" name="o-lamp" id="o-lamp-ding">丁禾</label></fieldset><a class="btn" href="chat.html#k-lamp">给程同学回话</a><label class="btn line" for="d-lamp">修好了，拿走</label></div>
+<div class="gone"><h2>程同学的台灯拿走了</h2><p>第三层第 2 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-lamp">拿错了，放回架上</label></div></article><article class="slip sl-vac"><input type="checkbox" id="d-vac" aria-label="岑女士的扫地机修好了，拿走">
+<div class="in"><h2>岑女士</h2><p class="no">1221-03</p><p class="what">扫地机 V40，找不到充电座</p>
+<p class="left"><b>还剩 23 小时</b><span>明天 09:20 前回</span><i style="--v:95.833%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>电话</dd></div><div><dt>报修</dt><dd>12 月 21 日</dd></div><div><dt>购买</dt><dd>2026 年 3 月 21 日</dd></div><div><dt>保修</dt><dd class="">到 2027 年 3 月 21 日，<span class="nw">还剩 88 天</span></dd></div><div><dt>以前</dt><dd>8 月修过，边刷不转，何川修的</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>12 月 21 日<br>15:20</time><p><b>岑女士</b>（电话）扫完就停在客厅中间，不回去充电。</p></li><li><time>今天<br>08:50</time><p><b>岑女士</b>（电话）昨晚又没回去，今天早上没电了。</p></li><li><time>今天<br>09:04</time><p><b>何川</b>充电座左右各空出半米，前面空出一米半，别放垃圾桶。挪好了再让它回充一次。</p></li><li><time>今天<br>09:20</time><p><b>岑女士</b>（电话）挪了，它转两圈又走开了。</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-vac" id="o-vac-shen">沈念</label><label><input type="radio" name="o-vac" id="o-vac-he" checked>何川</label><label><input type="radio" name="o-vac" id="o-vac-jiang">江晚</label><label><input type="radio" name="o-vac" id="o-vac-luo">罗青</label><label><input type="radio" name="o-vac" id="o-vac-ding">丁禾</label></fieldset><a class="btn" href="chat.html#k-vac">给岑女士回话</a><label class="btn line" for="d-vac">修好了，拿走</label></div>
+<div class="gone"><h2>岑女士的扫地机拿走了</h2><p>第三层第 3 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-vac">拿错了，放回架上</label></div></article><article class="slip sl-blender"><input type="checkbox" id="d-blender" aria-label="乔女士的搅拌机修好了，拿走">
+<div class="in"><h2>乔女士</h2><p class="no">1223-04</p><p class="what">搅拌机 B09，杯底漏水</p>
+<p class="left"><b>还剩 21 小时 25 分</b><span>明天 07:45 前回</span><i style="--v:89.236%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>网店</dd></div><div><dt>报修</dt><dd>12 月 23 日</dd></div><div><dt>购买</dt><dd>2026 年 6 月 6 日</dd></div><div><dt>保修</dt><dd class="">到 2027 年 6 月 6 日，<span class="nw">还剩 165 天</span></dd></div><div><dt>以前</dt><dd>第一次报修</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>今天<br>07:45</time><p><b>乔女士</b>打豆浆的时候杯子底下往外漏，台面上都是。</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-blender" id="o-blender-shen">沈念</label><label><input type="radio" name="o-blender" id="o-blender-he" checked>何川</label><label><input type="radio" name="o-blender" id="o-blender-jiang">江晚</label><label><input type="radio" name="o-blender" id="o-blender-luo">罗青</label><label><input type="radio" name="o-blender" id="o-blender-ding">丁禾</label></fieldset><a class="btn" href="chat.html#k-blender">给乔女士回话</a><label class="btn line" for="d-blender">修好了，拿走</label></div>
+<div class="gone"><h2>乔女士的搅拌机拿走了</h2><p>第三层第 5 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-blender">拿错了，放回架上</label></div></article><article class="slip sl-grind"><input type="checkbox" id="d-grind" aria-label="夏先生的磨豆机修好了，拿走">
+<div class="in"><h2>夏先生</h2><p class="no">1221-08</p><p class="what">磨豆机 G05，磨到一半卡住</p>
+<p class="left"><b>等客人回话</b><span>到 12 月 25 日 15:40 还没回，就打电话问</span><i style="--v:74.074%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>小程序</dd></div><div><dt>报修</dt><dd>12 月 21 日</dd></div><div><dt>购买</dt><dd>2026 年 8 月 16 日</dd></div><div><dt>保修</dt><dd class="">到 2027 年 8 月 16 日，<span class="nw">还剩 236 天</span></dd></div><div><dt>以前</dt><dd>第一次报修</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>12 月 21 日<br>20:10</time><p><b>夏先生</b>磨到一半卡住不转了，嗡嗡响。</p></li><li><time>12 月 21 日<br>20:25</time><p><b>沈念</b>先关掉，拔插头，别硬按。豆子倒出来，看看有没有小石子。</p></li><li><time>12 月 22 日<br>14:50</time><p><b>夏先生</b>豆子倒了，没看见石子，再开还是卡。</p></li><li><time>12 月 22 日<br>15:40</time><p><b>沈念</b>那就寄过来，磨盘我们拆开看。收件地址发在小程序里了，寄出以后把单号发我。</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-grind" id="o-grind-shen" checked>沈念</label><label><input type="radio" name="o-grind" id="o-grind-he">何川</label><label><input type="radio" name="o-grind" id="o-grind-jiang">江晚</label><label><input type="radio" name="o-grind" id="o-grind-luo">罗青</label><label><input type="radio" name="o-grind" id="o-grind-ding">丁禾</label></fieldset><a class="btn" href="chat.html#k-grind">给夏先生回话</a><label class="btn line" for="d-grind">修好了，拿走</label></div>
+<div class="gone"><h2>夏先生的磨豆机拿走了</h2><p>最上层第 2 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-grind">拿错了，放回架上</label></div></article><article class="slip sl-iron"><input type="checkbox" id="d-iron" aria-label="苏先生的电熨斗修好了，拿走">
+<div class="in"><h2>苏先生</h2><p class="no">1219-02</p><p class="what">电熨斗 E11，底板粘了化纤</p>
+<p class="left"><b>等客人回话</b><span>到明天 09:30 还没回，就打电话问</span><i style="--v:32.176%"></i></p>
+<dl><div><dt>从哪儿来</dt><dd>电话</dd></div><div><dt>报修</dt><dd>12 月 19 日</dd></div><div><dt>购买</dt><dd>2025 年 11 月 11 日</dd></div><div><dt>保修</dt><dd class="bad">到 2026 年 11 月 11 日，<span class="nw">过保 42 天</span></dd></div><div><dt>以前</dt><dd>第一次报修</dd></div></dl>
+<h3>来龙去脉</h3><ol><li><time>12 月 19 日<br>11:05</time><p><b>苏先生</b>（电话）熨衬衫没注意，底板粘了一块化纤，黑的，刮不掉。</p></li><li><time>12 月 20 日<br>14:10</time><p><b>罗青</b>（内部备注）机器寄到了。底板刮出好几道，涂层露底，清不干净。</p></li><li><time>12 月 21 日<br>09:30</time><p><b>罗青</b>底板涂层刮花了，要换新的，48 元，保修已经过了。您看换不换？说一声，当天就能换好寄回去。</p></li></ol></div>
+<div class="acts own"><fieldset class="pick to"><legend>派给谁</legend><label><input type="radio" name="o-iron" id="o-iron-shen">沈念</label><label><input type="radio" name="o-iron" id="o-iron-he">何川</label><label><input type="radio" name="o-iron" id="o-iron-jiang">江晚</label><label><input type="radio" name="o-iron" id="o-iron-luo" checked>罗青</label><label><input type="radio" name="o-iron" id="o-iron-ding">丁禾</label></fieldset><a class="btn" href="chat.html#k-iron">给苏先生回话</a><label class="btn line" for="d-iron">修好了，拿走</label></div>
+<div class="gone"><h2>苏先生的电熨斗拿走了</h2><p>最上层第 4 格空出来了，架上还有 <b class="n"></b> 台。</p><label class="btn line" for="d-iron">拿错了，放回架上</label></div></article></aside></main>
 </body>
 </html>

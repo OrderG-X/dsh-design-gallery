@@ -5,115 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dsh-design" content="slides">
 <title>上线时间线 · 像素星球</title>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="deck.css">
 <style>
-  .track {
-    position: absolute;
-    top: 403px;
-    left: 64px;
-    width: 1152px;
-    height: 2px;
-    background: repeating-linear-gradient(90deg, var(--color-line-strong) 0 8px, transparent 8px 16px);
-  }
-  .track .done { position: absolute; left: 0; top: 0; width: 235px; height: 2px; background: var(--color-accent); }
-  .steps {
-    position: absolute;
-    top: 296px;
-    left: 64px;
-    width: 1152px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    column-gap: 24px;
-  }
-  .step { position: relative; }
-  .step .st { font-family: var(--font-mono); font-size: var(--text-hud); line-height: 24px; letter-spacing: 0.12em; color: var(--color-muted); text-transform: uppercase; }
-  .step .dt { margin-top: 4px; font-family: var(--font-mono); font-size: var(--text-sub); font-weight: 700; line-height: 44px; white-space: nowrap; }
-  .step .node {
-    position: absolute;
-    top: 100px;
-    left: 0;
-    width: 16px;
-    height: 16px;
-    background: var(--color-bg);
-    border: 2px solid var(--color-line-strong);
-  }
-  .step h2 { margin-top: 72px; font-size: var(--text-body); font-weight: 600; line-height: 32px; }
-  .step .d { margin-top: 8px; font-size: var(--text-small); line-height: 30px; color: var(--color-muted); }
-
-  .step.done .node { background: var(--color-accent); border-color: var(--color-accent); }
-  .step.now .st, .step.now .dt { color: var(--color-accent); }
-  .step.now .node { background: var(--color-accent); border-color: var(--color-accent); outline: 2px solid var(--color-accent); outline-offset: 4px; }
-  .step.go .st { color: var(--color-primary); }
-  .step.go .dt { color: var(--color-primary); text-shadow: var(--glow-text); }
-  .step.go .node { top: 96px; width: 24px; height: 24px; background: var(--color-primary); border-color: var(--color-primary); box-shadow: var(--glow); }
-
-  .note {
-    position: absolute;
-    left: 64px;
-    top: 588px;
-    font-size: var(--text-hud);
-    line-height: 24px;
-    color: var(--color-muted);
-  }
+.lead { left: 6.62rem; top: .84rem; }
+.lead h2 { font-size: .6rem; line-height: 1.25; font-weight: 600; }
+.lead p { margin-top: .12rem; font-size: .38rem; }
+.lead b { font-weight: 600; color: var(--magenta); }
+.ph { position: absolute; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .45s, transform .6s var(--ease); }
+.now { view-transition-name: planet; }
+.ok { opacity: 0; }
+.go:has(+ :checked) .ok { opacity: 1; }
+.go:has(+ :checked) .lo { opacity: 0; transform: scale(.86); }
+.go:has(+ :focus-visible) { border-radius: .1rem; }
+.st { position: absolute; top: 7.62rem; }
+.st h2 { font-size: .36rem; line-height: 1.3; font-weight: 600; white-space: nowrap; }
+.st p { margin-top: .04rem; font-size: .28rem; line-height: 1.42; color: var(--dim); }
+.st3 h2 { color: var(--magenta); }
+.st3 p { color: var(--ink); }
+.tip { display: block; margin-top: .06rem; font-size: .28rem; line-height: 1.42; color: var(--ink); text-decoration: underline; text-decoration-color: #6d6880; text-underline-offset: .08rem; }
+.t1 { display: none; }
+main:has(#g4:checked) .st4 .t0, main:has(#g5:checked) .st5 .t0 { display: none; }
+main:has(#g4:checked) .st4 .t1, main:has(#g5:checked) .st5 .t1 { display: inline; }
+@media (prefers-reduced-motion: reduce) { .ph img { transition: none; } }
 </style>
 </head>
 <body>
-<main class="slide">
-  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-  <header class="hud t">
-    <span class="rec">Pixel Planet <i>//</i> 新作发布会</span>
-    <a class="pg" href="05-numbers.html">[ 04 / 06 ]</a>
-  </header>
-
-  <p class="kicker">04 // Roadmap</p>
-  <h1 class="title">2027 年 3 月 21 日，正式上线</h1>
-
-  <div class="track" aria-hidden="true"><span class="done"></span></div>
-  <ol class="steps">
-    <li class="step done">
-      <p class="st">Done</p>
-      <p class="dt">2026.08</p>
-      <span class="node" aria-hidden="true"></span>
-      <h2>一测</h2>
-      <p class="d">3,000 名玩家，<br>连续玩了 14 天</p>
-    </li>
-    <li class="step now">
-      <p class="st">Now · 今天</p>
-      <p class="dt">2026.11</p>
-      <span class="node" aria-hidden="true"></span>
-      <h2>首次公开</h2>
-      <p class="d">发布会现场试玩，<br>同时开放预约</p>
-    </li>
-    <li class="step">
-      <p class="st">Next</p>
-      <p class="dt">2027.01</p>
-      <span class="node" aria-hidden="true"></span>
-      <h2>二测</h2>
-      <p class="d">2 万个名额，<br>开放四人联机</p>
-    </li>
-    <li class="step go">
-      <p class="st">Launch</p>
-      <p class="dt">2027.03.21</p>
-      <span class="node" aria-hidden="true"></span>
-      <h2>正式上线</h2>
-      <p class="d">电脑和主机<br>同一天发售</p>
-    </li>
-    <li class="step">
-      <p class="st">Later</p>
-      <p class="dt">2027 夏</p>
-      <span class="node" aria-hidden="true"></span>
-      <h2>「深海层」更新</h2>
-      <p class="d">新增 3 层遗迹，<br>同时推出手机版</p>
-    </li>
-  </ol>
-
-  <p class="note">时间以发布会当天的计划为准，有变化会第一时间公布</p>
-
-  <footer class="hud b">
-    <span>Echo-8 Studio</span>
-    <span>2026.11.20</span>
-  </footer>
+<main>
+<h1 class="px" style="left:0.72rem;top:0.76rem;"><svg viewBox="0 0 28 10" style="width:5.32rem;height:1.9rem" role="img" aria-label="3 月 21 日上线"><defs><image id="c" href="assets/px.webp" width="1" height="1"/></defs><g opacity="1"><use href="#c" x="0" y="1"/><use href="#c" x="1" y="1"/><use href="#c" x="3" y="1"/><use href="#c" x="4" y="1"/><use href="#c" x="0" y="2"/><use href="#c" x="2" y="4"/><use href="#c" x="3" y="4"/><use href="#c" x="5" y="4"/><use href="#c" x="3" y="5"/><use href="#c" x="5" y="6"/><use href="#c" x="1" y="7"/><use href="#c" x="5" y="7"/><use href="#c" x="0" y="8"/><use href="#c" x="1" y="8"/><use href="#c" x="2" y="8"/><use href="#c" x="4" y="8"/><use href="#c" x="5" y="8"/><use href="#c" x="2" y="9"/><use href="#c" x="10" y="8"/><use href="#c" x="16" y="0"/><use href="#c" x="13" y="1"/><use href="#c" x="14" y="1"/><use href="#c" x="17" y="1"/><use href="#c" x="18" y="1"/><use href="#c" x="19" y="1"/><use href="#c" x="14" y="2"/><use href="#c" x="19" y="2"/><use href="#c" x="19" y="3"/><use href="#c" x="18" y="4"/><use href="#c" x="19" y="4"/><use href="#c" x="17" y="5"/><use href="#c" x="18" y="5"/><use href="#c" x="16" y="6"/><use href="#c" x="15" y="7"/><use href="#c" x="13" y="8"/><use href="#c" x="15" y="8"/><use href="#c" x="19" y="8"/><use href="#c" x="13" y="9"/><use href="#c" x="16" y="9"/><use href="#c" x="18" y="9"/><use href="#c" x="19" y="9"/><use href="#c" x="24" y="0"/><use href="#c" x="24" y="1"/><use href="#c" x="22" y="2"/><use href="#c" x="23" y="2"/><use href="#c" x="24" y="3"/><use href="#c" x="25" y="3"/><use href="#c" x="24" y="4"/><use href="#c" x="25" y="4"/><use href="#c" x="24" y="5"/><use href="#c" x="25" y="6"/><use href="#c" x="25" y="8"/><use href="#c" x="27" y="9"/></g><g opacity=".95"><use href="#c" x="1" y="0"/><use href="#c" x="2" y="0"/><use href="#c" x="4" y="0"/><use href="#c" x="5" y="1"/><use href="#c" x="6" y="1"/><use href="#c" x="1" y="2"/><use href="#c" x="5" y="2"/><use href="#c" x="6" y="2"/><use href="#c" x="5" y="3"/><use href="#c" x="2" y="5"/><use href="#c" x="4" y="5"/><use href="#c" x="5" y="5"/><use href="#c" x="6" y="6"/><use href="#c" x="0" y="7"/><use href="#c" x="6" y="7"/><use href="#c" x="6" y="8"/><use href="#c" x="1" y="9"/><use href="#c" x="3" y="9"/><use href="#c" x="4" y="9"/><use href="#c" x="5" y="9"/><use href="#c" x="9" y="8"/><use href="#c" x="9" y="9"/><use href="#c" x="15" y="0"/><use href="#c" x="17" y="0"/><use href="#c" x="15" y="1"/><use href="#c" x="16" y="1"/><use href="#c" x="13" y="2"/><use href="#c" x="18" y="2"/><use href="#c" x="16" y="5"/><use href="#c" x="17" y="6"/><use href="#c" x="14" y="7"/><use href="#c" x="16" y="7"/><use href="#c" x="14" y="8"/><use href="#c" x="16" y="8"/><use href="#c" x="18" y="8"/><use href="#c" x="15" y="9"/><use href="#c" x="23" y="1"/><use href="#c" x="25" y="1"/><use href="#c" x="24" y="2"/><use href="#c" x="25" y="2"/><use href="#c" x="25" y="5"/><use href="#c" x="24" y="7"/><use href="#c" x="25" y="7"/><use href="#c" x="26" y="8"/><use href="#c" x="27" y="8"/><use href="#c" x="22" y="9"/><use href="#c" x="23" y="9"/><use href="#c" x="24" y="9"/><use href="#c" x="25" y="9"/></g><g opacity=".89"><use href="#c" x="3" y="0"/><use href="#c" x="5" y="0"/><use href="#c" x="2" y="1"/><use href="#c" x="6" y="3"/><use href="#c" x="4" y="4"/><use href="#c" x="3" y="8"/><use href="#c" x="10" y="9"/><use href="#c" x="14" y="0"/><use href="#c" x="18" y="0"/><use href="#c" x="18" y="3"/><use href="#c" x="17" y="4"/><use href="#c" x="15" y="6"/><use href="#c" x="17" y="8"/><use href="#c" x="14" y="9"/><use href="#c" x="17" y="9"/><use href="#c" x="25" y="0"/><use href="#c" x="24" y="6"/><use href="#c" x="22" y="8"/><use href="#c" x="23" y="8"/><use href="#c" x="24" y="8"/><use href="#c" x="26" y="9"/></g></svg></h1>
+<div class="copy lead"><h2>明年 3 月 21 日，周日，上线</h2><p><b>今天</b>搭到第三步，离上线还有 121 天。</p></div>
+<img class="ph" src="assets/b1.webp" alt="只搭了一个发亮的核" style="left:0.617rem;top:3.767rem;width:1.410rem;height:3.666rem">
+<div class="st st1" style="left:0.720rem;width:2.498rem"><h2>2025 年 4 月</h2><p>开工，先搭一个<br>会亮的核</p></div>
+<img class="ph" src="assets/b2.webp" alt="核外面裹了一圈圈方块" style="left:3.502rem;top:3.767rem;width:2.256rem;height:3.666rem">
+<div class="st st2" style="left:3.317rem;width:2.768rem"><h2>2026 年 8 月</h2><p>一测，3,000 人<br>玩了 14 天</p></div>
+<img class="ph now" src="assets/b3.webp" alt="七层都有了，外壳左上角还缺一块" style="left:6.086rem;top:3.767rem;width:3.572rem;height:3.666rem">
+<div class="st st3" style="left:6.185rem;width:3.567rem"><h2>今天</h2><p>11 月 20 日，周五，<br>首次公开，外壳还缺一角</p></div>
+<label class="ph go" for="g4" style="left:9.782rem;top:3.767rem;width:3.572rem;height:3.666rem"><img class="lo" src="assets/loose4.webp" alt="一堆散开的方块，还没拼成星球"><img class="ok" src="assets/b4.webp" alt=""></label><input type="checkbox" id="g4" aria-label="看2027 年 3 月 21 日搭好的样子">
+<div class="st st4" style="left:9.852rem;width:3.587rem"><h2>2027 年 3 月 21 日</h2><p>周日，上线。1 月先开<br>二测，补上缺的那一角</p><label class="tip" for="g4"><span class="t0">还没搭，点开看看</span><span class="t1">搭好是这样。拆回去</span></label></div>
+<label class="ph go" for="g5" style="left:13.479rem;top:3.767rem;width:5.076rem;height:3.666rem"><img class="lo" src="assets/loose5.webp" alt="一堆散开的方块，还没拼成星球"><img class="ok" src="assets/b5.webp" alt=""></label><input type="checkbox" id="g5" aria-label="看2027 年夏天搭好的样子">
+<div class="st st5" style="left:13.540rem;width:5.020rem"><h2>2027 年夏天</h2><p>开放冷却湖湖底的“深海层”。<br>封面上那圈环，这时候才搭上去</p><label class="tip" for="g5"><span class="t0">还没搭，点开看看</span><span class="t1">搭好是这样。拆回去</span></label></div>
+<nav aria-label="翻页"><a href="03-features.html" rel="prev" aria-label="上一页，三种玩法"><svg viewBox="0 0 7 7" aria-hidden="true"><path d="M3,0h.86v.86h-.86zM2,1h.86v.86h-.86zM1,2h.86v.86h-.86zM0,3h.86v.86h-.86zM1,3h.86v.86h-.86zM2,3h.86v.86h-.86zM3,3h.86v.86h-.86zM4,3h.86v.86h-.86zM5,3h.86v.86h-.86zM6,3h.86v.86h-.86zM1,4h.86v.86h-.86zM2,5h.86v.86h-.86zM3,6h.86v.86h-.86z"/></svg></a><a href="01-cover.html" class="on" aria-label="封面"><img src="assets/px.webp" alt=""></a><a href="02-world.html" class="on" aria-label="世界观"><img src="assets/px.webp" alt=""></a><a href="03-features.html" class="on" aria-label="三种玩法"><img src="assets/px.webp" alt=""></a><a href="04-roadmap.html" class="on" aria-current="page" aria-label="上线时间线"><img src="assets/px.webp" alt=""></a><a href="05-numbers.html" aria-label="测试数据"><img src="assets/px.webp" alt=""></a><a href="06-end.html" aria-label="星球见"><img src="assets/px.webp" alt=""></a><a href="05-numbers.html" rel="next" aria-label="下一页，测试数据"><svg viewBox="0 0 7 7" aria-hidden="true"><path d="M3,0h.86v.86h-.86zM4,1h.86v.86h-.86zM5,2h.86v.86h-.86zM6,3h.86v.86h-.86zM5,3h.86v.86h-.86zM4,3h.86v.86h-.86zM3,3h.86v.86h-.86zM2,3h.86v.86h-.86zM1,3h.86v.86h-.86zM0,3h.86v.86h-.86zM5,4h.86v.86h-.86zM4,5h.86v.86h-.86zM3,6h.86v.86h-.86z"/></svg></a></nav>
 </main>
 </body>
 </html>

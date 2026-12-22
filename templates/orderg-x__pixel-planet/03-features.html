@@ -5,152 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dsh-design" content="slides">
 <title>三种玩法 · 像素星球</title>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="deck.css">
 <style>
-  .menu {
-    position: absolute;
-    top: 256px;
-    left: 64px;
-    width: 624px;
-    display: grid;
-    row-gap: 16px;
-  }
-  .opt {
-    position: relative;
-    display: grid;
-    grid-template-columns: 56px 1fr auto;
-    column-gap: 20px;
-    align-items: center;
-    height: 104px;
-    padding: 0 24px 0 40px;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius);
-  }
-  .opt.on { border-color: var(--color-primary); background: var(--color-surface); }
-  .opt.on::before {
-    content: "";
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    margin-top: -8px;
-    border-left: 12px solid var(--color-primary);
-    border-top: 8px solid transparent;
-    border-bottom: 8px solid transparent;
-  }
-  .opt svg { width: 56px; height: 56px; }
-  .opt .en { font-family: var(--font-mono); font-size: var(--text-hud); line-height: 20px; color: var(--color-accent); letter-spacing: 0.12em; text-transform: uppercase; }
-  .opt h2 { margin-top: 2px; font-size: var(--text-body); font-weight: 600; line-height: 32px; }
-  .opt .d { font-size: var(--text-small); line-height: 28px; color: var(--color-muted); }
-  .opt .n { text-align: left; font-family: var(--font-mono); font-size: var(--text-sub); font-weight: 700; line-height: 36px; }
-  .opt .n small { display: block; font-family: var(--font-sans); font-size: var(--text-hud); font-weight: 400; line-height: 20px; color: var(--color-muted); }
-
-  .shot {
-    position: absolute;
-    top: 256px;
-    left: 736px;
-    width: 480px;
-    height: 300px;
-    border: 1px solid var(--color-accent);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-  .shot svg { position: absolute; inset: 0; width: 480px; height: 300px; }
-  .chip {
-    position: absolute;
-    top: 12px;
-    height: 28px;
-    padding: 0 10px;
-    background: rgba(11, 11, 22, 0.85);
-    font-family: var(--font-mono);
-    font-size: var(--text-hud);
-    line-height: 28px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .chip.l { left: 12px; color: var(--color-text); }
-  .chip.r { right: 12px; color: var(--color-accent); }
-  .bar { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 4px; padding: 4px; background: rgba(11, 11, 22, 0.85); }
-  .bar span { width: 32px; height: 32px; border: 1px solid var(--color-line-strong); display: grid; place-items: center; }
-  .bar span::after { content: ""; width: 16px; height: 16px; background: var(--c); }
-  .bar span.on { border-color: var(--color-primary); }
-  .bar .s1 { --c: var(--color-primary); }
-  .bar .s2 { --c: var(--color-accent); }
-  .bar .s3 { --c: var(--color-muted); }
-  .bar .s4 { --c: #3A2458; }
-  .bar .s5 { --c: var(--color-line-strong); }
-  .bar .s6 { --c: var(--color-text); }
-  .cap {
-    position: absolute;
-    top: 572px;
-    left: 736px;
-    font-family: var(--font-mono);
-    font-size: var(--text-hud);
-    line-height: 24px;
-    color: var(--color-muted);
-  }
+.scene { position: absolute; left: 0; top: 0; width: 14rem; height: 8rem; transform-origin: 0 0; transform: translate(0.40rem, 2.179rem) scale(0.9071); transition: transform .7s var(--ease), opacity .4s; }
+.scene img { width: 100%; height: 100%; }
+.scene:hover, .scene:has(+ :checked) { opacity: 1 !important; }
+.t { display: none; position: absolute; inset: 0; pointer-events: none; }
+.no { position: absolute; left: 16.6rem; top: 3.52rem; font-size: .32rem; line-height: 1.4; color: var(--dim); }
+.t h2 { position: absolute; left: 13.16rem; top: 4.26rem; font-size: .64rem; line-height: 1.2; font-weight: 600; white-space: nowrap; }
+.d { position: absolute; left: 13.16rem; top: 5.28rem; width: 5.5rem; font-size: .34rem; line-height: 1.52; }
+.n { display: none; position: absolute; top: 9.38rem; padding: .08rem 0; font-size: .28rem; color: var(--dim); }
+.n:hover { color: #fff; }
+main:has(#p0:checked) .s1 { transform: translate(12.90rem, 7.618rem) scale(0.2143); opacity: .8; }
+main:has(#p0:checked) .n1 { display: block; left: 13.12rem; }
+main:has(#p0:checked) .s2 { transform: translate(15.90rem, 7.618rem) scale(0.2143); opacity: .8; }
+main:has(#p0:checked) .n2 { display: block; left: 16.12rem; }
+main:has(#p0:checked) .t0 { display: block; }
+main:has(#p1:checked) .s0 { transform: translate(12.90rem, 7.618rem) scale(0.2143); opacity: .8; }
+main:has(#p1:checked) .n0 { display: block; left: 13.12rem; }
+main:has(#p1:checked) .s2 { transform: translate(15.90rem, 7.618rem) scale(0.2143); opacity: .8; }
+main:has(#p1:checked) .n2 { display: block; left: 16.12rem; }
+main:has(#p1:checked) .t1 { display: block; }
+main:has(#p2:checked) .s0 { transform: translate(12.90rem, 7.618rem) scale(0.2143); opacity: .8; }
+main:has(#p2:checked) .n0 { display: block; left: 13.12rem; }
+main:has(#p2:checked) .s1 { transform: translate(15.90rem, 7.618rem) scale(0.2143); opacity: .8; }
+main:has(#p2:checked) .n1 { display: block; left: 16.12rem; }
+main:has(#p2:checked) .t2 { display: block; }
+@media (prefers-reduced-motion: reduce) { .scene { transition: none; } }
 </style>
 </head>
 <body>
-<main class="slide">
-  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-  <header class="hud t">
-    <span class="rec">Pixel Planet <i>//</i> 新作发布会</span>
-    <a class="pg" href="04-roadmap.html">[ 03 / 06 ]</a>
-  </header>
-
-  <p class="kicker">03 // Gameplay</p>
-  <h1 class="title">三种玩法，都围着这颗星球转</h1>
-
-  <ol class="menu">
-    <li class="opt on">
-      <svg class="px" viewBox="0 0 10 9" aria-hidden="true"><use href="art.svg#ico-build"/></svg>
-      <div>
-        <p class="en">01 Build</p>
-        <h2>挖掘与建造</h2>
-        <p class="d">地表到地下 7 层，每格都能拆能盖</p>
-      </div>
-      <p class="n">320+<small>种方块</small></p>
-    </li>
-    <li class="opt">
-      <svg class="px" viewBox="0 0 10 9" aria-hidden="true"><use href="art.svg#ico-explore"/></svg>
-      <div>
-        <p class="en">02 Explore</p>
-        <h2>昼夜探险</h2>
-        <p class="d">12 分钟一个昼夜，夜里遗迹会亮</p>
-      </div>
-      <p class="n">40+<small>种生物</small></p>
-    </li>
-    <li class="opt">
-      <svg class="px" viewBox="0 0 13 8" aria-hidden="true"><use href="art.svg#ico-coop"/></svg>
-      <div>
-        <p class="en">03 Co-op</p>
-        <h2>四人联机</h2>
-        <p class="d">一人挖矿、一人种地、两人修飞船</p>
-      </div>
-      <p class="n">1–4<small>人同屏</small></p>
-    </li>
-  </ol>
-
-  <figure class="shot">
-    <svg class="px" viewBox="0 0 96 60" role="img" aria-label="实机画面：机器人在地下第 3 层挖矿，地面上是自己盖的小屋"><use href="art.svg#scene"/></svg>
-    <span class="chip l">Depth 32m · Layer 03</span>
-    <span class="chip r">◆ 1,284</span>
-    <div class="bar" aria-hidden="true">
-      <span class="on s1"></span>
-      <span class="s2"></span>
-      <span class="s3"></span>
-      <span class="s4"></span>
-      <span class="s5"></span>
-      <span class="s6"></span>
-    </div>
-  </figure>
-  <p class="cap">实机画面 · 开发中，不代表最终品质</p>
-
-  <footer class="hud b">
-    <span>Echo-8 Studio</span>
-    <span>2026.11.20</span>
-  </footer>
+<main>
+<label class="scene s0" for="p0"><img src="assets/play-dig.webp" alt="机器人在方块岩层里举着镐，旁边一条矿脉在发光"></label><input type="radio" name="play" id="p0" checked aria-label="第 1 种玩法，挖矿">
+<label class="scene s1" for="p1"><img src="assets/play-night.webp" alt="夜里机器人提着一盏暖光灯，旁边是发光的方块蘑菇和拱门"></label><input type="radio" name="play" id="p1" aria-label="第 2 种玩法，守夜">
+<label class="scene s2" for="p2"><img src="assets/play-coop.webp" alt="四个不同颜色的机器人并排举着一段飞船外壳"></label><input type="radio" name="play" id="p2" aria-label="第 3 种玩法，抬船">
+<section class="t t0"><h1 class="px verb" style="left:13.16rem;top:0.76rem;"><svg viewBox="0 0 13 13" style="width:3.12rem;height:3.12rem" role="img" aria-label="挖矿"><defs><image id="c" href="assets/px.webp" width="1" height="1"/></defs><g opacity="1"><use href="#c" x="6" y="2"/><use href="#c" x="8" y="2"/><use href="#c" x="10" y="2"/><use href="#c" x="1" y="3"/><use href="#c" x="4" y="3"/><use href="#c" x="5" y="3"/><use href="#c" x="3" y="4"/><use href="#c" x="6" y="4"/><use href="#c" x="10" y="5"/><use href="#c" x="3" y="6"/><use href="#c" x="2" y="7"/><use href="#c" x="3" y="7"/><use href="#c" x="7" y="7"/><use href="#c" x="9" y="7"/><use href="#c" x="10" y="7"/><use href="#c" x="0" y="8"/><use href="#c" x="1" y="8"/><use href="#c" x="3" y="9"/><use href="#c" x="8" y="9"/><use href="#c" x="3" y="10"/><use href="#c" x="7" y="10"/><use href="#c" x="12" y="10"/><use href="#c" x="3" y="11"/><use href="#c" x="1" y="12"/><use href="#c" x="2" y="12"/><use href="#c" x="7" y="12"/><use href="#c" x="10" y="12"/></g><g opacity=".95"><use href="#c" x="3" y="0"/><use href="#c" x="8" y="1"/><use href="#c" x="5" y="2"/><use href="#c" x="7" y="2"/><use href="#c" x="12" y="2"/><use href="#c" x="2" y="3"/><use href="#c" x="12" y="3"/><use href="#c" x="5" y="5"/><use href="#c" x="5" y="7"/><use href="#c" x="8" y="7"/><use href="#c" x="9" y="8"/><use href="#c" x="6" y="11"/><use href="#c" x="8" y="12"/><use href="#c" x="9" y="12"/><use href="#c" x="11" y="12"/></g><g opacity=".89"><use href="#c" x="8" y="0"/><use href="#c" x="3" y="1"/><use href="#c" x="3" y="2"/><use href="#c" x="9" y="2"/><use href="#c" x="11" y="2"/><use href="#c" x="0" y="3"/><use href="#c" x="3" y="3"/><use href="#c" x="9" y="4"/><use href="#c" x="3" y="5"/><use href="#c" x="4" y="6"/><use href="#c" x="11" y="6"/><use href="#c" x="6" y="7"/><use href="#c" x="2" y="8"/><use href="#c" x="12" y="11"/></g></svg></h1><p class="no">玩法 1</p><h2>往发亮的地方挖</h2><p class="d">墙里透光的就是矿，一块顶一格电。<br>挖穿一层，才下得到下一层。</p></section>
+<section class="t t1"><h1 class="px verb" style="left:13.16rem;top:0.76rem;"><svg viewBox="0 0 13 13" style="width:3.12rem;height:3.12rem" role="img" aria-label="守夜"><defs><image id="c" href="assets/px.webp" width="1" height="1"/></defs><g opacity="1"><use href="#c" x="6" y="0"/><use href="#c" x="6" y="1"/><use href="#c" x="0" y="2"/><use href="#c" x="1" y="2"/><use href="#c" x="2" y="2"/><use href="#c" x="4" y="2"/><use href="#c" x="6" y="2"/><use href="#c" x="7" y="2"/><use href="#c" x="8" y="2"/><use href="#c" x="10" y="2"/><use href="#c" x="11" y="2"/><use href="#c" x="0" y="3"/><use href="#c" x="8" y="5"/><use href="#c" x="1" y="6"/><use href="#c" x="4" y="6"/><use href="#c" x="5" y="6"/><use href="#c" x="7" y="6"/><use href="#c" x="8" y="6"/><use href="#c" x="12" y="6"/><use href="#c" x="8" y="9"/><use href="#c" x="8" y="10"/></g><g opacity=".95"><use href="#c" x="3" y="2"/><use href="#c" x="9" y="2"/><use href="#c" x="12" y="3"/><use href="#c" x="8" y="4"/><use href="#c" x="12" y="4"/><use href="#c" x="0" y="6"/><use href="#c" x="6" y="6"/><use href="#c" x="9" y="6"/><use href="#c" x="8" y="7"/><use href="#c" x="3" y="8"/><use href="#c" x="8" y="8"/><use href="#c" x="8" y="11"/><use href="#c" x="6" y="12"/><use href="#c" x="7" y="12"/></g><g opacity=".89"><use href="#c" x="5" y="2"/><use href="#c" x="12" y="2"/><use href="#c" x="0" y="4"/><use href="#c" x="2" y="6"/><use href="#c" x="3" y="6"/><use href="#c" x="10" y="6"/><use href="#c" x="11" y="6"/><use href="#c" x="4" y="9"/></g></svg></h1><p class="no">玩法 2</p><h2>提着灯，走到天亮</h2><p class="d">第一个晚上只有三格电，<br>灯一直开着，正好烧到天亮。<br>站在发光蘑菇旁边就能关灯。</p></section>
+<section class="t t2"><h1 class="px verb" style="left:13.16rem;top:0.76rem;"><svg viewBox="0 0 13 13" style="width:3.12rem;height:3.12rem" role="img" aria-label="抬船"><defs><image id="c" href="assets/px.webp" width="1" height="1"/></defs><g opacity="1"><use href="#c" x="3" y="0"/><use href="#c" x="3" y="1"/><use href="#c" x="8" y="1"/><use href="#c" x="3" y="2"/><use href="#c" x="0" y="3"/><use href="#c" x="1" y="3"/><use href="#c" x="2" y="3"/><use href="#c" x="7" y="3"/><use href="#c" x="10" y="3"/><use href="#c" x="3" y="4"/><use href="#c" x="3" y="5"/><use href="#c" x="7" y="5"/><use href="#c" x="8" y="5"/><use href="#c" x="10" y="5"/><use href="#c" x="11" y="5"/><use href="#c" x="12" y="6"/><use href="#c" x="1" y="8"/><use href="#c" x="2" y="8"/><use href="#c" x="5" y="8"/><use href="#c" x="8" y="8"/><use href="#c" x="9" y="8"/><use href="#c" x="5" y="9"/><use href="#c" x="11" y="9"/><use href="#c" x="5" y="10"/><use href="#c" x="3" y="11"/><use href="#c" x="5" y="11"/><use href="#c" x="8" y="12"/><use href="#c" x="9" y="12"/><use href="#c" x="10" y="12"/></g><g opacity=".95"><use href="#c" x="7" y="2"/><use href="#c" x="3" y="3"/><use href="#c" x="4" y="3"/><use href="#c" x="5" y="3"/><use href="#c" x="5" y="5"/><use href="#c" x="6" y="5"/><use href="#c" x="9" y="5"/><use href="#c" x="12" y="5"/><use href="#c" x="3" y="6"/><use href="#c" x="3" y="7"/><use href="#c" x="0" y="8"/><use href="#c" x="6" y="8"/><use href="#c" x="11" y="8"/><use href="#c" x="3" y="9"/><use href="#c" x="3" y="10"/><use href="#c" x="11" y="10"/><use href="#c" x="1" y="12"/><use href="#c" x="2" y="12"/><use href="#c" x="5" y="12"/><use href="#c" x="11" y="12"/></g><g opacity=".89"><use href="#c" x="8" y="0"/><use href="#c" x="6" y="4"/><use href="#c" x="11" y="4"/><use href="#c" x="4" y="6"/><use href="#c" x="2" y="7"/><use href="#c" x="7" y="8"/><use href="#c" x="10" y="8"/><use href="#c" x="11" y="11"/><use href="#c" x="6" y="12"/><use href="#c" x="7" y="12"/></g></svg></h1><p class="no">玩法 3</p><h2>一个人抬不动船</h2><p class="d">最多四个人一起玩。<br>船壳要四个人都举着才走得动，<br>有一个松手就掉地上。</p></section>
+<label class="n n0" for="p0">玩法 1，挖矿</label>
+<label class="n n1" for="p1">玩法 2，守夜</label>
+<label class="n n2" for="p2">玩法 3，抬船</label>
+<nav aria-label="翻页"><a href="02-world.html" rel="prev" aria-label="上一页，世界观"><svg viewBox="0 0 7 7" aria-hidden="true"><path d="M3,0h.86v.86h-.86zM2,1h.86v.86h-.86zM1,2h.86v.86h-.86zM0,3h.86v.86h-.86zM1,3h.86v.86h-.86zM2,3h.86v.86h-.86zM3,3h.86v.86h-.86zM4,3h.86v.86h-.86zM5,3h.86v.86h-.86zM6,3h.86v.86h-.86zM1,4h.86v.86h-.86zM2,5h.86v.86h-.86zM3,6h.86v.86h-.86z"/></svg></a><a href="01-cover.html" class="on" aria-label="封面"><img src="assets/px.webp" alt=""></a><a href="02-world.html" class="on" aria-label="世界观"><img src="assets/px.webp" alt=""></a><a href="03-features.html" class="on" aria-current="page" aria-label="三种玩法"><img src="assets/px.webp" alt=""></a><a href="04-roadmap.html" aria-label="上线时间线"><img src="assets/px.webp" alt=""></a><a href="05-numbers.html" aria-label="测试数据"><img src="assets/px.webp" alt=""></a><a href="06-end.html" aria-label="星球见"><img src="assets/px.webp" alt=""></a><a href="04-roadmap.html" rel="next" aria-label="下一页，上线时间线"><svg viewBox="0 0 7 7" aria-hidden="true"><path d="M3,0h.86v.86h-.86zM4,1h.86v.86h-.86zM5,2h.86v.86h-.86zM6,3h.86v.86h-.86zM5,3h.86v.86h-.86zM4,3h.86v.86h-.86zM3,3h.86v.86h-.86zM2,3h.86v.86h-.86zM1,3h.86v.86h-.86zM0,3h.86v.86h-.86zM5,4h.86v.86h-.86zM4,5h.86v.86h-.86zM3,6h.86v.86h-.86z"/></svg></a></nav>
 </main>
 </body>
 </html>

@@ -1,205 +1,262 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="desktop mac">
 <title>收件箱 · 纸舟邮</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="boat.css">
+<style>
+@property --r1{syntax:"<integer>";inherits:true;initial-value:0}
+@property --r2{syntax:"<integer>";inherits:true;initial-value:0}
+@property --r3{syntax:"<integer>";inherits:true;initial-value:0}
+@property --r4{syntax:"<integer>";inherits:true;initial-value:0}
+@property --r5{syntax:"<integer>";inherits:true;initial-value:0}
+/* 读过就一直算读过：改回去的过渡推迟到“永远”以后 */
+body{--d1:var(--forever);--d2:var(--forever);--d3:var(--forever);--d4:var(--forever);--d5:var(--forever);
+transition:--r1 0s var(--d1),--r2 0s var(--d2),--r3 0s var(--d3),--r4 0s var(--d4),--r5 0s var(--d5);
+--read:calc(var(--r1) + var(--r2) + var(--r3) + var(--r4) + var(--r5));--all:calc(var(--r1)*var(--r2)*var(--r3)*var(--r4)*var(--r5));
+display:grid;grid-template-columns:clamp(372px,33.4vw,560px) 1fr}
+body:is(:has(#m1:checked),:has(#m0:checked):has(#m1:target)){--r1:1;--d1:0s}
+body:is(:has(#m2:checked),:has(#m0:checked):has(#m2:target)){--r2:1;--d2:0s}
+body:is(:has(#m3:checked),:has(#m0:checked):has(#m3:target)){--r3:1;--d3:0s}
+body:is(:has(#m4:checked),:has(#m0:checked):has(#m4:target)){--r4:1;--d4:0s}
+body:is(:has(#m10:checked),:has(#m0:checked):has(#m10:target)){--r5:1;--d5:0s}
+
+.shore{position:relative;z-index:3;min-width:0;height:100vh;background:var(--shore);display:grid;grid-template-rows:52px 42px minmax(0,1fr);box-shadow:3px 0 10px rgba(0,22,28,.5)}
+.me{position:absolute;right:18px;top:16px;font-size:13px;color:var(--ink2)}
+.tabs{grid-row:2;display:flex;gap:4px;padding:0 10px;align-items:stretch;border-bottom:1px solid var(--line)}
+.tabs label{position:relative;display:flex;align-items:center;padding:0 10px;font-size:15px;color:var(--ink2)}
+.tabs b{margin-left:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.tabs label::after{content:"";position:absolute;left:8px;right:8px;bottom:-2px;height:3px;border-radius:2px;background:repeating-linear-gradient(112deg,#fdfdfb 0 2.6px,#8f9c99 2.6px 4.2px);box-shadow:0 1px 1px rgba(16,48,61,.5);opacity:0}
+body:has(#f1:checked) .tabs [for=f1],body:has(#f2:checked) .tabs [for=f2],body:has(#f3:checked) .tabs [for=f3]{color:var(--ink);font-weight:600}
+body:has(#f1:checked) .tabs [for=f1]::after,body:has(#f2:checked) .tabs [for=f2]::after,body:has(#f3:checked) .tabs [for=f3]::after{opacity:1}
+body:has(#f1:focus-visible) .tabs [for=f1],body:has(#f2:focus-visible) .tabs [for=f2],body:has(#f3:focus-visible) .tabs [for=f3]{outline:3px solid var(--ink);outline-offset:-4px}
+.cu{counter-reset:u calc(5 - var(--read))}.cu::after{content:counter(u)}
+.cw{counter-reset:w}.cw::after{content:counter(w)}
+.list{grid-row:3;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#aab6b5 transparent;--rh:max(50px,calc((100vh - 94px)/14))}
+body:has(#m0:checked:focus-visible) .list{outline:3px solid var(--ink);outline-offset:-3px}
+.row{position:relative;height:var(--rh);overflow:hidden}
+.row label{height:var(--rh);display:grid;grid-template:minmax(0,1fr) minmax(0,1fr)/46px 58px minmax(0,1fr) auto;column-gap:6px;padding:0 14px 0 10px;align-items:center;border-bottom:1px solid var(--line)}
+.row label:hover{background:#eef1f0}
+.row:has(input:checked:focus-visible) label{outline:3px solid var(--ink);outline-offset:-3px}
+.ico{grid-row:1/3;position:relative;height:30px;width:44px}
+.ico i{position:absolute;left:12px;top:1px;width:21px;height:28px;background:var(--pc) url(assets/crease.webp) 0 0/100% 100%;background-blend-mode:multiply;box-shadow:0 1px 2px rgba(16,48,61,.55);transform:rotate(-3deg)}
+.ico img{position:absolute;left:0;top:4px;width:44px;height:auto;filter:drop-shadow(0 1px 1.5px rgba(16,48,61,.55))}
+.row:not(.un) .ico img{display:none}
+.who{font-weight:400;font-size:15px;align-self:end;line-height:20px;white-space:nowrap}
+.ti{font-size:15px;align-self:end;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row time{font-size:13px;color:var(--ink2);align-self:end;line-height:20px;text-align:right;font-variant-numeric:tabular-nums}
+.sn{grid-column:2/4;grid-row:2;align-self:start;font-size:13px;line-height:19px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex{grid-row:2;grid-column:4;align-self:start;display:flex;gap:9px;justify-content:flex-end;font-size:12.5px;line-height:19px;color:var(--ink2);white-space:nowrap}
+.att{display:inline-flex;align-items:center;gap:2px}.clip{width:13px;height:13px;flex:none}
+.want{color:#0a5a64;font-weight:600}.done{display:none}
+.row.un .who,.row.un .ti{font-weight:600}
+.empty{position:absolute;left:0;right:0;top:120px;text-align:center;color:var(--ink2);pointer-events:none}
+
+.sea{position:relative;height:100vh;container-type:size;overflow:hidden;color:#fff;--sh:min(calc(100cqh - 82px),calc((100cqw - 112px)/.7834));--sw:calc(var(--sh)*.7834);--st:4.3cqh}
+.say{position:absolute;left:34px;top:16px;font-size:17px;font-weight:600;line-height:26px;transition:opacity var(--t)}
+.say small{display:block;font-size:14px;font-weight:400;opacity:.86}
+.s1{opacity:calc(1 - var(--all))}.s2{opacity:var(--all)}
+
+.boat{position:absolute;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqh);width:calc(var(--w)*1cqw);opacity:var(--op,1);transition:left var(--t) var(--ease),top var(--t) var(--ease),width var(--t) var(--ease),opacity calc(var(--t)*.7),transform calc(var(--t)*.8),visibility 0s var(--forever)}
+.boat img{display:block;width:100%;aspect-ratio:900/533;transform:rotate(var(--rot))}
+.boat img.f{transform:scaleX(-1) rotate(var(--rot))}
+.boat:hover img{filter:brightness(1.06)}
+.bob{display:block;animation:bob 7s ease-in-out infinite alternate}
+.boat:nth-of-type(2n) .bob{animation-duration:8.6s;animation-delay:-3s}.boat:nth-of-type(3n) .bob{animation-duration:6.2s;animation-delay:-5s}
+@keyframes bob{0%{transform:translate(0,-2px) rotate(-1.1deg)}50%{transform:translate(3px,3px) rotate(.5deg)}100%{transform:translate(-2px,0) rotate(1.4deg)}}
+.tag{position:absolute;left:28%;top:84%;width:max-content;max-width:calc(100% + 4cqw);font-size:15px;line-height:21px;text-shadow:0 1px 3px rgba(0,26,32,.7)}
+.tag b{font-size:17px;font-weight:600}.tag i{font-style:normal;margin-left:8px;font-size:13px;opacity:.9}.tag span,.tag em{display:block;font-style:normal}
+.tag em{font-size:13px;opacity:.9}
+
+.pile{position:absolute;z-index:2;right:-16px;bottom:0;width:clamp(150px,19.4cqw,196px);transition:transform var(--t) var(--ease)}
+.pile h2{padding:0 0 8px 6px;font-size:15px;text-shadow:0 1px 3px rgba(0,26,32,.7)}
+.cr{counter-reset:r calc(9 + var(--read))}.cr::after{content:counter(r)}
+.flat{position:relative;height:var(--st);color:var(--ink);transition:height var(--t) var(--ease),opacity var(--t),transform var(--t) var(--ease)}
+.flat label{position:absolute;inset:0 0 auto;height:15cqh;padding:0 26px 0 12px;display:flex;justify-content:space-between;font-size:14px;line-height:var(--st);background-size:100% auto;box-shadow:-2px -1px 5px rgba(0,24,30,.5);transform:translateX(var(--dx,0)) rotate(var(--ro,0deg));white-space:nowrap}
+.flat span{font-size:12.5px;color:#36525d}
+.flat:nth-child(3n+1){--dx:5px;--ro:.8deg}.flat:nth-child(3n+2){--dx:-3px;--ro:-.7deg}.flat:nth-child(4n){--dx:9px;--ro:-1.2deg}.flat:nth-child(5n){--dx:1px;--ro:1.3deg}
+.flat label:hover{transform:translateX(-10px)}
+.pile ul{padding-bottom:9.6cqh}
+.flat.new{height:calc(var(--on)*var(--st));opacity:var(--on);visibility:hidden;transition:height var(--t) var(--ease),opacity var(--t),visibility 0s var(--forever)}
+
+/* 摊开的信：三道横折正好分开抬头、正文、回信 */
+.sheet{position:absolute;z-index:3;left:26px;top:60px;width:var(--sw);height:var(--sh);container-type:size;color:var(--ink);--fo:var(--ink);visibility:hidden;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,22,28,.55)) drop-shadow(0 14px 22px rgba(0,22,28,.42))}
+.sheet .pap{position:absolute;inset:0;display:grid;grid-template-rows:23.1% 49.5% 27.4%}
+.pc-wet .pap::before{content:"";position:absolute;inset:0;background:url(assets/stain.webp) 0 0/100% 100%;pointer-events:none}
+.sheet header{position:relative;padding:0 6.4cqw 2.6cqh;display:flex;flex-direction:column;justify-content:flex-end}
+.sheet h2{font-size:clamp(21px,4.1cqw,28px);line-height:1.3}
+.from{margin-top:.9cqh;font-size:15px}.from b{font-weight:600}.from span{margin-left:8px;font-size:13px}.from .ad{opacity:.8}
+.when{font-size:13px;opacity:.86}
+.shut{position:absolute;right:6.4cqw;top:2.2cqh;font-size:14px;line-height:28px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.shut:hover{text-decoration-thickness:2px}
+a.shut,body:has(#m0:checked):has(.m:target) label.shut{display:none}
+body:has(#m0:checked):has(.m:target) a.shut{display:block}
+.body{padding:2.1cqh 6.4cqw 0;font-size:clamp(15px,2.62cqw,17px);line-height:1.7;overflow:auto;scrollbar-width:thin;text-align:justify}
+.body p+p{margin-top:.42em}
+.body .by{text-align:left}
+.pc-lined .body{--lh:clamp(26px,4.55cqw,30px);line-height:var(--lh);background:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),#a9bfcc calc(var(--lh) - 1px) var(--lh)) 0 calc(2.1cqh - 4px)}
+.pc-lined .body p+p{margin:0}
+.atts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;font-size:14px}.atts li{display:flex;align-items:center;gap:4px}.atts b{font-weight:600}
+.body .lk{display:inline-block;margin-top:6px;font-size:14px}
+.rep{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px;padding:2.6cqh 6.4cqw 3.2cqh}
+.qs{display:flex;flex-direction:column;justify-content:space-between}
+.qs label{position:relative;padding:3px 0 3px 24px;font-size:14.5px;line-height:21px}
+.qs label::before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border:1.5px solid var(--ink);border-radius:50%}
+.opt{font-size:14.5px;padding-top:4px}
+.slip{position:relative;background:#fdfdfb;box-shadow:0 1px 3px rgba(16,48,61,.5);transform:rotate(.35deg)}
+.slip textarea{position:absolute;inset:0 0 46px;width:100%;padding:9px 12px;border:0;background:none;resize:none;font-size:15px;line-height:22px;display:none}
+.slip textarea::placeholder{color:#5d757e}
+.slip textarea:focus-visible{outline-offset:-3px}
+.go{position:absolute;right:9px;bottom:8px;min-height:34px;font-size:14px;padding:0 14px}
+.ok{position:absolute;left:12px;right:10px;bottom:9px;display:none;align-items:center;gap:7px;font-size:14px;line-height:30px;white-space:nowrap}.ok img{width:38px;filter:drop-shadow(0 1px 1px rgba(16,48,61,.6))}.ok .lk{margin-left:auto}
+.no .t0{display:block}
+.rep:has(.t0:placeholder-shown):not(:has(.vh:is([id$=q1],[id$=q2],[id$=q3]):checked)) .go{background:#cfd6d5;color:#52676f;pointer-events:none}
+.rep:has(.snt:focus-visible) :is(.go,.ok .lk){outline:3px solid var(--ink);outline-offset:3px}
+.rep:has(.snt:checked) .go{display:none}.rep:has(.snt:checked) .ok{display:flex}
+.rep:has(.snt:checked) .qs{opacity:.45;pointer-events:none}.rep:has(.snt:checked) textarea{pointer-events:none;color:#48636d}
+.rep:has([id$=q0]:checked) .t0{display:block}.rep:has([id$=q0]:checked) .q0{font-weight:600}.rep:has([id$=q0]:checked) .q0::before{border-width:5px}.rep:has([id$=q0]:focus-visible) .q0{outline:3px solid var(--ink);outline-offset:1px}
+.rep:has([id$=q1]:checked) .t1{display:block}.rep:has([id$=q1]:checked) .q1{font-weight:600}.rep:has([id$=q1]:checked) .q1::before{border-width:5px}.rep:has([id$=q1]:focus-visible) .q1{outline:3px solid var(--ink);outline-offset:1px}
+.rep:has([id$=q2]:checked) .t2{display:block}.rep:has([id$=q2]:checked) .q2{font-weight:600}.rep:has([id$=q2]:checked) .q2::before{border-width:5px}.rep:has([id$=q2]:focus-visible) .q2{outline:3px solid var(--ink);outline-offset:1px}
+.rep:has([id$=q3]:checked) .t3{display:block}.rep:has([id$=q3]:checked) .q3{font-weight:600}.rep:has([id$=q3]:checked) .q3::before{border-width:5px}.rep:has([id$=q3]:focus-visible) .q3{outline:3px solid var(--ink);outline-offset:1px}
+@keyframes unfold{0%{clip-path:inset(47.6% 26.4% 27.2% 26.2%);transform:rotate(-5deg) scale(.8)}32%{clip-path:inset(47.6% 26.4% 27.2% 26.2%);transform:none}58%{clip-path:inset(23.1% 26.4% 27.2% 26.2%)}80%{clip-path:inset(23.1% 0 27.2% 0)}100%{clip-path:inset(0)}}
+body:is(:has(#m1:checked),:has(#m0:checked):has(#m1:target)) .sheet.m1,body:is(:has(#m2:checked),:has(#m0:checked):has(#m2:target)) .sheet.m2,body:is(:has(#m3:checked),:has(#m0:checked):has(#m3:target)) .sheet.m3,body:is(:has(#m4:checked),:has(#m0:checked):has(#m4:target)) .sheet.m4,body:is(:has(#m5:checked),:has(#m0:checked):has(#m5:target)) .sheet.m5,body:is(:has(#m6:checked),:has(#m0:checked):has(#m6:target)) .sheet.m6,body:is(:has(#m7:checked),:has(#m0:checked):has(#m7:target)) .sheet.m7,body:is(:has(#m8:checked),:has(#m0:checked):has(#m8:target)) .sheet.m8,body:is(:has(#m9:checked),:has(#m0:checked):has(#m9:target)) .sheet.m9,body:is(:has(#m10:checked),:has(#m0:checked):has(#m10:target)) .sheet.m10,body:is(:has(#m11:checked),:has(#m0:checked):has(#m11:target)) .sheet.m11,body:is(:has(#m12:checked),:has(#m0:checked):has(#m12:target)) .sheet.m12,body:is(:has(#m13:checked),:has(#m0:checked):has(#m13:target)) .sheet.m13,body:is(:has(#m14:checked),:has(#m0:checked):has(#m14:target)) .sheet.m14{visibility:visible;opacity:1;transition:opacity calc(var(--t)*.3)}
+body:is(:has(#m1:checked),:has(#m0:checked):has(#m1:target)) .sheet.m1 .pap,body:is(:has(#m2:checked),:has(#m0:checked):has(#m2:target)) .sheet.m2 .pap,body:is(:has(#m3:checked),:has(#m0:checked):has(#m3:target)) .sheet.m3 .pap,body:is(:has(#m4:checked),:has(#m0:checked):has(#m4:target)) .sheet.m4 .pap,body:is(:has(#m5:checked),:has(#m0:checked):has(#m5:target)) .sheet.m5 .pap,body:is(:has(#m6:checked),:has(#m0:checked):has(#m6:target)) .sheet.m6 .pap,body:is(:has(#m7:checked),:has(#m0:checked):has(#m7:target)) .sheet.m7 .pap,body:is(:has(#m8:checked),:has(#m0:checked):has(#m8:target)) .sheet.m8 .pap,body:is(:has(#m9:checked),:has(#m0:checked):has(#m9:target)) .sheet.m9 .pap,body:is(:has(#m10:checked),:has(#m0:checked):has(#m10:target)) .sheet.m10 .pap,body:is(:has(#m11:checked),:has(#m0:checked):has(#m11:target)) .sheet.m11 .pap,body:is(:has(#m12:checked),:has(#m0:checked):has(#m12:target)) .sheet.m12 .pap,body:is(:has(#m13:checked),:has(#m0:checked):has(#m13:target)) .sheet.m13 .pap,body:is(:has(#m14:checked),:has(#m0:checked):has(#m14:target)) .sheet.m14 .pap{animation:unfold calc(var(--t)*1.35) var(--ease) backwards}
+body:is(:has(#m1:checked),:has(#m0:checked):has(#m1:target)) .row.m1 label,body:is(:has(#m2:checked),:has(#m0:checked):has(#m2:target)) .row.m2 label,body:is(:has(#m3:checked),:has(#m0:checked):has(#m3:target)) .row.m3 label,body:is(:has(#m4:checked),:has(#m0:checked):has(#m4:target)) .row.m4 label,body:is(:has(#m5:checked),:has(#m0:checked):has(#m5:target)) .row.m5 label,body:is(:has(#m6:checked),:has(#m0:checked):has(#m6:target)) .row.m6 label,body:is(:has(#m7:checked),:has(#m0:checked):has(#m7:target)) .row.m7 label,body:is(:has(#m8:checked),:has(#m0:checked):has(#m8:target)) .row.m8 label,body:is(:has(#m9:checked),:has(#m0:checked):has(#m9:target)) .row.m9 label,body:is(:has(#m10:checked),:has(#m0:checked):has(#m10:target)) .row.m10 label,body:is(:has(#m11:checked),:has(#m0:checked):has(#m11:target)) .row.m11 label,body:is(:has(#m12:checked),:has(#m0:checked):has(#m12:target)) .row.m12 label,body:is(:has(#m13:checked),:has(#m0:checked):has(#m13:target)) .row.m13 label,body:is(:has(#m14:checked),:has(#m0:checked):has(#m14:target)) .row.m14 label{background:#fdfdfb;box-shadow:inset 0 -1px var(--line)}
+body:is(:has(#m1:checked),:has(#m0:checked):has(#m1:target)) .flat.m1 label,body:is(:has(#m2:checked),:has(#m0:checked):has(#m2:target)) .flat.m2 label,body:is(:has(#m3:checked),:has(#m0:checked):has(#m3:target)) .flat.m3 label,body:is(:has(#m4:checked),:has(#m0:checked):has(#m4:target)) .flat.m4 label,body:is(:has(#m5:checked),:has(#m0:checked):has(#m5:target)) .flat.m5 label,body:is(:has(#m6:checked),:has(#m0:checked):has(#m6:target)) .flat.m6 label,body:is(:has(#m7:checked),:has(#m0:checked):has(#m7:target)) .flat.m7 label,body:is(:has(#m8:checked),:has(#m0:checked):has(#m8:target)) .flat.m8 label,body:is(:has(#m9:checked),:has(#m0:checked):has(#m9:target)) .flat.m9 label,body:is(:has(#m10:checked),:has(#m0:checked):has(#m10:target)) .flat.m10 label,body:is(:has(#m11:checked),:has(#m0:checked):has(#m11:target)) .flat.m11 label,body:is(:has(#m12:checked),:has(#m0:checked):has(#m12:target)) .flat.m12 label,body:is(:has(#m13:checked),:has(#m0:checked):has(#m13:target)) .flat.m13 label,body:is(:has(#m14:checked),:has(#m0:checked):has(#m14:target)) .flat.m14 label{transform:translateX(-22px)}
+.boat.m2{--x:26.5;--y:30;--w:55;--op:calc(1 - var(--r2));transform:translateY(calc(var(--r2)*22px)) scale(calc(1 - var(--r2)*.12))}
+body:is(:has(#m2:checked),:has(#m0:checked):has(#m2:target)) .boat.m2{visibility:hidden;transition:left 0s 1s,top 0s 1s,width 0s 1s,opacity calc(var(--t)*.7),transform calc(var(--t)*.8),visibility 0s var(--t)}
+.flat.new.m2{--on:var(--r2)}body:is(:has(#m2:checked),:has(#m0:checked):has(#m2:target)) .flat.new.m2{visibility:visible;transition:height var(--t) var(--ease),opacity var(--t),visibility 0s}
+.row.m2{--r:var(--r2)}
+.boat.m3{--x:-1;--y:63;--w:38;--op:calc(1 - var(--r3));transform:translateY(calc(var(--r3)*22px)) scale(calc(1 - var(--r3)*.12))}
+body:is(:has(#m3:checked),:has(#m0:checked):has(#m3:target)) .boat.m3{visibility:hidden;transition:left 0s 1s,top 0s 1s,width 0s 1s,opacity calc(var(--t)*.7),transform calc(var(--t)*.8),visibility 0s var(--t)}
+.flat.new.m3{--on:var(--r3)}body:is(:has(#m3:checked),:has(#m0:checked):has(#m3:target)) .flat.new.m3{visibility:visible;transition:height var(--t) var(--ease),opacity var(--t),visibility 0s}
+.row.m3{--r:var(--r3)}
+.boat.m4{--x:44;--y:67;--w:33;--op:calc(1 - var(--r4));transform:translateY(calc(var(--r4)*22px)) scale(calc(1 - var(--r4)*.12))}
+body:is(:has(#m4:checked),:has(#m0:checked):has(#m4:target)) .boat.m4{visibility:hidden;transition:left 0s 1s,top 0s 1s,width 0s 1s,opacity calc(var(--t)*.7),transform calc(var(--t)*.8),visibility 0s var(--t)}
+.flat.new.m4{--on:var(--r4)}body:is(:has(#m4:checked),:has(#m0:checked):has(#m4:target)) .flat.new.m4{visibility:visible;transition:height var(--t) var(--ease),opacity var(--t),visibility 0s}
+.row.m4{--r:var(--r4)}
+.boat.m1{--x:53;--y:9;--w:23;--op:calc(1 - var(--r1));transform:translateY(calc(var(--r1)*22px)) scale(calc(1 - var(--r1)*.12))}
+body:is(:has(#m1:checked),:has(#m0:checked):has(#m1:target)) .boat.m1{visibility:hidden;transition:left 0s 1s,top 0s 1s,width 0s 1s,opacity calc(var(--t)*.7),transform calc(var(--t)*.8),visibility 0s var(--t)}
+.flat.new.m1{--on:var(--r1)}body:is(:has(#m1:checked),:has(#m0:checked):has(#m1:target)) .flat.new.m1{visibility:visible;transition:height var(--t) var(--ease),opacity var(--t),visibility 0s}
+.row.m1{--r:var(--r1)}
+.boat.m10{--x:2;--y:11.5;--w:30;--op:calc(1 - var(--r5));transform:translateY(calc(var(--r5)*22px)) scale(calc(1 - var(--r5)*.12))}
+body:is(:has(#m10:checked),:has(#m0:checked):has(#m10:target)) .boat.m10{visibility:hidden;transition:left 0s 1s,top 0s 1s,width 0s 1s,opacity calc(var(--t)*.7),transform calc(var(--t)*.8),visibility 0s var(--t)}
+.flat.new.m10{--on:var(--r5)}body:is(:has(#m10:checked),:has(#m0:checked):has(#m10:target)) .flat.new.m10{visibility:visible;transition:height var(--t) var(--ease),opacity var(--t),visibility 0s}
+.row.m10{--r:var(--r5)}
+
+.row.un .ico img{opacity:calc(1 - var(--r));transition:opacity var(--t)}.row.un .ico i{opacity:var(--r)}
+.row.un .who,.row.un .ti{font-weight:calc(600 - 200*var(--r))}
+body:is(:not(:has(#m0:checked)),:has(.m:target)) .say{opacity:0}
+body:is(:not(:has(#m0:checked)),:has(.m:target)) .boat{left:calc(var(--sw) + 26px + (100cqw - var(--sw) - 26px - clamp(150px,19.4cqw,196px) + 16px)/2 - 61px);width:122px}
+body:is(:not(:has(#m0:checked)),:has(.m:target)) .boat .tag{left:0;right:0;width:auto;max-width:none;text-align:center;top:80%}body:is(:not(:has(#m0:checked)),:has(.m:target)) .boat .tag b{font-size:13px}body:is(:not(:has(#m0:checked)),:has(.m:target)) .boat .tag :is(i,span,em){display:none}
+body:is(:not(:has(#m0:checked)),:has(.m:target)) .boat.m1{top:9cqh}
+body:is(:not(:has(#m0:checked)),:has(.m:target)) .boat.m2{top:22cqh}
+body:is(:not(:has(#m0:checked)),:has(.m:target)) .boat.m3{top:35cqh}
+body:is(:not(:has(#m0:checked)),:has(.m:target)) .boat.m4{top:48cqh}
+body:is(:not(:has(#m0:checked)),:has(.m:target)) .boat.m10{top:61cqh}
+body:has(#m2s:checked) .row.m2 .want{display:none}body:has(#m2s:checked) .row.m2 .done{display:inline}
+body:has(#m3s:checked) .row.m3 .want{display:none}body:has(#m3s:checked) .row.m3 .done{display:inline}
+body:has(#m4s:checked) .row.m4 .want{display:none}body:has(#m4s:checked) .row.m4 .done{display:inline}
+body:has(#m5s:checked) .row.m5 .want{display:none}body:has(#m5s:checked) .row.m5 .done{display:inline}
+body:has(#m7s:checked) .row.m7 .want{display:none}body:has(#m7s:checked) .row.m7 .done{display:inline}
+body:has(#m10s:checked) .row.m10 .want{display:none}body:has(#m10s:checked) .row.m10 .done{display:inline}
+body{--s0:0;--s1:0;--s2:0;--s3:0;--s4:0;--s5:0;--sent:calc(var(--s0) + var(--s1) + var(--s2) + var(--s3) + var(--s4) + var(--s5))}
+body:has(#m2s:checked){--s0:1}
+body:has(#m3s:checked){--s1:1}
+body:has(#m4s:checked){--s2:1}
+body:has(#m5s:checked){--s3:1}
+body:has(#m7s:checked){--s4:1}
+body:has(#m10s:checked){--s5:1}
+.cw{counter-reset:w calc(6 - var(--sent))}
+body:has(#f1:checked) .row:not(.un){display:none}body:has(#f1:checked) .row.un{height:calc((1 - var(--r))*var(--rh))}body:has(#f2:checked) .row:not(.wt){display:none}
+body:has(#f2:checked):has(#m2s:checked) .row.m2{display:none}
+body:has(#f2:checked):has(#m3s:checked) .row.m3{display:none}
+body:has(#f2:checked):has(#m4s:checked) .row.m4{display:none}
+body:has(#f2:checked):has(#m5s:checked) .row.m5{display:none}
+body:has(#f2:checked):has(#m7s:checked) .row.m7{display:none}
+body:has(#f2:checked):has(#m10s:checked) .row.m10{display:none}
+body:is(:has(#m1:checked),:has(#m0:checked):has(#m1:target)) .list .row.m1.m1.m1,body:is(:has(#m2:checked),:has(#m0:checked):has(#m2:target)) .list .row.m2.m2.m2,body:is(:has(#m3:checked),:has(#m0:checked):has(#m3:target)) .list .row.m3.m3.m3,body:is(:has(#m4:checked),:has(#m0:checked):has(#m4:target)) .list .row.m4.m4.m4,body:is(:has(#m5:checked),:has(#m0:checked):has(#m5:target)) .list .row.m5.m5.m5,body:is(:has(#m6:checked),:has(#m0:checked):has(#m6:target)) .list .row.m6.m6.m6,body:is(:has(#m7:checked),:has(#m0:checked):has(#m7:target)) .list .row.m7.m7.m7,body:is(:has(#m8:checked),:has(#m0:checked):has(#m8:target)) .list .row.m8.m8.m8,body:is(:has(#m9:checked),:has(#m0:checked):has(#m9:target)) .list .row.m9.m9.m9,body:is(:has(#m10:checked),:has(#m0:checked):has(#m10:target)) .list .row.m10.m10.m10,body:is(:has(#m11:checked),:has(#m0:checked):has(#m11:target)) .list .row.m11.m11.m11,body:is(:has(#m12:checked),:has(#m0:checked):has(#m12:target)) .list .row.m12.m12.m12,body:is(:has(#m13:checked),:has(#m0:checked):has(#m13:target)) .list .row.m13.m13.m13,body:is(:has(#m14:checked),:has(#m0:checked):has(#m14:target)) .list .row.m14.m14.m14{display:block;height:var(--rh)}
+
+.empty{opacity:0}
+body:has(#f1:checked):has(#m0:checked):not(:has(.m:target)) .e1{opacity:var(--all)}
+body:has(#f2:checked):has(#m0:checked):not(:has(.m:target)):has(#m2s:checked):has(#m3s:checked):has(#m4s:checked):has(#m5s:checked):has(#m7s:checked):has(#m10s:checked) .e2{opacity:1}
+
+.hop{position:absolute;inset:0;z-index:3;display:none}body:has(#m0:checked):has(.m:target) .hop{display:block}
+@container (max-width:760px){.boat .tag{max-width:none}.tag b{font-size:16px}.tag span{font-size:14px}.tag em{display:none}.m4 .tag{left:6%}}
+@media (max-width:1180px){
+body:is(:not(:has(#m0:checked)),:has(.m:target)) .pile{transform:translateX(calc(100% - 90px))}
+body:is(:not(:has(#m0:checked)),:has(.m:target)) .flat span{opacity:0}
+body:is(:not(:has(#m0:checked)),:has(.m:target)) .boat{opacity:0;visibility:hidden}
+.from .ad{display:none}}
+@media (max-height:760px){.say small{display:none}}
+@media (prefers-reduced-motion:reduce){.bob,.sheet .pap{animation:none!important}}
+</style>
 </head>
 <body>
-<div class="win">
-  <aside class="side" aria-label="邮件目录">
-    <a class="acct-btn" href="inbox.html">
-      <span class="acct-mark"><svg class="i" aria-hidden="true"><use href="icons.svg#brand"></use></svg></span>
-      <span class="acct-meta">
-        <b>林知微 · 纸舟邮</b>
-        <span>zhiwei@example.com</span>
-      </span>
-      <svg class="i chev" aria-hidden="true"><use href="icons.svg#chev-ud"></use></svg>
-    </a>
-
-    <a class="compose-cta" href="compose.html"><svg class="i" aria-hidden="true"><use href="icons.svg#pen"></use></svg>写新邮件</a>
-
-    <nav class="nav-group" aria-label="主文件夹">
-      <a class="nav-item on" href="inbox.html"><svg class="i" aria-hidden="true"><use href="icons.svg#inbox"></use></svg>收件箱<span class="cnt">18</span></a>
-      <a class="nav-item" href="compose.html"><svg class="i" aria-hidden="true"><use href="icons.svg#file"></use></svg>草稿箱<span class="cnt">4</span></a>
-      <a class="nav-item" href="thread.html"><svg class="i" aria-hidden="true"><use href="icons.svg#send"></use></svg>已发送</a>
-      <a class="nav-item" href="search.html"><svg class="i" aria-hidden="true"><use href="icons.svg#star"></use></svg>星标邮件<span class="cnt">6</span></a>
-      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#archive"></use></svg>已归档</a>
-      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#junk"></use></svg>垃圾箱<span class="cnt">3</span></a>
-      <a class="nav-item" href="#"><svg class="i" aria-hidden="true"><use href="icons.svg#trash"></use></svg>废纸篓</a>
-    </nav>
-
-    <div class="nav-div"></div>
-    <div class="nav-sec">邮件标签</div>
-    <nav class="nav-group" aria-label="邮件标签">
-      <a class="nav-item" href="search.html"><i class="dot indigo"></i>项目推进<span class="cnt">24</span></a>
-      <a class="nav-item" href="thread.html"><i class="dot terra"></i>设计评审<span class="cnt">9</span></a>
-      <a class="nav-item" href="#"><i class="dot sage"></i>合作洽谈<span class="cnt">11</span></a>
-      <a class="nav-item" href="#"><i class="dot ochre"></i>财务对账<span class="cnt">5</span></a>
-      <a class="nav-item" href="#"><i class="dot plum"></i>系统通知<span class="cnt">32</span></a>
-    </nav>
-
-    <div class="side-foot">
-      <div class="quota-row"><span>云端邮箱容量</span><span>5.7 GB / 15 GB</span></div>
-      <div class="quota-bar"><i></i></div>
-    </div>
-  </aside>
-
-  <section class="list-pane" aria-label="邮件列表">
-    <header class="pane-head">
-      <h1>收件箱</h1>
-      <div class="seg">
-        <a class="on" href="inbox.html">全部邮件</a>
-        <a href="search.html">未读 (4)</a>
-      </div>
-    </header>
-
-    <div class="search-wrap">
-      <a class="search-box" href="search.html">
-        <svg class="i" aria-hidden="true"><use href="icons.svg#search"></use></svg>
-        <span>搜索发件人、主题或附件名…</span>
-        <kbd>⌘K</kbd>
-      </a>
-    </div>
-
-    <div class="mail-list">
-      <a class="mcard on" href="inbox.html">
-        <div class="mcard-top">
-          <span class="mcard-name">程远山</span>
-          <span class="unread-dot"></span>
-          <span class="mcard-time">10:42</span>
-        </div>
-        <div class="mcard-sub">春季版面改版终稿确认与上线排期</div>
-        <div class="mcard-snip">知微你好，昨天同步的首页卡片间距和暗色对比度已经完成调优，附件是最终标注包，麻烦下午三点前确认。</div>
-        <div class="mcard-tags">
-          <span class="pill primary">项目推进</span>
-          <span class="pill accent">设计评审</span>
-        </div>
-      </a>
-
-      <a class="mcard" href="thread.html">
-        <div class="mcard-top">
-          <span class="mcard-name">宋清禾</span>
-          <span class="cnt-badge">3</span>
-          <span class="unread-dot"></span>
-          <span class="mcard-time">09:18</span>
-        </div>
-        <div class="mcard-sub">回复：南岸展厅空间导视印刷打样意见</div>
-        <div class="mcard-snip">印厂刚送来第二批专色色卡，哑光棉纸的墨色沉稳许多，我整理了三处微调建议放进会议纪要里。</div>
-        <div class="mcard-tags">
-          <span class="pill accent">设计评审</span>
-          <span class="pill">含附件</span>
-        </div>
-      </a>
-
-      <a class="mcard" href="thread.html">
-        <div class="mcard-top">
-          <span class="mcard-name">许宁远</span>
-          <span class="unread-dot"></span>
-          <span class="mcard-time">昨天</span>
-        </div>
-        <div class="mcard-sub">秋禾工作坊联名课程合作备忘录</div>
-        <div class="mcard-snip">双方确认了四场线下分享的时间与讲师名单，场地布置清单将在本周五汇总后同步给活动组同事。</div>
-        <div class="mcard-tags">
-          <span class="pill sage">合作洽谈</span>
-        </div>
-      </a>
-
-      <a class="mcard" href="#">
-        <div class="mcard-top">
-          <span class="mcard-name">周叙白 · 财务部</span>
-          <span class="mcard-time">11月28日</span>
-        </div>
-        <div class="mcard-sub">十一月外包插画与字体授权对账单</div>
-        <div class="mcard-snip">本月合计四笔外部制作费用已核对完毕，请确认项目归属编码，确认后将于下周二统一安排结算。</div>
-        <div class="mcard-tags">
-          <span class="pill ochre">财务对账</span>
-        </div>
-      </a>
-
-      <a class="mcard" href="#">
-        <div class="mcard-top">
-          <span class="mcard-name">叶明川</span>
-          <span class="mcard-time">11月27日</span>
-        </div>
-        <div class="mcard-sub">客户端 2.4 版本桌面端性能压测报告</div>
-        <div class="mcard-snip">万封邮件冷启动耗时由 1.8 秒降至 0.42 秒，全文索引占用内存控制在 96 MB 以内，详情见报告。</div>
-        <div class="mcard-tags">
-          <span class="pill primary">项目推进</span>
-          <span class="pill plum">系统通知</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <main class="read-pane" aria-label="邮件正文">
-    <header class="toolbar">
-      <a class="ib" href="#" title="归档"><svg class="i" aria-hidden="true"><use href="icons.svg#archive"></use></svg></a>
-      <a class="ib" href="#" title="标记垃圾邮件"><svg class="i" aria-hidden="true"><use href="icons.svg#junk"></use></svg></a>
-      <a class="ib" href="#" title="删除"><svg class="i" aria-hidden="true"><use href="icons.svg#trash"></use></svg></a>
-      <span class="tb-sep"></span>
-      <a class="ib" href="#" title="稍后提醒"><svg class="i" aria-hidden="true"><use href="icons.svg#clock"></use></svg></a>
-      <a class="ib" href="#" title="添加标签"><svg class="i" aria-hidden="true"><use href="icons.svg#tag"></use></svg></a>
-      <span class="spacer"></span>
-      <a class="ib" href="compose.html" title="回复"><svg class="i" aria-hidden="true"><use href="icons.svg#reply"></use></svg></a>
-      <a class="ib" href="thread.html" title="全部回复"><svg class="i" aria-hidden="true"><use href="icons.svg#reply-all"></use></svg></a>
-      <a class="ib" href="compose.html" title="转发"><svg class="i" aria-hidden="true"><use href="icons.svg#forward"></use></svg></a>
-      <span class="tb-sep"></span>
-      <a class="ib" href="#" title="更多操作"><svg class="i" aria-hidden="true"><use href="icons.svg#more"></use></svg></a>
-    </header>
-
-    <div class="mail-head">
-      <span class="av">程远</span>
-      <div class="mail-head-info">
-        <h2 class="mail-subj">春季版面改版终稿确认与上线排期</h2>
-        <div class="mail-from">
-          <b>程远山</b>
-          <span>&lt;yuanshan.cheng@example.com&gt;</span>
-          <span>·</span>
-          <span>抄送：宋清禾、叶明川</span>
-        </div>
-      </div>
-      <div class="mail-date">2026 年 12 月 1 日<br>上午 10:42</div>
-    </div>
-
-    <div class="mail-body">
-      <p>知微你好：</p>
-      <p>昨天评审会上提出的三处视觉细节已经全部修订完毕，主要包括首页概览卡片的留白节奏、数据表格表头固定区高度，以及高对比度模式下的正文灰阶数值。</p>
-      <p>研发同事已完成前端样式变量的合并，今天下午 15:00 会打包生成预发布安装包。如果你这边确认视觉验收无误，我们计划在周三上午 10:00 面向全体内测用户推送更新，并同步发布新版使用指南。</p>
-      <p>两份最终确认文件已附在下方，重点标注了新版图标栅格和组件间距参数，有需要微调的地方随时直接回复这封邮件即可。</p>
-      <p>顺祝工作顺心，<br>程远山 · 体验设计组</p>
-
-      <div class="att-row">
-        <a class="att" href="#">
-          <span class="att-ico"><svg class="i" aria-hidden="true"><use href="icons.svg#file"></use></svg></span>
-          <span class="att-txt">
-            <b>春季改版视觉终稿标注.pdf</b>
-            <span>4.8 MB · PDF 文档</span>
-          </span>
-        </a>
-        <a class="att" href="#">
-          <span class="att-ico terra"><svg class="i" aria-hidden="true"><use href="icons.svg#clip"></use></svg></span>
-          <span class="att-txt">
-            <b>上线检查清单-v2.4.xlsx</b>
-            <span>620 KB · 表格文件</span>
-          </span>
-        </a>
-      </div>
-    </div>
-
-    <div class="reply-dock">
-      <div class="reply-box">回复 程远山：终稿标注已查收，今天下午两点前我会核对完桌面端高分屏截图并给出确认意见…</div>
-      <div class="reply-foot">
-        <span class="toggle-row"><i class="sw"></i>静音此邮件会话</span>
-        <span class="spacer"></span>
-        <a class="tb-btn" href="compose.html"><svg class="i" aria-hidden="true"><use href="icons.svg#clip"></use></svg>添加附件</a>
-        <a class="tb-btn primary" href="thread.html"><svg class="i" aria-hidden="true"><use href="icons.svg#send"></use></svg>发送回复</a>
-      </div>
-    </div>
-  </main>
-</div>
+<input class="m0 vh" type="radio" name="m" id="m0" checked autocomplete="off" aria-label="信都折着，只看水面">
+<h1 class="logo"><svg viewBox="0 0 284 100" fill="currentColor" role="img" aria-label="纸舟邮"><path d="M78.2 54 87.9 92.4 78.7 94.8 68.8 55.3 47.5 58.2 48.7 80.8 59.1 73.8 64.4 81.7 47.2 93.2 39.9 89.6 36.2 23.7 39.9 18.8 81 9.2 83.1 18.3 70 21.4 75.9 44.7 85 43.4 86.4 52.8ZM10.6 76.9 5.6 69.9 18.5 47.4 6.5 43.2 4.1 36.1 21.9 11.1 29.6 16.6 15.5 36.4 23.3 39.2 26 34.4 34.2 39.1 19 65.6 32.4 62.9 34.2 72.2ZM47 48.9 66.5 46.1 60.9 23.6 45.9 27.2ZM11.2 94.9 7.6 86.2 32.7 75.8 36.4 84.6ZM100.1 54.8 112.8 54.2 115.4 25.4 119.7 21.2 128.5 20.7 133.5 9 142.2 12.8 139 20 162.1 18.5 167.1 22.9 169.4 51.6 183.5 50.9 183.9 60.4 170.2 61 172.1 83.8 169.4 88.5 154.1 95 150.4 86.5 162.5 81.3 160.8 61.5 121.5 63.3 118.9 92.9 109.5 92 112 63.8 100.5 64.3ZM122.3 53.8 160 52 158.1 28.3 124.4 30.3ZM131.6 36.8 139.4 31.7 148.7 45.7 140.9 50.9ZM128.4 72.2 134.9 65.3 151.5 80.8 145 87.7ZM206.2 93.7 201.3 89.7 197.6 61.8 194.6 62.1 193.5 52.7 196.4 52.4 193.2 28.2 198 22.9 216.4 23.1 216.5 10.2H225.8L225.7 23.2L239.7 23.4L244.3 28.2L242.7 88.4L238.1 92.9ZM257.7 92.5 248.3 92.2 249.5 18.7 254.6 14.1 276.1 15.9 280.2 22 272.2 46.7 282.7 60.5V66.2L268 84.7L260.6 78.9L273 63.2L263.2 50.5L262.5 46.1L269.5 24.7L258.8 23.9ZM205.7 51.2 216.3 49.9 216.4 32.6 203.2 32.4ZM225.7 32.7V48.8L232 48L233.2 57.4L225.7 58.3V83.8L233.3 83.6L234.8 32.7ZM210.2 84.2 216.2 84.1 216.3 59.5 207 60.6Z"/></svg></h1>
+<section class="shore" aria-label="信件列表">
+<p class="me">程见微，12 月 23 日</p>
+<input class="vh" type="radio" name="f" id="f1" autocomplete="off" aria-label="没读"><input class="vh" type="radio" name="f" id="f2" autocomplete="off" aria-label="等我回"><input class="vh" type="radio" name="f" id="f3" checked autocomplete="off" aria-label="全部">
+<div class="tabs"><label for="f1">没读<b class="cu"></b></label><label for="f2">等我回<b class="cw"></b></label><label for="f3">全部<b>14</b></label></div>
+<ul class="list">
+<li class="row m1 un"><input class="m vh" type="radio" name="m" id="m1" autocomplete="off" aria-label="宋栀：三点的会挪到四点，去二楼"><label for="m1"><span class="ico pc-white"><i></i><img src="assets/mini-1.webp" alt=""></span><b class="who">宋栀</b><span class="ti">三点的会挪到四点，去二楼</span><time>13:05</time><span class="sn">三点的选题会改到四点。一楼会议室的暖气坏了，去二楼靠楼梯那个小间。</span><span class="ex"></span><a class="hop" href="#m1" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m2 un wt"><input class="m vh" type="radio" name="m" id="m2" autocomplete="off" aria-label="梁满仓：《盐场的冬天》封面上机，等你签字"><label for="m2"><span class="ico pc-kraft"><i></i><img src="assets/mini-3.webp" alt=""></span><b class="who">梁满仓</b><span class="ti">《盐场的冬天》封面上机，等你签字</span><time>11:20</time><span class="sn">封面今天上午上机，试了 10 张，挑一张最稳的拍给你。盐堆那块灰比数码样深一点，棉纹纸吃墨就这样，我看着倒像刚下过雪。</span><span class="ex"><span class="want">等你回</span><span class="done">回了</span><span class="att"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>2 件</span></span><a class="hop" href="#m2" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m3 un wt"><input class="m vh" type="radio" name="m" id="m3" autocomplete="off" aria-label="妈妈：冬至的羊肉给你留了"><label for="m3"><span class="ico pc-yellow"><i></i><img src="assets/mini-4.webp" alt=""></span><b class="who">妈妈</b><span class="ti">冬至的羊肉给你留了</span><time>07:48</time><span class="sn">昨天冬至，你爸五点半就去排队，买了三斤羊腿肉。炖了一大锅，你那份冻在冰箱第二格，用你小时候装饼干的铁盒装着，拍给你看看。</span><span class="ex"><span class="want">等你回</span><span class="done">回了</span><span class="att"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件</span></span><a class="hop" href="#m3" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m4 un wt"><input class="m vh" type="radio" name="m" id="m4" autocomplete="off" aria-label="乔一苇：第 63 页那只手，我画反了"><label for="m4"><span class="ico pc-lined"><i></i><img src="assets/mini-5.webp" alt=""></span><b class="who">乔一苇</b><span class="ti">第 63 页那只手，我画反了</span><time>昨天</time><span class="sn">《住在堤上的人》第 63 页画的是我外婆的手。上周翻到她的旧照片才发现画反了，她少一截的是左手食指。</span><span class="ex"><span class="want">等你回</span><span class="done">回了</span></span><a class="hop" href="#m4" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m5 wt"><input class="m vh" type="radio" name="m" id="m5" autocomplete="off" aria-label="贺青：1 月 23 日签售，海报要两张"><label for="m5"><span class="ico pc-blue"><i></i><img src="assets/mini-2.webp" alt=""></span><b class="who">贺青</b><span class="ti">1 月 23 日签售，海报要两张</span><time>昨天</time><span class="sn">1 月 23 日周六下午两点，祁老师来店里签《盐场的冬天》。椅子借齐了，能坐 40 个人。</span><span class="ex"><span class="want">等你回</span><span class="done">回了</span></span><a class="hop" href="#m5" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m6"><input class="m vh" type="radio" name="m" id="m6" autocomplete="off" aria-label="俞乐：桌签多裁了 6 张"><label for="m6"><span class="ico pc-white"><i></i><img src="assets/mini-1.webp" alt=""></span><b class="who">俞乐</b><span class="ti">桌签多裁了 6 张</span><time>周一</time><span class="sn">书展桌签要 10 张，我看成 16 张，多裁了 6 张。纸是普通的 160 克，没浪费好纸。</span><span class="ex"></span><a class="hop" href="#m6" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m7 wt"><input class="m vh" type="radio" name="m" id="m7" autocomplete="off" aria-label="邱棉：小样三张，你挑一张"><label for="m7"><span class="ico pc-white"><i></i><img src="assets/mini-1.webp" alt=""></span><b class="who">邱棉</b><span class="ti">小样三张，你挑一张</span><time>周一</time><span class="sn">《住在堤上的人》封面小样画了三张，在附件里。第一张是堤，第二张是晾着的渔网，第三张只有一扇窗。</span><span class="ex"><span class="want">等你回</span><span class="done">回了</span><span class="att"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件</span></span><a class="hop" href="#m7" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m8"><input class="m vh" type="radio" name="m" id="m8" autocomplete="off" aria-label="邹敏：两张稿费单等你签字"><label for="m8"><span class="ico pc-white"><i></i><img src="assets/mini-1.webp" alt=""></span><b class="who">邹敏</b><span class="ti">两张稿费单等你签字</span><time>周一</time><span class="sn">十二月两张稿费单：邱棉，插图 8 张，每张 400 元，3200 元；乔一苇，预付稿酬 5000 元。合计 8200 元。</span><span class="ex"><span class="att"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件</span></span><a class="hop" href="#m8" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m9"><input class="m vh" type="radio" name="m" id="m9" autocomplete="off" aria-label="宋栀：《盐场的冬天》三校看完了"><label for="m9"><span class="ico pc-white"><i></i><img src="assets/mini-1.webp" alt=""></span><b class="who">宋栀</b><span class="ti">《盐场的冬天》三校看完了</span><time>12月18日</time><span class="sn">三校看完了，错字 11 处，都标黄了。第 88 页图注把“卤水”写成“露水”，是我自己打的，脸红。</span><span class="ex"><span class="att"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件</span></span><a class="hop" href="#m9" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m10 un wt"><input class="m vh" type="radio" name="m" id="m10" autocomplete="off" aria-label="祁远帆：底片重扫好了，扉页用哪张"><label for="m10"><span class="ico pc-wet"><i></i><img src="assets/mini-6.webp" alt=""></span><b class="who">祁远帆</b><span class="ti">底片重扫好了，扉页用哪张</span><time>12月17日</time><span class="sn">12 张底片都重扫了，原图太大发不了邮件，刻成两张盘，快递 19 号到你们前台。附件是小样。</span><span class="ex"><span class="want">等你回</span><span class="done">回了</span><span class="att"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件</span></span><a class="hop" href="#m10" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m11"><input class="m vh" type="radio" name="m" id="m11" autocomplete="off" aria-label="廖白：560 张棉纹纸明天到印厂"><label for="m11"><span class="ico pc-white"><i></i><img src="assets/mini-1.webp" alt=""></span><b class="who">廖白</b><span class="ti">560 张棉纹纸明天到印厂</span><time>12月17日</time><span class="sn">石桥湾印厂要的 560 张棉纹纸今天下午装车，明天上午到。300 克，短纹，和你手上的样张是同一批。</span><span class="ex"></span><a class="hop" href="#m11" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m12"><input class="m vh" type="radio" name="m" id="m12" autocomplete="off" aria-label="程见山：妈的手机换了"><label for="m12"><span class="ico pc-blue"><i></i><img src="assets/mini-2.webp" alt=""></span><b class="who">程见山</b><span class="ti">妈的手机换了</span><time>12月15日</time><span class="sn">妈的旧手机充不进电，我周日给她换了一个，字调到最大，还教她写邮件。</span><span class="ex"></span><a class="hop" href="#m12" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m13"><input class="m vh" type="radio" name="m" id="m13" autocomplete="off" aria-label="祁远帆：合同签好寄回去了"><label for="m13"><span class="ico pc-white"><i></i><img src="assets/mini-1.webp" alt=""></span><b class="who">祁远帆</b><span class="ti">合同签好寄回去了</span><time>12月11日</time><span class="sn">合同签了两份，我留一份，另一份昨天寄出，扫描件先给你。第 5 条写的样书 20 本，我没意见。</span><span class="ex"><span class="att"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 件</span></span><a class="hop" href="#m13" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="row m14"><input class="m vh" type="radio" name="m" id="m14" autocomplete="off" aria-label="何师傅：28 号上午停电两小时"><label for="m14"><span class="ico pc-white"><i></i><img src="assets/mini-1.webp" alt=""></span><b class="who">何师傅</b><span class="ti">28 号上午停电两小时</span><time>12月10日</time><span class="sn">12 月 28 日周一上午 9 点到 11 点换楼里的电表，停电两小时，电梯也停。</span><span class="ex"></span><a class="hop" href="#m14" tabindex="-1" aria-hidden="true"></a></label></li>
+</ul>
+<p class="empty e1">没读的都读完了。</p><p class="empty e2">该回的都回了。</p>
+</section>
+<main class="sea water on-water" id="sea">
+<p class="say s1">水上还有 <span class="cu"></span> 封没读<small>点一只，船摊开就是信</small></p><p class="say s2">水面空了<small>5 封都读过，靠在右边岸上</small></p>
+<label class="boat m2" for="m2"><span class="bob"><img class="f" src="assets/boat-3.webp" alt="" style="--rot:5deg"></span><span class="tag"><b>梁满仓</b><i>11:20</i><span>《盐场的冬天》封面上机，等你签字</span></span><a class="hop" href="#m2" tabindex="-1" aria-hidden="true"></a></label>
+<label class="boat m3" for="m3"><span class="bob"><img class="" src="assets/boat-4.webp" alt="" style="--rot:9deg"></span><span class="tag"><b>妈妈</b><i>07:48</i><span>冬至的羊肉给你留了</span></span><a class="hop" href="#m3" tabindex="-1" aria-hidden="true"></a></label>
+<label class="boat m4" for="m4"><span class="bob"><img class="f" src="assets/boat-5.webp" alt="" style="--rot:12deg"></span><span class="tag"><b>乔一苇</b><i>昨天</i><span>第 63 页那只手，我画反了</span></span><a class="hop" href="#m4" tabindex="-1" aria-hidden="true"></a></label>
+<label class="boat m1" for="m1"><span class="bob"><img class="" src="assets/boat-1.webp" alt="" style="--rot:4deg"></span><span class="tag"><b>宋栀</b><i>13:05</i><span>三点的会挪到四点，去二楼</span></span><a class="hop" href="#m1" tabindex="-1" aria-hidden="true"></a></label>
+<label class="boat m10" for="m10"><span class="bob"><img class="" src="assets/boat-6.webp" alt="" style="--rot:18deg"></span><span class="tag"><b>祁远帆</b><i>12月17日</i><span>底片重扫好了，扉页用哪张</span><em>漂了 6 天，船底泡软了</em></span><a class="hop" href="#m10" tabindex="-1" aria-hidden="true"></a></label>
+<aside class="pile" aria-label="读过的信"><h2>靠岸 <span class="cr"></span> 封</h2><ul>
+<li class="flat m14 pc-white"><label class="pap" for="m14"><b>何师傅</b><span>12月10日</span><a class="hop" href="#m14" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m13 pc-white"><label class="pap" for="m13"><b>祁远帆</b><span>12月11日</span><a class="hop" href="#m13" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m12 pc-blue"><label class="pap" for="m12"><b>程见山</b><span>12月15日</span><a class="hop" href="#m12" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m11 pc-white"><label class="pap" for="m11"><b>廖白</b><span>12月17日</span><a class="hop" href="#m11" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m9 pc-white"><label class="pap" for="m9"><b>宋栀</b><span>12月18日</span><a class="hop" href="#m9" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m8 pc-white"><label class="pap" for="m8"><b>邹敏</b><span>周一</span><a class="hop" href="#m8" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m7 pc-white"><label class="pap" for="m7"><b>邱棉</b><span>周一</span><a class="hop" href="#m7" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m6 pc-white"><label class="pap" for="m6"><b>俞乐</b><span>周一</span><a class="hop" href="#m6" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m5 pc-blue"><label class="pap" for="m5"><b>贺青</b><span>昨天</span><a class="hop" href="#m5" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m10 new pc-wet"><label class="pap" for="m10"><b>祁远帆</b><span>12月17日</span><a class="hop" href="#m10" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m4 new pc-lined"><label class="pap" for="m4"><b>乔一苇</b><span>昨天</span><a class="hop" href="#m4" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m3 new pc-yellow"><label class="pap" for="m3"><b>妈妈</b><span>07:48</span><a class="hop" href="#m3" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m2 new pc-kraft"><label class="pap" for="m2"><b>梁满仓</b><span>11:20</span><a class="hop" href="#m2" tabindex="-1" aria-hidden="true"></a></label></li>
+<li class="flat m1 new pc-white"><label class="pap" for="m1"><b>宋栀</b><span>13:05</span><a class="hop" href="#m1" tabindex="-1" aria-hidden="true"></a></label></li>
+</ul></aside>
+<article class="sheet m1 pc-white" aria-label="宋栀的信"><div class="pap"><header><h2>三点的会挪到四点，去二楼</h2><p class="from"><b>宋栀</b><span>责任编辑</span><span class="ad">songzhi@example.com</span></p><p class="when">今天 13:05</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">见微：</p><p>三点的选题会改到四点。一楼会议室的暖气坏了，去二楼靠楼梯那个小间。</p><p>把《盐场的冬天》那张棉纹纸样带上，主任想自己折一下看看。</p><p>你昨天说没吃早饭，我放了一块桂花糕在你键盘边上，趁软吃。</p><p class="by">宋栀</p></div><section class="rep no" aria-label="回信给宋栀"><input class="vh snt" type="checkbox" id="m1s" autocomplete="off" aria-label="寄出回信"><p class="opt">这封不用回。想说两句，写在右边。</p><div class="slip"><textarea class="t0" placeholder="写点什么" aria-label="回信"></textarea><label class="btn go" for="m1s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给宋栀了 <label class="lk" for="m1s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m2 pc-kraft" aria-label="梁满仓的信"><div class="pap"><header><h2>《盐场的冬天》封面上机，等你签字</h2><p class="from"><b>梁满仓</b><span>石桥湾印厂</span><span class="ad">liang@shiqiaowan.example</span></p><p class="when">今天 11:20</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">见微：</p><p>封面今天上午上机，试了 10 张，挑一张最稳的拍给你。盐堆那块灰比数码样深一点，棉纹纸吃墨就这样，我看着倒像刚下过雪。</p><p>数没变：2000 册，棉纹纸 560 张，2576 元，1 月 18 日周一送到库房。</p><p>签样单在附件里，明天上午 10 点前签回来，下午就开印。过了 10 点机器让给年历，要排到 28 号。</p><p class="by">梁满仓</p><ul class="atts"><li><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>封面签样单.pdf</b> 1.3 MB</li><li><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>上机试印.jpg</b> 2.4 MB</li></ul><a class="lk" href="thread.html">这是和印厂的第 7 封，看前 6 封</a></div><section class="rep" aria-label="回信给梁满仓"><input class="vh" type="radio" name="qm2" id="m2q0" checked autocomplete="off" aria-label="自己写"><input class="vh" type="radio" name="qm2" id="m2q1" autocomplete="off" aria-label="签了，按这张开印。"><input class="vh" type="radio" name="qm2" id="m2q2" autocomplete="off" aria-label="灰能再浅半成吗？别的都行。"><input class="vh" type="radio" name="qm2" id="m2q3" autocomplete="off" aria-label="晚上 8 点前给你准话。"><input class="vh snt" type="checkbox" id="m2s" autocomplete="off" aria-label="寄出回信"><div class="qs"><label for="m2q1" class="q1">签了，按这张开印。</label><label for="m2q2" class="q2">灰能再浅半成吗？别的都行。</label><label for="m2q3" class="q3">晚上 8 点前给你准话。</label><label for="m2q0" class="q0">自己写</label></div><div class="slip"><textarea class="t0" placeholder="点左边一句，或者自己写" aria-label="回信"></textarea><textarea class="t1" aria-label="回信" placeholder="写点什么再寄">签了，按这张开印。</textarea><textarea class="t2" aria-label="回信" placeholder="写点什么再寄">灰能再浅半成吗？别的都行。</textarea><textarea class="t3" aria-label="回信" placeholder="写点什么再寄">晚上 8 点前给你准话。</textarea><label class="btn go" for="m2s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给梁满仓了 <label class="lk" for="m2s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m3 pc-yellow" aria-label="妈妈的信"><div class="pap"><header><h2>冬至的羊肉给你留了</h2><p class="from"><b>妈妈</b><span class="ad">mama@example.com</span></p><p class="when">今天 07:48</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">微微：</p><p>昨天冬至，你爸五点半就去排队，买了三斤羊腿肉。炖了一大锅，你那份冻在冰箱第二格，用你小时候装饼干的铁盒装着，拍给你看看。</p><p>你窗台上那盆文竹我搬进屋了，叶子有点黄，浇了水。</p><p>过年的票你看哪天能买。除夕是 2 月 5 号，你能 3 号到家最好，别又站一路回来。</p><p>不用打电话，写两个字就行。</p><p class="by">妈妈</p><ul class="atts"><li><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>铁盒.jpg</b> 1.1 MB</li></ul></div><section class="rep" aria-label="回信给妈妈"><input class="vh" type="radio" name="qm3" id="m3q0" checked autocomplete="off" aria-label="自己写"><input class="vh" type="radio" name="qm3" id="m3q1" autocomplete="off" aria-label="2 月 3 号到家，票我来抢。"><input class="vh" type="radio" name="qm3" id="m3q2" autocomplete="off" aria-label="羊肉给我留着，别让爸吃了。"><input class="vh" type="radio" name="qm3" id="m3q3" autocomplete="off" aria-label="票买好了就告诉你。"><input class="vh snt" type="checkbox" id="m3s" autocomplete="off" aria-label="寄出回信"><div class="qs"><label for="m3q1" class="q1">2 月 3 号到家，票我来抢。</label><label for="m3q2" class="q2">羊肉给我留着，别让爸吃了。</label><label for="m3q3" class="q3">票买好了就告诉你。</label><label for="m3q0" class="q0">自己写</label></div><div class="slip"><textarea class="t0" placeholder="点左边一句，或者自己写" aria-label="回信"></textarea><textarea class="t1" aria-label="回信" placeholder="写点什么再寄">2 月 3 号到家，票我来抢。</textarea><textarea class="t2" aria-label="回信" placeholder="写点什么再寄">羊肉给我留着，别让爸吃了。</textarea><textarea class="t3" aria-label="回信" placeholder="写点什么再寄">票买好了就告诉你。</textarea><label class="btn go" for="m3s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给妈妈了 <label class="lk" for="m3s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m4 pc-lined" aria-label="乔一苇的信"><div class="pap"><header><h2>第 63 页那只手，我画反了</h2><p class="from"><b>乔一苇</b><span>作者</span><span class="ad">qiaoyiwei@example.com</span></p><p class="when">昨天 21:36</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">见微，你好：</p><p>《住在堤上的人》第 63 页画的是我外婆的手。上周翻到她的旧照片才发现画反了，她少一截的是左手食指。</p><p>重画要两天，25 号晚上给你，来得及吗？来不及就空着，印一行小字也行：这里原来有一张画。</p><p>书名还是你第一版那个粗笔画的好，我贴在冰箱上看了三天。</p><p class="by">乔一苇</p></div><section class="rep" aria-label="回信给乔一苇"><input class="vh" type="radio" name="qm4" id="m4q0" checked autocomplete="off" aria-label="自己写"><input class="vh" type="radio" name="qm4" id="m4q1" autocomplete="off" aria-label="25 号晚上可以，我等你的新图。"><input class="vh" type="radio" name="qm4" id="m4q2" autocomplete="off" aria-label="先空着，那行小字我来排。"><input class="vh" type="radio" name="qm4" id="m4q3" autocomplete="off" aria-label="书名用第一版，已经换回来了。"><input class="vh snt" type="checkbox" id="m4s" autocomplete="off" aria-label="寄出回信"><div class="qs"><label for="m4q1" class="q1">25 号晚上可以，我等你的新图。</label><label for="m4q2" class="q2">先空着，那行小字我来排。</label><label for="m4q3" class="q3">书名用第一版，已经换回来了。</label><label for="m4q0" class="q0">自己写</label></div><div class="slip"><textarea class="t0" placeholder="点左边一句，或者自己写" aria-label="回信"></textarea><textarea class="t1" aria-label="回信" placeholder="写点什么再寄">25 号晚上可以，我等你的新图。</textarea><textarea class="t2" aria-label="回信" placeholder="写点什么再寄">先空着，那行小字我来排。</textarea><textarea class="t3" aria-label="回信" placeholder="写点什么再寄">书名用第一版，已经换回来了。</textarea><label class="btn go" for="m4s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给乔一苇了 <label class="lk" for="m4s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m5 pc-blue" aria-label="贺青的信"><div class="pap"><header><h2>1 月 23 日签售，海报要两张</h2><p class="from"><b>贺青</b><span>拐角书店</span><span class="ad">heqing@guaijiao.example</span></p><p class="when">昨天 10:14</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">见微：</p><p>1 月 23 日周六下午两点，祁老师来店里签《盐场的冬天》。椅子借齐了，能坐 40 个人。</p><p>海报要两张，A2，竖的，1 月 20 日周三之前到店就行。</p><p>你要是来，早半小时，帮我看看贴哪面墙。进门小心脚下的纸箱，猫在里面生了四只。</p><p class="by">贺青</p></div><section class="rep" aria-label="回信给贺青"><input class="vh" type="radio" name="qm5" id="m5q0" checked autocomplete="off" aria-label="自己写"><input class="vh" type="radio" name="qm5" id="m5q1" autocomplete="off" aria-label="两张海报 1 月 18 日寄出。"><input class="vh" type="radio" name="qm5" id="m5q2" autocomplete="off" aria-label="我一点半到，帮你贴。"><input class="vh" type="radio" name="qm5" id="m5q3" autocomplete="off" aria-label="改成 A3 行吗？怕墙不够高。"><input class="vh snt" type="checkbox" id="m5s" autocomplete="off" aria-label="寄出回信"><div class="qs"><label for="m5q1" class="q1">两张海报 1 月 18 日寄出。</label><label for="m5q2" class="q2">我一点半到，帮你贴。</label><label for="m5q3" class="q3">改成 A3 行吗？怕墙不够高。</label><label for="m5q0" class="q0">自己写</label></div><div class="slip"><textarea class="t0" placeholder="点左边一句，或者自己写" aria-label="回信"></textarea><textarea class="t1" aria-label="回信" placeholder="写点什么再寄">两张海报 1 月 18 日寄出。</textarea><textarea class="t2" aria-label="回信" placeholder="写点什么再寄">我一点半到，帮你贴。</textarea><textarea class="t3" aria-label="回信" placeholder="写点什么再寄">改成 A3 行吗？怕墙不够高。</textarea><label class="btn go" for="m5s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给贺青了 <label class="lk" for="m5s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m6 pc-white" aria-label="俞乐的信"><div class="pap"><header><h2>桌签多裁了 6 张</h2><p class="from"><b>俞乐</b><span>实习生</span><span class="ad">yule@example.com</span></p><p class="when">12月21日 周一 18:20</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">见微老师：</p><p>书展桌签要 10 张，我看成 16 张，多裁了 6 张。纸是普通的 160 克，没浪费好纸。</p><p>多的要不要留？不留我就翻过来当便签，放在打印机旁边，谁要谁拿。</p><p class="by">俞乐</p></div><section class="rep no" aria-label="回信给俞乐"><input class="vh snt" type="checkbox" id="m6s" autocomplete="off" aria-label="寄出回信"><p class="opt">这封不用回。想说两句，写在右边。</p><div class="slip"><textarea class="t0" placeholder="写点什么" aria-label="回信"></textarea><label class="btn go" for="m6s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给俞乐了 <label class="lk" for="m6s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m7 pc-white" aria-label="邱棉的信"><div class="pap"><header><h2>小样三张，你挑一张</h2><p class="from"><b>邱棉</b><span>画封面的</span><span class="ad">qiumian@example.com</span></p><p class="when">12月21日 周一 16:52</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">见微：</p><p>《住在堤上的人》封面小样画了三张，在附件里。第一张是堤，第二张是晾着的渔网，第三张只有一扇窗。</p><p>我偏第二张，网眼里能透出后面的水。</p><p>上色要四天。你 25 号前挑好，我 30 号能交。</p><p class="by">邱棉</p><ul class="atts"><li><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>封面小样三张.pdf</b> 5.2 MB</li></ul></div><section class="rep" aria-label="回信给邱棉"><input class="vh" type="radio" name="qm7" id="m7q0" checked autocomplete="off" aria-label="自己写"><input class="vh" type="radio" name="qm7" id="m7q1" autocomplete="off" aria-label="第二张，渔网那张。"><input class="vh" type="radio" name="qm7" id="m7q2" autocomplete="off" aria-label="第一张，堤再压低一点。"><input class="vh" type="radio" name="qm7" id="m7q3" autocomplete="off" aria-label="第三张，窗里点一盏灯。"><input class="vh snt" type="checkbox" id="m7s" autocomplete="off" aria-label="寄出回信"><div class="qs"><label for="m7q1" class="q1">第二张，渔网那张。</label><label for="m7q2" class="q2">第一张，堤再压低一点。</label><label for="m7q3" class="q3">第三张，窗里点一盏灯。</label><label for="m7q0" class="q0">自己写</label></div><div class="slip"><textarea class="t0" placeholder="点左边一句，或者自己写" aria-label="回信"></textarea><textarea class="t1" aria-label="回信" placeholder="写点什么再寄">第二张，渔网那张。</textarea><textarea class="t2" aria-label="回信" placeholder="写点什么再寄">第一张，堤再压低一点。</textarea><textarea class="t3" aria-label="回信" placeholder="写点什么再寄">第三张，窗里点一盏灯。</textarea><label class="btn go" for="m7s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给邱棉了 <label class="lk" for="m7s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m8 pc-white" aria-label="邹敏的信"><div class="pap"><header><h2>两张稿费单等你签字</h2><p class="from"><b>邹敏</b><span>财务</span><span class="ad">zoumin@example.com</span></p><p class="when">12月21日 周一 09:30</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">见微：</p><p>十二月两张稿费单：邱棉，插图 8 张，每张 400 元，3200 元；乔一苇，预付稿酬 5000 元。合计 8200 元。</p><p>单子在附件里，打出来签字，放我桌上的蓝夹子。周四下午我一起送去打款。</p><p class="by">邹敏</p><ul class="atts"><li><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>十二月稿费单.pdf</b> 0.4 MB</li></ul></div><section class="rep no" aria-label="回信给邹敏"><input class="vh snt" type="checkbox" id="m8s" autocomplete="off" aria-label="寄出回信"><p class="opt">这封不用回。想说两句，写在右边。</p><div class="slip"><textarea class="t0" placeholder="写点什么" aria-label="回信"></textarea><label class="btn go" for="m8s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给邹敏了 <label class="lk" for="m8s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m9 pc-white" aria-label="宋栀的信"><div class="pap"><header><h2>《盐场的冬天》三校看完了</h2><p class="from"><b>宋栀</b><span>责任编辑</span><span class="ad">songzhi@example.com</span></p><p class="when">12月18日 周五 17:40</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">见微：</p><p>三校看完了，错字 11 处，都标黄了。第 88 页图注把“卤水”写成“露水”，是我自己打的，脸红。</p><p>勒口取消以后，作者简介挪到最后一页，你排的时候留半页。</p><p class="by">宋栀</p><ul class="atts"><li><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>三校清样.pdf</b> 12.4 MB</li></ul></div><section class="rep no" aria-label="回信给宋栀"><input class="vh snt" type="checkbox" id="m9s" autocomplete="off" aria-label="寄出回信"><p class="opt">这封不用回。想说两句，写在右边。</p><div class="slip"><textarea class="t0" placeholder="写点什么" aria-label="回信"></textarea><label class="btn go" for="m9s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给宋栀了 <label class="lk" for="m9s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m10 pc-wet" aria-label="祁远帆的信"><div class="pap"><header><h2>底片重扫好了，扉页用哪张</h2><p class="from"><b>祁远帆</b><span>摄影师</span><span class="ad">qiyuanfan@example.com</span></p><p class="when">12月17日 周四 20:11</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">见微：</p><p>12 张底片都重扫了，原图太大发不了邮件，刻成两张盘，快递 19 号到你们前台。附件是小样。</p><p>第 7 张右上角那道划痕是底片上的，我没修。</p><p>扉页你选第 3 张还是第 9 张？我 24 号一早进山，到 30 号都没信号，最好 23 号晚上前告诉我。</p><p class="by">祁远帆</p><ul class="atts"><li><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>十二张小样.pdf</b> 8.6 MB</li></ul></div><section class="rep" aria-label="回信给祁远帆"><input class="vh" type="radio" name="qm10" id="m10q0" checked autocomplete="off" aria-label="自己写"><input class="vh" type="radio" name="qm10" id="m10q1" autocomplete="off" aria-label="扉页用第 3 张。"><input class="vh" type="radio" name="qm10" id="m10q2" autocomplete="off" aria-label="扉页用第 9 张，更静。"><input class="vh" type="radio" name="qm10" id="m10q3" autocomplete="off" aria-label="盘收到了，划痕留着，别修。"><input class="vh snt" type="checkbox" id="m10s" autocomplete="off" aria-label="寄出回信"><div class="qs"><label for="m10q1" class="q1">扉页用第 3 张。</label><label for="m10q2" class="q2">扉页用第 9 张，更静。</label><label for="m10q3" class="q3">盘收到了，划痕留着，别修。</label><label for="m10q0" class="q0">自己写</label></div><div class="slip"><textarea class="t0" placeholder="点左边一句，或者自己写" aria-label="回信"></textarea><textarea class="t1" aria-label="回信" placeholder="写点什么再寄">扉页用第 3 张。</textarea><textarea class="t2" aria-label="回信" placeholder="写点什么再寄">扉页用第 9 张，更静。</textarea><textarea class="t3" aria-label="回信" placeholder="写点什么再寄">盘收到了，划痕留着，别修。</textarea><label class="btn go" for="m10s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给祁远帆了 <label class="lk" for="m10s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m11 pc-white" aria-label="廖白的信"><div class="pap"><header><h2>560 张棉纹纸明天到印厂</h2><p class="from"><b>廖白</b><span>白塘纸行</span><span class="ad">liaobai@baitang.example</span></p><p class="when">12月17日 周四 15:02</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">程老师：</p><p>石桥湾印厂要的 560 张棉纹纸今天下午装车，明天上午到。300 克，短纹，和你手上的样张是同一批。</p><p>样册里还有三个灰，想看我再寄。</p><p class="by">廖白</p></div><section class="rep no" aria-label="回信给廖白"><input class="vh snt" type="checkbox" id="m11s" autocomplete="off" aria-label="寄出回信"><p class="opt">这封不用回。想说两句，写在右边。</p><div class="slip"><textarea class="t0" placeholder="写点什么" aria-label="回信"></textarea><label class="btn go" for="m11s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给廖白了 <label class="lk" for="m11s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m12 pc-blue" aria-label="程见山的信"><div class="pap"><header><h2>妈的手机换了</h2><p class="from"><b>程见山</b><span>哥哥</span><span class="ad">jianshan@example.com</span></p><p class="when">12月15日 周二 22:05</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">见微：</p><p>妈的旧手机充不进电，我周日给她换了一个，字调到最大，还教她写邮件。</p><p>她要是给你写信，别只回一个“嗯”。</p><p class="by">哥</p></div><section class="rep no" aria-label="回信给程见山"><input class="vh snt" type="checkbox" id="m12s" autocomplete="off" aria-label="寄出回信"><p class="opt">这封不用回。想说两句，写在右边。</p><div class="slip"><textarea class="t0" placeholder="写点什么" aria-label="回信"></textarea><label class="btn go" for="m12s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给程见山了 <label class="lk" for="m12s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m13 pc-white" aria-label="祁远帆的信"><div class="pap"><header><h2>合同签好寄回去了</h2><p class="from"><b>祁远帆</b><span>摄影师</span><span class="ad">qiyuanfan@example.com</span></p><p class="when">12月11日 周五 10:26</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">见微：</p><p>合同签了两份，我留一份，另一份昨天寄出，扫描件先给你。第 5 条写的样书 20 本，我没意见。</p><p>印数 2000 册我也看到了，比我想的多。</p><p class="by">祁远帆</p><ul class="atts"><li><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7.2 8 12.3a3.1 3.1 0 0 1-4.4-4.4l5.5-5.5a2 2 0 0 1 2.9 2.9l-5.4 5.4a1 1 0 0 1-1.4-1.4L10 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>出版合同.pdf</b> 2.1 MB</li></ul></div><section class="rep no" aria-label="回信给祁远帆"><input class="vh snt" type="checkbox" id="m13s" autocomplete="off" aria-label="寄出回信"><p class="opt">这封不用回。想说两句，写在右边。</p><div class="slip"><textarea class="t0" placeholder="写点什么" aria-label="回信"></textarea><label class="btn go" for="m13s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给祁远帆了 <label class="lk" for="m13s">撤回来改</label></p></div></section></div></article>
+<article class="sheet m14 pc-white" aria-label="何师傅的信"><div class="pap"><header><h2>28 号上午停电两小时</h2><p class="from"><b>何师傅</b><span>物业</span><span class="ad">wuye@example.com</span></p><p class="when">12月10日 周四 09:00</p><label class="shut" for="m0">折好放回岸上</label><a class="shut" href="#sea">折好放回岸上</a></header><div class="body"><p class="hi">各位：</p><p>12 月 28 日周一上午 9 点到 11 点换楼里的电表，停电两小时，电梯也停。</p><p>电脑前一天关好，冰箱里的东西早点拿走。</p><p class="by">物业 何师傅</p></div><section class="rep no" aria-label="回信给何师傅"><input class="vh snt" type="checkbox" id="m14s" autocomplete="off" aria-label="寄出回信"><p class="opt">这封不用回。想说两句，写在右边。</p><div class="slip"><textarea class="t0" placeholder="写点什么" aria-label="回信"></textarea><label class="btn go" for="m14s">寄出回信</label><p class="ok"><img src="assets/mini-1.webp" alt="">14:32 寄给何师傅了 <label class="lk" for="m14s">撤回来改</label></p></div></section></div></article>
+</main>
+<nav class="nav" aria-label="主导航"><a href="inbox.html" aria-current=page>收件箱</a><a href="compose.html">写信</a><a href="thread.html">往来</a><a href="search.html">查信</a></nav>
 </body>
 </html>
