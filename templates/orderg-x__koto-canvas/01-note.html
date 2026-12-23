@@ -1,554 +1,143 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="dsh-design" content="desktop">
-<title>文献笔记 · 构图 KotoCanvas</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="desk.css">
+<meta name="dsh-design" content="desktop mac">
+<title>文献笔记 · 构图</title>
+<link rel="stylesheet" href="web.css">
 <style>
-.body {
-  display: grid;
-  grid-template-columns: 248px minmax(0, 1fr) 280px;
-  min-height: 0;
-  overflow: hidden;
+.n{--dw:248px;--sw:clamp(290px,27vw,420px)}
+.scr{position:absolute;inset:64px 0 0 var(--dw);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a3b0ae transparent;scroll-padding-top:84px;transition:left var(--t) var(--ease)}
+.dir{position:absolute;z-index:4;left:0;top:112px;bottom:0;width:var(--dw);padding:0 8px 24px 24px;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#a3b0ae transparent;transition:translate var(--t) var(--ease),visibility var(--t)}
+.dir summary{list-style:none;font-size:15px;font-weight:600;line-height:36px}
+.dir summary::-webkit-details-marker{display:none}
+.dir summary span{font-weight:400;color:var(--mu);font-size:14px}
+.dir summary::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 9px;border:solid var(--mu);border-width:0 1.6px 1.6px 0;rotate:45deg}
+.dir details:not([open]) summary::after{rotate:-45deg;margin-bottom:1px}
+.dir ul{position:relative;padding-bottom:12px}
+.dir ul::before{content:"";position:absolute;left:12px;top:-4px;bottom:0;border-left:1.3px solid #5d6f68}
+.dir a{position:relative;display:grid;grid-template-columns:25px 1fr;gap:9px;align-items:center;min-height:36px;padding:5px 0;font-size:15px;line-height:20px;color:var(--mu)}
+.dir a:hover{color:var(--tx)}
+.dir img{justify-self:center;position:relative;transition:scale var(--t) var(--ease)}
+.tog{position:absolute;z-index:6;left:24px;top:74px;font-size:14px;line-height:32px;color:var(--mu);text-decoration:underline;text-underline-offset:4px}
+.tog:hover{color:var(--tx)}
+.show{display:none}
+body:has(#dir:focus-visible) .tog{outline:3px solid var(--fo);outline-offset:3px}
+@media (min-width:1101px){
+body:has(#dir:checked) .dir{translate:-100% 0;visibility:hidden}
+body:has(#dir:checked) .scr{left:0}
+body:has(#dir:checked) :is(.show){display:inline}body:has(#dir:checked) .hide{display:none}
+body:has(#dir:checked) .art{padding-left:clamp(60px,10vw,190px)}
 }
-
-/* 左栏：知识库目录 */
-.side {
-  min-height: 0;
-  padding: 12px 10px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  background: var(--side);
-  border-right: 1px solid var(--line);
+.art{display:none;grid-template-columns:minmax(0,1fr) var(--sw);column-gap:clamp(28px,3.6vw,64px);padding:0 0 0 clamp(20px,3.4vw,60px);timeline-scope:--s1,--s2,--s3,--s4;min-height:100%;scroll-margin-top:120px}
+.txt{max-width:700px;width:100%;justify-self:center;padding:16px 0 0}
+.kd{font-size:14px;color:var(--mu)}
+h1{font-size:clamp(32px,3vw,44px);line-height:1.25;margin-top:4px;text-wrap:balance}
+/* 大纲：一根横丝，几节就几颗，读到哪节哪颗大 */
+.line{position:sticky;z-index:3;top:0;margin:14px -14px 0;padding:6px 14px 12px;background:linear-gradient(var(--g) 86%,#d8dedf00)}
+.line::before{content:"";position:absolute;left:0;right:0;top:11px;height:34px;background:url(assets/strand-l.webp) 12% 50%/auto 34px repeat-x;mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent)}
+.line ol{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.line a{display:flex;flex-direction:column;align-items:center;font-size:15px;line-height:24px;color:var(--mu);animation:cur linear both;animation-duration:auto!important}
+.line img{width:44px;height:44px;margin-bottom:4px;scale:.44;animation:big linear;animation-duration:auto!important;transition:scale var(--t)}
+.line a:hover{color:var(--tx)}
+@keyframes big{0%{scale:.44}4%,96%{scale:1}100%{scale:.44}}
+@keyframes cur{0%{color:#40564d}4%,96%{color:#142a22}100%{color:#40564d}}
+@supports not (animation-timeline:view()){.line img{animation:none}.line a{animation:none}.line li:first-child img{scale:1}}
+section{padding-top:26px}
+section h2{font-size:22px;line-height:1.4;margin-bottom:8px}
+section p{font-size:17px;line-height:1.85;margin-bottom:14px;text-wrap:pretty}
+section p a{text-decoration:underline;text-decoration-thickness:1.4px;text-underline-offset:5px;color:var(--am);font-weight:500}
+section p a:hover{background:#8c4300;color:#fff;text-decoration-color:transparent}
+figure{margin:10px 0 18px}
+.curve{display:block;width:100%;height:auto;overflow:visible}
+.curve .ax{stroke:#b4bfbd;stroke-width:1}
+.curve .ln{fill:none;stroke:#22302c;stroke-width:1.6}
+.curve text{font-size:14px;fill:#40564d;font-variant-numeric:tabular-nums}
+.curve .v{fill:#142a22;font-weight:600;font-size:16px}
+figcaption{font-size:14px;color:var(--mu);padding-left:46px}
+.split{display:grid}
+.split div{min-width:0;padding:10px 0 11px clamp(8px,.8vw,12px);color:#fff}
+.split b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.split span{display:block;font-size:14px;line-height:20px}
+.split .a{background:#aab6b4;color:#142a22}.split .b{background:#0f3d2a;box-shadow:-2px 0 var(--g),2px 0 var(--g)}.split .c{background:#3e6653}
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px;line-height:22px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #9fadaa;font-weight:400}
+thead th{font-size:14px;color:var(--mu);border-bottom:1.6px solid #22302c}
+td{text-wrap:balance}
+tbody th{font-weight:600;white-space:nowrap}
+.three td:nth-child(2),.three td:nth-child(3){white-space:nowrap}
+.num td,.num thead th+th{font-size:17px;text-align:right;padding-right:6px}
+.num thead th+th{font-size:14px}
+.todo{counter-reset:left;margin-bottom:6px}
+.todo li{position:relative;border-bottom:1px solid #b4bfbd}
+.todo li:has(input:not(:checked)){counter-increment:left}
+.todo input{position:absolute;left:0;top:10px;width:30px;height:30px;appearance:none;cursor:pointer;background:url(assets/l2.webp) 50%/100% 100% no-repeat;border-radius:50%;transition:background-size var(--t) var(--ease)}
+.todo input:checked{background-size:8px 8px}
+.todo label{display:block;text-wrap:pretty;padding:12px 0 12px 44px;font-size:17px;line-height:26px}
+.todo input:checked+label{color:var(--mu);text-decoration:line-through}
+.left{font-size:15px;color:var(--mu)}
+.cnt::before{content:counter(left)}
+.none{display:none}
+section:not(:has(.todo input:not(:checked))) .left .some{display:none}section:not(:has(.todo input:not(:checked))) .left .none{display:inline}
+textarea{display:block;width:100%;min-height:104px;margin:10px 0 0;padding:12px 0;border:0;border-top:1px solid #9fadaa;background:none;font-size:17px;line-height:1.85;resize:none;field-sizing:content;caret-color:var(--am)}
+textarea::placeholder{color:#4c6158;opacity:1}
+.art section:last-of-type{min-height:calc(100vh - 148px)}
+/* 右边：谁提到了这条；下面是真网的一角 */
+.side{position:sticky;top:0;height:calc(100vh - 64px);padding:18px 22px 0 0;clip-path:inset(0 0 0 -60px)}
+.side h2{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;line-height:30px;padding-bottom:4px;border-bottom:1.6px solid #22302c}
+.side h2 a{font-size:14px;font-weight:400;color:var(--mu);text-decoration:underline;text-underline-offset:4px}
+.side h2 a:hover{color:var(--tx)}
+.ment{position:relative;z-index:2}
+.ment a{display:block;padding:7px 0 8px;border-bottom:1px solid #b4bfbd}
+.ment b{display:block;font-size:15px;line-height:21px}
+.ment span{display:block;font-size:14px;line-height:20px;color:var(--mu);text-wrap:pretty}
+.ment a:hover b{text-decoration:underline;text-underline-offset:4px}
+/* --u 是照片一个像素画多大：列表越长网越小，左边不出栏 */
+.ws{mask-image:linear-gradient(90deg,transparent 19%,#000 25%)}
+.wb{--u:min(var(--sw)/580,(100vh - 178px - var(--m)*var(--mh,70px))/520,.86px);position:absolute;right:calc(-653*var(--u) + 34px);bottom:calc(-507*var(--u) + 44px);width:calc(1600*var(--u));height:calc(1000*var(--u))}
+.ws,.wb svg{position:absolute;inset:0;width:100%;height:100%}
+.ws{opacity:.6}
+.wb path{fill:none;stroke:#142a22;stroke-width:3}
+.wd,.hub{position:absolute;width:calc(var(--d)*var(--u));height:calc(var(--d)*var(--u));translate:-50% -50%;transition:scale var(--t) var(--ease)}
+.wd img{width:100%;height:100%}.wd::before{content:"";position:absolute;inset:-9px;border-radius:50%}
+.hub{left:59.19%;top:49.3%}
+@media (max-width:1380px){.n{--mh:80px}}
+@media (max-width:1100px){
+.n{--dw:0px;--sw:270px;--mh:75px}
+.tog{z-index:21;left:326px;top:12px}
+.dir{top:64px}
+.dir{width:262px;background:var(--g);box-shadow:0 0 0 1px #9fadaa;translate:-101% 0;visibility:hidden}
+body:has(#dir:checked) .dir{translate:0 0;visibility:visible}
+.hide{display:none}.show{display:inline}
+body:has(#dir:checked) .show{display:none}body:has(#dir:checked) .hide{display:inline}
 }
-.find {
-  height: 32px;
-  margin-bottom: 8px;
-  padding: 0 6px 0 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: var(--r);
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--faint);
-}
-.find .kbd { margin-left: auto; }
-.nav {
-  height: 28px;
-  padding: 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: var(--r-sm);
-  color: var(--muted);
-  white-space: nowrap;
-}
-.nav:hover { background: var(--side-2); color: var(--ink); }
-.nav .n { margin-left: auto; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--faint); }
-.sec {
-  height: 28px;
-  margin-top: 10px;
-  padding: 0 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.fold {
-  height: 28px;
-  padding: 0 8px 0 4px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: var(--r-sm);
-  color: var(--ink);
-  font-weight: 500;
-  white-space: nowrap;
-}
-.fold:hover { background: var(--side-2); }
-.fold > svg.i.xs { color: var(--faint); }
-.fold .f.m { color: var(--accent); }
-.fold .f.e { color: var(--green); }
-.fold .f.l { color: var(--amber); }
-.fold .n { margin-left: auto; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--faint); font-weight: 400; }
-.notes { display: grid; gap: 1px; margin-bottom: 2px; }
-.note {
-  height: 28px;
-  padding: 0 8px 0 26px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: var(--r-sm);
-  color: var(--muted);
-  white-space: nowrap;
-}
-.note svg.i { color: var(--faint); }
-.note:hover { background: var(--side-2); color: var(--ink); }
-.note.on {
-  background: var(--bg);
-  color: var(--ink);
-  font-weight: 500;
-  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(20 20 19 / 0.05);
-}
-.note.on svg.i { color: var(--accent); }
-.side-foot {
-  margin-top: auto;
-  height: 32px;
-  padding: 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: var(--fs-12);
-  white-space: nowrap;
-}
-.side-foot .dot { width: 6px; height: 6px; background: var(--green); }
-.side-foot .mono { margin-left: auto; color: var(--faint); }
-
-/* 中栏：笔记正文 */
-.doc {
-  min-height: 0;
-  padding: 26px 0 0;
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-  background: var(--bg);
-}
-.page { width: 728px; }
-.eyebrow {
-  height: 20px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--faint);
-  font-size: var(--fs-12);
-  white-space: nowrap;
-}
-.eyebrow .dot { width: 6px; height: 6px; }
-h1 {
-  margin: 6px 0 14px;
-  color: var(--ink);
-  font-size: var(--fs-28);
-  line-height: 36px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-}
-.props {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 24px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-}
-.prop {
-  height: 30px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-}
-.prop .k {
-  width: 84px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--faint);
-}
-.prop .v { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
-.prop a.v {
-  height: 24px;
-  padding: 0 8px;
-  margin-left: -8px;
-  border-radius: var(--r-sm);
-  color: var(--accent);
-  font-weight: 500;
-}
-.prop a.v:hover { background: var(--accent-tint); }
-.prop .v .mono { font-size: var(--fs-13); }
-
-h2 {
-  margin: 18px 0 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-  font-size: var(--fs-16);
-  line-height: 24px;
-  font-weight: 600;
-}
-h2 .no { color: var(--faint); font-family: var(--font-mono); font-size: var(--fs-12); font-weight: 500; }
-.prose p {
-  color: var(--text);
-  font-size: var(--fs-14);
-  line-height: 24px;
-}
-.prose p + p { margin-top: 8px; }
-.callout {
-  padding: 10px 16px 10px 14px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--r) var(--r) 0;
-  background: var(--accent-tint);
-}
-.prose .callout p { color: var(--ink); }
-.callout b { color: var(--accent-ink); font-weight: 600; margin-right: 6px; }
-
-.tbl {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  overflow: hidden;
-  font-size: var(--fs-13);
-}
-.tbl th {
-  height: 32px;
-  padding: 0 12px;
-  background: var(--sunk);
-  border-bottom: 1px solid var(--line);
-  color: var(--faint);
-  font-size: var(--fs-12);
-  font-weight: 500;
-  text-align: left;
-  white-space: nowrap;
-}
-.tbl td {
-  height: 38px;
-  padding: 0 12px;
-  border-bottom: 1px solid var(--line);
-  color: var(--text);
-  white-space: nowrap;
-}
-.tbl tr:last-child td { border-bottom: 0; }
-.tbl tr.cur td { background: #F7F9FE; }
-.tbl .sys { color: var(--ink); font-weight: 600; }
-.tbl .num { font-family: var(--font-mono); color: var(--ink); }
-.tbl .u { color: var(--faint); font-size: var(--fs-12); margin-left: 3px; }
-.bar {
-  width: 56px;
-  height: 4px;
-  margin-left: 10px;
-  display: inline-block;
-  vertical-align: middle;
-  border-radius: 2px;
-  background: var(--track);
-  overflow: hidden;
-}
-.bar i { display: block; height: 100%; border-radius: 2px; background: var(--accent); }
-.tbl-cap {
-  margin-top: 6px;
-  color: var(--faint);
-  font-size: var(--fs-12);
-  white-space: nowrap;
-}
-
-/* 右栏：大纲、反向链接、局部图谱 */
-.aside {
-  min-height: 0;
-  padding: 16px 16px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  border-left: 1px solid var(--line);
-  background: var(--bg);
-}
-.ahead {
-  height: 24px;
-  margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.ahead .cap { display: inline-flex; align-items: center; gap: 6px; }
-.ahead .n { margin-left: auto; color: var(--faint); font-family: var(--font-mono); font-size: var(--fs-12); }
-.ol { display: grid; gap: 1px; }
-.ol a {
-  height: 28px;
-  padding: 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: var(--r-sm);
-  color: var(--muted);
-  white-space: nowrap;
-}
-.ol a .mono { color: var(--faint); }
-.ol a:hover { background: var(--side); color: var(--ink); }
-.ol a.on { background: var(--side); color: var(--ink); font-weight: 500; box-shadow: inset 2px 0 0 var(--accent); }
-.bls { display: grid; gap: 8px; }
-.bl {
-  display: block;
-  padding: 9px 12px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--bg);
-}
-.bl:hover { border-color: var(--line-2); background: var(--sunk); }
-.bl-h {
-  height: 22px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--ink);
-  font-weight: 500;
-  white-space: nowrap;
-}
-.bl-h .dot { width: 6px; height: 6px; }
-.bl-h .fd { margin-left: auto; color: var(--faint); font-size: var(--fs-12); font-weight: 400; }
-.bl p { margin-top: 3px; color: var(--muted); font-size: var(--fs-13); line-height: 20px; }
-.mini {
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--sunk);
-}
-.mini svg { display: block; width: 100%; height: 132px; }
-.mini-foot {
-  height: 34px;
-  padding: 0 4px 0 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: var(--fs-12);
-  white-space: nowrap;
-}
-.mini-foot span { display: inline-flex; align-items: center; gap: 5px; }
-.mini-foot .dot { width: 6px; height: 6px; }
-.mini-foot a {
-  height: 28px;
-  margin-left: auto;
-  padding: 0 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  border-radius: var(--r-sm);
-  color: var(--accent);
-  font-weight: 500;
-}
-.mini-foot a:hover { background: var(--accent-tint); }
-.wb {
-  height: 56px;
-  padding: 0 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--bg);
-}
-.wb:hover { border-color: var(--line-2); background: var(--sunk); }
-.wb .ico { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--accent-tint); color: var(--accent); }
-.wb div { display: grid; line-height: 18px; white-space: nowrap; }
-.wb b { color: var(--ink); font-weight: 500; }
-.wb small { color: var(--faint); font-size: var(--fs-12); }
-.wb > svg.i { margin-left: auto; color: var(--faint); }
+body:is(:has(#n1:target,#n1 :target),:not(:has(.art:target,.art :target))) #n1{display:grid}body:is(:has(#n1:target,#n1 :target),:not(:has(.art:target,.art :target))) .dir a[href="#n1"]{color:var(--tx);font-weight:600}body:is(:has(#n1:target,#n1 :target),:not(:has(.art:target,.art :target))) .dir a[href="#n1"] img{filter:none;scale:1.25}body:is(:has(#n1:target,#n1 :target),:not(:has(.art:target,.art :target))) .dir a[href="#n1"]::after{opacity:1}
+body:is(:has(#n2:target,#n2 :target)) #n2{display:grid}body:is(:has(#n2:target,#n2 :target)) .dir a[href="#n2"]{color:var(--tx);font-weight:600}body:is(:has(#n2:target,#n2 :target)) .dir a[href="#n2"] img{filter:none;scale:1.25}body:is(:has(#n2:target,#n2 :target)) .dir a[href="#n2"]::after{opacity:1}
+body:is(:has(#n3:target,#n3 :target)) #n3{display:grid}body:is(:has(#n3:target,#n3 :target)) .dir a[href="#n3"]{color:var(--tx);font-weight:600}body:is(:has(#n3:target,#n3 :target)) .dir a[href="#n3"] img{filter:none;scale:1.25}body:is(:has(#n3:target,#n3 :target)) .dir a[href="#n3"]::after{opacity:1}
+body:is(:has(#n4:target,#n4 :target)) #n4{display:grid}body:is(:has(#n4:target,#n4 :target)) .dir a[href="#n4"]{color:var(--tx);font-weight:600}body:is(:has(#n4:target,#n4 :target)) .dir a[href="#n4"] img{filter:none;scale:1.25}body:is(:has(#n4:target,#n4 :target)) .dir a[href="#n4"]::after{opacity:1}
+body:is(:has(#n5:target,#n5 :target)) #n5{display:grid}body:is(:has(#n5:target,#n5 :target)) .dir a[href="#n5"]{color:var(--tx);font-weight:600}body:is(:has(#n5:target,#n5 :target)) .dir a[href="#n5"] img{filter:none;scale:1.25}body:is(:has(#n5:target,#n5 :target)) .dir a[href="#n5"]::after{opacity:1}
+body:is(:has(#n6:target,#n6 :target)) #n6{display:grid}body:is(:has(#n6:target,#n6 :target)) .dir a[href="#n6"]{color:var(--tx);font-weight:600}body:is(:has(#n6:target,#n6 :target)) .dir a[href="#n6"] img{filter:none;scale:1.25}body:is(:has(#n6:target,#n6 :target)) .dir a[href="#n6"]::after{opacity:1}
+body:is(:has(#n7:target,#n7 :target)) #n7{display:grid}body:is(:has(#n7:target,#n7 :target)) .dir a[href="#n7"]{color:var(--tx);font-weight:600}body:is(:has(#n7:target,#n7 :target)) .dir a[href="#n7"] img{filter:none;scale:1.25}body:is(:has(#n7:target,#n7 :target)) .dir a[href="#n7"]::after{opacity:1}
+body:is(:has(#n8:target,#n8 :target)) #n8{display:grid}body:is(:has(#n8:target,#n8 :target)) .dir a[href="#n8"]{color:var(--tx);font-weight:600}body:is(:has(#n8:target,#n8 :target)) .dir a[href="#n8"] img{filter:none;scale:1.25}body:is(:has(#n8:target,#n8 :target)) .dir a[href="#n8"]::after{opacity:1}
+body:is(:has(#n9:target,#n9 :target)) #n9{display:grid}body:is(:has(#n9:target,#n9 :target)) .dir a[href="#n9"]{color:var(--tx);font-weight:600}body:is(:has(#n9:target,#n9 :target)) .dir a[href="#n9"] img{filter:none;scale:1.25}body:is(:has(#n9:target,#n9 :target)) .dir a[href="#n9"]::after{opacity:1}
+body:is(:has(#n10:target,#n10 :target)) #n10{display:grid}body:is(:has(#n10:target,#n10 :target)) .dir a[href="#n10"]{color:var(--tx);font-weight:600}body:is(:has(#n10:target,#n10 :target)) .dir a[href="#n10"] img{filter:none;scale:1.25}body:is(:has(#n10:target,#n10 :target)) .dir a[href="#n10"]::after{opacity:1}
+body:is(:has(#n11:target,#n11 :target)) #n11{display:grid}body:is(:has(#n11:target,#n11 :target)) .dir a[href="#n11"]{color:var(--tx);font-weight:600}body:is(:has(#n11:target,#n11 :target)) .dir a[href="#n11"] img{filter:none;scale:1.25}body:is(:has(#n11:target,#n11 :target)) .dir a[href="#n11"]::after{opacity:1}
+body:is(:has(#n12:target,#n12 :target)) #n12{display:grid}body:is(:has(#n12:target,#n12 :target)) .dir a[href="#n12"]{color:var(--tx);font-weight:600}body:is(:has(#n12:target,#n12 :target)) .dir a[href="#n12"] img{filter:none;scale:1.25}body:is(:has(#n12:target,#n12 :target)) .dir a[href="#n12"]::after{opacity:1}
+.s1{view-timeline:--s1 block;view-timeline-inset:34% 65%}.line li:nth-child(1) img{animation-timeline:--s1}.line li:nth-child(1) a{animation-timeline:--s1}
+.s2{view-timeline:--s2 block;view-timeline-inset:34% 65%}.line li:nth-child(2) img{animation-timeline:--s2}.line li:nth-child(2) a{animation-timeline:--s2}
+.s3{view-timeline:--s3 block;view-timeline-inset:34% 65%}.line li:nth-child(3) img{animation-timeline:--s3}.line li:nth-child(3) a{animation-timeline:--s3}
+.s4{view-timeline:--s4 block;view-timeline-inset:34% 65%}.line li:nth-child(4) img{animation-timeline:--s4}.line li:nth-child(4) a{animation-timeline:--s4}
+.side:has(.ment li:nth-child(1) a:is(:hover,:focus-visible)) .wd:nth-of-type(1){scale:1.25}
+.side:has(.ment li:nth-child(2) a:is(:hover,:focus-visible)) .wd:nth-of-type(2){scale:1.25}
+.side:has(.ment li:nth-child(3) a:is(:hover,:focus-visible)) .wd:nth-of-type(3){scale:1.25}
+.side:has(.ment li:nth-child(4) a:is(:hover,:focus-visible)) .wd:nth-of-type(4){scale:1.25}
+.side:has(.ment li:nth-child(5) a:is(:hover,:focus-visible)) .wd:nth-of-type(5){scale:1.25}
+.side:has(.ment li:nth-child(6) a:is(:hover,:focus-visible)) .wd:nth-of-type(6){scale:1.25}
 </style>
 </head>
-<body>
-<svg class="defs" aria-hidden="true">
-  <symbol id="i-mark" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="6.5" height="6.5" rx="1.6"/><rect x="7" y="7" width="6.5" height="6.5" rx="1.6"/></symbol>
-  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4"/></symbol>
-  <symbol id="i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
-  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3"/></symbol>
-  <symbol id="i-share" viewBox="0 0 16 16"><path d="M8 2.5v7.5M5.2 5.2L8 2.5l2.8 2.7M3.5 9v3.5a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V9"/></symbol>
-  <symbol id="i-more" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="8" r="1" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-panel" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M10 3v10"/></symbol>
-  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M2 5a1.5 1.5 0 0 1 1.5-1.5h2.6L7.5 5h5A1.5 1.5 0 0 1 14 6.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4.5 2h5L12.5 5v8a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M6 8h4.5M6 10.5h3"/></symbol>
-  <symbol id="i-board" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="2"/><rect x="4.3" y="4.8" width="3.2" height="2.6" rx=".6"/><rect x="8.5" y="8.6" width="3.2" height="2.6" rx=".6"/><path d="M7.5 6.1h2.6v2.5"/></symbol>
-  <symbol id="i-graph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><circle cx="3.2" cy="3.8" r="1.3"/><circle cx="12.8" cy="4.3" r="1.3"/><circle cx="3.8" cy="12.6" r="1.3"/><circle cx="12.4" cy="12.4" r="1.3"/><path d="M6.5 6.7L4.2 4.7M9.7 7l2.1-1.8M6.6 9.4l-2 2.2M9.5 9.5l2 1.9"/></symbol>
-  <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 2.5l1.7 3.4 3.8.6-2.8 2.6.7 3.8L8 11.1l-3.4 1.8.7-3.8-2.8-2.6 3.8-.6z"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.1 1.3"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 16 16"><path d="M10.4 3.1l2.5 2.5-7 7H3.4v-2.5z"/><path d="M9 4.5l2.5 2.5"/></symbol>
-  <symbol id="i-link" viewBox="0 0 16 16"><path d="M7 9a2.4 2.4 0 0 0 3.4 0l2-2A2.4 2.4 0 0 0 9 3.6l-.7.7"/><path d="M9 7a2.4 2.4 0 0 0-3.4 0l-2 2A2.4 2.4 0 0 0 7 12.4l.7-.7"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.6"/><path d="M2.5 6.8h11M5.5 2v3M10.5 2v3"/></symbol>
-  <symbol id="i-hash" viewBox="0 0 16 16"><path d="M6 2.5l-1 11M11 2.5l-1 11M2.8 6h10.4M2.3 10h10.4"/></symbol>
-  <symbol id="i-status" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3.5 8h9"/></symbol>
-  <symbol id="i-fit" viewBox="0 0 16 16"><path d="M2.5 6V3.5a1 1 0 0 1 1-1H6M10 2.5h2.5a1 1 0 0 1 1 1V6M13.5 10v2.5a1 1 0 0 1-1 1H10M6 13.5H3.5a1 1 0 0 1-1-1V10"/></symbol>
-  <symbol id="i-cursor" viewBox="0 0 16 16"><path d="M3.5 2.5l9 4.7-3.9 1.3-1.4 3.9z"/></symbol>
-  <symbol id="i-card" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M4.6 6.5h5M4.6 9.5h6.8"/></symbol>
-  <symbol id="i-connect" viewBox="0 0 16 16"><circle cx="3.6" cy="12.4" r="1.6"/><circle cx="12.4" cy="3.6" r="1.6"/><path d="M5 11.2c3.3-.2 2.6-6.2 6-6.4"/></symbol>
-  <symbol id="i-group" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5" stroke-dasharray="2.4 2.1"/><rect x="5.2" y="5.2" width="5.6" height="5.6" rx="1.1"/></symbol>
-  <symbol id="i-zoom" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3M5.3 7h3.4M7 5.3v3.4"/></symbol>
-  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.8 8.4l2.8 2.8 5.6-6.4"/></symbol>
-  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></symbol>
-  <symbol id="i-sort" viewBox="0 0 16 16"><path d="M3 4.5h10M5 8h6M7 11.5h2"/></symbol>
-  <symbol id="i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2.4"/></symbol>
-  <symbol id="i-back" viewBox="0 0 16 16"><path d="M6 3.5L3 6.5l3 3"/><path d="M3 6.5h6.5a3 3 0 0 1 0 6H8"/></symbol>
-  <symbol id="i-outline" viewBox="0 0 16 16"><path d="M3 4h10M5.5 8H13M5.5 12H13"/></symbol>
-  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z"/></symbol>
-  <symbol id="i-hand" viewBox="0 0 16 16"><path d="M5.5 8.5V4a1 1 0 0 1 2 0v3.5M7.5 7V3a1 1 0 0 1 2 0v4M9.5 7V4a1 1 0 0 1 2 0v5c0 2.8-1.8 4.5-4.2 4.5-1.6 0-2.7-.8-3.6-2.2L2.4 9.2a1 1 0 0 1 1.6-1.1l1.5 1.4"/></symbol>
-  <symbol id="i-filter" viewBox="0 0 16 16"><path d="M2.5 3.5h11l-4.2 5v4l-2.6 1.2V8.5z"/></symbol>
-</svg>
-<header class="top">
-  <nav class="crumb" aria-label="当前路径">
-    <span class="ws"><svg class="i"><use href="#i-mark"/></svg></span>
-    <a href="01-note.html">固态电池电解质研究</a>
-    <svg class="i xs sep"><use href="#i-chev"/></svg>
-    <a href="01-note.html">材料机理</a>
-    <svg class="i xs sep"><use href="#i-chev"/></svg>
-    <span class="cur">固态电解质界面阻抗衰减机制</span>
-  </nav>
-  <nav class="views" aria-label="视图">
-    <a class="on" href="01-note.html"><span class="no">01</span>文献笔记</a>
-    <a href="02-canvas.html"><span class="no">02</span>推演白板</a>
-    <a href="03-graph.html"><span class="no">03</span>知识图谱</a>
-  </nav>
-  <div class="acts">
-    <span class="saved"><span class="dot"></span>本地已保存</span>
-    <button class="ib" aria-label="搜索"><svg class="i"><use href="#i-search"/></svg></button>
-    <button class="ib" aria-label="分享"><svg class="i"><use href="#i-share"/></svg></button>
-    <button class="ib" aria-label="右栏"><svg class="i"><use href="#i-panel"/></svg></button>
-    <button class="ib" aria-label="更多"><svg class="i"><use href="#i-more"/></svg></button>
-  </div>
-</header>
-
-<div class="body">
-  <aside class="side">
-    <div class="find"><svg class="i sm"><use href="#i-search"/></svg>搜索笔记与白板<span class="kbd">⌘K</span></div>
-    <a class="nav" href="01-note.html"><svg class="i sm"><use href="#i-pen"/></svg>今日速记</a>
-    <a class="nav" href="01-note.html"><svg class="i sm"><use href="#i-star"/></svg>收藏<span class="n">3</span></a>
-    <a class="nav" href="01-note.html"><svg class="i sm"><use href="#i-clock"/></svg>最近编辑</a>
-
-    <div class="sec"><span class="cap">知识库</span><span class="cap">12 篇</span></div>
-    <a class="fold" href="01-note.html"><svg class="i xs"><use href="#i-down"/></svg><svg class="i sm f m"><use href="#i-folder"/></svg>材料机理<span class="n">5</span></a>
-    <div class="notes">
-      <a class="note on" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>固态电解质界面阻抗衰减机制</a>
-      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>空间电荷层效应</a>
-      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>界面副反应与分解产物</a>
-      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>锂枝晶与临界电流密度</a>
-      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>缓冲层改性方案</a>
-    </div>
-    <a class="fold" href="01-note.html"><svg class="i xs"><use href="#i-down"/></svg><svg class="i sm f e"><use href="#i-folder"/></svg>实验记录<span class="n">4</span></a>
-    <div class="notes">
-      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>EIS 等效电路拟合</a>
-      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>循环阻抗增长曲线</a>
-      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>冷压致密度对照</a>
-      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>包覆对照实验计划</a>
-    </div>
-    <a class="fold" href="01-note.html"><svg class="i xs"><use href="#i-down"/></svg><svg class="i sm f l"><use href="#i-folder"/></svg>文献摘录<span class="n">3</span></a>
-    <div class="notes">
-      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>三类电解质电导率对照</a>
-      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>卤化物高压稳定性摘录</a>
-      <a class="note" href="01-note.html"><svg class="i sm"><use href="#i-doc"/></svg>LLZO 界面润湿摘录</a>
-    </div>
-
-    <div class="sec"><span class="cap">白板</span><span class="cap">1 张</span></div>
-    <a class="nav" href="02-canvas.html"><svg class="i sm"><use href="#i-board"/></svg>界面阻抗衰减推演画布</a>
-
-    <div class="side-foot"><span class="dot"></span>本地库 · 离线可用<span class="mono">12 / 12</span></div>
-  </aside>
-
-  <main class="doc">
-    <article class="page">
-      <div class="eyebrow"><span class="dot m"></span>材料机理 · 创建于 2026-11-18 · 摘要视图 · 约 520 字</div>
-      <h1>固态电解质界面阻抗衰减机制</h1>
-      <div class="props">
-        <div class="prop"><span class="k"><svg class="i sm"><use href="#i-status"/></svg>状态</span><span class="v"><span class="chip warn"><span class="dot l"></span>评审中</span></span></div>
-        <div class="prop"><span class="k"><svg class="i sm"><use href="#i-graph"/></svg>关联图谱</span><a class="v" href="03-graph.html">6 节点<svg class="i xs"><use href="#i-chev"/></svg></a></div>
-        <div class="prop"><span class="k"><svg class="i sm"><use href="#i-cal"/></svg>更新</span><span class="v"><span class="mono">2026-12-05</span></span></div>
-        <div class="prop"><span class="k"><svg class="i sm"><use href="#i-hash"/></svg>标签</span><span class="v"><span class="chip">硫化物</span><span class="chip">EIS</span><span class="chip">缓冲层</span></span></div>
-      </div>
-
-      <div class="prose">
-        <h2 id="s1"><span class="no">01</span>观察</h2>
-        <p>第 12 批 Li₆PS₅Cl / NCM811 全固态电池在 25 °C、0.1 C 下循环，100 圈后界面阻抗由 38 升至 118 Ω·cm²（3.1×），而电解质本体电导率几乎不变。原始曲线见 <a class="wl" href="01-note.html">[[循环阻抗增长曲线]]</a>，分解方法见 <a class="wl" href="01-note.html">[[EIS 等效电路拟合]]</a>。</p>
-
-        <h2 id="s2"><span class="no">02</span>核心假设</h2>
-        <div class="callout"><p><b>重点</b>衰减主要由正极侧副反应层持续增厚驱动（约 72%），点接触失效为次要因素（约 28%）。机理依据见 <a class="wl" href="01-note.html">[[界面副反应与分解产物]]</a> 与 <a class="wl" href="01-note.html">[[空间电荷层效应]]</a>。</p></div>
-
-        <h2 id="s3"><span class="no">03</span>三类体系对比</h2>
-        <table class="tbl">
-          <thead><tr><th style="width:84px">体系</th><th style="width:128px">代表材料</th><th style="width:170px">室温电导率</th><th style="width:118px">初始 R_int</th><th>主要衰减诱因</th></tr></thead>
-          <tbody>
-            <tr class="cur"><td class="sys">硫化物</td><td>Li₆PS₅Cl</td><td><span class="num">2.5</span><span class="u">mS/cm</span><span class="bar"><i style="width:100%"></i></span></td><td><span class="num">38</span><span class="u">Ω·cm²</span></td><td>高压正极侧氧化分解</td></tr>
-            <tr><td class="sys">氧化物</td><td>LLZO（Ta 掺杂）</td><td><span class="num">0.6</span><span class="u">mS/cm</span><span class="bar"><i style="width:24%"></i></span></td><td><span class="num">420</span><span class="u">Ω·cm²</span></td><td>刚性点接触、表面 Li₂CO₃ 层</td></tr>
-            <tr><td class="sys">卤化物</td><td>Li₃InCl₆</td><td><span class="num">1.1</span><span class="u">mS/cm</span><span class="bar"><i style="width:44%"></i></span></td><td><span class="num">86</span><span class="u">Ω·cm²</span></td><td>负极侧还原、对锂不稳定</td></tr>
-          </tbody>
-        </table>
-        <p class="tbl-cap">数据整理自 <a class="wl" href="01-note.html">[[三类电解质电导率对照]]</a>，均为 25 °C 文献中位值；蓝底为本课题体系。</p>
-        <p style="margin-top:8px">硫化物体系初始界面阻抗最低，但衰减最快；氧化物的问题在初始接触而非循环增长，卤化物则受限于负极侧稳定性。</p>
-
-        <h2 id="s4"><span class="no">04</span>推演与下一步</h2>
-        <p>已在 <a class="wl" href="02-canvas.html">[[界面阻抗衰减推演画布]]</a> 上把失效路径与改性方案并排推演：优先尝试 5 nm LiNbO₃ 包覆，目标是 100 圈增幅压到 1.5× 以内，方案与对照实验见 <a class="wl" href="01-note.html">[[缓冲层改性方案]]</a>。</p>
-      </div>
-    </article>
-  </main>
-
-  <aside class="aside">
-    <section>
-      <div class="ahead"><span class="cap"><svg class="i sm"><use href="#i-outline"/></svg>大纲</span><span class="n">4</span></div>
-      <nav class="ol">
-        <a href="#s1"><span class="mono">01</span>观察</a>
-        <a class="on" href="#s2"><span class="mono">02</span>核心假设</a>
-        <a href="#s3"><span class="mono">03</span>三类体系对比</a>
-        <a href="#s4"><span class="mono">04</span>推演与下一步</a>
-      </nav>
-    </section>
-
-    <section>
-      <div class="ahead"><span class="cap"><svg class="i sm"><use href="#i-back"/></svg>反向链接</span><span class="n">3 处</span></div>
-      <div class="bls">
-        <a class="bl" href="01-note.html">
-          <div class="bl-h"><span class="dot m"></span>缓冲层改性方案<span class="fd">材料机理</span></div>
-          <p>选材依据见 <mark>[[固态电解质界面阻抗衰减机制]]</mark> 中的副反应分析。</p>
-        </a>
-        <a class="bl" href="01-note.html">
-          <div class="bl-h"><span class="dot e"></span>EIS 等效电路拟合<span class="fd">实验记录</span></div>
-          <p>拟合结果用于验证 <mark>[[固态电解质界面阻抗衰减机制]]</mark> 的核心假设。</p>
-        </a>
-        <a class="bl" href="01-note.html">
-          <div class="bl-h"><span class="dot e"></span>循环阻抗增长曲线<span class="fd">实验记录</span></div>
-          <p>曲线趋势与 <mark>[[固态电解质界面阻抗衰减机制]]</mark> 的预测一致。</p>
-        </a>
-      </div>
-    </section>
-
-    <section>
-      <div class="ahead"><span class="cap"><svg class="i sm"><use href="#i-graph"/></svg>局部图谱</span><span class="n">一跳 6</span></div>
-      <div class="mini">
-        <svg viewBox="0 0 246 132" aria-label="局部图谱：本笔记与 6 个一跳节点">
-          <g stroke="#1D4ED8" stroke-opacity=".45" stroke-width="1.4">
-            <line x1="123" y1="66" x2="58" y2="34"/>
-            <line x1="123" y1="66" x2="120" y2="18"/>
-            <line x1="123" y1="66" x2="186" y2="30"/>
-            <line x1="123" y1="66" x2="206" y2="78"/>
-            <line x1="123" y1="66" x2="160" y2="114"/>
-            <line x1="123" y1="66" x2="52" y2="102"/>
-          </g>
-          <circle cx="123" cy="66" r="17" fill="#1D4ED8" fill-opacity=".12"/>
-          <circle cx="123" cy="66" r="10" fill="#1D4ED8"/>
-          <circle cx="123" cy="66" r="3.5" fill="#FFFFFF"/>
-          <g stroke-width="2" fill="#FFFFFF">
-            <circle cx="58" cy="34" r="6" stroke="#1D4ED8"/>
-            <circle cx="120" cy="18" r="6" stroke="#1D4ED8"/>
-            <circle cx="186" cy="30" r="6" stroke="#1D4ED8"/>
-            <circle cx="206" cy="78" r="6" stroke="#15803D"/>
-            <circle cx="160" cy="114" r="6" stroke="#15803D"/>
-            <circle cx="52" cy="102" r="6" stroke="#B45309"/>
-          </g>
-        </svg>
-        <div class="mini-foot">
-          <span><span class="dot m"></span>3</span>
-          <span><span class="dot e"></span>2</span>
-          <span><span class="dot l"></span>1</span>
-          <a href="03-graph.html">打开知识图谱<svg class="i xs"><use href="#i-chev"/></svg></a>
-        </div>
-      </div>
-    </section>
-    <section>
-      <div class="ahead"><span class="cap"><svg class="i sm"><use href="#i-board"/></svg>出现在白板</span><span class="n">1</span></div>
-      <a class="wb" href="02-canvas.html"><span class="ico"><svg class="i"><use href="#i-board"/></svg></span><div><b>界面阻抗衰减推演画布</b><small>6 张卡片 · 7 条连线</small></div><svg class="i sm"><use href="#i-chev"/></svg></a>
-    </section>
-  </aside>
-</div>
+<body class="light n">
+<header class="bar"><span class="logo"><svg viewBox="0 0 205 100" fill="currentColor" role="img" aria-label="构图"><path d="M34.4 9.6V17.8V25.8H38.6H42.6V27.8V29.6H38.4L34.4 29.8V39.8L34.6 49.6L38.2 49.8H42V51.6V53.4H38.2H34.4V70Q34.4 86.6 34.2 88.2Q33.8 89.8 33.2 90.6Q32.8 91.6 32 92.4Q31.2 93.4 30 94Q28.8 94.6 27.2 94.6L25.8 94.8V62.2V29.8H18.6H11.4L11.2 29.2Q11.2 28.8 11.2 27.4V26H18.6L25.8 25.8V17.8V9.6H30.2ZM63.6 20.2Q61.4 26.4 61.4 26.5Q61.4 26.6 71.8 26.6H82.4V25.8V25.2H86.6H91V55.4Q91 85.6 90.8 86.6Q90.6 87.6 90 89.2Q89.6 90.6 88.3 91.8Q87 93 85.9 93.4Q84.8 93.8 83.6 93.8H82.4V62.2V30.4H70.6L58.8 30.6L57.6 32.4Q56.2 34.2 54.4 37Q52.4 39.8 50 42.8Q47.8 45.4 46.2 47.4Q45 48.8 44.2 48.8Q43.6 48.6 43.6 48.6Q43.6 48.4 45.2 44.6Q46.8 41.2 49.4 34.8Q52 28.4 52.2 27.6Q52.6 26.6 52.7 26.5Q52.8 26.4 55.3 18.7Q57.8 11 57.9 10.8Q58 10.6 58 10.6Q58.2 10.6 61.9 12.1Q65.6 13.6 65.7 13.8Q65.8 14 63.6 20.2ZM64.2 43.8Q60.2 53.4 60 53.8Q59.6 55 58.3 58Q57 61 56.6 61.8Q55.2 65.6 55.2 65.8Q55.4 65.8 62.4 65.3Q69.4 64.8 69.5 64.6Q69.6 64.4 68.8 61.8Q68 59.4 66.8 56.8Q65.6 54.2 64.7 53Q63.8 51.8 64.2 51.2L64.6 50.4L65.4 51.4Q66 52 68.4 55Q70.6 57.8 72.4 60.4Q74.2 63 75.6 65.8Q77 68.6 77.8 70.6Q78.4 72.6 78.4 72.9Q78.4 73.2 74.7 74.1Q71 75 71 74.9Q71 74.8 70.8 71.8Q70.4 68.6 70.3 68.5Q70.2 68.4 61.8 69L53.4 69.8L52.6 70.6Q52 71.6 51 72.4Q50 73.4 49.2 73.8Q48.4 74.2 47.2 74.4Q46.2 74.4 44.8 74Q44 73.8 43.8 73.7Q43.6 73.6 43.6 73.4Q43.6 73.4 50.8 55.4L57.8 38H62.2Q66.6 38 66.6 38.1Q66.6 38.2 64.2 43.8ZM16.4 76.2Q15.4 77 14.6 77.2Q13.8 77.4 12.6 77.4L11.2 77.2V61.8Q11.2 46.4 11.3 46.2Q11.4 46 15.5 46Q19.6 46 19.9 46.2Q20.2 46.4 20.1 58.2Q20 70 19.5 71.5Q19 73 18.1 74.3Q17.2 75.6 16.4 76.2ZM126 9.6 126.2 11.4V13H153.6H180.8V11.4V9.6H185H189V49.4V89L188.2 90.2Q187.6 91.8 186.4 92.4Q185.4 93.4 183.6 94Q181.8 94.6 181.3 94.6Q180.8 94.6 180.8 91.4V88.2H153.6Q126.4 88.2 126.2 88.4Q126 88.8 125.6 89.8Q125.2 91 124.2 91.8Q123.2 92.8 122.2 93.4Q121.2 93.8 119.6 94.2L118 94.6V52.2V9.6H122ZM151 20.2 150.2 22Q149.4 23.6 148.2 25.8Q147.2 27.8 147.2 28Q147.2 28.2 155.4 28.2Q163.6 28.2 164 27.8Q164.2 27.6 165.2 26L165.8 24.6L170.4 24.8Q175 25 175.1 25.1Q175.2 25.2 174.2 27.2Q173.2 29 171.8 31.2Q170.4 33.4 168.6 35.6Q166.6 38 163.8 41L161 43.8L163 45Q165 46.2 167.4 47.6Q170.2 49 173.2 50.4Q176.4 51.8 177.2 52L177.6 52.2V57.6Q177.6 63 177.3 63Q177 63 174.4 61.6Q171.8 60.2 169.6 58.8Q167.6 57.6 165.4 56Q163.4 54.6 160.9 52.6Q158.4 50.6 157.2 49.4Q155.8 48.2 155.4 48.4Q155.4 48.4 152.2 50.6Q149.4 52.8 146 54.8Q142.2 57 138.4 58.8Q134.4 61 131.6 62.2L129 63.2L128.8 62.6Q128.6 62.2 128.6 61.2Q128.6 60.8 129.1 60.4Q129.6 60 131.8 58.4Q135.2 56 137.8 54.2Q140.4 52.2 143.2 50Q145.6 48 148.4 45.4L150.8 43.4L149.8 42.2Q148.6 41 145.8 37.6Q143 34.2 142.8 34.2Q142.6 34.2 141.2 35.8Q138.8 38.6 138.2 39.4Q136.2 41.6 133 44.4Q129.8 47.4 129.4 47.3Q129 47.2 128.8 46.8Q128.6 46.4 131 42.8Q133.2 39 135.2 35.4Q137.2 31.4 138.2 29Q139.4 26.2 140.4 23.4Q140.6 22.8 140.8 22.1Q141 21.4 141.1 20.9Q141.2 20.4 141.2 20.4Q141.4 20.2 146.2 20.2ZM145.4 32 147.6 33.8Q149.8 35.8 152 37.4Q154.4 39.4 154.6 39.4Q154.8 39.4 156 38Q157.4 36.6 158.8 34.8Q160.4 32.8 160.8 32.4Q161 32.2 160.4 32.2Q159.6 32 153.2 32ZM126.2 84.4H180.8V17H126.2ZM163.6 65.4H144.2V61.4H163.6ZM163.6 77.8H144.2V74H163.6Z"/></svg>
+</span><span class="lib">固态电池，12 条笔记</span><nav class="nav" aria-label="三屏"><a href="01-note.html" aria-current="page"><img src="assets/l2.webp" alt="">文献笔记</a><a href="02-canvas.html"><img src="assets/l2.webp" alt="">推演白板</a><a href="03-graph.html"><img src="assets/l2.webp" alt="">知识图谱</a></nav></header><input class="vh" type="checkbox" id="dir"><label class="tog" for="dir"><span class="hide">收起目录</span><span class="show">展开目录</span></label><nav class="dir" aria-label="12 条笔记"><details open><summary>材料机理 <span>5 条</span></summary><ul><li><a href="#n1"><img src="assets/l2.webp" alt="" width="24.5" height="24.5"><span>界面阻抗为什么越跑越大</span></a></li><li><a href="#n2"><img src="assets/l2.webp" alt="" width="17.3" height="17.3"><span>正极边上的副反应</span></a></li><li><a href="#n3"><img src="assets/l2.webp" alt="" width="14.1" height="14.1"><span>颗粒慢慢脱开</span></a></li><li><a href="#n5"><img src="assets/l2.webp" alt="" width="14.1" height="14.1"><span>给正极包一层 LiNbO₃</span></a></li><li><a href="#n4"><img src="assets/l2.webp" alt="" width="10.0" height="10.0"><span>锂枝晶从孔里长进来</span></a></li></ul></details><details open><summary>实验记录 <span>4 条</span></summary><ul><li><a href="#n8"><img src="assets/l2.webp" alt="" width="17.3" height="17.3"><span>冷压压到多少合适</span></a></li><li><a href="#n9"><img src="assets/l2.webp" alt="" width="17.3" height="17.3"><span>包覆对照做到第 60 圈</span></a></li><li><a href="#n6"><img src="assets/l2.webp" alt="" width="14.1" height="14.1"><span>EIS 怎么拆成三段</span></a></li><li><a href="#n7"><img src="assets/l2.webp" alt="" width="14.1" height="14.1"><span>100 圈的阻抗曲线</span></a></li></ul></details><details open><summary>文献摘录 <span>3 条</span></summary><ul><li><a href="#n10"><img src="assets/l2.webp" alt="" width="17.3" height="17.3"><span>三类电解质的电导率</span></a></li><li><a href="#n11"><img src="assets/l2.webp" alt="" width="14.1" height="14.1"><span>卤化物为什么耐高压</span></a></li><li><a href="#n12"><img src="assets/l2.webp" alt="" width="10.0" height="10.0"><span>LLZO 表面的碳酸锂</span></a></li></ul></details></nav><main class="scr"><article class="art" id="n1"><div class="txt"><header><p class="kd">材料机理，12 月 23 日周三改过，695 字</p><h1>界面阻抗为什么越跑越大</h1></header><nav class="line" aria-label="这条有 4 节"><ol style="--n:4"><li><a href="#n1-s1"><img src="assets/l2.webp" alt="">观察</a></li><li><a href="#n1-s2"><img src="assets/l2.webp" alt="">猜想</a></li><li><a href="#n1-s3"><img src="assets/l2.webp" alt="">三类电解质</a></li><li><a href="#n1-s4"><img src="assets/l2.webp" alt="">下一步</a></li></ol></nav><section class="s1" id="n1-s1"><h2>观察</h2><p>三只没包覆的电池，正极是 NCM811，电解质是 Li₆PS₅Cl，负极是锂铟合金。25 °C、0.5 C 跑了 100 圈，界面阻抗从 38 Ω·cm² 涨到 118 Ω·cm²，是开始的 3.1 倍。每 20 圈一个点，都在 <a href="#n7">100 圈的阻抗曲线</a>里。</p><figure><svg class="curve" viewBox="0 0 640 236" role="img" aria-label="界面阻抗随圈数：0 圈 38，20 圈 57，40 圈 74，60 圈 90，80 圈 105，100 圈 118"><path class="ax" d="M46 196H620"/><text x="38" y="201" text-anchor="end">0</text><path class="ax" d="M46 140H620"/><text x="38" y="145" text-anchor="end">40</text><path class="ax" d="M46 84H620"/><text x="38" y="89" text-anchor="end">80</text><path class="ax" d="M46 28H620"/><text x="38" y="33" text-anchor="end">120</text><text x="70" y="222" text-anchor="middle">0</text><text x="176" y="222" text-anchor="middle">20</text><text x="282" y="222" text-anchor="middle">40</text><text x="388" y="222" text-anchor="middle">60</text><text x="494" y="222" text-anchor="middle">80</text><text x="600" y="222" text-anchor="middle">100 圈</text><path class="ln" d="M70 142.8L176 116.2L282 92.4L388 70L494 49L600 30.8"/><image href="assets/l2.webp" x="60" y="132.8" width="20" height="20"/><text class="v" x="70" y="125.8" text-anchor="middle">38</text><image href="assets/l2.webp" x="166" y="106.2" width="20" height="20"/><text class="v" x="176" y="99.2" text-anchor="middle">57</text><image href="assets/l2.webp" x="272" y="82.4" width="20" height="20"/><text class="v" x="282" y="75.4" text-anchor="middle">74</text><image href="assets/l2.webp" x="378" y="60" width="20" height="20"/><text class="v" x="388" y="53" text-anchor="middle">90</text><image href="assets/l2.webp" x="484" y="39" width="20" height="20"/><text class="v" x="494" y="32" text-anchor="middle">105</text><image href="assets/l2.webp" x="590" y="20.8" width="20" height="20"/><text class="v" x="600" y="13.8" text-anchor="middle">118</text></svg><figcaption>界面阻抗，Ω·cm²，三只平均</figcaption></figure><p>电解质自己没怎么变。0.6 mm 厚的片子，本体电阻开始是 24 Ω·cm²，跑完是 25 Ω·cm²。涨的几乎全在界面上。本体和界面怎么分开，写在 <a href="#n6">EIS 怎么拆成三段</a>。</p></section><section class="s2" id="n1-s2"><h2>猜想</h2><p>跑完 100 圈，拿 350 MPa 重新压了一次，界面阻抗从 118 Ω·cm² 降到 95.6 Ω·cm²。压得回来的 22.4，算在<a href="#n3">颗粒慢慢脱开</a>头上；压不回来的 57.6，算在<a href="#n2">正极边上的副反应</a>头上。</p><figure class="split" style="grid-template-columns:38fr 57.6fr 22.4fr" aria-label="118 拆成 38、57.6 和 22.4"><div class="a"><b>38</b><span>原来就有</span></div><div class="b"><b>57.6</b><span>副反应，占涨的 72%</span></div><div class="c"><b>22.4</b><span>脱开，占涨的 28%</span></div></figure><p>这个拆法有个漏洞：脱开的地方不一定全压得回来，28% 可能算少了。</p><p>先治大头。<a href="#n9">包覆对照做到第 60 圈</a>，5 nm 那组是 43 Ω·cm²，没包覆的跑到同一圈是 90 Ω·cm²。</p></section><section class="s3" id="n1-s3"><h2>三类电解质</h2><table class="three"><thead><tr><th scope="col"></th><th scope="col">代表材料</th><th scope="col">室温电导率 mS/cm</th><th scope="col">好处</th><th scope="col">麻烦</th></tr></thead><tbody><tr><th scope="row">硫化物</th><td>Li₆PS₅Cl</td><td>1 到 10</td><td>软，冷压就能成片</td><td>怕高电压，遇水汽放硫化氢</td></tr><tr><th scope="row">卤化物</th><td>Li₃InCl₆</td><td>0.5 到 3</td><td>4 V 以上还稳得住</td><td>碰到锂金属会被还原</td></tr><tr><th scope="row">氧化物</th><td>掺钽 LLZO</td><td>0.1 到 1</td><td>对锂金属稳</td><td>硬，要高温烧结，表面长碳酸锂</td></tr></tbody></table><p>范围抄自<a href="#n10">三类电解质的电导率</a>。我们自己压的 Li₆PS₅Cl 是 2.5 mS/cm，落在第一行里。本体只有 24 Ω·cm²，界面有 118 Ω·cm²，眼下卡在界面。</p></section><section class="s4" id="n1-s4"><h2>下一步</h2><p>标准先写死：5 nm 那组跑到 100 圈，不超过 51 Ω·cm²，也就是开始的 1.5 倍，就算管用。</p><ul class="todo"><li><input type="checkbox" id="t1"><label for="t1">12 月 25 日周五，测第 80 圈</label></li><li><input type="checkbox" id="t2"><label for="t2">12 月 29 日周二，100 圈跑完，六只都重新压一次，再算一遍 72% 和 28%</label></li><li><input type="checkbox" id="t3"><label for="t3">2027 年 1 月 5 日周二，用 XPS 看 5 nm 那组的截面</label></li></ul><p class="left"><span class="some">还剩 <b class="cnt"></b> 件</span><span class="none">三件都做完了</span></p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:6"><h2>6 条笔记提到了这条<a href="03-graph.html#n1">在图谱里看</a></h2><ul class="ment"><li><a href="#n2"><b>正极边上的副反应</b><span>界面阻抗为什么越跑越大里算过：涨的 80 Ω·cm² 里，有 57.6 重新压紧也降不下来，先全算在它头上，占 72%。</span></a></li><li><a href="#n9"><b>包覆对照做到第 60 圈</b><span>三只没包覆，数据是现成的，见界面阻抗为什么越跑越大。</span></a></li><li><a href="#n10"><b>三类电解质的电导率</b><span>这几个范围抄进了界面阻抗为什么越跑越大的对照表。</span></a></li><li><a href="#n3"><b>颗粒慢慢脱开</b><span>界面阻抗为什么越跑越大里，重新压紧找回来的 22.4 Ω·cm² 就是这部分，占涨幅的 28%。</span></a></li><li><a href="#n6"><b>EIS 怎么拆成三段</b><span>界面阻抗为什么越跑越大里的 38 和 118 就是这么来的。</span></a></li><li><a href="#n7"><b>100 圈的阻抗曲线</b><span>原因写在界面阻抗为什么越跑越大。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L943.9 494.6L941.0 494.9L928.0 493.1L862.0 492.0L834.0 493.9L769.0 495.0L760.0 496.0L665.0 497.0L602.0 500.0L569.0 500.0L540.0 501.9L453.0 504.1L416.0 506.1L413.1 506.8L410.0 509.0"/><path d="M947.0 493.0L942.0 494.9L933.0 493.7L918.0 488.2L884.0 479.4L796.0 462.6L782.0 458.4L772.0 457.6L766.0 455.3L756.0 454.8L726.0 449.3L697.0 445.3L648.0 440.8L629.0 437.2L604.0 434.9L594.0 433.1L583.0 432.9L562.0 429.3L525.0 424.7L476.0 415.6L454.0 409.6L446.0 408.6L420.1 401.6L417.0 400.0"/><path d="M947.0 493.0L943.9 494.5L941.0 494.1L934.0 488.6L928.0 485.3L909.0 477.7L884.0 465.6L825.0 440.9L788.0 424.0L781.0 421.9L759.0 411.8L746.0 407.2L733.0 401.1L680.0 379.9L674.0 378.2L663.0 372.6L654.0 370.2L649.0 367.0L639.0 362.6L631.0 360.2L615.0 352.9L608.0 351.2L593.0 343.9L586.0 342.2L579.0 338.3L565.0 333.2L552.0 326.6L544.0 324.2L531.0 317.3L524.0 315.2L518.0 311.3L505.0 306.2L482.0 294.0L476.0 293.2L471.0 296.0"/><path d="M947.0 493.0L943.0 491.2L931.0 481.3L896.0 457.5L839.0 420.7L807.0 397.9L800.0 394.6L754.0 363.9L747.0 360.6L741.0 355.9L712.0 337.8L683.0 321.2L668.0 311.1L662.0 308.2L646.0 297.9L640.0 295.2L633.0 290.1L619.0 283.0L605.0 274.2L598.0 271.2L566.0 251.3L559.0 248.6L553.0 243.9L540.0 236.4L521.0 223.4L508.0 213.0"/><path d="M947.0 493.0L944.2 491.5L938.1 485.0L929.5 472.0L919.7 460.0L867.1 402.0L850.9 383.0L807.1 337.0L773.9 300.1L737.2 263.9L731.0 256.0L602.0 126.0"/><path d="M947.0 493.0L944.9 492.1L943.0 489.9L941.1 480.0L929.3 454.0L884.3 365.0L875.3 349.0L867.7 333.0L852.9 307.0L850.2 300.0L842.2 287.0L829.5 262.0L815.2 237.0L807.3 221.0L805.2 215.0L797.8 202.0L795.2 195.0L789.3 186.0L785.2 176.0L776.8 162.0L774.2 155.0L764.5 139.0L761.7 130.0L751.7 116.0L746.2 104.0L738.4 93.0L730.6 77.0L725.9 71.0L719.4 60.0L713.0 52.0"/></svg><a class="wd" href="#n2" aria-label="正极边上的副反应" tabindex="-1" style="left:25.625%;top:50.9%;--d:89"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n9" aria-label="包覆对照做到第 60 圈" tabindex="-1" style="left:26.0625%;top:40%;--d:89"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n10" aria-label="三类电解质的电导率" tabindex="-1" style="left:29.4375%;top:29.6%;--d:89"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n3" aria-label="颗粒慢慢脱开" tabindex="-1" style="left:31.75%;top:21.3%;--d:73"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n6" aria-label="EIS 怎么拆成三段" tabindex="-1" style="left:37.625%;top:12.6%;--d:73"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n7" aria-label="100 圈的阻抗曲线" tabindex="-1" style="left:44.5625%;top:5.2%;--d:73"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:198"></div></aside></article><article class="art" id="n2"><div class="txt"><header><p class="kd">材料机理，12 月 18 日周五改过，221 字</p><h1>正极边上的副反应</h1></header><nav class="line" aria-label="这条有 3 节"><ol style="--n:3"><li><a href="#n2-s1"><img src="assets/l2.webp" alt="">怎么发生的</a></li><li><a href="#n2-s2"><img src="assets/l2.webp" alt="">占多少</a></li><li><a href="#n2-s3"><img src="assets/l2.webp" alt="">怎么拦</a></li></ol></nav><section class="s1" id="n2-s1"><h2>怎么发生的</h2><p>Li₆PS₅Cl 里的硫容易被氧化。NCM811 充到 4.3 V，挨着正极的那一圈先分解，生成多硫化物、磷酸盐和氯化锂。这些东西导锂慢得多，夹在中间，锂离子就过得费劲。</p></section><section class="s2" id="n2-s2"><h2>占多少</h2><p><a href="#n1">界面阻抗为什么越跑越大</a>里算过：涨的 80 Ω·cm² 里，有 57.6 重新压紧也降不下来，先全算在它头上，占 72%。</p></section><section class="s3" id="n2-s3"><h2>怎么拦</h2><p>两条路。一条是<a href="#n5">给正极包一层 LiNbO₃</a>，把两边隔开。另一条是正极里改用更耐氧化的电解质，见<a href="#n11">卤化物为什么耐高压</a>。先走第一条，料是现成的。</p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:3"><h2>3 条笔记提到了这条<a href="03-graph.html#n2">在图谱里看</a></h2><ul class="ment"><li><a href="#n1"><b>界面阻抗为什么越跑越大</b><span>压得回来的 22.4，算在颗粒慢慢脱开头上；压不回来的 57.6，算在正极边上的副反应头上。</span></a></li><li><a href="#n5"><b>给正极包一层 LiNbO₃</b><span>它耐氧化，几乎不导电子，锂离子能过，正好把正极边上的副反应隔开。</span></a></li><li><a href="#n11"><b>卤化物为什么耐高压</b><span>可以拿来对付正极边上的副反应。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L942.0 494.9L933.0 493.7L918.0 488.2L884.0 479.4L796.0 462.6L782.0 458.4L772.0 457.6L766.0 455.3L756.0 454.8L726.0 449.3L697.0 445.3L648.0 440.8L629.0 437.2L604.0 434.9L594.0 433.1L583.0 432.9L562.0 429.3L525.0 424.7L476.0 415.6L454.0 409.6L446.0 408.6L420.1 401.6L417.0 400.0"/><path d="M947.0 493.0L943.0 491.2L931.0 481.3L896.0 457.5L839.0 420.7L807.0 397.9L800.0 394.6L754.0 363.9L747.0 360.6L741.0 355.9L712.0 337.8L683.0 321.2L668.0 311.1L662.0 308.2L646.0 297.9L640.0 295.2L633.0 290.1L619.0 283.0L605.0 274.2L598.0 271.2L566.0 251.3L559.0 248.6L553.0 243.9L540.0 236.4L521.0 223.4L508.0 213.0"/><path d="M947.0 493.0L944.9 492.1L943.0 489.9L941.1 480.0L929.3 454.0L884.3 365.0L875.3 349.0L867.7 333.0L852.9 307.0L850.2 300.0L842.2 287.0L829.5 262.0L815.2 237.0L807.3 221.0L805.2 215.0L797.8 202.0L795.2 195.0L789.3 186.0L785.2 176.0L776.8 162.0L774.2 155.0L764.5 139.0L761.7 130.0L751.7 116.0L746.2 104.0L738.4 93.0L730.6 77.0L725.9 71.0L719.4 60.0L713.0 52.0"/></svg><a class="wd" href="#n1" aria-label="界面阻抗为什么越跑越大" tabindex="-1" style="left:26.0625%;top:40%;--d:126"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n5" aria-label="给正极包一层 LiNbO₃" tabindex="-1" style="left:31.75%;top:21.3%;--d:73"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n11" aria-label="卤化物为什么耐高压" tabindex="-1" style="left:44.5625%;top:5.2%;--d:73"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:140"></div></aside></article><article class="art" id="n3"><div class="txt"><header><p class="kd">材料机理，12 月 18 日周五改过，157 字</p><h1>颗粒慢慢脱开</h1></header><nav class="line" aria-label="这条有 3 节"><ol style="--n:3"><li><a href="#n3-s1"><img src="assets/l2.webp" alt="">现象</a></li><li><a href="#n3-s2"><img src="assets/l2.webp" alt="">占多少</a></li><li><a href="#n3-s3"><img src="assets/l2.webp" alt="">能做什么</a></li></ol></nav><section class="s1" id="n3-s1"><h2>现象</h2><p>NCM811 充满时晶胞会缩，体积少百分之几。来回缩胀，颗粒和电解质之间就留下缝。固体不会流过去补，缝开了就一直在。</p></section><section class="s2" id="n3-s2"><h2>占多少</h2><p><a href="#n1">界面阻抗为什么越跑越大</a>里，重新压紧找回来的 22.4 Ω·cm² 就是这部分，占涨幅的 28%。</p></section><section class="s3" id="n3-s3"><h2>能做什么</h2><p>开头压实一点，跑的时候一直夹着。压多少，看<a href="#n8">冷压压到多少合适</a>，现在定在 350 MPa。</p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:2"><h2>2 条笔记提到了这条<a href="03-graph.html#n3">在图谱里看</a></h2><ul class="ment"><li><a href="#n1"><b>界面阻抗为什么越跑越大</b><span>压得回来的 22.4，算在颗粒慢慢脱开头上；压不回来的 57.6，算在正极边上的副反应头上。</span></a></li><li><a href="#n8"><b>冷压压到多少合适</b><span>颗粒慢慢脱开，靠它少留缝。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L943.9 494.5L941.0 494.1L934.0 488.6L928.0 485.3L909.0 477.7L884.0 465.6L825.0 440.9L788.0 424.0L781.0 421.9L759.0 411.8L746.0 407.2L733.0 401.1L680.0 379.9L674.0 378.2L663.0 372.6L654.0 370.2L649.0 367.0L639.0 362.6L631.0 360.2L615.0 352.9L608.0 351.2L593.0 343.9L586.0 342.2L579.0 338.3L565.0 333.2L552.0 326.6L544.0 324.2L531.0 317.3L524.0 315.2L518.0 311.3L505.0 306.2L482.0 294.0L476.0 293.2L471.0 296.0"/><path d="M947.0 493.0L944.9 492.1L943.0 489.9L941.1 480.0L929.3 454.0L884.3 365.0L875.3 349.0L867.7 333.0L852.9 307.0L850.2 300.0L842.2 287.0L829.5 262.0L815.2 237.0L807.3 221.0L805.2 215.0L797.8 202.0L795.2 195.0L789.3 186.0L785.2 176.0L776.8 162.0L774.2 155.0L764.5 139.0L761.7 130.0L751.7 116.0L746.2 104.0L738.4 93.0L730.6 77.0L725.9 71.0L719.4 60.0L713.0 52.0"/></svg><a class="wd" href="#n1" aria-label="界面阻抗为什么越跑越大" tabindex="-1" style="left:29.4375%;top:29.6%;--d:126"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n8" aria-label="冷压压到多少合适" tabindex="-1" style="left:44.5625%;top:5.2%;--d:89"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:115"></div></aside></article><article class="art" id="n4"><div class="txt"><header><p class="kd">材料机理，11 月 30 日周一改过，114 字</p><h1>锂枝晶从孔里长进来</h1></header><nav class="line" aria-label="这条有 2 节"><ol style="--n:2"><li><a href="#n4-s1"><img src="assets/l2.webp" alt="">记一笔</a></li><li><a href="#n4-s2"><img src="assets/l2.webp" alt="">跟现在的关系</a></li></ol></nav><section class="s1" id="n4-s1"><h2>记一笔</h2><p>负极用锂金属时，充得太快，锂会顺着孔和裂纹往电解质里长，长穿了就短路。孔越多，路越现成。</p></section><section class="s2" id="n4-s2"><h2>跟现在的关系</h2><p>眼下负极用锂铟合金，暂时碰不上。以后换锂金属，先回去看<a href="#n8">冷压压到多少合适</a>，87% 的致密度够不够，要重新量。</p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:1"><h2>1 条笔记提到了这条<a href="03-graph.html#n4">在图谱里看</a></h2><ul class="ment"><li><a href="#n8"><b>冷压压到多少合适</b><span>锂枝晶从孔里长进来，靠它把孔堵小。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L943.0 491.2L931.0 481.3L896.0 457.5L839.0 420.7L807.0 397.9L800.0 394.6L754.0 363.9L747.0 360.6L741.0 355.9L712.0 337.8L683.0 321.2L668.0 311.1L662.0 308.2L646.0 297.9L640.0 295.2L633.0 290.1L619.0 283.0L605.0 274.2L598.0 271.2L566.0 251.3L559.0 248.6L553.0 243.9L540.0 236.4L521.0 223.4L508.0 213.0"/></svg><a class="wd" href="#n8" aria-label="冷压压到多少合适" tabindex="-1" style="left:31.75%;top:21.3%;--d:89"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:81"></div></aside></article><article class="art" id="n5"><div class="txt"><header><p class="kd">材料机理，12 月 8 日周二改过，189 字</p><h1>给正极包一层 LiNbO₃</h1></header><nav class="line" aria-label="这条有 3 节"><ol style="--n:3"><li><a href="#n5-s1"><img src="assets/l2.webp" alt="">想法</a></li><li><a href="#n5-s2"><img src="assets/l2.webp" alt="">包多厚</a></li><li><a href="#n5-s3"><img src="assets/l2.webp" alt="">做法</a></li></ol></nav><section class="s1" id="n5-s1"><h2>想法</h2><p>在 NCM811 颗粒外面包几纳米的 LiNbO₃。它耐氧化，几乎不导电子，锂离子能过，正好把<a href="#n2">正极边上的副反应</a>隔开。</p></section><section class="s2" id="n5-s2"><h2>包多厚</h2><p>非晶 LiNbO₃ 在室温下能过锂离子，可电导率比 Li₆PS₅Cl 至少低两个数量级，所以只能薄。太薄又包不严。先做 5 nm 和 10 nm 两档。</p></section><section class="s3" id="n5-s3"><h2>做法</h2><p>用锂和铌的乙醇盐溶液包，烘干以后在氧气里 350 °C 烧 1 小时。跑出来怎么样，看<a href="#n9">包覆对照做到第 60 圈</a>。</p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:2"><h2>2 条笔记提到了这条<a href="03-graph.html#n5">在图谱里看</a></h2><ul class="ment"><li><a href="#n2"><b>正极边上的副反应</b><span>一条是给正极包一层 LiNbO₃，把两边隔开。</span></a></li><li><a href="#n9"><b>包覆对照做到第 60 圈</b><span>厚度怎么改，记在给正极包一层 LiNbO₃。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L943.9 494.5L941.0 494.1L934.0 488.6L928.0 485.3L909.0 477.7L884.0 465.6L825.0 440.9L788.0 424.0L781.0 421.9L759.0 411.8L746.0 407.2L733.0 401.1L680.0 379.9L674.0 378.2L663.0 372.6L654.0 370.2L649.0 367.0L639.0 362.6L631.0 360.2L615.0 352.9L608.0 351.2L593.0 343.9L586.0 342.2L579.0 338.3L565.0 333.2L552.0 326.6L544.0 324.2L531.0 317.3L524.0 315.2L518.0 311.3L505.0 306.2L482.0 294.0L476.0 293.2L471.0 296.0"/><path d="M947.0 493.0L944.9 492.1L943.0 489.9L941.1 480.0L929.3 454.0L884.3 365.0L875.3 349.0L867.7 333.0L852.9 307.0L850.2 300.0L842.2 287.0L829.5 262.0L815.2 237.0L807.3 221.0L805.2 215.0L797.8 202.0L795.2 195.0L789.3 186.0L785.2 176.0L776.8 162.0L774.2 155.0L764.5 139.0L761.7 130.0L751.7 116.0L746.2 104.0L738.4 93.0L730.6 77.0L725.9 71.0L719.4 60.0L713.0 52.0"/></svg><a class="wd" href="#n2" aria-label="正极边上的副反应" tabindex="-1" style="left:29.4375%;top:29.6%;--d:89"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n9" aria-label="包覆对照做到第 60 圈" tabindex="-1" style="left:44.5625%;top:5.2%;--d:89"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:115"></div></aside></article><article class="art" id="n6"><div class="txt"><header><p class="kd">实验记录，11 月 12 日周四改过，191 字</p><h1>EIS 怎么拆成三段</h1></header><nav class="line" aria-label="这条有 3 节"><ol style="--n:3"><li><a href="#n6-s1"><img src="assets/l2.webp" alt="">怎么测</a></li><li><a href="#n6-s2"><img src="assets/l2.webp" alt="">三段各是什么</a></li><li><a href="#n6-s3"><img src="assets/l2.webp" alt="">准不准</a></li></ol></nav><section class="s1" id="n6-s1"><h2>怎么测</h2><p>1 MHz 扫到 0.1 Hz，扰动 10 mV。充到一半，停 2 小时再测，每 20 圈一次。</p></section><section class="s2" id="n6-s2"><h2>三段各是什么</h2><table class=""><thead><tr><th scope="col">频率</th><th scope="col">看到的样子</th><th scope="col">对应</th></tr></thead><tbody><tr><th scope="row">高频</th><td>跟横轴的交点</td><td>电解质本体</td></tr><tr><th scope="row">中频</th><td>一个压扁的半圆</td><td>界面阻抗</td></tr><tr><th scope="row">低频</th><td>翘起来的斜线</td><td>锂在正极颗粒里扩散</td></tr></tbody></table><p>只拿中频这段去算。<a href="#n1">界面阻抗为什么越跑越大</a>里的 38 和 118 就是这么来的。</p></section><section class="s3" id="n6-s3"><h2>准不准</h2><p>同一只电池连测三遍，界面阻抗差不到 2 Ω·cm²。<a href="#n7">100 圈的阻抗曲线</a>上的六个点都用这套拆法。</p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:2"><h2>2 条笔记提到了这条<a href="03-graph.html#n6">在图谱里看</a></h2><ul class="ment"><li><a href="#n1"><b>界面阻抗为什么越跑越大</b><span>本体和界面怎么分开，写在 EIS 怎么拆成三段。</span></a></li><li><a href="#n7"><b>100 圈的阻抗曲线</b><span>每个点按 EIS 怎么拆成三段取中频那一段，本体不算在内。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L943.9 494.5L941.0 494.1L934.0 488.6L928.0 485.3L909.0 477.7L884.0 465.6L825.0 440.9L788.0 424.0L781.0 421.9L759.0 411.8L746.0 407.2L733.0 401.1L680.0 379.9L674.0 378.2L663.0 372.6L654.0 370.2L649.0 367.0L639.0 362.6L631.0 360.2L615.0 352.9L608.0 351.2L593.0 343.9L586.0 342.2L579.0 338.3L565.0 333.2L552.0 326.6L544.0 324.2L531.0 317.3L524.0 315.2L518.0 311.3L505.0 306.2L482.0 294.0L476.0 293.2L471.0 296.0"/><path d="M947.0 493.0L944.9 492.1L943.0 489.9L941.1 480.0L929.3 454.0L884.3 365.0L875.3 349.0L867.7 333.0L852.9 307.0L850.2 300.0L842.2 287.0L829.5 262.0L815.2 237.0L807.3 221.0L805.2 215.0L797.8 202.0L795.2 195.0L789.3 186.0L785.2 176.0L776.8 162.0L774.2 155.0L764.5 139.0L761.7 130.0L751.7 116.0L746.2 104.0L738.4 93.0L730.6 77.0L725.9 71.0L719.4 60.0L713.0 52.0"/></svg><a class="wd" href="#n1" aria-label="界面阻抗为什么越跑越大" tabindex="-1" style="left:29.4375%;top:29.6%;--d:126"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n7" aria-label="100 圈的阻抗曲线" tabindex="-1" style="left:44.5625%;top:5.2%;--d:73"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:115"></div></aside></article><article class="art" id="n7"><div class="txt"><header><p class="kd">实验记录，11 月 28 日周六改过，164 字</p><h1>100 圈的阻抗曲线</h1></header><nav class="line" aria-label="这条有 3 节"><ol style="--n:3"><li><a href="#n7-s1"><img src="assets/l2.webp" alt="">数据</a></li><li><a href="#n7-s2"><img src="assets/l2.webp" alt="">看出什么</a></li><li><a href="#n7-s3"><img src="assets/l2.webp" alt="">怎么测的</a></li></ol></nav><section class="s1" id="n7-s1"><h2>数据</h2><table class="num"><thead><tr><th scope="col">圈数</th><th scope="col">0</th><th scope="col">20</th><th scope="col">40</th><th scope="col">60</th><th scope="col">80</th><th scope="col">100</th></tr></thead><tbody><tr><th scope="row">Ω·cm²</th><td>38</td><td>57</td><td>74</td><td>90</td><td>105</td><td>118</td></tr></tbody></table><p>三只没包覆的平均值。11 月 9 日周一上机，11 月 28 日周六跑完。</p></section><section class="s2" id="n7-s2"><h2>看出什么</h2><p>头 20 圈涨 19，最后 20 圈涨 13，越涨越慢，像一层东西越长越厚、越厚越难长。原因写在<a href="#n1">界面阻抗为什么越跑越大</a>。</p></section><section class="s3" id="n7-s3"><h2>怎么测的</h2><p>每个点按 <a href="#n6">EIS 怎么拆成三段</a>取中频那一段，本体不算在内。</p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:2"><h2>2 条笔记提到了这条<a href="03-graph.html#n7">在图谱里看</a></h2><ul class="ment"><li><a href="#n1"><b>界面阻抗为什么越跑越大</b><span>每 20 圈一个点，都在 100 圈的阻抗曲线里。</span></a></li><li><a href="#n6"><b>EIS 怎么拆成三段</b><span>100 圈的阻抗曲线上的六个点都用这套拆法。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L943.9 494.5L941.0 494.1L934.0 488.6L928.0 485.3L909.0 477.7L884.0 465.6L825.0 440.9L788.0 424.0L781.0 421.9L759.0 411.8L746.0 407.2L733.0 401.1L680.0 379.9L674.0 378.2L663.0 372.6L654.0 370.2L649.0 367.0L639.0 362.6L631.0 360.2L615.0 352.9L608.0 351.2L593.0 343.9L586.0 342.2L579.0 338.3L565.0 333.2L552.0 326.6L544.0 324.2L531.0 317.3L524.0 315.2L518.0 311.3L505.0 306.2L482.0 294.0L476.0 293.2L471.0 296.0"/><path d="M947.0 493.0L944.9 492.1L943.0 489.9L941.1 480.0L929.3 454.0L884.3 365.0L875.3 349.0L867.7 333.0L852.9 307.0L850.2 300.0L842.2 287.0L829.5 262.0L815.2 237.0L807.3 221.0L805.2 215.0L797.8 202.0L795.2 195.0L789.3 186.0L785.2 176.0L776.8 162.0L774.2 155.0L764.5 139.0L761.7 130.0L751.7 116.0L746.2 104.0L738.4 93.0L730.6 77.0L725.9 71.0L719.4 60.0L713.0 52.0"/></svg><a class="wd" href="#n1" aria-label="界面阻抗为什么越跑越大" tabindex="-1" style="left:29.4375%;top:29.6%;--d:126"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n6" aria-label="EIS 怎么拆成三段" tabindex="-1" style="left:44.5625%;top:5.2%;--d:73"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:115"></div></aside></article><article class="art" id="n8"><div class="txt"><header><p class="kd">实验记录，11 月 6 日周五改过，156 字</p><h1>冷压压到多少合适</h1></header><nav class="line" aria-label="这条有 3 节"><ol style="--n:3"><li><a href="#n8-s1"><img src="assets/l2.webp" alt="">数据</a></li><li><a href="#n8-s2"><img src="assets/l2.webp" alt="">选哪档</a></li><li><a href="#n8-s3"><img src="assets/l2.webp" alt="">用在哪</a></li></ol></nav><section class="s1" id="n8-s1"><h2>数据</h2><table class="num"><thead><tr><th scope="col">压力</th><th scope="col">250 MPa</th><th scope="col">350 MPa</th><th scope="col">450 MPa</th></tr></thead><tbody><tr><th scope="row">致密度</th><td>82%</td><td>87%</td><td>89%</td></tr></tbody></table><p>每档压两片，取平均。</p></section><section class="s2" id="n8-s2"><h2>选哪档</h2><p>从 350 MPa 加到 450 MPa 只多 2 个点，模具却裂了一只。以后统一用 350 MPa。</p></section><section class="s3" id="n8-s3"><h2>用在哪</h2><p><a href="#n3">颗粒慢慢脱开</a>，靠它少留缝。<a href="#n4">锂枝晶从孔里长进来</a>，靠它把孔堵小。<a href="#n9">包覆对照做到第 60 圈</a>的九只电池，全按 350 MPa 压的。</p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:3"><h2>3 条笔记提到了这条<a href="03-graph.html#n8">在图谱里看</a></h2><ul class="ment"><li><a href="#n9"><b>包覆对照做到第 60 圈</b><span>都按冷压压到多少合适压到 350 MPa。</span></a></li><li><a href="#n3"><b>颗粒慢慢脱开</b><span>压多少，看冷压压到多少合适，现在定在 350 MPa。</span></a></li><li><a href="#n4"><b>锂枝晶从孔里长进来</b><span>以后换锂金属，先回去看冷压压到多少合适，87% 的致密度够不够，要重新量。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L942.0 494.9L933.0 493.7L918.0 488.2L884.0 479.4L796.0 462.6L782.0 458.4L772.0 457.6L766.0 455.3L756.0 454.8L726.0 449.3L697.0 445.3L648.0 440.8L629.0 437.2L604.0 434.9L594.0 433.1L583.0 432.9L562.0 429.3L525.0 424.7L476.0 415.6L454.0 409.6L446.0 408.6L420.1 401.6L417.0 400.0"/><path d="M947.0 493.0L943.0 491.2L931.0 481.3L896.0 457.5L839.0 420.7L807.0 397.9L800.0 394.6L754.0 363.9L747.0 360.6L741.0 355.9L712.0 337.8L683.0 321.2L668.0 311.1L662.0 308.2L646.0 297.9L640.0 295.2L633.0 290.1L619.0 283.0L605.0 274.2L598.0 271.2L566.0 251.3L559.0 248.6L553.0 243.9L540.0 236.4L521.0 223.4L508.0 213.0"/><path d="M947.0 493.0L944.9 492.1L943.0 489.9L941.1 480.0L929.3 454.0L884.3 365.0L875.3 349.0L867.7 333.0L852.9 307.0L850.2 300.0L842.2 287.0L829.5 262.0L815.2 237.0L807.3 221.0L805.2 215.0L797.8 202.0L795.2 195.0L789.3 186.0L785.2 176.0L776.8 162.0L774.2 155.0L764.5 139.0L761.7 130.0L751.7 116.0L746.2 104.0L738.4 93.0L730.6 77.0L725.9 71.0L719.4 60.0L713.0 52.0"/></svg><a class="wd" href="#n9" aria-label="包覆对照做到第 60 圈" tabindex="-1" style="left:26.0625%;top:40%;--d:89"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n3" aria-label="颗粒慢慢脱开" tabindex="-1" style="left:31.75%;top:21.3%;--d:73"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n4" aria-label="锂枝晶从孔里长进来" tabindex="-1" style="left:44.5625%;top:5.2%;--d:51"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:140"></div></aside></article><article class="art" id="n9"><div class="txt"><header><p class="kd">实验记录，12 月 21 日周一改过，266 字</p><h1>包覆对照做到第 60 圈</h1></header><nav class="line" aria-label="这条有 3 节"><ol style="--n:3"><li><a href="#n9-s1"><img src="assets/l2.webp" alt="">怎么比</a></li><li><a href="#n9-s2"><img src="assets/l2.webp" alt="">到今天的数</a></li><li><a href="#n9-s3"><img src="assets/l2.webp" alt="">先看出来的</a></li></ol></nav><section class="s1" id="n9-s1"><h2>怎么比</h2><p>九只电池。三只没包覆，数据是现成的，见<a href="#n1">界面阻抗为什么越跑越大</a>。三只包 5 nm，三只包 10 nm，12 月 10 日周四上机。都按<a href="#n8">冷压压到多少合适</a>压到 350 MPa。</p></section><section class="s2" id="n9-s2"><h2>到今天的数</h2><table class="num"><thead><tr><th scope="col">Ω·cm²</th><th scope="col">第 0 圈</th><th scope="col">第 20 圈</th><th scope="col">第 40 圈</th><th scope="col">第 60 圈</th></tr></thead><tbody><tr><th scope="row">没包覆</th><td>38</td><td>57</td><td>74</td><td>90</td></tr><tr><th scope="row">包 5 nm</th><td>34</td><td>37</td><td>40</td><td>43</td></tr><tr><th scope="row">包 10 nm</th><td>52</td><td>54</td><td>56</td><td>58</td></tr></tbody></table><p>第 60 圈是 12 月 21 日周一测的。</p></section><section class="s3" id="n9-s3"><h2>先看出来的</h2><p>5 nm 那组每 20 圈涨 3，照这样 100 圈在 49 Ω·cm² 上下，是开始的 1.4 倍。10 nm 涨得更慢，可一上来就 52。多 5 nm 不该差这么多，可能包得不匀。厚度怎么改，记在<a href="#n5">给正极包一层 LiNbO₃</a>。</p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:3"><h2>3 条笔记提到了这条<a href="03-graph.html#n9">在图谱里看</a></h2><ul class="ment"><li><a href="#n1"><b>界面阻抗为什么越跑越大</b><span>包覆对照做到第 60 圈，5 nm 那组是 43 Ω·cm²，没包覆的跑到同一圈是 90 Ω·cm²。</span></a></li><li><a href="#n8"><b>冷压压到多少合适</b><span>包覆对照做到第 60 圈的九只电池，全按 350 MPa 压的。</span></a></li><li><a href="#n5"><b>给正极包一层 LiNbO₃</b><span>跑出来怎么样，看包覆对照做到第 60 圈。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L942.0 494.9L933.0 493.7L918.0 488.2L884.0 479.4L796.0 462.6L782.0 458.4L772.0 457.6L766.0 455.3L756.0 454.8L726.0 449.3L697.0 445.3L648.0 440.8L629.0 437.2L604.0 434.9L594.0 433.1L583.0 432.9L562.0 429.3L525.0 424.7L476.0 415.6L454.0 409.6L446.0 408.6L420.1 401.6L417.0 400.0"/><path d="M947.0 493.0L943.0 491.2L931.0 481.3L896.0 457.5L839.0 420.7L807.0 397.9L800.0 394.6L754.0 363.9L747.0 360.6L741.0 355.9L712.0 337.8L683.0 321.2L668.0 311.1L662.0 308.2L646.0 297.9L640.0 295.2L633.0 290.1L619.0 283.0L605.0 274.2L598.0 271.2L566.0 251.3L559.0 248.6L553.0 243.9L540.0 236.4L521.0 223.4L508.0 213.0"/><path d="M947.0 493.0L944.9 492.1L943.0 489.9L941.1 480.0L929.3 454.0L884.3 365.0L875.3 349.0L867.7 333.0L852.9 307.0L850.2 300.0L842.2 287.0L829.5 262.0L815.2 237.0L807.3 221.0L805.2 215.0L797.8 202.0L795.2 195.0L789.3 186.0L785.2 176.0L776.8 162.0L774.2 155.0L764.5 139.0L761.7 130.0L751.7 116.0L746.2 104.0L738.4 93.0L730.6 77.0L725.9 71.0L719.4 60.0L713.0 52.0"/></svg><a class="wd" href="#n1" aria-label="界面阻抗为什么越跑越大" tabindex="-1" style="left:26.0625%;top:40%;--d:126"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n8" aria-label="冷压压到多少合适" tabindex="-1" style="left:31.75%;top:21.3%;--d:89"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n5" aria-label="给正极包一层 LiNbO₃" tabindex="-1" style="left:44.5625%;top:5.2%;--d:73"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:140"></div></aside></article><article class="art" id="n10"><div class="txt"><header><p class="kd">文献摘录，12 月 2 日周三改过，177 字</p><h1>三类电解质的电导率</h1></header><nav class="line" aria-label="这条有 2 节"><ol style="--n:2"><li><a href="#n10-s1"><img src="assets/l2.webp" alt="">摘录</a></li><li><a href="#n10-s2"><img src="assets/l2.webp" alt="">我的批注</a></li></ol></nav><section class="s1" id="n10-s1"><h2>摘录</h2><p>摘自纪闻溪的综述，2025 年。室温下，硫化物约 1 到 10 mS/cm，卤化物约 0.5 到 3 mS/cm，掺钽的 LLZO 约 0.1 到 1 mS/cm。</p></section><section class="s2" id="n10-s2"><h2>我的批注</h2><p>电导率高的不一定好用。硫化物怕高电压，也怕水汽。LLZO 硬，还要对付 <a href="#n12">LLZO 表面的碳酸锂</a>。卤化物碰到锂金属会被还原，好处看<a href="#n11">卤化物为什么耐高压</a>。</p><p>这几个范围抄进了<a href="#n1">界面阻抗为什么越跑越大</a>的对照表。</p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:3"><h2>3 条笔记提到了这条<a href="03-graph.html#n10">在图谱里看</a></h2><ul class="ment"><li><a href="#n1"><b>界面阻抗为什么越跑越大</b><span>范围抄自三类电解质的电导率。</span></a></li><li><a href="#n11"><b>卤化物为什么耐高压</b><span>电导率比硫化物低一些，数在三类电解质的电导率。</span></a></li><li><a href="#n12"><b>LLZO 表面的碳酸锂</b><span>三类电解质的电导率里说它要对付的，就是这件事。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L942.0 494.9L933.0 493.7L918.0 488.2L884.0 479.4L796.0 462.6L782.0 458.4L772.0 457.6L766.0 455.3L756.0 454.8L726.0 449.3L697.0 445.3L648.0 440.8L629.0 437.2L604.0 434.9L594.0 433.1L583.0 432.9L562.0 429.3L525.0 424.7L476.0 415.6L454.0 409.6L446.0 408.6L420.1 401.6L417.0 400.0"/><path d="M947.0 493.0L943.0 491.2L931.0 481.3L896.0 457.5L839.0 420.7L807.0 397.9L800.0 394.6L754.0 363.9L747.0 360.6L741.0 355.9L712.0 337.8L683.0 321.2L668.0 311.1L662.0 308.2L646.0 297.9L640.0 295.2L633.0 290.1L619.0 283.0L605.0 274.2L598.0 271.2L566.0 251.3L559.0 248.6L553.0 243.9L540.0 236.4L521.0 223.4L508.0 213.0"/><path d="M947.0 493.0L944.9 492.1L943.0 489.9L941.1 480.0L929.3 454.0L884.3 365.0L875.3 349.0L867.7 333.0L852.9 307.0L850.2 300.0L842.2 287.0L829.5 262.0L815.2 237.0L807.3 221.0L805.2 215.0L797.8 202.0L795.2 195.0L789.3 186.0L785.2 176.0L776.8 162.0L774.2 155.0L764.5 139.0L761.7 130.0L751.7 116.0L746.2 104.0L738.4 93.0L730.6 77.0L725.9 71.0L719.4 60.0L713.0 52.0"/></svg><a class="wd" href="#n1" aria-label="界面阻抗为什么越跑越大" tabindex="-1" style="left:26.0625%;top:40%;--d:126"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n11" aria-label="卤化物为什么耐高压" tabindex="-1" style="left:31.75%;top:21.3%;--d:73"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n12" aria-label="LLZO 表面的碳酸锂" tabindex="-1" style="left:44.5625%;top:5.2%;--d:51"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:140"></div></aside></article><article class="art" id="n11"><div class="txt"><header><p class="kd">文献摘录，12 月 3 日周四改过，134 字</p><h1>卤化物为什么耐高压</h1></header><nav class="line" aria-label="这条有 2 节"><ol style="--n:2"><li><a href="#n11-s1"><img src="assets/l2.webp" alt="">摘录</a></li><li><a href="#n11-s2"><img src="assets/l2.webp" alt="">我的批注</a></li></ol></nav><section class="s1" id="n11-s1"><h2>摘录</h2><p>摘自陆以南，2024 年。氯离子比硫离子难氧化得多，Li₃InCl₆ 这类材料在 4 V 以上还稳得住。碰到锂金属会被还原，只能放在正极那一侧。</p></section><section class="s2" id="n11-s2"><h2>我的批注</h2><p>可以拿来对付<a href="#n2">正极边上的副反应</a>。它也怕潮，称料要在手套箱里。电导率比硫化物低一些，数在<a href="#n10">三类电解质的电导率</a>。</p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:2"><h2>2 条笔记提到了这条<a href="03-graph.html#n11">在图谱里看</a></h2><ul class="ment"><li><a href="#n2"><b>正极边上的副反应</b><span>另一条是正极里改用更耐氧化的电解质，见卤化物为什么耐高压。</span></a></li><li><a href="#n10"><b>三类电解质的电导率</b><span>卤化物碰到锂金属会被还原，好处看卤化物为什么耐高压。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L943.9 494.5L941.0 494.1L934.0 488.6L928.0 485.3L909.0 477.7L884.0 465.6L825.0 440.9L788.0 424.0L781.0 421.9L759.0 411.8L746.0 407.2L733.0 401.1L680.0 379.9L674.0 378.2L663.0 372.6L654.0 370.2L649.0 367.0L639.0 362.6L631.0 360.2L615.0 352.9L608.0 351.2L593.0 343.9L586.0 342.2L579.0 338.3L565.0 333.2L552.0 326.6L544.0 324.2L531.0 317.3L524.0 315.2L518.0 311.3L505.0 306.2L482.0 294.0L476.0 293.2L471.0 296.0"/><path d="M947.0 493.0L944.9 492.1L943.0 489.9L941.1 480.0L929.3 454.0L884.3 365.0L875.3 349.0L867.7 333.0L852.9 307.0L850.2 300.0L842.2 287.0L829.5 262.0L815.2 237.0L807.3 221.0L805.2 215.0L797.8 202.0L795.2 195.0L789.3 186.0L785.2 176.0L776.8 162.0L774.2 155.0L764.5 139.0L761.7 130.0L751.7 116.0L746.2 104.0L738.4 93.0L730.6 77.0L725.9 71.0L719.4 60.0L713.0 52.0"/></svg><a class="wd" href="#n2" aria-label="正极边上的副反应" tabindex="-1" style="left:29.4375%;top:29.6%;--d:89"><img src="assets/l2.webp" alt=""></a><a class="wd" href="#n10" aria-label="三类电解质的电导率" tabindex="-1" style="left:44.5625%;top:5.2%;--d:89"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:115"></div></aside></article><article class="art" id="n12"><div class="txt"><header><p class="kd">文献摘录，12 月 2 日周三改过，135 字</p><h1>LLZO 表面的碳酸锂</h1></header><nav class="line" aria-label="这条有 2 节"><ol style="--n:2"><li><a href="#n12-s1"><img src="assets/l2.webp" alt="">摘录</a></li><li><a href="#n12-s2"><img src="assets/l2.webp" alt="">我的批注</a></li></ol></nav><section class="s1" id="n12-s1"><h2>摘录</h2><p>摘自白简，2023 年。LLZO 放在空气里，表面会跟水汽、二氧化碳反应，长出一层碳酸锂。这层东西导锂很慢，还让锂沾不上去。在手套箱里磨掉，或者加热除掉，接触会好很多。</p></section><section class="s2" id="n12-s2"><h2>我的批注</h2><p>我们不用 LLZO，留着对照。<a href="#n10">三类电解质的电导率</a>里说它要对付的，就是这件事。</p><textarea aria-label="接着写" placeholder="接着写" rows="3"></textarea></section></div><aside class="side" style="--m:1"><h2>1 条笔记提到了这条<a href="03-graph.html#n12">在图谱里看</a></h2><ul class="ment"><li><a href="#n10"><b>三类电解质的电导率</b><span>LLZO 硬，还要对付 LLZO 表面的碳酸锂。</span></a></li></ul><div class="wb"><img class="ws" src="assets/web-light.webp" alt=""><svg viewBox="0 0 1600 1000" aria-hidden="true"><path d="M947.0 493.0L943.0 491.2L931.0 481.3L896.0 457.5L839.0 420.7L807.0 397.9L800.0 394.6L754.0 363.9L747.0 360.6L741.0 355.9L712.0 337.8L683.0 321.2L668.0 311.1L662.0 308.2L646.0 297.9L640.0 295.2L633.0 290.1L619.0 283.0L605.0 274.2L598.0 271.2L566.0 251.3L559.0 248.6L553.0 243.9L540.0 236.4L521.0 223.4L508.0 213.0"/></svg><a class="wd" href="#n10" aria-label="三类电解质的电导率" tabindex="-1" style="left:31.75%;top:21.3%;--d:89"><img src="assets/l2.webp" alt=""></a><img class="hub" src="assets/l1.webp" alt="" style="--d:81"></div></aside></article></main>
 </body>
 </html>

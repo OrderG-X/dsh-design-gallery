@@ -1,0 +1,114 @@
+:root{color-scheme:light;--bg:#d8dadc;--ink:#2a1a10;--ink2:#5c4839;--solid:#3a2316;--on:#f6efe7;--alert:#8c2b12;--line:#b3b6b9;--track:#a4a8ab;font:500 16px/1.25 -apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:#282c2f}
+*{box-sizing:border-box}
+html{overflow:auto}
+body{margin:0;min-height:100vh;display:grid;place-items:center}
+.device{position:relative;width:480px;height:272px;overflow:hidden;background:var(--bg) url(assets/steel.webp) center/cover no-repeat;display:grid}
+.stage{position:relative;margin:0;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.panel{display:grid;padding:0 12px;min-width:0}
+.panel p{margin:0}
+.panel nav{grid-area:nav;display:flex;gap:4px;height:48px;align-self:end}
+.panel nav a{width:52px;display:flex;align-items:center;justify-content:center;color:var(--ink2);font-size:16px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap}
+.btn{position:relative;grid-area:act;min-width:0;display:flex;align-items:center;justify-content:center;padding:0 8px;height:48px;align-self:end;background:var(--solid);color:var(--on);font-size:20px;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer}
+.btn input,.k input,.size input,.tl input,.row input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label:has(:focus-visible),a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+/* 深色实底的按钮、选中的表格行和单双份方块上，焦点框换成浅色才看得见 */
+.btn:has(:focus-visible),.btn:focus-visible,.row:has(:focus-visible),.size label:has(:focus-visible){outline-color:var(--on)}
+.a{position:absolute}
+.num{display:block;height:36px;width:auto}
+.num.s{height:24px}
+.g,.S{display:none}
+.only1,.only2{display:contents}
+.big{display:flex;align-items:flex-end;gap:6px;height:36px}
+.u{font-size:16px;font-weight:600;line-height:1;padding-bottom:1px}
+.l2,.l3{font-size:16px;line-height:18px;margin-top:2px;white-space:nowrap}
+.l2{display:flex;gap:10px}
+.l3{display:block}
+.l3{color:var(--ink2)}
+.l3.bad{color:var(--alert);font-weight:600}
+@media(prefers-reduced-motion:reduce){.stage img,.fill{transition:none}}
+
+.p-drinks .device{grid-template-columns:150px 1fr}
+.panel{padding:0 14px 12px 16px}
+.p-drinks .panel{grid-template-columns:1fr auto;grid-template-rows:98px 100px 1fr;grid-template-areas:"r r" "keys keys" "act nav"}
+.p-drinks .r{grid-area:r;display:grid;grid-template-columns:auto 1fr;grid-template-rows:52px 20px;column-gap:18px;row-gap:6px;padding-top:14px}
+.p-drinks .big,.p-drinks .big .num{height:52px}
+.p-drinks .big .u{font-size:18px;padding-bottom:0}
+.p-drinks .l2{flex-direction:column;justify-content:flex-end;gap:4px;margin:0;font-size:18px;line-height:20px;font-weight:600}
+.p-drinks .l3{grid-column:1/-1;margin:0;line-height:20px}
+.keys,.size{grid-area:keys}
+.keys{display:flex;flex-wrap:wrap;align-content:flex-start;margin-left:-12px;padding-top:2px}
+.k{position:relative;display:flex;align-items:center;height:48px;padding:0 12px;font-size:22px;font-weight:500;line-height:1;color:var(--ink2);white-space:nowrap;cursor:pointer}
+.k:has(:checked){font-weight:700;color:var(--ink)}
+.k:has(:checked)::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:3px;background:var(--solid)}
+.size{align-self:end;justify-self:end;display:flex;margin-bottom:2px;border:2px solid var(--solid);height:48px}
+.size label{position:relative;width:50px;display:grid;place-items:center;font-size:16px;font-weight:600;line-height:1;color:var(--ink2);cursor:pointer}
+.size label:has(:checked){background:var(--solid);color:var(--on)}
+.p-drinks:has(#d-esp:checked) .g-esp,.p-drinks:has(#d-ame:checked) .g-ame,.p-drinks:has(#d-wat:checked) .g-wat,.p-drinks:has(#d-lat:checked) .g-lat,.p-drinks:has(#d-cap:checked) .g-cap,.p-drinks:has(#d-moc:checked) .g-moc{display:contents}
+.p-drinks:has(#s1:checked) .only2,.p-drinks:has(#s2:checked) .only1{display:none}
+.p-drinks:has(#d-esp:checked):has(#s1:checked) .i-esp,.p-drinks:has(#d-esp:checked):has(#s2:checked) .i-esp2,.p-drinks:has(#d-ame:checked):has(#s1:checked) .i-ame,.p-drinks:has(#d-wat:checked):has(#s1:checked) .i-wat,.p-drinks:has(#d-lat:checked):has(#s1:checked) .i-lat,.p-drinks:has(#d-cap:checked):has(#s1:checked) .i-cap,.p-drinks:has(#d-moc:checked):has(#s1:checked) .i-moc,.p-drinks:has(#s2:checked):has(#d-ame:checked,#d-wat:checked,#d-lat:checked,#d-cap:checked,#d-moc:checked) .i-none{opacity:1;visibility:visible;transition-delay:0s,0s}
+
+.p-brew .device{grid-template-columns:194px 1fr}
+.p-brew .panel{grid-template-columns:1fr auto;grid-template-rows:34px 76px 52px 34px 1fr;grid-template-areas:"ctx ctx" "read read" "tl tl" "say say" "act nav"}
+.p-brew .r{grid-area:read;padding-top:4px}
+.p-brew .big{gap:4px;height:46px}
+.p-brew .big .num{height:46px}
+.p-brew .big .num.s{height:30px}
+.p-brew .l2{margin-top:5px;font-weight:600}
+.p-brew .big .u{padding-bottom:2px}
+.p-brew .tmp{display:flex;align-items:flex-end;gap:2px;margin-left:20px}
+.p-brew .say{grid-area:say;font-size:18px;line-height:24px;font-weight:600;white-space:nowrap}
+.y-ame,.y-milk,.y-two,.y-w2{display:none}
+.p-brew:has(#d-ame1:target) .y-ame,.p-brew:has(#d-lat1:target,#d-cap1:target,#d-moc1:target) .y-milk,.p-brew:has(#d-esp2:target,#d-ame2:target,#d-lat2:target,#d-cap2:target,#d-moc2:target) .y-two,.p-brew:has(#d-wat2:target) .y-w2{display:block}
+.p-brew:has(#d-ame1:target) .y-one,.p-brew:has(#d-lat1:target,#d-cap1:target,#d-moc1:target) .y-one,.p-brew:has(#d-esp2:target,#d-ame2:target,#d-lat2:target,#d-cap2:target,#d-moc2:target) .y-one,.p-brew:has(#d-wat2:target) .y-w1{display:none}
+.tl{grid-area:tl;position:relative;height:48px;margin:4px 0 0 -2px}
+.track,.fill{position:absolute;left:22px;background:var(--track)}
+.track{right:22px;top:10px;height:2px}
+.fill{top:9px;height:4px;width:calc((100% - 44px) * var(--p,0));background:var(--ink);transition:width .3s ease}
+.tl label{position:absolute;top:0;left:calc(22px + (100% - 44px) * var(--f));width:44px;height:48px;margin-left:-22px;display:flex;flex-direction:column;align-items:center;font-size:14px;line-height:1;font-weight:500;color:var(--ink2);cursor:pointer}
+.tl label i{width:12px;height:12px;margin-top:5px;border-radius:50%;background:var(--bg);border:2px solid var(--ink2)}
+.tl label b{margin-top:7px;font-weight:500;white-space:nowrap}
+.tl label:has(:checked){color:var(--ink)}
+.tl label:has(:checked) i{background:var(--ink);border-color:var(--ink)}
+.tl label:has(:checked) b{font-weight:700}
+.p0{--f:0}.p1{--f:.214286}.p2{--f:.5}.tl-water .p1{--f:.5}.tl-water .p2{--f:1}.p3{--f:.75}.p4{--f:1}
+.tl-shot,.tl-go,.tl-water,.m-t,.m-u{display:none}
+.p-brew:not(:has(.a:target)) .tl-shot,.p-brew:not(:has(.w:target)):has(.a:target) .tl-go,.p-brew:has(.w:target) .tl-water{display:block}
+.p-brew:not(:has(.a:target)) .m-t,.p-brew:has(.a:target) .m-u{display:flex}
+.p-brew:has(#t1:checked) .tl-shot,.p-brew:has(#u1:checked) .tl-go{--p:.214286}
+.p-brew:has(#t2:checked) .tl-shot,.p-brew:has(#u2:checked) .tl-go{--p:.5}
+.p-brew:has(#t3:checked) .tl-shot,.p-brew:has(#u3:checked) .tl-go{--p:.75}
+.p-brew:has(#t4:checked) .tl-shot,.p-brew:has(#u4:checked) .tl-go{--p:1}
+.p-brew:has(#v1:checked) .tl-water{--p:.5}
+.p-brew:has(#v2:checked) .tl-water{--p:1}
+.p-brew:has(.stop:checked) .tl-shot label,.p-brew:has(.stop:checked) .tl-go label,.p-brew:has(.wstop:checked) .tl-water label{opacity:.35;pointer-events:none}
+.p-brew:has(.stop:checked) .tl-shot input,.p-brew:has(.stop:checked) .tl-go input,.p-brew:has(.wstop:checked) .tl-water input{visibility:hidden}
+.ctx{grid-area:ctx;display:none;align-items:flex-end;justify-content:space-between;gap:8px;font-size:16px;line-height:20px;color:var(--ink2);white-space:nowrap}
+.p-brew:not(:has(.a:target)):has(#t0:checked) .i-t0,.p-brew:not(:has(.w:target)):has(.a:target):has(#u0:checked) .i-t0,.p-brew:not(:has(.a:target)):not(:has(.stop:checked)):has(#t1:checked) .i-t1,.p-brew:not(:has(.w:target)):has(.a:target):not(:has(.stop:checked)):has(#u1:checked) .i-t1,.p-brew:not(:has(.a:target)):has(.stop:checked):has(#t1:checked) .i-x1,.p-brew:not(:has(.w:target)):has(.a:target):has(.stop:checked):has(#u1:checked) .i-x1,.p-brew:not(:has(.a:target)):not(:has(.stop:checked)):has(#t2:checked) .i-t2,.p-brew:not(:has(.w:target)):has(.a:target):not(:has(.stop:checked)):has(#u2:checked) .i-t2,.p-brew:not(:has(.a:target)):has(.stop:checked):has(#t2:checked) .i-x2,.p-brew:not(:has(.w:target)):has(.a:target):has(.stop:checked):has(#u2:checked) .i-x2,.p-brew:not(:has(.a:target)):not(:has(.stop:checked)):has(#t3:checked) .i-t3,.p-brew:not(:has(.w:target)):has(.a:target):not(:has(.stop:checked)):has(#u3:checked) .i-t3,.p-brew:not(:has(.a:target)):has(.stop:checked):has(#t3:checked) .i-x3,.p-brew:not(:has(.w:target)):has(.a:target):has(.stop:checked):has(#u3:checked) .i-x3,.p-brew:not(:has(.a:target)):has(#t4:checked) .i-t4,.p-brew:not(:has(.w:target)):has(.a:target):has(#u4:checked) .i-t4,.p-brew:has(.w:target):has(#v0:checked) .i-v0,.p-brew:has(.w:target):has(#v1:checked) .i-v1,.p-brew:has(.w:target):has(#v2:checked) .i-v2{opacity:1;visibility:visible;transition-delay:0s,0s}
+.p-brew:not(:has(.a:target)):has(#t0:checked) .S-t0,.p-brew:not(:has(.w:target)):has(.a:target):has(#u0:checked) .S-t0,.p-brew:not(:has(.a:target)):has(#t4:checked) .S-t4,.p-brew:not(:has(.w:target)):has(.a:target):has(#u4:checked) .S-t4,.p-brew:not(:has(.a:target)):not(:has(.stop:checked)):has(#t1:checked) .S-t1,.p-brew:not(:has(.w:target)):has(.a:target):not(:has(.stop:checked)):has(#u1:checked) .S-t1,.p-brew:not(:has(.a:target)):not(:has(.stop:checked)):has(#t2:checked) .S-t2,.p-brew:not(:has(.w:target)):has(.a:target):not(:has(.stop:checked)):has(#u2:checked) .S-t2,.p-brew:not(:has(.a:target)):not(:has(.stop:checked)):has(#t3:checked) .S-t3,.p-brew:not(:has(.w:target)):has(.a:target):not(:has(.stop:checked)):has(#u3:checked) .S-t3,.p-brew:not(:has(.a:target)):has(.stop:checked):has(#t1:checked) .S-x1,.p-brew:not(:has(.w:target)):has(.a:target):has(.stop:checked):has(#u1:checked) .S-x1,.p-brew:not(:has(.a:target)):has(.stop:checked):has(#t2:checked) .S-x2,.p-brew:not(:has(.w:target)):has(.a:target):has(.stop:checked):has(#u2:checked) .S-x2,.p-brew:not(:has(.a:target)):has(.stop:checked):has(#t3:checked) .S-x3,.p-brew:not(:has(.w:target)):has(.a:target):has(.stop:checked):has(#u3:checked) .S-x3,.p-brew:has(.w:target):has(#v0:checked) .S-v0,.p-brew:has(.w:target):has(#v2:checked) .S-v2,.p-brew:has(.w:target):not(:has(.wstop:checked)):has(#v1:checked) .S-v1,.p-brew:has(.w:target):has(.wstop:checked):has(#v1:checked) .S-y1{display:contents}
+.p-brew:not(:has(.a:target)) .c-def,.p-brew:has(#d-esp1:target) .c-esp1,.p-brew:has(#d-esp2:target) .c-esp2,.p-brew:has(#d-ame1:target) .c-ame1,.p-brew:has(#d-ame2:target) .c-ame2,.p-brew:has(#d-lat1:target) .c-lat1,.p-brew:has(#d-lat2:target) .c-lat2,.p-brew:has(#d-cap1:target) .c-cap1,.p-brew:has(#d-cap2:target) .c-cap2,.p-brew:has(#d-moc1:target) .c-moc1,.p-brew:has(#d-moc2:target) .c-moc2,.p-brew:has(#d-wat1:target) .c-wat1,.p-brew:has(#d-wat2:target) .c-wat2{display:flex}
+
+.p-clean .device{grid-template-columns:1fr 196px}
+.p-clean .stage{order:2}
+.p-clean .panel{order:1}
+.p-clean .panel{grid-template-columns:1fr auto;grid-template-rows:148px 20px 1fr 48px;grid-template-areas:"tbl tbl" "st st" "ttl ttl" "act nav"}
+.tbl{grid-area:tbl;display:grid;grid-auto-rows:48px;margin:0 -14px 0 -16px}
+.row{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-areas:"name due" "last last";align-content:center;align-items:baseline;column-gap:8px;padding:0 14px 0 16px;border-top:1px solid var(--line);color:var(--ink);cursor:pointer}
+.row:first-child{border-top-color:transparent}
+.row b{grid-area:name;font-size:20px;line-height:22px;font-weight:700}
+.row .due{grid-area:due;font-size:14px;line-height:22px;color:var(--ink2);white-space:nowrap}
+.row .last{grid-area:last;font-size:14px;line-height:18px;color:var(--ink2);white-space:nowrap}
+.row:has(:checked){background:var(--solid);color:var(--on);border-color:var(--solid)}
+.row:has(:checked) .due,.row:has(:checked) .last{color:var(--on)}
+.st{grid-area:st;font-size:14px;line-height:20px;color:var(--ink2);white-space:nowrap}
+.ttl{grid-area:ttl;font-size:16px;line-height:20px;font-weight:600;white-space:nowrap}
+.p-clean:has(#p-des:checked):not(:has(#a-des:checked)) .S-des1,
+.p-clean:has(#p-rin:checked):not(:has(#a-rin:checked)) .S-rin1,
+.p-clean:has(#p-blf:checked):not(:has(#a-blf:checked)) .S-blf1,
+.p-clean:has(#p-des:checked):has(#a-des:checked):not(:has(#b-des:checked)) .S-des2,
+.p-clean:has(#p-rin:checked):has(#a-rin:checked):not(:has(#b-rin:checked)) .S-rin2,
+.p-clean:has(#p-blf:checked):has(#a-blf:checked):not(:has(#b-blf:checked)) .S-blf2,
+.p-clean:has(#p-des:checked):has(#b-des:checked) .S-des3,
+.p-clean:has(#p-rin:checked):has(#b-rin:checked) .S-rin3,
+.p-clean:has(#p-blf:checked):has(#b-blf:checked) .S-blf3{display:contents}
+.p-clean:has(#p-des:checked):not(:has(#b-des:checked)) .i-dirty,.p-clean:has(#p-rin:checked):not(:has(#b-rin:checked)) .i-dirty,.p-clean:has(#p-blf:checked):not(:has(#a-blf:checked)) .i-dirty,.p-clean:has(#p-des:checked):has(#b-des:checked) .i-half,.p-clean:has(#p-rin:checked):has(#b-rin:checked) .i-half,.p-clean:has(#p-blf:checked):has(#a-blf:checked):not(:has(#b-blf:checked)) .i-half,.p-clean:has(#p-blf:checked):has(#b-blf:checked) .i-clean{opacity:1;visibility:visible;transition-delay:0s,0s}

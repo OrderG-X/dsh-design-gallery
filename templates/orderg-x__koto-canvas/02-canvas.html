@@ -1,505 +1,96 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="dsh-design" content="desktop">
-<title>推演白板 · 构图 KotoCanvas</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="desk.css">
+<meta name="dsh-design" content="desktop mac">
+<title>推演白板 · 构图</title>
+<link rel="stylesheet" href="web.css">
 <style>
-.body {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  min-height: 0;
-  overflow: hidden;
+.b{--u0:min(tan(atan2(100vw,1440px)),tan(atan2(100vh - 168px,732px)));--u:var(--u0);timeline-scope:--sx,--sy}
+body:has(#z2:checked){--u:calc(var(--u0)*1.5)}
+body:has(#z3:checked){--u:calc(var(--u0)*2)}
+.scr{position:absolute;inset:64px 0 104px;overflow:auto;display:grid;overscroll-behavior:contain;scrollbar-width:none;scroll-behavior:smooth;scroll-timeline:--sx x,--sy y;scroll-padding:12px;outline-offset:-3px}
+.bd{position:relative;margin:auto auto 0 0;width:calc(1440px*var(--u));height:calc(732px*var(--u));overflow:visible clip}
+.mid{position:absolute;left:50%;top:50%;width:1px;height:1px}
+/* 一换倍数，借滚动吸附把选中的那张（没选就把白板正中）带到眼前，吸完就松开，照样能拖 */
+.c:target,body:not(:has(.c:target)) .mid{scroll-snap-align:center}
+body:has(#z2:checked) .c{scroll-margin:5vh 4vw}body:has(#z3:checked) .c{scroll-margin:12px 4vw}
+body:has(#z3:checked) #c9:target{scroll-snap-align:start center;scroll-margin-top:0}
+body:has(#z2:checked) .scr{animation:hold2 .5s!important}body:has(#z3:checked) .scr{animation:hold3 .5s!important}
+@keyframes hold2{0%,100%{scroll-snap-type:both mandatory;scroll-behavior:auto}}
+@keyframes hold3{0%,100%{scroll-snap-type:both mandatory;scroll-behavior:auto}}
+.ws{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cr{position:absolute;left:calc(-34px*var(--u));top:calc(-52px*var(--u));width:calc(546px*var(--u));height:auto;transition:opacity var(--t)}
+body:has(.c:target) .cr{opacity:.62}
+.e{opacity:var(--L,.92);transition:opacity var(--t)}
+.ws path{fill:none;stroke:#efeedd;stroke-width:var(--w,1.5)}
+.lb{position:absolute;translate:-50% 0;width:max-content;word-break:keep-all;text-align:center;font-size:max(14px,14px*var(--u));line-height:1.4;color:#f1efdf;text-shadow:0 0 4px var(--g),0 0 4px var(--g),0 0 8px var(--g)}
+.c{position:absolute;display:block;scroll-margin:15vh 12vw;transition:opacity var(--t)}
+.c h2{font-size:max(16px,18px*var(--u));line-height:1.35;margin-bottom:calc(8px*var(--u));word-break:keep-all}
+.kd{font-size:max(14px,14px*var(--u));line-height:1.5;color:var(--mu)}
+.s{padding:calc(14px*var(--u)) calc(16px*var(--u)) calc(16px*var(--u));background:#d8dedf;color:#142a22}
+.s .kd{color:#40564d}
+.s:hover{background:#e6eaea}
+.big{font-size:calc(30px*var(--u));font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.big small{display:block;font-size:max(14px,14px*var(--u));font-weight:400;line-height:1.6}
+.s .big small{color:#40564d}
+.pc{display:block;height:calc(8px*var(--u));margin:calc(6px*var(--u)) 0 calc(10px*var(--u));background:linear-gradient(#0f3d2a,#0f3d2a) 0 0/var(--p) 100% no-repeat #aab6b4}
+.more{font-size:max(14px,15px*var(--u));line-height:1.6;text-wrap:pretty}
+.ch+.more{margin-top:calc(8px*var(--u))}.big+.more{margin-top:calc(5px*var(--u))}
+.more+.more{margin-top:calc(4px*var(--u))}
+.c:target{outline:3px solid var(--am);outline-offset:calc(8px*var(--u))}
+.s:target{outline-offset:0;background:#fff}
+.c table{width:100%;border-collapse:collapse;margin:calc(4px*var(--u)) 0 calc(10px*var(--u));font-variant-numeric:tabular-nums;text-align:center;font-size:max(14px,17px*var(--u))}
+.c th,.c td{padding:calc(5px*var(--u)) 0;font-weight:400;border-bottom:1px solid #aab6b4}
+.c td:last-child{font-size:max(14px,14px*var(--u));color:#40564d;text-align:right}
+.c .on{background:#0f3d2a;color:#fff;font-weight:600}
+.ch{display:block;width:100%;height:auto;overflow:visible;margin-top:calc(6px*var(--u))}
+.ch .ax{stroke:#b4bfbd;stroke-width:1}
+.ch .ln{fill:none;stroke:#22302c;stroke-width:1.5}
+.ch text{font-size:14px;fill:#40564d;font-variant-numeric:tabular-nums}
+.ch .v{fill:#142a22;font-weight:600;font-size:15px}
+.ft{position:absolute;inset:auto 0 0;height:104px;border-top:1px solid #143b27;background:var(--g)}
+.say{position:absolute;left:24px;top:14px;right:500px;text-wrap:pretty;font-size:15px;line-height:24px}
+.say b{font-size:17px;margin-right:16px}
+.say a{margin-right:14px;font-size:14px;color:var(--mu);text-decoration:underline;text-underline-offset:4px}
+.say a:hover{color:var(--tx)}
+.say p+p{margin-top:4px;color:#cfdbd2}
+.st{display:none}
+.zm{position:absolute;right:232px;top:30px;display:flex}
+.zm label{min-width:76px;padding:0 12px;text-align:center;line-height:44px;font-size:15px;color:var(--mu);border-bottom:1.5px solid #5d7b6b}
+.zm label{position:relative}.zm label::after{content:"";position:absolute;left:50%;bottom:-12px;width:22px;height:22px;margin-left:-11px;background:url(assets/bead.webp) 0 0/100% 100%;scale:.42;transition:scale var(--t) var(--ease)}
+body:has(#z1:checked) [for=z1]::after,body:has(#z2:checked) [for=z2]::after,body:has(#z3:checked) [for=z3]::after{scale:1}
+.zh{display:none;position:absolute;right:232px;top:8px;width:228px;text-align:center;font-size:14px;line-height:20px;color:var(--mu)}
+.zm label:hover{color:var(--tx)}
+body:has(#z1:checked) [for=z1],body:has(#z2:checked) [for=z2],body:has(#z3:checked) [for=z3]{color:var(--tx);font-weight:600}
+body:has(#z1:focus-visible) [for=z1],body:has(#z2:focus-visible) [for=z2],body:has(#z3:focus-visible) [for=z3]{outline:3px solid var(--fo)}
+body:has(.c:target) .lb{opacity:max(.4,var(--L))}
+/* 小地图：1440×732 缩到 172 宽；亮框宽 = 窗口 ÷ 白板 */
+.mp{position:absolute;right:24px;top:8px;width:172px;height:87.4px;outline:1px solid #2d5240}
+.mp svg{display:block;width:100%;height:100%}
+.mp path{fill:none;stroke:#efeedd;stroke-width:7}
+.m{fill:#8fa599}.mp a:focus-visible{outline:none}.mp a:focus-visible .m{fill:#fff;stroke:var(--fo);stroke-width:26}.mp a:hover .m{fill:#fff}
+.vw{--bw:min(1,tan(atan2(100vw,1440px))/var(--u));--bh:min(1,tan(atan2(100vh - 168px,732px))/var(--u));position:absolute;left:0;top:0;width:calc(172px*var(--bw));height:calc(87.4px*var(--bh));outline:2px solid var(--am);pointer-events:none;animation:vx linear both,vy linear both;animation-duration:auto!important;animation-timeline:--sx,--sy}
+@keyframes vx{to{left:calc(172px*(1 - var(--bw)))}}
+@keyframes vy{to{top:calc(87.4px*(1 - var(--bh)))}}
+@media (max-width:1240px){
+.bd{margin-bottom:22px}
+body:has(#z1:checked) .more{display:none}
+body:has(#z1:checked) .zh{display:block}
+body:has(#z1:checked) .ch text{font-size:18px}body:has(#z1:checked) .od{display:none}
+.say{right:500px}.say a{margin-right:10px}
 }
-
-/* 左侧窄工具条 */
-.tools {
-  padding: 10px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  background: var(--side);
-  border-right: 1px solid var(--line);
-}
-.tool {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--r);
-  color: var(--muted);
-}
-.tool svg.i { width: 18px; height: 18px; }
-.tool:hover { background: var(--side-2); color: var(--ink); }
-.tool.on {
-  background: var(--bg);
-  color: var(--accent);
-  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(20 20 19 / 0.06);
-}
-.tools hr { width: 24px; margin: 6px 0; border: 0; border-top: 1px solid var(--line-2); }
-.tools .tool.end { margin-top: auto; }
-
-/* 点阵白板 */
-.board {
-  position: relative;
-  min-height: 0;
-  overflow: hidden;
-  background-color: var(--bg);
-  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.3px);
-  background-size: 20px 20px;
-  background-position: 10px 10px;
-}
-.links { position: absolute; inset: 0; width: 100%; height: 100%; }
-.float {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  box-shadow: var(--lift);
-  white-space: nowrap;
-}
-.bhead { left: 16px; top: 14px; height: 40px; padding: 0 14px 0 12px; }
-.bhead svg.i { color: var(--accent); }
-.bhead h1 { color: var(--ink); font-size: var(--fs-18); font-weight: 600; letter-spacing: -0.01em; }
-.bhead .meta { color: var(--muted); font-size: var(--fs-12); }
-.legend { right: 16px; top: 14px; height: 40px; padding: 0 14px; color: var(--muted); font-size: var(--fs-12); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-
-/* 分组框 */
-.grp {
-  position: absolute;
-  border: 1.5px dashed var(--line-3);
-  border-radius: 16px;
-  background: rgb(246 246 243 / 0.55);
-}
-.grp-tag {
-  position: absolute;
-  left: 16px;
-  top: -14px;
-  height: 26px;
-  padding: 0 10px 0 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: 7px;
-  border: 1px solid var(--line-2);
-  background: var(--bg);
-  color: var(--ink);
-  font-weight: 500;
-  white-space: nowrap;
-}
-.grp-tag svg.i { color: var(--faint); }
-.grp-tag .n { color: var(--faint); font-size: var(--fs-12); font-weight: 400; }
-
-/* 卡片 */
-.card {
-  position: absolute;
-  padding: 12px 16px 14px;
-  display: flex;
-  flex-direction: column;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  box-shadow: var(--lift);
-}
-.card.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 6px 18px rgb(29 78 216 / 0.10); }
-.hd {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
-  border: 1.5px solid var(--accent);
-  background: var(--bg);
-}
-.kick {
-  height: 20px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-12);
-  white-space: nowrap;
-}
-.kick b { color: var(--ink); font-weight: 600; }
-.kick .dot { width: 7px; height: 7px; border-radius: 2px; }
-.kick .fd { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--faint); }
-.card h3 {
-  margin: 6px 0 8px;
-  color: var(--ink);
-  font-size: var(--fs-15);
-  line-height: 22px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.card p { color: var(--text); font-size: var(--fs-13); line-height: 20px; }
-.foot {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: nowrap;
-}
-.note-s { color: var(--faint); font-size: var(--fs-12); white-space: nowrap; }
-
-.infer {
-  margin-top: 10px;
-  padding: 6px 10px;
-  display: grid;
-  gap: 1px;
-  border-radius: var(--r-sm);
-  background: var(--side);
-  color: var(--ink);
-  font-size: var(--fs-12);
-  line-height: 18px;
-  white-space: nowrap;
-}
-.infer span { color: var(--faint); }
-
-/* 曲线卡 */
-.chart { display: block; width: 264px; height: 164px; }
-.chart text { font: 400 12px var(--font-mono); fill: var(--faint); }
-.chart text.end { font-weight: 600; }
-.lg { margin: 6px 0 4px; display: flex; gap: 14px; font-size: var(--fs-12); color: var(--muted); white-space: nowrap; }
-.lg span { display: inline-flex; align-items: center; gap: 6px; }
-.lg i { width: 14px; height: 2px; border-radius: 1px; display: inline-block; }
-
-/* 文献数据卡 */
-.dt { display: grid; grid-template-columns: 1fr 64px 84px; }
-.dt span { height: 28px; display: flex; align-items: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.dt .h { height: 24px; color: var(--faint); font-size: var(--fs-12); }
-.dt .r { justify-content: flex-end; font-family: var(--font-mono); color: var(--ink); }
-.dt .h.r { font-family: var(--font-sans); color: var(--faint); }
-.dt .s { color: var(--ink); font-weight: 500; }
-.dt .last { border-bottom: 0; }
-
-/* 方案卡 */
-.opt {
-  height: 46px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-top: 1px solid var(--line);
-}
-.opt:first-of-type { border-top: 0; }
-.opt div { display: grid; line-height: 18px; }
-.opt b { color: var(--ink); font-weight: 500; white-space: nowrap; }
-.opt small { color: var(--faint); font-size: var(--fs-12); white-space: nowrap; }
-.opt .chip { margin-left: auto; }
-.goal {
-  height: 30px;
-  padding: 0 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: var(--r-sm);
-  background: var(--accent-tint);
-  color: var(--accent-ink);
-  white-space: nowrap;
-}
-
-/* 清单卡 */
-.todo { display: grid; gap: 2px; }
-.todo li { min-height: 30px; display: flex; align-items: center; gap: 10px; color: var(--ink); white-space: nowrap; }
-.todo li.done { color: var(--muted); }
-.box {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 4px;
-  border: 1.5px solid var(--line-3);
-  background: var(--bg);
-}
-.done .box { border-color: var(--green); background: var(--green); color: #FFFFFF; }
-.done .box svg.i { width: 12px; height: 12px; stroke-width: 2.2; }
-.prog { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: var(--fs-12); white-space: nowrap; }
-.prog .track { flex: 1; height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; }
-.prog .track i { display: block; width: 33.3%; height: 100%; background: var(--green); }
-
-/* 结论卡 */
-.big { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
-.big strong { color: var(--ink); font-size: var(--fs-24); line-height: 30px; font-weight: 650; letter-spacing: -0.02em; }
-.big span { color: var(--muted); font-size: var(--fs-12); }
-.from { margin: 2px 0 12px; color: var(--ink); font-family: var(--font-mono); font-size: var(--fs-13); white-space: nowrap; }
-.split { height: 8px; display: flex; gap: 2px; border-radius: 4px; overflow: hidden; }
-.split i:first-child { width: 72%; background: var(--accent); }
-.split i:last-child { width: 28%; background: var(--amber); }
-.share { margin: 8px 0 10px; display: grid; gap: 2px; font-size: var(--fs-12); color: var(--muted); }
-.share span { height: 20px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-.share .dot { width: 6px; height: 6px; }
-.share b { margin-left: auto; color: var(--ink); font-family: var(--font-mono); font-weight: 500; }
-
-/* 连线标签 */
-.tag {
-  position: absolute;
-  height: 22px;
-  padding: 0 9px;
-  display: inline-flex;
-  align-items: center;
-  transform: translate(-50%, -50%);
-  border-radius: 11px;
-  border: 1px solid var(--line-2);
-  background: var(--bg);
-  color: var(--muted);
-  font-size: var(--fs-12);
-  white-space: nowrap;
-}
-.tag.hot { border-color: var(--accent-line); color: var(--accent-ink); }
-
-/* 底部缩放胶囊与小地图 */
-.zoom { left: 50%; bottom: 16px; height: 40px; padding: 0 12px 0 6px; gap: 4px; transform: translateX(-50%); }
-.zoom .ib { width: 28px; height: 28px; }
-.zoom .pct { width: 48px; text-align: center; color: var(--ink); font-family: var(--font-mono); font-size: var(--fs-12); font-weight: 500; }
-.zoom .vr { width: 1px; height: 18px; margin: 0 6px; background: var(--line); }
-.zoom .meta { color: var(--muted); font-size: var(--fs-12); }
-.map { right: 16px; bottom: 16px; width: 176px; height: 112px; padding: 0; overflow: hidden; }
-.map svg { display: block; width: 100%; height: 100%; }
+body:has(#c1:target){--L:.16}body:has(#c1:target) .e1-2,body:has(#c1:target) .e1-3,body:has(#c1:target) .e2-5,body:has(#c1:target) .e3-8,body:has(#c1:target) .e5-9,body:has(#c1:target) .e8-9,body:has(#c1:target) .e1-9{--L:1;--w:2.6}body:has(#c1:target) .c:not(#c1,#c2,#c3,#c5,#c8,#c9){opacity:.42}body:has(#c1:target) .st1{display:block}body:has(#c1:target) .st0{display:none}body:has(#c1:target) .m1{fill:var(--am)}
+body:has(#c2:target){--L:.16}body:has(#c2:target) .e1-2,body:has(#c2:target) .e2-5,body:has(#c2:target) .e5-9{--L:1;--w:2.6}body:has(#c2:target) .c:not(#c1,#c2,#c5,#c9){opacity:.42}body:has(#c2:target) .st2{display:block}body:has(#c2:target) .st0{display:none}body:has(#c2:target) .m2{fill:var(--am)}
+body:has(#c3:target){--L:.16}body:has(#c3:target) .e1-3,body:has(#c3:target) .e3-8,body:has(#c3:target) .e8-9{--L:1;--w:2.6}body:has(#c3:target) .c:not(#c8,#c1,#c3,#c9){opacity:.42}body:has(#c3:target) .st3{display:block}body:has(#c3:target) .st0{display:none}body:has(#c3:target) .m3{fill:var(--am)}
+body:has(#c5:target){--L:.16}body:has(#c5:target) .e1-2,body:has(#c5:target) .e2-5,body:has(#c5:target) .e5-9{--L:1;--w:2.6}body:has(#c5:target) .c:not(#c1,#c2,#c5,#c9){opacity:.42}body:has(#c5:target) .st5{display:block}body:has(#c5:target) .st0{display:none}body:has(#c5:target) .m5{fill:var(--am)}
+body:has(#c8:target){--L:.16}body:has(#c8:target) .e1-3,body:has(#c8:target) .e3-8,body:has(#c8:target) .e8-9{--L:1;--w:2.6}body:has(#c8:target) .c:not(#c8,#c1,#c3,#c9){opacity:.42}body:has(#c8:target) .st8{display:block}body:has(#c8:target) .st0{display:none}body:has(#c8:target) .m8{fill:var(--am)}
+body:has(#c9:target){--L:.16}body:has(#c9:target) .e1-2,body:has(#c9:target) .e1-3,body:has(#c9:target) .e2-5,body:has(#c9:target) .e3-8,body:has(#c9:target) .e5-9,body:has(#c9:target) .e8-9,body:has(#c9:target) .e1-9{--L:1;--w:2.6}body:has(#c9:target) .c:not(#c1,#c2,#c3,#c5,#c8,#c9){opacity:.42}body:has(#c9:target) .st9{display:block}body:has(#c9:target) .st0{display:none}body:has(#c9:target) .m9{fill:var(--am)}
 </style>
 </head>
-<body>
-<svg class="defs" aria-hidden="true">
-  <symbol id="i-mark" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="6.5" height="6.5" rx="1.6"/><rect x="7" y="7" width="6.5" height="6.5" rx="1.6"/></symbol>
-  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4"/></symbol>
-  <symbol id="i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
-  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3"/></symbol>
-  <symbol id="i-share" viewBox="0 0 16 16"><path d="M8 2.5v7.5M5.2 5.2L8 2.5l2.8 2.7M3.5 9v3.5a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V9"/></symbol>
-  <symbol id="i-more" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="8" r="1" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-panel" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M10 3v10"/></symbol>
-  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M2 5a1.5 1.5 0 0 1 1.5-1.5h2.6L7.5 5h5A1.5 1.5 0 0 1 14 6.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4.5 2h5L12.5 5v8a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M6 8h4.5M6 10.5h3"/></symbol>
-  <symbol id="i-board" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="2"/><rect x="4.3" y="4.8" width="3.2" height="2.6" rx=".6"/><rect x="8.5" y="8.6" width="3.2" height="2.6" rx=".6"/><path d="M7.5 6.1h2.6v2.5"/></symbol>
-  <symbol id="i-graph" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><circle cx="3.2" cy="3.8" r="1.3"/><circle cx="12.8" cy="4.3" r="1.3"/><circle cx="3.8" cy="12.6" r="1.3"/><circle cx="12.4" cy="12.4" r="1.3"/><path d="M6.5 6.7L4.2 4.7M9.7 7l2.1-1.8M6.6 9.4l-2 2.2M9.5 9.5l2 1.9"/></symbol>
-  <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 2.5l1.7 3.4 3.8.6-2.8 2.6.7 3.8L8 11.1l-3.4 1.8.7-3.8-2.8-2.6 3.8-.6z"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.1 1.3"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 16 16"><path d="M10.4 3.1l2.5 2.5-7 7H3.4v-2.5z"/><path d="M9 4.5l2.5 2.5"/></symbol>
-  <symbol id="i-link" viewBox="0 0 16 16"><path d="M7 9a2.4 2.4 0 0 0 3.4 0l2-2A2.4 2.4 0 0 0 9 3.6l-.7.7"/><path d="M9 7a2.4 2.4 0 0 0-3.4 0l-2 2A2.4 2.4 0 0 0 7 12.4l.7-.7"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.6"/><path d="M2.5 6.8h11M5.5 2v3M10.5 2v3"/></symbol>
-  <symbol id="i-hash" viewBox="0 0 16 16"><path d="M6 2.5l-1 11M11 2.5l-1 11M2.8 6h10.4M2.3 10h10.4"/></symbol>
-  <symbol id="i-status" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3.5 8h9"/></symbol>
-  <symbol id="i-fit" viewBox="0 0 16 16"><path d="M2.5 6V3.5a1 1 0 0 1 1-1H6M10 2.5h2.5a1 1 0 0 1 1 1V6M13.5 10v2.5a1 1 0 0 1-1 1H10M6 13.5H3.5a1 1 0 0 1-1-1V10"/></symbol>
-  <symbol id="i-cursor" viewBox="0 0 16 16"><path d="M3.5 2.5l9 4.7-3.9 1.3-1.4 3.9z"/></symbol>
-  <symbol id="i-card" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M4.6 6.5h5M4.6 9.5h6.8"/></symbol>
-  <symbol id="i-connect" viewBox="0 0 16 16"><circle cx="3.6" cy="12.4" r="1.6"/><circle cx="12.4" cy="3.6" r="1.6"/><path d="M5 11.2c3.3-.2 2.6-6.2 6-6.4"/></symbol>
-  <symbol id="i-group" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5" stroke-dasharray="2.4 2.1"/><rect x="5.2" y="5.2" width="5.6" height="5.6" rx="1.1"/></symbol>
-  <symbol id="i-zoom" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3M5.3 7h3.4M7 5.3v3.4"/></symbol>
-  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.8 8.4l2.8 2.8 5.6-6.4"/></symbol>
-  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></symbol>
-  <symbol id="i-sort" viewBox="0 0 16 16"><path d="M3 4.5h10M5 8h6M7 11.5h2"/></symbol>
-  <symbol id="i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2.4"/></symbol>
-  <symbol id="i-back" viewBox="0 0 16 16"><path d="M6 3.5L3 6.5l3 3"/><path d="M3 6.5h6.5a3 3 0 0 1 0 6H8"/></symbol>
-  <symbol id="i-outline" viewBox="0 0 16 16"><path d="M3 4h10M5.5 8H13M5.5 12H13"/></symbol>
-  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z"/></symbol>
-  <symbol id="i-hand" viewBox="0 0 16 16"><path d="M5.5 8.5V4a1 1 0 0 1 2 0v3.5M7.5 7V3a1 1 0 0 1 2 0v4M9.5 7V4a1 1 0 0 1 2 0v5c0 2.8-1.8 4.5-4.2 4.5-1.6 0-2.7-.8-3.6-2.2L2.4 9.2a1 1 0 0 1 1.6-1.1l1.5 1.4"/></symbol>
-  <symbol id="i-filter" viewBox="0 0 16 16"><path d="M2.5 3.5h11l-4.2 5v4l-2.6 1.2V8.5z"/></symbol>
-</svg>
-<header class="top">
-  <nav class="crumb" aria-label="当前路径">
-    <span class="ws"><svg class="i"><use href="#i-mark"/></svg></span>
-    <a href="01-note.html">固态电池电解质研究</a>
-    <svg class="i xs sep"><use href="#i-chev"/></svg>
-    <a href="02-canvas.html">白板</a>
-    <svg class="i xs sep"><use href="#i-chev"/></svg>
-    <span class="cur">界面阻抗衰减推演画布</span>
-  </nav>
-  <nav class="views" aria-label="视图">
-    <a href="01-note.html"><span class="no">01</span>文献笔记</a>
-    <a class="on" href="02-canvas.html"><span class="no">02</span>推演白板</a>
-    <a href="03-graph.html"><span class="no">03</span>知识图谱</a>
-  </nav>
-  <div class="acts">
-    <span class="saved"><span class="dot"></span>本地已保存</span>
-    <button class="ib" aria-label="演示"><svg class="i"><use href="#i-play"/></svg></button>
-    <button class="ib" aria-label="分享"><svg class="i"><use href="#i-share"/></svg></button>
-    <button class="ib" aria-label="更多"><svg class="i"><use href="#i-more"/></svg></button>
-  </div>
-</header>
-
-<div class="body">
-  <nav class="tools" aria-label="白板工具">
-    <button class="tool on" aria-label="选择"><svg class="i"><use href="#i-cursor"/></svg></button>
-    <button class="tool" aria-label="卡片"><svg class="i"><use href="#i-card"/></svg></button>
-    <button class="tool" aria-label="连线"><svg class="i"><use href="#i-connect"/></svg></button>
-    <button class="tool" aria-label="分组"><svg class="i"><use href="#i-group"/></svg></button>
-    <hr>
-    <button class="tool" aria-label="缩放"><svg class="i"><use href="#i-zoom"/></svg></button>
-    <button class="tool" aria-label="平移"><svg class="i"><use href="#i-hand"/></svg></button>
-    <button class="tool end" aria-label="大纲"><svg class="i"><use href="#i-outline"/></svg></button>
-  </nav>
-
-  <main class="board">
-    <div class="grp" style="left:32px;top:84px;width:680px;height:616px">
-      <span class="grp-tag"><svg class="i sm"><use href="#i-group"/></svg>失效路径<span class="n">3 张</span></span>
-    </div>
-    <div class="grp" style="left:744px;top:84px;width:336px;height:616px">
-      <span class="grp-tag"><svg class="i sm"><use href="#i-group"/></svg>改性方案<span class="n">2 张</span></span>
-    </div>
-
-    <svg class="links" viewBox="0 0 1384 852" aria-hidden="true">
-      <g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g stroke="#A3A39B">
-          <path d="M680 470C724 470 724 540 768 540"/>
-          <path d="M761 535.5L767 540 761 544.5"/>
-          <path d="M912 396V452"/>
-          <path d="M907.5 445L912 451 916.5 445"/>
-          <path d="M1056 264C1084 264 1084 380 1112 380"/>
-          <path d="M1105 375.5L1111 380 1105 384.5"/>
-          <path d="M1056 566C1084 566 1084 468 1112 468"/>
-          <path d="M1105 463.5L1111 468 1105 472.5"/>
-        </g>
-        <g stroke="#1D4ED8">
-          <path d="M328 232C356 232 356 300 384 300"/>
-          <path d="M377 295.5L383 300 377 304.5"/>
-          <path d="M196 432V372"/>
-          <path d="M191.5 379L196 373 200.5 379"/>
-          <path d="M328 168C548 168 548 188 768 188"/>
-          <path d="M761 183.5L767 188 761 192.5"/>
-        </g>
-      </g>
-      <g fill="#FFFFFF" stroke-width="1.6">
-        <circle cx="680" cy="470" r="3" stroke="#A3A39B"/>
-        <circle cx="912" cy="396" r="3" stroke="#A3A39B"/>
-        <circle cx="1056" cy="264" r="3" stroke="#A3A39B"/>
-        <circle cx="1056" cy="566" r="3" stroke="#A3A39B"/>
-        <circle cx="328" cy="232" r="3" stroke="#1D4ED8"/>
-        <circle cx="196" cy="432" r="3" stroke="#1D4ED8"/>
-        <circle cx="328" cy="168" r="3" stroke="#1D4ED8"/>
-      </g>
-    </svg>
-
-    <span class="tag hot" style="left:196px;top:402px">数据对照</span>
-    <span class="tag hot" style="left:548px;top:178px">改性对策</span>
-    <span class="tag" style="left:912px;top:424px">落地验证</span>
-
-    <article class="card sel" style="left:64px;top:132px;width:264px;height:240px">
-      <span class="hd" style="left:-5px;top:-5px"></span><span class="hd" style="right:-5px;top:-5px"></span><span class="hd" style="left:-5px;bottom:-5px"></span><span class="hd" style="right:-5px;bottom:-5px"></span>
-      <div class="kick"><span class="dot m"></span><b>核心假设</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>材料机理</span></div>
-      <h3>固态电解质界面阻抗衰减机制</h3>
-      <p>循环中正极侧持续生成 P₂Sₓ、Li₂S 等副产物层，叠加体积变化导致点接触失效，阻抗随圈数近似线性抬升。</p>
-      <div class="infer"><span>可证伪推论 · 若副反应主导</span>包覆后 100 圈增幅应 ≤ 1.5×</div>
-      <div class="foot"><span class="chip warn"><span class="dot l"></span>评审中</span><span class="chip">证据 3 条</span><span class="chip">一跳 6</span></div>
-    </article>
-
-    <article class="card" style="left:384px;top:232px;width:296px;height:304px">
-      <div class="kick"><span class="dot e"></span><b>实验曲线</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>实验记录</span></div>
-      <h3>循环阻抗增长曲线</h3>
-      <svg class="chart" viewBox="0 0 264 164" aria-label="100 圈内界面电阻变化曲线">
-        <g stroke="#ECECE7" stroke-width="1" stroke-dasharray="3 3">
-          <line x1="30" y1="103.4" x2="230" y2="103.4"/>
-          <line x1="30" y1="66.9" x2="230" y2="66.9"/>
-          <line x1="30" y1="30.3" x2="230" y2="30.3"/>
-        </g>
-        <line x1="30" y1="140" x2="230" y2="140" stroke="#D6D6D0"/>
-        <text x="24" y="34.3" text-anchor="end">120</text>
-        <text x="24" y="70.9" text-anchor="end">80</text>
-        <text x="24" y="107.4" text-anchor="end">40</text>
-        <text x="30" y="157" text-anchor="middle">0</text>
-        <text x="130" y="157" text-anchor="middle">50</text>
-        <text x="230" y="157" text-anchor="end">100 圈</text>
-        <polygon points="30,105.3 50,99.8 70,92.5 90,86.1 110,78.7 130,70.5 150,63.2 170,55.9 190,47.7 210,40.3 230,32.1 230,140 30,140" fill="#1D4ED8" fill-opacity=".06"/>
-        <polyline points="30,105.3 50,99.8 70,92.5 90,86.1 110,78.7 130,70.5 150,63.2 170,55.9 190,47.7 210,40.3 230,32.1" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-        <polyline points="30,107.1 50,105.3 70,103.4 90,102.5 110,100.7 130,98.9 150,97.9 170,96.1 190,95.2 210,93.4 230,92.5" fill="none" stroke="#15803D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-        <circle cx="230" cy="32.1" r="3.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
-        <circle cx="230" cy="92.5" r="3.5" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/>
-        <text class="end" x="238" y="36.3" style="fill:#1E40AF">118</text>
-        <text class="end" x="238" y="96.7" style="fill:#166534">52</text>
-      </svg>
-      <div class="lg"><span><i style="background:#1D4ED8"></i>未包覆 38→118</span><span><i style="background:#15803D"></i>LiNbO₃ 包覆 36→52</span></div>
-      <div class="foot"><span class="note-s">R_int · Ω·cm² · 25 °C · 0.1 C · 6 只电池均值</span></div>
-    </article>
-
-    <article class="card" style="left:64px;top:432px;width:264px;height:236px">
-      <div class="kick"><span class="dot l"></span><b>文献对照</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>文献摘录</span></div>
-      <h3>三类电解质电导率对照</h3>
-      <div class="dt">
-        <span class="h">体系</span><span class="h r">σ mS/cm</span><span class="h r">R_int Ω·cm²</span>
-        <span class="s">硫化物</span><span class="r">2.5</span><span class="r">38</span>
-        <span class="s">氧化物</span><span class="r">0.6</span><span class="r">420</span>
-        <span class="s last">卤化物</span><span class="r last">1.1</span><span class="r last">86</span>
-      </div>
-      <div class="foot"><span class="note-s">摘自 3 篇综述 · 25 °C 文献中位值</span></div>
-    </article>
-
-    <article class="card" style="left:768px;top:132px;width:288px;height:264px">
-      <div class="kick"><span class="dot m"></span><b>改性方案</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>材料机理</span></div>
-      <h3>缓冲层改性方案</h3>
-      <div class="opt"><div><b>LiNbO₃ 包覆</b><small>湿化学 · 5 nm · 正极侧</small></div><span class="chip ok">推荐</span></div>
-      <div class="opt"><div><b>Li₃PO₄ 原子层沉积</b><small>3 nm · 均匀但成本高</small></div><span class="chip">备选</span></div>
-      <div class="opt"><div><b>Li₃InCl₆ 卤化物夹层</b><small>20 μm · 隔离高压正极</small></div><span class="chip">备选</span></div>
-      <div class="foot"><span class="goal"><svg class="i sm"><use href="#i-target"/></svg>目标：100 圈 R_int 增幅 ≤ 1.5×</span></div>
-    </article>
-
-    <article class="card" style="left:768px;top:452px;width:288px;height:228px">
-      <div class="kick"><span class="dot e"></span><b>待验证</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>实验记录</span></div>
-      <h3>包覆对照实验计划</h3>
-      <ul class="todo">
-        <li class="done"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>5 nm 与 10 nm 包覆的初始阻抗对比</li>
-        <li><span class="box"></span>4.3 V 截止下 200 圈 EIS 复测</li>
-        <li><span class="box"></span>截面 XPS 确认副产物层厚度</li>
-      </ul>
-      <div class="foot"><div class="prog" style="width:100%"><span>1 / 3 已完成</span><span class="track"><i></i></span><span>预计 12-12</span></div></div>
-    </article>
-
-    <article class="card" style="left:1112px;top:268px;width:248px;height:312px">
-      <div class="kick"><span class="dot e"></span><b>阶段结论</b><span class="fd"><svg class="i xs"><use href="#i-doc"/></svg>实验记录</span></div>
-      <h3>EIS 等效电路拟合</h3>
-      <div class="big"><strong>3.1×</strong><span>100 圈 R_int 增幅</span></div>
-      <div class="from">38 → 118 Ω·cm²</div>
-      <div class="split"><i></i><i></i></div>
-      <div class="share">
-        <span><span class="dot m"></span>副反应层 R_SEI<b>72%</b></span>
-        <span><span class="dot l"></span>接触损失 R_ct<b>28%</b></span>
-      </div>
-      <p>优先推进 LiNbO₃ 包覆；接触损失用冷压与堆压补偿。</p>
-      <div class="foot"><span class="chip warn"><span class="dot l"></span>评审中</span><span class="note-s">更新 12-05</span></div>
-    </article>
-
-    <div class="float bhead">
-      <svg class="i"><use href="#i-board"/></svg>
-      <h1>界面阻抗衰减推演画布</h1>
-      <span class="meta">关联 6 篇笔记 · 更新 2026-12-05</span>
-    </div>
-    <div class="float legend">
-      <span><span class="dot m"></span>材料机理</span>
-      <span><span class="dot e"></span>实验记录</span>
-      <span><span class="dot l"></span>文献摘录</span>
-    </div>
-
-    <div class="float zoom">
-      <button class="ib" aria-label="缩小"><svg class="i"><use href="#i-minus"/></svg></button>
-      <span class="pct">100%</span>
-      <button class="ib" aria-label="放大"><svg class="i"><use href="#i-plus"/></svg></button>
-      <button class="ib" aria-label="适应窗口"><svg class="i"><use href="#i-fit"/></svg></button>
-      <span class="vr"></span>
-      <span class="meta">6 张卡片 · 7 条连线</span>
-    </div>
-    <div class="float map" aria-label="小地图">
-      <svg viewBox="0 0 1384 852">
-        <rect width="1384" height="852" fill="#FAFAF8"/>
-        <g fill="none" stroke="#C4C4BD" stroke-width="7" stroke-dasharray="22 18">
-          <rect x="32" y="84" width="680" height="616" rx="16"/>
-          <rect x="744" y="84" width="336" height="616" rx="16"/>
-        </g>
-        <g fill="#E8E8E3" stroke="#D6D6D0" stroke-width="6">
-          <rect x="384" y="232" width="296" height="304" rx="12"/>
-          <rect x="64" y="432" width="264" height="236" rx="12"/>
-          <rect x="768" y="132" width="288" height="264" rx="12"/>
-          <rect x="768" y="452" width="288" height="228" rx="12"/>
-          <rect x="1112" y="268" width="248" height="312" rx="12"/>
-        </g>
-        <rect x="64" y="132" width="264" height="240" rx="12" fill="#DCE5FB" stroke="#1D4ED8" stroke-width="8"/>
-        <rect x="10" y="10" width="1364" height="832" rx="24" fill="none" stroke="#1D4ED8" stroke-opacity=".55" stroke-width="9"/>
-      </svg>
-    </div>
-  </main>
-</div>
+<body class="b">
+<header class="bar"><span class="logo"><svg viewBox="0 0 205 100" fill="currentColor" role="img" aria-label="构图"><path d="M34.4 9.6V17.8V25.8H38.6H42.6V27.8V29.6H38.4L34.4 29.8V39.8L34.6 49.6L38.2 49.8H42V51.6V53.4H38.2H34.4V70Q34.4 86.6 34.2 88.2Q33.8 89.8 33.2 90.6Q32.8 91.6 32 92.4Q31.2 93.4 30 94Q28.8 94.6 27.2 94.6L25.8 94.8V62.2V29.8H18.6H11.4L11.2 29.2Q11.2 28.8 11.2 27.4V26H18.6L25.8 25.8V17.8V9.6H30.2ZM63.6 20.2Q61.4 26.4 61.4 26.5Q61.4 26.6 71.8 26.6H82.4V25.8V25.2H86.6H91V55.4Q91 85.6 90.8 86.6Q90.6 87.6 90 89.2Q89.6 90.6 88.3 91.8Q87 93 85.9 93.4Q84.8 93.8 83.6 93.8H82.4V62.2V30.4H70.6L58.8 30.6L57.6 32.4Q56.2 34.2 54.4 37Q52.4 39.8 50 42.8Q47.8 45.4 46.2 47.4Q45 48.8 44.2 48.8Q43.6 48.6 43.6 48.6Q43.6 48.4 45.2 44.6Q46.8 41.2 49.4 34.8Q52 28.4 52.2 27.6Q52.6 26.6 52.7 26.5Q52.8 26.4 55.3 18.7Q57.8 11 57.9 10.8Q58 10.6 58 10.6Q58.2 10.6 61.9 12.1Q65.6 13.6 65.7 13.8Q65.8 14 63.6 20.2ZM64.2 43.8Q60.2 53.4 60 53.8Q59.6 55 58.3 58Q57 61 56.6 61.8Q55.2 65.6 55.2 65.8Q55.4 65.8 62.4 65.3Q69.4 64.8 69.5 64.6Q69.6 64.4 68.8 61.8Q68 59.4 66.8 56.8Q65.6 54.2 64.7 53Q63.8 51.8 64.2 51.2L64.6 50.4L65.4 51.4Q66 52 68.4 55Q70.6 57.8 72.4 60.4Q74.2 63 75.6 65.8Q77 68.6 77.8 70.6Q78.4 72.6 78.4 72.9Q78.4 73.2 74.7 74.1Q71 75 71 74.9Q71 74.8 70.8 71.8Q70.4 68.6 70.3 68.5Q70.2 68.4 61.8 69L53.4 69.8L52.6 70.6Q52 71.6 51 72.4Q50 73.4 49.2 73.8Q48.4 74.2 47.2 74.4Q46.2 74.4 44.8 74Q44 73.8 43.8 73.7Q43.6 73.6 43.6 73.4Q43.6 73.4 50.8 55.4L57.8 38H62.2Q66.6 38 66.6 38.1Q66.6 38.2 64.2 43.8ZM16.4 76.2Q15.4 77 14.6 77.2Q13.8 77.4 12.6 77.4L11.2 77.2V61.8Q11.2 46.4 11.3 46.2Q11.4 46 15.5 46Q19.6 46 19.9 46.2Q20.2 46.4 20.1 58.2Q20 70 19.5 71.5Q19 73 18.1 74.3Q17.2 75.6 16.4 76.2ZM126 9.6 126.2 11.4V13H153.6H180.8V11.4V9.6H185H189V49.4V89L188.2 90.2Q187.6 91.8 186.4 92.4Q185.4 93.4 183.6 94Q181.8 94.6 181.3 94.6Q180.8 94.6 180.8 91.4V88.2H153.6Q126.4 88.2 126.2 88.4Q126 88.8 125.6 89.8Q125.2 91 124.2 91.8Q123.2 92.8 122.2 93.4Q121.2 93.8 119.6 94.2L118 94.6V52.2V9.6H122ZM151 20.2 150.2 22Q149.4 23.6 148.2 25.8Q147.2 27.8 147.2 28Q147.2 28.2 155.4 28.2Q163.6 28.2 164 27.8Q164.2 27.6 165.2 26L165.8 24.6L170.4 24.8Q175 25 175.1 25.1Q175.2 25.2 174.2 27.2Q173.2 29 171.8 31.2Q170.4 33.4 168.6 35.6Q166.6 38 163.8 41L161 43.8L163 45Q165 46.2 167.4 47.6Q170.2 49 173.2 50.4Q176.4 51.8 177.2 52L177.6 52.2V57.6Q177.6 63 177.3 63Q177 63 174.4 61.6Q171.8 60.2 169.6 58.8Q167.6 57.6 165.4 56Q163.4 54.6 160.9 52.6Q158.4 50.6 157.2 49.4Q155.8 48.2 155.4 48.4Q155.4 48.4 152.2 50.6Q149.4 52.8 146 54.8Q142.2 57 138.4 58.8Q134.4 61 131.6 62.2L129 63.2L128.8 62.6Q128.6 62.2 128.6 61.2Q128.6 60.8 129.1 60.4Q129.6 60 131.8 58.4Q135.2 56 137.8 54.2Q140.4 52.2 143.2 50Q145.6 48 148.4 45.4L150.8 43.4L149.8 42.2Q148.6 41 145.8 37.6Q143 34.2 142.8 34.2Q142.6 34.2 141.2 35.8Q138.8 38.6 138.2 39.4Q136.2 41.6 133 44.4Q129.8 47.4 129.4 47.3Q129 47.2 128.8 46.8Q128.6 46.4 131 42.8Q133.2 39 135.2 35.4Q137.2 31.4 138.2 29Q139.4 26.2 140.4 23.4Q140.6 22.8 140.8 22.1Q141 21.4 141.1 20.9Q141.2 20.4 141.2 20.4Q141.4 20.2 146.2 20.2ZM145.4 32 147.6 33.8Q149.8 35.8 152 37.4Q154.4 39.4 154.6 39.4Q154.8 39.4 156 38Q157.4 36.6 158.8 34.8Q160.4 32.8 160.8 32.4Q161 32.2 160.4 32.2Q159.6 32 153.2 32ZM126.2 84.4H180.8V17H126.2ZM163.6 65.4H144.2V61.4H163.6ZM163.6 77.8H144.2V74H163.6Z"/></svg>
+</span><span class="lib">固态电池，12 条笔记</span><nav class="nav" aria-label="三屏"><a href="01-note.html"><img src="assets/d8.webp" alt="">文献笔记</a><a href="02-canvas.html" aria-current="page"><img src="assets/d8.webp" alt="">推演白板</a><a href="03-graph.html"><img src="assets/d8.webp" alt="">知识图谱</a></nav></header><input class="vh" type="radio" name="z" id="z1" checked aria-label="看全"><input class="vh" type="radio" name="z" id="z2" aria-label="放大到 1.5 倍"><input class="vh" type="radio" name="z" id="z3" aria-label="放大到 2 倍"><main class="scr" tabindex="0" aria-label="白板，可以滚动"><div class="bd" id="board"><i class="mid"></i><img class="cr" src="assets/corner.webp" alt="一根枯草茎，挂着一角带露水的蛛网"><svg class="ws" viewBox="0 0 1440 732" aria-hidden="true"><g class="e e1-2"><path d="M214.0 380.0L218.0 381.0L221.9 381.9L225.9 382.6L229.9 383.2L233.8 383.6L237.8 383.9L241.8 384.0L245.7 384.0L249.7 383.8L253.7 383.5L257.6 383.0L261.6 382.4L265.6 381.6L269.5 380.7L273.5 379.6L277.5 378.4L281.4 377.0L285.4 375.4L289.4 373.7L293.3 371.9L297.3 369.9L301.3 367.7L305.2 365.3L309.2 362.8L313.2 360.0L317.1 357.1L321.1 354.1L325.1 350.8L329.0 347.3L333.0 343.7L337.0 339.8L340.9 335.7L344.9 331.4L348.9 326.9L352.8 322.2L356.8 317.2L360.8 312.0L364.7 306.5L368.7 300.8L372.7 294.8L376.6 288.6L380.6 282.0L384.6 275.2L388.5 268.1L392.5 260.7L396.5 252.9L400.4 244.8L404.4 236.4L408.4 227.6L412.3 218.5L416.3 209.0L420.3 199.1L424.2 188.8L428.2 178.0L432.2 166.9L436.1 155.3L440.1 143.2L444.1 130.6L448.0 117.6L452.0 104.0"/><image href="assets/bead.webp" x="221.6" y="380.9" width="4.1" height="4.1"/><image href="assets/bead.webp" x="231.8" y="382.4" width="3.6" height="3.6"/><image href="assets/bead.webp" x="243.7" y="383.2" width="2.3" height="2.3"/><image href="assets/bead.webp" x="256.3" y="382.0" width="2.9" height="2.9"/><image href="assets/bead.webp" x="266.3" y="378.8" width="6.0" height="6.0"/><image href="assets/bead.webp" x="275.8" y="376.1" width="5.7" height="5.7"/><image href="assets/bead.webp" x="287.2" y="370.9" width="7.0" height="7.0"/><image href="assets/bead.webp" x="304.3" y="363.2" width="4.2" height="4.2"/><image href="assets/bead.webp" x="314.7" y="353.6" width="7.6" height="7.6"/><image href="assets/bead.webp" x="321.3" y="349.6" width="5.9" height="5.9"/><image href="assets/bead.webp" x="335.2" y="333.3" width="9.9" height="9.9"/><image href="assets/bead.webp" x="344.8" y="326.5" width="5.6" height="5.6"/><image href="assets/bead.webp" x="357.5" y="304.7" width="11.6" height="11.6"/><image href="assets/bead.webp" x="367.2" y="297.7" width="5.0" height="5.0"/><image href="assets/bead.webp" x="382.1" y="270.6" width="7.4" height="7.4"/><image href="assets/bead.webp" x="388.0" y="252.6" width="12.9" height="12.9"/><image href="assets/bead.webp" x="438.6" y="137.5" width="5.6" height="5.6"/><image href="assets/bead.webp" x="406.0" y="189.8" width="28" height="28"/><image href="assets/bead.webp" x="207" y="374" width="14" height="14"/><image href="assets/bead.webp" x="445" y="98" width="14" height="14"/></g><g class="e e1-3"><path d="M324.0 622.0L326.1 624.0L328.3 625.9L330.4 627.7L332.5 629.3L334.7 630.9L336.8 632.4L338.9 633.7L341.1 635.0L343.2 636.1L345.3 637.2L347.5 638.2L349.6 639.0L351.7 639.8L353.9 640.5L356.0 641.1L358.1 641.6L360.3 642.0L362.4 642.4L364.5 642.6L366.7 642.8L368.8 642.9L370.9 642.9L373.1 642.8L375.2 642.6L377.3 642.4L379.5 642.0L381.6 641.6L383.7 641.1L385.9 640.5L388.0 639.8L390.1 639.0L392.3 638.1L394.4 637.1L396.5 636.1L398.7 634.9L400.8 633.6L402.9 632.3L405.1 630.8L407.2 629.2L409.3 627.6L411.5 625.8L413.6 623.9L415.7 621.9L417.9 619.7L420.0 617.5L422.1 615.1L424.3 612.6L426.4 609.9L428.5 607.2L430.7 604.2L432.8 601.2L434.9 597.9L437.1 594.6L439.2 591.0L441.3 587.3L443.5 583.4L445.6 579.3L447.7 575.1L449.9 570.6L452.0 566.0"/><image href="assets/bead.webp" x="342.5" y="635.4" width="4.8" height="4.8"/><image href="assets/bead.webp" x="389.4" y="636.2" width="5.8" height="5.8"/><image href="assets/bead.webp" x="405.7" y="625.6" width="6.7" height="6.7"/><image href="assets/bead.webp" x="413.9" y="619.0" width="5.7" height="5.7"/><image href="assets/bead.webp" x="435.8" y="593.1" width="3.0" height="3.0"/><image href="assets/bead.webp" x="355.8" y="632.9" width="28" height="28"/><image href="assets/bead.webp" x="317" y="616" width="14" height="14"/><image href="assets/bead.webp" x="445" y="560" width="14" height="14"/></g><g class="e e2-5"><path d="M688.0 96.0L690.6 98.7L693.1 101.2L695.7 103.6L698.3 105.9L700.8 108.1L703.4 110.2L706.0 112.2L708.5 114.0L711.1 115.8L713.7 117.4L716.2 119.0L718.8 120.5L721.4 121.8L723.9 123.1L726.5 124.3L729.1 125.4L731.6 126.4L734.2 127.3L736.8 128.1L739.3 128.8L741.9 129.4L744.5 130.0L747.0 130.5L749.6 130.8L752.2 131.1L754.7 131.4L757.3 131.5L759.9 131.5L762.4 131.5L765.0 131.3L767.6 131.1L770.1 130.8L772.7 130.4L775.3 130.0L777.8 129.4L780.4 128.8L783.0 128.1L785.5 127.2L788.1 126.3L790.7 125.3L793.2 124.2L795.8 123.1L798.4 121.8L800.9 120.4L803.5 118.9L806.1 117.4L808.6 115.7L811.2 114.0L813.8 112.1L816.3 110.1L818.9 108.0L821.5 105.8L824.0 103.5L826.6 101.1L829.2 98.6L831.7 95.9L834.3 93.1L836.9 90.2L839.4 87.2L842.0 84.0"/><image href="assets/bead.webp" x="697.5" y="106.1" width="8.6" height="8.6"/><image href="assets/bead.webp" x="715.6" y="118.2" width="10.4" height="10.4"/><image href="assets/bead.webp" x="786.7" y="124.3" width="5.0" height="5.0"/><image href="assets/bead.webp" x="802.8" y="114.0" width="8.5" height="8.5"/><image href="assets/bead.webp" x="826.1" y="97.8" width="4.6" height="4.6"/><image href="assets/bead.webp" x="745.8" y="121.5" width="28" height="28"/><image href="assets/bead.webp" x="681" y="90" width="14" height="14"/><image href="assets/bead.webp" x="835" y="78" width="14" height="14"/></g><g class="e e3-8"><path d="M688.0 536.0L690.6 538.7L693.1 541.3L695.7 543.7L698.3 546.1L700.8 548.3L703.4 550.4L706.0 552.4L708.5 554.3L711.1 556.1L713.7 557.8L716.2 559.4L718.8 560.9L721.4 562.3L723.9 563.6L726.5 564.8L729.1 565.9L731.6 566.9L734.2 567.9L736.8 568.7L739.3 569.5L741.9 570.1L744.5 570.7L747.0 571.2L749.6 571.6L752.2 571.9L754.7 572.2L757.3 572.3L759.9 572.4L762.4 572.4L765.0 572.3L767.6 572.1L770.1 571.8L772.7 571.5L775.3 571.0L777.8 570.5L780.4 569.9L783.0 569.2L785.5 568.4L788.1 567.5L790.7 566.6L793.2 565.5L795.8 564.4L798.4 563.1L800.9 561.8L803.5 560.3L806.1 558.8L808.6 557.2L811.2 555.4L813.8 553.6L816.3 551.7L818.9 549.6L821.5 547.5L824.0 545.2L826.6 542.8L829.2 540.3L831.7 537.7L834.3 535.0L836.9 532.1L839.4 529.1L842.0 526.0"/><image href="assets/bead.webp" x="697.9" y="546.3" width="5.0" height="5.0"/><image href="assets/bead.webp" x="716.1" y="559.2" width="4.3" height="4.3"/><image href="assets/bead.webp" x="782.8" y="565.5" width="7.8" height="7.8"/><image href="assets/bead.webp" x="800.6" y="557.8" width="6.8" height="6.8"/><image href="assets/bead.webp" x="820.0" y="541.7" width="9.2" height="9.2"/><image href="assets/bead.webp" x="746.7" y="562.4" width="28" height="28"/><image href="assets/bead.webp" x="681" y="530" width="14" height="14"/><image href="assets/bead.webp" x="835" y="520" width="14" height="14"/></g><g class="e e5-9"><path d="M1078.0 60.0L1081.1 65.2L1084.1 70.3L1087.2 75.2L1090.3 80.0L1093.3 84.7L1096.4 89.3L1099.5 93.7L1102.5 98.1L1105.6 102.3L1108.7 106.4L1111.7 110.3L1114.8 114.2L1117.9 118.0L1120.9 121.6L1124.0 125.2L1127.1 128.6L1130.1 131.9L1133.2 135.2L1136.3 138.3L1139.3 141.4L1142.4 144.3L1145.5 147.2L1148.5 149.9L1151.6 152.6L1154.7 155.2L1157.7 157.7L1160.8 160.1L1163.9 162.4L1166.9 164.6L1170.0 166.8L1173.1 168.8L1176.1 170.8L1179.2 172.7L1182.3 174.5L1185.3 176.3L1188.4 177.9L1191.5 179.5L1194.5 181.0L1197.6 182.5L1200.7 183.8L1203.7 185.1L1206.8 186.3L1209.9 187.5L1212.9 188.5L1216.0 189.5L1219.1 190.4L1222.1 191.3L1225.2 192.1L1228.3 192.8L1231.3 193.4L1234.4 194.0L1237.5 194.5L1240.5 194.9L1243.6 195.3L1246.7 195.6L1249.7 195.8L1252.8 195.9L1255.9 196.0L1258.9 196.1L1262.0 196.0"/><image href="assets/bead.webp" x="1089.3" y="80.4" width="4.1" height="4.1"/><image href="assets/bead.webp" x="1109.8" y="109.9" width="6.6" height="6.6"/><image href="assets/bead.webp" x="1115.4" y="118.1" width="11.4" height="11.4"/><image href="assets/bead.webp" x="1129.4" y="133.3" width="11.1" height="11.1"/><image href="assets/bead.webp" x="1180.6" y="173.0" width="12.1" height="12.1"/><image href="assets/bead.webp" x="1197.4" y="181.8" width="5.8" height="5.8"/><image href="assets/bead.webp" x="1209.8" y="186.3" width="7.4" height="7.4"/><image href="assets/bead.webp" x="1223.7" y="190.0" width="8.3" height="8.3"/><image href="assets/bead.webp" x="1240.1" y="193.3" width="5.9" height="5.9"/><image href="assets/bead.webp" x="1148.0" y="151.0" width="28" height="28"/><image href="assets/bead.webp" x="1071" y="54" width="14" height="14"/><image href="assets/bead.webp" x="1255" y="190" width="14" height="14"/></g><g class="e e8-9"><path d="M1078.0 600.0L1081.1 603.4L1084.1 606.7L1087.2 609.9L1090.3 612.9L1093.3 615.8L1096.4 618.6L1099.5 621.2L1102.5 623.8L1105.6 626.2L1108.7 628.5L1111.7 630.6L1114.8 632.7L1117.9 634.7L1120.9 636.5L1124.0 638.3L1127.1 639.9L1130.1 641.4L1133.2 642.9L1136.3 644.2L1139.3 645.4L1142.4 646.6L1145.5 647.6L1148.5 648.6L1151.6 649.4L1154.7 650.1L1157.7 650.8L1160.8 651.4L1163.9 651.8L1166.9 652.2L1170.0 652.5L1173.1 652.7L1176.1 652.8L1179.2 652.8L1182.3 652.7L1185.3 652.5L1188.4 652.2L1191.5 651.8L1194.5 651.4L1197.6 650.8L1200.7 650.2L1203.7 649.4L1206.8 648.6L1209.9 647.7L1212.9 646.7L1216.0 645.5L1219.1 644.3L1222.1 643.0L1225.2 641.5L1228.3 640.0L1231.3 638.4L1234.4 636.7L1237.5 634.8L1240.5 632.9L1243.6 630.8L1246.7 628.6L1249.7 626.3L1252.8 623.9L1255.9 621.4L1258.9 618.8L1262.0 616.0"/><image href="assets/bead.webp" x="1095.8" y="618.6" width="4.7" height="4.7"/><image href="assets/bead.webp" x="1103.8" y="625.1" width="6.2" height="6.2"/><image href="assets/bead.webp" x="1130.6" y="641.2" width="5.3" height="5.3"/><image href="assets/bead.webp" x="1141.0" y="644.7" width="8.9" height="8.9"/><image href="assets/bead.webp" x="1210.6" y="644.1" width="6.7" height="6.7"/><image href="assets/bead.webp" x="1228.4" y="635.3" width="7.9" height="7.9"/><image href="assets/bead.webp" x="1243.9" y="627.1" width="5.1" height="5.1"/><image href="assets/bead.webp" x="1163.8" y="642.8" width="28" height="28"/><image href="assets/bead.webp" x="1071" y="594" width="14" height="14"/><image href="assets/bead.webp" x="1255" y="610" width="14" height="14"/></g><g class="e e1-9"><path d="M324.0 408.0L337.1 410.8L350.3 413.4L363.4 415.8L376.5 418.1L389.7 420.3L402.8 422.2L415.9 424.1L429.1 425.8L442.2 427.3L455.3 428.7L468.5 429.9L481.6 430.9L494.7 431.9L507.9 432.6L521.0 433.2L534.1 433.7L547.3 434.0L560.4 434.1L573.5 434.1L586.7 434.0L599.8 433.7L612.9 433.2L626.1 432.6L639.2 431.8L652.3 430.9L665.5 429.8L678.6 428.6L691.7 427.2L704.9 425.7L718.0 424.0L731.1 422.1L744.3 420.2L757.4 418.0L770.5 415.7L783.7 413.2L796.8 410.6L809.9 407.9L823.1 404.9L836.2 401.8L849.3 398.6L862.5 395.2L875.6 391.6L888.7 387.9L901.9 384.1L915.0 380.0L928.1 375.8L941.3 371.5L954.4 367.0L967.5 362.3L980.7 357.5L993.8 352.5L1006.9 347.3L1020.1 342.0L1033.2 336.5L1046.3 330.8L1059.5 325.0L1072.6 319.0L1085.7 312.8L1098.9 306.5L1112.0 300.0"/><image href="assets/bead.webp" x="341.6" y="410.9" width="3.5" height="3.5"/><image href="assets/bead.webp" x="356.3" y="413.3" width="5.2" height="5.2"/><image href="assets/bead.webp" x="371.6" y="415.9" width="5.7" height="5.7"/><image href="assets/bead.webp" x="401.7" y="420.7" width="5.6" height="5.6"/><image href="assets/bead.webp" x="417.4" y="422.0" width="8.9" height="8.9"/><image href="assets/bead.webp" x="429.2" y="424.9" width="3.3" height="3.3"/><image href="assets/bead.webp" x="449.9" y="425.5" width="9.4" height="9.4"/><image href="assets/bead.webp" x="469.2" y="427.5" width="8.6" height="8.6"/><image href="assets/bead.webp" x="493.0" y="430.6" width="3.9" height="3.9"/><image href="assets/bead.webp" x="507.1" y="430.1" width="8.1" height="8.1"/><image href="assets/bead.webp" x="523.9" y="431.9" width="4.7" height="4.7"/><image href="assets/bead.webp" x="548.1" y="432.0" width="6.2" height="6.2"/><image href="assets/bead.webp" x="567.1" y="432.1" width="6.2" height="6.2"/><image href="assets/bead.webp" x="578.0" y="431.7" width="7.1" height="7.1"/><image href="assets/bead.webp" x="605.3" y="431.0" width="7.2" height="7.2"/><image href="assets/bead.webp" x="619.3" y="429.1" width="10.9" height="10.9"/><image href="assets/bead.webp" x="634.3" y="427.8" width="12.0" height="12.0"/><image href="assets/bead.webp" x="651.9" y="427.8" width="8.7" height="8.7"/><image href="assets/bead.webp" x="674.2" y="426.6" width="6.4" height="6.4"/><image href="assets/bead.webp" x="700.7" y="423.6" width="6.7" height="6.7"/><image href="assets/bead.webp" x="716.4" y="420.3" width="9.9" height="9.9"/><image href="assets/bead.webp" x="734.9" y="415.8" width="14.4" height="14.4"/><image href="assets/bead.webp" x="782.0" y="408.2" width="12.7" height="12.7"/><image href="assets/bead.webp" x="807.2" y="402.1" width="14.6" height="14.6"/><image href="assets/bead.webp" x="829.0" y="401.2" width="5.4" height="5.4"/><image href="assets/bead.webp" x="845.7" y="394.6" width="11.0" height="11.0"/><image href="assets/bead.webp" x="857.6" y="391.0" width="12.0" height="12.0"/><image href="assets/bead.webp" x="876.4" y="386.9" width="9.8" height="9.8"/><image href="assets/bead.webp" x="900.9" y="378.5" width="12.3" height="12.3"/><image href="assets/bead.webp" x="917.3" y="376.3" width="6.1" height="6.1"/><image href="assets/bead.webp" x="941.3" y="367.5" width="7.9" height="7.9"/><image href="assets/bead.webp" x="964.3" y="360.8" width="5.2" height="5.2"/><image href="assets/bead.webp" x="979.8" y="355.0" width="5.5" height="5.5"/><image href="assets/bead.webp" x="1001.4" y="346.1" width="6.4" height="6.4"/><image href="assets/bead.webp" x="1013.6" y="340.8" width="7.2" height="7.2"/><image href="assets/bead.webp" x="1037.5" y="329.7" width="9.1" height="9.1"/><image href="assets/bead.webp" x="1054.4" y="324.2" width="5.5" height="5.5"/><image href="assets/bead.webp" x="1071.6" y="314.5" width="8.9" height="8.9"/><image href="assets/bead.webp" x="1090.7" y="308.1" width="4.2" height="4.2"/><image href="assets/bead.webp" x="745.0" y="400.7" width="40" height="40"/><image href="assets/bead.webp" x="317" y="402" width="14" height="14"/><image href="assets/bead.webp" x="1105" y="294" width="14" height="14"/></g></svg><span class="lb e e1-2" style="left:calc(346px*var(--u));top:calc(165.763px*var(--u));max-width:calc(160px*var(--u))">压不回来的 57.6</span><span class="lb e e1-3" style="left:calc(383.798px*var(--u));top:calc(668.896px*var(--u));max-width:calc(118px*var(--u))">压得回来的 22.4</span><span class="lb e e2-5" style="left:calc(759.82px*var(--u));top:calc(155.517px*var(--u));max-width:calc(130px*var(--u))">把两边隔开</span><span class="lb e e3-8" style="left:calc(760.677px*var(--u));top:calc(596.397px*var(--u));max-width:calc(130px*var(--u))">开头就压实</span><span class="lb e e5-9" style="left:calc(1266px*var(--u));top:calc(126.98px*var(--u));max-width:calc(200px*var(--u))">5 nm、10 nm 各三只</span><span class="lb e e8-9" style="left:calc(1177.77px*var(--u));top:calc(676.767px*var(--u));max-width:calc(200px*var(--u))">九只都压到 350 MPa</span><span class="lb e e1-9" style="left:calc(765px*var(--u));top:calc(444.686px*var(--u));max-width:calc(150px*var(--u))">没包覆的三只，当对照</span><a class="c s" id="c1" href="#c1" style="left:calc(24px*var(--u));top:calc(380px*var(--u));width:calc(300px*var(--u))"><span class="kd">起点</span><h2>界面阻抗为什么越跑越大</h2><p class="big">38 涨到 118<small>Ω·cm²，3.1 倍</small></p><svg class="ch" viewBox="0 0 268 176" role="img" aria-label="没包覆，38、57、74、90、105、118"><path class="ax" d="M34 152.0H268"/><text x="27" y="157.0" text-anchor="end">0</text><path class="ax" d="M34 109.8H268"/><text x="27" y="114.8" text-anchor="end">40</text><path class="ax" d="M34 67.5H268"/><text x="27" y="72.5" text-anchor="end">80</text><path class="ax" d="M34 25.3H268"/><text x="27" y="30.3" text-anchor="end">120</text><text x="46.0" y="173" text-anchor="middle">0</text><text x="85.6" y="173" text-anchor="middle" class=od>20</text><text x="125.2" y="173" text-anchor="middle" class=od>40</text><text x="164.8" y="173" text-anchor="middle" class=od>60</text><text x="204.4" y="173" text-anchor="middle" class=od>80</text><text x="244.0" y="173" text-anchor="middle">100 圈</text><path class="ln " d="M46.0 111.9L85.6 91.8L125.2 73.9L164.8 57.0L204.4 41.1L244.0 27.4"/><image href="assets/l2.webp" x="38.0" y="103.9" width="16" height="16"/><image href="assets/l2.webp" x="77.6" y="83.8" width="16" height="16"/><image href="assets/l2.webp" x="117.2" y="65.9" width="16" height="16"/><image href="assets/l2.webp" x="156.8" y="49.0" width="16" height="16"/><image href="assets/l2.webp" x="196.4" y="33.1" width="16" height="16"/><image href="assets/l2.webp" x="236.0" y="19.4" width="16" height="16"/><text class="v" x="50.0" y="98.9" text-anchor="start">38</text><text class="v" x="244.0" y="15.4" text-anchor="middle">118</text></svg></a><a class="c s" id="c2" href="#c2" style="left:calc(452px*var(--u));top:calc(22px*var(--u));width:calc(236px*var(--u))"><span class="kd">失效原因</span><h2>正极边上的副反应</h2><p class="big">57.6<small>Ω·cm²，占涨的 72%</small></p><i class="pc" style="--p:72%"></i><p class="more">充到 4.3 V，挨着正极的硫化物先被氧化，生成的东西导锂很慢。</p></a><a class="c s" id="c3" href="#c3" style="left:calc(452px*var(--u));top:calc(462px*var(--u));width:calc(236px*var(--u))"><span class="kd">失效原因</span><h2>颗粒慢慢脱开</h2><p class="big">22.4<small>Ω·cm²，占涨的 28%</small></p><i class="pc" style="--p:28%"></i><p class="more">正极颗粒一缩一胀，跟电解质之间留下缝，重新压紧能找回来。</p></a><a class="c s" id="c5" href="#c5" style="left:calc(842px*var(--u));top:calc(14px*var(--u));width:calc(236px*var(--u))"><span class="kd">改性方案</span><h2>给正极包一层 LiNbO₃</h2><p class="big">5 nm、10 nm</p><p class="more">几乎不导电子，锂离子能过。它自己导锂很慢，只能包薄。</p><p class="more">湿法包，350 °C 烧 1 小时。</p></a><a class="c s" id="c8" href="#c8" style="left:calc(842px*var(--u));top:calc(448px*var(--u));width:calc(236px*var(--u))"><span class="kd">改性方案</span><h2>冷压压到多少合适</h2><table><tr><th scope="col">250</th><th scope="col" class=on>350</th><th scope="col">450</th><td>MPa</td></tr><tr><td>82%</td><td class=on>87%</td><td>89%</td><td>致密</td></tr></table><p class="more">再加到 450 MPa 只多 2 个点，模具裂了一只。</p></a><a class="c s" id="c9" href="#c9" style="left:calc(1112px*var(--u));top:calc(196px*var(--u));width:calc(300px*var(--u));height:calc(420px*var(--u))"><span class="kd">验证实验</span><h2>包覆对照做到第 60 圈</h2><p class="big">5 nm 最低<small>第 60 圈是 43 Ω·cm²</small></p><svg class="ch" viewBox="0 0 268 214" role="img" aria-label="没包覆，38、57、74、90；包 10 nm，52、54、56、58；包 5 nm，34、37、40、43"><path class="ax" d="M34 190.0H190"/><text x="27" y="195.0" text-anchor="end">0</text><path class="ax" d="M34 135.6H190"/><text x="27" y="140.6" text-anchor="end">40</text><path class="ax" d="M34 81.2H190"/><text x="27" y="86.2" text-anchor="end">80</text><path class="ax" d="M34 26.8H190"/><text x="27" y="31.8" text-anchor="end">120</text><text x="46.0" y="211" text-anchor="middle">0</text><text x="86.0" y="211" text-anchor="middle" class=od>20</text><text x="126.0" y="211" text-anchor="middle" class=od>40</text><text x="166.0" y="211" text-anchor="middle">60 圈</text><path class="ln r" d="M46.0 138.3L86.0 112.5L126.0 89.4L166.0 67.6"/><image href="assets/l2.webp" x="38.0" y="130.3" width="16" height="16"/><image href="assets/l2.webp" x="78.0" y="104.5" width="16" height="16"/><image href="assets/l2.webp" x="118.0" y="81.4" width="16" height="16"/><image href="assets/l2.webp" x="158.0" y="59.6" width="16" height="16"/><path class="ln t" d="M46.0 119.3L86.0 116.6L126.0 113.8L166.0 111.1"/><image href="assets/l2.webp" x="38.0" y="111.3" width="16" height="16"/><image href="assets/l2.webp" x="78.0" y="108.6" width="16" height="16"/><image href="assets/l2.webp" x="118.0" y="105.8" width="16" height="16"/><image href="assets/l2.webp" x="158.0" y="103.1" width="16" height="16"/><path class="ln f" d="M46.0 143.8L86.0 139.7L126.0 135.6L166.0 131.5"/><image href="assets/l2.webp" x="38.0" y="135.8" width="16" height="16"/><image href="assets/l2.webp" x="78.0" y="131.7" width="16" height="16"/><image href="assets/l2.webp" x="118.0" y="127.6" width="16" height="16"/><image href="assets/l2.webp" x="158.0" y="123.5" width="16" height="16"/><text class="v" x="180.0" y="72.6" text-anchor="start">没包覆 90</text><text class="v" x="180.0" y="116.1" text-anchor="start">10 nm 58</text><text class="v" x="180.0" y="136.5" text-anchor="start">5 nm 43</text></svg><p class="more">照这样 100 圈在 49 上下，没过 51 就算管用。12 月 29 日周二跑完。</p></a></div></main><footer class="ft"><div class="say"><div class="st0"><p><b>6 张卡，7 条线</b></p><p>点一张，看它从哪推过来、又推到哪去。</p></div><div class="st1 st"><p><b>界面阻抗为什么越跑越大</b><a href="01-note.html#n1">打开笔记</a><a href="03-graph.html#n1">在图谱里看</a><a href="#board">不选了</a></p><p>推演从这张开始。下游 5 张：正极边上的副反应、颗粒慢慢脱开、给正极包一层 LiNbO₃、冷压压到多少合适、包覆对照做到第 60 圈。</p></div><div class="st2 st"><p><b>正极边上的副反应</b><a href="01-note.html#n2">打开笔记</a><a href="03-graph.html#n2">在图谱里看</a><a href="#board">不选了</a></p><p>上游 1 张：界面阻抗为什么越跑越大。下游 2 张：给正极包一层 LiNbO₃、包覆对照做到第 60 圈。</p></div><div class="st3 st"><p><b>颗粒慢慢脱开</b><a href="01-note.html#n3">打开笔记</a><a href="03-graph.html#n3">在图谱里看</a><a href="#board">不选了</a></p><p>上游 1 张：界面阻抗为什么越跑越大。下游 2 张：冷压压到多少合适、包覆对照做到第 60 圈。</p></div><div class="st5 st"><p><b>给正极包一层 LiNbO₃</b><a href="01-note.html#n5">打开笔记</a><a href="03-graph.html#n5">在图谱里看</a><a href="#board">不选了</a></p><p>上游 2 张：界面阻抗为什么越跑越大、正极边上的副反应。下游 1 张：包覆对照做到第 60 圈。</p></div><div class="st8 st"><p><b>冷压压到多少合适</b><a href="01-note.html#n8">打开笔记</a><a href="03-graph.html#n8">在图谱里看</a><a href="#board">不选了</a></p><p>上游 2 张：界面阻抗为什么越跑越大、颗粒慢慢脱开。下游 1 张：包覆对照做到第 60 圈。</p></div><div class="st9 st"><p><b>包覆对照做到第 60 圈</b><a href="01-note.html#n9">打开笔记</a><a href="03-graph.html#n9">在图谱里看</a><a href="#board">不选了</a></p><p>上游 5 张：界面阻抗为什么越跑越大、正极边上的副反应、颗粒慢慢脱开、给正极包一层 LiNbO₃、冷压压到多少合适。推到这张为止。</p></div></div><div class="zm" role="group" aria-label="缩放"><label for="z1">看全</label><label for="z2">1.5 倍</label><label for="z3">2 倍</label></div><p class="zh">放大后，卡上有说明</p><div class="mp" aria-label="小地图"><svg viewBox="0 0 1440 732"><path class="e e1-2" d="M214.0 380.0L218.0 381.0L221.9 381.9L225.9 382.6L229.9 383.2L233.8 383.6L237.8 383.9L241.8 384.0L245.7 384.0L249.7 383.8L253.7 383.5L257.6 383.0L261.6 382.4L265.6 381.6L269.5 380.7L273.5 379.6L277.5 378.4L281.4 377.0L285.4 375.4L289.4 373.7L293.3 371.9L297.3 369.9L301.3 367.7L305.2 365.3L309.2 362.8L313.2 360.0L317.1 357.1L321.1 354.1L325.1 350.8L329.0 347.3L333.0 343.7L337.0 339.8L340.9 335.7L344.9 331.4L348.9 326.9L352.8 322.2L356.8 317.2L360.8 312.0L364.7 306.5L368.7 300.8L372.7 294.8L376.6 288.6L380.6 282.0L384.6 275.2L388.5 268.1L392.5 260.7L396.5 252.9L400.4 244.8L404.4 236.4L408.4 227.6L412.3 218.5L416.3 209.0L420.3 199.1L424.2 188.8L428.2 178.0L432.2 166.9L436.1 155.3L440.1 143.2L444.1 130.6L448.0 117.6L452.0 104.0"/><path class="e e1-3" d="M324.0 622.0L326.1 624.0L328.3 625.9L330.4 627.7L332.5 629.3L334.7 630.9L336.8 632.4L338.9 633.7L341.1 635.0L343.2 636.1L345.3 637.2L347.5 638.2L349.6 639.0L351.7 639.8L353.9 640.5L356.0 641.1L358.1 641.6L360.3 642.0L362.4 642.4L364.5 642.6L366.7 642.8L368.8 642.9L370.9 642.9L373.1 642.8L375.2 642.6L377.3 642.4L379.5 642.0L381.6 641.6L383.7 641.1L385.9 640.5L388.0 639.8L390.1 639.0L392.3 638.1L394.4 637.1L396.5 636.1L398.7 634.9L400.8 633.6L402.9 632.3L405.1 630.8L407.2 629.2L409.3 627.6L411.5 625.8L413.6 623.9L415.7 621.9L417.9 619.7L420.0 617.5L422.1 615.1L424.3 612.6L426.4 609.9L428.5 607.2L430.7 604.2L432.8 601.2L434.9 597.9L437.1 594.6L439.2 591.0L441.3 587.3L443.5 583.4L445.6 579.3L447.7 575.1L449.9 570.6L452.0 566.0"/><path class="e e2-5" d="M688.0 96.0L690.6 98.7L693.1 101.2L695.7 103.6L698.3 105.9L700.8 108.1L703.4 110.2L706.0 112.2L708.5 114.0L711.1 115.8L713.7 117.4L716.2 119.0L718.8 120.5L721.4 121.8L723.9 123.1L726.5 124.3L729.1 125.4L731.6 126.4L734.2 127.3L736.8 128.1L739.3 128.8L741.9 129.4L744.5 130.0L747.0 130.5L749.6 130.8L752.2 131.1L754.7 131.4L757.3 131.5L759.9 131.5L762.4 131.5L765.0 131.3L767.6 131.1L770.1 130.8L772.7 130.4L775.3 130.0L777.8 129.4L780.4 128.8L783.0 128.1L785.5 127.2L788.1 126.3L790.7 125.3L793.2 124.2L795.8 123.1L798.4 121.8L800.9 120.4L803.5 118.9L806.1 117.4L808.6 115.7L811.2 114.0L813.8 112.1L816.3 110.1L818.9 108.0L821.5 105.8L824.0 103.5L826.6 101.1L829.2 98.6L831.7 95.9L834.3 93.1L836.9 90.2L839.4 87.2L842.0 84.0"/><path class="e e3-8" d="M688.0 536.0L690.6 538.7L693.1 541.3L695.7 543.7L698.3 546.1L700.8 548.3L703.4 550.4L706.0 552.4L708.5 554.3L711.1 556.1L713.7 557.8L716.2 559.4L718.8 560.9L721.4 562.3L723.9 563.6L726.5 564.8L729.1 565.9L731.6 566.9L734.2 567.9L736.8 568.7L739.3 569.5L741.9 570.1L744.5 570.7L747.0 571.2L749.6 571.6L752.2 571.9L754.7 572.2L757.3 572.3L759.9 572.4L762.4 572.4L765.0 572.3L767.6 572.1L770.1 571.8L772.7 571.5L775.3 571.0L777.8 570.5L780.4 569.9L783.0 569.2L785.5 568.4L788.1 567.5L790.7 566.6L793.2 565.5L795.8 564.4L798.4 563.1L800.9 561.8L803.5 560.3L806.1 558.8L808.6 557.2L811.2 555.4L813.8 553.6L816.3 551.7L818.9 549.6L821.5 547.5L824.0 545.2L826.6 542.8L829.2 540.3L831.7 537.7L834.3 535.0L836.9 532.1L839.4 529.1L842.0 526.0"/><path class="e e5-9" d="M1078.0 60.0L1081.1 65.2L1084.1 70.3L1087.2 75.2L1090.3 80.0L1093.3 84.7L1096.4 89.3L1099.5 93.7L1102.5 98.1L1105.6 102.3L1108.7 106.4L1111.7 110.3L1114.8 114.2L1117.9 118.0L1120.9 121.6L1124.0 125.2L1127.1 128.6L1130.1 131.9L1133.2 135.2L1136.3 138.3L1139.3 141.4L1142.4 144.3L1145.5 147.2L1148.5 149.9L1151.6 152.6L1154.7 155.2L1157.7 157.7L1160.8 160.1L1163.9 162.4L1166.9 164.6L1170.0 166.8L1173.1 168.8L1176.1 170.8L1179.2 172.7L1182.3 174.5L1185.3 176.3L1188.4 177.9L1191.5 179.5L1194.5 181.0L1197.6 182.5L1200.7 183.8L1203.7 185.1L1206.8 186.3L1209.9 187.5L1212.9 188.5L1216.0 189.5L1219.1 190.4L1222.1 191.3L1225.2 192.1L1228.3 192.8L1231.3 193.4L1234.4 194.0L1237.5 194.5L1240.5 194.9L1243.6 195.3L1246.7 195.6L1249.7 195.8L1252.8 195.9L1255.9 196.0L1258.9 196.1L1262.0 196.0"/><path class="e e8-9" d="M1078.0 600.0L1081.1 603.4L1084.1 606.7L1087.2 609.9L1090.3 612.9L1093.3 615.8L1096.4 618.6L1099.5 621.2L1102.5 623.8L1105.6 626.2L1108.7 628.5L1111.7 630.6L1114.8 632.7L1117.9 634.7L1120.9 636.5L1124.0 638.3L1127.1 639.9L1130.1 641.4L1133.2 642.9L1136.3 644.2L1139.3 645.4L1142.4 646.6L1145.5 647.6L1148.5 648.6L1151.6 649.4L1154.7 650.1L1157.7 650.8L1160.8 651.4L1163.9 651.8L1166.9 652.2L1170.0 652.5L1173.1 652.7L1176.1 652.8L1179.2 652.8L1182.3 652.7L1185.3 652.5L1188.4 652.2L1191.5 651.8L1194.5 651.4L1197.6 650.8L1200.7 650.2L1203.7 649.4L1206.8 648.6L1209.9 647.7L1212.9 646.7L1216.0 645.5L1219.1 644.3L1222.1 643.0L1225.2 641.5L1228.3 640.0L1231.3 638.4L1234.4 636.7L1237.5 634.8L1240.5 632.9L1243.6 630.8L1246.7 628.6L1249.7 626.3L1252.8 623.9L1255.9 621.4L1258.9 618.8L1262.0 616.0"/><path class="e e1-9" d="M324.0 408.0L337.1 410.8L350.3 413.4L363.4 415.8L376.5 418.1L389.7 420.3L402.8 422.2L415.9 424.1L429.1 425.8L442.2 427.3L455.3 428.7L468.5 429.9L481.6 430.9L494.7 431.9L507.9 432.6L521.0 433.2L534.1 433.7L547.3 434.0L560.4 434.1L573.5 434.1L586.7 434.0L599.8 433.7L612.9 433.2L626.1 432.6L639.2 431.8L652.3 430.9L665.5 429.8L678.6 428.6L691.7 427.2L704.9 425.7L718.0 424.0L731.1 422.1L744.3 420.2L757.4 418.0L770.5 415.7L783.7 413.2L796.8 410.6L809.9 407.9L823.1 404.9L836.2 401.8L849.3 398.6L862.5 395.2L875.6 391.6L888.7 387.9L901.9 384.1L915.0 380.0L928.1 375.8L941.3 371.5L954.4 367.0L967.5 362.3L980.7 357.5L993.8 352.5L1006.9 347.3L1020.1 342.0L1033.2 336.5L1046.3 330.8L1059.5 325.0L1072.6 319.0L1085.7 312.8L1098.9 306.5L1112.0 300.0"/><a href="#c1" aria-label="界面阻抗为什么越跑越大"><rect class="m m1" x="24" y="380" width="300" height="340"/></a><a href="#c2" aria-label="正极边上的副反应"><rect class="m m2" x="452" y="22" width="236" height="236"/></a><a href="#c3" aria-label="颗粒慢慢脱开"><rect class="m m3" x="452" y="462" width="236" height="236"/></a><a href="#c5" aria-label="给正极包一层 LiNbO₃"><rect class="m m5" x="842" y="14" width="236" height="236"/></a><a href="#c8" aria-label="冷压压到多少合适"><rect class="m m8" x="842" y="448" width="236" height="236"/></a><a href="#c9" aria-label="包覆对照做到第 60 圈"><rect class="m m9" x="1112" y="196" width="300" height="420"/></a></svg><i class="vw"></i></div></footer>
 </body>
 </html>

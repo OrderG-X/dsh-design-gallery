@@ -4,30 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=480,initial-scale=1">
 <meta name="dsh-design" content="embedded 480x480">
-<title>栖木智控 Qimu S4 · 场景模式</title>
-<link rel="stylesheet" href="tokens.css">
+<title>场景模式 · 栖木智控 Qimu S4</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-  <div class="panel">
-    <header class="top">
-      <div class="t"><b>场景</b><span class="muted">观影进行中</span></div>
-      <div class="r"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#ic-wifi"/></svg><span class="clock num" data-var="clock">21:06</span></div>
-    </header>
-    <main class="grid">
-      <button class="scene" type="button"><svg class="ic s32" aria-hidden="true"><use href="icons.svg#ic-house"/></svg><span><b>回家</b><span class="num">灯光 80 % · 24 °C</span></span></button>
-      <button class="scene" type="button"><svg class="ic s32" aria-hidden="true"><use href="icons.svg#ic-door"/></svg><span><b>离家</b><span class="num">全关 · 门窗布防</span></span></button>
-      <button class="scene on" type="button"><svg class="ic s32" aria-hidden="true"><use href="icons.svg#ic-film-f"/></svg><span><b>观影</b><span class="num">灯光 20 % · 窗帘关</span></span></button>
-      <button class="scene" type="button"><svg class="ic s32" aria-hidden="true"><use href="icons.svg#ic-moon"/></svg><span><b>睡眠</b><span class="num">夜灯 · 26 °C</span></span></button>
-      <button class="scene" type="button"><svg class="ic s32" aria-hidden="true"><use href="icons.svg#ic-couch"/></svg><span><b>会客</b><span class="num">主灯全开 · 新风 3 档</span></span></button>
-      <button class="scene" type="button"><svg class="ic s32" aria-hidden="true"><use href="icons.svg#ic-sunrise"/></svg><span><b>起床</b><span class="num">07:00 · 窗帘半开</span></span></button>
-    </main>
-    <nav class="dock" aria-label="功能">
-      <a class="" href="home.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-thermo"/></svg>温控</a>
-      <a class="on" href="scenes.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-scenes-f"/></svg>场景</a>
-      <a class="" href="air.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-air"/></svg>新风</a>
-      <button type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-gear"/></svg>设置</button>
-    </nav>
+<div class="panel scenes-page">
+  <input class="sr-only" type="radio" name="scene" id="sc-home" checked>
+  <input class="sr-only" type="radio" name="scene" id="sc-away">
+  <input class="sr-only" type="radio" name="scene" id="sc-movie">
+  <input class="sr-only" type="radio" name="scene" id="sc-sleep">
+  <input class="sr-only" type="radio" name="scene" id="sc-guest">
+  <input class="sr-only" type="radio" name="scene" id="sc-wake">
+
+  <div class="stage" aria-hidden="true">
+    <img class="img-home" src="assets/s-home.webp" alt="">
+    <img class="img-away" src="assets/s-away.webp" alt="">
+    <img class="img-movie" src="assets/s-movie.webp" alt="">
+    <img class="img-sleep" src="assets/s-sleep.webp" alt="">
+    <img class="img-guest" src="assets/s-guest.webp" alt="">
+    <img class="img-wake" src="assets/s-wake.webp" alt="">
   </div>
+
+  <header class="top-bar">
+    <span class="top-title">场景模式</span>
+    <span class="top-meta num"><span>屋里 19 ℃</span><span>窗外 -2 ℃</span><span class="top-clock">21:06</span></span>
+  </header>
+
+  <div class="scene-strip" role="group" aria-label="切换场景">
+    <label class="scene-tab" for="sc-home">回家</label>
+    <label class="scene-tab" for="sc-away">离家</label>
+    <label class="scene-tab" for="sc-movie">观影</label>
+    <label class="scene-tab" for="sc-sleep">睡眠</label>
+    <label class="scene-tab" for="sc-guest">会客</label>
+    <label class="scene-tab" for="sc-wake">起床</label>
+  </div>
+
+  <main class="scene-detail" aria-live="polite">
+    <section class="scene-card" data-s="home">
+      <div class="scene-head"><h1 class="num">升到 22 ℃</h1></div>
+      <dl class="scene-spec">
+        <div><dt>灯光</dt><dd><span>八成暖光</span><span class="lvl" aria-hidden="true"><i style="width:80%"></i></span></dd></div>
+        <div><dt>窗帘</dt><dd>拉合</dd></div>
+        <div><dt>地暖</dt><dd class="num">约 2 小时升到</dd></div>
+        <div><dt>新风</dt><dd>自动</dd></div>
+      </dl>
+    </section>
+
+    <section class="scene-card" data-s="away">
+      <div class="scene-head"><h1 class="num">降到 16 ℃</h1></div>
+      <dl class="scene-spec">
+        <div><dt>灯光</dt><dd><span>全关</span><span class="lvl" aria-hidden="true"><i style="width:0%"></i></span></dd></div>
+        <div><dt>窗帘</dt><dd>拉合</dd></div>
+        <div><dt>地暖</dt><dd class="num">约 6 小时降到</dd></div>
+        <div><dt>新风</dt><dd>1 档轻吹</dd></div>
+      </dl>
+    </section>
+
+    <section class="scene-card" data-s="movie">
+      <div class="scene-head"><h1 class="num">升到 21 ℃</h1></div>
+      <dl class="scene-spec">
+        <div><dt>灯光</dt><dd><span>两成</span><span class="lvl" aria-hidden="true"><i style="width:20%"></i></span></dd></div>
+        <div><dt>窗帘</dt><dd>拉合</dd></div>
+        <div><dt>地暖</dt><dd class="num">约 1 小时 20 分</dd></div>
+        <div><dt>新风</dt><dd>1 档轻吹</dd></div>
+      </dl>
+    </section>
+
+    <section class="scene-card" data-s="sleep">
+      <div class="scene-head"><h1 class="num">保持 19 ℃</h1></div>
+      <dl class="scene-spec">
+        <div><dt>灯光</dt><dd><span>只留夜灯</span><span class="lvl" aria-hidden="true"><i style="width:10%"></i></span></dd></div>
+        <div><dt>窗帘</dt><dd>拉合</dd></div>
+        <div><dt>地暖</dt><dd class="num">已到温度</dd></div>
+        <div><dt>新风</dt><dd>1 档轻吹</dd></div>
+      </dl>
+    </section>
+
+    <section class="scene-card" data-s="guest">
+      <div class="scene-head"><h1 class="num">升到 21 ℃</h1></div>
+      <dl class="scene-spec">
+        <div><dt>灯光</dt><dd><span>全开</span><span class="lvl" aria-hidden="true"><i style="width:100%"></i></span></dd></div>
+        <div><dt>窗帘</dt><dd>拉合</dd></div>
+        <div><dt>地暖</dt><dd class="num">约 1 小时 20 分</dd></div>
+        <div><dt>新风</dt><dd>3 档大风</dd></div>
+      </dl>
+    </section>
+
+    <section class="scene-card" data-s="wake">
+      <div class="scene-head"><h1 class="num">7 点到 22 ℃</h1></div>
+      <dl class="scene-spec">
+        <div><dt>灯光</dt><dd><span>慢慢亮到七成</span><span class="lvl" aria-hidden="true"><i style="width:70%"></i></span></dd></div>
+        <div><dt>窗帘</dt><dd>拉开一半</dd></div>
+        <div><dt>地暖</dt><dd class="num">5 点开始升温</dd></div>
+        <div><dt>新风</dt><dd>2 档微风</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="主功能">
+    <a href="home.html">温控</a>
+    <a href="scenes.html" aria-current="page">场景</a>
+    <a href="air.html">新风</a>
+  </nav>
+</div>
 </body>
 </html>
