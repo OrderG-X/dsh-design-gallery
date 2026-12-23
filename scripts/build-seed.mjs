@@ -18,7 +18,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { ROOT, readJson } from './lib/repo.mjs'
 
-export const SEED_CAP = 2 * 1024 * 1024 // 整个种子的上限（插件包别太胖）
+export const SEED_CAP = 6 * 1024 * 1024 // 整个种子的上限（插件包别太胖；带照片的模板一套约半兆，12 套放不进原来的 2MB）
 
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex')
 
