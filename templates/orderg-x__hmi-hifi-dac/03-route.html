@@ -2,220 +2,26 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1280, height=400, initial-scale=1">
+<meta name="viewport" content="width=1280,height=400,initial-scale=1">
 <meta name="dsh-design" content="embedded 1280x400">
 <title>信号路由 · 声鉴 R2R-900</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="hmi.css">
+<link rel="stylesheet" href="dac.css">
+<link rel="stylesheet" href="route.css">
 </head>
 <body>
-<div class="hmi">
-
-  <header class="top">
-    <div class="top-l">
-      <span class="brand">
-        <svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect class="fa" width="20" height="20" rx="4"/><path class="sk s18 round" d="M3.5 13.5h3.25V10h3.25v3.5h3.25V6.5h3.5v7"/></svg>
-        <span class="brand-t">AURALIS R2R-900</span>
-      </span>
-      <i class="vsep"></i>
-      <span class="lock">
-        <i class="dot"></i>
-        <span class="lb" data-var="clock_lock">时钟已锁</span>
-        <b class="mg" data-var="clock_freq">49.152 MHz</b>
-      </span>
-    </div>
-    <div class="top-c">
-      <span class="fmt">
-        <b class="lbx" data-var="input_name">USB-C 输入</b>
-        <span class="lb">·</span>
-        <b class="mb" data-var="sample_rate">PCM 384 kHz</b>
-        <span class="m">/</span>
-        <b class="mb" data-var="bit_depth">32-bit</b>
-      </span>
-    </div>
-    <div class="top-r">
-      <b class="lbx" data-var="output_name">XLR 平衡</b>
-      <span class="lb">·</span>
-      <b class="lbx" data-var="gain_mode">高增益</b>
-      <span class="lb">·</span>
-      <b class="mb" data-var="volume_db">-18.5 dB</b>
-    </div>
-  </header>
-
-  <main class="stage stage-route">
-
-    <section class="panel p-chain">
-      <div class="cap">
-        <span class="cap-l"><i class="tick"></i><span class="lb">信号链路</span></span>
-        <span class="cap-r">
-          <span class="lb" data-var="route_mode">8× 过采样 · 线性快滚降</span>
-          <span class="lb">·</span>
-          <span class="lb">零负反馈</span>
-        </span>
-      </div>
-      <div class="body chain-body">
-
-        <div class="mod is-focus">
-          <div class="mod-hd"><b class="mb">01</b><span class="v18">数字输入</span></div>
-          <div class="mod-main">
-            <button type="button" class="port is-on" aria-pressed="true" data-var="input_active">USB-C 异步</button>
-          </div>
-          <div class="mod-sub">
-            <button type="button" class="port port-sub" aria-pressed="false">同轴</button>
-            <button type="button" class="port port-sub" aria-pressed="false">光纤</button>
-            <button type="button" class="port port-sub" aria-pressed="false">I²S</button>
-          </div>
-        </div>
-
-        <svg class="link" viewBox="0 0 30 24" aria-hidden="true"><path class="sa s2 round" d="M2 12h20M16 5l7 7-7 7"/></svg>
-
-        <div class="mod">
-          <div class="mod-hd"><b class="mb">02</b><span class="v18">飞秒时钟</span></div>
-          <div class="mod-main">
-            <div class="strip"><b class="num24" data-var="clock_freq">49.152 MHz</b></div>
-          </div>
-          <div class="mod-sub">
-            <div class="strip">
-              <i class="dot"></i>
-              <span class="lb">抖动</span>
-              <b class="mbw" data-var="clock_jitter">38 fs</b>
-              <span class="lb">·</span>
-              <b class="mg" data-var="clock_state">已锁定</b>
-            </div>
-          </div>
-        </div>
-
-        <svg class="link" viewBox="0 0 30 24" aria-hidden="true"><path class="sa s2 round" d="M2 12h20M16 5l7 7-7 7"/></svg>
-
-        <div class="mod">
-          <div class="mod-hd"><b class="mb">03</b><span class="v18">双 R2R 解码</span></div>
-          <div class="mod-main">
-            <div class="strip">
-              <b class="num24" data-var="r2r_tol">0.01%</b>
-              <span class="lb">精密电阻阵列</span>
-            </div>
-          </div>
-          <div class="mod-sub">
-            <div class="strip"><span class="lb">左右独立单声道</span></div>
-          </div>
-        </div>
-
-        <svg class="link" viewBox="0 0 30 24" aria-hidden="true"><path class="sa s2 round" d="M2 12h20M16 5l7 7-7 7"/></svg>
-
-        <div class="mod">
-          <div class="mod-hd"><b class="mb">04</b><span class="v18">继电器前级</span></div>
-          <div class="mod-main">
-            <div class="strip"><b class="num24" data-var="volume_db">-18.5 dB</b></div>
-          </div>
-          <div class="mod-sub">
-            <div class="strip">
-              <b class="mbw" data-var="vol_steps">256</b>
-              <span class="lb">级步进</span>
-            </div>
-          </div>
-        </div>
-
-        <svg class="link" viewBox="0 0 30 24" aria-hidden="true"><path class="sa s2 round" d="M2 12h20M16 5l7 7-7 7"/></svg>
-
-        <div class="mod">
-          <div class="mod-hd"><b class="mb">05</b><span class="v18">模拟输出</span></div>
-          <div class="mod-main">
-            <button type="button" class="port is-on" aria-pressed="true" data-var="output_active">XLR 平衡 +4 dBu</button>
-          </div>
-          <div class="mod-sub">
-            <button type="button" class="port port-sub is-wide" aria-pressed="false">4.4 mm 耳放</button>
-            <button type="button" class="port port-sub" aria-pressed="false">RCA</button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <div class="health">
-      <div class="hcard">
-        <div class="hcard-hd">
-          <span class="lb">左声道温漂</span>
-          <span class="state"><i class="dot"></i><span class="ok">正常</span></span>
-        </div>
-        <div class="hcard-v"><b class="num24" data-var="temp_l">36.2</b><span class="lb">℃</span></div>
-      </div>
-      <div class="hcard">
-        <div class="hcard-hd">
-          <span class="lb">右声道温漂</span>
-          <span class="state"><i class="dot"></i><span class="ok">正常</span></span>
-        </div>
-        <div class="hcard-v"><b class="num24" data-var="temp_r">36.4</b><span class="lb">℃</span></div>
-      </div>
-      <div class="hcard">
-        <div class="hcard-hd">
-          <span class="lb">系统底噪</span>
-          <span class="state"><i class="dot"></i><span class="ok">优秀</span></span>
-        </div>
-        <div class="hcard-v"><b class="num24" data-var="noise_floor">-128</b><span class="lb">dBV</span></div>
-      </div>
-      <div class="hcard">
-        <div class="hcard-hd">
-          <span class="lb">动态范围</span>
-          <span class="state"><i class="dot"></i><span class="ok">优秀</span></span>
-        </div>
-        <div class="hcard-v"><b class="num24" data-var="dynamic_range">126</b><span class="lb">dB</span></div>
-      </div>
-    </div>
-
-  </main>
-
-  <nav class="bar">
-    <div class="tabs">
-      <a class="tab" href="01-play.html">
-        <span class="tab-row">
-          <svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 13.5a6.5 6.5 0 0 1 13 0M9 13.5l3.6-7"/></svg>
-          <span class="tab-t">双表播放</span>
-        </span>
-        <i class="led"></i>
-      </a>
-      <a class="tab" href="02-eq.html">
-        <span class="tab-row">
-          <svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3v12M9 3v12M14 3v12M2 10h4M7 6h4M12 12h4"/></svg>
-          <span class="tab-t">参量均衡</span>
-        </span>
-        <i class="led"></i>
-      </a>
-      <a class="tab is-active" href="03-route.html" aria-current="page">
-        <span class="tab-row">
-          <svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 11h4M10 11V6h2"/><circle cx="4" cy="11" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="14" cy="14" r="2"/></svg>
-          <span class="tab-t">信号路由</span>
-        </span>
-        <i class="led"></i>
-      </a>
-    </div>
-
-    <div class="tp">
-      <button type="button" class="key" aria-label="上一曲">
-        <svg class="icf" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5h1.6v11H5zM14.5 4.2v9.6L7.2 9z"/></svg>
-      </button>
-      <button type="button" class="key key-go" aria-label="暂停播放">
-        <svg class="icf" viewBox="0 0 18 18" aria-hidden="true"><rect x="4.6" y="3.6" width="3.1" height="10.8" rx="1"/><rect x="10.3" y="3.6" width="3.1" height="10.8" rx="1"/></svg>
-      </button>
-      <button type="button" class="key" aria-label="下一曲">
-        <svg class="icf" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.4 3.5H13v11h-1.6zM3.5 4.2v9.6L10.8 9z"/></svg>
-      </button>
-    </div>
-
-    <div class="bar-r">
-      <span class="mini">
-        <b class="lbx" data-var="track_title">月光夜曲 · 第一乐章</b>
-        <b class="m" data-var="time_elapsed">02:18</b>
-      </span>
-      <span class="hint">
-        <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 8V3.4"/></svg>
-        <span class="lb">旋钮按压确认</span>
-        <span class="lb">·</span>
-        <span class="lb">滤波：</span>
-        <b class="mb" data-var="dac_mode">线性快滚降</b>
-      </span>
-    </div>
-  </nav>
-
-</div>
+<main class="dev">
+<p class="brand"><svg viewBox="4 2 86 56" fill="currentColor" role="img" aria-label="声鉴"><path transform="scale(2)" d="M13.4 7.3V8Q13.4 8.5 13.7 8.8Q14 9.1 14.5 9.1H20.5Q20.9 9.1 21.2 9.4Q21.5 9.7 21.5 10.1V10.8Q21.5 11.2 21.2 11.6Q20.9 11.8 20.5 11.8H3.6Q3.2 11.8 2.9 11.6Q2.6 11.2 2.6 10.8V10.1Q2.6 9.7 2.9 9.4Q3.2 9.1 3.6 9.1H9.6Q10 9.1 10.3 8.8Q10.7 8.5 10.7 8V7.3Q10.7 6.9 10.3 6.6Q10 6.2 9.6 6.2H3.6Q3.2 6.2 2.9 5.9Q2.6 5.6 2.6 5.2V4.5Q2.6 4.1 2.9 3.8Q3.2 3.5 3.6 3.5H9.6Q10 3.5 10.3 3.3Q10.7 3.1 10.7 2.7Q10.7 2.4 10.9 2.2Q11.2 2 11.7 2H12.4Q12.8 2 13.1 2.2Q13.4 2.4 13.4 2.7Q13.4 3.1 13.7 3.3Q14 3.5 14.5 3.5H20.5Q20.9 3.5 21.2 3.8Q21.5 4.1 21.5 4.5V5.2Q21.5 5.6 21.2 5.9Q20.9 6.2 20.5 6.2H14.5Q14 6.2 13.7 6.6Q13.4 6.9 13.4 7.3ZM20.8 21.6 20 22.3Q19.7 22.6 19.2 22.9Q18.7 23.1 18.2 23.1H6.4Q6 23.1 5.7 23.4Q5.3 23.7 5.3 24.1V26.2Q5.3 26.7 5.1 27.2Q4.9 27.7 4.6 28L3.8 28.8Q3.6 29.1 3.1 29.3Q2.6 29.5 2.3 29.5Q1.9 29.5 1.7 29.2Q1.5 28.9 1.5 28.5V27.8Q1.5 27.3 1.6 27Q1.8 26.7 2 26.7Q2.2 26.7 2.4 26.4Q2.6 26.1 2.6 25.7V14.5Q2.6 14 2.7 13.7Q2.9 13.4 3.1 13.4H20.5Q20.9 13.4 21.2 13.7Q21.5 14 21.5 14.5V19.8Q21.5 20.2 21.3 20.7Q21.1 21.2 20.8 21.6ZM6.4 20.3H9.6Q10 20.3 10.3 20Q10.6 19.7 10.6 19.2V17.2Q10.6 16.8 10.3 16.5Q10 16.2 9.6 16.2H6.4Q6 16.2 5.7 16.5Q5.3 16.8 5.3 17.2V19.2Q5.3 19.7 5.7 20Q6 20.3 6.4 20.3ZM18.7 19.2V17.2Q18.7 16.8 18.4 16.5Q18.1 16.2 17.6 16.2H14.4Q14 16.2 13.7 16.5Q13.4 16.8 13.4 17.2V19.2Q13.4 19.7 13.7 20Q14 20.3 14.4 20.3H17.6Q18.1 20.3 18.4 20Q18.7 19.7 18.7 19.2ZM26.2 9.5H25.5Q25.1 9.5 24.8 9.2Q24.4 8.9 24.4 8.5V3Q24.4 2.6 24.8 2.3Q25.1 2 25.5 2H26.2Q26.6 2 26.9 2.3Q27.2 2.6 27.2 3V8.5Q27.2 8.9 26.9 9.2Q26.6 9.5 26.2 9.5ZM30.2 2H30.9Q31.4 2 31.7 2.3Q32 2.6 32 3V8.5Q32 8.9 31.7 9.2Q31.4 9.5 30.9 9.5H30.2Q29.8 9.5 29.5 9.2Q29.2 8.9 29.2 8.5V3Q29.2 2.6 29.5 2.3Q29.8 2 30.2 2ZM43.4 4.5H38Q37.5 4.5 37.2 4.8Q36.9 5.1 36.9 5.5V6.2Q36.9 6.7 36.7 7.2Q36.5 7.7 36.1 7.9L35.4 8.7Q34.7 9.4 34 9.4Q33.5 9.4 33.3 9.2Q33.1 8.9 33.1 8.4V7.7Q33.1 7.3 33.2 7Q33.4 6.7 33.6 6.7Q33.8 6.7 34 6.4Q34.1 6.1 34.1 5.6V3Q34.1 2.6 34.4 2.3Q34.7 2 35.1 2H43.4Q43.9 2 44.2 2.3Q44.5 2.6 44.5 3V3.4Q44.5 3.9 44.2 4.2Q43.9 4.5 43.4 4.5ZM43.4 9.4H42.4Q41.9 9.4 41.4 9.2Q40.9 9 40.5 8.7L39.8 7.9Q39.5 7.7 39.3 7.2Q39.1 6.7 39.1 6.3Q39.1 5.9 39.4 5.7Q39.7 5.4 40.1 5.4H40.8Q41.9 5.4 41.9 5.5V6.3Q41.9 6.6 42.2 6.8Q42.5 6.9 42.9 6.9H43.4Q43.9 6.9 44.2 7.2Q44.5 7.5 44.5 7.9V8.4Q44.5 8.8 44.2 9.1Q43.9 9.4 43.4 9.4ZM43.4 11.2V11.8Q43.4 12.2 43.6 12.5Q43.7 12.8 44 12.8Q44.2 12.8 44.3 13.1Q44.4 13.4 44.4 13.9V14.2Q44.4 14.7 44.2 15Q44 15.3 43.6 15.3Q43.3 15.3 42.9 15.1Q42.4 14.9 42.1 14.6L41.5 14.1Q41.1 13.8 40.9 13.5Q40.7 13.2 40.7 13Q40.7 12.8 40.4 12.7Q40 12.6 39.6 12.6H29.2Q28.8 12.6 28.5 12.7Q28.2 12.8 28.2 13Q28.2 13.2 27.9 13.5Q27.7 13.8 27.4 14.1L26.8 14.6Q26 15.3 25.3 15.3Q24.9 15.3 24.7 15Q24.4 14.8 24.4 14.2V13.9Q24.4 13.4 24.6 13.1Q24.7 12.8 24.9 12.8Q25.4 12.8 25.4 12.7V11.1Q25.4 10.7 25.7 10.4Q26 10.1 26.5 10.1H42.4Q42.8 10.1 43.1 10.4Q43.4 10.7 43.4 11.2ZM43.4 29.5H25.4Q25 29.5 24.7 29.2Q24.4 28.9 24.4 28.5V28Q24.4 27.6 24.7 27.3Q25 27 25.4 27H32Q32.4 27 32.7 26.7Q33.1 26.4 33.1 25.9V23.5Q33.1 23 32.7 22.7Q32.4 22.4 32 22.4H25.4Q25 22.4 24.7 22.1Q24.4 21.8 24.4 21.4V21.2Q24.4 20.8 24.7 20.5Q25 20.2 25.4 20.2H32Q32.4 20.2 32.7 19.9Q33.1 19.6 33.1 19.3Q33.1 18.9 32.7 18.7Q32.4 18.4 32 18.4H25.4Q25 18.4 24.7 18.1Q24.4 17.8 24.4 17.4V16.9Q24.4 16.5 24.7 16.2Q25 15.9 25.4 15.9H43.4Q43.8 15.9 44.1 16.2Q44.4 16.5 44.4 16.9V17.4Q44.4 17.8 44.1 18.1Q43.8 18.4 43.4 18.4H36.9Q36.5 18.4 36.1 18.7Q35.8 18.9 35.8 19.3Q35.8 19.6 36.1 19.9Q36.5 20.2 36.9 20.2H43.4Q43.8 20.2 44.1 20.5Q44.4 20.8 44.4 21.2V21.4Q44.4 21.8 44.1 22.1Q43.8 22.4 43.4 22.4H36.9Q36.5 22.4 36.1 22.7Q35.8 23 35.8 23.5V25.9Q35.8 26.4 36.1 26.7Q36.5 27 36.9 27H43.4Q43.8 27 44.1 27.3Q44.4 27.6 44.4 28V28.5Q44.4 28.9 44.1 29.2Q43.8 29.5 43.4 29.5ZM26.9 23.6Q26.9 23.8 27.2 24Q27.5 24.1 28 24.1H30.4Q30.9 24.1 31.2 24.4Q31.5 24.8 31.5 25.2V25.3Q31.5 25.7 31.2 26Q30.9 26.3 30.4 26.3H27.4Q26.9 26.3 26.4 26.1Q25.9 25.9 25.6 25.6L25.1 25.2Q24.8 24.8 24.6 24.4Q24.4 24.1 24.4 23.8Q24.4 23.5 24.8 23.3Q25.1 23.1 25.5 23.1H25.9Q26.3 23.1 26.6 23.3Q26.9 23.4 26.9 23.6ZM41.9 23.6Q41.9 23.4 42.2 23.3Q42.6 23.1 43 23.1H43.4Q43.8 23.1 44.1 23.3Q44.4 23.5 44.4 23.8Q44.4 24.1 44.2 24.4Q44 24.8 43.7 25.2L43.3 25.6Q42.9 25.9 42.4 26.1Q41.9 26.3 41.4 26.3H38.5Q38 26.3 37.7 26Q37.4 25.7 37.4 25.3V25.2Q37.4 24.8 37.7 24.4Q38 24.1 38.5 24.1H40.9Q41.3 24.1 41.6 24Q41.9 23.8 41.9 23.6Z"/></svg><span>R2R-900</span></p>
+<nav class="nav" aria-label="三个界面"><a href="01-play.html">双表播放</a><a href="02-eq.html">参量均衡</a><a href="03-route.html" aria-current="page">信号路由</a></nav>
+<img class="ncap" src="assets/cap-h.webp" width="220" height="283" alt="" style="left:426px">
+<div class="st"><span class="s coax">同轴输入</span><span class="s opt">光纤输入</span><span class="s usb">USB-C 输入</span><span class="s i2s">I²S 输入</span><span class="s coax">PCM 44.1 kHz / 16 bit</span><span class="s opt">PCM 48 kHz / 16 bit</span><span class="s usb">PCM 384 kHz / 32 bit</span><span class="s i2s">PCM 352.8 kHz / 24 bit</span><span class="s coax">时钟 45.1584 MHz</span><span class="s opt">时钟 49.152 MHz</span><span class="s usb">时钟 49.152 MHz</span><span class="s i2s">时钟 45.1584 MHz</span></div>
+<svg class="rl" viewBox="0 0 1280 400" aria-hidden="true"><rect class="o o64" x="884.0" y="89.0" width="44.9" height="25.7" rx="2"/><text class="w64" x="906.5" y="106.8">64</text><rect class="o o32" x="939.9" y="89.0" width="44.9" height="25.7" rx="2"/><text class="w32" x="962.4" y="106.8">32</text><rect class="o o16" x="884.0" y="125.7" width="44.9" height="25.7" rx="2"/><text class="w16" x="906.5" y="143.5">16</text><rect class="o o8" x="939.9" y="125.7" width="44.9" height="25.7" rx="2"/><text class="w8" x="962.4" y="143.5">8</text><rect class="o o4" x="884.0" y="162.4" width="44.9" height="25.7" rx="2"/><text class="w4" x="906.5" y="180.2">4</text><rect class="o o2" x="939.9" y="162.4" width="44.9" height="25.7" rx="2"/><text class="w2" x="962.4" y="180.2">2</text><rect class="o o1" x="884.0" y="198.2" width="44.9" height="25.7" rx="2"/><text class="w1" x="906.5" y="216.0">1</text><rect class="o o0_5" x="939.9" y="198.2" width="44.9" height="25.7" rx="2"/><text class="w0_5" x="962.4" y="216.0">0.5</text><rect class="o o64" x="884.0" y="234.9" width="44.9" height="25.7" rx="2"/><text class="w64" x="906.5" y="252.7">64</text><rect class="o o32" x="939.9" y="234.9" width="44.9" height="25.7" rx="2"/><text class="w32" x="962.4" y="252.7">32</text><rect class="o o16" x="884.0" y="271.6" width="44.9" height="25.7" rx="2"/><text class="w16" x="906.5" y="289.4">16</text><rect class="o o8" x="939.9" y="271.6" width="44.9" height="25.7" rx="2"/><text class="w8" x="962.4" y="289.4">8</text><rect class="o o4" x="884.0" y="307.3" width="44.9" height="25.7" rx="2"/><text class="w4" x="906.5" y="325.1">4</text><rect class="o o2" x="939.9" y="307.3" width="44.9" height="25.7" rx="2"/><text class="w2" x="962.4" y="325.1">2</text><rect class="o o1" x="884.0" y="343.1" width="44.9" height="25.7" rx="2"/><text class="w1" x="906.5" y="360.9">1</text><rect class="o o0_5" x="939.9" y="343.1" width="44.9" height="25.7" rx="2"/><text class="w0_5" x="962.4" y="360.9">0.5</text></svg>
+<svg class="dim" viewBox="0 0 1088 344" aria-hidden="true"><path class="d-clk" d="M0 0H1088V344H0ZM192.6 9.2H370.6V334.8H192.6Z"/><path class="d-r2r" d="M0 0H1088V344H0ZM399.0 9.2H720.1V164.2H399.0ZM399.0 181.6H720.1V335.7H399.0Z"/><path class="d-rly" d="M0 0H1088V344H0ZM746.7 9.2H923.8V335.7H746.7Z"/><path class="d-out" d="M0 0H1088V344H0ZM932.0 0.0H1056.8V344.0H932.0Z"/><path class="d-in" d="M0 0H1088V344H0ZM0.0 0.0H165.1V344.0H0.0Z"/><path class="t d-in d-clk d-rly d-out" d="M399.0 0.0H720.1V344.0H399.0Z"/><path class="t d-r2r" d="M746.7 0.0H1056.8V344.0H746.7Z"/></svg>
+<svg class="wire" viewBox="0 0 1280 400" role="img" aria-label="信号从输入口走到输出口"><g class="s coax"><path class="k" d="M92.0 126.0L172.0 126.0L197.1 140.6L206.1 149.6L233.8 149.6L242.8 158.6L242.8 223.9"/><path class="w" d="M92.0 126.0L172.0 126.0L197.1 140.6L206.1 149.6L233.8 149.6L242.8 158.6L242.8 223.9"/><path class="m" d="M92.0 126.0L172.0 126.0L197.1 140.6L206.1 149.6L233.8 149.6L242.8 158.6L242.8 223.9"/></g><g class="s opt"><path class="k" d="M92.0 196.0L159.6 196.0L206.1 149.6L233.8 149.6L242.8 158.6L242.8 223.9"/><path class="w" d="M92.0 196.0L159.6 196.0L206.1 149.6L233.8 149.6L242.8 158.6L242.8 223.9"/><path class="m" d="M92.0 196.0L159.6 196.0L206.1 149.6L233.8 149.6L242.8 158.6L242.8 223.9"/></g><g class="s usb"><path class="k" d="M92.0 260.6L195.0 260.6L208.8 246.8L220.8 246.8L242.8 233.9L242.8 223.9"/><path class="w" d="M92.0 260.6L195.0 260.6L208.8 246.8L220.8 246.8L242.8 233.9L242.8 223.9"/><path class="m" d="M92.0 260.6L195.0 260.6L208.8 246.8L220.8 246.8L242.8 233.9L242.8 223.9"/></g><g class="s i2s"><path class="k" d="M92.0 334.0L164.8 334.0L208.8 290.0L208.8 246.8L220.8 246.8L242.8 233.9L242.8 223.9"/><path class="w" d="M92.0 334.0L164.8 334.0L208.8 290.0L208.8 246.8L220.8 246.8L242.8 233.9L242.8 223.9"/><path class="m" d="M92.0 334.0L164.8 334.0L208.8 290.0L208.8 246.8L220.8 246.8L242.8 233.9L242.8 223.9"/></g><g class=""><path class="k" d="M242.8 223.9L375.8 223.9M375.8 223.9L477.6 223.9M477.6 223.9L484.9 216.9L484.9 149.2L492.3 142.2L822.5 142.2L837.7 157.4L986.7 157.4M477.6 223.9L484.9 230.9L484.9 308.6L492.3 315.6L822.5 315.6L835.8 302.3L986.7 302.3"/><path class="w" d="M242.8 223.9L375.8 223.9M375.8 223.9L477.6 223.9M477.6 223.9L484.9 216.9L484.9 149.2L492.3 142.2L822.5 142.2L837.7 157.4L986.7 157.4M477.6 223.9L484.9 230.9L484.9 308.6L492.3 315.6L822.5 315.6L835.8 302.3L986.7 302.3"/><path class="m" d="M242.8 223.9L375.8 223.9M375.8 223.9L477.6 223.9M477.6 223.9L484.9 216.9L484.9 149.2L492.3 142.2L822.5 142.2L837.7 157.4L986.7 157.4M477.6 223.9L484.9 230.9L484.9 308.6L492.3 315.6L822.5 315.6L835.8 302.3L986.7 302.3"/></g><g class="s xlr"><path class="k" d="M986.7 157.4L993.2 140.4L1160.0 140.4L1168.0 148.4L1168.0 154.0L1174.0 160.0L1192.0 160.0M986.7 302.3L993.2 323.9L1160.0 323.9L1168.0 315.9L1168.0 166.0L1174.0 160.0"/><path class="w" d="M986.7 157.4L993.2 140.4L1160.0 140.4L1168.0 148.4L1168.0 154.0L1174.0 160.0L1192.0 160.0M986.7 302.3L993.2 323.9L1160.0 323.9L1168.0 315.9L1168.0 166.0L1174.0 160.0"/><path class="m" d="M986.7 157.4L993.2 140.4L1160.0 140.4L1168.0 148.4L1168.0 154.0L1174.0 160.0L1192.0 160.0M986.7 302.3L993.2 323.9L1160.0 323.9L1168.0 315.9L1168.0 166.0L1174.0 160.0"/></g><g class="s jack"><path class="k" d="M986.7 157.4L1026.0 118.1L1026.0 82.0L1034.0 74.0L1160.0 74.0L1168.0 82.0L1168.0 222.0L1174.0 228.0L1192.0 228.0M986.7 302.3L1026.0 341.6L1026.0 381.0L1034.0 389.0L1160.0 389.0L1168.0 381.0L1168.0 234.0L1174.0 228.0"/><path class="w" d="M986.7 157.4L1026.0 118.1L1026.0 82.0L1034.0 74.0L1160.0 74.0L1168.0 82.0L1168.0 222.0L1174.0 228.0L1192.0 228.0M986.7 302.3L1026.0 341.6L1026.0 381.0L1034.0 389.0L1160.0 389.0L1168.0 381.0L1168.0 234.0L1174.0 228.0"/><path class="m" d="M986.7 157.4L1026.0 118.1L1026.0 82.0L1034.0 74.0L1160.0 74.0L1168.0 82.0L1168.0 222.0L1174.0 228.0L1192.0 228.0M986.7 302.3L1026.0 341.6L1026.0 381.0L1034.0 389.0L1160.0 389.0L1168.0 381.0L1168.0 234.0L1174.0 228.0"/></g><g class="s rca"><path class="k" d="M986.7 157.4L1026.0 118.1L1026.0 82.0L1034.0 74.0L1160.0 74.0L1168.0 82.0L1168.0 290.0L1174.0 296.0L1192.0 296.0M986.7 302.3L1026.0 341.6L1026.0 381.0L1034.0 389.0L1160.0 389.0L1168.0 381.0L1168.0 302.0L1174.0 296.0"/><path class="w" d="M986.7 157.4L1026.0 118.1L1026.0 82.0L1034.0 74.0L1160.0 74.0L1168.0 82.0L1168.0 290.0L1174.0 296.0L1192.0 296.0M986.7 302.3L1026.0 341.6L1026.0 381.0L1034.0 389.0L1160.0 389.0L1168.0 381.0L1168.0 302.0L1174.0 296.0"/><path class="m" d="M986.7 157.4L1026.0 118.1L1026.0 82.0L1034.0 74.0L1160.0 74.0L1168.0 82.0L1168.0 290.0L1174.0 296.0L1192.0 296.0M986.7 302.3L1026.0 341.6L1026.0 381.0L1034.0 389.0L1160.0 389.0L1168.0 381.0L1168.0 302.0L1174.0 296.0"/></g></svg>
+<input class="none" type="radio" name="b" id="b-all" aria-label="看整机" checked>
+<div class="hit h-in" style="left:96px;top:56px;width:167px;height:344px"><input type="radio" name="b" id="b-in" aria-label="输入"><span>输入</span></div><div class="hit h-clk" style="left:287px;top:56px;width:182px;height:344px"><input type="radio" name="b" id="b-clk" aria-label="时钟"><span>时钟</span></div><div class="hit h-r2r" style="left:487px;top:56px;width:336px;height:344px"><input type="radio" name="b" id="b-r2r" aria-label="左右电阻阵列"><span style="top:161px">左右电阻阵列</span></div><div class="hit h-rly" style="left:839px;top:56px;width:183px;height:344px"><input type="radio" name="b" id="b-rly" aria-label="继电器音量"><span>继电器音量</span></div><div class="hit h-out" style="left:1026px;top:56px;width:127px;height:344px"><input type="radio" name="b" id="b-out" aria-label="输出"><span style="top:161px">输出</span></div>
+<section class="info i-in" style="left:506px;width:302px" aria-label="输入"><h2><span class="s coax">同轴输入</span><span class="s opt">光纤输入</span><span class="s usb">USB-C 输入</span><span class="s i2s">I²S 输入</span></h2><p class="val"><span class="s coax">44.1 kHz</span><span class="s opt">48 kHz</span><span class="s usb">384 kHz</span><span class="s i2s">352.8 kHz</span></p><div class="md"><p><span class="s coax">接 CD 机。这个口最高能收 192 kHz / 24 bit，放 CD 只用到 44.1 kHz。</span><span class="s opt">接电视。光不导电，电视的杂音过不来。最高收 192 kHz / 24 bit，过了 96 kHz 就很挑线。</span><span class="s usb">接电脑或播放器。先把两边的地线隔开，数据排齐了再往外放。最高收 384 kHz / 32 bit，现在正好跑满。</span><span class="s i2s">接数字转盘。声音和节拍各走各的线，最高收 768 kHz / 32 bit，四个口里它最高。</span></p><p class="ft"><span class="s coax">现在 44.1 kHz × 16 bit × 2 声道，<br>每秒 1.411 兆比特</span><span class="s opt">现在 48 kHz × 16 bit × 2 声道，<br>每秒 1.536 兆比特</span><span class="s usb">现在 384 kHz × 32 bit × 2 声道，<br>每秒 24.576 兆比特</span><span class="s i2s">现在 352.8 kHz × 24 bit × 2 声道，<br>每秒 16.934 兆比特</span></p></div><div class="bt"><label class="key" for="b-all">看整机</label><label class="key" for="b-clk">下一块</label></div></section><section class="info i-clk" style="left:506px;width:302px" aria-label="时钟"><h2>时钟已锁定</h2><p class="val"><span class="s coax">45.1584 MHz</span><span class="s opt">49.152 MHz</span><span class="s usb">49.152 MHz</span><span class="s i2s">45.1584 MHz</span></p><div class="md"><p><span class="s coax">CD 机自己带着节拍来，时钟先跟上它，再重新打一遍拍子。</span><span class="s opt">节拍从电视的光信号里取，取出来再重新打一遍拍子。</span><span class="s usb">拍子由这里打，电脑照着拍子送数据，电脑再忙也不会乱。</span><span class="s i2s">转盘单独拉了一根线送节拍过来，不用从数据里往外取。</span></p><p class="ft"><span class="s coax">45.1584 MHz ÷ 1024 ＝ 44.1 kHz</span><span class="s opt">49.152 MHz ÷ 1024 ＝ 48 kHz</span><span class="s usb">49.152 MHz ÷ 128 ＝ 384 kHz</span><span class="s i2s">45.1584 MHz ÷ 128 ＝ 352.8 kHz</span><br>铁壳里两颗晶振：48 kHz 一系用 49.152，<br>44.1 kHz 一系换成 45.1584</p></div><div class="bt"><label class="key" for="b-all">看整机</label><label class="key" for="b-r2r">下一块</label></div></section><section class="info i-r2r" style="left:856px;width:296px" aria-label="左右电阻阵列"><h2>左右电阻阵列</h2><p class="val"></p><div class="md"><p>上面一块管左声道，下面一块管右声道。每一位数字推一节电阻，叠起来就是那一刻的电压。</p><p class="ft">左 36.2 ℃，右 36.4 ℃，差 0.2 ℃，正常<br>电阻误差 0.01%</p></div><div class="bt"><label class="key" for="b-all">看整机</label><label class="key" for="b-rly">下一块</label></div></section><section class="info i-rly" style="left:506px;width:302px" aria-label="继电器音量"><h2>继电器音量</h2><p class="val"><span class="s v0">−40.0 dB</span><span class="s v1">−30.0 dB</span><span class="s v2">−18.5 dB</span><span class="s v3">−10.0 dB</span></p><div class="md"><p>上面 8 只管左声道，下面 8 只管右声道。白的是吸住的：<span class="s v0">32 + 8 ＝ 40 dB</span><span class="s v1">16 + 8 + 4 + 2 ＝ 30 dB</span><span class="s v2">16 + 2 + 0.5 ＝ 18.5 dB</span><span class="s v3">8 + 2 ＝ 10 dB</span></p><div class="vs" role="radiogroup" aria-label="音量"><div class="key"><input type="radio" name="vol" id="v0" aria-label="音量 −40 分贝">−40</div><div class="key"><input type="radio" name="vol" id="v1" aria-label="音量 −30 分贝">−30</div><div class="key"><input type="radio" name="vol" id="v2" aria-label="音量 −18.5 分贝" checked>−18.5</div><div class="key"><input type="radio" name="vol" id="v3" aria-label="音量 −10 分贝">−10</div></div></div><div class="bt"><label class="key" for="b-all">看整机</label><label class="key" for="b-out">下一块</label></div></section><section class="info i-out" style="left:506px;width:302px" aria-label="输出"><h2><span class="s xlr">输出，XLR 平衡</span><span class="s jack">输出，4.4 耳机</span><span class="s rca">输出，RCA</span></h2><p class="val"><span class="s xlr">满幅 4 V</span><span class="s jack">满幅 4 V</span><span class="s rca">满幅 2 V</span></p><div class="md"><p><span class="s xlr">接功放。每个声道一根地线、两根互为正反的信号线，半路串进来的杂音到那头会抵掉。</span><span class="s jack">接平衡耳机，左右各走一对线。32 Ω 的最多推 500 毫瓦，先拧小音量再插。</span><span class="s rca">接普通功放，电压是 XLR 的一半。插座在 XLR 下面一层，从上面看不见。</span></p><p class="ft"><span class="s xlrv0">音量 −40.0 dB 时，最高送出 0.04 V</span><span class="s xlrv1">音量 −30.0 dB 时，最高送出 0.13 V</span><span class="s xlrv2">音量 −18.5 dB 时，最高送出 0.48 V</span><span class="s xlrv3">音量 −10.0 dB 时，最高送出 1.26 V</span><span class="s jackv0">音量 −40.0 dB 时，最高送出 0.04 V</span><span class="s jackv1">音量 −30.0 dB 时，最高送出 0.13 V</span><span class="s jackv2">音量 −18.5 dB 时，最高送出 0.48 V</span><span class="s jackv3">音量 −10.0 dB 时，最高送出 1.26 V</span><span class="s rcav0">音量 −40.0 dB 时，最高送出 0.02 V</span><span class="s rcav1">音量 −30.0 dB 时，最高送出 0.06 V</span><span class="s rcav2">音量 −18.5 dB 时，最高送出 0.24 V</span><span class="s rcav3">音量 −10.0 dB 时，最高送出 0.63 V</span><br><span class="s xlr">动态范围 126 dB，底噪 −114 dBV</span><span class="s jack">动态范围 124 dB，底噪 −112 dBV</span><span class="s rca">动态范围 123 dB，底噪 −117 dBV</span></p></div><div class="bt"><label class="key" for="b-all">看整机</label></div></section>
+<div class="side i" role="radiogroup" aria-label="输入"><div class="key" style="top:98px"><input type="radio" name="in" id="in-coax" aria-label="同轴，接CD 机">同轴</div><div class="key" style="top:168px"><input type="radio" name="in" id="in-opt" aria-label="光纤，接电视">光纤</div><div class="key" style="top:233px"><input type="radio" name="in" id="in-usb" aria-label="USB-C，接电脑" checked>USB-C</div><div class="key" style="top:306px"><input type="radio" name="in" id="in-i2s" aria-label="I²S，接数字转盘">I²S</div></div><div class="side o" role="radiogroup" aria-label="输出"><div class="key" style="top:132px"><input type="radio" name="out" id="o-xlr" aria-label="XLR 平衡" checked>XLR 平衡</div><div class="key" style="top:200px"><input type="radio" name="out" id="o-jack" aria-label="4.4 耳机">4.4 耳机</div><div class="key" style="top:268px"><input type="radio" name="out" id="o-rca" aria-label="RCA">RCA</div></div>
+<p class="tip">点一块板，<br>看它干什么</p>
+</main>
 </body>
 </html>

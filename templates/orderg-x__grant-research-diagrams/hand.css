@@ -1,0 +1,34 @@
+/* 1rem = 画面宽的十六分之一。整张图跟着窗口等比缩放，字不会小于 12 像素 */
+:root{color-scheme:light;--bg:#eff3f6;--ink:#1b2025;--mute:#535d66;--alu:#8b959e;--line:#ccd4da;--bar:#cbd3d9;--red:#c2141d;
+--f:max(.16rem,14px);--s:max(.145rem,12px);--lh:1.42;--H:10rem}
+html{font-size:max(60px,min(6.25vw,10vh));background:var(--bg)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--f)/var(--lh) "Avenir Next","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+h1,h2,h3,p,ul,ol,dl,dd,figure,table{margin:0;padding:0;font-size:inherit;font-weight:inherit}ul,ol{list-style:none}
+b,strong,th{font-weight:600}
+a{color:inherit}img,svg{display:block}svg{overflow:visible}
+label{cursor:pointer}
+.page{position:relative;width:max(100%,16rem);height:var(--H);overflow:hidden}
+.page>*{position:absolute;z-index:1}.page>.stage{z-index:0}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);border:0;white-space:nowrap}
+.nw{white-space:nowrap}.red{color:var(--red)}.mute{color:var(--mute)}
+/* 目录：草莓捏在哪张图上，看的就是哪张 */
+.nav{left:.4rem;top:.18rem;display:flex;gap:.34rem;align-items:center;height:.36rem}
+.nav a{display:flex;align-items:center;gap:.07rem;height:100%;color:var(--mute);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.05rem}
+.nav a[aria-current]{color:var(--ink);font-weight:600;text-decoration:none}
+.nav img{height:.32rem;width:auto;view-transition-name:berry}
+.nav a:focus-visible{outline:.025rem solid var(--ink);outline-offset:.02rem}
+h1{left:.4rem;top:.62rem;font-size:.33rem;line-height:.45rem;font-weight:600;letter-spacing:.005em}
+.term{left:.4rem;color:var(--mute);white-space:nowrap}
+.cap{left:.4rem;right:.4rem;bottom:.13rem;font-size:var(--s);line-height:.22rem;color:var(--mute);white-space:nowrap;display:flex;justify-content:space-between;gap:.3rem}
+.cap b{color:var(--ink)}
+@view-transition{navigation:auto}
+/* 矮窗口字不再缩，行距收一点 */
+@media (max-height:874px) and (min-aspect-ratio:29/20){:root{--lh:1.3}}
+@media (max-height:760px) and (min-aspect-ratio:29/20){:root{--f:max(.16rem,13px)}}
+/* 4:3 的窗口和 A4 横向：同样的内容，竖着多给两格，字放大 */
+@media (max-aspect-ratio:29/20){html{font-size:max(60px,min(6.25vw,8.3333vh))}:root{--H:12rem;--f:.205rem;--s:.19rem;--lh:1.4}.nav{top:.2rem}h1{top:.68rem;font-size:.35rem}.cap{line-height:.28rem;bottom:.14rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}@view-transition{navigation:none}}
+@page{size:A4 landscape;margin:0}
+@media print{*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -1,135 +1,66 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1600,initial-scale=1">
-<meta name="dsh-design" content="diagram">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="diagram 1600x1000">
 <title>进度与成果 · 科研基金申报图谱</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="diagram.css">
+<link rel="stylesheet" href="hand.css">
+<style>
+:root{--g0:2.42rem;--r0:.3rem;--r1:1.2rem;--r2:2.1rem;--r3:2.82rem;--r4:3.52rem;--bh:.46rem;--o0:6.86rem;--oh:.34rem;--c:.965rem}
+h1 span,.sum span{display:none}
+.things{left:.4rem;top:1.3rem;width:5.8rem}
+.g h2{line-height:.27rem;border-top:.01rem solid var(--line);padding-top:.05rem;color:var(--mute);white-space:nowrap}.g h2 b{color:var(--ink);margin-right:.12rem}
+.g:first-child h2{border:0}
+.g ul{display:grid;grid-template-columns:repeat(6,1fr)}
+.g li{position:relative;isolation:isolate;height:1.08rem;padding-top:.86rem;text-align:center;font-size:var(--s);line-height:.2rem;white-space:nowrap;transition:color .4s}
+.g li::before{content:"";z-index:-1;position:absolute;left:0;right:0;top:0;height:.946rem;background:url(assets/things.webp) calc(var(--c)*20%) calc(var(--w)*20%)/600% auto;background-size:5.8rem 5.8rem;background-position:calc(var(--c)*-.9667rem) calc(var(--w)*-.9667rem - .02rem);transition:opacity .5s;transition-delay:calc(var(--i)*60ms)}
+.gantt{left:0;top:0;width:100%;height:100%;pointer-events:none}.gantt label{pointer-events:auto}
+.ax{position:absolute;left:7.86rem;right:.4rem;top:0;height:100%}.ax>*{position:absolute}
+.yr{top:1.3rem;width:25%;height:.62rem;padding-left:.1rem;border-bottom:.03rem solid var(--line);display:flex;align-items:baseline;gap:.1rem;transition:border-color .3s}.yr b{font-size:.34rem;line-height:.6rem}.yr span{color:var(--mute);white-space:nowrap}.yr:hover{border-color:var(--ink)}
+.hf{top:2.0rem;width:12.5%;padding-left:.1rem;font-size:var(--s);line-height:.24rem;color:var(--mute)}
+.v{top:2.0rem;bottom:1.66rem;border-left:.01rem solid var(--line)}
+.bar{height:var(--bh);background:var(--bar);display:flex;align-items:center;padding:0 .08rem;font-size:var(--s);line-height:1.22;box-shadow:inset -.02rem 0 var(--bg);transition:opacity .4s;text-wrap:balance;overflow:hidden}.bar.main{background:var(--ink);color:#fff}.nx{position:absolute;top:0;bottom:0;right:0;padding:0 .08rem;display:flex;align-items:center}
+.bar.r0{top:calc(var(--g0) + var(--r0))}.gl.r0{top:calc(var(--g0) + var(--r0) - .24rem)}.gt.r0{top:calc(var(--g0) + var(--r0) - .24rem);height:calc(var(--bh) + .24rem)}.bar.r1{top:calc(var(--g0) + var(--r1))}.gl.r1{top:calc(var(--g0) + var(--r1) - .24rem)}.gt.r1{top:calc(var(--g0) + var(--r1) - .24rem);height:calc(var(--bh) + .24rem)}.bar.r2{top:calc(var(--g0) + var(--r2))}.gl.r2{top:calc(var(--g0) + var(--r2) - .24rem)}.gt.r2{top:calc(var(--g0) + var(--r2) - .24rem);height:calc(var(--bh) + .24rem)}.bar.r3{top:calc(var(--g0) + var(--r3))}.gl.r3{top:calc(var(--g0) + var(--r3) - .24rem)}.gt.r3{top:calc(var(--g0) + var(--r3) - .24rem);height:calc(var(--bh) + .24rem)}.bar.r4{top:calc(var(--g0) + var(--r4))}.gl.r4{top:calc(var(--g0) + var(--r4) - .24rem)}.gt.r4{top:calc(var(--g0) + var(--r4) - .24rem);height:calc(var(--bh) + .24rem)}
+.gt{width:.035rem;margin-left:-.0275rem;background:var(--red);transition:opacity .4s}.gt::before{content:"";position:absolute;left:-.055rem;top:0;width:.145rem;height:.145rem;border-radius:50%;background:var(--red)}
+.gl{padding-right:.15rem;background:var(--bg) content-box;font-size:var(--s);line-height:.22rem;white-space:nowrap;transition:opacity .4s}.gl b{color:var(--red)}
+.ln{position:absolute;left:6.68rem;line-height:.23rem;font-size:var(--s);color:var(--mute);white-space:nowrap}.ln b{color:var(--ink);font-size:var(--f)}
+.on,.ot{position:absolute;line-height:var(--oh);white-space:nowrap}.on{left:6.68rem;right:.4rem;border-top:.01rem solid var(--line);font-size:var(--s);color:var(--mute)}.on b{color:var(--ink)}
+.ot{padding-left:.3rem;font-size:var(--s);transition:opacity .4s}.ot::before{content:"";position:absolute;left:.1rem;top:calc(50% - .065rem);width:.13rem;height:.13rem;border-radius:50%;background:var(--red)}
+.sum{left:6.68rem;right:.4rem;top:8.44rem}.sum p{word-break:keep-all}.sum .big{font-size:.24rem;line-height:.36rem;font-weight:600}
+.end{top:1.3rem;bottom:1.66rem;width:.03rem;background:var(--red);transition:left .5s cubic-bezier(.3,.9,.4,1)}
+.key{color:var(--mute);font-size:var(--s);display:block}.key i{display:inline-block;width:.24rem;height:.12rem;margin:0 .06rem 0 .16rem;background:var(--ink)}.key i:first-child{margin-left:0}.key .k2{background:var(--bar)}.key .k3 i{background:none;box-shadow:inset 0 0 0 .012rem var(--alu);margin-left:.16rem}
+.page:has(#y2027:checked) .s2027{display:inline}.page:has(#y2027:checked) .yr.y2027{border-color:var(--red)}.page:has(#y2027:checked) .yr.y2027 b,.page:has(#y2027:checked) .yr.y2027 span{color:var(--red);font-weight:600}.page:has(#y2027:checked) .end{left:calc(25% - .015rem)}
+.page:has(#y2027:checked) :is(.g.a2028,.g.a2029,.g.a2030) li{color:var(--mute)}.page:has(#y2027:checked) :is(.g.a2028,.g.a2029,.g.a2030) li::before{opacity:.25}.page:has(#y2027:checked) :is(.ot,.gl,.gl b):is(.a2028,.a2029,.a2030),.page:has(#y2027:checked) .gl:is(.a2028,.a2029,.a2030) b{color:var(--mute)}.page:has(#y2027:checked) :is(.ot,.gt):is(.a2028,.a2029,.a2030)::before{background:var(--bg);box-shadow:inset 0 0 0 .02rem var(--alu)}.page:has(#y2027:checked) .gt:is(.a2028,.a2029,.a2030){background:var(--alu)}
+.page:has(#y2027:checked) .key .k3{display:inline}.page:has(#y2027:checked) .ax{--cut:25%}
+.page:has(#y2027:focus-visible) .yr.y2027{outline:.025rem solid var(--ink);outline-offset:.02rem}
+.page:has(#y2028:checked) .s2028{display:inline}.page:has(#y2028:checked) .yr.y2028{border-color:var(--red)}.page:has(#y2028:checked) .yr.y2028 b,.page:has(#y2028:checked) .yr.y2028 span{color:var(--red);font-weight:600}.page:has(#y2028:checked) .end{left:calc(50% - .015rem)}
+.page:has(#y2028:checked) :is(.g.a2029,.g.a2030) li{color:var(--mute)}.page:has(#y2028:checked) :is(.g.a2029,.g.a2030) li::before{opacity:.25}.page:has(#y2028:checked) :is(.ot,.gl,.gl b):is(.a2029,.a2030),.page:has(#y2028:checked) .gl:is(.a2029,.a2030) b{color:var(--mute)}.page:has(#y2028:checked) :is(.ot,.gt):is(.a2029,.a2030)::before{background:var(--bg);box-shadow:inset 0 0 0 .02rem var(--alu)}.page:has(#y2028:checked) .gt:is(.a2029,.a2030){background:var(--alu)}
+.page:has(#y2028:checked) .key .k3{display:inline}.page:has(#y2028:checked) .ax{--cut:50%}
+.page:has(#y2028:focus-visible) .yr.y2028{outline:.025rem solid var(--ink);outline-offset:.02rem}
+.page:has(#y2029:checked) .s2029{display:inline}.page:has(#y2029:checked) .yr.y2029{border-color:var(--red)}.page:has(#y2029:checked) .yr.y2029 b,.page:has(#y2029:checked) .yr.y2029 span{color:var(--red);font-weight:600}.page:has(#y2029:checked) .end{left:calc(75% - .015rem)}
+.page:has(#y2029:checked) :is(.g.a2030) li{color:var(--mute)}.page:has(#y2029:checked) :is(.g.a2030) li::before{opacity:.25}.page:has(#y2029:checked) :is(.ot,.gl,.gl b):is(.a2030),.page:has(#y2029:checked) .gl:is(.a2030) b{color:var(--mute)}.page:has(#y2029:checked) :is(.ot,.gt):is(.a2030)::before{background:var(--bg);box-shadow:inset 0 0 0 .02rem var(--alu)}.page:has(#y2029:checked) .gt:is(.a2030){background:var(--alu)}
+.page:has(#y2029:checked) .key .k3{display:inline}.page:has(#y2029:checked) .ax{--cut:75%}
+.page:has(#y2029:focus-visible) .yr.y2029{outline:.025rem solid var(--ink);outline-offset:.02rem}
+.page:has(#y2030:checked) .s2030{display:inline}.page:has(#y2030:checked) .yr.y2030{border-color:var(--red)}.page:has(#y2030:checked) .yr.y2030 b,.page:has(#y2030:checked) .yr.y2030 span{color:var(--red);font-weight:600}.page:has(#y2030:checked) .end{left:calc(100% - .015rem)}
+.page:has(#y2030:focus-visible) .yr.y2030{outline:.025rem solid var(--ink);outline-offset:.02rem}
+.page:has(#y2030:checked) .plan{visibility:hidden;transition:visibility 0s .5s}.lay{inset:0}.lay>*{position:absolute}.plan{user-select:none}.plan .bar{background:var(--bg);color:var(--mute);box-shadow:inset 0 0 0 .012rem var(--alu)}.done{clip-path:inset(0 calc(100% - var(--cut,100%)) 0 0);transition:clip-path .5s cubic-bezier(.3,.9,.4,1)}.done .bar{background-color:var(--bar)}.done .main{background-color:var(--ink)}
+@media (max-aspect-ratio:29/20){:root{--g0:2.62rem;--r1:1.42rem;--r2:2.54rem;--r3:3.4rem;--r4:4.3rem;--bh:.62rem;--o0:7.95rem;--oh:.42rem}.things{top:1.36rem}.g h2{line-height:.34rem;padding-top:.1rem}.g ul{row-gap:.18rem;padding-bottom:.08rem}.g li{height:1.16rem;padding-top:.88rem;line-height:.26rem}.yr{top:1.36rem;gap:.08rem}.end{top:1.36rem;bottom:2.36rem}.v{bottom:2.36rem;top:2.06rem}.hf{top:2.08rem}.gl{line-height:.26rem}.gl,.gt{margin-top:-.05rem}.gt{padding-bottom:.05rem;box-sizing:content-box}.ln,.on{left:6.46rem}.ln{line-height:.28rem}.ot{padding-left:.24rem}.ot::before{left:.06rem}.sum{left:6.46rem;top:9.8rem}.sum .big{font-size:.235rem;line-height:.4rem;white-space:nowrap}.bar,.nx{padding:0 .05rem}}
+@media print{.tip{display:none}}
+</style>
 </head>
 <body>
-<div class="page">
-  <header class="top">
-    <div class="brand">
-      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="47" height="47" rx="12" fill="#0F172A"/>
-        <path d="M36.56 27.36 A13 13 0 1 1 33.96 15.64" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M36.5 18.7 L35.3 11.9 L30.1 16.3 Z" fill="#FFFFFF"/>
-        <g fill="#FFFFFF">
-          <circle cx="18" cy="18" r="1.7"/><circle cx="24" cy="18" r="1.7"/><circle cx="30" cy="18" r="1.7"/>
-          <circle cx="18" cy="24" r="1.7"/><circle cx="30" cy="24" r="1.7"/>
-          <circle cx="18" cy="30" r="1.7"/><circle cx="24" cy="30" r="1.7"/><circle cx="30" cy="30" r="1.7"/>
-        </g>
-        <circle cx="24" cy="24" r="2.4" fill="#F3CFA0"/>
-      </svg>
-      <div>
-        <p class="kicker">科研基金申报图谱 <em>· 研究周期 2027–2030 · 4 年 · 3 个子课题 · 4 项考核指标</em></p>
-        <h1>高密度柔性触觉解码与灵巧手闭环控制机制研究</h1>
-      </div>
-    </div>
-    <nav class="tabs" aria-label="图谱切换">
-      <a class="tab" href="01-framework.html"><b>01</b>总体框架</a>
-      <a class="tab" href="02-roadmap.html"><b>02</b>技术路线</a>
-      <a class="tab on" href="03-milestones.html" aria-current="page"><b>03</b>进度成果</a>
-    </nav>
-  </header>
-
-  <main class="p" style="--x:20px;--y:100px;--w:1560px;--h:848px">
-    <header class="fig p" style="--w:1560px;--h:44px">
-      <span class="fig-no">图 3</span>
-      <h2>年度进度与预期成果</h2>
-      <p class="note">2027–2030 · 4 条泳道 × 8 个半年</p>
-      <ul class="legend">
-        <li><svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true"><rect x="0" y="0" width="4" height="14" rx="1.5" fill="#1E40AF"/><rect x="3" y="0.5" width="30.5" height="13" rx="3" fill="#EDF2FD" stroke="#B7C8F0"/></svg>阶段任务</li>
-        <li><svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true"><rect x="3" y="0.5" width="30.5" height="13" rx="3" fill="#FFFFFF" stroke="#334155" stroke-dasharray="4 3"/><rect x="0" y="0" width="4" height="14" rx="1.5" fill="#334155"/></svg>迭代 / 持续任务</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="#1E40AF" stroke="#FFFFFF" stroke-width="1.5"/></svg>考核里程碑</li>
-        <li><svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true"><rect x="0.5" y="1.5" width="33" height="11" rx="2" fill="#FEF6EC" stroke="#B45309" stroke-dasharray="4 3"/></svg>阶段门禁</li>
-      </ul>
-    </header>
-
-    <section class="gantt p" style="--y:56px;--w:1560px;--h:622px" aria-label="年度研究进度">
-      <svg class="wires" width="1560" height="622" viewBox="0 0 1560 622" aria-hidden="true">
-        <rect class="shade" x="570" y="34" width="330" height="588"/>
-        <rect class="shade" x="1230" y="34" width="330" height="588"/>
-        <path class="w g ls" d="M241 34.5 H1559"/>
-        <path class="w g l" d="M1 62.5 H1559"/>
-        <path class="w g l" d="M1 202.5 H1559"/>
-        <path class="w g l" d="M1 342.5 H1559"/>
-        <path class="w g l" d="M1 482.5 H1559"/>
-        <path class="w g l" d="M240.5 1 V621"/>
-        <path class="w g lg d" d="M405.5 34 V621"/>
-        <path class="w g lg d" d="M735.5 34 V621"/>
-        <path class="w g lg d" d="M1065.5 34 V621"/>
-        <path class="w g lg d" d="M1395.5 34 V621"/>
-        <path class="w g l" d="M570.5 34 V621"/>
-        <path class="w g l" d="M900.5 34 V621"/>
-        <path class="w g l" d="M1230.5 34 V621"/>
-      </svg>
-
-      <div class="corner p" style="--w:240px;--h:62px"><b>研究泳道</b><span>年度 / 半年</span></div>
-      <div class="yh p" style="--x:240px;--w:330px;--h:34px"><b>2027</b><span>第 1 年</span></div>
-      <div class="yh p" style="--x:570px;--w:330px;--h:34px"><b>2028</b><span>第 2 年</span></div>
-      <div class="yh p" style="--x:900px;--w:330px;--h:34px"><b>2029</b><span>第 3 年</span></div>
-      <div class="yh p" style="--x:1230px;--w:330px;--h:34px"><b>2030</b><span>第 4 年</span></div>
-      <div class="hh p" style="--x:240px;--y:34px;--w:165px;--h:28px">上半年</div>
-      <div class="hh p" style="--x:405px;--y:34px;--w:165px;--h:28px">下半年</div>
-      <div class="hh p" style="--x:570px;--y:34px;--w:165px;--h:28px">上半年</div>
-      <div class="hh p" style="--x:735px;--y:34px;--w:165px;--h:28px">下半年</div>
-      <div class="hh p" style="--x:900px;--y:34px;--w:165px;--h:28px">上半年</div>
-      <div class="hh p" style="--x:1065px;--y:34px;--w:165px;--h:28px">下半年</div>
-      <div class="hh p" style="--x:1230px;--y:34px;--w:165px;--h:28px">上半年</div>
-      <div class="hh p" style="--x:1395px;--y:34px;--w:165px;--h:28px">下半年</div>
-
-      <div class="lane p c-blue" style="--y:62px;--w:240px;--h:140px"><em><b>01</b> 课题一</em><b class="t">感知阵列</b><div class="k">空间分辨率<i>≤ 0.4 mm</i></div></div>
-      <div class="lane p c-teal" style="--y:202px;--w:240px;--h:140px"><em><b>02</b> 课题二</em><b class="t">解码算法</b><div class="k">解码延迟<i>≤ 8 ms</i></div></div>
-      <div class="lane p c-amber" style="--y:342px;--w:240px;--h:140px"><em><b>03</b> 课题三</em><b class="t">闭环控制</b><div class="k">动态滑移检出率<i>≥ 98.0%</i></div></div>
-      <div class="lane p c-slate" style="--y:482px;--w:240px;--h:140px"><em>平台 · 数据 · 集成</em><b class="t">台架集成与结题</b><div class="k">闭环抓取成功率<i>≥ 96.5%</i></div></div>
-
-      <div class="bar p c-blue" style="--x:248px;--y:78px;--w:314px;--h:64px"><b>阵列建模流片与标定</b><span>点扩散测试 · 分辨率 <i class="hl">≤ 0.4 mm</i></span></div>
-      <div class="bar p c-blue" style="--x:578px;--y:78px;--w:314px;--h:64px"><b>曲面共形封装与可靠性</b><span>指尖贴合 · 循环 10 万次</span></div>
-      <div class="bar p c-blue" style="--x:908px;--y:78px;--w:314px;--h:64px"><b>批量制备与一致性校验</b><span>五指集成 · 批次偏差 ≤ 3%</span></div>
-      <div class="bar plan p c-blue" style="--x:1238px;--y:78px;--w:314px;--h:64px"><b>阵列参数迭代优化</b><span>依据台架回传误差滚动优化</span></div>
-
-      <div class="bar p c-teal" style="--x:413px;--y:218px;--w:149px;--h:64px"><b>稀疏脉冲表征</b><span>通道压缩 16 倍</span></div>
-      <div class="bar p c-teal" style="--x:578px;--y:218px;--w:314px;--h:64px"><b>图网络解码与滑移前兆</b><span>力场重建 · 解码延迟 <i class="hl">≤ 8 ms</i></span></div>
-      <div class="bar p c-teal" style="--x:908px;--y:218px;--w:314px;--h:64px"><b>轻量化与嵌入式部署</b><span>模型压缩 4 倍 · 联调优化</span></div>
-      <div class="bar p c-teal" style="--x:1238px;--y:218px;--w:314px;--h:64px"><b>算法冻结与开源发布</b><span>算法库与预训练权重发布</span></div>
-
-      <div class="bar p c-amber" style="--x:743px;--y:358px;--w:314px;--h:64px"><b>力位阻抗与滑移重抓取</b><span><i class="hl">动态滑移检出率 ≥ 98.0%</i></span></div>
-      <div class="bar p c-amber" style="--x:1073px;--y:358px;--w:479px;--h:64px"><b>多指协同抓取与鲁棒优化</b><span>示范场景迁移 · 端到端时延 ≤ 20 ms</span></div>
-
-      <div class="bar plan p c-slate" style="--x:248px;--y:498px;--w:809px;--h:64px"><b>灵巧手台架搭建与多材质数据采集</b><span>五指 20 自由度 · 36 类材质触觉数据集 <i class="hl">120,000 组</i></span></div>
-      <div class="bar p c-slate" style="--x:1073px;--y:498px;--w:149px;--h:64px"><b>系统集成闭环</b><span><i class="hl">成功率 ≥ 96.5%</i></span></div>
-      <div class="bar p c-slate" style="--x:1238px;--y:498px;--w:314px;--h:64px"><b>示范应用与结题验收</b><span>原理样机 2 台 · 1,000 次复测汇总</span></div>
-
-      <svg class="wires over" width="1560" height="622" viewBox="0 0 1560 622" aria-hidden="true">
-        <path d="M570 157 L581 168 L570 179 L559 168 Z" fill="#1E40AF" stroke="#FFFFFF" stroke-width="2"/>
-        <path d="M900 297 L911 308 L900 319 L889 308 Z" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
-        <path d="M1230 577 L1241 588 L1230 599 L1219 588 Z" fill="#334155" stroke="#FFFFFF" stroke-width="2"/>
-        <path d="M1546 577 L1557 588 L1546 599 L1535 588 Z" fill="#334155" stroke="#FFFFFF" stroke-width="2"/>
-      </svg>
-
-      <span class="ms r p c-blue" style="--x:552px;--y:154px"><b>M1</b>2027 下半年 · 阵列流片 <span class="v">≤ 0.4 mm</span></span>
-      <span class="ms r p c-teal" style="--x:882px;--y:294px"><b>M2</b>2028 下半年 · 中期验收 <span class="v">≤ 8 ms</span></span>
-      <span class="gt r p c-amber" style="--x:1058px;--y:434px"><b>G3</b>2029 上半年 · 动态滑移检出率 <span class="v">≥ 98.0%</span></span>
-      <span class="ms r p c-slate" style="--x:1212px;--y:574px"><b>M3</b>2029 下半年 · 闭环测试 <span class="v">≥ 96.5%</span></span>
-      <span class="ms r p c-slate" style="--x:1530px;--y:574px"><b>M4</b>2030 下半年 · 结题示范应用</span>
-    </section>
-
-    <section class="outs p" style="--y:690px;--w:1560px;--h:158px" aria-label="预期成果">
-      <div class="olab"><b>预期成果</b><span>结题考核 · 四类</span></div>
-      <div class="oc p c-blue" style="--x:240px;--w:330px"><h4>高水平论文</h4><b>6 篇</b><p>SCI 一区 4 篇 · 顶级会议 2 篇</p></div>
-      <div class="oc p c-teal" style="--x:570px;--w:330px"><h4>发明专利</h4><b>4 项</b><p>覆盖阵列 · 解码 · 闭环控制</p></div>
-      <div class="oc p c-amber" style="--x:900px;--w:330px"><h4>开源数据集</h4><b>1 套</b><p>120,000 组 · 36 类材质触觉数据</p></div>
-      <div class="oc p c-slate" style="--x:1230px;--w:330px"><h4>原理样机</h4><b>2 台</b><p>灵巧手感知样机 · 闭环控制样机</p></div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <span><b>图 3 / 3</b> · 虚构示例课题，指标为申报演示口径 · 原创 CC0-1.0</span>
-    <span>科研基金申报图谱 · 申报版 v1.0 · 2026-12</span>
-  </footer>
-</div>
+<main class="page">
+<nav class="nav" aria-label="三张图"><a href="01-framework.html">图 1 总体框架</a><a href="02-roadmap.html">图 2 技术路线</a><a href="03-milestones.html" aria-current="page"><img src="assets/berry.webp" alt="" width="94" height="120">图 3 进度与成果</a></nav>
+<input class="vh" type="radio" name="yr" id="y2027" aria-label="看到 2027 年底"><input class="vh" type="radio" name="yr" id="y2028" aria-label="看到 2028 年底"><input class="vh" type="radio" name="yr" id="y2029" aria-label="看到 2029 年底"><input class="vh" type="radio" name="yr" id="y2030" checked aria-label="看到 2030 年底">
+<h1><span class="s2027">2027 年底，先抓得住 6 样不怕捏的</span><span class="s2028">2028 年底，薄片也捏得起来，一共 12 样</span><span class="s2029">2029 年底，滑的也抓得牢，一共 24 样</span><span class="s2030">2030 年底，36 样全抓得住，草莓排在最后</span></h1>
+<div class="things" aria-label="36 样东西，按哪一年抓得住分成四批"><section class="g a2027"><h2><label for="y2027"><b>2027 年加 6 样</b>不怕捏，也不打滑</label></h2><ul><li style="--c:0;--w:0;--i:0">木块</li><li style="--c:1;--w:0;--i:1">橡皮</li><li style="--c:2;--w:0;--i:2">软木塞</li><li style="--c:3;--w:0;--i:3">海绵</li><li style="--c:4;--w:0;--i:4">丝瓜络</li><li style="--c:5;--w:0;--i:5">树皮</li></ul></section><section class="g a2028"><h2><label for="y2028"><b>2028 年加 6 样</b>薄片，要捏得准</label></h2><ul><li style="--c:0;--w:1;--i:0">毛巾</li><li style="--c:1;--w:1;--i:1">皮革块</li><li style="--c:2;--w:1;--i:2">砂纸</li><li style="--c:3;--w:1;--i:3">羊毛毡</li><li style="--c:4;--w:1;--i:4">瓦楞纸</li><li style="--c:5;--w:1;--i:5">硅胶垫</li></ul></section><section class="g a2029"><h2><label for="y2029"><b>2029 年加 12 样</b>滑的，抓不牢</label></h2><ul><li style="--c:0;--w:2;--i:0">石子</li><li style="--c:1;--w:2;--i:1">玻璃杯</li><li style="--c:2;--w:2;--i:2">铝罐</li><li style="--c:3;--w:2;--i:3">塑料瓶</li><li style="--c:4;--w:2;--i:4">牛奶盒</li><li style="--c:5;--w:2;--i:5">钢球</li><li style="--c:0;--w:3;--i:0">铜管</li><li style="--c:1;--w:3;--i:1">螺母</li><li style="--c:2;--w:3;--i:2">陶片</li><li style="--c:3;--w:3;--i:3">贝壳</li><li style="--c:4;--w:3;--i:4">冰块</li><li style="--c:5;--w:3;--i:5">橘子</li></ul></section><section class="g a2030"><h2><label for="y2030"><b>2030 年加 12 样</b>怕捏的，一用力就坏</label></h2><ul><li style="--c:0;--w:4;--i:0">鸡蛋</li><li style="--c:1;--w:4;--i:1">葡萄</li><li style="--c:2;--w:4;--i:2">豆腐</li><li style="--c:3;--w:4;--i:3">布丁</li><li style="--c:4;--w:4;--i:4">面团</li><li style="--c:5;--w:4;--i:5">蘑菇</li><li style="--c:0;--w:5;--i:0">气球</li><li style="--c:1;--w:5;--i:1">棉花</li><li style="--c:2;--w:5;--i:2">纸杯</li><li style="--c:3;--w:5;--i:3">泡沫</li><li style="--c:4;--w:5;--i:4">松果</li><li style="--c:5;--w:5;--i:5">草莓</li></ul></section></div>
+<section class="gantt" aria-label="八个半年，四条泳道"><p class="ln" style="top:calc(var(--g0) + var(--r0))"><b>子课题一</b><br>感知阵列</p><p class="ln" style="top:calc(var(--g0) + var(--r1))"><b>子课题二</b><br>解码</p><p class="ln" style="top:calc(var(--g0) + var(--r2))"><b>子课题三</b><br>闭环控制</p><p class="ln" style="top:calc(var(--g0) + var(--r3))"><b>台架与数据</b><br>集成和结题</p><p class="on" style="top:calc(var(--o0) + 0*var(--oh))"><b>论文</b> 6 篇</p><span class="ot a2028" style="left:calc(7.86rem + 2*(100% - 8.26rem)/8);top:calc(var(--o0) + 0*var(--oh))">期刊</span><span class="ot a2028" style="left:calc(7.86rem + 3*(100% - 8.26rem)/8);top:calc(var(--o0) + 0*var(--oh))">会议</span><span class="ot a2029" style="left:calc(7.86rem + 4*(100% - 8.26rem)/8);top:calc(var(--o0) + 0*var(--oh))">期刊</span><span class="ot a2029" style="left:calc(7.86rem + 5*(100% - 8.26rem)/8);top:calc(var(--o0) + 0*var(--oh))">会议</span><span class="ot a2030" style="left:calc(7.86rem + 6*(100% - 8.26rem)/8);top:calc(var(--o0) + 0*var(--oh))">期刊</span><span class="ot a2030" style="left:calc(7.86rem + 7*(100% - 8.26rem)/8);top:calc(var(--o0) + 0*var(--oh))">期刊</span><p class="on" style="top:calc(var(--o0) + 1*var(--oh))"><b>发明专利</b> 4 项</p><span class="ot a2027" style="left:calc(7.86rem + 1*(100% - 8.26rem)/8);top:calc(var(--o0) + 1*var(--oh))">走线</span><span class="ot a2028" style="left:calc(7.86rem + 2*(100% - 8.26rem)/8);top:calc(var(--o0) + 1*var(--oh))">贴附</span><span class="ot a2028" style="left:calc(7.86rem + 3*(100% - 8.26rem)/8);top:calc(var(--o0) + 1*var(--oh))">解码</span><span class="ot a2029" style="left:calc(7.86rem + 4*(100% - 8.26rem)/8);top:calc(var(--o0) + 1*var(--oh))">重抓取</span><p class="on" style="top:calc(var(--o0) + 2*var(--oh))"><b>数据集</b> 1 套</p><span class="ot a2030" style="left:calc(7.86rem + 6*(100% - 8.26rem)/8);top:calc(var(--o0) + 2*var(--oh))">公开</span><p class="on" style="top:calc(var(--o0) + 3*var(--oh))"><b>样机</b> 2 台</p><span class="ot a2028" style="left:calc(7.86rem + 3*(100% - 8.26rem)/8);top:calc(var(--o0) + 3*var(--oh))">感知</span><span class="ot a2029" style="left:calc(7.86rem + 5*(100% - 8.26rem)/8);top:calc(var(--o0) + 3*var(--oh))">闭环</span>
+<div class="ax"><i class="v" style="left:12.500%"></i><i class="v" style="left:25.000%"></i><i class="v" style="left:37.500%"></i><i class="v" style="left:50.000%"></i><i class="v" style="left:62.500%"></i><i class="v" style="left:75.000%"></i><i class="v" style="left:87.500%"></i><span class="hf" style="left:0.000%">上半年</span><span class="hf" style="left:12.500%">下半年</span><span class="hf" style="left:25.000%">上半年</span><span class="hf" style="left:37.500%">下半年</span><span class="hf" style="left:50.000%">上半年</span><span class="hf" style="left:62.500%">下半年</span><span class="hf" style="left:75.000%">上半年</span><span class="hf" style="left:87.500%">下半年</span><div class="lay plan" aria-hidden="true"><div class="bar main r0" style="left:0.000%;width:25.000%"><span><b>阶段一</b><br>建模、制版、标定</span></div><div class="bar r0" style="left:25.000%;width:25.000%"><span>贴合指尖曲面<br>按压 10 万次</span></div><div class="bar r0" style="left:50.000%;width:25.000%"><span>五指小批量<br>批次偏差 ≤3%</span></div><div class="bar r0" style="left:75.000%;width:18.750%"><span>按台架结果微调</span></div><div class="bar main r1" style="left:12.500%;width:18.750%"><span><b>阶段二</b><br>脉冲表征</span></div><div class="bar main r1" style="left:31.250%;width:18.750%"><span><b>阶段二</b><br>图网络解码上板</span></div><div class="bar r1" style="left:50.000%;width:25.000%"><span>补新材质<br>跟闭环一起调</span></div><div class="bar r1" style="left:75.000%;width:12.500%"><span>冻结并开源</span></div><div class="bar main r2" style="left:37.500%;width:25.000%"><span><b>阶段三</b><br>阻抗控制</span><span class="nx" style="left:50.000%"><br>重抓取</span></div><div class="bar r2" style="left:62.500%;width:31.250%"><span>五指协同</span><span class="nx" style="left:40.000%">整圈压在 20 毫秒内</span></div><div class="bar r3" style="left:0.000%;width:12.500%"><span>搭台架</span></div><div class="bar r3" style="left:12.500%;width:62.500%"><span>触觉数据</span><span class="nx" style="left:20.000%">每月 4,000 组</span><span class="nx" style="left:60.000%">采满 120,000 组</span></div><div class="bar main r4" style="left:62.500%;width:31.250%"><span><b>阶段四</b><br>整机集成</span><span class="nx" style="left:40.000%"><br>抓 1,000 次</span></div><div class="bar main r4" style="left:93.750%;width:6.250%"><span>结题</span></div></div><div class="lay done"><div class="bar main r0" style="left:0.000%;width:25.000%"><span><b>阶段一</b><br>建模、制版、标定</span></div><div class="bar r0" style="left:25.000%;width:25.000%"><span>贴合指尖曲面<br>按压 10 万次</span></div><div class="bar r0" style="left:50.000%;width:25.000%"><span>五指小批量<br>批次偏差 ≤3%</span></div><div class="bar r0" style="left:75.000%;width:18.750%"><span>按台架结果微调</span></div><div class="bar main r1" style="left:12.500%;width:18.750%"><span><b>阶段二</b><br>脉冲表征</span></div><div class="bar main r1" style="left:31.250%;width:18.750%"><span><b>阶段二</b><br>图网络解码上板</span></div><div class="bar r1" style="left:50.000%;width:25.000%"><span>补新材质<br>跟闭环一起调</span></div><div class="bar r1" style="left:75.000%;width:12.500%"><span>冻结并开源</span></div><div class="bar main r2" style="left:37.500%;width:25.000%"><span><b>阶段三</b><br>阻抗控制</span><span class="nx" style="left:50.000%"><br>重抓取</span></div><div class="bar r2" style="left:62.500%;width:31.250%"><span>五指协同</span><span class="nx" style="left:40.000%">整圈压在 20 毫秒内</span></div><div class="bar r3" style="left:0.000%;width:12.500%"><span>搭台架</span></div><div class="bar r3" style="left:12.500%;width:62.500%"><span>触觉数据</span><span class="nx" style="left:20.000%">每月 4,000 组</span><span class="nx" style="left:60.000%">采满 120,000 组</span></div><div class="bar main r4" style="left:62.500%;width:31.250%"><span><b>阶段四</b><br>整机集成</span><span class="nx" style="left:40.000%"><br>抓 1,000 次</span></div><div class="bar main r4" style="left:93.750%;width:6.250%"><span>结题</span></div></div><i class="end"></i><i class="gt r0 a2027" style="left:25.000%"></i><span class="gl r0 a2027" style="right:75.000%">门槛一 <b>≤0.4 毫米</b></span><i class="gt r1 a2028" style="left:50.000%"></i><span class="gl r1 a2028" style="right:50.000%">门槛二 <b>≤8 毫秒</b></span><i class="gt r2 a2029" style="left:62.500%"></i><span class="gl r2 a2029" style="right:37.500%">门槛三 <b>≥98.0%</b></span><i class="gt r4 a2030" style="left:93.750%"></i><span class="gl r4 a2030" style="right:6.250%">门槛四 <b>≥96.5%</b></span><label for="y2027" class="yr y2027" style="left:0.000%"><b>2027</b><span>6 样</span></label><label for="y2028" class="yr y2028" style="left:25.000%"><b>2028</b><span>12 样</span></label><label for="y2029" class="yr y2029" style="left:50.000%"><b>2029</b><span>24 样</span></label><label for="y2030" class="yr y2030" style="left:75.000%"><b>2030</b><span>36 样</span></label></div></section>
+<section class="sum"><p class="big"><span class="s2027">到 2027 年底：专利 1 项，数据 24,000 组，门槛过了 1 道；论文、样机还没有</span><span class="s2028">到 2028 年底：论文 2 篇，专利 3 项，数据 72,000 组，样机 1 台，门槛过了 2 道</span><span class="s2029">到 2029 年底：论文 4 篇，专利 4 项，数据 120,000 组，样机 2 台，门槛过了 3 道</span><span class="s2030">到 2030 年底：论文 6 篇，专利 4 项，数据集 1 套，样机 2 台，四道门槛全过</span></p>
+<p>36&nbsp;样每样采&nbsp;3,000&nbsp;组，滑的&nbsp;12&nbsp;样再各加&nbsp;1,000&nbsp;组，合计&nbsp;120,000&nbsp;组。1,000&nbsp;次考核&nbsp;2030&nbsp;年&nbsp;9&nbsp;月做完，最后三个月结题。</p>
+<p class="key"><i></i>四个阶段的主线<i class="k2"></i>配套和后续改进<span class="k3"><i></i>描边的还没到</span></p></section>
+<footer class="cap"><span><b>图 3 进度与成果。</b>横条按月份画，红点是门槛；论文和专利标在投出、递交的那个半年</span><span class="tip">点年份，看那年年底到了哪一步</span></footer>
+</main>
 </body>
 </html>

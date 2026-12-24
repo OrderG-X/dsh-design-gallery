@@ -1,124 +1,105 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="dsh-design" content="resume">
-  <title>简历第二页 · 后端与分布式系统工程师简历</title>
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="dsh-design" content="resume">
+<title>简历第二页 · 后端与分布式系统工程师简历</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page">
-    <header class="compact-header">
-      <div class="compact-name">陈致远 · 项目架构、教育与技术沉淀</div>
-      <div class="compact-meta">chen.zhiyuan@example.com · 138 0000 0391 · example.com/chen-sys</div>
-    </header>
+<main class="page p2" id="all">
+<header class="bar"><b>陈致远</b><address>
+<span>北京</span>
+<span class="m">138 0000 0391</span>
+<span class="m">chen.zhiyuan@example.com</span>
+<span class="m">example.com/chen-sys</span>
+</address></header>
 
-    <section>
-      <div class="section-head">
-        <h2 class="section-title">早期研发经历<span class="section-en">EARLIER EXPERIENCE</span></h2>
-        <div class="section-rule"></div>
-      </div>
-      <article class="tl-item">
-        <div class="tl-head">
-          <div><span class="tl-title">后端研发工程师（实习转校招前瞻项目）</span><span class="tl-org">极点基础架构实验室</span></div>
-          <span class="tl-date">2019.06 — 2020.05</span>
-        </div>
-        <div class="tl-sub">
-          <span>深圳 · 系统软件方向 · 参与分布式任务调度器与对象存储代理开发</span>
-          <span class="tl-stack">C++17 · Go · etcd · Linux</span>
-        </div>
-        <ul class="sq-list">
-          <li>实现基于 DAG 依赖解析的分布式任务重试与断点续跑模块，支撑单集群日均 <span class="metric-inline">120 万</span> 离线作业稳定调度。</li>
-          <li>优化对象存储代理层连接池与预读缓存策略，小文件随机读延迟 P95 下降 <span class="metric-inline">27%</span>。</li>
-        </ul>
-      </article>
-    </section>
+<section class="case c-a">
+<h2>写延迟 P99，<span class="m">38</span> 毫秒到 <span class="m">11.4</span> 毫秒</h2>
+<p class="sub">元数据引擎 <span class="m">QuartzKV</span>，<span class="m">2023.10 到 2024.08</span>。图是落在 P99 上的写请求，沿关键路径拆开，宽度 = 毫秒。</p>
+<div class="stack">
+<svg viewBox="0 0 728 130" preserveAspectRatio="none" aria-hidden="true"><polygon class="w0" points="0.00,42 298.86,42 32.57,88 0.00,88"/><rect class="s0" x="0.00" y="0" width="298.86" height="42"/><rect class="s0" x="0.00" y="88" width="32.57" height="42"/><polygon class="w1" points="298.86,42 570.91,42 101.54,88 32.57,88"/><rect class="s1" x="298.86" y="0" width="272.04" height="42"/><rect class="s1" x="32.57" y="88" width="68.97" height="42"/><polygon class="w2" points="570.91,42 674.36,42 180.08,88 101.54,88"/><rect class="s2" x="570.91" y="0" width="103.45" height="42"/><rect class="s2" x="101.54" y="88" width="78.55" height="42"/><polygon class="w3" points="674.36,42 728.00,42 218.40,88 180.08,88"/><rect class="s3" x="674.36" y="0" width="53.64" height="42"/><rect class="s3" x="180.08" y="88" width="38.32" height="42"/></svg>
+<span class="q s0" style="left:0.000%;width:41.053%"><em>排队等写锁</em> 15.6</span><span class="q z s0" style="left:0.000%;width:4.474%">1.7</span><span class="q s1" style="left:41.053%;width:37.368%"><em>等刷盘</em> 14.2</span><span class="q z s1" style="left:4.474%;width:9.474%">3.6</span><span class="q s2" style="left:78.421%;width:14.211%"><em>等多数副本</em> 5.4</span><span class="q z s2" style="left:13.947%;width:10.789%">4.1</span><span class="q s3" style="left:92.632%;width:7.368%"><em>返回</em> 2.8</span><span class="q z s3" style="left:24.737%;width:5.263%">2.0</span>
+<span class="gain" style="left:30.000%"><b class="m">38 → 11.4</b> 毫秒，少等 <span class="m">26.6</span> 毫秒</span>
+<ul class="leg"><li><i class="s0"></i>排队等写锁 <span class="m">15.6 → 1.7</span></li><li><i class="s1"></i>等刷盘 <span class="m">14.2 → 3.6</span></li><li><i class="s2"></i>等多数副本 <span class="m">5.4 → 4.1</span></li><li><i class="s3"></i>写内存表、返回 <span class="m">2.8 → 2.0</span></li></ul>
+</div>
+<dl><div><dt>现象</dt><dd>高峰期写 P99 <span class="m">38</span> 毫秒，CPU 只到 <span class="m">40%</span>，加机器没用。</dd></div><div><dt>定位</dt><dd>CPU 火焰图看不出毛病，改看 off-CPU 火焰图：近八成时间在等，等写锁 <span class="m">15.6</span> 毫秒，等刷盘 <span class="m">14.2</span> 毫秒。</dd></div><div><dt>改法</dt><dd>一个 Raft 组拆成 <span class="m">64</span> 组，各排各的队。落盘交给单独的线程，和复制同时走，几个组的 <span class="m">fsync</span> 合成一次。多数副本落了盘才回客户端。</dd></div><div><dt>结果</dt><dd>P99 降了 <span class="m">70%</span>。单集群每秒写入从 <span class="m">45k</span> 到 <span class="m">142k</span>，是原来的 <span class="m">3.2</span> 倍。</dd></div></dl>
+</section>
 
-    <section>
-      <div class="section-head">
-        <h2 class="section-title">核心系统与开源项目<span class="section-en">PROJECTS</span></h2>
-        <div class="section-rule"></div>
-      </div>
-      <div class="proj-list">
-        <article class="proj-card">
-          <div class="proj-head">
-            <div><span class="proj-name">QuartzKV · 多副本分布式元数据存储引擎</span><span class="proj-role">核心作者 / 架构负责人</span></div>
-            <span class="tl-date">2023.09 — 至今</span>
-          </div>
-          <ul class="sq-list">
-            <li>采用 Rust 实现 Raft 日志复制与 RocksDB 列族隔离存储，支持线性一致读（ReadIndex）与在线平滑扩缩容。</li>
-            <li>落地并行 Snapshot 流式传输与限速恢复机制，新节点扩容同步 200GB 数据耗时由 42 分钟缩至 <span class="metric-inline">11 分钟</span>，对在线流量抖动小于 2%。</li>
-          </ul>
-          <div class="proj-tags">
-            <span class="kw">Rust</span><span class="kw">Multi-Raft</span><span class="kw">RocksDB</span><span class="kw">gRPC</span><span class="kw">142k QPS</span><span class="kw">P99 11.4ms</span>
-          </div>
-        </article>
+<div class="pair">
+<section class="case">
+<h2>单机吞吐，<span class="m">65k</span> 到 <span class="m">190k</span></h2>
+<p class="sub">接入网关 <span class="m">MarlinGate</span>，<span class="m">2021.06 到 2021.12</span>。同一台 <span class="m">16</span> 核机器，压到 P99 等于 <span class="m">50</span> 毫秒时每秒收多少条。</p>
+<svg class="g" viewBox="0 0 344 150" role="img" aria-label="压测曲线：延迟到 50 毫秒时，旧版每秒收 65k 条，新版 190k 条">
+<path class="lim" d="M30 44.9H330"/>
+<path class="ax" d="M30 122H330"/>
+<path class="tk" d="M30.0 122v4"/><text x="30.0" y="139" text-anchor="middle">0</text><path class="tk" d="M105.0 122v4"/><text x="105.0" y="139" text-anchor="middle">50k</text><path class="tk" d="M180.0 122v4"/><text x="180.0" y="139" text-anchor="middle">100k</text><path class="tk" d="M255.0 122v4"/><text x="255.0" y="139" text-anchor="middle">150k</text><path class="tk" d="M330.0 122v4"/><text x="330.0" y="139" text-anchor="middle">200k</text>
+<text x="24" y="48.9" text-anchor="end">50</text><text x="24" y="122" text-anchor="end">0</text>
+<path class="c0" d="M37.5 116.1C45.0 115.8 52.5 115.6 60.0 115.2C67.5 114.8 75.0 114.1 82.5 113.1C87.5 112.3 92.5 110.9 97.5 108.7C101.5 107.0 105.5 103.6 109.5 98.9C113.0 94.7 116.5 87.0 120.0 77.3C122.5 70.3 125.0 57.6 127.5 44.9C129.0 37.2 130.5 26.3 132.0 17.1"/><path class="c1" d="M37.5 118.8C55.0 118.6 72.5 118.5 90.0 118.3C110.0 118.1 130.0 117.8 150.0 117.4C170.0 116.9 190.0 116.3 210.0 115.2C225.0 114.4 240.0 112.9 255.0 110.4C264.0 108.9 273.0 105.5 282.0 100.4C288.5 96.7 295.0 87.6 301.5 77.3C306.0 70.1 310.5 58.5 315.0 44.9C317.2 38.0 319.5 26.3 321.8 17.1"/>
+<path class="dr" d="M127.5 44.9V122M315.0 44.9V122"/>
+<circle class="p0" cx="127.5" cy="44.9" r="4.5"/><circle class="p1" cx="315.0" cy="44.9" r="4.5"/>
+<text class="big" x="136.5" y="61.9">旧版 65k</text><text class="big" x="301.0" y="61.9" text-anchor="end">新版 190k</text>
+<text class="s" x="30" y="11">P99 毫秒</text>
+</svg>
+<dl><div><dt>现象</dt><dd>流量一过 <span class="m">65k</span>，延迟就往上翘。</dd></div><div><dt>定位</dt><dd><span class="m">pprof</span> 里三分之一的 CPU 花在拷贝和分配内存，<span class="m">22%</span> 在抢锁。</dd></div><div><dt>改法</dt><dd>内存池复用，解析不再拷贝。多个写入方共用一个无锁环形缓冲，攒够一批再压缩发往 Kafka。</dd></div><div><dt>结果</dt><dd>拐点推到 <span class="m">190k</span>，是原来的 <span class="m">2.9</span> 倍。演练时让 Kafka 抖了 <span class="m">15</span> 分钟，消息先落本地盘，一条没丢。</dd></div></dl>
+</section>
+<section class="case">
+<h2>扩容同步，<span class="m">42</span> 分钟到 <span class="m">11</span> 分钟</h2>
+<p class="sub">扩容搬迁服务，<span class="m">2025.04 到 2025.12</span>。给新节点拷 <span class="m">200 GB</span>，宽度 = 分钟，末尾深色那截是追日志。</p>
+<svg class="g" viewBox="0 0 344 150" role="img" aria-label="扩容 200 GB：一路传完 42 分钟，四路同时传 11 分钟">
+<text class="s" x="0" y="11">一路传，80 MB/s</text>
+<rect class="g0" x="0" y="18" width="341.27" height="22"/><rect class="gl" x="341.27" y="18" width="2.73" height="22"/>
+<text class="big w" x="335" y="34" text-anchor="end">42 分钟</text>
+<text class="s" x="0" y="60">四路同时传，每路 80 MB/s</text>
+<rect class="g1" x="0" y="67" width="85.32" height="12.5"/><rect class="g1" x="0" y="81" width="85.32" height="12.5"/><rect class="g1" x="0" y="95" width="85.32" height="12.5"/><rect class="g1" x="0" y="109" width="85.32" height="12.5"/>
+<rect class="gl" x="85.32" y="67" width="4.78" height="54.5"/>
+<text class="big" x="98.1" y="99">11 分钟</text>
+<path class="ax" d="M0 126H344"/>
+<path class="tk" d="M0.0 126v4"/><text x="0.0" y="143" text-anchor="start">0</text><path class="tk" d="M90.1 126v4"/><text x="90.1" y="143" text-anchor="middle">11</text><path class="tk" d="M163.8 126v4"/><text x="163.8" y="143" text-anchor="middle">20</text><path class="tk" d="M245.7 126v4"/><text x="245.7" y="143" text-anchor="middle">30</text><path class="tk" d="M344.0 126v4"/><text x="344.0" y="143" text-anchor="end">42</text>
+</svg>
+<dl><div><dt>现象</dt><dd>大促前加 <span class="m">6</span> 台，一台一台拷，要等 <span class="m">4.2</span> 小时。</dd></div><div><dt>定位</dt><dd>网卡和磁盘都闲着。发送端一次只放行一个分片的快照，还限速 <span class="m">80 MB/s</span>。</dd></div><div><dt>改法</dt><dd>分片切成 <span class="m">4</span> 路同时发，每路仍限 <span class="m">80 MB/s</span>。收齐了一次装载，最后追日志。</dd></div><div><dt>结果</dt><dd>一台 <span class="m">11</span> 分钟，少了 <span class="m">74%</span>。线上写入全程掉不到 <span class="m">2%</span>。</dd></div></dl>
+</section>
+</div>
 
-        <article class="proj-card">
-          <div class="proj-head">
-            <div><span class="proj-name">PulseGate · 高吞吐实时事件接入网关</span><span class="proj-role">项目主程</span></div>
-            <span class="tl-date">2021.05 — 2022.12</span>
-          </div>
-          <ul class="sq-list">
-            <li>基于 Go 构建无锁环形缓冲与批量压缩发送引擎，解决高扇入场景下的锁竞争与小包网络放大问题。</li>
-            <li>支持动态规则热加载与多级降级落盘，在下游 Kafka 抖动 15 分钟的极端演练中实现 <span class="metric-inline">0 条消息丢失</span>。</li>
-          </ul>
-          <div class="proj-tags">
-            <span class="kw">Go</span><span class="kw">Kafka</span><span class="kw">Zero-Copy</span><span class="kw">eBPF</span><span class="kw">190k msg/s</span>
-          </div>
-        </article>
-
-        <article class="proj-card">
-          <div class="proj-head">
-            <div><span class="proj-name">TraceMesh-Light · 轻量级 eBPF 延迟剖析工具（开源）</span><span class="proj-role">独立维护者</span></div>
-            <span class="tl-date">2024.02 — 至今</span>
-          </div>
-          <ul class="sq-list">
-            <li>基于 Linux CO-RE eBPF 无需侵入业务代码即可采集 TCP 重传、epoll 等待与磁盘 IO 尾延迟分布。</li>
-            <li>提供单二进制部署与火焰图导出，社区获 <span class="metric-inline">1,600+ Star</span>，已被 10 余家中小型技术团队用于线上排障。</li>
-          </ul>
-          <div class="proj-tags">
-            <span class="kw">C / eBPF</span><span class="kw">Rust</span><span class="kw">Linux Kernel</span><span class="kw">Observability</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="two-col-grid">
-      <div>
-        <div class="section-head">
-          <h2 class="section-title">教育背景<span class="section-en">EDUCATION</span></h2>
-          <div class="section-rule"></div>
-        </div>
-        <div class="edu-item">
-          <div class="edu-head"><span class="edu-school">北华工业大学 · 硕士</span><span class="tl-date">2017.09 — 2020.06</span></div>
-          <div class="edu-desc">计算机科学与技术 · 分布式系统实验室</div>
-          <div class="edu-desc">研究方向：非易失内存与分布式事务日志优化，获国家奖学金。</div>
-        </div>
-        <div class="edu-item">
-          <div class="edu-head"><span class="edu-school">北华工业大学 · 本科</span><span class="tl-date">2013.09 — 2017.06</span></div>
-          <div class="edu-desc">软件工程 · 专业排名前 4%（保送硕士）</div>
-        </div>
-      </div>
-
-      <div>
-        <div class="section-head">
-          <h2 class="section-title">专利与社区分享<span class="section-en">PUBLICATIONS</span></h2>
-          <div class="section-rule"></div>
-        </div>
-        <ul class="sq-list" style="margin-top: 0; gap: 6px;">
-          <li>发明专利（已授权）：一种基于热点自适应分裂的分布式元数据路由方法（第一发明人，2025）。</li>
-          <li>技术会议演讲：2024 华北系统软件技术大会《从 38ms 到 11ms：Multi-Raft 尾延迟治理实录》。</li>
-          <li>开源贡献：向多个主流 Go / Rust 网络库提交并发锁优化与内存泄漏修复补丁 14 项。</li>
-        </ul>
-      </div>
-    </section>
-
-    <footer class="page-footer">
-      <span>陈致远 · 后端与分布式系统工程师简历</span>
-      <span>第 2 页 / 共 2 页</span>
-    </footer>
-  </div>
+<div class="rest">
+<div>
+<section>
+<h2>早期经历</h2>
+<p class="r"><span><b>极点基础架构实验室</b>，后端研发实习生</span> <time>2019.06 到 2020.05</time></p>
+<p>在深圳写任务调度，失败的作业从断点接着跑，单集群每天 <span class="m">120</span> 万个；也写存储代理，加了连接池和预读缓存，小文件随机读 P95 从 <span class="m">41</span> 毫秒降到 <span class="m">30</span> 毫秒，少了 <span class="m">27%</span>。</p>
+</section>
+<section>
+<h2>专利和分享</h2>
+<p>发明专利，<span class="m">2025</span> 年授权，第一发明人：一种基于热点自适应分裂的分布式元数据路由方法。</p>
+<p><span class="m">2024</span> 年 <span class="m">11</span> 月，在石桥存储技术年会上讲过写延迟这件事，题目是《从 <span class="m">38</span> 毫秒到 <span class="m">11.4</span> 毫秒》。</p>
+<p>开源工具 <span class="m">Waitlamp</span>，<span class="m">2024.02 至今</span>，独立维护，<span class="m">1,600</span> 多个星标。另给 Go 和 Rust 的网络库提过 <span class="m">14</span> 个补丁。</p>
+</section>
+</div>
+<div>
+<section>
+<h2>技能，按用了几年排 <small>横线和第一页同一条时间轴</small></h2>
+<ul class="skill"><li><span>Go、gRPC</span> <b><span class="m">7</span> 年半</b><i aria-hidden="true"><u style="left:0.000%;width:13.187%"></u><u style="left:14.286%;width:85.714%"></u></i></li>
+<li><span>Kubernetes</span> <b><span class="m">6</span> 年半</b><i aria-hidden="true"><u style="left:14.286%;width:85.714%"></u></i></li>
+<li><span>Prometheus、OpenTelemetry</span> <b><span class="m">6</span> 年半</b><i aria-hidden="true"><u style="left:14.286%;width:85.714%"></u></i></li>
+<li><span>eBPF、perf、火焰图</span> <b><span class="m">6</span> 年 <span class="m">3</span> 个月</b><i aria-hidden="true"><u style="left:17.582%;width:82.418%"></u></i></li>
+<li><span>C++17</span> <b><span class="m">3</span> 年 <span class="m">9</span> 个月</b><i aria-hidden="true"><u style="left:0.000%;width:13.187%"></u><u style="left:14.286%;width:36.264%"></u></i></li>
+<li><span>Raft、RocksDB</span> <b><span class="m">3</span> 年 <span class="m">4</span> 个月</b><i aria-hidden="true"><u style="left:56.044%;width:43.956%"></u></i></li>
+<li><span>Rust</span> <b><span class="m">3</span> 年 <span class="m">4</span> 个月</b><i aria-hidden="true"><u style="left:56.044%;width:43.956%"></u></i></li>
+<li><span>Kafka、PostgreSQL、Redis</span> <b><span class="m">2</span> 年 <span class="m">9</span> 个月</b><i aria-hidden="true"><u style="left:14.286%;width:36.264%"></u></i></li></ul>
+</section>
+<section>
+<h2>教育</h2>
+<p class="r"><span><b>北华工业大学</b>，计算机科学与技术，硕士</span> <time>2017.09 到 2020.06</time></p>
+<p>研究非易失内存上的事务日志，拿过国家奖学金。</p>
+<p class="r"><span><b>北华工业大学</b>，软件工程，本科</span> <time>2013.09 到 2017.06</time></p>
+<p>专业排名前 <span class="m">4%</span>，保送本校读研。</p>
+</section>
+</div>
+</div>
+<footer class="foot"><span>陈致远，简历第 <span class="m">2</span> 页，共 <span class="m">2</span> 页</span><nav><a href="resume-1.html">第 <span class="m">1</span> 页，七年半</a><a href="cover-letter.html">求职信</a></nav></footer>
+</main>
 </body>
 </html>

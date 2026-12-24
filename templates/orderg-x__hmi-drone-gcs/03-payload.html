@@ -1,124 +1,107 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=800,initial-scale=1">
+<meta name="viewport" content="width=800, height=480, initial-scale=1">
 <meta name="dsh-design" content="embedded 800x480">
+<meta name="color-scheme" content="light">
 <title>载荷自检 · 巡穹 GCS-7</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="hmi.css">
+<link rel="stylesheet" href="gcs.css">
 </head>
-<body>
-<div class="hmi">
-  <header class="sb">
-    <div class="sb-l"><span class="brand">巡穹 GCS-7</span><span class="badge">自主巡航</span></div>
-    <div class="sb-m">
-      <span class="sb-it"><i class="led"></i>RTK <b class="ok" data-var="rtkState">固定</b> · <b data-var="satCount">19</b> 星</span>
-      <span class="sep"></span>
-      <span class="sb-it">图传 <b data-var="linkRssi">-62</b> dBm</span>
-      <span class="sep"></span>
-      <span class="sb-it">风速 <b data-var="wind">4.2</b> m/s</span>
-    </div>
-    <div class="sb-r">
-      <svg class="batt" width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" fill="none" stroke="#9EB0C4"/><rect x="2.5" y="2.5" width="13.7" height="7" rx="1" fill="#2EE58D"/><rect x="24" y="3.5" width="2" height="5" rx="1" fill="#9EB0C4"/></svg>
-      <span class="sb-it"><b data-var="cellCount">6S</b> <b data-var="packVolt">23.4</b> V · <b data-var="soc">76%</b> · <b data-var="flightTime">18</b> min</span>
-    </div>
-  </header>
+<body class="payload">
+<h1 class="vh">载荷自检</h1>
+<div class="scene"><div class="clamp"></div><div class="clamp ir"></div></div>
 
-  <main class="main payload">
-    <section class="pn" aria-label="双光云台热成像">
-      <div class="vp">
-        <svg class="sv" width="380" height="264" viewBox="0 0 380 264" role="img" aria-label="热成像视口：铁塔横担与两串绝缘子，B 相绝缘子下片过热">
-          <rect width="380" height="264" class="ft0"/>
-          <path d="M0 228L40 218L90 226L150 214L210 224L270 212L330 222L380 212V264H0Z" class="ft1"/>
-          <rect y="248" width="380" height="16" class="ft2"/>
-          <path d="M0 70H380" class="n kt4" stroke-width="4"/>
-          <path d="M0 102H380" class="n kt3" stroke-width="4"/>
-          <path d="M0 102L19 70L38 102L57 70L76 102L95 70L114 102L133 70L152 102L171 70L190 102L209 70L228 102L247 70L266 102L285 70L304 102L323 70L342 102L361 70L380 102" class="n kt3" stroke-width="2.5"/>
+<fieldset class="seg lens"><legend class="vh">看哪种画面</legend>
+  <input type="radio" name="lens" id="ir" checked><label for="ir">热像</label>
+  <input type="radio" name="lens" id="vis"><label for="vis">可见光</label>
+</fieldset>
 
-          <rect x="187" y="102" width="6" height="4" class="ft3"/>
-          <g>
-            <ellipse cx="190" cy="110" rx="30" ry="7" class="ft6"/><ellipse cx="190" cy="107.6" rx="19" ry="2.2" class="ft7"/>
-            <ellipse cx="190" cy="132" rx="30" ry="7" class="ft6"/><ellipse cx="190" cy="129.6" rx="19" ry="2.2" class="ft7"/>
-            <ellipse cx="190" cy="154" rx="30" ry="7" class="ft6"/><ellipse cx="190" cy="151.6" rx="19" ry="2.2" class="ft7"/>
-            <ellipse cx="190" cy="176" rx="30" ry="7" class="ft6"/><ellipse cx="190" cy="173.6" rx="19" ry="2.2" class="ft7"/>
-            <ellipse cx="190" cy="198" rx="28" ry="9" class="ft7"/><ellipse cx="190" cy="198" rx="20" ry="6" class="ft8"/><ellipse cx="190" cy="198" rx="10" ry="3.4" class="ft9"/>
-            <ellipse cx="190" cy="220" rx="30" ry="7" class="ft6"/><ellipse cx="190" cy="217.6" rx="19" ry="2.2" class="ft7"/>
-          </g>
-          <rect x="183" y="227" width="14" height="8" rx="1.5" class="ft4"/>
-          <path d="M190 234L182 250L174 264" class="n kt5" stroke-width="4"/>
+<section class="phases" aria-label="4 号塔三相线夹温度">
+  <p>A 相 上层<b>18.6 ℃</b></p>
+  <p class="bad">B 相 中层<b>54.2<small> ℃</small></b></p>
+  <p>C 相 下层<b>18.9 ℃</b></p>
+  <p>气温<b>12.0 ℃</b></p>
+  <p class="why">B 相比 A 相高 35.6 ℃<br><span data-w="calm">相对温差 84%，<b>严重异常</b><br>安排停电检修，<br>由专业人员复核</span><span data-w="gust"><b>风太大，先不下结论</b><br>等风小于 5 米/秒，<br>再拍一遍</span></p>
+</section>
 
-          <rect x="303" y="102" width="6" height="4" class="ft3"/>
-          <g>
-            <ellipse cx="306" cy="110" rx="30" ry="7" class="ft5"/><ellipse cx="306" cy="107.6" rx="19" ry="2.2" class="ft6"/>
-            <ellipse cx="306" cy="132" rx="30" ry="7" class="ft5"/><ellipse cx="306" cy="129.6" rx="19" ry="2.2" class="ft6"/>
-            <ellipse cx="306" cy="154" rx="30" ry="7" class="ft5"/><ellipse cx="306" cy="151.6" rx="19" ry="2.2" class="ft6"/>
-            <ellipse cx="306" cy="176" rx="30" ry="7" class="ft5"/><ellipse cx="306" cy="173.6" rx="19" ry="2.2" class="ft6"/>
-            <ellipse cx="306" cy="198" rx="30" ry="7" class="ft5"/><ellipse cx="306" cy="195.6" rx="19" ry="2.2" class="ft6"/>
-            <ellipse cx="306" cy="220" rx="30" ry="7" class="ft5"/><ellipse cx="306" cy="217.6" rx="19" ry="2.2" class="ft6"/>
-          </g>
-          <rect x="299" y="227" width="14" height="8" rx="1.5" class="ft4"/>
-          <path d="M306 234L314 250L322 264" class="n kt5" stroke-width="4"/>
+<div class="spot"><span class="onir">最高 54.2 ℃</span><span class="onvis">螺栓边上发黑</span></div>
+<p class="gusty" data-w="gust"><b>阵风 12 米/秒，<span data-f="fly hold">建议返航</span><span data-f="home">正在返航</span></b>风超过 5 米/秒，测温只作参考</p>
 
-          <g class="n k-grn" stroke-width="1.5"><path d="M160 132H176M204 132H220M190 104V118M190 146V160"/><rect x="186" y="128" width="8" height="8"/></g>
-          <path d="M143 198H156" class="k-amb" stroke-width="1.5"/>
+<section class="sheet" aria-label="缺陷单">
+  <input class="vh" type="checkbox" id="s1"><input class="vh" type="checkbox" id="s2">
+  <table>
+    <caption>4 号塔缺陷单</caption>
+    <tbody>
+    <tr class="r1"><td>041</td><td>4 号塔 B 相</td><td>54.2 ℃</td><td>15:12:40</td></tr>
+    <tr class="r2"><td>042</td><td>4 号塔 B 相</td><td>螺栓发黑</td><td>15:12:40</td></tr>
+    </tbody>
+  </table>
+  <label class="onir" for="s1"><span class="n">存这张热像</span><span class="y">热像已存，点一下撤回</span></label>
+  <label class="onvis" for="s2"><span class="n">存这张可见光</span><span class="y">可见光已存，点一下撤回</span></label>
+</section>
 
-          <rect x="340" y="44" width="40" height="184" class="f-bg"/>
-          <text class="t1 mid am f-mut" x="373" y="54">℃</text>
-          <g>
-            <rect x="368" y="62" width="10" height="15" class="ft10"/><rect x="368" y="77" width="10" height="15" class="ft9"/>
-            <rect x="368" y="92" width="10" height="15" class="ft8"/><rect x="368" y="107" width="10" height="15" class="ft7"/>
-            <rect x="368" y="122" width="10" height="15" class="ft6"/><rect x="368" y="137" width="10" height="15" class="ft5"/>
-            <rect x="368" y="152" width="10" height="15" class="ft4"/><rect x="368" y="167" width="10" height="15" class="ft3"/>
-            <rect x="368" y="182" width="10" height="15" class="ft2"/><rect x="368" y="197" width="10" height="15" class="ft1"/>
-            <rect x="368" y="212" width="10" height="15" class="ft0"/>
-          </g>
-          <g class="t1 mid ae f-mut"><text x="362" y="66">60</text><text x="362" y="144">40</text><text x="362" y="220">20</text></g>
-        </svg>
-        <div class="ov p-tl"><b>IR</b><span class="ov-lb">热成像 · 铁红</span></div>
-        <div class="ov p-tr p-rec"><i></i>录制 <span class="mono" data-var="recTime">12:48</span></div>
-        <div class="ov p-min"><span class="ov-lb">最低</span><b data-var="irMin">18.6 ℃</b></div>
-        <div class="ov p-ctr"><span class="ov-lb">中心</span><b data-var="irCenter">41.8 ℃</b></div>
-        <div class="box-hot"></div>
-        <div class="ov ov-hot"><span>最高热点 <span class="mono" data-var="irMax">54.2 ℃</span></span><span>B 相绝缘子</span></div>
-        <div class="ov p-bl"><span class="ov-lb">范围</span><b>18–60 ℃</b><span class="ov-lb">ε 0.90</span></div>
-      </div>
-      <div class="caps">
-        <div class="cap"><span>可见光</span><div class="cv"><span class="mono" data-var="focal">24</span> mm</div><span>ISO <b data-var="iso">200</b></span></div>
-        <div class="cap"><span>云台姿态</span><div class="cv">俯仰 <span class="mono" data-var="gimbalPitch">-35°</span></div><span>偏航 <b data-var="gimbalYaw">0°</b></span></div>
-        <div class="cap"><span>存储剩余</span><div class="cv"><span class="mono" data-var="storageLeft">184</span> GB</div><span>已用 <b data-var="storageUsed">28%</b></span></div>
-      </div>
-    </section>
-
-    <section class="pn" aria-label="动力与飞控自检">
-      <div class="ph"><h2>动力与飞控自检</h2><span class="chip" data-var="healthState"><i class="led"></i>全部正常</span></div>
-      <div class="motors">
-        <section class="mot"><div class="mh"><i class="led"></i><b>M1</b><span>电调 <b data-var="esc1Temp">42</b> ℃</span></div><div class="mv"><b data-var="rpm1">5,420</b><span>rpm</span></div></section>
-        <section class="mot"><div class="mh"><i class="led"></i><b>M2</b><span>电调 <b data-var="esc2Temp">43</b> ℃</span></div><div class="mv"><b data-var="rpm2">5,390</b><span>rpm</span></div></section>
-        <section class="mot"><div class="mh"><i class="led"></i><b>M3</b><span>电调 <b data-var="esc3Temp">41</b> ℃</span></div><div class="mv"><b data-var="rpm3">5,440</b><span>rpm</span></div></section>
-        <section class="mot"><div class="mh"><i class="led"></i><b>M4</b><span>电调 <b data-var="esc4Temp">44</b> ℃</span></div><div class="mv"><b data-var="rpm4">5,410</b><span>rpm</span></div></section>
-      </div>
-      <div class="bus">
-        <div class="row bat">
-          <div class="hd"><i class="led"></i><span class="lb">6S 单节均衡</span><span class="val" data-var="cellVolt">3.90 V × 6</span></div>
-          <b data-var="packVoltFull">= 23.40 V</b>
-          <div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="row"><i class="led"></i><span class="lb">双 IMU</span><span class="val">偏差 <b data-var="imuDev">0.02°</b></span><span class="fill"></span><span class="ok"><svg class="ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5"/></svg>正常</span></div>
-        <div class="row"><i class="led"></i><span class="lb">5.8 GHz 双天线</span><span class="val" data-var="linkRssi2">-62 dBm</span><span class="fill"></span><span class="ok"><svg class="ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5"/></svg>正常</span></div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="dock" aria-label="屏幕切换与飞行安全操作">
-    <a class="dk" href="01-flight.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h5M15.5 12h5M12 9.5v5"/></svg>飞行姿态</a>
-    <a class="dk" href="02-mission.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19h6a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h6"/></svg>航线规划</a>
-    <a class="dk on" href="03-payload.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2.5v4.5M12 17v4.5M2.5 12H7M17 12h4.5"/></svg>载荷自检</a>
-    <div class="keys">
-      <button type="button" class="key">悬停 HOLD</button>
-      <button type="button" class="key rtl">一键返航</button>
-    </div>
-  </nav>
+<section class="ship" aria-label="飞机自检">
+  <div class="drone"></div>
+  <input type="radio" name="mot" id="m1"><label for="m1" style="left:708.0px;top:47.0px" aria-label="1 号电机，右前"><b>1</b></label>
+  <input type="radio" name="mot" id="m2"><label for="m2" style="left:750.9px;top:124.0px" aria-label="2 号电机，右边"><b>2</b></label>
+  <input type="radio" name="mot" id="m3" checked><label for="m3" style="left:708.5px;top:200.3px" aria-label="3 号电机，右后"><b>3</b></label>
+  <input type="radio" name="mot" id="m4"><label for="m4" style="left:620.0px;top:198.9px" aria-label="4 号电机，左后"><b>4</b></label>
+  <input type="radio" name="mot" id="m5"><label for="m5" style="left:576.4px;top:124.0px" aria-label="5 号电机，左边"><b>5</b></label>
+  <input type="radio" name="mot" id="m6"><label for="m6" style="left:619.8px;top:47.9px" aria-label="6 号电机，左前"><b>6</b></label>
+  <p class="mr mr1"><b>1 号电机</b>右前<br><span data-w="calm"><b>4,180</b> 转/分，42 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,430</b> 转/分，47 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,690</b> 转/分，51 ℃，抗风，正常</span></p>
+  <p class="mr mr2"><b>2 号电机</b>右边<br><span data-w="calm"><b>4,210</b> 转/分，43 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,470</b> 转/分，48 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,760</b> 转/分，52 ℃，抗风，正常</span></p>
+  <p class="mr mr3"><b>3 号电机</b>右后<br><span data-w="calm"><b>4,260</b> 转/分，43 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,520</b> 转/分，49 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,780</b> 转/分，53 ℃，抗风，正常</span></p>
+  <p class="mr mr4"><b>4 号电机</b>左后<br><span data-w="calm"><b>4,250</b> 转/分，44 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,780</b> 转/分，53 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,520</b> 转/分，49 ℃，抗风，正常</span></p>
+  <p class="mr mr5"><b>5 号电机</b>左边<br><span data-w="calm"><b>4,200</b> 转/分，42 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,760</b> 转/分，52 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,470</b> 转/分，48 ℃，抗风，正常</span></p>
+  <p class="mr mr6"><b>6 号电机</b>左前<br><span data-w="calm"><b>4,170</b> 转/分，41 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,690</b> 转/分，51 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,430</b> 转/分，47 ℃，抗风，正常</span></p>
+  <div class="batt">
+    <p><b>76%</b>还能飞 <span data-w="calm">18</span><span data-w="gust">12</span> 分钟<time>15:12:40</time></p>
+    <div class="cells" role="img" aria-label="六节电芯都是 3.90 伏"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p>六节各 3.90 伏，合计 23.4 伏</p>
+    <p>卫星 19 颗，图传 −62 dBm，良好</p>
+  </div>
+</section>
+<nav class="pips" aria-label="换个画面">
+<div class="pip p-tower">
+  <a data-f="fly" data-w="calm" href="01-flight.html">飞行姿态</a>
+  <a data-f="hold" data-w="calm" href="01-flight.html#hold">飞行姿态</a>
+  <a data-f="home" data-w="calm" href="01-flight.html#home">飞行姿态</a>
+  <a data-f="fly" data-w="gust" href="01-flight.html#gust">飞行姿态</a>
+  <a data-f="hold" data-w="gust" href="01-flight.html#gust-hold">飞行姿态</a>
+  <a data-f="home" data-w="gust" href="01-flight.html#gust-home">飞行姿态</a>
 </div>
+<div class="pip p-map">
+  <a data-f="fly" data-w="calm" href="02-mission.html">航线规划</a>
+  <a data-f="hold" data-w="calm" href="02-mission.html#hold">航线规划</a>
+  <a data-f="home" data-w="calm" href="02-mission.html#home">航线规划</a>
+  <a data-f="fly" data-w="gust" href="02-mission.html#gust">航线规划</a>
+  <a data-f="hold" data-w="gust" href="02-mission.html#gust-hold">航线规划</a>
+  <a data-f="home" data-w="gust" href="02-mission.html#gust-home">航线规划</a>
+</div>
+</nav>
+<i class="st fly" id="fly"></i><i class="st fly ask" id="ask"></i><i class="st hold" id="hold"></i><i class="st hold ask" id="hold-ask"></i><i class="st home" id="home"></i>
+<i class="st gust fly" id="gust"></i><i class="st gust fly ask" id="gust-ask"></i><i class="st gust hold" id="gust-hold"></i><i class="st gust hold ask" id="gust-hold-ask"></i><i class="st gust home" id="gust-home"></i>
+<section class="cmds" aria-label="悬停和返航">
+<div class="sure" data-ask="yes" role="group" aria-label="确认返航">
+  <p data-w="calm">直飞起降点要 <b>1&nbsp;分&nbsp;31&nbsp;秒</b>，<br>落地时还剩 <b>71%</b> 电。</p>
+  <p data-w="gust">横风里回去要 <b>1&nbsp;分&nbsp;54&nbsp;秒</b>，<br>落地时还剩 <b>67%</b> 电。</p>
+  <a data-w="calm" href="#home">确定返航</a>
+  <a data-w="gust" href="#gust-home">确定返航</a>
+</div>
+<a class="cmd go" data-f="hold" data-w="calm" href="#fly">接着飞</a>
+<a class="cmd stop" data-f="fly home" data-w="calm" href="#hold">悬停</a>
+<a class="cmd stop" data-f="fly home" data-w="gust" href="#gust-hold">悬停</a>
+<p class="cmd is" data-f="hold">已悬停</p>
+<a class="cmd rth" data-f="fly" data-w="calm" data-ask="no" href="#ask">返航</a>
+<a class="cmd rth" data-f="hold" data-w="calm" data-ask="no" href="#hold-ask">返航</a>
+<a class="cmd rth" data-f="fly" data-w="gust" data-ask="no" href="#gust-ask">返航</a>
+<a class="cmd rth" data-f="hold" data-w="gust" data-ask="no" href="#gust-hold-ask">返航</a>
+<a class="cmd no" data-f="fly" data-w="calm" data-ask="yes" href="#fly">先不返航</a>
+<a class="cmd no" data-f="hold" data-w="calm" data-ask="yes" href="#hold">先不返航</a>
+<a class="cmd no" data-f="fly" data-w="gust" data-ask="yes" href="#gust">先不返航</a>
+<a class="cmd no" data-f="hold" data-w="gust" data-ask="yes" href="#gust-hold">先不返航</a>
+<p class="cmd is" data-f="home">正在返航</p>
+</section>
 </body>
 </html>

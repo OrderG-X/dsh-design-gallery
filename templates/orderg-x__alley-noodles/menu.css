@@ -1,0 +1,161 @@
+@counter-style cut{system:fixed 0;symbols:"，满 60 减 5" "，能减 5 元" "，能减 12 元";suffix:""}
+html{scroll-padding:calc(var(--w)*1.18) 0 120px}
+body{background:var(--stone);color:#fff}
+.table{position:sticky;top:0;z-index:5;height:calc(var(--w)*1.128);overflow:hidden;background:var(--stone)}
+.photo{position:absolute;inset:0 0 auto;aspect-ratio:1308/1560;background:url(assets/table.webp) 0 0/100% 100%}
+.table::after{content:"";position:absolute;inset:0 0 auto;height:92px;background:linear-gradient(rgba(20,36,29,.94),rgba(20,36,29,.72) 44px,transparent)}
+.bar,.nav{z-index:2}.table .bar{position:relative}.nav{justify-content:flex-start;padding-left:14px}
+.plate{height:28px;padding:5px 8px;display:flex;border-radius:3px;background:var(--blue);box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 0 3px #fff,0 2px 4px rgba(0,0,0,.45)}.logo{height:18px;display:block}
+.big{position:absolute;left:calc(var(--w)*.07034);top:calc(var(--w)*.20795);width:calc(var(--w)*.85933);aspect-ratio:1}
+.big .bw{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}.big .in{inset:0}
+.big .in i:not(.soup,.main,.shade){opacity:0;transform:translateY(-9%) scale(1.22);transition:transform .34s cubic-bezier(.25,.9,.35,1.12),opacity .16s}
+.gone{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;padding-top:6%;font-size:17px;color:var(--blue);opacity:0;transition:opacity .28s}.gone b{font-size:30px;line-height:1.3;font-weight:600}
+body:has(#n-fish:checked) .gone{opacity:1;transition-delay:.26s}
+.near img{position:absolute;width:calc(var(--w)*.318);opacity:0;transform:scale(1.12);transition:transform .34s cubic-bezier(.25,.9,.35,1.05),opacity .2s;border-radius:50%;box-shadow:6px 8px 12px rgba(0,0,0,.5)}
+.near .cucumber{left:calc(var(--w)*-.106);top:calc(var(--w)*.94)}.near .tofu{right:calc(var(--w)*-.106);top:calc(var(--w)*.94)}.near .soymilk{width:calc(var(--w)*.2);right:calc(var(--w)*-.096);top:calc(var(--w)*.222)}
+main{padding:8px 16px 118px}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 -6px}
+.kinds label{position:relative}.kinds span{display:block;min-height:48px;padding:5px 4px 5px 14px;border-radius:24px;line-height:1.3}.kinds b{display:block;font-size:16px;font-weight:600}.kinds small{font-size:13px;color:var(--soft)}
+.kinds em::before{content:"，" counter(q) " 碗"}
+.kinds label:has(:checked) span{background:var(--china);color:var(--ink);box-shadow:inset 0 0 0 3px var(--china),inset 0 0 0 4.5px var(--blue)}.kinds label:has(:checked) small{color:var(--mute)}
+.panel{display:none}
+.title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;min-height:66px}.title h2{font-size:20px;line-height:1.3;font-weight:600}.title p{font-size:14px;line-height:1.4;color:var(--soft)}
+.qty:has(:focus-visible)+.first{outline:3px solid #f2b53c;outline-offset:2px}.list .h{display:none}.n::before{content:counter(uq)}
+.first{flex:none;height:44px;padding:0 18px;display:grid;place-items:center;border-radius:22px;font-size:16px;font-weight:600;border:1.5px solid #fff}
+.row{display:grid;gap:4px}.four{grid-template-columns:repeat(4,1fr);margin:4px -4px 0}.three{grid-template-columns:repeat(3,1fr)}
+.pick{position:relative;display:grid;justify-items:center;text-align:center;line-height:1.35;border-radius:12px}.pick b,.side b{font-size:15px;font-weight:600}.pick small,.side small{font-size:13px;color:var(--soft)}
+.dish{position:relative;width:60px;aspect-ratio:1;margin-bottom:5px;border-radius:50%;background:url(assets/bowl.webp) 0 0/100% 100%;box-shadow:4px 6px 9px rgba(0,0,0,.45)}
+.dish i{position:absolute;inset:15%;background:center/contain no-repeat;transition:transform .28s,opacity .18s}
+.pick.egg i{background-image:url(assets/egg.webp)}.pick.more i{background-image:url(assets/more.webp)}.pick.greens i{background-image:url(assets/greens.webp)}.pick.noodle i{background-image:url(assets/dish-noodle.webp)}.pick.cilantro i{background-image:url(assets/cilantro.webp)}.pick.scal i{background-image:url(assets/scallion.webp)}
+.pick:has(:checked) i{opacity:0;transform:translateY(-14px) scale(1.15)}
+small.on,label:has(:checked)>small.off{display:none}label:has(:checked)>small.on{display:block;color:#fff}
+h3{font-size:14px;font-weight:400;color:var(--soft)}
+.free,.hot{display:flex;align-items:center;gap:14px}.free{margin-top:12px}.free h3{width:60px}.hot h3{width:60px;margin-right:0}
+.free .dish{width:46px;margin:0}.free .pick{grid-auto-flow:column;align-items:center;gap:8px;min-height:50px;padding-right:8px}
+.free .pick:has(:checked) b{text-decoration:underline;text-decoration-color:#8fabe6;text-decoration-thickness:2px;text-underline-offset:5px}
+.hot{gap:0;margin-top:4px}.hot label{position:relative;flex:1;display:grid;place-items:center;height:48px;font-size:15px}.hot span{display:grid;place-items:center;height:36px;width:100%;border-radius:18px;white-space:nowrap}
+.hot label:has(:checked) span{background:var(--chili);font-weight:600}.hot h3+label:has(:checked) span{background:var(--china);color:var(--ink)}
+.say{margin:8px 0 4px;font-size:15px}
+.sides{margin-top:16px}.sides .three{margin-top:8px}.yet{display:none}.shop span{display:block}.side{position:relative;display:grid;justify-items:center;text-align:center;line-height:1.35}.spot{width:88px;aspect-ratio:1;margin-bottom:6px;border-radius:50%;background:var(--deep)}.spot img{width:100%;border-radius:50%;box-shadow:4px 6px 10px rgba(0,0,0,.45);transition:transform .28s,opacity .18s}.side.soymilk .spot{width:72px;margin:8px 0 14px}
+.side:has(:checked) img{opacity:0;transform:translateY(-14px) scale(1.1)}
+.shop{margin-top:20px;font-size:14px;color:var(--soft)}
+.pay{background:var(--deep)}.pay span{color:var(--soft)}
+.u::before{content:counter(u)}.cnt::before{content:counter(n)}.s::before{content:counter(s)}.cut::before{content:counter(t,cut)}
+.pay p .nofish,.none,.go.no{display:none}.pay .go.no{background:none;box-shadow:inset 0 0 0 1.5px #5b7468;color:var(--soft);font-size:15px}
+body:has(#n-fish:checked) .p-fish{display:block}body:has(#n-fish:checked) .pay p .this{display:none}body:has(#n-fish:checked) .pay p .nofish{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body:has(#beef-egg:checked){--b-egg:1}
+body:has(#beef-more:checked){--b-more:1}
+body:has(#beef-greens:checked){--b-greens:1}
+body:has(#beef-noodle:checked){--b-noodle:1}
+body:has(#beef-egg:checked) .beef .egg{opacity:1;transform:none}body:has(#beef-egg:checked) .p-beef .list .egg{display:inline}
+body:has(#beef-more:checked) .beef .more{opacity:1;transform:none}body:has(#beef-more:checked) .p-beef .list .more{display:inline}
+body:has(#beef-greens:checked) .beef .greens{opacity:1;transform:none}body:has(#beef-greens:checked) .p-beef .list .greens{display:inline}
+body:has(#beef-noodle:checked) .beef .noodle{opacity:1;transform:none}body:has(#beef-noodle:checked) .p-beef .list .noodle{display:inline}
+body:has(#beef-cilantro:checked) .beef .cilantro{opacity:1;transform:none}body:has(#beef-cilantro:checked) .p-beef .list .cilantro{display:inline}
+body:has(#beef-scal:checked) .beef .scal{opacity:1;transform:none}body:has(#beef-scal:checked) .p-beef .list .scal{display:inline}
+body:has(:is(#beef-l1,#beef-l2,#beef-l3):checked) .beef .c1{opacity:1;transform:none}
+body:has(:is(#beef-l2,#beef-l3):checked) .beef .c2{opacity:1;transform:none}
+body:has(:is(#beef-l3):checked) .beef .c3{opacity:1;transform:none}
+body:has(#beef-l0:checked) .p-beef .list .l0,body:has(#beef-l1:checked) .p-beef .list .l1,body:has(#beef-l2:checked) .p-beef .list .l2,body:has(#beef-l3:checked) .p-beef .list .l3{display:inline}
+body:has(#n-beef:checked) .big .beef{opacity:1;visibility:visible}body:has(#n-beef:checked) .p-beef{display:block}body:has(#n-beef:checked){--u:var(--u-b);--uq:var(--q-b)}body:has(#n-beef:checked):has(#b0:checked) .yet{display:inline}
+body:has(#b1:checked){--q-b:1}
+body:has(#b2:checked){--q-b:2}
+body:has(#b3:checked){--q-b:3}
+body:has(#b4:checked){--q-b:4}
+.q-b{counter-reset:q var(--q-b)}body:has(#b0:checked) .q-b{display:none}
+body:has(#b0:checked) .p-beef .qty>:not(input){display:none}body:has(#b0:checked) .p-beef .qty{outline:0}body:not(:has(#b0:checked)) .p-beef .first{display:none}
+body:has(#tomato-egg:checked){--t-egg:1}
+body:has(#tomato-more:checked){--t-more:1}
+body:has(#tomato-greens:checked){--t-greens:1}
+body:has(#tomato-noodle:checked){--t-noodle:1}
+body:has(#tomato-egg:checked) .tomato .egg{opacity:1;transform:none}body:has(#tomato-egg:checked) .p-tomato .list .egg{display:inline}
+body:has(#tomato-more:checked) .tomato .more{opacity:1;transform:none}body:has(#tomato-more:checked) .p-tomato .list .more{display:inline}
+body:has(#tomato-greens:checked) .tomato .greens{opacity:1;transform:none}body:has(#tomato-greens:checked) .p-tomato .list .greens{display:inline}
+body:has(#tomato-noodle:checked) .tomato .noodle{opacity:1;transform:none}body:has(#tomato-noodle:checked) .p-tomato .list .noodle{display:inline}
+body:has(#tomato-cilantro:checked) .tomato .cilantro{opacity:1;transform:none}body:has(#tomato-cilantro:checked) .p-tomato .list .cilantro{display:inline}
+body:has(#tomato-scal:checked) .tomato .scal{opacity:1;transform:none}body:has(#tomato-scal:checked) .p-tomato .list .scal{display:inline}
+body:has(:is(#tomato-l1,#tomato-l2,#tomato-l3):checked) .tomato .c1{opacity:1;transform:none}
+body:has(:is(#tomato-l2,#tomato-l3):checked) .tomato .c2{opacity:1;transform:none}
+body:has(:is(#tomato-l3):checked) .tomato .c3{opacity:1;transform:none}
+body:has(#tomato-l0:checked) .p-tomato .list .l0,body:has(#tomato-l1:checked) .p-tomato .list .l1,body:has(#tomato-l2:checked) .p-tomato .list .l2,body:has(#tomato-l3:checked) .p-tomato .list .l3{display:inline}
+body:has(#n-tomato:checked) .big .tomato{opacity:1;visibility:visible}body:has(#n-tomato:checked) .p-tomato{display:block}body:has(#n-tomato:checked){--u:var(--u-t);--uq:var(--q-t)}body:has(#n-tomato:checked):has(#t0:checked) .yet{display:inline}
+body:has(#t1:checked){--q-t:1}
+body:has(#t2:checked){--q-t:2}
+body:has(#t3:checked){--q-t:3}
+body:has(#t4:checked){--q-t:4}
+.q-t{counter-reset:q var(--q-t)}body:has(#t0:checked) .q-t{display:none}
+body:has(#t0:checked) .p-tomato .qty>:not(input){display:none}body:has(#t0:checked) .p-tomato .qty{outline:0}body:not(:has(#t0:checked)) .p-tomato .first{display:none}
+body:has(#clear-egg:checked){--c-egg:1}
+body:has(#clear-more:checked){--c-more:1}
+body:has(#clear-greens:checked){--c-greens:1}
+body:has(#clear-noodle:checked){--c-noodle:1}
+body:has(#clear-egg:checked) .clear .egg{opacity:1;transform:none}body:has(#clear-egg:checked) .p-clear .list .egg{display:inline}
+body:has(#clear-more:checked) .clear .more{opacity:1;transform:none}body:has(#clear-more:checked) .p-clear .list .more{display:inline}
+body:has(#clear-greens:checked) .clear .greens{opacity:1;transform:none}body:has(#clear-greens:checked) .p-clear .list .greens{display:inline}
+body:has(#clear-noodle:checked) .clear .noodle{opacity:1;transform:none}body:has(#clear-noodle:checked) .p-clear .list .noodle{display:inline}
+body:has(#clear-cilantro:checked) .clear .cilantro{opacity:1;transform:none}body:has(#clear-cilantro:checked) .p-clear .list .cilantro{display:inline}
+body:has(#clear-scal:checked) .clear .scal{opacity:1;transform:none}body:has(#clear-scal:checked) .p-clear .list .scal{display:inline}
+body:has(:is(#clear-l1,#clear-l2,#clear-l3):checked) .clear .c1{opacity:1;transform:none}
+body:has(:is(#clear-l2,#clear-l3):checked) .clear .c2{opacity:1;transform:none}
+body:has(:is(#clear-l3):checked) .clear .c3{opacity:1;transform:none}
+body:has(#clear-l0:checked) .p-clear .list .l0,body:has(#clear-l1:checked) .p-clear .list .l1,body:has(#clear-l2:checked) .p-clear .list .l2,body:has(#clear-l3:checked) .p-clear .list .l3{display:inline}
+body:has(#n-clear:checked) .big .clear{opacity:1;visibility:visible}body:has(#n-clear:checked) .p-clear{display:block}body:has(#n-clear:checked){--u:var(--u-c);--uq:var(--q-c)}body:has(#n-clear:checked):has(#c0:checked) .yet{display:inline}
+body:has(#c1:checked){--q-c:1}
+body:has(#c2:checked){--q-c:2}
+body:has(#c3:checked){--q-c:3}
+body:has(#c4:checked){--q-c:4}
+.q-c{counter-reset:q var(--q-c)}body:has(#c0:checked) .q-c{display:none}
+body:has(#c0:checked) .p-clear .qty>:not(input){display:none}body:has(#c0:checked) .p-clear .qty{outline:0}body:not(:has(#c0:checked)) .p-clear .first{display:none}
+body:has(#scallion-egg:checked){--s-egg:1}
+body:has(#scallion-more:checked){--s-more:1}
+body:has(#scallion-greens:checked){--s-greens:1}
+body:has(#scallion-noodle:checked){--s-noodle:1}
+body:has(#scallion-egg:checked) .scallion .egg{opacity:1;transform:none}body:has(#scallion-egg:checked) .p-scallion .list .egg{display:inline}
+body:has(#scallion-more:checked) .scallion .more{opacity:1;transform:none}body:has(#scallion-more:checked) .p-scallion .list .more{display:inline}
+body:has(#scallion-greens:checked) .scallion .greens{opacity:1;transform:none}body:has(#scallion-greens:checked) .p-scallion .list .greens{display:inline}
+body:has(#scallion-noodle:checked) .scallion .noodle{opacity:1;transform:none}body:has(#scallion-noodle:checked) .p-scallion .list .noodle{display:inline}
+body:has(#scallion-cilantro:checked) .scallion .cilantro{opacity:1;transform:none}body:has(#scallion-cilantro:checked) .p-scallion .list .cilantro{display:inline}
+body:has(#scallion-scal:checked) .scallion .scal{opacity:1;transform:none}body:has(#scallion-scal:checked) .p-scallion .list .scal{display:inline}
+body:has(:is(#scallion-l1,#scallion-l2,#scallion-l3):checked) .scallion .c1{opacity:1;transform:none}
+body:has(:is(#scallion-l2,#scallion-l3):checked) .scallion .c2{opacity:1;transform:none}
+body:has(:is(#scallion-l3):checked) .scallion .c3{opacity:1;transform:none}
+body:has(#scallion-l0:checked) .p-scallion .list .l0,body:has(#scallion-l1:checked) .p-scallion .list .l1,body:has(#scallion-l2:checked) .p-scallion .list .l2,body:has(#scallion-l3:checked) .p-scallion .list .l3{display:inline}
+body:has(#n-scallion:checked) .big .scallion{opacity:1;visibility:visible}body:has(#n-scallion:checked) .p-scallion{display:block}body:has(#n-scallion:checked){--u:var(--u-s);--uq:var(--q-s)}body:has(#n-scallion:checked):has(#s0:checked) .yet{display:inline}
+body:has(#s1:checked){--q-s:1}
+body:has(#s2:checked){--q-s:2}
+body:has(#s3:checked){--q-s:3}
+body:has(#s4:checked){--q-s:4}
+.q-s{counter-reset:q var(--q-s)}body:has(#s0:checked) .q-s{display:none}
+body:has(#s0:checked) .p-scallion .qty>:not(input){display:none}body:has(#s0:checked) .p-scallion .qty{outline:0}body:not(:has(#s0:checked)) .p-scallion .first{display:none}
+body:has(#zhajiang-egg:checked){--z-egg:1}
+body:has(#zhajiang-more:checked){--z-more:1}
+body:has(#zhajiang-greens:checked){--z-greens:1}
+body:has(#zhajiang-noodle:checked){--z-noodle:1}
+body:has(#zhajiang-egg:checked) .zhajiang .egg{opacity:1;transform:none}body:has(#zhajiang-egg:checked) .p-zhajiang .list .egg{display:inline}
+body:has(#zhajiang-more:checked) .zhajiang .more{opacity:1;transform:none}body:has(#zhajiang-more:checked) .p-zhajiang .list .more{display:inline}
+body:has(#zhajiang-greens:checked) .zhajiang .greens{opacity:1;transform:none}body:has(#zhajiang-greens:checked) .p-zhajiang .list .greens{display:inline}
+body:has(#zhajiang-noodle:checked) .zhajiang .noodle{opacity:1;transform:none}body:has(#zhajiang-noodle:checked) .p-zhajiang .list .noodle{display:inline}
+body:has(#zhajiang-cilantro:checked) .zhajiang .cilantro{opacity:1;transform:none}body:has(#zhajiang-cilantro:checked) .p-zhajiang .list .cilantro{display:inline}
+body:has(#zhajiang-scal:checked) .zhajiang .scal{opacity:1;transform:none}body:has(#zhajiang-scal:checked) .p-zhajiang .list .scal{display:inline}
+body:has(:is(#zhajiang-l1,#zhajiang-l2,#zhajiang-l3):checked) .zhajiang .c1{opacity:1;transform:none}
+body:has(:is(#zhajiang-l2,#zhajiang-l3):checked) .zhajiang .c2{opacity:1;transform:none}
+body:has(:is(#zhajiang-l3):checked) .zhajiang .c3{opacity:1;transform:none}
+body:has(#zhajiang-l0:checked) .p-zhajiang .list .l0,body:has(#zhajiang-l1:checked) .p-zhajiang .list .l1,body:has(#zhajiang-l2:checked) .p-zhajiang .list .l2,body:has(#zhajiang-l3:checked) .p-zhajiang .list .l3{display:inline}
+body:has(#n-zhajiang:checked) .big .zhajiang{opacity:1;visibility:visible}body:has(#n-zhajiang:checked) .p-zhajiang{display:block}body:has(#n-zhajiang:checked){--u:var(--u-z);--uq:var(--q-z)}body:has(#n-zhajiang:checked):has(#z0:checked) .yet{display:inline}
+body:has(#z1:checked){--q-z:1}
+body:has(#z2:checked){--q-z:2}
+body:has(#z3:checked){--q-z:3}
+body:has(#z4:checked){--q-z:4}
+.q-z{counter-reset:q var(--q-z)}body:has(#z0:checked) .q-z{display:none}
+body:has(#z0:checked) .p-zhajiang .qty>:not(input){display:none}body:has(#z0:checked) .p-zhajiang .qty{outline:0}body:not(:has(#z0:checked)) .p-zhajiang .first{display:none}
+body{--q-b:0;--u-b:calc(26 + 3*var(--b-egg,0) + 8*var(--b-more,0) + 2*var(--b-greens,0) + 2*var(--b-noodle,0));--q-t:0;--u-t:calc(28 + 3*var(--t-egg,0) + 8*var(--t-more,0) + 2*var(--t-greens,0) + 2*var(--t-noodle,0));--q-c:0;--u-c:calc(18 + 3*var(--c-egg,0) + 8*var(--c-more,0) + 2*var(--c-greens,0) + 2*var(--c-noodle,0));--q-s:0;--u-s:calc(14 + 3*var(--s-egg,0) + 8*var(--s-more,0) + 2*var(--s-greens,0) + 2*var(--s-noodle,0));--q-z:0;--u-z:calc(19 + 3*var(--z-egg,0) + 8*var(--z-more,0) + 2*var(--z-greens,0) + 2*var(--z-noodle,0));--cuc:0;--tof:0;--soy:0;--u:0;--uq:0;
+--n:calc(var(--q-b) + var(--q-t) + var(--q-c) + var(--q-s) + var(--q-z) + var(--cuc) + var(--tof) + var(--soy));
+--s:calc(var(--q-b)*var(--u-b) + var(--q-t)*var(--u-t) + var(--q-c)*var(--u-c) + var(--q-s)*var(--u-s) + var(--q-z)*var(--u-z) + 8*var(--cuc) + 6*var(--tof) + 5*var(--soy));
+--t:calc(clamp(0,var(--s) - 59,1) + clamp(0,var(--s) - 98,1));
+counter-reset:u var(--u) uq var(--uq) n var(--n) s var(--s) t var(--t)}
+body:has(#cucumber:checked){--cuc:1}body:has(#cucumber:checked) .near .cucumber{opacity:1;transform:none}
+body:has(#tofu:checked){--tof:1}body:has(#tofu:checked) .near .tofu{opacity:1;transform:none}
+body:has(#soymilk:checked){--soy:1}body:has(#soymilk:checked) .near .soymilk{opacity:1;transform:none}
+body:has(#b0:checked):has(#t0:checked):has(#c0:checked):has(#s0:checked):has(#z0:checked):not(:has(#cucumber:checked)):not(:has(#tofu:checked)):not(:has(#soymilk:checked)) :is(.sum,.go:not(.no)){display:none}body:has(#b0:checked):has(#t0:checked):has(#c0:checked):has(#s0:checked):has(#z0:checked):not(:has(#cucumber:checked)):not(:has(#tofu:checked)):not(:has(#soymilk:checked)) .none{display:block}body:has(#b0:checked):has(#t0:checked):has(#c0:checked):has(#s0:checked):has(#z0:checked):not(:has(#cucumber:checked)):not(:has(#tofu:checked)):not(:has(#soymilk:checked)) .go.no{display:grid}

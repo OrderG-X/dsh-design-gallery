@@ -1,0 +1,231 @@
+@view-transition{navigation:auto}
+:root{color-scheme:light;--ink:#15181a;--paper:#e6e7e3;--steel:#b3b5b1;--red:#c1121c;--amber:#f2a900}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow:auto;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.35 -apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,p,ol,fieldset{margin:0;padding:0;border:0;min-width:0}
+ol{list-style:none}
+small{display:block;font-size:14px;font-weight:400;line-height:1.3}
+b,strong{font-weight:700}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.vh{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.dev{position:relative;width:480px;height:800px;margin:0 auto;overflow:hidden;background:var(--paper)}
+.v,.va,.vs,.n1.n1,.c1{display:none}
+main{position:absolute;inset:0}
+.shot{position:absolute;left:0;top:0;width:480px}
+.shot img{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+
+.top{position:absolute;z-index:3;left:0;right:0;top:0;height:46px;padding:0 4px 0 16px;display:flex;justify-content:space-between;align-items:center}
+.now{font-size:14px;line-height:20px;white-space:nowrap}
+.now b{font-size:18px}
+.top nav{display:flex;align-self:flex-start}
+.top nav a{height:56px;padding:0 14px 10px;align-items:center;font-size:18px;box-shadow:none}
+.top nav a.n0{display:flex}
+.top nav a[aria-current]{font-weight:700;background:linear-gradient(currentColor,currentColor) center 37px/36px 3px no-repeat}
+
+.btn{display:flex;align-items:center;justify-content:center;flex-direction:column;height:56px;padding:0 10px;border:3px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font-size:18px;font-weight:700;line-height:1.2;text-align:center;cursor:pointer}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.line{border-color:var(--red);color:var(--red)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:active,.key:active{transform:translateY(1px)}
+a:focus-visible,.vh:focus-visible+label,.log:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.top a:focus-visible{outline-offset:-6px}
+.alm a:focus-visible{outline-color:#fff}
+
+.sos{position:absolute;z-index:6;left:16px;right:16px;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sos .btn{font-size:20px}
+.sos .btn.line.n0{display:flex}
+#call:checked+label{background:#fff;color:var(--ink)}
+#call:checked+label .c0{display:none}
+#call:checked+label .c1{display:block;font-size:18px}
+
+.pan{position:absolute;z-index:5;left:0;right:0;top:562px;bottom:80px;display:none;flex-direction:column;justify-content:space-between;padding:14px 16px 8px;background:#fff;border-top:6px solid var(--red)}
+.pan:target{display:flex}
+.pan h2{font-size:22px;line-height:1.35}
+.pan p{font-size:16px;line-height:1.4}
+.pan .two{display:flex;gap:20px}
+.pan .two .btn{flex:1}
+.p1 .pan{top:536px}
+.p2 .pan.alm,.p3 .pan.alm{top:546px}
+.pan.alm{background:var(--red);color:#fff}
+.pan.alm .btn{border-color:#fff}
+body:has(.pan:target) :is(.low,.side,.air){visibility:hidden}
+body:has(:is(#alarm,#reset):target) .va{display:revert}
+body:has(:is(#alarm,#reset):target) .n1.n1{display:flex}
+body:has(:is(#alarm,#reset):target) .n0.n0.n0{display:none}
+
+.keys{display:flex;gap:8px}
+.key{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:56px;border:2px solid var(--ink);border-radius:4px;font-size:16px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer}
+.vh:checked+.key{background:var(--ink);color:#fff}
+
+
+.p1 .shot{height:536px}
+.p1 .say{position:absolute;left:16px;right:16px;top:62px}
+.p1 h1{font-size:38px;line-height:46px;font-weight:700;letter-spacing:-.5px;white-space:nowrap}
+.p1 .say p{font-size:17px;line-height:26px;font-weight:500;white-space:nowrap}
+.glass{position:absolute;left:58.8px;top:165.6px;width:250.0px;height:250.8px;color:#fff}
+.glass>div{position:absolute;inset:0;padding:18px 18px 0}
+.seats{display:flex;justify-content:space-between}
+.seats i{width:11px;height:11px;border-radius:50%;border:1.5px solid #8d8f8c}
+.seats .on{background:#fff;border-color:#fff}
+.seats .me{background:#38d983;border-color:#38d983}
+.cnt{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:14px}
+.cnt b{font-size:18px}
+.lst{display:block;margin-top:3px;font-size:14px}
+.big{position:absolute;left:50%;top:144px;transform:translate(-50%,-50%);color:#ffb41f;font-size:104px;font-weight:700;line-height:1}
+svg.big{width:84px;height:84px}
+.glass .va .big{color:#ff5a55}
+.rim{position:absolute;left:4.9px;top:4.9px;width:240.2px;height:241.0px;border:5px solid #ff3b34}
+.plate{position:absolute;left:43px;top:448px;color:#fff;font-size:14px;line-height:20px}
+.plate svg{height:38px;margin:0 0 3px -3px}
+.air{position:absolute;left:16px;right:16px;top:544px}
+.pt{display:flex;justify-content:space-between;align-items:flex-end;line-height:1.1}
+.pt b{font-size:30px;letter-spacing:-.5px}
+.pt .ok{text-align:right;font-weight:700}
+.bar{width:448px;height:8px;margin:5px 0 6px}
+.bar .tr{fill:#bcbeb9}
+.tri{display:flex;justify-content:space-between}
+.tri b{display:block;font-size:17px;line-height:20px}
+.tri small{line-height:16px}
+.p1 .keys{position:absolute;left:16px;right:16px;top:660px}
+
+
+.p2 .top{background:var(--paper)}
+.p2 .shot{height:592px}
+.sign{position:absolute;left:112px;width:256px;top:60px}
+.sign>div{height:74px;padding:7px 4px 0;border-radius:3px;background:#fff;text-align:center;white-space:nowrap}
+.sign h1{font-size:28px;line-height:34px;font-weight:700}
+.sign h1.cd{display:flex;justify-content:center;align-items:baseline;gap:8px;font-size:20px;line-height:38px;margin:-3px 0 -1px}
+.sign .cd b{font-size:46px;letter-spacing:-1px}
+.sign p{font-size:16px;line-height:24px}
+.sign .vs{background:var(--red);color:#fff}
+.door{position:absolute;top:84px;width:76px}
+.da{left:12px}.db{right:12px}
+.door>div{position:relative;height:58px;padding:7px 0 0 9px;border-radius:3px;font-size:16px;line-height:20px}
+.door b{display:block;font-size:20px;line-height:26px}
+.door svg{position:absolute;right:8px;top:8px;width:17px;height:17px}
+.door .op{background:#fff}
+.door .cl{background:var(--ink);color:#fff}
+.door .un{background:#fff;color:var(--red)}
+.door .un b{font-size:18px}
+.side{position:absolute;bottom:216px;width:76px;padding:4px 0 5px;border-radius:3px;background:#fff;font-size:14px;line-height:18px;text-align:center}
+.side b{display:block;font-size:17px;line-height:20px}
+.sa{left:12px}.sb{right:12px}
+.wind{position:absolute;left:0;top:0;width:480px;height:592px}
+.wind{filter:blur(1px)}
+.wind path{animation:puff .9s ease-in-out infinite alternate}
+.wind path:nth-child(2n){animation-delay:-.3s}
+.wind path:nth-child(3n){animation-delay:-.6s}
+@keyframes puff{from{opacity:.55}to{opacity:1}}
+.steps{position:absolute;left:16px;right:16px;top:600px;display:grid;grid-template-columns:62px 50px 1fr 62px 50px;gap:6px}
+.d-in.d-in,.d-out.d-out{display:none}
+.blow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-radius:4px;overflow:hidden}
+.blow::after{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:4px;pointer-events:none}
+.blow .vh:focus-visible+.key{outline-offset:-5px}
+.blow .key{height:56px;border:0;border-radius:0;padding-bottom:8px}
+.blow::before{content:"";position:absolute;left:12.5%;right:12.5%;bottom:7px;height:4px;background:#bcbeb9}
+.run{position:absolute;left:12.5%;bottom:7px;height:4px;background:var(--amber);transition:width .35s}
+.skip{display:flex;align-items:center;justify-content:center;font-size:16px}
+.who{position:absolute;left:16px;right:16px;top:662px;display:flex;justify-content:space-between;align-items:center}
+.who .keys{gap:8px}
+.who .key{flex:0 0 160px}
+.cn{font-size:14px;line-height:20px;text-align:right}
+.cn b{display:block;font-size:20px;line-height:26px}
+
+
+.p3 .shot{height:340px}
+.p3 .shot img{opacity:1;visibility:visible}
+.p3 .say{position:absolute;left:16px;top:58px}
+.p3 h1{font-size:26px;line-height:32px;font-weight:700;white-space:nowrap}
+.p3 .say p{font-size:15px;line-height:22px;white-space:nowrap}
+.hk{position:absolute;top:118px;width:38.7px;height:222px;padding-top:26px;display:flex;flex-direction:column;align-items:center;font-size:14px;line-height:17px;letter-spacing:-.4px;white-space:nowrap;cursor:pointer}
+.hk b{writing-mode:vertical-rl;margin-bottom:8px;font-size:23px;line-height:26px;letter-spacing:3px}
+.hk i{position:absolute;left:3px;right:3px;bottom:0;height:6px;background:var(--amber);opacity:0}
+.back{position:absolute;right:16px;top:58px;height:56px;font-size:16px}
+.flt{position:absolute;left:16px;right:16px;top:348px}
+.log{position:absolute;left:0;right:0;top:410px;bottom:80px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y proximity;border-top:2px solid var(--ink)}
+.log::-webkit-scrollbar{width:6px}
+.log::-webkit-scrollbar-thumb{background:var(--ink)}
+.r{scroll-snap-align:start;border-bottom:1px solid #b4b6b1}
+.r label,.r div{display:grid;grid-template-columns:64px 1fr 62px 84px;align-items:center;width:464px;height:60.6px;padding-left:16px}
+.r label{cursor:pointer}
+.t{font-size:18px}
+.n b{font-size:17px}
+.h{font-size:14px}
+.d{text-align:right}
+.d b{font-size:17px}
+.no .d b{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.end{padding:16px;font-size:15px}
+.empty{display:none;position:absolute;left:16px;top:434px;font-size:17px}
+body.p3:has(.pan:target) .log{bottom:264.8px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}@view-transition{navigation:none}}
+body:not(:has(:is(#alarm,#reset):target)):has(#s-wait:checked) .v-wait{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#s-wait:checked) .i-wait{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#s-ok:checked) .v-ok{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#s-ok:checked) .i-ok{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#s-no:checked) .v-no{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#s-no:checked) .i-no{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#s-full:checked) .v-full{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#s-full:checked) .i-full{opacity:1;visibility:visible}
+body.p1:has(:is(#alarm,#reset):target) .i-stop{opacity:1;visibility:visible}
+body:has(#dir-in:checked) .d-in.d-in{display:grid}body:has(#dir-in:checked) .v-dir-in{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#i1:checked) .v-i1{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#i1:checked) .i-in-1{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#i2:checked) .v-i2{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#i2:checked) .i-in-2{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#t0:checked) .v-t0{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#t0:checked) .i-in-3{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#t5:checked) .v-t5{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#t5:checked) .i-in-3{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#t10:checked) .v-t10{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#t10:checked) .i-in-3{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#t15:checked) .v-t15{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#t15:checked) .i-in-3{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#i4:checked) .v-i4{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#i4:checked) .i-in-4{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#i5:checked) .v-i5{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-in:checked):has(#i5:checked) .i-none{opacity:1;visibility:visible}
+body:has(:is(#alarm,#reset):target):has(#dir-in:checked):has(:is(#i1,#i2,#t0,#t5,#t10,#t15,#i4):checked) .va-in{display:block}body:has(:is(#alarm,#reset):target):has(#dir-in:checked):has(:is(#i1,#i2,#t0,#t5,#t10,#t15,#i4):checked) .i-red-in{opacity:1;visibility:visible}body:has(:is(#alarm,#reset):target):has(#dir-in:checked):has(#i5:checked) .va-no{display:block}body:has(:is(#alarm,#reset):target):has(#dir-in:checked):has(#i5:checked) .i-red-none{opacity:1;visibility:visible}
+body:has(#dir-out:checked) .d-out.d-out{display:grid}body:has(#dir-out:checked) .v-dir-out{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-out:checked):has(#o1:checked) .v-o1{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-out:checked):has(#o1:checked) .i-out-1{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-out:checked):has(#o2:checked) .v-o2{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-out:checked):has(#o2:checked) .i-out-2{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-out:checked):has(#o3:checked) .v-o3{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-out:checked):has(#o3:checked) .i-out-3{opacity:1;visibility:visible}
+body:not(:has(:is(#alarm,#reset):target)):has(#dir-out:checked):has(#o4:checked) .v-o4{display:revert}body:not(:has(:is(#alarm,#reset):target)):has(#dir-out:checked):has(#o4:checked) .i-none{opacity:1;visibility:visible}
+body:has(:is(#alarm,#reset):target):has(#dir-out:checked):has(:is(#o1,#o2,#o3):checked) .va-out{display:block}body:has(:is(#alarm,#reset):target):has(#dir-out:checked):has(:is(#o1,#o2,#o3):checked) .i-red-out{opacity:1;visibility:visible}body:has(:is(#alarm,#reset):target):has(#dir-out:checked):has(#o4:checked) .va-no{display:block}body:has(:is(#alarm,#reset):target):has(#dir-out:checked):has(#o4:checked) .i-red-none{opacity:1;visibility:visible}
+.va-5{display:none}body:has(#dir-out:checked):has(#o4:checked) .va-5{display:inline}body:has(#dir-out:checked):has(#o4:checked) .va-6{display:none}
+body:has(#t0:checked) .run{width:0%}
+body:has(#t5:checked) .run{width:25%}
+body:has(#t10:checked) .run{width:50%}
+body:has(#t15:checked) .run{width:75%}
+body:has(:is(#i4,#i5):checked) .run{width:75%}
+.k1{left:7.62px}
+.k2{left:46.18px}
+.k3{left:84.74px}
+.k4{left:123.57px}
+.k5{left:162.40px}
+.k6{left:201.23px}
+.k7{left:240.07px}
+.k8{left:278.63px}
+.k9{left:317.19px}
+.k10{left:356.02px}
+.k11{left:394.85px}
+.k12{left:433.41px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p0:checked) .say .v-p0,body:not(:has(:is(#alarm,#reset):target)):has(#p0:checked) .key .v-p0,body:not(:has(:is(#alarm,#reset):target)):has(#p0:checked) .empty .v-p0{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p1:checked) .say .v-p1,body:not(:has(:is(#alarm,#reset):target)):has(#p1:checked) .key .v-p1,body:not(:has(:is(#alarm,#reset):target)):has(#p1:checked) .empty .v-p1{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p1:checked) .r:not(.p1){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p1:checked) .k1 i{opacity:1}body:has(#p1:focus-visible) .k1{outline:3px solid #0b5cad;outline-offset:-3px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p2:checked) .say .v-p2,body:not(:has(:is(#alarm,#reset):target)):has(#p2:checked) .key .v-p2,body:not(:has(:is(#alarm,#reset):target)):has(#p2:checked) .empty .v-p2{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p2:checked) .r:not(.p2){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p2:checked) .k2 i{opacity:1}body:has(#p2:focus-visible) .k2{outline:3px solid #0b5cad;outline-offset:-3px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p3:checked) .say .v-p3,body:not(:has(:is(#alarm,#reset):target)):has(#p3:checked) .key .v-p3,body:not(:has(:is(#alarm,#reset):target)):has(#p3:checked) .empty .v-p3{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p3:checked) .r:not(.p3){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p3:checked) .k3 i{opacity:1}body:has(#p3:focus-visible) .k3{outline:3px solid #0b5cad;outline-offset:-3px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p4:checked) .say .v-p4,body:not(:has(:is(#alarm,#reset):target)):has(#p4:checked) .key .v-p4,body:not(:has(:is(#alarm,#reset):target)):has(#p4:checked) .empty .v-p4{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p4:checked) .r:not(.p4){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p4:checked) .k4 i{opacity:1}body:has(#p4:focus-visible) .k4{outline:3px solid #0b5cad;outline-offset:-3px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p5:checked) .say .v-p5,body:not(:has(:is(#alarm,#reset):target)):has(#p5:checked) .key .v-p5,body:not(:has(:is(#alarm,#reset):target)):has(#p5:checked) .empty .v-p5{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p5:checked) .r:not(.p5){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p5:checked) .k5 i{opacity:1}body:has(#p5:focus-visible) .k5{outline:3px solid #0b5cad;outline-offset:-3px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p6:checked) .say .v-p6,body:not(:has(:is(#alarm,#reset):target)):has(#p6:checked) .key .v-p6,body:not(:has(:is(#alarm,#reset):target)):has(#p6:checked) .empty .v-p6{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p6:checked) .r:not(.p6){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p6:checked) .k6 i{opacity:1}body:has(#p6:focus-visible) .k6{outline:3px solid #0b5cad;outline-offset:-3px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p7:checked) .say .v-p7,body:not(:has(:is(#alarm,#reset):target)):has(#p7:checked) .key .v-p7,body:not(:has(:is(#alarm,#reset):target)):has(#p7:checked) .empty .v-p7{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p7:checked) .r:not(.p7){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p7:checked) .k7 i{opacity:1}body:has(#p7:focus-visible) .k7{outline:3px solid #0b5cad;outline-offset:-3px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p8:checked) .say .v-p8,body:not(:has(:is(#alarm,#reset):target)):has(#p8:checked) .key .v-p8,body:not(:has(:is(#alarm,#reset):target)):has(#p8:checked) .empty .v-p8{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p8:checked) .r:not(.p8){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p8:checked) .k8 i{opacity:1}body:has(#p8:focus-visible) .k8{outline:3px solid #0b5cad;outline-offset:-3px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p9:checked) .say .v-p9,body:not(:has(:is(#alarm,#reset):target)):has(#p9:checked) .key .v-p9,body:not(:has(:is(#alarm,#reset):target)):has(#p9:checked) .empty .v-p9{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p9:checked) .r:not(.p9){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p9:checked) .k9 i{opacity:1}body:has(#p9:focus-visible) .k9{outline:3px solid #0b5cad;outline-offset:-3px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p10:checked) .say .v-p10,body:not(:has(:is(#alarm,#reset):target)):has(#p10:checked) .key .v-p10,body:not(:has(:is(#alarm,#reset):target)):has(#p10:checked) .empty .v-p10{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p10:checked) .r:not(.p10){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p10:checked) .k10 i{opacity:1}body:has(#p10:focus-visible) .k10{outline:3px solid #0b5cad;outline-offset:-3px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p11:checked) .say .v-p11,body:not(:has(:is(#alarm,#reset):target)):has(#p11:checked) .key .v-p11,body:not(:has(:is(#alarm,#reset):target)):has(#p11:checked) .empty .v-p11{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p11:checked) .r:not(.p11){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p11:checked) .k11 i{opacity:1}body:has(#p11:focus-visible) .k11{outline:3px solid #0b5cad;outline-offset:-3px}
+body:not(:has(:is(#alarm,#reset):target)):has(#p12:checked) .say .v-p12,body:not(:has(:is(#alarm,#reset):target)):has(#p12:checked) .key .v-p12,body:not(:has(:is(#alarm,#reset):target)):has(#p12:checked) .empty .v-p12{display:revert}
+body:not(:has(:is(#alarm,#reset):target)):has(#p12:checked) .r:not(.p12){display:none}body:not(:has(:is(#alarm,#reset):target)):has(#p12:checked) .k12 i{opacity:1}body:has(#p12:focus-visible) .k12{outline:3px solid #0b5cad;outline-offset:-3px}
+body:has(#f-in:checked) .r:not(.in){display:none}
+body:has(#f-out:checked) .r:not(.out){display:none}
+body:has(#f-no:checked) .r:not(.no){display:none}
+body:has(#p0:checked) .back{display:none}body:not(:has(#p0:checked)) .end,body:has(#f-no:checked) .end{display:none}body:not(:has(:is(#alarm,#reset):target)):has(#f-no:checked):not(:has(#p0:checked)) .empty{display:block}body.p3:has(:is(#alarm,#reset):target) .key .v-p0{display:revert}body.p3:has(:is(#alarm,#reset):target) .back{display:none}body.p3:has(:is(#alarm,#reset):target) :is(.hk,.r label){pointer-events:none}body.p3:has(#p0:focus-visible) .shot::after{content:"";position:absolute;inset:112px 4px 2px;border:3px solid #0b5cad}

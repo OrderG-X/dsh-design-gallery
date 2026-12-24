@@ -1,70 +1,101 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=480,initial-scale=1">
+<meta name="viewport" content="width=480">
+<meta name="color-scheme" content="dark">
 <meta name="dsh-design" content="embedded 480x320">
 <title>调平移动 · 刻核 CoreBox X4</title>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="hmi.css">
 </head>
 <body>
-<div class="hmi">
-  <header class="top">
-    <div class="top-l"><b>CoreBox X4</b><span class="state"><i class="dot"></i><span data-var="print_state">打印中</span></span></div>
-    <div class="top-r"><span class="meta">喷嘴 <b class="num" data-var="nozzle_temp">220</b>℃ · 热床 <b class="num" data-var="bed_temp">60</b>℃</span><b class="num" data-var="clock">14:32</b></div>
-  </header>
-  <main class="main level">
-    <section class="card mesh-card">
-      <div class="mesh-h">
-        <b>热床网格 5×5</b>
-        <span class="keys"><span class="key"><i class="m-lo"></i>低</span><span class="key"><i class="m-ok"></i>平</span><span class="key"><i class="m-hi"></i>高</span></span>
-      </div>
-      <div class="mesh">
-        <span class="m-lo" data-var="mesh_r1c1">-0.08</span><span class="m-lo" data-var="mesh_r1c2">-0.05</span><span class="m-lo" data-var="mesh_r1c3">-0.03</span><span class="m-ok" data-var="mesh_r1c4">-0.01</span><span class="m-ok" data-var="mesh_r1c5">+0.02</span>
-        <span class="m-lo" data-var="mesh_r2c1">-0.06</span><span class="m-lo" data-var="mesh_r2c2">-0.03</span><span class="m-ok" data-var="mesh_r2c3">-0.01</span><span class="m-ok" data-var="mesh_r2c4">+0.01</span><span class="m-hi" data-var="mesh_r2c5">+0.03</span>
-        <span class="m-lo" data-var="mesh_r3c1">-0.04</span><span class="m-ok" data-var="mesh_r3c2">-0.01</span><span class="m-ok" data-var="mesh_r3c3">0.00</span><span class="m-ok" data-var="mesh_r3c4">+0.02</span><span class="m-hi" data-var="mesh_r3c5">+0.04</span>
-        <span class="m-ok" data-var="mesh_r4c1">-0.02</span><span class="m-ok" data-var="mesh_r4c2">+0.01</span><span class="m-ok" data-var="mesh_r4c3">+0.02</span><span class="m-hi" data-var="mesh_r4c4">+0.04</span><span class="m-hi" data-var="mesh_r4c5">+0.06</span>
-        <span class="m-ok" data-var="mesh_r5c1">0.00</span><span class="m-ok" data-var="mesh_r5c2">+0.02</span><span class="m-hi" data-var="mesh_r5c3">+0.03</span><span class="m-hi" data-var="mesh_r5c4">+0.05</span><span class="m-hi" data-var="mesh_r5c5">+0.07</span>
-      </div>
-      <div class="mesh-sum">
-        <div><span class="lbl">范围</span><b class="num" data-var="mesh_range">0.15 mm</b></div>
-        <div><span class="lbl">Z 偏移</span><b class="num" data-var="z_offset">-0.04 mm</b></div>
-        <div><span class="lbl">自动补偿</span><b class="on" data-var="mesh_comp">开</b></div>
-      </div>
-    </section>
-    <section class="jog-col">
-      <div class="card coords">
-        <span class="co"><span class="lbl">X</span><b class="num" data-var="pos_x">128.0</b></span>
-        <span class="co"><span class="lbl">Y</span><b class="num" data-var="pos_y">128.0</b></span>
-        <span class="co"><span class="lbl">Z</span><b class="num" data-var="pos_z">30.0</b></span>
-      </div>
-      <div class="jog">
-        <div class="pad">
-          <div class="lock-tag" data-var="jog_lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.2" y="5.5" width="7.6" height="5.3" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>已锁</span></div>
-          <button class="btn yp" type="button" disabled>Y+</button>
-          <button class="btn xm" type="button" disabled>X-</button>
-          <button class="btn home" type="button" disabled>归零</button>
-          <button class="btn xp" type="button" disabled>X+</button>
-          <button class="btn ym" type="button" disabled>Y-</button>
-        </div>
-        <div class="zcol">
-          <button class="btn" type="button" disabled><b>Z+</b><span>抬升</span></button>
-          <button class="btn" type="button" disabled><b>Z-</b><span>下降</span></button>
-        </div>
-      </div>
-      <div class="steps">
-        <button class="btn" type="button" disabled>1 mm</button>
-        <button class="btn on" type="button" disabled>10 mm</button>
-        <button class="btn" type="button" disabled>50 mm</button>
-      </div>
-    </section>
-  </main>
-  <nav class="tabs">
-    <a class="tab" href="01-print.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 4.5v7L8 14.5 2 11.5v-7zM2 4.5l6 3 6-3M8 7.5v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>打印监控</a>
-    <a class="tab" href="02-thermal.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.6V3a1.5 1.5 0 0 1 3 0v6.6a3 3 0 1 1-3 0z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>温控耗材</a>
-    <a class="tab on" href="03-leveling.html" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2zM6 2v12M10 2v12M2 6h12M2 10h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>调平移动</a>
-  </nav>
+<main class="hmi level">
+<h1 class="vh">调平移动</h1>
+<img class="full flat" src="assets/bed-flat.webp" width="480" height="320" alt="">
+<img class="full steps" src="assets/bed-steps.webp" width="480" height="320" alt="热床高低图，左后角最低，右前角最高">
+<input class="vh" type="radio" name="view" id="v-look" aria-label="看高低" checked><input class="vh" type="radio" name="view" id="v-move" aria-label="挪喷嘴">
+<div class="look">
+<fieldset class="pts"><legend class="vh">测高点</legend>
+<input class="vh" type="radio" name="pt" id="p11" aria-label="左后角，−0.08 毫米"><label for="p11" style="left:33.9px;top:31.9px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p12" aria-label="从里数第 1 排，左起第 2 个，−0.05 毫米"><label for="p12" style="left:87.4px;top:31.9px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p13" aria-label="从里数第 1 排，左起第 3 个，−0.03 毫米"><label for="p13" style="left:141.0px;top:31.9px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p14" aria-label="从里数第 1 排，左起第 4 个，−0.01 毫米"><label for="p14" style="left:194.6px;top:31.9px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p15" aria-label="右后角，+0.02 毫米"><label for="p15" style="left:248.1px;top:31.9px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p21" aria-label="从里数第 2 排，左起第 1 个，−0.06 毫米"><label for="p21" style="left:33.9px;top:85.4px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p22" aria-label="从里数第 2 排，左起第 2 个，−0.03 毫米"><label for="p22" style="left:87.4px;top:85.4px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p23" aria-label="从里数第 2 排，左起第 3 个，−0.01 毫米"><label for="p23" style="left:141.0px;top:85.4px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p24" aria-label="从里数第 2 排，左起第 4 个，+0.01 毫米"><label for="p24" style="left:194.6px;top:85.4px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p25" aria-label="从里数第 2 排，左起第 5 个，+0.03 毫米"><label for="p25" style="left:248.1px;top:85.4px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p31" aria-label="从里数第 3 排，左起第 1 个，−0.04 毫米"><label for="p31" style="left:33.9px;top:139.0px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p32" aria-label="从里数第 3 排，左起第 2 个，−0.01 毫米"><label for="p32" style="left:87.4px;top:139.0px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p33" aria-label="正中间，0.00 毫米"><label for="p33" style="left:141.0px;top:139.0px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p34" aria-label="从里数第 3 排，左起第 4 个，+0.02 毫米"><label for="p34" style="left:194.6px;top:139.0px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p35" aria-label="从里数第 3 排，左起第 5 个，+0.04 毫米"><label for="p35" style="left:248.1px;top:139.0px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p41" aria-label="从里数第 4 排，左起第 1 个，−0.02 毫米"><label for="p41" style="left:33.9px;top:192.6px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p42" aria-label="从里数第 4 排，左起第 2 个，+0.01 毫米"><label for="p42" style="left:87.4px;top:192.6px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p43" aria-label="从里数第 4 排，左起第 3 个，+0.02 毫米"><label for="p43" style="left:141.0px;top:192.6px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p44" aria-label="从里数第 4 排，左起第 4 个，+0.04 毫米"><label for="p44" style="left:194.6px;top:192.6px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p45" aria-label="从里数第 4 排，左起第 5 个，+0.06 毫米"><label for="p45" style="left:248.1px;top:192.6px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p51" aria-label="左前角，0.00 毫米"><label for="p51" style="left:33.9px;top:246.1px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p52" aria-label="从里数第 5 排，左起第 2 个，+0.02 毫米"><label for="p52" style="left:87.4px;top:246.1px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p53" aria-label="从里数第 5 排，左起第 3 个，+0.03 毫米"><label for="p53" style="left:141.0px;top:246.1px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p54" aria-label="从里数第 5 排，左起第 4 个，+0.05 毫米"><label for="p54" style="left:194.6px;top:246.1px"><i></i></label>
+<input class="vh" type="radio" name="pt" id="p55" aria-label="右前角，+0.07 毫米" checked><label for="p55" style="left:248.1px;top:246.1px"><i></i></label>
+</fieldset>
+<div class="side"><div class="pt p11"><p class="big">−0.08</p><p class="u">毫米，比正中间低</p><p class="v">左后角</p></div>
+<div class="pt p12"><p class="big">−0.05</p><p class="u">毫米，比正中间低</p><p class="v">从里数第 1 排，左起第 2 个</p></div>
+<div class="pt p13"><p class="big">−0.03</p><p class="u">毫米，比正中间低</p><p class="v">从里数第 1 排，左起第 3 个</p></div>
+<div class="pt p14"><p class="big">−0.01</p><p class="u">毫米，比正中间低</p><p class="v">从里数第 1 排，左起第 4 个</p></div>
+<div class="pt p15"><p class="big">+0.02</p><p class="u">毫米，比正中间高</p><p class="v">右后角</p></div>
+<div class="pt p21"><p class="big">−0.06</p><p class="u">毫米，比正中间低</p><p class="v">从里数第 2 排，左起第 1 个</p></div>
+<div class="pt p22"><p class="big">−0.03</p><p class="u">毫米，比正中间低</p><p class="v">从里数第 2 排，左起第 2 个</p></div>
+<div class="pt p23"><p class="big">−0.01</p><p class="u">毫米，比正中间低</p><p class="v">从里数第 2 排，左起第 3 个</p></div>
+<div class="pt p24"><p class="big">+0.01</p><p class="u">毫米，比正中间高</p><p class="v">从里数第 2 排，左起第 4 个</p></div>
+<div class="pt p25"><p class="big">+0.03</p><p class="u">毫米，比正中间高</p><p class="v">从里数第 2 排，左起第 5 个</p></div>
+<div class="pt p31"><p class="big">−0.04</p><p class="u">毫米，比正中间低</p><p class="v">从里数第 3 排，左起第 1 个</p></div>
+<div class="pt p32"><p class="big">−0.01</p><p class="u">毫米，比正中间低</p><p class="v">从里数第 3 排，左起第 2 个</p></div>
+<div class="pt p33"><p class="big">0.00</p><p class="u">毫米，拿它当零点</p><p class="v">正中间</p></div>
+<div class="pt p34"><p class="big">+0.02</p><p class="u">毫米，比正中间高</p><p class="v">从里数第 3 排，左起第 4 个</p></div>
+<div class="pt p35"><p class="big">+0.04</p><p class="u">毫米，比正中间高</p><p class="v">从里数第 3 排，左起第 5 个</p></div>
+<div class="pt p41"><p class="big">−0.02</p><p class="u">毫米，比正中间低</p><p class="v">从里数第 4 排，左起第 1 个</p></div>
+<div class="pt p42"><p class="big">+0.01</p><p class="u">毫米，比正中间高</p><p class="v">从里数第 4 排，左起第 2 个</p></div>
+<div class="pt p43"><p class="big">+0.02</p><p class="u">毫米，比正中间高</p><p class="v">从里数第 4 排，左起第 3 个</p></div>
+<div class="pt p44"><p class="big">+0.04</p><p class="u">毫米，比正中间高</p><p class="v">从里数第 4 排，左起第 4 个</p></div>
+<div class="pt p45"><p class="big">+0.06</p><p class="u">毫米，比正中间高</p><p class="v">从里数第 4 排，左起第 5 个</p></div>
+<div class="pt p51"><p class="big">0.00</p><p class="u">毫米，跟正中间一样平</p><p class="v">左前角</p></div>
+<div class="pt p52"><p class="big">+0.02</p><p class="u">毫米，比正中间高</p><p class="v">从里数第 5 排，左起第 2 个</p></div>
+<div class="pt p53"><p class="big">+0.03</p><p class="u">毫米，比正中间高</p><p class="v">从里数第 5 排，左起第 3 个</p></div>
+<div class="pt p54"><p class="big">+0.05</p><p class="u">毫米，比正中间高</p><p class="v">从里数第 5 排，左起第 4 个</p></div>
+<div class="pt p55"><p class="big">+0.07</p><p class="u">毫米，比正中间高</p><p class="v">右前角</p></div>
+<div class="sum"><p>越亮的地方越高</p><p>一层台阶约 0.03 毫米</p><p>高低差 0.15 毫米</p><p>Z 偏移 −0.04 毫米</p><p>自动补偿开着</p></div></div>
 </div>
+<div class="move">
+<div class="in-run in-ask-run"><img class="onbed" src="assets/top-48.webp" width="169" height="90.5" style="left:56.6px;top:93.9px" alt="床上的件，从上往下看"><div class="cross " style="--nx:105.3px;--ny:139.0px"><i></i></div><span class="arw off" style="left:141.0px;top:34.9px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 19l9-9 9 9z"/></svg></span><span class="arw off" style="left:36.9px;top:139.0px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M19 5l-9 9 9 9z"/></svg></span><span class="arw off" style="left:245.1px;top:139.0px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5l9 9-9 9z"/></svg></span><span class="arw off" style="left:141.0px;top:238.1px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9l9 9 9-9z"/></svg></span></div>
+<div class="in-pause in-ask-pause"><img class="onbed" src="assets/top-48.webp" width="169" height="90.5" style="left:56.6px;top:93.9px" alt="床上的件，从上往下看"><div class="cross " style="--nx:198.1px;--ny:139.0px"><i></i></div><span class="arw off" style="left:141.0px;top:34.9px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 19l9-9 9 9z"/></svg></span><span class="arw off" style="left:36.9px;top:139.0px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M19 5l-9 9 9 9z"/></svg></span><span class="arw off" style="left:245.1px;top:139.0px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5l9 9-9 9z"/></svg></span><span class="arw off" style="left:141.0px;top:238.1px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9l9 9 9-9z"/></svg></span></div>
+<div class="in-done in-ask-done"><input class="vh" type="radio" name="jx" id="x0" form="jog" aria-label="X 10"><input class="vh" type="radio" name="jx" id="x1" form="jog" aria-label="X 40"><input class="vh" type="radio" name="jx" id="x2" form="jog" aria-label="X 70"><input class="vh" type="radio" name="jx" id="x3" form="jog" aria-label="X 100"><input class="vh" type="radio" name="jx" id="x4" form="jog" aria-label="X 130" checked><input class="vh" type="radio" name="jy" id="y4" form="jog" aria-label="Y 130" checked><input class="vh" type="radio" name="jy" id="y3" form="jog" aria-label="Y 100"><input class="vh" type="radio" name="jy" id="y2" form="jog" aria-label="Y 70"><input class="vh" type="radio" name="jy" id="y1" form="jog" aria-label="Y 40"><input class="vh" type="radio" name="jy" id="y0" form="jog" aria-label="Y 10"><input class="vh" type="radio" name="jz" id="z0" form="jog" aria-label="Z 72.4" checked><input class="vh" type="radio" name="jz" id="z1" form="jog" aria-label="Z 82.4"><input class="vh" type="radio" name="jz" id="z2" form="jog" aria-label="Z 92.4"><img class="onbed" src="assets/top-100.webp" width="169" height="90.5" style="left:56.6px;top:93.9px" alt="床上的件，从上往下看"><div class="cross"><i></i></div><label class="arw ax0" for="x1" style="left:245.1px;top:139.0px" aria-label="往右"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5l9 9-9 9z"/></svg></label><label class="arw ay0" for="y1" style="left:141.0px;top:34.9px" aria-label="往里"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 19l9-9 9 9z"/></svg></label><label class="arw ax1" for="x2" style="left:245.1px;top:139.0px" aria-label="往右"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5l9 9-9 9z"/></svg></label><label class="arw ay1" for="y2" style="left:141.0px;top:34.9px" aria-label="往里"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 19l9-9 9 9z"/></svg></label><label class="arw ax1" for="x0" style="left:36.9px;top:139.0px" aria-label="往左"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M19 5l-9 9 9 9z"/></svg></label><label class="arw ay1" for="y0" style="left:141.0px;top:238.1px" aria-label="往外"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9l9 9 9-9z"/></svg></label><label class="arw ax2" for="x3" style="left:245.1px;top:139.0px" aria-label="往右"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5l9 9-9 9z"/></svg></label><label class="arw ay2" for="y3" style="left:141.0px;top:34.9px" aria-label="往里"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 19l9-9 9 9z"/></svg></label><label class="arw ax2" for="x1" style="left:36.9px;top:139.0px" aria-label="往左"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M19 5l-9 9 9 9z"/></svg></label><label class="arw ay2" for="y1" style="left:141.0px;top:238.1px" aria-label="往外"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9l9 9 9-9z"/></svg></label><label class="arw ax3" for="x4" style="left:245.1px;top:139.0px" aria-label="往右"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5l9 9-9 9z"/></svg></label><label class="arw ay3" for="y4" style="left:141.0px;top:34.9px" aria-label="往里"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 19l9-9 9 9z"/></svg></label><label class="arw ax3" for="x2" style="left:36.9px;top:139.0px" aria-label="往左"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M19 5l-9 9 9 9z"/></svg></label><label class="arw ay3" for="y2" style="left:141.0px;top:238.1px" aria-label="往外"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9l9 9 9-9z"/></svg></label><label class="arw ax4" for="x3" style="left:36.9px;top:139.0px" aria-label="往左"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M19 5l-9 9 9 9z"/></svg></label><label class="arw ay4" for="y3" style="left:141.0px;top:238.1px" aria-label="往外"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9l9 9 9-9z"/></svg></label></div>
+<div class="side">
+<div class="in-run in-ask-run"><p class="big zh">锁着</p><p>件没打完，现在挪<br>喷嘴，后面的层就<br>对不上了</p><p class="v">15:50 后能挪</p><p class="pos"><span>X 50</span><span>Y 70</span><span>Z 30.0</span></p></div>
+<div class="in-pause in-ask-pause"><p class="big zh">锁着</p><p>只是暂停，现在挪<br>喷嘴，后面的层就<br>对不上了</p><p class="v">打完才能挪</p><p class="pos"><span>X 102</span><span>Y 70</span><span>Z 40.0</span></p></div>
+<form id="jog" class="in-done in-ask-done"><p class="pos"><span class="nx"></span><span class="ny"></span><span class="nz"></span></p><div class="zz z0k"><div class="two"><label class="key" for="z1">抬高</label><span class="key b no2">到底了</span></div><p>平移一下 30 毫米</p><p>升降一下 10 毫米</p><p>床上有件，别再低</p></div><div class="zz z1k"><div class="two"><label class="key" for="z2">抬高</label><label class="key" for="z0">降低</label></div><p>平移一下 30 毫米</p><p>升降一下 10 毫米</p><p>离件顶还有 20 毫米</p></div><div class="zz z2k"><div class="two"><span class="key b no2">到顶了</span><label class="key" for="z1">降低</label></div><p>平移一下 30 毫米</p><p>升降一下 10 毫米</p><p>再高就顶到头了</p></div><button class="key b" type="reset">回停靠位</button></form>
+</div>
+</div>
+<nav class="strip" aria-label="看什么"><label class="vl" for="v-look"><b>看高低</b></label><label class="vm" for="v-move"><b>挪喷嘴</b></label><i id="run" hidden></i><a class="tr in-run in-ask-run in-done in-ask-done" href="#run"><b>48%</b><span>14:32</span></a><a class="tr in-pause in-ask-pause" href="#pause"><b>48%</b><span>14:32</span></a><i id="done" hidden></i><a class="td" href="#done"><b>100%</b><span>15:50</span></a></nav>
+<i id="x-pause"></i><i id="x-done"></i>
+<a class="stop in-run" href="#ask-run">急停</a>
+<div class="band q in-ask-run"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 150 层。</p></div>
+<i id="ask-run" hidden></i><a class="no in-ask-run" href="#run">不停</a>
+<a class="stop sure in-ask-run" href="01-print.html#off-x-48">确定<br>急停</a>
+<i id="pause" hidden></i><a class="stop in-pause" href="#ask-pause">急停</a>
+<div class="band q in-ask-pause"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 150 层。</p></div>
+<i id="ask-pause" hidden></i><a class="no in-ask-pause" href="#pause">不停</a>
+<a class="stop sure in-ask-pause" href="01-print.html#offp-x-48">确定<br>急停</a>
+<a class="stop in-done" href="#ask-done">急停</a>
+<div class="band q in-ask-done"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件已经打完，不受影响。</p></div>
+<i id="ask-done" hidden></i><a class="no in-ask-done" href="#done">不停</a>
+<a class="stop sure in-ask-done" href="01-print.html#off-x-100">确定<br>急停</a>
+<nav class="rail nav-run" aria-label="换屏"><a href="01-print.html">打印</a><a href="02-thermal.html">耗材</a><b aria-current="page">调平</b></nav>
+<nav class="rail nav-pause" aria-label="换屏"><a href="01-print.html#pause-x-48">打印</a><a href="02-thermal.html#x-pause">耗材</a><b aria-current="page">调平</b></nav>
+<nav class="rail nav-done" aria-label="换屏"><a href="01-print.html#run-x-100">打印</a><a href="02-thermal.html#x-done">耗材</a><b aria-current="page">调平</b></nav>
+</main>
 </body>
 </html>

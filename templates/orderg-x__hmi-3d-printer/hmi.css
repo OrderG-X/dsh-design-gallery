@@ -1,124 +1,208 @@
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; width: 480px; height: 320px; overflow: hidden; background: var(--bg); }
-body { color: var(--text); font-family: var(--font); font-size: var(--fs-2); font-weight: var(--w-1); line-height: 18px; }
-p { margin: 0; }
-b { font-weight: var(--w-2); }
-svg { display: block; flex: none; }
-.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.lbl { font-size: var(--fs-1); line-height: 16px; color: var(--muted); }
-.big { font-size: var(--fs-4); line-height: 30px; }
+:root{color-scheme:dark;--num:"DIN Alternate","Bahnschrift","Roboto Condensed","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;overflow:auto}
+body{width:480px;height:320px;overflow:hidden;background:#0b0c0e}
+.hmi{position:relative;width:480px;height:320px;overflow:hidden;background:#0b0c0e;color:#fff;font:14px/18px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+a{color:inherit;text-decoration:none}
+label,a{cursor:pointer}
+fieldset{border:0}
+i{font-style:normal}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
+.full{position:absolute;left:0;top:0;display:block}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 
-.hmi { width: 480px; height: 320px; overflow: hidden; display: grid; grid-template-rows: 34px 242px 44px; background: var(--bg); }
+/* 右边一列：换屏在上，急停永远在右下角 */
+.rail{position:absolute;right:0;top:2px;width:66px;z-index:5;display:none}
+.rail>*{display:grid;place-items:center;height:50px;font-size:18px;font-weight:400;color:#c9cdd1}
+.rail>b{font-weight:700;color:#fff}
+.rail>b::after{content:"";position:absolute;right:0;width:4px;height:30px;background:#fff}
+.stop{position:absolute;right:8px;bottom:8px;width:60px;height:70px;z-index:9;border-radius:4px;background:#c4141b;color:#fff;font-size:20px;line-height:70px;font-weight:700;text-align:center}
+.sure{line-height:24px;padding-top:11px;box-shadow:0 0 0 3px #fff}
+.dead{background:#4a1114;color:#f3c9cb}
+.no{position:absolute;right:8px;top:100px;width:60px;height:56px;z-index:9;border-radius:4px;background:#f3f2ef;color:#111;font-size:19px;line-height:56px;font-weight:700;text-align:center}
+.key{display:block;height:50px;border-radius:4px;background:#f3f2ef;color:#111;font-size:19px;line-height:50px;font-weight:700;text-align:center;border:0;font-family:inherit;width:100%}
+.key.b{background:#3b3f45;color:#fff}
+.stop:active,.key:active,.no:active{filter:brightness(.8)}
+.big{font:700 58px/56px var(--num);letter-spacing:-1px}
+.big.zh{font:700 36px/46px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:0}
 
-.top { display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.top-l, .top-r { display: flex; align-items: center; gap: 10px; }
-.state { display: flex; align-items: center; gap: 6px; color: var(--ok); }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
-.meta { color: var(--muted); }
-.meta b { color: var(--text); }
+/* 底下一条：时刻，或者要你拿主意的话 */
+.strip{position:absolute;left:4px;bottom:0;width:392px;height:50px;z-index:4;display:flex}
+.strip>*{flex:1;height:48px;margin-top:2px;text-align:center;color:#c9cdd1;padding-top:4px}
+.strip b{display:block;font:700 18px/20px var(--num);font-weight:700}
+.strip span{display:block;font:14px/17px var(--num);font-weight:400}
+.band{position:absolute;left:12px;bottom:6px;width:392px;height:48px;z-index:4}
+.band p{font-size:15px;line-height:23px}
+.band b{font-size:18px}
 
-.main { padding: 8px; display: grid; gap: 8px; min-height: 0; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-3); }
+/* 01 打印监控 */
+.cam,.cam .case,.cam .ghost{position:absolute;left:0;top:0;width:480px;height:320px}
+.cam::after{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(90deg,rgba(6,7,9,.93) 0 88px,rgba(6,7,9,.5) 122px,rgba(6,7,9,0) 150px),linear-gradient(270deg,rgba(6,7,9,var(--rs,.9)) 0 52px,rgba(6,7,9,0) 84px),linear-gradient(0deg,rgba(6,7,9,.9) 0 44px,rgba(6,7,9,0) 64px)}
+.case{opacity:0;z-index:0;transition:opacity 0s .5s}
+.ghost{z-index:2;opacity:.13;clip-path:inset(0 0 50px 0)}
+.print:has([id$="-100"]:target,[id$="-58"]:target) .ghost{display:none}
+.beam,.head{position:absolute;left:0;top:0;z-index:3;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.beam{transform:translate(0,calc(var(--y) - 80.4px))}
+.head{width:56.5px;height:102px;transform:translate(calc(var(--x) - 28px),calc(var(--y) - 100.5px))}
+.head img{display:block;animation:sweep 2.2s ease-in-out infinite alternate}
+.print:has(:is([id^="pause-"],[id^="askp-"],[id^="offp-"]):target){--x:var(--px)!important;--y:var(--py)!important}
+.print:has(:is([id^="pause-"],[id^="askp-"],[id^="off"],[id^="warn-"],[id^="askw-"],[id$="-0"],[id$="-100"]):target) .head img{animation:none}
+.print:has([id^="off"]:target) .cam{filter:brightness(.5) saturate(.5)}
+.print:has([id^="warn"]:target,[id^="askw"]:target){--rs:.15}
+@keyframes sweep{from{transform:translateX(-24px)}to{transform:translateX(24px)}}
+.m{display:none}
+.read{position:absolute;left:12px;top:8px;width:116px;z-index:5;font-size:15px;line-height:21px}
+.read .f{font:14px/18px var(--num);color:#d5d8db}
+.read .lab{font-size:15px;line-height:20px;margin-top:10px}
+.read .end{font-size:16px;font-weight:700;line-height:22px;margin-bottom:8px}
+.read .long{margin-top:6px;line-height:22px}
+.m>.key{position:absolute;left:12px;bottom:58px;width:104px;z-index:5}
+.go{position:absolute;right:42px;top:-3px;width:104px}
+.in-warn p{line-height:46px}
+.print:has(:is([id^="ask"],[id^="off"],[id^="warn"]):target) .strip{display:none}
 
-.tabs { display: flex; gap: 8px; padding: 0 4px; background: var(--card); border-top: 1px solid var(--line); }
-.tab { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: var(--fs-2); border-top: 3px solid transparent; white-space: nowrap; }
-.tab.on { color: var(--text); font-weight: var(--w-2); border-top-color: var(--hot); background: var(--raised); }
+/* 02 温控耗材 */
+.spool{position:absolute;width:118px;height:118px;border-radius:50%;transition:scale .3s}
+.spool img{position:absolute;left:-13px;top:-13px;filter:brightness(.74);transition:filter .25s}
+.spool span{position:absolute;inset:0;display:grid;place-content:center;font:700 15px/15px var(--num);text-align:center}
+.spool small{font:700 14px/15px "PingFang SC","Microsoft YaHei",sans-serif}
+.reel{display:none;position:absolute;left:262px;top:8px;width:140px;line-height:19px}
+.reel h2{font-size:19px;line-height:26px}
+.reel .big{font-size:50px;line-height:50px}
+.reel .big i{font:700 17px/20px "PingFang SC",sans-serif;margin-left:4px;letter-spacing:0}
+.v{font-size:16px;font-weight:700;line-height:24px}
+.reel .key,.level .side .key{margin-top:8px}
+.outx,.reel:has(:checked) .in{display:none}
+.reel:has(:checked) .outx{display:block}
+.two{display:flex;gap:10px}
+.reel .two .key{font-size:17px}
+.reel:has(input:focus-visible) label.key{outline:3px solid #fff;outline-offset:2px}
+.heat{position:absolute;left:8px;bottom:4px;width:400px;height:68px}
+.heat svg{position:absolute;left:0;top:0}
+.heat{font-family:var(--num),"PingFang SC","Microsoft YaHei",sans-serif}
+.heat>div{position:absolute;left:254px;top:0;width:150px;white-space:nowrap;line-height:17px}
+.heat text{font:14px var(--num);fill:#d5d8db}
+.nz,.bd,.tg,.st{fill:none;stroke:#fff;stroke-width:2}
+.bd{stroke:#8fb9cc}.bdt{color:#a9cfe0}
+.tg{stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+.st{stroke-width:1;opacity:.45}
 
-.btn { font-family: var(--font); font-size: var(--fs-2); font-weight: var(--w-2); line-height: 18px; color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-2); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 8px; margin: 0; white-space: nowrap; }
-.btn.on { border-color: var(--hot); color: var(--hot); }
+/* 03 调平移动 */
+.steps{transition:opacity .35s}
+.level:has(#v-move:checked) .steps{opacity:0}
+.level .strip{background:none}
+.move,.level:has(#v-move:checked) .look{display:none}
+.level:has(#v-move:checked) .move{display:block}
+.pts label{position:absolute;width:52px;height:50px;margin:-25px 0 0 -26px;display:grid;place-items:center}
+.pts i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.55)}
+.pts input:checked+label i{width:18px;height:18px;box-shadow:0 0 0 3px #111}
+.pts input:focus-visible+label{outline:3px solid #fff}
+.side{position:absolute;left:284px;top:10px;width:126px;line-height:19px}
+.pt{display:none}
+.level .big{font-size:46px;line-height:48px}
+.level .big.zh{font-size:36px}
+.sum{position:absolute;top:146px;left:0;white-space:nowrap;line-height:22px}
+.cross{position:absolute;left:16px;top:14px;width:250px;height:250px;overflow:hidden}
+.cross::before,.cross::after{content:"";position:absolute;background:#fff;transition:transform .35s}
+.cross::before{left:0;top:0;width:2px;height:250px;transform:translateX(calc(var(--nx) - 17px));box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.cross::after{left:0;top:0;width:250px;height:2px;transform:translateY(calc(var(--ny) - 15px));box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.onbed{position:absolute;display:block}
+.arw{position:absolute;width:50px;height:50px;margin:-25px 0 0 -25px;display:none;place-items:center;border-radius:4px;background:#f3f2ef}
+.arw svg{fill:#111}
+.arw.off{display:grid;background:rgba(20,21,23,.85)}
+.arw.off svg{fill:#7d8287}
+.pos{display:grid;font:700 22px/24px var(--num)}
+.side div>.pos{margin-top:10px}
+.level .side .key{max-width:114px}.zz .two{width:114px}.zz p{white-space:nowrap}.zz .key{margin-top:4px}.zz .two{margin-bottom:5px}
+.cross i{position:absolute;left:-26px;top:-24px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #111;z-index:1;transform:translate(var(--nx),var(--ny));transition:transform .35s}
+.strip .tr{margin-left:24px}
+.zz{display:none}
+.level:has([name=jx]:focus-visible) [class*=" ax"],.level:has([name=jy]:focus-visible) [class*=" ay"],.level:has([name=jz]:focus-visible) .zz .two{outline:3px solid #4aa3ff;outline-offset:2px}
+.no2{font-size:15px}
+.strip label b{font:700 17px/34px "PingFang SC","Microsoft YaHei",sans-serif}
+.level:has(#v-look:checked) .vl,.level:has(#v-move:checked) .vm{color:#fff;box-shadow:inset 0 -4px #fff}
+.level:has(#v-look:focus-visible) .vl,.level:has(#v-move:focus-visible) .vm{outline:3px solid #fff;outline-offset:-3px}
 
-.bar { height: 4px; background: var(--raised); border-radius: var(--r-1); overflow: hidden; }
-.bar.thick { height: 6px; }
-.bar i { display: block; height: 100%; border-radius: var(--r-1); background: var(--muted); }
-.bar i.hot { background: var(--hot); }
-.bar i.cool { background: var(--cool); }
-.sw { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.sw.hot { background: var(--hot); }
-.sw.cool { background: var(--cool); }
-.sw.ok { background: var(--ok); }
-.sw.mute { background: var(--muted); }
-
-.print { grid-template-columns: 206px 250px; }
-.ring-card { display: flex; flex-direction: column; align-items: center; padding: 8px; }
-.ring { position: relative; width: 132px; height: 132px; margin-top: 4px; }
-.ring-c { position: absolute; left: 0; top: 0; width: 132px; height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.file { margin-top: 8px; font-size: var(--fs-1); line-height: 16px; }
-.times { margin-top: auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.times div { background: var(--raised); border-radius: var(--r-2); padding: 4px 8px; display: flex; flex-direction: column; }
-.times b { font-size: var(--fs-3); line-height: 22px; }
-
-.side { display: grid; grid-template-rows: 1fr 50px; gap: 10px; min-height: 0; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; }
-.tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-3); padding: 7px 10px; display: flex; flex-direction: column; justify-content: space-between; }
-.t-h { display: flex; align-items: center; gap: 6px; font-size: var(--fs-1); line-height: 14px; color: var(--muted); }
-.t-v { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
-.u { font-size: var(--fs-1); line-height: 14px; color: var(--muted); }
-.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.acts .btn { font-size: var(--fs-3); }
-.btn-pause { border-color: var(--hot); }
-.btn-pause svg { color: var(--hot); }
-.btn-stop { background: var(--stop-fill); border-color: var(--stop); color: var(--on-stop); }
-
-.thermal { grid-template-rows: 122px 96px; }
-.chart-card { display: flex; gap: 12px; padding: 8px; }
-.chart { width: 296px; display: flex; flex-direction: column; gap: 2px; }
-.legend { display: flex; align-items: center; gap: 12px; font-size: var(--fs-1); line-height: 16px; color: var(--muted); white-space: nowrap; }
-.lg { display: flex; align-items: center; gap: 4px; }
-.lg b { color: var(--text); }
-.plot text { font-family: var(--mono); font-size: var(--fs-1); fill: var(--muted); }
-.plot .t-hot { fill: var(--hot); }
-.plot .t-cool { fill: var(--cool); }
-.presets { flex: 1; display: flex; flex-direction: column; gap: 8px; }
-.presets .lbl { line-height: 14px; }
-.presets .btn { height: 36px; }
-
-.spools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.spool { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-3); padding: 8px; display: flex; flex-direction: column; justify-content: space-between; }
-.spool.on { border-color: var(--hot); }
-.sp-h { display: flex; align-items: center; gap: 6px; line-height: 18px; }
-.sp-h .num { margin-left: auto; }
-.cdot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--muted); display: inline-block; }
-.c-black { background: #1B1E23; }
-.c-ti { background: #8C939C; }
-.c-or { background: #FF7A1A; }
-.c-pva { background: #E8E2C8; }
-.sp-m { font-size: var(--fs-1); line-height: 16px; white-space: nowrap; }
-.sp-s { font-size: var(--fs-1); line-height: 16px; color: var(--muted); }
-.spool.on .sp-s { color: var(--hot); }
-
-.level { grid-template-columns: 224px 232px; }
-.mesh-card { padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; }
-.mesh-h { display: flex; align-items: center; justify-content: space-between; line-height: 18px; white-space: nowrap; }
-.keys { display: flex; align-items: center; gap: 8px; font-size: var(--fs-1); color: var(--muted); }
-.key { display: flex; align-items: center; gap: 4px; }
-.key i { width: 10px; height: 10px; border-radius: var(--r-1); display: inline-block; }
-.mesh { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 27px); gap: 2px; }
-.mesh span { display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: var(--fs-1); color: var(--text); border-radius: var(--r-1); }
-.m-lo { background: var(--mesh-lo); }
-.m-ok { background: var(--mesh-ok); }
-.m-hi { background: var(--mesh-hi); }
-.mesh-sum { display: flex; justify-content: space-between; margin-top: auto; }
-.mesh-sum div { display: flex; flex-direction: column; }
-.mesh-sum b { line-height: 18px; }
-.mesh-sum .on { color: var(--ok); }
-
-.jog-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
-.coords { height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
-.co { display: flex; align-items: baseline; gap: 4px; }
-.co b { font-size: var(--fs-3); line-height: 22px; }
-.jog { display: flex; gap: 8px; height: 136px; }
-.pad { display: grid; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(3, 40px); gap: 8px; }
-.pad .btn { padding: 0; }
-.lock-tag { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1px dashed var(--hot); border-radius: var(--r-2); background: var(--card); color: var(--hot); font-size: var(--fs-1); line-height: 12px; font-weight: var(--w-2); }
-.jog-col .btn:disabled { background: var(--card); border-style: dashed; border-color: var(--line); color: var(--muted); cursor: not-allowed; }
-.jog-col .btn.on:disabled { border-color: var(--muted); color: var(--text); }
-.yp { grid-column: 2; grid-row: 1; }
-.xm { grid-column: 1; grid-row: 2; }
-.home { grid-column: 2; grid-row: 2; }
-.xp { grid-column: 3; grid-row: 2; }
-.ym { grid-column: 2; grid-row: 3; }
-.zcol { flex: 1; display: grid; grid-template-rows: 1fr 1fr; gap: 8px; }
-.zcol .btn { flex-direction: column; gap: 0; }
-.zcol b { font-size: var(--fs-3); line-height: 22px; }
-.zcol span { font-size: var(--fs-1); line-height: 16px; color: var(--muted); font-weight: var(--w-1); }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: 38px; }
+/* 状态：地址栏 #阶段-时刻 决定画面和字 */
+.hmi [class*="in-"]{display:none}
+.print:has([id$="-0"]:target){--x:268.3px;--y:239.3px;--px:381.4px;--py:222.6px}
+.print:has([id$="-0"]:target) .k0{display:block}
+.print:has([id$="-0"]:target) .c0{opacity:1;z-index:1;transition:opacity .5s}
+.print:has([id$="-0"]:target) .t0{color:#fff;box-shadow:inset 0 -4px #fff}
+.print:has([id$="-10"]:target){--x:247.4px;--y:236.3px;--px:381.4px;--py:201.0px}
+.print:has([id$="-10"]:target) .k10{display:block}
+.print:has([id$="-10"]:target) .c10{opacity:1;z-index:1;transition:opacity .5s}
+.print:has([id$="-10"]:target) .t10{color:#fff;box-shadow:inset 0 -4px #fff}
+.print:has([id$="-25"]:target){--x:288.4px;--y:203.5px;--px:381.4px;--py:168.2px}
+.print:has([id$="-25"]:target) .k25{display:block}
+.print:has([id$="-25"]:target) .c25{opacity:1;z-index:1;transition:opacity .5s}
+.print:has([id$="-25"]:target) .t25{color:#fff;box-shadow:inset 0 -4px #fff}
+.print:has([id$="-48"]:target),.print:not(:has(:target)){--x:195.3px;--y:153.1px;--px:381.4px;--py:117.8px}
+.print:has([id$="-48"]:target) .k48,.print:not(:has(:target)) .k48{display:block}
+.print:has([id$="-48"]:target) .c48,.print:not(:has(:target)) .c48{opacity:1;z-index:1;transition:opacity .5s}
+.print:has([id$="-48"]:target) .t48,.print:not(:has(:target)) .t48{color:#fff;box-shadow:inset 0 -4px #fff}
+.print:has([id$="-58"]:target){--x:195.3px;--y:105.3px;--px:381.4px;--py:97.0px}
+.print:has([id$="-58"]:target) .k58{display:block}
+.print:has([id$="-58"]:target) .c58{opacity:1;z-index:1;transition:opacity .5s}
+.print:has([id$="-58"]:target) .t58{color:#fff;box-shadow:inset 0 -4px #fff}
+.print:has([id$="-75"]:target){--x:267.9px;--y:94.5px;--px:381.4px;--py:59.2px}
+.print:has([id$="-75"]:target) .k75{display:block}
+.print:has([id$="-75"]:target) .c75{opacity:1;z-index:1;transition:opacity .5s}
+.print:has([id$="-75"]:target) .t75{color:#fff;box-shadow:inset 0 -4px #fff}
+.print:has([id$="-100"]:target){--x:462.9px;--y:-29.4px;--px:381.4px;--py:-64.7px}
+.print:has([id$="-100"]:target) .k100{display:block}
+.print:has([id$="-100"]:target) .c100{opacity:1;z-index:1;transition:opacity .5s}
+.print:has([id$="-100"]:target) .t100{color:#fff;box-shadow:inset 0 -4px #fff}
+.print:has(#run-58:target,#ask-58:target,#off-58:target){--y:132.3px}
+.hmi.print:has([id^="run-"]:target) .in-run,.hmi.print:not(:has(:target)) .in-run{display:block}
+.hmi.print:has([id^="pause-"]:target) .in-pause{display:block}
+.hmi.print:has([id^="warn-"]:target) .in-warn{display:block}
+.hmi.print:has([id^="ask-"]:target) .in-ask{display:block}
+.hmi.print:has([id^="askp-"]:target) .in-askp{display:block}
+.hmi.print:has([id^="askw-"]:target) .in-askw{display:block}
+.hmi.print:has([id^="off-"]:target) .in-off{display:block}
+.hmi.print:has([id^="offp-"]:target) .in-offp{display:block}
+.hmi.print:has([id^="offw-"]:target) .in-offw{display:block}
+.hmi:has(#run:target) .in-run,.hmi:not(.print):not(:has(:target)) .in-run{display:block}
+.hmi:has(#pause:target,#x-pause:target) .in-pause{display:block}
+.hmi:has(#done:target,#x-done:target) .in-done{display:block}
+.hmi:has(#ask-run:target) .in-ask-run{display:block}
+.hmi:has(#ask-pause:target) .in-ask-pause{display:block}
+.hmi:has(#ask-done:target) .in-ask-done{display:block}
+.hmi:has([id^="ask"]:target,[id^="off"]:target,[id^="warn"]:target) .rail{display:none!important}
+.print:not(:has([id^="pause"]:target,[id$="-100"]:target)) .nav-run,.print:has([id^="pause"]:target) .nav-pause,.print:has([id$="-100"]:target) .nav-done{display:block}
+.hmi:not(.print):not(:has(#pause:target,#x-pause:target,#done:target,#x-done:target)) .nav-run,.hmi:has(#pause:target,#x-pause:target) .nav-pause,.hmi:has(#done:target,#x-done:target) .nav-done{display:block}
+.level:has(#done:target,#x-done:target,#ask-done:target) .td,.level:not(:has(#done:target,#x-done:target,#ask-done:target)) .tr{color:#fff;box-shadow:inset 0 -4px #fff}
+.thermal:has(#r1:checked) .e1{display:block}
+.thermal:has(#r1:checked) .s1 img{filter:none}.thermal:has(#r1:checked) .s1{box-shadow:0 0 0 2px #fff}
+.thermal:has(#r1:focus-visible) .s1{outline:3px solid #fff;outline-offset:4px}
+.thermal:has(#o1:checked) .s1{scale:1.06;z-index:2}
+.thermal:has(#r2:checked) .e2{display:block}
+.thermal:has(#r2:checked) .s2 img{filter:none}.thermal:has(#r2:checked) .s2{box-shadow:0 0 0 2px #fff}
+.thermal:has(#r2:focus-visible) .s2{outline:3px solid #fff;outline-offset:4px}
+.thermal:has(#o2:checked) .s2{scale:1.06;z-index:2}
+.thermal:has(#r3:checked) .e3{display:block}
+.thermal:has(#r3:checked) .s3 img{filter:none}.thermal:has(#r3:checked) .s3{box-shadow:0 0 0 2px #fff}
+.thermal:has(#r3:focus-visible) .s3{outline:3px solid #fff;outline-offset:4px}
+.thermal:has(#r4:checked) .e4{display:block}
+.thermal:has(#r4:checked) .s4 img{filter:none}.thermal:has(#r4:checked) .s4{box-shadow:0 0 0 2px #fff}
+.thermal:has(#r4:focus-visible) .s4{outline:3px solid #fff;outline-offset:4px}
+.thermal:has(#o4:checked) .s4{scale:1.06;z-index:2}
+.thermal:has(#pause:target,#x-pause:target,#ask-pause:target,#done:target,#x-done:target,#ask-done:target):has(#o3:checked) .s3{scale:1.06;z-index:2}
+.hmi.thermal:has(#pause:target,#x-pause:target,#ask-pause:target):has(#o3:checked) .s3 small{display:none}
+.level:has(#p11:checked) .p11,.level:has(#p12:checked) .p12,.level:has(#p13:checked) .p13,.level:has(#p14:checked) .p14,.level:has(#p15:checked) .p15,.level:has(#p21:checked) .p21,.level:has(#p22:checked) .p22,.level:has(#p23:checked) .p23,.level:has(#p24:checked) .p24,.level:has(#p25:checked) .p25,.level:has(#p31:checked) .p31,.level:has(#p32:checked) .p32,.level:has(#p33:checked) .p33,.level:has(#p34:checked) .p34,.level:has(#p35:checked) .p35,.level:has(#p41:checked) .p41,.level:has(#p42:checked) .p42,.level:has(#p43:checked) .p43,.level:has(#p44:checked) .p44,.level:has(#p45:checked) .p45,.level:has(#p51:checked) .p51,.level:has(#p52:checked) .p52,.level:has(#p53:checked) .p53,.level:has(#p54:checked) .p54,.level:has(#p55:checked) .p55{display:block}
+.level:has(#x0:checked){--nx:33.9px}.level:has(#x0:checked) .ax0{display:grid}.level:has(#x0:checked) .nx::before{content:"X 10"}
+.level:has(#y0:checked){--ny:246.1px}.level:has(#y0:checked) .ay0{display:grid}.level:has(#y0:checked) .ny::before{content:"Y 10"}
+.level:has(#x1:checked){--nx:87.4px}.level:has(#x1:checked) .ax1{display:grid}.level:has(#x1:checked) .nx::before{content:"X 40"}
+.level:has(#y1:checked){--ny:192.6px}.level:has(#y1:checked) .ay1{display:grid}.level:has(#y1:checked) .ny::before{content:"Y 40"}
+.level:has(#x2:checked){--nx:141.0px}.level:has(#x2:checked) .ax2{display:grid}.level:has(#x2:checked) .nx::before{content:"X 70"}
+.level:has(#y2:checked){--ny:139.0px}.level:has(#y2:checked) .ay2{display:grid}.level:has(#y2:checked) .ny::before{content:"Y 70"}
+.level:has(#x3:checked){--nx:194.6px}.level:has(#x3:checked) .ax3{display:grid}.level:has(#x3:checked) .nx::before{content:"X 100"}
+.level:has(#y3:checked){--ny:85.4px}.level:has(#y3:checked) .ay3{display:grid}.level:has(#y3:checked) .ny::before{content:"Y 100"}
+.level:has(#x4:checked){--nx:248.1px}.level:has(#x4:checked) .ax4{display:grid}.level:has(#x4:checked) .nx::before{content:"X 130"}
+.level:has(#y4:checked){--ny:31.9px}.level:has(#y4:checked) .ay4{display:grid}.level:has(#y4:checked) .ny::before{content:"Y 130"}
+.level:has(#z0:checked) .z0k{display:block}.level:has(#z0:checked) .nz::before{content:"Z 72.4"}
+.level:has(#z1:checked) .z1k{display:block}.level:has(#z1:checked) .nz::before{content:"Z 82.4"}
+.level:has(#z2:checked) .z2k{display:block}.level:has(#z2:checked) .nz::before{content:"Z 92.4"}
+.level:has([id^="ask"]:target) .strip{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

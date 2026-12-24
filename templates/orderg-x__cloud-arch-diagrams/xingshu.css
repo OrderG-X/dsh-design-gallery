@@ -1,0 +1,65 @@
+/* 星枢架构图三屏共用
+   1rem = 画面宽的十六分之一（1600 宽时 100px），整张图跟着窗口等比缩放；窄屏改成上下排，见各屏末尾
+   照片坐标：--x --y 是 1920×1200 主图左上角落在画面哪里，--k 是缩放。照片里一点 (X,Y) 落在 (--x + X/100 × --k, --y + Y/100 × --k) */
+:root{color-scheme:light;--ink:#15181b;--mute:#3e444a;--rule:#15181b66;
+  /* 四层灯：-l 是灯的颜色，铺横条用；没后缀的是同色深字 */
+  --l1:#15181b;--l2:#1a43ae;--l3:#0a5729;--l4:#863c00;--l1-l:#fff;--l2-l:#9dbcff;--l3-l:#93e6a8;--l4-l:#ffbf85;
+  --f:.175rem;--s:.162rem}
+html{font-size:min(6.25vw,10vh);overflow:auto}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:clip;color:var(--ink);font:400 var(--f)/1.36 "Avenir Next","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;print-color-adjust:exact;-webkit-print-color-adjust:exact;
+  /* 背景跟照片里的空桌面是同一条灰：照片高 360 以上是墙，1000 以下是台面 */
+  background:#dee0e1 linear-gradient(#c1c4c7 calc(var(--y) + 3.6rem*var(--k)),#c2c5c8 calc(var(--y) + 4.4rem*var(--k)),#c6c8cb calc(var(--y) + 5.2rem*var(--k)),#cacdcf calc(var(--y) + 6rem*var(--k)),#d0d2d4 calc(var(--y) + 6.8rem*var(--k)),#d5d7d9 calc(var(--y) + 7.6rem*var(--k)),#d9dcdd calc(var(--y) + 8.4rem*var(--k)),#dddfe0 calc(var(--y) + 9.2rem*var(--k)),#dee0e1 calc(var(--y) + 10rem*var(--k))) no-repeat}
+h1,h2,h3,p,ul,ol,dl,dd,dt,fieldset{margin:0;padding:0;font-size:inherit;font-weight:inherit}ul,ol{list-style:none}fieldset{border:0;min-width:0}
+b,strong{font-weight:600}
+a{color:inherit}label{cursor:pointer}svg,img{display:block}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nw{white-space:nowrap}
+/* 只在标点和空格处换行，词不拆开 */
+.ka{word-break:keep-all;overflow-wrap:anywhere}.mute{color:var(--mute)}
+.num{font-family:"DIN Alternate","Bahnschrift","Avenir Next","PingFang SC",sans-serif;font-weight:700}
+.page{position:relative;width:16rem;height:10rem;margin:0 auto}
+.page>*,.abs{position:absolute}
+
+/* 报头 */
+.top{left:0;right:0;top:0;height:.7rem;z-index:2}.top>*{position:absolute}
+.logo{left:.28rem;top:.2rem;width:.78rem}
+.logo svg{width:100%;height:auto}
+.issue{left:1.22rem;top:.225rem;line-height:.34rem;white-space:nowrap}
+/* 目录是三块薄板，正在看的那块亮着 */
+.nav{right:.28rem;top:.12rem;display:flex;gap:.26rem;view-transition-name:nav}
+.nav a{display:block;padding:.06rem .1rem .17rem;font-size:.18rem;line-height:.26rem;text-decoration:none;position:relative;white-space:nowrap;min-width:1.16rem;text-align:center}
+.nav a::after{content:"";position:absolute;left:.06rem;right:.06rem;bottom:.04rem;height:.09rem;transform:skewX(-50deg);border:1.5px solid var(--ink);opacity:.45}
+.nav a:hover::after{opacity:1}
+.nav a[aria-current]{font-weight:600}
+.nav a[aria-current]::after{background:#fff;opacity:1}
+.nav a:focus-visible{outline:.03rem solid var(--l2);outline-offset:-.01rem}
+
+/* 照片：主图和叠加块都按主图坐标摆，换状态只换透明度 */
+.ph{position:absolute;left:var(--x);top:calc(var(--y) + 1.5rem*var(--k));width:calc(19.2rem*var(--k));height:calc(10.5rem*var(--k));max-width:none;transition:opacity .45s}
+.foot{left:.28rem;right:.28rem;bottom:.14rem;font-size:var(--s);line-height:.23rem;color:var(--mute)}
+
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}@view-transition{navigation:none}}
+@page{size:A4 landscape;margin:0}
+@media print{html{font-size:18.56mm}body{min-height:0}}
+/* 窄屏：1rem 改成画面宽的十分之一左右，字固定用像素 */
+@media screen and (max-width:1100px),screen and (max-aspect-ratio:29/20){
+  html{font-size:min(9.7656vw,110px)}
+  :root{--f:15px;--s:14px}
+  .page{width:auto;max-width:10.24rem;height:auto;padding:0 20px 24px}
+  .page>*{position:static;inset:auto}
+  .top{height:auto;display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+  .top>*{position:static;inset:auto}.logo{width:62px}.issue{line-height:22px}
+  .nav{margin-left:auto;gap:12px}.nav a{font-size:15px;line-height:22px;padding:8px 10px 14px;min-width:92px}.nav a::after{height:7px;left:6px;right:6px;bottom:4px}
+  .foot{line-height:21px;margin-top:14px}
+  /* 照片那块横着铺满，上沿接深一点的墙，下沿接台面 */
+  .stage{position:relative;inset:auto;overflow-x:clip;margin:0 calc(50% - 50vw);width:100vw;background:linear-gradient(#c1c4c7 calc(var(--y) + 3.6rem*var(--k)),#c6c8cb calc(var(--y) + 5.2rem*var(--k)),#d0d2d4 calc(var(--y) + 6.8rem*var(--k)),#d9dcdd calc(var(--y) + 8.4rem*var(--k)),#dee0e1 calc(var(--y) + 10rem*var(--k)))}
+  .stage::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:300vh;background:#c1c4c7;z-index:-1}
+  .stage>*{margin-left:max(0px,calc(50vw - 5.12rem))}
+}
+@media screen and (max-width:640px){
+  .page{padding:0 16px 24px}
+  .issue{flex:1;min-width:0;white-space:normal;font-size:14px;line-height:20px}
+  .nav{margin:0;width:100%;gap:8px}.nav a{flex:1;min-width:0;padding:10px 2px 14px}
+}

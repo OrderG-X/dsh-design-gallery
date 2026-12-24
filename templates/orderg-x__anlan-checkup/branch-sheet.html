@@ -6,97 +6,468 @@
 <meta name="dsh-design" content="miniprogram">
 <meta name="dsh-capsule" content="white">
 <title>院区与时段 · 安澜体检</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="app.css">
-<style>
-body { background: #1B2C2E; }
-.dim-top { position: sticky; top: 0; z-index: 10; background: #213638; color: #FFFFFF; }
-.dim-band { height: 64px; background: linear-gradient(180deg, #274042 0%, #1B2C2E 100%); padding: 10px 16px; display: flex; gap: 8px; align-items: flex-start; opacity: .75; }
-.dim-tag { padding: 5px 10px; border-radius: 7px; background: rgba(255, 255, 255, .14); font-size: 12px; color: #E3F3F3; }
-.hs { position: relative; z-index: 12; margin-top: -16px; min-height: calc(812px - 136px); border-radius: 18px 18px 0 0; background: var(--surface); padding: 16px 16px 116px; }
-.hs-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line-light); }
-.hs-hd h2 { font-size: 17px; font-weight: 700; }
-.hs-hd p { margin-top: 2px; font-size: 12px; color: var(--muted); }
-.hs-x { width: 44px; height: 44px; border-radius: 50%; background: var(--bg); color: var(--ink-2); display: grid; place-items: center; flex-shrink: 0; }
-.sub-t { margin: 12px 0 7px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
-.br-list { display: flex; flex-direction: column; gap: 7px; }
-.br-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px; background: var(--surface-tint); border: 1.5px solid transparent; }
-.br-item.on { background: var(--primary-soft); border-color: var(--primary); }
-.br-item.off { background: #EDF1F1; }
-.br-item.off b { color: var(--muted); }
-.br-item.off small { color: var(--muted); }
-.br-item b { display: block; font-size: 14px; color: var(--ink); }
-.br-item.on b { color: var(--primary-deep); }
-.br-item small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
-.days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.d-box { padding: 9px 4px; border-radius: 10px; background: var(--surface-tint); border: 1.5px solid transparent; text-align: center; }
-.d-box.on { background: var(--primary-soft); border-color: var(--primary); }
-.d-box small { display: block; font-size: 11px; color: var(--muted); }
-.d-box b { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); }
-.d-box.on b, .d-box.on small { color: var(--primary); }
-.slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.sl { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; border-radius: 10px; background: var(--surface-tint); border: 1.5px solid transparent; }
-.sl.on { background: var(--primary-soft); border-color: var(--primary); }
-.sl b { font-size: 14px; color: var(--ink); }
-.sl.on b { color: var(--primary); }
-.sl small { font-size: 12px; color: var(--primary); font-weight: 600; }
-</style>
+<link rel="stylesheet" href="anlan.css">
+<link rel="stylesheet" href="branch-sheet.css">
 </head>
-<body>
-<header class="dim-top">
-  <div class="mp-status"><span>9:41</span><span class="mp-sys"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8 .4 11 11 0 0 0 .3 3.5l1.2 1.3A9.3 9.3 0 0 1 8 2.2z"/><path d="M8 5.8c1.5 0 2.9.6 3.9 1.5l1.2-1.3A7.4 7.4 0 0 0 8 4a7.4 7.4 0 0 0-5.1 2l1.2 1.3c1-.9 2.4-1.5 3.9-1.5z"/><path d="M8 9.3c.6 0 1.2.2 1.6.6L8 11.6 6.4 9.9c.4-.4 1-.6 1.6-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" opacity=".5"/></svg></span></div>
-  <div class="mp-nav"><a class="mp-back" href="book.html" aria-label="返回预约"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>填写体检预约</h1></div>
-</header>
-
-<div class="dim-band" aria-hidden="true">
-  <span class="dim-tag">青年职场全面套餐</span>
-  <span class="dim-tag">顾晨曦</span>
+<body class="bs">
+<div class="behind" aria-hidden="true"><div class="stat"><span>9:41</span><svg width="68" height="14" viewBox="0 0 68 14" aria-hidden="true"><path d="M1 9.5h2.6V13H1zM5.6 7h2.6v6H5.6zM10.2 4h2.6v9h-2.6zM14.8 1h2.6v12h-2.6z"/><path d="M23.4 5.6a9.6 9.6 0 0 1 13.2 0M25.9 8.3a6 6 0 0 1 8.2 0M28.6 11a2.2 2.2 0 0 1 2.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="42.7" y="1.7" width="21" height="10.6" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="44.6" y="3.6" width="14.5" height="6.8" rx="1.4"/><path d="M65.4 5.2v3.6c.9-.2 1.5-1 1.5-1.8s-.6-1.6-1.5-1.8z"/></svg></div><div class="nav"><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></span><span class="t">填写预约</span></div><div class="bench"><div class="lab"><img src="assets/macro.webp" alt=""><div class="tag"><p class="nm"><b><span data-p="q">顾晨曦</span><span data-p="f">陈兰芳</span></b><span data-p="q">女 31 岁</span><span data-p="f">女 59 岁</span></p><p><span data-p="q">青年职场 18 项</span><span data-p="f">父母深度 32 项</span><span data-a="t"><br>加甲状腺彩超</span><span data-a="c"><br>加碳 13 呼气</span><span data-a="tc"><br>加甲状腺彩超、呼气</span></p><p><b>12 月 <span data-d="26">26</span><span data-d="27">27</span><span data-d="28">28</span> 日 <span data-s="0730">07:30</span><span data-s="0800">08:00</span><span data-s="0830">08:30</span><span data-s="0900">09:00</span><span data-s="0930">09:30</span><span data-s="1000">10:00</span></b> <span data-b="bj">滨江</span><span data-b="xx">西溪</span></p></div></div></div></div>
+<main class="wall">
+<div class="hd"><h1>选院区和时间</h1><span class="cl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></span>
+<p class="st" id="q-n-bj-26-0830"><a class="x" href="book.html#q-n-bj-26-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-26-0900"><a class="x" href="book.html#q-n-bj-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-26-0930"><a class="x" href="book.html#q-n-bj-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-26-1000"><a class="x" href="book.html#q-n-bj-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-27-0730"><a class="x" href="book.html#q-n-bj-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-27-0800"><a class="x" href="book.html#q-n-bj-27-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-27-0900"><a class="x" href="book.html#q-n-bj-27-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-27-0930"><a class="x" href="book.html#q-n-bj-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-27-1000"><a class="x" href="book.html#q-n-bj-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-28-0730"><a class="x" href="book.html#q-n-bj-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-28-0800"><a class="x" href="book.html#q-n-bj-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-28-0830"><a class="x" href="book.html#q-n-bj-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-28-0900"><a class="x" href="book.html#q-n-bj-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-28-0930"><a class="x" href="book.html#q-n-bj-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-bj-28-1000"><a class="x" href="book.html#q-n-bj-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-26-0900"><a class="x" href="book.html#q-n-xx-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-26-0930"><a class="x" href="book.html#q-n-xx-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-26-1000"><a class="x" href="book.html#q-n-xx-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-27-0730"><a class="x" href="book.html#q-n-xx-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-27-0830"><a class="x" href="book.html#q-n-xx-27-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-27-0930"><a class="x" href="book.html#q-n-xx-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-27-1000"><a class="x" href="book.html#q-n-xx-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-28-0730"><a class="x" href="book.html#q-n-xx-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-28-0800"><a class="x" href="book.html#q-n-xx-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-28-0830"><a class="x" href="book.html#q-n-xx-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-28-0900"><a class="x" href="book.html#q-n-xx-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-28-0930"><a class="x" href="book.html#q-n-xx-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-n-xx-28-1000"><a class="x" href="book.html#q-n-xx-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-26-0830"><a class="x" href="book.html#q-t-bj-26-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-26-0900"><a class="x" href="book.html#q-t-bj-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-26-0930"><a class="x" href="book.html#q-t-bj-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-26-1000"><a class="x" href="book.html#q-t-bj-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-27-0730"><a class="x" href="book.html#q-t-bj-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-27-0800"><a class="x" href="book.html#q-t-bj-27-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-27-0900"><a class="x" href="book.html#q-t-bj-27-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-27-0930"><a class="x" href="book.html#q-t-bj-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-27-1000"><a class="x" href="book.html#q-t-bj-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-28-0730"><a class="x" href="book.html#q-t-bj-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-28-0800"><a class="x" href="book.html#q-t-bj-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-28-0830"><a class="x" href="book.html#q-t-bj-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-28-0900"><a class="x" href="book.html#q-t-bj-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-28-0930"><a class="x" href="book.html#q-t-bj-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-bj-28-1000"><a class="x" href="book.html#q-t-bj-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-26-0900"><a class="x" href="book.html#q-t-xx-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-26-0930"><a class="x" href="book.html#q-t-xx-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-26-1000"><a class="x" href="book.html#q-t-xx-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-27-0730"><a class="x" href="book.html#q-t-xx-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-27-0830"><a class="x" href="book.html#q-t-xx-27-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-27-0930"><a class="x" href="book.html#q-t-xx-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-27-1000"><a class="x" href="book.html#q-t-xx-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-28-0730"><a class="x" href="book.html#q-t-xx-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-28-0800"><a class="x" href="book.html#q-t-xx-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-28-0830"><a class="x" href="book.html#q-t-xx-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-28-0900"><a class="x" href="book.html#q-t-xx-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-28-0930"><a class="x" href="book.html#q-t-xx-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-t-xx-28-1000"><a class="x" href="book.html#q-t-xx-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-26-0830"><a class="x" href="book.html#q-c-bj-26-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-26-0900"><a class="x" href="book.html#q-c-bj-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-26-0930"><a class="x" href="book.html#q-c-bj-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-26-1000"><a class="x" href="book.html#q-c-bj-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-27-0730"><a class="x" href="book.html#q-c-bj-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-27-0800"><a class="x" href="book.html#q-c-bj-27-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-27-0900"><a class="x" href="book.html#q-c-bj-27-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-27-0930"><a class="x" href="book.html#q-c-bj-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-27-1000"><a class="x" href="book.html#q-c-bj-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-28-0730"><a class="x" href="book.html#q-c-bj-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-28-0800"><a class="x" href="book.html#q-c-bj-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-28-0830"><a class="x" href="book.html#q-c-bj-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-28-0900"><a class="x" href="book.html#q-c-bj-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-28-0930"><a class="x" href="book.html#q-c-bj-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-bj-28-1000"><a class="x" href="book.html#q-c-bj-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-26-0900"><a class="x" href="book.html#q-c-xx-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-26-0930"><a class="x" href="book.html#q-c-xx-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-26-1000"><a class="x" href="book.html#q-c-xx-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-27-0730"><a class="x" href="book.html#q-c-xx-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-27-0830"><a class="x" href="book.html#q-c-xx-27-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-27-0930"><a class="x" href="book.html#q-c-xx-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-27-1000"><a class="x" href="book.html#q-c-xx-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-28-0730"><a class="x" href="book.html#q-c-xx-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-28-0800"><a class="x" href="book.html#q-c-xx-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-28-0830"><a class="x" href="book.html#q-c-xx-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-28-0900"><a class="x" href="book.html#q-c-xx-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-28-0930"><a class="x" href="book.html#q-c-xx-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-c-xx-28-1000"><a class="x" href="book.html#q-c-xx-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-26-0830"><a class="x" href="book.html#q-tc-bj-26-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-26-0900"><a class="x" href="book.html#q-tc-bj-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-26-0930"><a class="x" href="book.html#q-tc-bj-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-26-1000"><a class="x" href="book.html#q-tc-bj-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-27-0730"><a class="x" href="book.html#q-tc-bj-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-27-0800"><a class="x" href="book.html#q-tc-bj-27-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-27-0900"><a class="x" href="book.html#q-tc-bj-27-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-27-0930"><a class="x" href="book.html#q-tc-bj-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-27-1000"><a class="x" href="book.html#q-tc-bj-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-28-0730"><a class="x" href="book.html#q-tc-bj-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-28-0800"><a class="x" href="book.html#q-tc-bj-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-28-0830"><a class="x" href="book.html#q-tc-bj-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-28-0900"><a class="x" href="book.html#q-tc-bj-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-28-0930"><a class="x" href="book.html#q-tc-bj-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-bj-28-1000"><a class="x" href="book.html#q-tc-bj-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-26-0900"><a class="x" href="book.html#q-tc-xx-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-26-0930"><a class="x" href="book.html#q-tc-xx-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-26-1000"><a class="x" href="book.html#q-tc-xx-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-27-0730"><a class="x" href="book.html#q-tc-xx-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-27-0830"><a class="x" href="book.html#q-tc-xx-27-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-27-0930"><a class="x" href="book.html#q-tc-xx-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-27-1000"><a class="x" href="book.html#q-tc-xx-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-28-0730"><a class="x" href="book.html#q-tc-xx-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-28-0800"><a class="x" href="book.html#q-tc-xx-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-28-0830"><a class="x" href="book.html#q-tc-xx-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-28-0900"><a class="x" href="book.html#q-tc-xx-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-28-0930"><a class="x" href="book.html#q-tc-xx-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="q-tc-xx-28-1000"><a class="x" href="book.html#q-tc-xx-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-26-0830"><a class="x" href="book.html#f-n-bj-26-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-26-0900"><a class="x" href="book.html#f-n-bj-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-26-0930"><a class="x" href="book.html#f-n-bj-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-26-1000"><a class="x" href="book.html#f-n-bj-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-27-0730"><a class="x" href="book.html#f-n-bj-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-27-0800"><a class="x" href="book.html#f-n-bj-27-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-27-0900"><a class="x" href="book.html#f-n-bj-27-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-27-0930"><a class="x" href="book.html#f-n-bj-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-27-1000"><a class="x" href="book.html#f-n-bj-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-28-0730"><a class="x" href="book.html#f-n-bj-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-28-0800"><a class="x" href="book.html#f-n-bj-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-28-0830"><a class="x" href="book.html#f-n-bj-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-28-0900"><a class="x" href="book.html#f-n-bj-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-28-0930"><a class="x" href="book.html#f-n-bj-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-bj-28-1000"><a class="x" href="book.html#f-n-bj-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-26-0900"><a class="x" href="book.html#f-n-xx-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-26-0930"><a class="x" href="book.html#f-n-xx-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-26-1000"><a class="x" href="book.html#f-n-xx-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-27-0730"><a class="x" href="book.html#f-n-xx-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-27-0830"><a class="x" href="book.html#f-n-xx-27-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-27-0930"><a class="x" href="book.html#f-n-xx-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-27-1000"><a class="x" href="book.html#f-n-xx-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-28-0730"><a class="x" href="book.html#f-n-xx-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-28-0800"><a class="x" href="book.html#f-n-xx-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-28-0830"><a class="x" href="book.html#f-n-xx-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-28-0900"><a class="x" href="book.html#f-n-xx-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-28-0930"><a class="x" href="book.html#f-n-xx-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-n-xx-28-1000"><a class="x" href="book.html#f-n-xx-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-26-0830"><a class="x" href="book.html#f-t-bj-26-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-26-0900"><a class="x" href="book.html#f-t-bj-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-26-0930"><a class="x" href="book.html#f-t-bj-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-26-1000"><a class="x" href="book.html#f-t-bj-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-27-0730"><a class="x" href="book.html#f-t-bj-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-27-0800"><a class="x" href="book.html#f-t-bj-27-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-27-0900"><a class="x" href="book.html#f-t-bj-27-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-27-0930"><a class="x" href="book.html#f-t-bj-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-27-1000"><a class="x" href="book.html#f-t-bj-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-28-0730"><a class="x" href="book.html#f-t-bj-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-28-0800"><a class="x" href="book.html#f-t-bj-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-28-0830"><a class="x" href="book.html#f-t-bj-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-28-0900"><a class="x" href="book.html#f-t-bj-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-28-0930"><a class="x" href="book.html#f-t-bj-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-bj-28-1000"><a class="x" href="book.html#f-t-bj-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-26-0900"><a class="x" href="book.html#f-t-xx-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-26-0930"><a class="x" href="book.html#f-t-xx-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-26-1000"><a class="x" href="book.html#f-t-xx-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-27-0730"><a class="x" href="book.html#f-t-xx-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-27-0830"><a class="x" href="book.html#f-t-xx-27-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-27-0930"><a class="x" href="book.html#f-t-xx-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-27-1000"><a class="x" href="book.html#f-t-xx-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-28-0730"><a class="x" href="book.html#f-t-xx-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-28-0800"><a class="x" href="book.html#f-t-xx-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-28-0830"><a class="x" href="book.html#f-t-xx-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-28-0900"><a class="x" href="book.html#f-t-xx-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-28-0930"><a class="x" href="book.html#f-t-xx-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-t-xx-28-1000"><a class="x" href="book.html#f-t-xx-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-26-0830"><a class="x" href="book.html#f-c-bj-26-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-26-0900"><a class="x" href="book.html#f-c-bj-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-26-0930"><a class="x" href="book.html#f-c-bj-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-26-1000"><a class="x" href="book.html#f-c-bj-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-27-0730"><a class="x" href="book.html#f-c-bj-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-27-0800"><a class="x" href="book.html#f-c-bj-27-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-27-0900"><a class="x" href="book.html#f-c-bj-27-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-27-0930"><a class="x" href="book.html#f-c-bj-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-27-1000"><a class="x" href="book.html#f-c-bj-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-28-0730"><a class="x" href="book.html#f-c-bj-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-28-0800"><a class="x" href="book.html#f-c-bj-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-28-0830"><a class="x" href="book.html#f-c-bj-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-28-0900"><a class="x" href="book.html#f-c-bj-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-28-0930"><a class="x" href="book.html#f-c-bj-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-bj-28-1000"><a class="x" href="book.html#f-c-bj-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-26-0900"><a class="x" href="book.html#f-c-xx-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-26-0930"><a class="x" href="book.html#f-c-xx-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-26-1000"><a class="x" href="book.html#f-c-xx-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-27-0730"><a class="x" href="book.html#f-c-xx-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-27-0830"><a class="x" href="book.html#f-c-xx-27-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-27-0930"><a class="x" href="book.html#f-c-xx-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-27-1000"><a class="x" href="book.html#f-c-xx-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-28-0730"><a class="x" href="book.html#f-c-xx-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-28-0800"><a class="x" href="book.html#f-c-xx-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-28-0830"><a class="x" href="book.html#f-c-xx-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-28-0900"><a class="x" href="book.html#f-c-xx-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-28-0930"><a class="x" href="book.html#f-c-xx-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-c-xx-28-1000"><a class="x" href="book.html#f-c-xx-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-26-0830"><a class="x" href="book.html#f-tc-bj-26-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-26-0900"><a class="x" href="book.html#f-tc-bj-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-26-0930"><a class="x" href="book.html#f-tc-bj-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-26-1000"><a class="x" href="book.html#f-tc-bj-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-27-0730"><a class="x" href="book.html#f-tc-bj-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-27-0800"><a class="x" href="book.html#f-tc-bj-27-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-27-0900"><a class="x" href="book.html#f-tc-bj-27-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-27-0930"><a class="x" href="book.html#f-tc-bj-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-27-1000"><a class="x" href="book.html#f-tc-bj-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-28-0730"><a class="x" href="book.html#f-tc-bj-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-28-0800"><a class="x" href="book.html#f-tc-bj-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-28-0830"><a class="x" href="book.html#f-tc-bj-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-28-0900"><a class="x" href="book.html#f-tc-bj-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-28-0930"><a class="x" href="book.html#f-tc-bj-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-bj-28-1000"><a class="x" href="book.html#f-tc-bj-28-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-26-0900"><a class="x" href="book.html#f-tc-xx-26-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-26-0930"><a class="x" href="book.html#f-tc-xx-26-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-26-1000"><a class="x" href="book.html#f-tc-xx-26-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-27-0730"><a class="x" href="book.html#f-tc-xx-27-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-27-0830"><a class="x" href="book.html#f-tc-xx-27-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-27-0930"><a class="x" href="book.html#f-tc-xx-27-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-27-1000"><a class="x" href="book.html#f-tc-xx-27-1000" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-28-0730"><a class="x" href="book.html#f-tc-xx-28-0730" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-28-0800"><a class="x" href="book.html#f-tc-xx-28-0800" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-28-0830"><a class="x" href="book.html#f-tc-xx-28-0830" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-28-0900"><a class="x" href="book.html#f-tc-xx-28-0900" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-28-0930"><a class="x" href="book.html#f-tc-xx-28-0930" aria-label="关掉，不改"></a></p>
+<p class="st" id="f-tc-xx-28-1000"><a class="x" href="book.html#f-tc-xx-28-1000" aria-label="关掉，不改"></a></p>
 </div>
-
-<main class="hs">
-  <div class="hs-hd">
-    <div>
-      <h2>选择体检分院与到院时段</h2>
-      <p>建议选早间时段，空腹抽血后无需久等</p>
-    </div>
-    <a class="hs-x" href="book.html" aria-label="关闭"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
-  </div>
-
-  <p class="sub-t">1. 选择分院</p>
-  <div class="br-list">
-    <div class="br-item on">
-      <div><b>滨江旗舰分院（距您 1.8km）</b><small>江南大道 518 号安澜楼 2 层 · 免费停车</small></div>
-      <span class="tag teal">余 18 位</span>
-    </div>
-    <div class="br-item">
-      <div><b>西溪康养分院（距您 4.2km）</b><small>文二西路 612 号健康中心 B 座 3 层</small></div>
-      <span class="tag slate">余 9 位</span>
-    </div>
-    <div class="br-item off">
-      <div><b>城北园区门诊（距您 6.5km）</b><small>莫干山路 820 号 1 层体检部</small></div>
-      <span class="tag slate">本周约满</span>
-    </div>
-  </div>
-
-  <p class="sub-t">2. 选择日期</p>
-  <div class="days">
-    <div class="d-box"><small>周五</small><b class="num">12/04</b></div>
-    <div class="d-box"><small>周六</small><b class="num">12/05</b></div>
-    <div class="d-box on"><small>周日</small><b class="num">12/06</b></div>
-    <div class="d-box"><small>周一</small><b class="num">12/07</b></div>
-  </div>
-
-  <p class="sub-t">3. 选择报到时段</p>
-  <div class="slots">
-    <div class="sl"><b class="num">07:30–08:00</b><small style="color:var(--amber);">仅余 2 位</small></div>
-    <div class="sl on"><b class="num">08:00–08:30</b><small>已选</small></div>
-    <div class="sl"><b class="num">08:30–09:00</b><small>余 7 位</small></div>
-    <div class="sl"><b class="num">09:00–09:30</b><small>余 12 位</small></div>
-  </div>
+<fieldset><legend>去哪个院区</legend><div class="row"><div class="c h112"><label data-o="bbj"><input class="vh" type="radio" name="b" id="bbj"><b>滨江分院</b><span>1.8 公里</span><span>澜光路 18 号<br>2 层</span></label></div><div class="c h112"><label data-o="bxx"><input class="vh" type="radio" name="b" id="bxx"><b>西溪分院</b><span>4.2 公里</span><span>苇渡路 66 号<br>3 层</span></label></div><div class="c h112"><p class="full"><b>城北分院</b><span>6.5 公里</span><span>约满了，最早<br>1 月 4 日周一</span></p></div></div></fieldset>
+<fieldset><legend>12 月哪一天</legend><div class="row"><div class="c h84"><label data-o="d26"><input class="vh" type="radio" name="d" id="d26"><b>26 日周六</b><span><em data-b="bj">还有 16 个号</em><em data-b="xx">还有 7 个号</em></span></label></div><div class="c h84"><label data-o="d27"><input class="vh" type="radio" name="d" id="d27"><b>27 日周日</b><span><em data-b="bj">还有 24 个号</em><em data-b="xx">还有 9 个号</em></span></label></div><div class="c h84"><label data-o="d28"><input class="vh" type="radio" name="d" id="d28"><b>28 日周一</b><span><em data-b="bj">还有 40 个号</em><em data-b="xx">还有 33 个号</em></span></label></div></div></fieldset>
+<fieldset><legend>早上几点到</legend><div class="row"><div class="c h66"><label data-o="s0730"><input class="vh" type="radio" name="s" id="s0730"><b class="fig">07:30</b><span><em data-b="bj" data-d="27">剩 2 个</em><em data-b="bj" data-d="28">剩 3 个</em><em data-b="xx" data-d="27">剩 1 个</em><em data-b="xx" data-d="28">剩 4 个</em></span></label><p class="full" data-b="bj" data-d="26"><b class="fig">07:30</b><span>约满了</span></p><p class="full" data-b="xx" data-d="26"><b class="fig">07:30</b><span>约满了</span></p></div><div class="c h66"><label data-o="s0800"><input class="vh" type="radio" name="s" id="s0800"><b class="fig">08:00</b><span><em data-b="bj" data-d="27">剩 4 个</em><em data-b="bj" data-d="28">剩 6 个</em><em data-b="xx" data-d="28">剩 5 个</em></span></label><p class="full" data-b="bj" data-d="26"><b class="fig">08:00</b><span>约满了</span></p><p class="full" data-b="xx" data-d="26"><b class="fig">08:00</b><span>约满了</span></p><p class="full" data-b="xx" data-d="27"><b class="fig">08:00</b><span>约满了</span></p></div><div class="c h66"><label data-o="s0830"><input class="vh" type="radio" name="s" id="s0830"><b class="fig">08:30</b><span><em data-b="bj" data-d="26">剩 2 个</em><em data-b="bj" data-d="28">剩 5 个</em><em data-b="xx" data-d="27">剩 2 个</em><em data-b="xx" data-d="28">剩 4 个</em></span></label><p class="full" data-b="bj" data-d="27"><b class="fig">08:30</b><span>约满了</span></p><p class="full" data-b="xx" data-d="26"><b class="fig">08:30</b><span>约满了</span></p></div><div class="c h66"><label data-o="s0900"><input class="vh" type="radio" name="s" id="s0900"><b class="fig">09:00</b><span><em data-b="bj" data-d="26">剩 3 个</em><em data-b="bj" data-d="27">剩 5 个</em><em data-b="bj" data-d="28">剩 8 个</em><em data-b="xx" data-d="26">剩 1 个</em><em data-b="xx" data-d="28">剩 6 个</em></span></label><p class="full" data-b="xx" data-d="27"><b class="fig">09:00</b><span>约满了</span></p></div><div class="c h66"><label data-o="s0930"><input class="vh" type="radio" name="s" id="s0930"><b class="fig">09:30</b><span><em data-b="bj" data-d="26">剩 5 个</em><em data-b="bj" data-d="27">剩 6 个</em><em data-b="bj" data-d="28">剩 9 个</em><em data-b="xx" data-d="26">剩 2 个</em><em data-b="xx" data-d="27">剩 3 个</em><em data-b="xx" data-d="28">剩 6 个</em></span></label></div><div class="c h66"><label data-o="s1000"><input class="vh" type="radio" name="s" id="s1000"><b class="fig">10:00</b><span><em data-b="bj" data-d="26">剩 6 个</em><em data-b="bj" data-d="27">剩 7 个</em><em data-b="bj" data-d="28">剩 9 个</em><em data-b="xx" data-d="26">剩 4 个</em><em data-b="xx" data-d="27">剩 3 个</em><em data-b="xx" data-d="28">剩 8 个</em></span></label></div></div></fieldset>
+<div class="tips"><p class="tip" data-s="0730 0800 0830 0900"><span data-d="26">25</span><span data-d="27">26</span><span data-d="28">27</span> 日 22:00 以后别吃东西，到 <span data-s="0730">07:30</span><span data-s="0800">08:00</span><span data-s="0830">08:30</span><span data-s="0900">09:00</span> 空腹 <span data-s="0730">9 个半小时</span><span data-s="0800">10 小时</span><span data-s="0830">10 个半小时</span><span data-s="0900">11 小时</span>。水可以小口喝。</p><p class="tip" data-s="0930 1000"><b>这个点可能会饿。</b>从前一晚 22:00 算起，要空 <span data-s="0930">11 个半小时</span><span data-s="1000">12 小时</span>。兜里揣块糖，抽完血马上能吃早餐。</p><p class="no" data-b="bj" data-d="26" data-s="0730"><b>滨江 26 日的 07:30 约满了。</b>换个时段，或者换一天看看。</p><p class="no" data-b="bj" data-d="26" data-s="0800"><b>滨江 26 日的 08:00 约满了。</b>换个时段，或者换一天看看。</p><p class="no" data-b="bj" data-d="27" data-s="0830"><b>滨江 27 日的 08:30 约满了。</b>换个时段，或者换一天看看。</p><p class="no" data-b="xx" data-d="26" data-s="0730"><b>西溪 26 日的 07:30 约满了。</b>换个时段，或者换一天看看。</p><p class="no" data-b="xx" data-d="26" data-s="0800"><b>西溪 26 日的 08:00 约满了。</b>换个时段，或者换一天看看。</p><p class="no" data-b="xx" data-d="26" data-s="0830"><b>西溪 26 日的 08:30 约满了。</b>换个时段，或者换一天看看。</p><p class="no" data-b="xx" data-d="27" data-s="0800"><b>西溪 27 日的 08:00 约满了。</b>换个时段，或者换一天看看。</p><p class="no" data-b="xx" data-d="27" data-s="0900"><b>西溪 27 日的 09:00 约满了。</b>换个时段，或者换一天看看。</p></div>
 </main>
-
-<div class="mp-actionbar">
-  <a class="btn-primary btn-block" href="book.html">确认：滨江分院 · 12/06 08:00</a>
+<div class="do"><p class="sum"><b>12 月 <span data-d="26">26</span><span data-d="27">27</span><span data-d="28">28</span> 日<span data-d="26">周六</span><span data-d="27">周日</span><span data-d="28">周一</span> <span data-s="0730">07:30</span><span data-s="0800">08:00</span><span data-s="0830">08:30</span><span data-s="0900">09:00</span><span data-s="0930">09:30</span><span data-s="1000">10:00</span></b><small><span data-b="bj">滨江分院 澜光路 18 号 2 层</span><span data-b="xx">西溪分院 苇渡路 66 号 3 层</span></small></p><span class="go off">换个时段</span></div>
+<div class="oks"><a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="26" data-s="0830" href="book.html#q-n-bj-26-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="26" data-s="0900" href="book.html#q-n-bj-26-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="26" data-s="0930" href="book.html#q-n-bj-26-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="26" data-s="1000" href="book.html#q-n-bj-26-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="27" data-s="0730" href="book.html#q-n-bj-27-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="27" data-s="0800" href="book.html#q-n-bj-27-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="27" data-s="0900" href="book.html#q-n-bj-27-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="27" data-s="0930" href="book.html#q-n-bj-27-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="27" data-s="1000" href="book.html#q-n-bj-27-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="28" data-s="0730" href="book.html#q-n-bj-28-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="28" data-s="0800" href="book.html#q-n-bj-28-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="28" data-s="0830" href="book.html#q-n-bj-28-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="28" data-s="0900" href="book.html#q-n-bj-28-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="28" data-s="0930" href="book.html#q-n-bj-28-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="bj" data-d="28" data-s="1000" href="book.html#q-n-bj-28-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="26" data-s="0900" href="book.html#q-n-xx-26-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="26" data-s="0930" href="book.html#q-n-xx-26-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="26" data-s="1000" href="book.html#q-n-xx-26-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="27" data-s="0730" href="book.html#q-n-xx-27-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="27" data-s="0830" href="book.html#q-n-xx-27-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="27" data-s="0930" href="book.html#q-n-xx-27-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="27" data-s="1000" href="book.html#q-n-xx-27-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="28" data-s="0730" href="book.html#q-n-xx-28-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="28" data-s="0800" href="book.html#q-n-xx-28-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="28" data-s="0830" href="book.html#q-n-xx-28-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="28" data-s="0900" href="book.html#q-n-xx-28-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="28" data-s="0930" href="book.html#q-n-xx-28-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="n" data-b="xx" data-d="28" data-s="1000" href="book.html#q-n-xx-28-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="26" data-s="0830" href="book.html#q-t-bj-26-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="26" data-s="0900" href="book.html#q-t-bj-26-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="26" data-s="0930" href="book.html#q-t-bj-26-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="26" data-s="1000" href="book.html#q-t-bj-26-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="27" data-s="0730" href="book.html#q-t-bj-27-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="27" data-s="0800" href="book.html#q-t-bj-27-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="27" data-s="0900" href="book.html#q-t-bj-27-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="27" data-s="0930" href="book.html#q-t-bj-27-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="27" data-s="1000" href="book.html#q-t-bj-27-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="28" data-s="0730" href="book.html#q-t-bj-28-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="28" data-s="0800" href="book.html#q-t-bj-28-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="28" data-s="0830" href="book.html#q-t-bj-28-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="28" data-s="0900" href="book.html#q-t-bj-28-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="28" data-s="0930" href="book.html#q-t-bj-28-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="bj" data-d="28" data-s="1000" href="book.html#q-t-bj-28-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="26" data-s="0900" href="book.html#q-t-xx-26-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="26" data-s="0930" href="book.html#q-t-xx-26-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="26" data-s="1000" href="book.html#q-t-xx-26-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="27" data-s="0730" href="book.html#q-t-xx-27-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="27" data-s="0830" href="book.html#q-t-xx-27-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="27" data-s="0930" href="book.html#q-t-xx-27-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="27" data-s="1000" href="book.html#q-t-xx-27-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="28" data-s="0730" href="book.html#q-t-xx-28-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="28" data-s="0800" href="book.html#q-t-xx-28-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="28" data-s="0830" href="book.html#q-t-xx-28-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="28" data-s="0900" href="book.html#q-t-xx-28-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="28" data-s="0930" href="book.html#q-t-xx-28-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="t" data-b="xx" data-d="28" data-s="1000" href="book.html#q-t-xx-28-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="26" data-s="0830" href="book.html#q-c-bj-26-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="26" data-s="0900" href="book.html#q-c-bj-26-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="26" data-s="0930" href="book.html#q-c-bj-26-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="26" data-s="1000" href="book.html#q-c-bj-26-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="27" data-s="0730" href="book.html#q-c-bj-27-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="27" data-s="0800" href="book.html#q-c-bj-27-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="27" data-s="0900" href="book.html#q-c-bj-27-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="27" data-s="0930" href="book.html#q-c-bj-27-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="27" data-s="1000" href="book.html#q-c-bj-27-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="28" data-s="0730" href="book.html#q-c-bj-28-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="28" data-s="0800" href="book.html#q-c-bj-28-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="28" data-s="0830" href="book.html#q-c-bj-28-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="28" data-s="0900" href="book.html#q-c-bj-28-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="28" data-s="0930" href="book.html#q-c-bj-28-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="bj" data-d="28" data-s="1000" href="book.html#q-c-bj-28-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="26" data-s="0900" href="book.html#q-c-xx-26-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="26" data-s="0930" href="book.html#q-c-xx-26-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="26" data-s="1000" href="book.html#q-c-xx-26-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="27" data-s="0730" href="book.html#q-c-xx-27-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="27" data-s="0830" href="book.html#q-c-xx-27-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="27" data-s="0930" href="book.html#q-c-xx-27-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="27" data-s="1000" href="book.html#q-c-xx-27-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="28" data-s="0730" href="book.html#q-c-xx-28-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="28" data-s="0800" href="book.html#q-c-xx-28-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="28" data-s="0830" href="book.html#q-c-xx-28-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="28" data-s="0900" href="book.html#q-c-xx-28-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="28" data-s="0930" href="book.html#q-c-xx-28-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="c" data-b="xx" data-d="28" data-s="1000" href="book.html#q-c-xx-28-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="26" data-s="0830" href="book.html#q-tc-bj-26-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="26" data-s="0900" href="book.html#q-tc-bj-26-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="26" data-s="0930" href="book.html#q-tc-bj-26-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="26" data-s="1000" href="book.html#q-tc-bj-26-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="27" data-s="0730" href="book.html#q-tc-bj-27-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="27" data-s="0800" href="book.html#q-tc-bj-27-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="27" data-s="0900" href="book.html#q-tc-bj-27-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="27" data-s="0930" href="book.html#q-tc-bj-27-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="27" data-s="1000" href="book.html#q-tc-bj-27-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="28" data-s="0730" href="book.html#q-tc-bj-28-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="28" data-s="0800" href="book.html#q-tc-bj-28-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="28" data-s="0830" href="book.html#q-tc-bj-28-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="28" data-s="0900" href="book.html#q-tc-bj-28-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="28" data-s="0930" href="book.html#q-tc-bj-28-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="bj" data-d="28" data-s="1000" href="book.html#q-tc-bj-28-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="26" data-s="0900" href="book.html#q-tc-xx-26-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="26" data-s="0930" href="book.html#q-tc-xx-26-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="26" data-s="1000" href="book.html#q-tc-xx-26-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="27" data-s="0730" href="book.html#q-tc-xx-27-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="27" data-s="0830" href="book.html#q-tc-xx-27-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="27" data-s="0930" href="book.html#q-tc-xx-27-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="27" data-s="1000" href="book.html#q-tc-xx-27-1000">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="28" data-s="0730" href="book.html#q-tc-xx-28-0730">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="28" data-s="0800" href="book.html#q-tc-xx-28-0800">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="28" data-s="0830" href="book.html#q-tc-xx-28-0830">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="28" data-s="0900" href="book.html#q-tc-xx-28-0900">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="28" data-s="0930" href="book.html#q-tc-xx-28-0930">就这个时间</a>
+<a class="go ok" data-p="q" data-a="tc" data-b="xx" data-d="28" data-s="1000" href="book.html#q-tc-xx-28-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="26" data-s="0830" href="book.html#f-n-bj-26-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="26" data-s="0900" href="book.html#f-n-bj-26-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="26" data-s="0930" href="book.html#f-n-bj-26-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="26" data-s="1000" href="book.html#f-n-bj-26-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="27" data-s="0730" href="book.html#f-n-bj-27-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="27" data-s="0800" href="book.html#f-n-bj-27-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="27" data-s="0900" href="book.html#f-n-bj-27-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="27" data-s="0930" href="book.html#f-n-bj-27-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="27" data-s="1000" href="book.html#f-n-bj-27-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="28" data-s="0730" href="book.html#f-n-bj-28-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="28" data-s="0800" href="book.html#f-n-bj-28-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="28" data-s="0830" href="book.html#f-n-bj-28-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="28" data-s="0900" href="book.html#f-n-bj-28-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="28" data-s="0930" href="book.html#f-n-bj-28-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="bj" data-d="28" data-s="1000" href="book.html#f-n-bj-28-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="26" data-s="0900" href="book.html#f-n-xx-26-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="26" data-s="0930" href="book.html#f-n-xx-26-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="26" data-s="1000" href="book.html#f-n-xx-26-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="27" data-s="0730" href="book.html#f-n-xx-27-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="27" data-s="0830" href="book.html#f-n-xx-27-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="27" data-s="0930" href="book.html#f-n-xx-27-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="27" data-s="1000" href="book.html#f-n-xx-27-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="28" data-s="0730" href="book.html#f-n-xx-28-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="28" data-s="0800" href="book.html#f-n-xx-28-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="28" data-s="0830" href="book.html#f-n-xx-28-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="28" data-s="0900" href="book.html#f-n-xx-28-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="28" data-s="0930" href="book.html#f-n-xx-28-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="n" data-b="xx" data-d="28" data-s="1000" href="book.html#f-n-xx-28-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="26" data-s="0830" href="book.html#f-t-bj-26-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="26" data-s="0900" href="book.html#f-t-bj-26-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="26" data-s="0930" href="book.html#f-t-bj-26-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="26" data-s="1000" href="book.html#f-t-bj-26-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="27" data-s="0730" href="book.html#f-t-bj-27-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="27" data-s="0800" href="book.html#f-t-bj-27-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="27" data-s="0900" href="book.html#f-t-bj-27-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="27" data-s="0930" href="book.html#f-t-bj-27-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="27" data-s="1000" href="book.html#f-t-bj-27-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="28" data-s="0730" href="book.html#f-t-bj-28-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="28" data-s="0800" href="book.html#f-t-bj-28-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="28" data-s="0830" href="book.html#f-t-bj-28-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="28" data-s="0900" href="book.html#f-t-bj-28-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="28" data-s="0930" href="book.html#f-t-bj-28-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="bj" data-d="28" data-s="1000" href="book.html#f-t-bj-28-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="26" data-s="0900" href="book.html#f-t-xx-26-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="26" data-s="0930" href="book.html#f-t-xx-26-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="26" data-s="1000" href="book.html#f-t-xx-26-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="27" data-s="0730" href="book.html#f-t-xx-27-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="27" data-s="0830" href="book.html#f-t-xx-27-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="27" data-s="0930" href="book.html#f-t-xx-27-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="27" data-s="1000" href="book.html#f-t-xx-27-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="28" data-s="0730" href="book.html#f-t-xx-28-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="28" data-s="0800" href="book.html#f-t-xx-28-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="28" data-s="0830" href="book.html#f-t-xx-28-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="28" data-s="0900" href="book.html#f-t-xx-28-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="28" data-s="0930" href="book.html#f-t-xx-28-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="t" data-b="xx" data-d="28" data-s="1000" href="book.html#f-t-xx-28-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="26" data-s="0830" href="book.html#f-c-bj-26-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="26" data-s="0900" href="book.html#f-c-bj-26-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="26" data-s="0930" href="book.html#f-c-bj-26-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="26" data-s="1000" href="book.html#f-c-bj-26-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="27" data-s="0730" href="book.html#f-c-bj-27-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="27" data-s="0800" href="book.html#f-c-bj-27-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="27" data-s="0900" href="book.html#f-c-bj-27-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="27" data-s="0930" href="book.html#f-c-bj-27-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="27" data-s="1000" href="book.html#f-c-bj-27-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="28" data-s="0730" href="book.html#f-c-bj-28-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="28" data-s="0800" href="book.html#f-c-bj-28-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="28" data-s="0830" href="book.html#f-c-bj-28-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="28" data-s="0900" href="book.html#f-c-bj-28-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="28" data-s="0930" href="book.html#f-c-bj-28-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="bj" data-d="28" data-s="1000" href="book.html#f-c-bj-28-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="26" data-s="0900" href="book.html#f-c-xx-26-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="26" data-s="0930" href="book.html#f-c-xx-26-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="26" data-s="1000" href="book.html#f-c-xx-26-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="27" data-s="0730" href="book.html#f-c-xx-27-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="27" data-s="0830" href="book.html#f-c-xx-27-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="27" data-s="0930" href="book.html#f-c-xx-27-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="27" data-s="1000" href="book.html#f-c-xx-27-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="28" data-s="0730" href="book.html#f-c-xx-28-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="28" data-s="0800" href="book.html#f-c-xx-28-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="28" data-s="0830" href="book.html#f-c-xx-28-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="28" data-s="0900" href="book.html#f-c-xx-28-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="28" data-s="0930" href="book.html#f-c-xx-28-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="c" data-b="xx" data-d="28" data-s="1000" href="book.html#f-c-xx-28-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="26" data-s="0830" href="book.html#f-tc-bj-26-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="26" data-s="0900" href="book.html#f-tc-bj-26-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="26" data-s="0930" href="book.html#f-tc-bj-26-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="26" data-s="1000" href="book.html#f-tc-bj-26-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="27" data-s="0730" href="book.html#f-tc-bj-27-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="27" data-s="0800" href="book.html#f-tc-bj-27-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="27" data-s="0900" href="book.html#f-tc-bj-27-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="27" data-s="0930" href="book.html#f-tc-bj-27-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="27" data-s="1000" href="book.html#f-tc-bj-27-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="28" data-s="0730" href="book.html#f-tc-bj-28-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="28" data-s="0800" href="book.html#f-tc-bj-28-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="28" data-s="0830" href="book.html#f-tc-bj-28-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="28" data-s="0900" href="book.html#f-tc-bj-28-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="28" data-s="0930" href="book.html#f-tc-bj-28-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="bj" data-d="28" data-s="1000" href="book.html#f-tc-bj-28-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="26" data-s="0900" href="book.html#f-tc-xx-26-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="26" data-s="0930" href="book.html#f-tc-xx-26-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="26" data-s="1000" href="book.html#f-tc-xx-26-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="27" data-s="0730" href="book.html#f-tc-xx-27-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="27" data-s="0830" href="book.html#f-tc-xx-27-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="27" data-s="0930" href="book.html#f-tc-xx-27-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="27" data-s="1000" href="book.html#f-tc-xx-27-1000">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="28" data-s="0730" href="book.html#f-tc-xx-28-0730">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="28" data-s="0800" href="book.html#f-tc-xx-28-0800">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="28" data-s="0830" href="book.html#f-tc-xx-28-0830">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="28" data-s="0900" href="book.html#f-tc-xx-28-0900">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="28" data-s="0930" href="book.html#f-tc-xx-28-0930">就这个时间</a>
+<a class="go ok" data-p="f" data-a="tc" data-b="xx" data-d="28" data-s="1000" href="book.html#f-tc-xx-28-1000">就这个时间</a>
 </div>
 </body>
 </html>

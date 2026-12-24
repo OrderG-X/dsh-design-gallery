@@ -1,132 +1,132 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1600,initial-scale=1">
-<meta name="dsh-design" content="diagram">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="diagram 1600x1000">
 <title>总体框架 · 科研基金申报图谱</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="diagram.css">
+<link rel="stylesheet" href="hand.css">
+<style>
+.stage{right:0;top:var(--dy,0rem);width:16rem;height:7.5rem}.stage>*{position:absolute}
+.hand{left:2.944rem;top:1.712rem;width:13.056rem;height:5.44rem}
+.term{top:1.56rem}
+.dim,.lit{transition:opacity .45s}.lit{opacity:0}
+.sig{fill:none;stroke:var(--red);stroke-width:7;transition:stroke .3s,stroke-width .3s}
+.arr{fill:var(--red);stroke:var(--bg);stroke-width:4;paint-order:stroke;transition:fill .3s}.halo{fill:none;stroke:var(--bg);stroke-width:15;opacity:.92}
+.lead,.tl{fill:none;stroke:var(--ink);stroke-width:2}.pin{fill:var(--ink)}
+.dot{fill:#fff;stroke:var(--red);stroke-width:6;offset-path:path("M626 826C640 850 690 872 780 884C880 896 1000 884 1110 856C1210 830 1300 790 1380 742C1430 712 1500 690 1560 704C1600 714 1630 722 1662 724C1692 730 1718 726 1718 747C1718 778.5 1743.5 804 1775 804C1806.5 804 1832 778.5 1832 747C1832 715.5 1806.5 690 1775 690C1735 690 1738 640 1715 600C1690 552 1655 524 1610 511C1572 500 1536 504 1500 486C1420 445 1300 370 1200 316C1150 289 1080 292 1010 278C940 264 870 246 800 258C735 269 680 296 610 330C560 356 520 400 492 476");offset-rotate:0deg;animation:go 6s linear infinite}
+@keyframes go{0%{offset-distance:0%;opacity:1}4.63%{offset-distance:5.729%;opacity:1}13.889%{offset-distance:36.988%;opacity:1}50.926%{offset-distance:48.371%;opacity:1}55.556%{offset-distance:60.963%;opacity:1}83.333%{offset-distance:100%;opacity:1}88%,100%{offset-distance:100%;opacity:0}}
+.lens{left:calc(var(--x) - var(--r));top:calc(var(--y) - var(--r));width:calc(2*var(--r));height:calc(2*var(--r));border-radius:50%;overflow:hidden;border:.02rem solid var(--ink);background:var(--bg);transition:left .4s,top .4s,width .4s,height .4s,opacity .3s}
+.lens img{width:100%;height:100%;border-radius:50%}
+.lens:hover{border-color:var(--red)}
+.note{font-size:var(--s);line-height:1.4;color:var(--mute);transition:opacity .3s}.note b{color:var(--ink);font-size:var(--f)}
+.tag{font-size:var(--s);line-height:.24rem;white-space:nowrap;color:var(--mute);transition:opacity .3s}.tag b{color:var(--red)}
+.hot{cursor:pointer}
+.goal{left:.4rem;top:2.12rem;width:4.5rem}
+.goal h2{font-weight:600}.goal .n{margin-top:.07rem;font-size:.82rem;line-height:.92rem;font-weight:600;letter-spacing:-.03em;color:var(--red)}
+.goal p{text-wrap:pretty}.goal p+p{margin-top:.06rem}
+.time{left:.4rem;right:.4rem;top:7.5rem;display:flex;align-items:center;gap:.2rem;height:.3rem}
+.time>p{width:2.75rem;flex:none;white-space:nowrap;font-weight:600}.time i{font-style:normal}
+.rule{flex:1;display:flex;height:100%;position:relative}
+.rule li{flex:0 1 0;min-width:0;height:100%;background:var(--red);color:#fff;font-size:var(--s);line-height:.3rem;text-align:center;white-space:nowrap;box-shadow:inset -.02rem 0 var(--bg);transition:background .3s,color .3s}
+.rule li.head{background:none;box-shadow:none}.rule .free{background:none;color:var(--ink);box-shadow:inset 0 0 0 .015rem var(--alu)}
+.head{position:absolute;left:0;top:-.11rem;width:0;height:0;margin-left:-.06rem;border:.06rem solid transparent;border-top:.09rem solid var(--ink);border-bottom:0;animation:run 6s linear infinite}
+@keyframes run{0%{left:0;opacity:1}83.333%{left:90%;opacity:1}88%,100%{left:90%;opacity:0}}
+.subs{left:.4rem;right:.4rem;top:7.93rem;height:1.66rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.32rem}
+.sub{position:relative;min-width:0;transition:opacity .3s}
+.sub h2{line-height:.27rem;white-space:nowrap}.sub h2 b{margin-left:.1rem}.sub h2 label:hover b{text-decoration:underline;text-underline-offset:.04rem}
+.sub .why{color:var(--mute);text-wrap:balance}.sub .why,.sub h2 b{word-break:keep-all}.sub li,.sub dd{text-wrap:pretty}.sub .more,.bench p{word-break:keep-all}
+.sub li b{font-weight:400}
+.sub dt{color:var(--mute);white-space:nowrap}.sub dl>div{display:flex;gap:.1rem}
+.kpi dd{font-weight:600;color:var(--red);white-space:nowrap}.kpi dt{color:var(--ink)}
+.sub .more{display:none}
+.bench .rig{float:right;width:1.62rem;height:auto;margin:.02rem -.06rem 0 .1rem}
+.back{position:absolute;right:0;top:0;line-height:.27rem;text-decoration:underline;text-underline-offset:.04rem;text-decoration-color:var(--alu)}.back:hover{text-decoration-color:currentColor}
+.time .t{display:none}.page:has(#all:checked) .t.kall,.page:has(#s1:checked) .t.ks1,.page:has(#s2:checked) .t.ks2,.page:has(#s3:checked) .t.ks3{display:inline}
+/* 点开一个子课题：手上只亮那一处，近景放大，内容写全，别的退到后面 */
+.page:not(:has(#all:checked)) .dim{opacity:.24}
+.page:not(:has(#all:checked)) .bench :is(.rig,.rig+p){display:none}.page:not(:has(#all:checked)) .bench h2 b{display:block;margin:0}
+.page:has(#s1:checked) .lit.ks1{opacity:1}.page:has(#s1:checked) .subs{grid-template-columns:8.4rem 1fr 1fr 1fr}
+.page:has(#s1:checked) .lens.ks1{--r:var(--r2)!important;border:.035rem solid var(--red)}
+.page:has(#s1:checked) :is(.lead,.pin,.note,.tag,.tl,.lens):is(.ks2,.ks3){opacity:.0}.page:has(#s1:checked) .lens:is(.ks2,.ks3){opacity:.5}
+.page:has(#s1:checked) .sig:is(.ks2,.ks3){stroke:var(--alu);stroke-width:4}.page:has(#s1:checked) .sig.ks1{stroke-width:10}.page:has(#s1:checked) .arr:not(.ks1){fill:var(--alu)}
+.page:has(#s1:checked) .rule li:is(.ks2,.ks3){background:var(--bar);color:var(--ink)}
+.page:has(#s1:checked) .sub.ks1 dl>.more{display:flex}.page:has(#s1:checked) .sub.ks1 .back{display:block}.page:has(#s1:checked) .sub.ks1 li .more{display:inline}.page:has(#s1:checked) .sub.ks1 .br{display:none}.page:has(#s1:checked) .sub.ks1 li b{font-weight:600}
+.page:has(#s1:checked) .sub.ks1{display:grid;grid-template-columns:4.65rem 1fr;column-gap:.3rem;align-content:start}.page:has(#s1:checked) .sub.ks1 h2{grid-column:1/-1}
+.page:has(#s1:checked) .sub:not(.ks1) :is(ul,.out){display:none}.page:has(#s1:checked) .sub:not(.ks1) h2 b{display:block;margin:0;white-space:normal;text-wrap:balance}.page:has(#s1:checked) .sub:not(.ks1) .kpi{flex-wrap:wrap;column-gap:.1rem;row-gap:0}
+.page:has(#s1:checked) .sub.ks1 h2 b{color:var(--red)}
+.page:has(#s2:checked) .lit.ks2{opacity:1}.page:has(#s2:checked) .subs{grid-template-columns:1fr 8.4rem 1fr 1fr}
+.page:has(#s2:checked) .lens.ks2{--r:var(--r2)!important;border:.035rem solid var(--red)}
+.page:has(#s2:checked) :is(.lead,.pin,.note,.tag,.tl,.lens):is(.ks1,.ks3){opacity:.0}.page:has(#s2:checked) .lens:is(.ks1,.ks3){opacity:.5}
+.page:has(#s2:checked) .sig:is(.ks1,.ks3){stroke:var(--alu);stroke-width:4}.page:has(#s2:checked) .sig.ks2{stroke-width:10}.page:has(#s2:checked) .arr:not(.ks2){fill:var(--alu)}
+.page:has(#s2:checked) .rule li:is(.ks1,.ks3){background:var(--bar);color:var(--ink)}
+.page:has(#s2:checked) .sub.ks2 dl>.more{display:flex}.page:has(#s2:checked) .sub.ks2 .back{display:block}.page:has(#s2:checked) .sub.ks2 li .more{display:inline}.page:has(#s2:checked) .sub.ks2 .br{display:none}.page:has(#s2:checked) .sub.ks2 li b{font-weight:600}
+.page:has(#s2:checked) .sub.ks2{display:grid;grid-template-columns:4.65rem 1fr;column-gap:.3rem;align-content:start}.page:has(#s2:checked) .sub.ks2 h2{grid-column:1/-1}
+.page:has(#s2:checked) .sub:not(.ks2) :is(ul,.out){display:none}.page:has(#s2:checked) .sub:not(.ks2) h2 b{display:block;margin:0;white-space:normal;text-wrap:balance}.page:has(#s2:checked) .sub:not(.ks2) .kpi{flex-wrap:wrap;column-gap:.1rem;row-gap:0}
+.page:has(#s2:checked) .sub.ks2 h2 b{color:var(--red)}
+.page:has(#s3:checked) .lit.ks3{opacity:1}.page:has(#s3:checked) .subs{grid-template-columns:1fr 1fr 8.4rem 1fr}
+.page:has(#s3:checked) .lens.ks3{--r:var(--r2)!important;border:.035rem solid var(--red)}
+.page:has(#s3:checked) :is(.lead,.pin,.note,.tag,.tl,.lens):is(.ks1,.ks2){opacity:.0}.page:has(#s3:checked) .lens:is(.ks1,.ks2){opacity:.5}
+.page:has(#s3:checked) .sig:is(.ks1,.ks2){stroke:var(--alu);stroke-width:4}.page:has(#s3:checked) .sig.ks3{stroke-width:10}.page:has(#s3:checked) .arr:not(.ks3){fill:var(--alu)}
+.page:has(#s3:checked) .rule li:is(.ks1,.ks2){background:var(--bar);color:var(--ink)}
+.page:has(#s3:checked) .sub.ks3 dl>.more{display:flex}.page:has(#s3:checked) .sub.ks3 .back{display:block}.page:has(#s3:checked) .sub.ks3 li .more{display:inline}.page:has(#s3:checked) .sub.ks3 .br{display:none}.page:has(#s3:checked) .sub.ks3 li b{font-weight:600}
+.page:has(#s3:checked) .sub.ks3{display:grid;grid-template-columns:4.65rem 1fr;column-gap:.3rem;align-content:start}.page:has(#s3:checked) .sub.ks3 h2{grid-column:1/-1}
+.page:has(#s3:checked) .sub:not(.ks3) :is(ul,.out){display:none}.page:has(#s3:checked) .sub:not(.ks3) h2 b{display:block;margin:0;white-space:normal;text-wrap:balance}.page:has(#s3:checked) .sub:not(.ks3) .kpi{flex-wrap:wrap;column-gap:.1rem;row-gap:0}
+.page:has(#s3:checked) .sub.ks3 h2 b{color:var(--red)}
+.page:has(#s1:focus-visible) .sub.ks1 h2 label{outline:.025rem solid var(--ink);outline-offset:.03rem}.page:has(#s2:focus-visible) .sub.ks2 h2 label{outline:.025rem solid var(--ink);outline-offset:.03rem}.page:has(#s3:focus-visible) .sub.ks3 h2 label{outline:.025rem solid var(--ink);outline-offset:.03rem}.page:has(#all:focus-visible) .time>p{outline:.025rem solid var(--ink);outline-offset:.03rem}
+@media (max-aspect-ratio:29/20){.stage{--dy:.42rem}.term{top:1.66rem}.goal{top:2.4rem}.time{top:8.08rem;height:.36rem}.time>p{width:2.6rem}.rule li{line-height:.36rem}.subs{top:8.64rem;height:2.8rem;gap:.26rem}.sub h2,.back{line-height:.32rem}.sub h2 b{display:block;margin:0}}
+@media print{.tip{display:none}}
+</style>
 </head>
 <body>
-<div class="page">
-  <header class="top">
-    <div class="brand">
-      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="47" height="47" rx="12" fill="#0F172A"/>
-        <path d="M36.56 27.36 A13 13 0 1 1 33.96 15.64" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M36.5 18.7 L35.3 11.9 L30.1 16.3 Z" fill="#FFFFFF"/>
-        <g fill="#FFFFFF">
-          <circle cx="18" cy="18" r="1.7"/><circle cx="24" cy="18" r="1.7"/><circle cx="30" cy="18" r="1.7"/>
-          <circle cx="18" cy="24" r="1.7"/><circle cx="30" cy="24" r="1.7"/>
-          <circle cx="18" cy="30" r="1.7"/><circle cx="24" cy="30" r="1.7"/><circle cx="30" cy="30" r="1.7"/>
-        </g>
-        <circle cx="24" cy="24" r="2.4" fill="#F3CFA0"/>
-      </svg>
-      <div>
-        <p class="kicker">科研基金申报图谱 <em>· 研究周期 2027–2030 · 4 年 · 3 个子课题 · 4 项考核指标</em></p>
-        <h1>高密度柔性触觉解码与灵巧手闭环控制机制研究</h1>
-      </div>
-    </div>
-    <nav class="tabs" aria-label="图谱切换">
-      <a class="tab on" href="01-framework.html" aria-current="page"><b>01</b>总体框架</a>
-      <a class="tab" href="02-roadmap.html"><b>02</b>技术路线</a>
-      <a class="tab" href="03-milestones.html"><b>03</b>进度成果</a>
-    </nav>
-  </header>
-
-  <main class="p" style="--x:20px;--y:100px;--w:1560px;--h:848px">
-    <header class="fig p" style="--w:1560px;--h:44px">
-      <span class="fig-no">图 1</span>
-      <h2>总体研究框架</h2>
-      <p class="note">科学问题 → 子课题分解 → 台架验证 → 量化考核</p>
-      <ul class="legend">
-        <li><svg width="38" height="10" viewBox="0 0 38 10" aria-hidden="true"><path d="M0 5 H28" stroke="#0F172A" stroke-width="2"/><path d="M28 0 L38 5 L28 10 Z" fill="#0F172A"/></svg>实线 · 数据与样件流</li>
-        <li><svg width="38" height="10" viewBox="0 0 38 10" aria-hidden="true"><path d="M0 5 H28" stroke="#0F172A" stroke-width="2" stroke-dasharray="5 4"/><path d="M28 0 L38 5 L28 10 Z" fill="#0F172A"/></svg>虚线 · 约束与反馈</li>
-        <li><svg width="46" height="12" viewBox="0 0 46 12" aria-hidden="true"><rect x="0" y="0" width="12" height="12" rx="3" fill="#1E40AF"/><rect x="17" y="0" width="12" height="12" rx="3" fill="#0F766E"/><rect x="34" y="0" width="12" height="12" rx="3" fill="#B45309"/></svg>三色 · 三个子课题</li>
-      </ul>
-    </header>
-
-    <section class="qs p" style="--y:44px;--w:1560px;--h:84px" aria-label="核心科学问题">
-      <span class="strip sb"></span><span class="strip st"></span><span class="strip sa"></span>
-      <div class="lab"><b>核心科学问题</b><span>凝练为三对矛盾</span></div>
-      <span class="vline" style="left:984px"></span>
-      <p class="q"><em>高密度柔性阵列微弱信号耦合</em>与<i>实时闭环控制</i>之间的矛盾</p>
-      <div class="goal"><b>研究目标</b><span>形成「高密度感知—低时延解码—高稳定闭环」</span><span>一体化协同机制，支撑灵巧手稳定抓取</span></div>
-    </section>
-
-    <svg class="wires" width="1560" height="848" viewBox="0 0 1560 848" aria-hidden="true">
-      <defs>
-        <marker id="mb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1E40AF"/></marker>
-        <marker id="mt" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0F766E"/></marker>
-        <marker id="ma" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#B45309"/></marker>
-        <marker id="ms" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker>
-        <marker id="mk" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0F172A"/></marker>
-      </defs>
-      <path class="w b" d="M210 128 V180" marker-end="url(#mb)"/>
-      <path class="w t" d="M780 128 V180" marker-end="url(#mt)"/>
-      <path class="w a" d="M1350 128 V180" marker-end="url(#ma)"/>
-      <path class="w b" d="M420 350 H570" marker-end="url(#mb)"/>
-      <path class="w t d" d="M570 414 H420" marker-end="url(#mt)"/>
-      <path class="w t" d="M990 350 H1140" marker-end="url(#mt)"/>
-      <path class="w a d" d="M1140 414 H990" marker-end="url(#ma)"/>
-      <path class="w b" d="M210 584 V636" marker-end="url(#mb)"/>
-      <path class="w t" d="M780 584 V636" marker-end="url(#mt)"/>
-      <path class="w a" d="M1350 584 V636" marker-end="url(#ma)"/>
-    </svg>
-
-    <section class="topic p c-blue" style="--y:180px;--w:420px;--h:404px">
-      <div class="topic-hd"><div class="row"><span class="no"><b>01</b> 子课题一</span><span class="role">基础感知</span></div><h3>柔性微纳感知阵列</h3></div>
-      <div class="it" style="top:74px"><div class="t"><i>1.1</i><b>压阻–电容复合敏感单元</b></div><p>微结构裂纹增益 · 灵敏度提升 8 倍</p></div>
-      <div class="it" style="top:154px"><div class="t"><i>1.2</i><b>高密度阵列与行电极复用</b></div><p>32 × 32 阵元 · 串扰 ≤ −40 dB</p></div>
-      <div class="it" style="top:234px"><div class="t"><i>1.3</i><b>柔性封装与曲面共形贴附</b></div><p>指尖曲面贴合 · 循环 10 万次</p></div>
-      <div class="out" style="top:326px"><p><b>课题输出</b> <span>阵列样片 · 标定数据 · 制备规范</span></p><p><b>对应考核</b> <span class="v">空间分辨率 ≤ 0.4 mm</span></p></div>
-    </section>
-    <section class="topic p c-teal" style="--x:570px;--y:180px;--w:420px;--h:404px">
-      <div class="topic-hd"><div class="row"><span class="no"><b>02</b> 子课题二</span><span class="role">算法解码</span></div><h3>多模态脉冲-图网络解码</h3></div>
-      <div class="it" style="top:74px"><div class="t"><i>2.1</i><b>稀疏脉冲触觉表征</b></div><p>事件驱动采样 · 通道压缩 16 倍</p></div>
-      <div class="it" style="top:154px"><div class="t"><i>2.2</i><b>图神经网络力场解码</b></div><p>阵元拓扑图 · 接触力场重建</p></div>
-      <div class="it" style="top:234px"><div class="t"><i>2.3</i><b>时序滑移前兆预测</b></div><p>滑移提前量 ≥ 12 ms</p></div>
-      <div class="out" style="top:326px"><p><b>课题输出</b> <span>解码模型 · 滑移先验 · 算法库</span></p><p><b>对应考核</b> <span class="v">解码延迟 ≤ 8 ms</span></p></div>
-    </section>
-    <section class="topic p c-amber" style="--x:1140px;--y:180px;--w:420px;--h:404px">
-      <div class="topic-hd"><div class="row"><span class="no"><b>03</b> 子课题三</span><span class="role">闭环控制</span></div><h3>力位混合自适应闭环控制</h3></div>
-      <div class="it" style="top:74px"><div class="t"><i>3.1</i><b>力位混合阻抗控制</b></div><p>接触刚度在线估计 · 力自适应</p></div>
-      <div class="it" style="top:154px"><div class="t"><i>3.2</i><b>滑移触发重抓取策略</b></div><p>毫秒级抓取模式切换</p></div>
-      <div class="it" style="top:234px"><div class="t"><i>3.3</i><b>多指协同与闭环整定</b></div><p>五指协同 · 端到端时延 ≤ 20 ms</p></div>
-      <div class="out" style="top:326px"><p><b>课题输出</b> <span>闭环控制器 · 重抓取策略库</span></p><p><b>对应考核</b> <span class="v">动态滑移检出率 ≥ 98.0%</span></p></div>
-    </section>
-
-    <span class="pill c-blue" style="--x:210px;--y:154px">矛盾 ① 高密度 × 低串扰</span>
-    <span class="pill c-teal" style="--x:780px;--y:154px">矛盾 ② 高精度 × 低时延</span>
-    <span class="pill c-amber" style="--x:1350px;--y:154px">矛盾 ③ 快响应 × 高稳定</span>
-    <span class="pill c-blue" style="--x:495px;--y:350px">阵列脉冲信号</span>
-    <span class="pill c-teal dash" style="--x:495px;--y:414px">寻址时序约束</span>
-    <span class="pill c-teal" style="--x:1065px;--y:350px">滑移先验特征</span>
-    <span class="pill c-amber dash" style="--x:1065px;--y:414px">解码时延约束</span>
-    <span class="pill c-blue" style="--x:210px;--y:610px">阵列样片 · 标定数据</span>
-    <span class="pill c-teal" style="--x:780px;--y:610px">解码模型 · 滑移先验</span>
-    <span class="pill c-amber" style="--x:1350px;--y:610px">闭环控制器 · 策略库</span>
-
-    <section class="bench p" style="--y:636px;--w:1560px;--h:92px" aria-label="验证实验台架">
-      <div class="blab"><b>验证实验台架</b><span>系统级闭环验证</span></div>
-      <div class="bc p c-slate" style="--x:216px;--y:15px;--w:650px;--h:60px"><b>仿生灵巧手平台</b><span>五指 20 自由度 · 指尖阵列 ×5 · 力位双模采样 1 kHz</span></div>
-      <div class="bc p c-teal" style="--x:882px;--y:15px;--w:662px;--h:60px"><b>多材质触觉数据集</b><span><i class="hl">120,000 组</i> · 36 类材质 · 稳定 / 滑移双标签</span></div>
-    </section>
-
-    <section class="kpis p" style="--y:734px;--w:1560px;--h:114px" aria-label="量化考核指标">
-      <div class="klab"><b>量化考核指标</b><span>4 项 · 三屏同口径</span></div>
-      <div class="kpi p c-blue" style="--x:220px;--w:335px"><div class="lab">空间分辨率</div><b>≤ 0.4 mm</b><span>课题一 · 阵列样片点扩散测试</span></div>
-      <div class="kpi p c-teal" style="--x:555px;--w:335px"><div class="lab">解码延迟</div><b>≤ 8 ms</b><span>课题二 · 嵌入式平台端到端计时</span></div>
-      <div class="kpi p c-slate" style="--x:890px;--w:335px"><div class="lab">闭环抓取成功率</div><b>≥ 96.5%</b><span>台架 · 1,000 次多材质抓取</span></div>
-      <div class="kpi p c-amber" style="--x:1225px;--w:335px"><div class="lab">动态滑移检出率</div><b>≥ 98.0%</b><span>课题三 · 动态滑移工况测试</span></div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <span><b>图 1 / 3</b> · 虚构示例课题，指标为申报演示口径 · 原创 CC0-1.0</span>
-    <span>科研基金申报图谱 · 申报版 v1.0 · 2026-12</span>
-  </footer>
+<main class="page">
+<nav class="nav" aria-label="三张图"><a href="01-framework.html" aria-current="page"><img src="assets/berry.webp" alt="" width="94" height="120">图 1 总体框架</a><a href="02-roadmap.html">图 2 技术路线</a><a href="03-milestones.html">图 3 进度与成果</a></nav>
+<input class="vh" type="radio" name="sub" id="all" checked aria-label="三个子课题一起看">
+<input class="vh" type="radio" name="sub" id="s1" aria-label="子课题一 指尖感知阵列">
+<input class="vh" type="radio" name="sub" id="s2" aria-label="子课题二 手腕解码">
+<input class="vh" type="radio" name="sub" id="s3" aria-label="子课题三 手指闭环控制">
+<h1>指尖上的点越密，信号越弱、越容易互相串；<br>手却要在 20 毫秒内把力气改对。怎么两头都做到？</h1>
+<p class="term">关键科学问题：高密度柔性触觉阵列的弱信号耦合，与灵巧手实时闭环控制之间的矛盾</p>
+<div class="stage">
+<svg class="hand" viewBox="0 190 1920 800" role="img" aria-label="机器手用食指和拇指夹住一颗草莓，中指在后面托着。红线是信号走的一圈：从拇指指尖进来，经排线到手腕电路板，再顺着腱绳回到食指">
+<defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><linearGradient id="cab" gradientUnits="userSpaceOnUse" x1="1440" y1="0" x2="1540" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="ms1" maskUnits="userSpaceOnUse" x="0" y="150" width="1920" height="880"><g fill="#fff" filter="url(#soft)"><polygon points="543,330 556,345 578,380 600,408 613,427 598,434 560,452 505,487 470,500 430,512 400,498 388,478 410,452 450,410 500,372"/><polygon points="620,565 650,581 690,591 735,598 733,612 718,680 705,715 680,745 655,756 640,690"/><polygon points="752,648 764,635 868,622 871,640 893,722 886,765 868,787 838,795 812,785 798,760 780,710 765,690"/><polygon points="893,651 900,641 950,618 986,612 992,625 1030,705 1030,728 1015,752 990,761 960,750 940,722 920,695"/><polygon points="563,895 575,860 590,840 640,815 700,801 760,803 820,809 826,824 811,850 806,900 811,950 820,963 817,977 805,976 700,965 620,952 585,930"/><polygon points="262,596 292,520 350,484 420,500 450,466 480,470 562,470 600,540 640,640 660,770 620,846 540,838 400,760 326,690 286,668"/></g></mask><mask id="ms2" maskUnits="userSpaceOnUse" x="0" y="150" width="1920" height="880"><g fill="#fff" filter="url(#soft)"><polygon points="1668,604 1925,648 1925,878 1640,827 1621,815 1619,800 1636,742 1653,618"/><polygon fill="url(#cab)" points="1440,648 1458,652 1500,661 1550,679 1600,687 1645,685 1636,749 1560,737 1500,713 1440,686"/><polygon points="262,596 292,520 350,484 420,500 450,466 480,470 562,470 600,540 640,640 660,770 620,846 540,838 400,760 326,690 286,668"/></g></mask><mask id="ms3" maskUnits="userSpaceOnUse" x="0" y="150" width="1920" height="880"><g fill="#fff" filter="url(#soft)"><polygon points="549,324 572,312 600,302 604,291 705,253 719,262 750,246 780,228 812,228 840,241 862,249 870,241 1000,262 1020,268 1080,250 1110,245 1145,247 1170,268 1210,301 1300,353 1400,413 1445,439 1475,441 1508,453 1528,482 1526,560 1505,590 1489,622 1478,626 1452,667 1425,661 1400,649 1300,597 1200,547 1125,504 1104,470 1095,460 1060,453 1036,432 1020,398 1000,392 975,410 950,404 845,371 826,352 800,340 752,342 744,371 660,401 640,397 620,393 600,406 570,362"/><polygon points="262,596 292,520 350,484 420,500 450,466 480,470 562,470 600,540 640,640 660,770 620,846 540,838 400,760 326,690 286,668"/></g></mask></defs>
+<image href="assets/hand.webp" x="0" y="190" width="1920" height="800" class="dim"/>
+<g class="lit ks1" mask="url(#ms1)"><image href="assets/hand.webp" x="0" y="190" width="1920" height="800"/></g><g class="lit ks2" mask="url(#ms2)"><image href="assets/hand.webp" x="0" y="190" width="1920" height="800"/></g><g class="lit ks3" mask="url(#ms3)"><image href="assets/hand.webp" x="0" y="190" width="1920" height="800"/></g>
+<path class="halo" d="M626 826C640 850 690 872 780 884C880 896 1000 884 1110 856C1210 830 1300 790 1380 742C1430 712 1500 690 1560 704C1600 714 1630 722 1662 724C1692 730 1718 726 1718 747C1718 778.5 1743.5 804 1775 804C1806.5 804 1832 778.5 1832 747C1832 715.5 1806.5 690 1775 690C1735 690 1738 640 1715 600C1690 552 1655 524 1610 511C1572 500 1536 504 1500 486C1420 445 1300 370 1200 316C1150 289 1080 292 1010 278C940 264 870 246 800 258C735 269 680 296 610 330C560 356 520 400 492 476"/><path class="sig ks1" d="M626 826C640 850 690 872 780 884"/><path class="sig ks1" d="M780 884C880 896 1000 884 1110 856C1210 830 1300 790 1380 742C1430 712 1500 690 1560 704C1600 714 1630 722 1662 724"/><path class="sig ks2" d="M1662 724C1692 730 1718 726 1718 747C1718 778.5 1743.5 804 1775 804C1806.5 804 1832 778.5 1832 747C1832 715.5 1806.5 690 1775 690"/><path class="sig ks3" d="M1775 690C1735 690 1738 640 1715 600C1690 552 1655 524 1610 511C1572 500 1536 504 1500 486"/><path class="sig ks3" d="M1500 486C1420 445 1300 370 1200 316C1150 289 1080 292 1010 278C940 264 870 246 800 258C735 269 680 296 610 330C560 356 520 400 492 476"/>
+<path class="lead ks1" d="M-180 838L588 902"/><circle class="pin ks1" cx="588" cy="902" r="7"/><path class="lead ks2" d="M1685 262L1768 628"/><circle class="pin ks2" cx="1768" cy="628" r="7"/><path class="lead ks3" d="M1045 126L1096 300"/><circle class="pin ks3" cx="1096" cy="300" r="7"/><path class="tl ks1" d="M648 997L720 900"/><path class="tl ks1" d="M1251 929L1290 792"/><path class="tl ks2" d="M1758 947L1776 846"/><path class="tl ks3" d="M1623 447L1640 520"/><path class="tl ks3" d="M1276 285L1260 344"/>
+<path class="arr ks3" d="M481 506L479 471L505 480Z"/><circle class="dot" r="11"/>
+</svg>
+<label class="lens ks1" for="s1" style="--x:1.72rem;--y:6.12rem;--r:0.92rem;--r2:1.22rem"><img src="assets/tip.webp" alt="指尖近景" width="680" height="680"></label>
+<p class="note ks1" style="left:3.2rem;top:6.62rem;width:3.3rem"><b>近景一 指尖</b><br>照片里只露出一小片；每个指尖实有 32×32 个点，占 12.8 毫米见方</p>
+<label class="lens ks2" for="s2" style="--x:14.4rem;--y:2.2rem;--r:0.95rem;--r2:1.28rem"><img src="assets/wrist.webp" alt="手腕近景" width="680" height="680"></label>
+<p class="note ks2" style="left:13.42rem;top:0.3rem;width:2.4rem"><b>近景二 手腕</b><br>解码就在这块板上算完</p>
+<label class="lens ks3" for="s3" style="--x:10.05rem;--y:1.28rem;--r:0.86rem;--r2:1.1rem"><img src="assets/joint.webp" alt="关节近景" width="680" height="680"></label>
+<p class="note ks3" style="left:11.28rem;top:0.62rem;width:2.25rem"><b>近景三 关节</b><br>电机拉腱绳，关节跟着收</p>
+<p class="tag ks1" style="left:6.62rem;top:7.2rem">采完一帧 <b>1 毫秒</b></p><p class="tag ks1" style="left:10.95rem;top:6.74rem">排线传输 <b>2 毫秒</b></p><p class="tag ks2" style="left:14.02rem;top:6.86rem">板上解码 <b>8 毫秒</b></p><p class="tag ks3" style="right:1.5rem;top:3.2rem">控制计算 <b>1 毫秒</b></p><p class="tag ks3" style="left:11.34rem;top:2.12rem">腱绳收紧 <b>6 毫秒</b></p>
+<label class="hot" for="s1" aria-hidden="true" style="left:6.752rem;top:5.86rem;width:1.836rem;height:1.224rem"></label>
+<label class="hot" for="s2" aria-hidden="true" style="left:13.892rem;top:4.5rem;width:2.108rem;height:1.904rem"></label>
+<label class="hot" for="s3" aria-hidden="true" style="left:9.744rem;top:2.018rem;width:1.292rem;height:1.598rem"></label>
 </div>
+<section class="goal"><h2>最后要做到：闭环抓取成功率</h2><p class="n">≥96.5%</p>
+<p>抓 1,000 次，至少 965 次不掉、不留压痕。</p><p>36 样东西每样 25 次，草莓再加 100 次。</p></section>
+<section class="time"><p><span class="t kall">转一圈 18 毫秒，上限 20</span><span class="t ks1">子课题一占 1 + 2 = 3 毫秒</span><span class="t ks2">子课题二占 8 毫秒</span><span class="t ks3">子课题三占 1 + 6 = 7 毫秒</span></p>
+<ul class="rule" aria-label="一圈 20 毫秒怎么分"><li class="ks1" style="flex-grow:1">采样 <b>1</b></li><li class="ks1" style="flex-grow:2">传输 <b>2</b></li><li class="ks2" style="flex-grow:8">解码 <b>8</b></li><li class="ks3" style="flex-grow:1">控制 <b>1</b></li><li class="ks3" style="flex-grow:6">收紧 <b>6</b></li><li class="free" style="flex-grow:2">机动 <b>2</b></li><li class="head" aria-hidden="true"></li></ul></section>
+<section class="subs">
+<article class="sub ks1"><h2><label for="s1">子课题一<b>柔性微纳<wbr>感知阵列</b></label></h2>
+<div class="l"><p class="why">点要密，又不能互相串</p><ul><li><b>压阻电容复合敏感单元</b><span class="br">，灵敏度 8 倍</span><span class="more">：刻成微锥，灵敏度是平膜的&nbsp;8&nbsp;倍</span></li><li><b>32×32 点行列共用走线</b><span class="br">，串扰 ≤−40 dB</span><span class="more">：1,024&nbsp;个点只引&nbsp;64&nbsp;根线，两种信号轮着读；串进旁边点的电信号不超过&nbsp;1%</span></li><li><b>柔性封装贴合指尖</b><span class="br">，按压 10 万次</span><span class="more">：按压&nbsp;10&nbsp;万次后还能用</span></li></ul></div>
+<dl><div class="kpi"><dt>空间分辨率</dt><dd>≤0.4 毫米</dd></div><div class="more"><dt>怎么考</dt><dd>点距&nbsp;0.4&nbsp;毫米；细探针逐点压，压痕在读数里摊开，半高宽&nbsp;≤0.4&nbsp;毫米</dd></div><div class="out"><dt>交付</dt><dd>阵列样片、标定数据、制备规范</dd></div><div class="more"><dt>接着</dt><dd>每毫秒一帧触觉信号，交给子课题二</dd></div></dl>
+<label class="back more" for="all">三个一起看</label></article>
+<article class="sub ks2"><h2><label for="s2">子课题二<b>多模态脉冲图<wbr>网络解码</b></label></h2>
+<div class="l"><p class="why">要算得准，又要算得快</p><ul><li><b>稀疏脉冲触觉表征</b><span class="br">，数据压到 1/16</span><span class="more">：压阻、电容两路都只传有变化的点，数据量压到&nbsp;1/16</span></li><li><b>图神经网络算接触力</b><span class="br">，1,024 点成图</span><span class="more">：1,024&nbsp;个点连成图，还原整片受力</span></li><li><b>滑移前兆预测</b><span class="br">，提前 ≥12 毫秒</span><span class="more">：从接触边缘的微滑里认出来，提前&nbsp;≥12&nbsp;毫秒</span></li></ul></div>
+<dl><div class="kpi"><dt>解码延迟</dt><dd>≤8 毫秒</dd></div><div class="more"><dt>怎么考</dt><dd>在手腕这块板上计时，从收到一帧算到给出结果</dd></div><div class="out"><dt>交付</dt><dd>解码模型、滑移先验、算法库</dd></div><div class="more"><dt>接着</dt><dd>力的分布和滑移预警，交给子课题三</dd></div></dl>
+<label class="back more" for="all">三个一起看</label></article>
+<article class="sub ks3"><h2><label for="s3">子课题三<b>力位混合自适应<wbr>闭环控制</b></label></h2>
+<div class="l"><p class="why">要收得快，又不能抖</p><ul><li><b>力位混合阻抗控制</b><span class="br">，软硬边捏边估</span><span class="more">：捏的方向控力，别的方向控位置；边捏边估东西有多软，力气跟着变</span></li><li><b>滑移触发重抓取</b><span class="br">，先加力再重捏</span><span class="more">：来得及就先加力，来不及就重新捏住</span></li><li><b>多指协同与闭环整定</b><span class="br">，整圈 ≤20 毫秒</span><span class="more">：五指一起收，整圈&nbsp;≤20&nbsp;毫秒</span></li></ul></div>
+<dl><div class="kpi"><dt>动态滑移检出率</dt><dd>≥98.0%</dd></div><div class="more"><dt>怎么考</dt><dd>12&nbsp;样滑的东西各滑&nbsp;100&nbsp;次，1,200&nbsp;次里至少认出&nbsp;1,176&nbsp;次</dd></div><div class="out"><dt>交付</dt><dd>闭环控制器、重抓取策略库</dd></div><div class="more"><dt>接着</dt><dd>手指力气一变，信号又从指尖重新走一圈</dd></div></dl>
+<label class="back more" for="all">三个一起看</label></article>
+<article class="sub bench"><h2>验证<b>台架和数据集</b></h2><img class="rig" src="assets/rig.webp" alt="机器手横着固定在铝型材台架上" width="980" height="640"><p>五指，20&nbsp;个自由度，五个指尖都贴阵列，每秒采&nbsp;1,000&nbsp;帧。</p><p>120,000&nbsp;组触觉数据，稳住和打滑都打了标签。</p></article>
+</section>
+<footer class="cap"><span><b>图 1 总体研究框架。</b>课题：高密度柔性触觉解码与灵巧手闭环控制机制研究（虚构示例），2027 年 1 月至 2030 年 12 月</span><span class="tip">点一个子课题，手上那处就亮起来</span></footer>
+</main>
 </body>
 </html>

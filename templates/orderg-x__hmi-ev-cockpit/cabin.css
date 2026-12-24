@@ -1,0 +1,214 @@
+@view-transition{navigation:auto}
+:root{color-scheme:dark;--lit:#fff8ea;--veil-off:rgb(255 248 234/.42);--low:#ffcb95;--warn:#ffd650;--sure:#fffaf0;--off:#d3a87e;--pin:rgb(14 6 2/.62);--rim:#ffab58;--near:.75;--far:.34;--night:0;
+font:18px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;background:#0b0603}
+:root:has(#night:target):not(:has(#flip:checked)),:root:has(#flip:checked):not(:has(#night:target)){--lit:#ffe0b0;--veil-off:rgb(255 224 176/.42);--low:#eda968;--sure:#ffeccf;--warn:#ffb21f;--off:#b0855c;--pin:rgb(120 70 34/.5);--near:.6;--far:.26;--night:1}
+*{box-sizing:border-box}
+html{overflow:auto}
+body{margin:0 auto;width:1024px;height:600px;position:relative;overflow:hidden;color:var(--lit);-webkit-tap-highlight-color:transparent;user-select:none}
+p,ul,fieldset{margin:0;padding:0;border:0;min-width:0;list-style:none}
+a{color:inherit;text-decoration:none}
+b{font-weight:500}
+#night{position:absolute;top:0;left:0}
+.defs{position:absolute;width:0;height:0}
+.step input,.tap input,.fan input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.board,.board i,main{position:absolute;inset:0}
+.board i{background:url(assets/wood-day.webp) 0 0/1024px 600px}
+.board i+i{background-image:url(assets/wood-night.webp);opacity:var(--night);transition:opacity .9s}
+
+/* 透光：亮色在下，木纹暗线（veil）压在字身上，滤镜让边上发橙、往外渗 */
+svg{position:absolute;inset:0;width:1024px;height:600px;pointer-events:none;fill:url(#lit)}
+rect.lit{fill:var(--lit)} rect.low{fill:var(--low)} rect.warn{fill:var(--warn)}
+rect.tl,rect.tr,rect.lit,rect.low{transition:fill .5s}
+rect.tl,.cl{fill:var(--tl);stop-color:var(--tl)} rect.tr,.cr{fill:var(--tr);stop-color:var(--tr)}
+.cl,.cr{transition:stop-color .5s}
+.far{flood-color:#ff7a22;flood-opacity:var(--far)} .nigh{flood-color:#ff8a2c;flood-opacity:var(--near)} .rim{flood-color:var(--rim)} .fine{flood-color:#ff8a2c;flood-opacity:.5}
+.back{filter:url(#back)}
+.lowly{fill:url(#low);opacity:.46}
+.ln{fill:none;stroke:url(#lit);stroke-linecap:round}
+.pins{overflow:visible} .pin{fill:none;stroke:var(--pin);stroke-width:4;stroke-linecap:round}
+.cut{fill:rgb(74 30 8/.85)}
+.soft{position:absolute;inset:0;filter:url(#soft);pointer-events:none}
+.t{position:absolute;left:var(--x);top:var(--y);white-space:nowrap;font-size:20px;line-height:28px;color:var(--lit);background:linear-gradient(var(--veil-off) 0 0),url(assets/veil.webp),linear-gradient(var(--lit) 0 0);background-size:auto,1024px 600px,auto;background-position:0 0,calc(-1*var(--x)) calc(-1*var(--y)),0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.t.h{font-size:42px;line-height:54px;font-weight:500} .t.s{font-size:18px;line-height:26px} .t.x{font-size:16px;line-height:24px}
+.t.r{text-align:right} .t.c{text-align:center} .t.num,.t b{font-variant-numeric:tabular-nums}
+.t.near b{font-size:30px;line-height:36px;margin:0 2px} .t.near{line-height:36px} .t.date{line-height:28px;margin-top:-28px}
+.t.list{line-height:36px;font-size:20px}
+/* 车速、限速、警告：实字，不透木纹 */
+.sure{fill:var(--sure);filter:drop-shadow(0 0 1px rgb(255 150 60/.8)) drop-shadow(0 0 10px rgb(255 122 34/.28))}
+.solid{position:absolute;color:var(--sure);font-size:18px;line-height:26px;font-weight:500;text-align:center;text-shadow:0 0 9px rgb(255 122 34/.35)}
+.solid.r{text-align:right}
+.amber{color:var(--warn);fill:url(#warn)} .solid.amber{text-shadow:0 0 7px rgb(255 140 30/.2)} .sure.amber{fill:var(--warn)}
+
+/* 状态：只有选中的那份亮着 */
+.v{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s,visibility 0s .7s}
+:root:has(#park:checked) .sc.park,
+:root:has(#cruise:checked) .sc.cruise,
+:root:has(#brake:checked) .sc.brake,
+:root:has(#g1:checked) .v.g1,
+:root:has(#g2:checked) .v.g2,
+:root:has(#g3:checked) .v.g3,
+:root:has(#g4:checked) .v.g4,
+:root:has(#g5:checked) .v.g5,
+:root:has(#d1:checked) .v.d1,
+:root:has(#d2:checked) .v.d2,
+:root:has(#d3:checked) .v.d3,
+:root:has(#d4:checked) .v.d4,
+:root:has(#d5:checked) .v.d5,
+:root:has(#p1:checked) .v.p1,
+:root:has(#p2:checked) .v.p2,
+:root:has(#p3:checked) .v.p3,
+:root:has(#p4:checked) .v.p4,
+:root:has(#p5:checked) .v.p5,
+:root:has(#in:checked) .v.in,
+:root:has(#out:checked) .v.out,
+:root:has(#dh0:checked) .v.dh0,
+:root:has(#dh1:checked) .v.dh1,
+:root:has(#dh2:checked) .v.dh2,
+:root:has(#dh3:checked) .v.dh3,
+:root:has(#ph0:checked) .v.ph0,
+:root:has(#ph1:checked) .v.ph1,
+:root:has(#ph2:checked) .v.ph2,
+:root:has(#ph3:checked) .v.ph3,
+:root:has(#fan1:checked) .v.fan1,
+:root:has(#fan2:checked) .v.fan2,
+:root:has(#fan3:checked) .v.fan3,
+:root:has(#fan4:checked) .v.fan4,
+:root:has(#fan5:checked) .v.fan5,
+:root:has(#fan6:checked) .v.fan6,
+:root:has(#fan7:checked) .v.fan7,
+:root:has(#c80:checked) .v.c80,
+:root:has(#c90:checked) .v.c90,
+:root:has(#c100:checked) .v.c100,
+:root:has(#park:checked):has(#wake:checked) .sc.wake{opacity:1;visibility:visible;transition:opacity .35s}
+.ok,.bad,.yes,.no{transition:opacity .3s}
+:root:not(:has(#leak:checked)) .bad,:root:has(#leak:checked) .ok,:root:not(:has(#go:checked)) .yes,:root:has(#go:checked) .no{display:none}
+
+/* 最下面一排：小孔就是灯，亮的是当前这个 */
+.bar{position:absolute;left:0;right:0;bottom:0;height:62px;color:var(--off)}
+.bar nav,.bar .demo,.bar .sky{position:absolute;top:4px;display:flex;gap:10px}
+.bar nav{left:34px} .bar .demo{left:432px;align-items:center} .bar .sky{right:34px}
+.bar a,.bar label{display:block;height:54px;padding:8px 14px 0;font-size:18px;line-height:28px;position:relative;cursor:pointer;white-space:nowrap}
+.bar .demo b{font-size:16px;font-weight:400;line-height:28px;padding:0 6px 10px 0}
+.bar a::after,.bar label::after{content:"";position:absolute;left:50%;bottom:8px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--pin);box-shadow:0 .5px 0 rgb(255 214 170/.22)}
+.bar input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.bar a span,.bar label span,.bar .demo b{transition:opacity .4s}
+.bar a:hover,.bar label:hover{color:var(--lit)}
+.bar [aria-current],.bar input:checked+label{color:var(--sure);text-shadow:0 0 9px rgb(255 122 34/.6)}
+.bar [aria-current]::after,.bar input:checked+label::after{background:var(--sure);box-shadow:0 0 3px 1px #ff8a2c,0 0 10px 3px rgb(255 122 34/.45)}
+.by-night,.to-day{display:none!important}
+:root:has(#night:target):not(:has(#flip:checked)) :is(.by-night,.to-day),:root:has(#flip:checked):not(:has(#night:target)) :is(.by-night,.to-day){display:block!important}
+:root:has(#night:target):not(:has(#flip:checked)) :is(.by-day,.to-night),:root:has(#flip:checked):not(:has(#night:target)) :is(.by-day,.to-night){display:none!important}
+.bar .sky input:checked+label{color:inherit;text-shadow:none} .bar .sky label::after{display:none}
+:focus-visible{outline:3px dotted var(--sure);outline-offset:-2px}
+input:focus-visible+label{outline:3px dotted var(--sure);outline-offset:-3px}
+
+/* 01 驾驶 */
+.battery{transition:opacity .5s}
+.lane circle{transition:opacity .3s calc(var(--i)*14ms)}
+:root:not(:has(#cruise:checked)) .lane circle{opacity:0;transition:none}
+.touch{position:absolute;inset:0 0 62px;display:none;cursor:pointer}
+#wake{position:absolute;opacity:0;width:1px;height:1px;left:50%;top:50%;margin:0;display:none}
+:root:has(#park:checked) :is(.t-wake,#wake),:root:has(#brake:checked) .t-back{display:block}
+/* 急刹：底下那排和整屏都点不动，免得慌乱中误触；只有右上角这一小块能退出演示 */
+.t-back{position:absolute;right:34px;top:14px;height:56px;padding:14px;display:none;cursor:pointer;color:var(--off);font-size:18px;line-height:28px}
+:root:has(#brake:checked) .bar{pointer-events:none}
+:root:has(#brake:checked) .bar :is(a,.sky,label,b){visibility:hidden}
+:root:has(#brake:focus-visible) .t-back{outline:3px dotted var(--sure);outline-offset:-4px}
+#wake:focus-visible+.t-wake{outline-offset:-10px}
+/* 停着没人碰、急刹时，下面这排也退回木头，只剩小孔；手一靠近再亮 */
+:root:is(:has(#park:checked):not(:has(#wake:checked)),:has(#brake:checked)):not(:has(.bar:hover)):not(:has(.bar :focus-visible)) .bar{--sure:transparent}
+:root:is(:has(#park:checked):not(:has(#wake:checked)),:has(#brake:checked)):not(:has(.bar:hover)):not(:has(.bar :focus-visible)) .bar :is(span,b){opacity:0}
+:root:is(:has(#park:checked):not(:has(#wake:checked)),:has(#brake:checked)):not(:has(.bar:hover)):not(:has(.bar :focus-visible)) .bar :is(a,label)::after{background:var(--pin);box-shadow:0 .5px 0 rgb(255 214 170/.22)}
+:root:has(#brake:checked) .battery{opacity:0;transition:none}
+:root:has(#brake:checked) .sc:not(.brake){transition:none}
+:root:has(#brake:checked) .sc.brake{transition:none}
+.alarm{filter:drop-shadow(0 0 2px rgb(255 60 24/.9)) drop-shadow(0 0 22px rgb(255 40 14/.5))}
+.red{position:absolute;left:0;right:0;bottom:0;height:150px;background:#ff2c12;-webkit-mask:linear-gradient(to top,#000 9px,rgb(0 0 0/.62) 15px,rgb(0 0 0/.24) 52px,transparent);mask:linear-gradient(to top,#000 9px,rgb(0 0 0/.62) 15px,rgb(0 0 0/.24) 52px,transparent);animation:hit .42s 3}
+.red::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:#ff5a3a}
+@keyframes hit{50%{opacity:.35}}
+
+/* 02 能耗胎压 */
+.pick label{position:absolute;cursor:pointer} .pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0;left:60px;top:300px}
+.t.two{white-space:normal;line-height:27px}
+.leak .solid{left:576px;top:424px;width:296px;text-align:left;white-space:nowrap}
+.leak label{position:absolute;left:878px;top:432px;width:112px;height:56px;padding-top:13px;text-align:center;color:var(--warn);font-weight:500;cursor:pointer}
+.leak label::after{content:"";position:absolute;left:14px;right:14px;bottom:9px;height:3px;border-radius:2px;background:var(--warn);box-shadow:0 0 8px rgb(255 150 40/.6)}
+.leak input{position:absolute;left:900px;top:450px;opacity:0;width:1px;height:1px;margin:0}
+
+/* 03 座舱充电 */
+:root:has(#d1:checked){--tl:#dfeaff;--rl:#a3b8dc;--hl:#6388c4;--sl:0.2}
+:root:has(#d2:checked){--tl:#edf2ff;--rl:#c0c0cf;--hl:#8d9cc0;--sl:0.32}
+:root:has(#d3:checked){--tl:#fff6e6;--rl:#ffb469;--hl:#ff8a3a;--sl:1}
+:root:has(#d4:checked){--tl:#ffe6bd;--rl:#ff9c42;--hl:#ff7016;--sl:1}
+:root:has(#d5:checked){--tl:#ffd194;--rl:#ff8526;--hl:#ff5600;--sl:1}
+:root:has(#p1:checked){--tr:#d3e4ff;--rr:#86a9dc;--hr:#4d7fc9;--sr:0.12}
+:root:has(#p2:checked){--tr:#dfeaff;--rr:#a3b8dc;--hr:#6388c4;--sr:0.2}
+:root:has(#p3:checked){--tr:#edf2ff;--rr:#c0c0cf;--hr:#8d9cc0;--sr:0.32}
+:root:has(#p4:checked){--tr:#fff6e6;--rr:#ffb469;--hr:#ff8a3a;--sr:1}
+:root:has(#p5:checked){--tr:#ffe6bd;--rr:#ff9c42;--hr:#ff7016;--sr:1}
+.left{fill:url(#tl);filter:url(#back-l)} .right{fill:url(#tr);filter:url(#back-r)} .louv{fill:url(#air)} .louv.core{filter:blur(.5px)} .louv.grain{fill:url(#grain);opacity:.8} .louv.halo{fill:url(#airh);filter:blur(7px);opacity:.75}
+.hl{flood-color:var(--hl);stop-color:var(--hl)} .hr{flood-color:var(--hr);stop-color:var(--hr)} .rl{flood-color:var(--rl)} .rr{flood-color:var(--rr)}
+.vtl{filter:saturate(var(--sl))} .vtr{filter:saturate(var(--sr))}
+.louv rect{opacity:0;transition:opacity .4s}
+:root:has(#fan1:checked) .louv .f1,
+:root:has(#fan2:checked) .louv .f1,
+:root:has(#fan2:checked) .louv .f2,
+:root:has(#fan3:checked) .louv .f1,
+:root:has(#fan3:checked) .louv .f2,
+:root:has(#fan3:checked) .louv .f3,
+:root:has(#fan4:checked) .louv .f1,
+:root:has(#fan4:checked) .louv .f2,
+:root:has(#fan4:checked) .louv .f3,
+:root:has(#fan4:checked) .louv .f4,
+:root:has(#fan5:checked) .louv .f1,
+:root:has(#fan5:checked) .louv .f2,
+:root:has(#fan5:checked) .louv .f3,
+:root:has(#fan5:checked) .louv .f4,
+:root:has(#fan5:checked) .louv .f5,
+:root:has(#fan6:checked) .louv .f1,
+:root:has(#fan6:checked) .louv .f2,
+:root:has(#fan6:checked) .louv .f3,
+:root:has(#fan6:checked) .louv .f4,
+:root:has(#fan6:checked) .louv .f5,
+:root:has(#fan6:checked) .louv .f6,
+:root:has(#fan7:checked) .louv .f1,
+:root:has(#fan7:checked) .louv .f2,
+:root:has(#fan7:checked) .louv .f3,
+:root:has(#fan7:checked) .louv .f4,
+:root:has(#fan7:checked) .louv .f5,
+:root:has(#fan7:checked) .louv .f6,
+:root:has(#fan7:checked) .louv .f7{opacity:1}
+.seat circle{opacity:0;transition:opacity .3s}
+:root:has(#dh1:checked) .sdh1,
+:root:has(#dh2:checked) .sdh1,
+:root:has(#dh2:checked) .sdh2,
+:root:has(#dh3:checked) .sdh1,
+:root:has(#dh3:checked) .sdh2,
+:root:has(#dh3:checked) .sdh3,
+:root:has(#ph1:checked) .sph1,
+:root:has(#ph2:checked) .sph1,
+:root:has(#ph2:checked) .sph2,
+:root:has(#ph3:checked) .sph1,
+:root:has(#ph3:checked) .sph2,
+:root:has(#ph3:checked) .sph3{opacity:1}
+.grow g,.grow rect{transform-origin:738.7px 0}
+.grow rect{transform:scaleX(var(--to));transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+:root{--to:.61} :root:has(#c80:checked){--to:0.2178} :root:has(#c90:checked){--to:0.6089} :root:has(#c100:checked){--to:1}
+.minus,.plus{position:absolute;width:64px;height:56px;cursor:pointer}
+.minus::before,.plus::before,.plus::after{content:"";position:absolute;left:19px;top:26px;width:26px;height:3.4px;border-radius:2px;background:var(--lit);box-shadow:0 0 2px #ff8a2c,0 0 10px rgb(255 122 34/.5)}
+.plus::after{transform:rotate(90deg)}
+.off{cursor:default} .off::before,.off::after{background:var(--pin)!important;box-shadow:none!important}
+.step{position:absolute;left:0;top:172px}
+.tap{position:absolute;top:312px;height:54px} .tap label{position:absolute;inset:0;padding:9px 14px 0;font-size:18px;line-height:28px;cursor:pointer;white-space:nowrap;text-shadow:0 0 8px rgb(255 122 34/.45)}
+.tap.r label{text-align:right} .air-in label{text-align:center}
+.air-in label::after{content:"";position:absolute;left:49px;right:49px;bottom:8px;height:3px;border-radius:2px;background:var(--lit);box-shadow:0 0 8px rgb(255 122 34/.6)}
+.fan{position:absolute;left:400px;top:314px;width:224px;height:56px} .fan b{position:absolute;inset:0;text-align:center;font-size:20px;line-height:54px;font-weight:500;pointer-events:none;text-shadow:0 0 8px rgb(255 122 34/.45)}
+.to label{position:absolute;top:376px;width:92px;height:58px;font-size:30px;line-height:56px;text-align:center;cursor:pointer;color:var(--off);font-weight:300;font-variant-numeric:tabular-nums}
+.to input{position:absolute;top:410px;left:200px;opacity:0;width:1px;height:1px;margin:0}
+.to input:checked+label{color:var(--lit);font-weight:500;text-shadow:0 0 10px rgb(255 122 34/.6)}
+.t.four{line-height:26px;white-space:normal}
+fieldset:has(>input:focus-visible):not(.to,.pick)::after{content:"";position:absolute;inset:0;border:3px dotted var(--sure);pointer-events:none}
+.step.l::after,.step.r::after{width:140px;height:56px;left:48px!important} .step.r::after{left:836px!important}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important} ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

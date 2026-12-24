@@ -1,167 +1,71 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1600,initial-scale=1">
-<meta name="dsh-design" content="diagram">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dsh-design" content="diagram 1600x1000">
 <title>技术路线 · 科研基金申报图谱</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="diagram.css">
+<link rel="stylesheet" href="hand.css">
+<style>
+h1{white-space:nowrap}
+.term{left:9.05rem;top:.6rem;font-size:var(--s);line-height:1.5}
+.road{font-size:max(.16rem,13px);left:.4rem;top:1.2rem;width:calc(100% - .8rem);border-collapse:collapse;table-layout:fixed}
+.road tr>:first-child{width:1.12rem}.road td,.road th{padding:0 .28rem 0 0;vertical-align:top;text-align:left;font-weight:400}
+.road tbody th{color:var(--mute);white-space:nowrap}
+.road tbody td,.road tbody th{border-top:.01rem solid var(--line);padding-top:.055rem;padding-bottom:.055rem}
+.road b{font-weight:600}
+.road td,.road th,.sg,.road img{transition:opacity .35s}
+.fr{position:relative;display:block;width:3.36rem}.fr img{width:100%;height:auto}
+.fr b{position:absolute;left:0;top:.02rem;font-size:.3rem;line-height:.36rem}
+.st{display:block;font-weight:600;margin-top:.06rem;white-space:nowrap}.dt{display:block;color:var(--mute);margin-bottom:.07rem}
+.datum,.now,.lo{position:absolute;left:0}.datum{width:26%;border-top:.015rem dashed var(--alu)}
+.now{left:19%;width:.03rem;background:var(--red)}.now::after{content:"";position:absolute;left:-.09rem;bottom:0;width:.21rem;border-top:.02rem solid var(--red)}
+.lo{transform:translateY(-104%);color:var(--red);font-weight:600;font-size:var(--s);line-height:.22rem;white-space:nowrap}
+.gate strong{font-size:.32rem;line-height:.4rem;letter-spacing:-.01em;color:var(--red);display:block;white-space:nowrap}.gt{display:block}.road td,.why{word-break:keep-all}
+.slip{left:.4rem;top:8.12rem;width:calc(100% - .8rem);height:1.52rem}
+.slip h2{position:absolute;left:0;top:.02rem;width:1.05rem;font-weight:600;line-height:1.35}
+.plot{position:absolute;left:1.12rem;right:0;top:0;height:100%}.plot>*{position:absolute}
+.zero{left:0;right:0;top:.33rem;border-top:.015rem solid var(--ink)}
+.sg{height:.09rem;box-shadow:inset -.012rem 0 var(--bg)}.sg.e{top:.24rem;background:var(--ink)}.sg.l{top:.24rem;background:var(--red)}
+.ev{top:0;font-size:var(--s);line-height:.22rem;white-space:nowrap;padding-left:.05rem}.ev::before{content:"";position:absolute;left:0;top:.05rem;height:.28rem;border-left:.012rem solid var(--ink)}
+.ev.ok::before{display:none}.curve{left:0;top:.33rem;width:100%;height:0.708rem}.curve polyline{fill:none;stroke:var(--red);stroke-width:3;vector-effect:non-scaling-stroke;transition:stroke-width .3s}
+.pt{width:.13rem;height:.13rem;margin:-.065rem;border-radius:50%;background:var(--bg);border:.03rem solid var(--red)}
+.pl{font-size:var(--s);line-height:.22rem;white-space:nowrap}
+.why{left:0;top:.5rem;width:3.1rem;font-size:var(--s);line-height:1.45;display:none}
+.tk{top:1.28rem;height:.05rem;border-left:.01rem solid var(--alu)}.tx{top:1.32rem;font-size:var(--s);line-height:.2rem;color:var(--mute);transform:translateX(-50%)}
+.page:has(#p0:checked) .w0{display:block}
+.road label:hover .st{text-decoration:underline;text-underline-offset:.04rem}
+.all{display:none;text-decoration:underline;text-underline-offset:.04rem;text-decoration-color:var(--alu);color:var(--ink)}.page:not(:has(#p0:checked)) .all{display:inline}.page:not(:has(#p0:checked)) .hint{display:none}
+@media print{.tip{display:none}}
+.page:has(#p1:checked) .road :is(td,th)[class]:not(.kp1){opacity:.6}.page:has(#p1:checked) .sg:not(.kp1){opacity:.22}.page:has(#p1:checked) .w1{display:block}.page:has(#p1:checked) .kp1 .st{color:var(--red)}
+.page:has(#p1:focus-visible) th.kp1 .fr{outline:.025rem solid var(--ink);outline-offset:.02rem}
+.page:has(#p2:checked) .road :is(td,th)[class]:not(.kp2){opacity:.6}.page:has(#p2:checked) .sg:not(.kp2){opacity:.22}.page:has(#p2:checked) .w2{display:block}.page:has(#p2:checked) .kp2 .st{color:var(--red)}
+.page:has(#p2:focus-visible) th.kp2 .fr{outline:.025rem solid var(--ink);outline-offset:.02rem}
+.page:has(#p3:checked) .road :is(td,th)[class]:not(.kp3){opacity:.6}.page:has(#p3:checked) .sg:not(.kp3){opacity:.22}.page:has(#p3:checked) .w3{display:block}.page:has(#p3:checked) .kp3 .st{color:var(--red)}
+.page:has(#p3:focus-visible) th.kp3 .fr{outline:.025rem solid var(--ink);outline-offset:.02rem}
+.page:has(#p4:checked) .road :is(td,th)[class]:not(.kp4){opacity:.6}.page:has(#p4:checked) .w4{display:block}.page:has(#p4:checked) .kp4 .st{color:var(--red)}
+.page:has(#p4:focus-visible) th.kp4 .fr{outline:.025rem solid var(--ink);outline-offset:.02rem}
+.page:has(#p4:checked) .curve .late{stroke-width:7}
+.page:has(#p0:focus-visible) .hint{outline:.025rem solid var(--ink);outline-offset:.03rem}
+@media (max-aspect-ratio:29/20){.term{left:.4rem;top:1.12rem;line-height:1.4}.term br{display:none}.road{top:1.46rem}.slip{top:9.46rem;height:2.2rem}.slip h2{width:1.08rem}.why{width:3.95rem;top:.52rem;line-height:1.35}.ev{line-height:.24rem;top:-.05rem}.ev::before{top:.05rem;height:.33rem}.tk{top:1.8rem}.tx{top:1.85rem;line-height:.24rem}.lo{line-height:.26rem}.curve{height:1.2rem}.pt,.pl{--m:1.2rem}}
+</style>
 </head>
 <body>
-<div class="page">
-  <header class="top">
-    <div class="brand">
-      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="47" height="47" rx="12" fill="#0F172A"/>
-        <path d="M36.56 27.36 A13 13 0 1 1 33.96 15.64" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M36.5 18.7 L35.3 11.9 L30.1 16.3 Z" fill="#FFFFFF"/>
-        <g fill="#FFFFFF">
-          <circle cx="18" cy="18" r="1.7"/><circle cx="24" cy="18" r="1.7"/><circle cx="30" cy="18" r="1.7"/>
-          <circle cx="18" cy="24" r="1.7"/><circle cx="30" cy="24" r="1.7"/>
-          <circle cx="18" cy="30" r="1.7"/><circle cx="24" cy="30" r="1.7"/><circle cx="30" cy="30" r="1.7"/>
-        </g>
-        <circle cx="24" cy="24" r="2.4" fill="#F3CFA0"/>
-      </svg>
-      <div>
-        <p class="kicker">科研基金申报图谱 <em>· 研究周期 2027–2030 · 4 年 · 3 个子课题 · 4 项考核指标</em></p>
-        <h1>高密度柔性触觉解码与灵巧手闭环控制机制研究</h1>
-      </div>
-    </div>
-    <nav class="tabs" aria-label="图谱切换">
-      <a class="tab" href="01-framework.html"><b>01</b>总体框架</a>
-      <a class="tab on" href="02-roadmap.html" aria-current="page"><b>02</b>技术路线</a>
-      <a class="tab" href="03-milestones.html"><b>03</b>进度成果</a>
-    </nav>
-  </header>
-
-  <main class="p" style="--x:20px;--y:100px;--w:1560px;--h:848px">
-    <header class="fig p" style="--w:1560px;--h:44px">
-      <span class="fig-no">图 2</span>
-      <h2>端到端技术路线</h2>
-      <p class="note">四阶段递进 · 门禁通过方可进入下一阶段</p>
-      <ul class="legend">
-        <li><svg width="38" height="10" viewBox="0 0 38 10" aria-hidden="true"><path d="M0 5 H28" stroke="#334155" stroke-width="2"/><path d="M28 0 L38 5 L28 10 Z" fill="#334155"/></svg>实线 · 阶段推进</li>
-        <li><svg width="38" height="10" viewBox="0 0 38 10" aria-hidden="true"><path d="M0 5 H28" stroke="#0F172A" stroke-width="2" stroke-dasharray="5 4"/><path d="M28 0 L38 5 L28 10 Z" fill="#0F172A"/></svg>虚线 · 误差回传与迭代</li>
-      </ul>
-    </header>
-
-    <svg class="wires" width="1560" height="848" viewBox="0 0 1560 848" aria-hidden="true">
-      <defs>
-        <marker id="mb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1E40AF"/></marker>
-        <marker id="mt" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0F766E"/></marker>
-        <marker id="ma" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#B45309"/></marker>
-        <marker id="ms" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker>
-        <marker id="mk" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0F172A"/></marker>
-      </defs>
-      <path class="w s" d="M498 90 H530" marker-end="url(#ms)"/>
-      <path class="w s" d="M852 90 H884" marker-end="url(#ms)"/>
-      <path class="w s" d="M1206 90 H1238" marker-end="url(#ms)"/>
-      <path class="w b" d="M337 124 V160" marker-end="url(#mb)"/>
-      <path class="w t" d="M691 124 V160" marker-end="url(#mt)"/>
-      <path class="w a" d="M1045 124 V160" marker-end="url(#ma)"/>
-      <path class="w s" d="M1399 124 V160" marker-end="url(#ms)"/>
-      <path class="w b" d="M337 368 V404" marker-end="url(#mb)"/>
-      <path class="w t" d="M691 368 V404" marker-end="url(#mt)"/>
-      <path class="w a" d="M1045 368 V404" marker-end="url(#ma)"/>
-      <path class="w s" d="M1399 368 V404" marker-end="url(#ms)"/>
-      <path class="w b" d="M337 568 V604" marker-end="url(#mb)"/>
-      <path class="w t" d="M691 568 V604" marker-end="url(#mt)"/>
-      <path class="w a" d="M1045 568 V604" marker-end="url(#ma)"/>
-      <path class="w s" d="M1399 568 V604" marker-end="url(#ms)"/>
-      <path class="w k d" d="M1399 768 V812 H337 V768" marker-end="url(#mk)"/>
-      <path class="w k d" d="M691 812 V768" marker-end="url(#mk)"/>
-      <circle class="dot k" cx="691" cy="812" r="4"/>
-    </svg>
-
-    <div class="rlab p" style="--y:56px;--w:176px;--h:68px"><b>研究阶段</b><span>2027 → 2030</span></div>
-    <div class="stg p c-blue" style="--x:176px;--y:56px;--w:322px;--h:68px"><em>阶段一 · 2027.01–2027.12</em><b>机理建模与阵列制备</b></div>
-    <div class="stg p c-teal" style="--x:530px;--y:56px;--w:322px;--h:68px"><em>阶段二 · 2027.07–2028.12</em><b>稀疏触觉表征与解码</b></div>
-    <div class="stg p c-amber" style="--x:884px;--y:56px;--w:322px;--h:68px"><em>阶段三 · 2028.07–2029.06</em><b>滑移预测与力位闭环</b></div>
-    <div class="stg p c-slate" style="--x:1238px;--y:56px;--w:322px;--h:68px"><em>阶段四 · 2029.07–2030.12</em><b>多材质灵巧抓取验证</b></div>
-
-    <div class="rlab p" style="--y:160px;--w:176px;--h:208px"><b>研究方法</b><span>每阶段 3 项</span></div>
-    <section class="mcell p c-blue" style="--x:176px;--y:160px;--w:322px;--h:208px">
-      <div class="mi"><div class="t"><i>M1.1</i><b>机电耦合机理建模</b></div><p>压阻–电容双机理 · 有限元仿真</p></div>
-      <div class="mi"><div class="t"><i>M1.2</i><b>微结构敏感单元制备</b></div><p>激光刻蚀 · 薄膜转移 · 参数寻优</p></div>
-      <div class="mi last"><div class="t"><i>M1.3</i><b>阵列标定与串扰测试</b></div><p>探针台 · 空间点扩散函数</p></div>
-    </section>
-    <section class="mcell p c-teal" style="--x:530px;--y:160px;--w:322px;--h:208px">
-      <div class="mi"><div class="t"><i>M2.1</i><b>稀疏脉冲触觉表征</b></div><p>事件驱动采样 · 通道压缩 16 倍</p></div>
-      <div class="mi"><div class="t"><i>M2.2</i><b>图神经网络力场解码</b></div><p>阵元拓扑图 · 接触力场重建</p></div>
-      <div class="mi last"><div class="t"><i>M2.3</i><b>时序滑移前兆预测</b></div><p>多模态融合 · 滑移前兆特征提取</p></div>
-    </section>
-    <section class="mcell p c-amber" style="--x:884px;--y:160px;--w:322px;--h:208px">
-      <div class="mi"><div class="t"><i>M3.1</i><b>力位混合阻抗建模</b></div><p>接触刚度在线估计 · 仿真验证</p></div>
-      <div class="mi"><div class="t"><i>M3.2</i><b>滑移触发重抓取策略</b></div><p>力阈值自适应 · 抓取模式切换</p></div>
-      <div class="mi last"><div class="t"><i>M3.3</i><b>闭环时延预算整定</b></div><p>感知—解码—控制时延分配</p></div>
-    </section>
-    <section class="mcell p c-slate" style="--x:1238px;--y:160px;--w:322px;--h:208px">
-      <div class="mi"><div class="t"><i>M4.1</i><b>多材质抓取实验设计</b></div><p>36 类材质 · 1,000 次重复抓取</p></div>
-      <div class="mi"><div class="t"><i>M4.2</i><b>动态滑移工况测试</b></div><p>变载荷 · 振动 · 倾斜工况</p></div>
-      <div class="mi last"><div class="t"><i>M4.3</i><b>失误样本归因分析</b></div><p>失误回溯 · 参数敏感性分析</p></div>
-    </section>
-
-    <div class="rlab p" style="--y:404px;--w:176px;--h:164px"><b>关键技术突破</b><span>瓶颈攻关路径</span></div>
-    <section class="bt p c-blue" style="--x:176px;--y:404px;--w:322px;--h:164px">
-      <div class="tag"><b>K1</b> 关键技术攻关</div>
-      <h4>高密度阵列串扰抑制</h4>
-      <p>行电极复用 + 屏蔽走线设计</p>
-      <div class="res">→ 串扰 ≤ −40 dB · 一致性 ≥ 95%</div>
-    </section>
-    <section class="bt p c-teal" style="--x:530px;--y:404px;--w:322px;--h:164px">
-      <div class="tag"><b>K2</b> 关键技术攻关</div>
-      <h4>解码精度与实时性兼顾</h4>
-      <p>图网络轻量化 + 脉动阵列加速</p>
-      <div class="res">→ 单帧解码 8 ms 内完成</div>
-    </section>
-    <section class="bt p c-amber" style="--x:884px;--y:404px;--w:322px;--h:164px">
-      <div class="tag"><b>K3</b> 关键技术攻关</div>
-      <h4>滑移毫秒级响应的稳定抓取</h4>
-      <p>预测前馈 + 阻抗反馈双环路</p>
-      <div class="res">→ 滑移检出率 ≥ 98.0%</div>
-    </section>
-    <section class="bt p c-slate" style="--x:1238px;--y:404px;--w:322px;--h:164px">
-      <div class="tag"><b>K4</b> 关键技术攻关</div>
-      <h4>跨材质泛化与成功率提升</h4>
-      <p>域自适应校准 · 小样本快速迁移</p>
-      <div class="res">→ 闭环抓取成功率 ≥ 96.5%</div>
-    </section>
-
-    <div class="rlab p" style="--y:604px;--w:176px;--h:164px"><b>阶段门禁指标</b><span>不达标不推进</span></div>
-    <section class="gate p c-blue" style="--x:176px;--y:604px;--w:322px;--h:164px">
-      <div class="tag"><b>G1</b> 阶段门禁 <span>· 2027 下半年</span></div>
-      <h4>空间分辨率</h4>
-      <b>≤ 0.4 mm</b>
-      <p>阵列样片 · 点扩散函数测试</p>
-    </section>
-    <section class="gate p c-teal" style="--x:530px;--y:604px;--w:322px;--h:164px">
-      <div class="tag"><b>G2</b> 阶段门禁 <span>· 2028 下半年</span></div>
-      <h4>解码延迟</h4>
-      <b>≤ 8 ms</b>
-      <p>嵌入式平台 · 端到端计时</p>
-    </section>
-    <section class="gate p c-amber" style="--x:884px;--y:604px;--w:322px;--h:164px">
-      <div class="tag"><b>G3</b> 阶段门禁 <span>· 2029 上半年</span></div>
-      <h4>动态滑移检出率</h4>
-      <b>≥ 98.0%</b>
-      <p>动态滑移工况 · 变载荷测试</p>
-    </section>
-    <section class="gate p c-slate" style="--x:1238px;--y:604px;--w:322px;--h:164px">
-      <div class="tag"><b>G4</b> 阶段门禁 <span>· 2029 下半年</span></div>
-      <h4>闭环抓取成功率</h4>
-      <b>≥ 96.5%</b>
-      <p>灵巧手台架 · 1,000 次多材质抓取</p>
-    </section>
-
-    <div class="rlab p dash" style="--y:776px;--w:176px;--h:64px"><b>闭环反馈</b><span>误差回传迭代</span></div>
-    <span class="pill c-slate dash" style="--x:868px;--y:812px">误差回传与参数迭代</span>
-  </main>
-
-  <footer class="foot">
-    <span><b>图 2 / 3</b> · 虚构示例课题，指标为申报演示口径 · 原创 CC0-1.0</span>
-    <span>科研基金申报图谱 · 申报版 v1.0 · 2026-12</span>
-  </footer>
-</div>
+<main class="page">
+<nav class="nav" aria-label="三张图"><a href="01-framework.html">图 1 总体框架</a><a href="02-roadmap.html" aria-current="page"><img src="assets/berry.webp" alt="" width="94" height="120">图 2 技术路线</a><a href="03-milestones.html">图 3 进度与成果</a></nav>
+<input class="vh" type="radio" name="st" id="p0" checked aria-label="四个阶段一起看">
+<input class="vh" type="radio" name="st" id="p1" aria-label="阶段一 碰到"><input class="vh" type="radio" name="st" id="p2" aria-label="阶段二 捏住"><input class="vh" type="radio" name="st" id="p3" aria-label="阶段三 往下滑"><input class="vh" type="radio" name="st" id="p4" aria-label="阶段四 重新捏住">
+<h1>碰到，捏住，往下滑，重新捏住：四个阶段就照这四下排</h1>
+<p class="term">先感觉得到，再算得出力气，再认得出要滑，最后样样捏得住。<br>阶段一和二、二和三各重叠半年：后面的先拿第一版练手，前面过了门槛才换正式版。</p>
+<table class="road"><thead><tr><td></td><th scope="col" class="kp1"><label for="p1"><span class="fr"><img src="assets/step1.webp" alt="碰到：指尖刚挨上，先要感觉得到" width="880" height="820"><b>碰到</b></span><span class="st">阶段一　机理建模与阵列制备</span><span class="dt">2027 年 1 月至 12 月</span></label></th><th scope="col" class="kp2"><label for="p2"><span class="fr"><img src="assets/step2.webp" alt="捏住：捏住了，要算得出用了多大力" width="880" height="820"><i class="datum" style="top:36.22%"></i><b>捏住</b></span><span class="st">阶段二　稀疏触觉表征与解码</span><span class="dt">2027 年 7 月至 2028 年 12 月</span></label></th><th scope="col" class="kp3"><label for="p3"><span class="fr"><img src="assets/step3.webp" alt="往下滑：台架故意松一下食指，要认得出、收得紧" width="880" height="820"><i class="datum" style="top:36.22%"></i><i class="now" style="top:36.22%;height:4.02%"></i><span class="lo" style="top:36.22%">低 4 毫米</span><b>往下滑</b></span><span class="st">阶段三　滑移预测与力位闭环</span><span class="dt">2028 年 7 月至 2029 年 6 月</span></label></th><th scope="col" class="kp4"><label for="p4"><span class="fr"><img src="assets/step4.webp" alt="重新捏住：换 36 样东西，样样都捏得住" width="880" height="820"><i class="datum" style="top:36.22%"></i><i class="now" style="top:36.22%;height:5.98%"></i><span class="lo" style="top:36.22%">低 6 毫米</span><b>重新捏住</b></span><span class="st">阶段四　多材质灵巧抓取验证</span><span class="dt">2029 年 7 月至 2030 年 12 月</span></label></th></tr></thead><tbody><tr><th scope="row">研究方法</th><td class="kp1"><ul><li>压阻、电容两种机理一起建模仿真</li><li>激光刻微锥，薄膜转印，逐批调参</li><li>探针逐点压，量点扩散函数和串扰</li></ul></td><td class="kp2"><ul><li>只传有变化的点，数据压到 1/16</li><li>1,024 个点连成图，算接触力</li><li>从边缘微滑里找要滑的前兆</li></ul></td><td class="kp3"><ul><li>边捏边估软硬，阻抗跟着调</li><li>认出要滑就加力，来不及就重抓</li><li>20 毫秒分给感知、解码、控制</li></ul></td><td class="kp4"><ul><li>36 样东西，反复抓 1,000 次</li><li>加上变载荷、振动、倾斜三种扰动</li><li>每次失手都回放，查哪一环慢了</li></ul></td></tr><tr><th scope="row">关键技术</th><td class="kp1"><b>高密度阵列串扰抑制</b>：行列共用走线<wbr>加屏蔽层，串扰&nbsp;≤−40&nbsp;dB，各点相差&nbsp;≤5%</td><td class="kp2"><b>轻量图网络解码</b>：裁小网络，用脉动阵列加速，一帧&nbsp;8&nbsp;毫秒内算完</td><td class="kp3"><b>预测前馈加阻抗反馈</b>：提前&nbsp;≥12&nbsp;毫秒<wbr>认出要滑，先加力，反馈兜底</td><td class="kp4"><b>域自适应校准</b>：换了东西不用重新教，每样只补少量样本</td></tr><tr class="gate"><th scope="row">过关门槛</th><td class="kp1"><strong>≤0.4 毫米</strong><span class="gt">空间分辨率，2027 年 12 月验<br>点扩散函数半高宽，量阵列样片</span></td><td class="kp2"><strong>≤8 毫秒</strong><span class="gt">解码延迟，2028 年 12 月验<br>手腕板上实测，收到一帧到出结果</span></td><td class="kp3"><strong>≥98.0%</strong><span class="gt">动态滑移检出率，2029 年 6 月验<br>滑 1,200 次，至少认出 1,176 次</span></td><td class="kp4"><strong>≥96.5%</strong><span class="gt">闭环抓取成功率，2030 年 9 月验<br>抓 1,000 次，至少成 965 次</span></td></tr><tr><th scope="row">没过<br>怎么办</th><td class="kp1">先用&nbsp;0.5&nbsp;毫米阵列（26×26&nbsp;点）<wbr>顶上，改走线重做一版，2028&nbsp;年&nbsp;3&nbsp;月复测</td><td class="kp2">先砍一半网络层；还不够就动用&nbsp;2&nbsp;毫秒机动，放宽到&nbsp;10&nbsp;毫秒，整圈仍是&nbsp;20&nbsp;毫秒</td><td class="kp3">平时多捏一成力先稳住，把漏掉的工况补采重训，2029&nbsp;年&nbsp;9&nbsp;月复测</td><td class="kp4">看失手集中在哪几样，只给那几样补数据重训，2030&nbsp;年&nbsp;11&nbsp;月复测</td></tr></tbody></table>
+<section class="slip"><h2>滑下去那<br>一瞬间</h2><div class="plot" role="img" aria-label="毫秒时间轴。提前认出来：负 23 毫秒边缘微滑，负 12 毫秒认出要滑，负 5 毫秒手指收紧，草莓不掉。没提前认出来：0 毫秒开始滑，18 毫秒手指开始收紧，已掉 1.6 毫米，68 毫秒停住，共掉 6 毫米">
+<div class="zero"></div><i class="sg e kp1" style="left:2.00%;width:1%"></i><i class="sg e kp1" style="left:3.00%;width:2%"></i><i class="sg e kp2" style="left:5.00%;width:8%"></i><i class="sg e kp3" style="left:13.00%;width:1%"></i><i class="sg e kp3" style="left:14.00%;width:6%"></i><i class="sg l kp1" style="left:25.00%;width:1%"></i><i class="sg l kp1" style="left:26.00%;width:2%"></i><i class="sg l kp2" style="left:28.00%;width:8%"></i><i class="sg l kp3" style="left:36.00%;width:1%"></i><i class="sg l kp3" style="left:37.00%;width:6%"></i>
+<span class="ev" style="left:2.00%">边缘先微滑</span><span class="ev" style="left:13.00%">认出要滑</span><span class="ev" style="left:20.00%">收紧</span><span class="ev" style="left:25.00%">没认出来就开始滑</span><span class="ev ok" style="left:calc(43.00% + .35rem)">提前认出来：0 毫秒之前已经收紧，一点没掉</span>
+<svg class="curve" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><polyline points="25.00,0.000 27.00,0.020 29.00,0.078 31.00,0.176 33.00,0.314 35.00,0.490 37.00,0.706 39.00,0.960 41.00,1.254 43.00,1.588 45.00,1.933 47.00,2.265 49.00,2.583 51.00,2.886 53.00,3.175 55.00,3.451 57.00,3.712 59.00,3.959 61.00,4.192 63.00,4.410 65.00,4.615 67.00,4.806 69.00,4.982 71.00,5.145 73.00,5.293 75.00,5.427 77.00,5.547 79.00,5.653 81.00,5.745 83.00,5.823 85.00,5.886 87.00,5.936 89.00,5.971 91.00,5.993 93.03,6.000"/><polyline class="late" points="43.00,1.588 45.00,1.933 47.00,2.265 49.00,2.583 51.00,2.886 53.00,3.175 55.00,3.451 57.00,3.712 59.00,3.959 61.00,4.192 63.00,4.410 65.00,4.615 67.00,4.806 69.00,4.982 71.00,5.145 73.00,5.293 75.00,5.427 77.00,5.547 79.00,5.653 81.00,5.745 83.00,5.823 85.00,5.886 87.00,5.936 89.00,5.971 91.00,5.993 93.03,6.000"/></svg>
+<i class="pt" style="left:43.00%;top:calc(.33rem + var(--m,0.708rem)*0.2646)"></i><span class="pl" style="left:calc(43.00% + .4rem);top:calc(calc(.33rem + var(--m,0.708rem)*0.2646) + -.15rem)">没提前认出来：18 毫秒手指才收紧，已经掉了 1.6 毫米</span><i class="pt" style="left:59.10%;top:calc(.33rem + var(--m,0.708rem)*0.6618)"></i><span class="pl" style="right:calc(40.90% + .14rem);top:calc(calc(.33rem + var(--m,0.708rem)*0.6618) + .0rem)">第三张：34 毫秒，掉了 4 毫米</span><i class="pt" style="left:93.03%;top:calc(.33rem + var(--m,0.708rem)*1.0000)"></i><span class="pl" style="right:calc(6.97% + .14rem);top:calc(calc(.33rem + var(--m,0.708rem)*1.0000) + .05rem)">第四张：68 毫秒停住，一共掉 6 毫米</span>
+<p class="why w0">认出要滑以后只差控制&nbsp;1、收紧&nbsp;6，共&nbsp;7&nbsp;毫秒；提前量有&nbsp;12&nbsp;毫秒，还富余&nbsp;5&nbsp;毫秒。</p><p class="why w1">阶段一管头&nbsp;3&nbsp;毫秒：采样&nbsp;1，传输&nbsp;2。指尖漏掉的，后面都补不回来。</p><p class="why w2">阶段二管中间&nbsp;8&nbsp;毫秒，占一圈的大头。早一点算完，手指就早一点收。</p><p class="why w3">阶段三管后&nbsp;7&nbsp;毫秒：控制&nbsp;1，收紧&nbsp;6。提前&nbsp;12&nbsp;毫秒认出来，就赶在滑之前。</p><p class="why w4">阶段四看结果：36&nbsp;样东西，不管走上面还是下面这条，最后都得捏住。</p>
+<i class="tk" style="left:5.00%"></i><span class="tx" style="left:5.00%">−20</span><i class="tk" style="left:15.00%"></i><span class="tx" style="left:15.00%">−10</span><i class="tk" style="left:25.00%"></i><span class="tx" style="left:25.00%">0</span><i class="tk" style="left:35.00%"></i><span class="tx" style="left:35.00%">10</span><i class="tk" style="left:45.00%"></i><span class="tx" style="left:45.00%">20</span><i class="tk" style="left:55.00%"></i><span class="tx" style="left:55.00%">30</span><i class="tk" style="left:65.00%"></i><span class="tx" style="left:65.00%">40</span><i class="tk" style="left:75.00%"></i><span class="tx" style="left:75.00%">50</span><i class="tk" style="left:85.00%"></i><span class="tx" style="left:85.00%">60</span><i class="tk" style="left:95.00%"></i><span class="tx" style="left:95.00%">70</span><span class="tx" style="left:-.95rem;transform:none">毫秒</span></div></section>
+<footer class="cap"><span><b>图 2 技术路线。</b>毫秒从草莓真正滑动那一刻算起。掉多少按最坏情况估：手指收紧前自由落体，收紧后匀减速，草莓高 40 毫米</span><span class="tip"><span class="hint">点一张照片，只看那个阶段</span><label class="all" for="p0">四个阶段一起看</label></span></footer>
+</main>
 </body>
 </html>

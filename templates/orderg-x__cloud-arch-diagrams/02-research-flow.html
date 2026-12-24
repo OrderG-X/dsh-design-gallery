@@ -2,122 +2,98 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1600,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="diagram">
-<title>技术路线 · 星枢 StarMesh 架构评审图谱</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="diagram.css">
+<title>技术路线 · 星枢云原生多活架构图谱</title>
+<link rel="stylesheet" href="xingshu.css">
+<style>
+:root{--x:0rem;--y:-1.4rem;--k:.62}
+.say{left:.28rem;top:.82rem;right:.28rem;display:flex;align-items:baseline;justify-content:space-between;white-space:nowrap}
+.say h1{font-size:.5rem;line-height:.62rem;font-weight:600;letter-spacing:-.01em}
+.say p{font-size:.18rem}
+/* 四步各占一列，照片连成一张长桌；每一行跨列对齐，门槛那行能横着扫 */
+.steps{left:0;right:0;top:1.6rem;bottom:.64rem;display:grid;grid-template-columns:1.2rem repeat(4,3.7rem);grid-template-rows:.62rem 2.42rem .36rem auto auto auto 1fr}
+.steps article{display:grid;grid-row:1/-1;grid-template-rows:subgrid;min-width:0}
+.lab{grid-column:1;padding-left:.28rem;font-size:.19rem;line-height:.25rem;font-weight:600}
+.steps h2{display:flex;align-items:baseline;gap:.14rem;padding-left:.14rem;white-space:nowrap}
+.steps h2 b{font-size:.38rem;line-height:.56rem}.steps h2 span{font-size:.19rem}
+.steps img{width:100%;height:100%;object-fit:cover}
+.day{padding-top:.09rem;color:var(--mute);white-space:nowrap}
+.do,.hard,.out,.day{padding-left:.14rem;padding-right:.2rem;line-height:.235rem}
+.do b,.do span,.hard b,.hard span{display:block}.out span{display:inline-block}.do p+p{margin-top:.07rem}.hard,.out,.lab.r5,.lab.r6{padding-top:.13rem}.lab.r4{padding-top:0}
+.gate{align-self:end;height:1.34rem;margin-top:.12rem;padding:.13rem .05rem .1rem .14rem;background:var(--ink);color:#fff;border:solid var(--ink);border-width:1.5px 0;position:relative;line-height:.235rem}
+.gate .num{font-size:.35rem;line-height:.44rem;white-space:nowrap}
+.gate .k{color:#c9ced3}
+.now .gate{background:none;color:var(--ink)}.now .gate .k{color:var(--mute)}
+.lab.r7{align-self:end;height:1.34rem;background:var(--ink);color:#fff;padding-top:.24rem;border:solid var(--ink);border-width:1.5px 0}
+@media screen and (max-width:1100px),screen and (max-aspect-ratio:29/20){
+  body{background:#d6d8da}
+  .page{padding-left:0;padding-right:0;overflow-x:clip}.top,.say,.foot{margin-left:20px;margin-right:20px}
+  .say{display:block;white-space:normal}.say h1{font-size:32px;line-height:42px}.say p{font-size:15px;line-height:24px}
+  .steps{margin-top:8px;grid-template-columns:72px repeat(4,minmax(0,1fr));grid-template-rows:auto auto auto auto auto auto auto}
+  .steps h2{flex-wrap:wrap;gap:0 10px;padding:0 0 6px 10px}.steps h2 b{font-size:26px;line-height:36px}.steps h2 span{font-size:15px}
+  .steps img{height:auto;aspect-ratio:4/3}
+  .lab{font-size:15px;line-height:22px;padding-left:20px}
+  .day,.do,.hard,.out{padding:0 12px 0 10px;line-height:22px}.day{padding:8px 0 6px 10px;font-size:14px}.do p+p{margin-top:8px}.hard,.out,.lab.r5,.lab.r6{padding-top:12px}
+  .gate,.lab.r7{height:auto;align-self:stretch;margin-top:14px;line-height:21px;padding-top:12px;padding-bottom:12px}.gate{padding-left:10px;padding-right:8px;font-size:14px}.gate .num{font-size:24px;line-height:32px;white-space:normal;min-height:64px;text-wrap:balance}
+}
+@media screen and (max-width:640px){
+  .top,.say,.foot{margin-left:16px;margin-right:16px}.say h1{font-size:25px;line-height:33px;text-wrap:balance}
+  .steps{display:block}.lab{display:none}.steps article{display:block;padding-top:22px}
+  .steps h2,.day,.do,.hard,.out,.gate{padding-left:16px;padding-right:16px}
+  .steps h3{position:static;width:auto;height:auto;clip-path:none;margin:0;overflow:visible;color:var(--mute);font-size:14px}.gate h3{color:inherit}
+  .gate .num{min-height:0;font-size:28px;line-height:38px}
+}
+</style>
 </head>
 <body>
 <div class="page">
   <header class="top">
-    <div class="brand">
-      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="43" height="43" rx="10" fill="#0F172A"/>
-        <path d="M22 7 L25.2 18.8 L37 22 L25.2 25.2 L22 37 L18.8 25.2 L7 22 L18.8 18.8 Z" fill="#FFFFFF"/>
-        <circle cx="22" cy="22" r="3.6" fill="#1D4ED8"/>
-        <circle cx="11" cy="11" r="2.6" fill="#2BB3A3"/>
-        <circle cx="33" cy="33" r="2.6" fill="#E59A3C"/>
-      </svg>
-      <div>
-        <p class="kicker">星枢 · StarMesh 单元化多活平台 <em>· 架构评审图谱</em></p>
-        <h1>单元化多活核心关键技术路线</h1>
-      </div>
-    </div>
-    <nav class="tabs" aria-label="图谱切换">
-      <a class="tab" href="01-architecture.html"><b>01</b>多活架构</a>
-      <a class="tab on" href="02-research-flow.html" aria-current="page"><b>02</b>技术路线</a>
-      <a class="tab" href="03-roadmap.html"><b>03</b>年度演进</a>
-    </nav>
+    <p class="logo"><svg viewBox="0 0 153 100" fill="currentColor" role="img" aria-label="星枢 StarMesh"><path d="M45.3 50.3V53.9Q45.3 55.4 46.2 56.5Q47.2 57.5 48.6 57.5H67.5Q68.9 57.5 70 58.5Q71 59.4 71 60.8V63.1Q71 64.5 70 65.6Q68.9 66.7 67.5 66.7H48.6Q47.2 66.7 46.2 67.6Q45.3 68.4 45.3 69.8Q45.3 71.1 46.2 72Q47.2 73 48.6 73H67.5Q68.9 73 70 74Q71 75.1 71 76.5V78.6Q71 80.1 70 81.2Q68.9 82.2 67.5 82.2H48.6Q47.1 82.1 46.2 83.2Q45.4 84.2 45.4 85.7Q45.4 87.2 46.2 88.2Q47.1 89.3 48.6 89.2H67.5Q68.9 89.2 70 90.2Q71 91.2 71 92.7V94.9Q71 96.3 70 97.3Q68.9 98.4 67.5 98.4H8.3Q6.9 98.4 5.9 97.3Q4.9 96.3 4.9 94.9V92.7Q4.9 91.2 5.9 90.2Q6.9 89.2 8.3 89.2H32.6Q34 89.2 35 88.2Q36.1 87.2 36.1 85.7Q36.1 84.2 35 83.2Q34 82.2 32.6 82.2H8.3Q6.9 82.2 5.9 81.2Q4.9 80.1 4.9 78.6V76.5Q4.9 75.1 5.9 74Q6.9 73 8.3 73H32.6Q34 73 35 72Q36.1 71.1 36.1 69.8Q36.1 68.4 35.1 67.6Q34.1 66.7 32.6 66.7H15.6Q14.1 66.7 12.3 66Q10.5 65.3 9.6 64.2L7.5 62.3Q6.4 61.5 5.7 59.8Q4.9 58.1 4.9 56.6V54.4Q4.9 53 5.9 52Q6.9 50.9 8.3 50.9H10.6Q12.1 50.9 13.1 51.8Q14.1 52.8 14.1 54.1Q14.1 55.5 15.1 56.5Q16.1 57.5 17.5 57.5H32.6Q34 57.5 35 56.4Q36.1 55.3 36.1 53.9V50.3Q36.1 48.9 35 47.8Q34 46.8 32.6 46.8H8.3Q6.9 46.8 5.9 45.8Q4.9 44.7 4.9 43.3V10Q4.9 8.6 5.9 7.6Q6.9 6.6 8.3 6.6H67.5Q68.9 6.6 70 7.6Q71 8.6 71 10V36.1Q71 37.5 70.3 39.2Q69.6 41 68.5 41.9L66.1 44.3Q65.2 45.4 63.5 46.1Q61.7 46.8 60.2 46.8H48.6Q47.2 46.8 46.2 47.8Q45.3 48.9 45.3 50.3ZM14.2 19.1Q14.2 20.5 15.1 21.5Q16 22.6 17.5 22.5H58.3Q59.9 22.5 60.8 21.5Q61.7 20.5 61.7 19.1Q61.7 17.7 60.8 16.7Q59.9 15.7 58.3 15.7H17.5Q15.9 15.6 15.1 16.6Q14.2 17.6 14.2 19.1ZM61.7 34.6Q61.7 33.4 60.8 32.5Q59.9 31.6 58.3 31.6H17.5Q16 31.5 15.1 32.5Q14.2 33.4 14.2 34.6Q14.2 35.8 15.1 36.7Q15.9 37.6 17.5 37.6H58.3Q59.9 37.6 60.8 36.7Q61.7 35.8 61.7 34.6ZM144 15.7H123.3Q121.9 15.7 120.9 16.8Q119.8 17.8 119.8 19.2V85.7Q119.8 87.2 120.9 88.2Q121.9 89.2 123.3 89.2H144Q145.4 89.2 146.4 90.2Q147.5 91.2 147.5 92.7V94.9Q147.5 96.3 146.4 97.3Q145.4 98.4 144 98.4H121.4Q119.9 98.4 118.3 97.6Q116.7 96.8 115.8 95.6L114.6 93.8Q113.7 92.7 113.1 90.9Q112.5 89.1 112.5 87.6V10Q112.5 8.6 113.5 7.6Q114.5 6.6 115.9 6.6H144Q145.4 6.6 146.4 7.6Q147.5 8.6 147.5 10V12.3Q147.5 13.7 146.4 14.7Q145.4 15.7 144 15.7ZM84.8 12.9H88.4Q89.9 12.9 90.9 12.1Q91.9 11.3 91.9 10.2Q91.9 9.1 93 8.3Q94 7.5 95.5 7.5H96.7Q98.1 7.5 99.1 8.3Q100.1 9.1 100.1 10.2Q100.1 11.3 101.2 12.1Q102.3 12.9 103.7 12.9H106.8Q108.2 12.9 109.2 13.9Q110.2 14.9 110.2 16.3V18.6Q110.2 20 109.2 21Q108.2 22 106.8 22H103.7Q102.3 22 101.2 23Q100.1 24.1 100.1 25.5V94.9Q100.1 96.3 99.1 97.3Q98.1 98.4 96.7 98.4H95.5Q94 98.4 93 97.3Q91.9 96.3 91.9 94.9V25.5Q91.9 24.1 90.9 23Q89.9 22 88.4 22H84.8Q83.4 22 82.4 21Q81.4 20 81.4 18.6V16.3Q81.4 14.9 82.4 13.9Q83.4 12.9 84.8 12.9ZM124.9 73.3 128.6 61.7Q129.1 60.4 129.1 58.4Q129.1 56.2 128.6 55.1L124.8 43.6Q124.3 42.2 124 40.2Q123.6 38.2 123.6 36.7V28.2Q123.6 26.7 124.6 25.6Q125.6 24.6 127.1 24.6H128.5Q129.9 24.6 130.9 25.7Q131.9 26.8 131.9 28.2V33.8Q131.9 37.9 132.9 40.6L133.1 41.2Q133.6 42.7 134.1 42.7Q134.8 42.7 135.1 41.3L135.3 40.6Q135.8 39.2 136.2 37.2Q136.5 35.3 136.5 33.8V28.2Q136.5 26.8 137.5 25.7Q138.5 24.6 139.9 24.6H141.3Q142.7 24.6 143.8 25.7Q144.8 26.8 144.8 28.2V36.7Q144.8 38.2 144.4 40.1Q144 42.1 143.5 43.6L139.4 55.4Q138.8 56.7 138.8 58.9Q138.8 60.2 139.2 62L142.6 73.3Q143.1 74.8 143.8 75.7Q144.5 76.6 145.2 76.6Q145.8 76.6 146.2 77.7Q146.7 78.7 146.7 80.1V81.4Q146.7 82.8 145.7 83.8Q144.7 84.9 143.2 84.9H141.9Q140.5 84.9 139.2 83.8Q137.8 82.8 137.4 81.5L135.1 74.3Q134.5 72.9 133.9 72.9Q133.3 72.9 132.7 74.3L130.1 81.5Q129.5 82.9 128.2 83.9Q126.9 84.9 125.5 84.9H125.1Q123.7 84.9 122.8 83.8Q121.8 82.8 121.8 81.4V80.1Q121.8 76.6 122.8 76.6Q123.2 76.6 123.8 75.6Q124.5 74.6 124.9 73.3ZM85.7 98.4H85.3Q83.9 98.4 82.8 97.3Q81.8 96.3 81.8 94.9V33.3Q81.8 31.9 82.8 30.9Q83.9 29.9 85.3 29.9H85.7Q87.1 29.9 88.2 30.9Q89.2 31.9 89.2 33.3V94.9Q89.2 96.3 88.2 97.3Q87.1 98.4 85.7 98.4ZM102.9 94.8V33.2Q102.9 31.8 104 30.8Q105 29.9 106.5 29.9H106.8Q108.2 29.9 109.2 30.8Q110.2 31.8 110.2 33.2V94.8Q110.2 96.2 109.2 97.2Q108.2 98.3 106.8 98.3H106.5Q105 98.3 104 97.2Q102.9 96.2 102.9 94.8Z"/></svg></p>
+    <p class="issue">单元化多活技术路线，评审版 v2.6，2026 年 12 月 23 日</p>
+    <nav class="nav" aria-label="三张图"><a href="01-architecture.html">多活架构</a><a href="02-research-flow.html" aria-current="page">技术路线</a><a href="03-roadmap.html">年度演进</a></nav>
   </header>
-
-  <main class="p" style="--x:20px;--y:104px;--w:1560px;--h:848px">
-    <div class="tlab p c-slate" style="--y:0;--w:144px;--h:68px"><em>主轴</em><span>推进阶段</span></div>
-    <section class="band p c-slate" style="--y:84px;--w:1560px;--h:224px"><div class="lab"><em>上轨</em><span>核心技术方法</span></div></section>
-    <section class="band p c-slate" style="--y:340px;--w:1560px;--h:120px"><div class="lab"><em>中轨</em><span>关键攻关路径</span></div></section>
-    <section class="band p c-slate" style="--y:492px;--w:1560px;--h:260px"><div class="lab"><em>下轨</em><span>量化交付与<br>验收门禁</span></div></section>
-    <section class="band p c-slate" style="--y:768px;--w:1560px;--h:72px"><div class="lab"><em>三屏同口径</em><span>统一 SLO</span></div></section>
-
-    <div class="stg p c-blue" style="--x:160px;--y:0;--w:316px;--h:68px"><em>阶段 01 · Q1</em><b>流量建模</b></div>
-    <div class="stg p c-teal" style="--x:516px;--y:0;--w:316px;--h:68px"><em>阶段 02 · Q1–Q2</em><b>单元化隔离</b></div>
-    <div class="stg p c-amber" style="--x:872px;--y:0;--w:316px;--h:68px"><em>阶段 03 · Q2–Q3</em><b>跨城一致性</b></div>
-    <div class="stg p c-slate" style="--x:1228px;--y:0;--w:316px;--h:68px"><em>阶段 04 · Q3–Q4</em><b>混沌验证</b></div>
-
-    <svg class="wires" width="1560" height="848" viewBox="0 0 1560 848" aria-hidden="true">
-      <defs>
-        <marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1D4ED8"/></marker>
-        <marker id="at" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0F766E"/></marker>
-        <marker id="aa" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#B45309"/></marker>
-        <marker id="as" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker>
-        <marker id="ah" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#334155"/></marker>
-      </defs>
-      <path class="w s" d="M482 34 H510" marker-end="url(#ah)"/>
-      <path class="w s" d="M838 34 H866" marker-end="url(#ah)"/>
-      <path class="w s" d="M1194 34 H1222" marker-end="url(#ah)"/>
-
-      <path class="w b" d="M318 296 V354" marker-end="url(#ab)"/>
-      <path class="w t" d="M674 296 V354" marker-end="url(#at)"/>
-      <path class="w a" d="M1030 296 V354" marker-end="url(#aa)"/>
-      <path class="w s" d="M1386 296 V354" marker-end="url(#as)"/>
-
-      <path class="w s" d="M436 400 H556" marker-end="url(#as)"/>
-      <path class="w s" d="M792 400 H912" marker-end="url(#as)"/>
-      <path class="w s" d="M1148 400 H1268" marker-end="url(#as)"/>
-
-      <path class="w b" d="M318 446 V506" marker-end="url(#ab)"/>
-      <path class="w t" d="M674 446 V506" marker-end="url(#at)"/>
-      <path class="w a" d="M1030 446 V506" marker-end="url(#aa)"/>
-      <path class="w s" d="M1386 446 V506" marker-end="url(#as)"/>
-    </svg>
-
-    <div class="n p c-blue" style="--x:160px;--y:96px;--w:316px;--h:95px"><b>全链路流量染色</b><span>请求打标 · 号段 · 地域</span><span class="hl">核心链路采样 100%</span></div>
-    <div class="n p c-blue" style="--x:160px;--y:201px;--w:316px;--h:95px"><b>容量画像建模</b><span>峰谷比 · 读写比 · 热点键</span><span class="hl">基线 120,000 QPS</span></div>
-    <div class="n p c-teal" style="--x:516px;--y:96px;--w:316px;--h:95px"><b>号段分片路由</b><span>用户号段 → 单元映射</span><span class="hl">00–49 / 50–99</span></div>
-    <div class="n p c-teal" style="--x:516px;--y:201px;--w:316px;--h:95px"><b>单元自包含部署</b><span>调用闭环 · 依赖下沉</span><span class="hl">gRPC ≤ 4 ms</span></div>
-    <div class="n p c-amber" style="--x:872px;--y:96px;--w:316px;--h:95px"><b>多数派同步复制</b><span>核心账务强一致 · 仲裁选主</span><span class="hl">同步复制 ≤ 18 ms</span></div>
-    <div class="n p c-amber" style="--x:872px;--y:201px;--w:316px;--h:95px"><b>Binlog 异步回放</b><span>非核心数据 · 冲突检测</span><span class="hl">异步日志 ≤ 180 ms</span></div>
-    <div class="n p c-slate" style="--x:1228px;--y:96px;--w:316px;--h:95px"><b>故障注入编排</b><span>断网 · 断库 · 时钟漂移</span><span class="hl">每月 2 轮</span></div>
-    <div class="n p c-slate" style="--x:1228px;--y:201px;--w:316px;--h:95px"><b>全链路压测</b><span>影子流量 · 双单元并发</span><span class="hl">峰值 120,000 QPS</span></div>
-
-    <div class="n tint p c-blue" style="--x:200px;--y:354px;--w:236px;--h:92px"><em>攻关 1</em><b>跨单元调用热点识别</b><span>调用拓扑 → 热点清单</span></div>
-    <div class="n tint p c-teal" style="--x:556px;--y:354px;--w:236px;--h:92px"><em>攻关 2</em><b>存量服务单元化改造</b><span>依赖下沉 · 数据归属</span></div>
-    <div class="n tint p c-amber" style="--x:912px;--y:354px;--w:236px;--h:92px"><em>攻关 3</em><b>时延与 RPO = 0 平衡</b><span>多数派 · 就近读写</span></div>
-    <div class="n tint p c-slate" style="--x:1268px;--y:354px;--w:236px;--h:92px"><em>攻关 4</em><b>切流自动化与回切</b><span>号段级 · 秒级回切</span></div>
-    <span class="flow-tag" style="--x:496px;--y:366px">号段模型</span>
-    <span class="flow-tag" style="--x:852px;--y:366px">单元边界</span>
-    <span class="flow-tag" style="--x:1208px;--y:366px">一致性协议</span>
-
-    <div class="gate p c-blue" style="--x:160px;--y:506px;--w:316px;--h:232px">
-      <h4>交付物</h4>
-      <ul><li>流量画像报告</li><li>号段分片方案 v1</li></ul>
-      <div class="g"><div class="row"><em>验收门禁</em><span>单元路由命中率</span></div><b>≥ 99.95%</b></div>
-    </div>
-    <div class="gate p c-teal" style="--x:516px;--y:506px;--w:316px;--h:232px">
-      <h4>交付物</h4>
-      <ul><li>12 个核心域完成单元化</li><li>单元依赖治理清单</li></ul>
-      <div class="g"><div class="row"><em>验收门禁</em><span>跨单元写冲突率</span></div><b>&lt; 0.001%</b></div>
-    </div>
-    <div class="gate p c-amber" style="--x:872px;--y:506px;--w:316px;--h:232px">
-      <h4>交付物</h4>
-      <ul><li>账务多活上线 · RPO = 0</li><li>Binlog 回放平台</li></ul>
-      <div class="g"><div class="row"><em>验收门禁</em><span>单元切流</span></div><b>RTO ≤ 30 s</b></div>
-    </div>
-    <div class="gate p c-slate" style="--x:1228px;--y:506px;--w:316px;--h:232px">
-      <h4>交付物</h4>
-      <ul><li>混沌演练手册 v2</li><li>常态多活运行基线</li></ul>
-      <div class="g"><div class="row"><em>验收门禁</em><span>全链路压测峰值</span></div><b>120,000 QPS</b></div>
-    </div>
-
-    <div class="slo-cell p c-slate" style="--x:160px;--y:769px;--w:316px;--h:70px"><span>可用性</span><b>99.99%</b></div>
-    <div class="slo-cell p c-amber" style="--x:516px;--y:769px;--w:316px;--h:70px"><span>核心账务</span><b>RPO = 0</b></div>
-    <div class="slo-cell p c-blue" style="--x:872px;--y:769px;--w:316px;--h:70px"><span>单元切流</span><b>RTO ≤ 30 s</b></div>
-    <div class="slo-cell p c-teal" style="--x:1228px;--y:769px;--w:316px;--h:70px"><span>目标并发</span><b>120,000 QPS</b></div>
+  <section class="say"><h1>四步手工，过一道门槛才走下一步</h1><p>三道门槛过了，第四道等 12 月 29 日的压测。</p></section>
+  <main class="steps ka">
+    <p class="lab r4" style="grid-row:4" aria-hidden="true">做什么</p><p class="lab r5" style="grid-row:5" aria-hidden="true">难在哪</p><p class="lab r6" style="grid-row:6" aria-hidden="true">交出来</p><p class="lab r7" style="grid-row:7" aria-hidden="true">门槛</p>
+    <article>
+      <h2><b>划线</b><span>流量建模</span></h2>
+      <img src="assets/do-1.webp" width="960" height="720" alt="两只手，一只按住钢尺，一只拿笔在透明板上划线">
+      <p class="day">1 月 5 日到 3 月 27 日</p>
+      <div class="do"><h3 class="vh">做什么</h3><p><b>全链路流量染色</b><span>每个请求打上号段和地域，核心链路 100% 采样</span></p><p><b>容量画像建模</b><span>量峰谷比、读写比、热点键，算出高峰 12 万每秒</span></p></div>
+      <div class="hard"><h3 class="vh">难在哪</h3><p><b>跨单元调用热点识别</b><span>线划错了，两边就得天天跨城调用。先画调用拓扑，再列热点清单</span></p></div>
+      <div class="out"><h3 class="vh">交出来</h3><p><span>流量画像报告、</span><span>号段分片方案 v1</span></p></div>
+      <div class="gate"><h3 class="vh">门槛</h3><p class="num">≥ 99.95%</p><p>单元路由命中率</p><p>实测 99.97%，3 月 27 日过</p><p class="k">下一步要用：号段模型</p></div>
+    </article>
+    <article>
+      <h2><b>切开</b><span>单元化隔离</span></h2>
+      <img src="assets/do-2.webp" width="960" height="720" alt="两只手把一块透明板沿着划线分成两半">
+      <p class="day">3 月 30 日到 6 月 26 日</p>
+      <div class="do"><h3 class="vh">做什么</h3><p><b>号段分片路由</b><span>用户号段对到单元，00⁠～⁠49 华东，50⁠～⁠99 华北</span></p><p><b>单元自包含部署</b><span>调用在单元里闭环，依赖下沉，gRPC ≤ 4 毫秒</span></p></div>
+      <div class="hard"><h3 class="vh">难在哪</h3><p><b>存量服务单元化改造</b><span>老服务共用一个库。每张表先认定归谁，依赖才能往下沉</span></p></div>
+      <div class="out"><h3 class="vh">交出来</h3><p><span>12 个核心域完成单元化、</span><span>单元依赖治理清单</span></p></div>
+      <div class="gate"><h3 class="vh">门槛</h3><p class="num">< 0.001%</p><p>跨单元写冲突率</p><p>实测 0.0004%，6 月 26 日过</p><p class="k">下一步要用：单元边界</p></div>
+    </article>
+    <article>
+      <h2><b>接管子</b><span>跨城一致性</span></h2>
+      <img src="assets/do-3.webp" width="960" height="720" alt="一只手把透明细管插进琥珀色底板边上的黄铜接头">
+      <p class="day">6 月 29 日到 10 月 30 日</p>
+      <div class="do"><h3 class="vh">做什么</h3><p><b>多数派同步复制</b><span>核心账务强一致，两城都落盘才算数，单程 ≤ 18 毫秒；仲裁只管选主</span></p><p><b>Binlog 异步回放</b><span>非核心数据走这条，≤ 180 毫秒，带冲突检测</span></p></div>
+      <div class="hard"><h3 class="vh">难在哪</h3><p><b>时延与 RPO = 0 平衡</b><span>账要写进两城，请求还不能慢。读写都就近，只有账务等对面</span></p></div>
+      <div class="out"><h3 class="vh">交出来</h3><p><span>账务多活上线、</span><span>Binlog 回放平台</span></p></div>
+      <div class="gate"><h3 class="vh">门槛</h3><p class="num">RPO = 0，RTO ≤ 30 秒</p><p>核心账务不丢，单元切得快</p><p>没丢账，最慢 28 秒，10 月 30 日过</p><p class="k">下一步要用：一致性协议</p></div>
+    </article>
+    <article class="now">
+      <h2><b>拔插头</b><span>混沌验证</span></h2>
+      <img src="assets/do-4.webp" width="960" height="720" alt="一只手拔掉左边小楼的插头，左楼四层全灭，右楼照常亮着">
+      <p class="day">11 月 2 日到 12 月 29 日</p>
+      <div class="do"><h3 class="vh">做什么</h3><p><b>故障注入编排</b><span>断网、断库、时钟漂移，每月 2 轮</span></p><p><b>全链路压测</b><span>影子流量，先两边一起压到 12 万，再关掉一边压 12 万</span></p></div>
+      <div class="hard"><h3 class="vh">难在哪</h3><p><b>切流自动化与回切</b><span>切过去不难，切回来怕丢账。按号段一段段回，每段几秒</span></p></div>
+      <div class="out"><h3 class="vh">交出来</h3><p><span>混沌演练手册 v2、</span><span>常态多活运行基线</span></p></div>
+      <div class="gate"><h3 class="vh">门槛</h3><p class="num">12 万每秒</p><p>全链路压测高峰，单边扛满</p><p>还没过，12 月 29 日压</p><p class="k">过了才算走完</p></div>
+    </article>
   </main>
-
-  <footer class="foot">
-    <span><b>图 2 / 3</b> · 上轨方法 → 中轨攻关 → 下轨门禁，门禁通过方可进入下一阶段</span>
-    <span>星枢 StarMesh 架构评审 · 评审版 v2.6 · 2026-12</span>
-  </footer>
+  <p class="foot">路由命中率 = 落进本号段单元的请求 ÷ 全部请求。写冲突率 = 两个单元改了同一条记录的写入 ÷ 全部写入。四道门槛都过了，才敢承诺可用性 99.99%，也就是一年最多停 52.6 分钟。虚构示例系统。</p>
 </div>
 </body>
 </html>

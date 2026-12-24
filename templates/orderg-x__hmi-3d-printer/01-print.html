@@ -1,71 +1,172 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=480,initial-scale=1">
+<meta name="viewport" content="width=480">
+<meta name="color-scheme" content="dark">
 <meta name="dsh-design" content="embedded 480x320">
 <title>打印监控 · 刻核 CoreBox X4</title>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="hmi.css">
 </head>
 <body>
-<div class="hmi">
-  <header class="top">
-    <div class="top-l"><b>CoreBox X4</b><span class="state"><i class="dot"></i><span data-var="print_state">打印中</span></span></div>
-    <div class="top-r"><span class="meta" data-var="profile">PLA · 0.4 mm</span><b class="num" data-var="clock">14:32</b></div>
-  </header>
-  <main class="main print">
-    <section class="card ring-card">
-      <div class="ring">
-        <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
-          <circle cx="66" cy="66" r="60" fill="none" stroke="#2D3646" stroke-width="12"/>
-          <circle cx="66" cy="66" r="60" fill="none" stroke="#FF6B2B" stroke-width="12" stroke-dasharray="180.96 376.99" transform="rotate(-90 66 66)" data-var="progress_arc"/>
-        </svg>
-        <div class="ring-c">
-          <b class="num big" data-var="progress">48%</b>
-          <span class="lbl">层 <span class="num" data-var="layer">150</span>/<span class="num" data-var="layer_total">312</span></span>
-        </div>
-      </div>
-      <p class="file num" data-var="file_name">gear_case_v3.gcode</p>
-      <div class="times">
-        <div><span class="lbl">已用</span><b class="num" data-var="time_elapsed">01:12</b></div>
-        <div><span class="lbl">剩余</span><b class="num" data-var="time_remaining">01:18</b></div>
-      </div>
-    </section>
-    <section class="side">
-      <div class="tiles">
-        <div class="tile">
-          <div class="t-h"><i class="sw hot"></i>喷嘴</div>
-          <div class="t-v"><b class="num big" data-var="nozzle_temp">220</b><span class="u">/ <span class="num" data-var="nozzle_target">220</span> ℃</span></div>
-          <div class="bar"><i class="hot" style="width: 100%" data-var="nozzle_ratio"></i></div>
-        </div>
-        <div class="tile">
-          <div class="t-h"><i class="sw cool"></i>热床</div>
-          <div class="t-v"><b class="num big" data-var="bed_temp">60</b><span class="u">/ <span class="num" data-var="bed_target">60</span> ℃</span></div>
-          <div class="bar"><i class="cool" style="width: 100%" data-var="bed_ratio"></i></div>
-        </div>
-        <div class="tile">
-          <div class="t-h"><i class="sw ok"></i>速度</div>
-          <div class="t-v"><b class="num big" data-var="speed">280</b><span class="u">mm/s</span></div>
-          <div class="u">倍率 <span class="num" data-var="speed_factor">100%</span></div>
-        </div>
-        <div class="tile">
-          <div class="t-h"><i class="sw mute"></i>风扇</div>
-          <div class="t-v"><b class="num big" data-var="fan">80</b><span class="u">%</span></div>
-          <div class="u">腔温 <span class="num" data-var="chamber_temp">38</span> ℃</div>
-        </div>
-      </div>
-      <div class="acts">
-        <button class="btn btn-pause" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg>暂停打印</button>
-        <button class="btn btn-stop" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1.5h6l3.5 3.5v6L11 14.5H5L1.5 11V5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="2"/></svg>急停</button>
-      </div>
-    </section>
-  </main>
-  <nav class="tabs">
-    <a class="tab on" href="01-print.html" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 4.5v7L8 14.5 2 11.5v-7zM2 4.5l6 3 6-3M8 7.5v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>打印监控</a>
-    <a class="tab" href="02-thermal.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.6V3a1.5 1.5 0 0 1 3 0v6.6a3 3 0 1 1-3 0z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>温控耗材</a>
-    <a class="tab" href="03-leveling.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2zM6 2v12M10 2v12M2 6h12M2 10h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>调平移动</a>
-  </nav>
+<main class="hmi print">
+<h1 class="vh">打印监控</h1>
+<div class="cam" aria-hidden="true">
+<img class="case c0" src="assets/case-0.webp" width="480" height="320" alt="">
+<img class="case c10" src="assets/case-10.webp" width="480" height="320" alt="">
+<img class="case c25" src="assets/case-25.webp" width="480" height="320" alt="">
+<img class="case c48" src="assets/case-48.webp" width="480" height="320" alt="">
+<img class="case c58" src="assets/case-58.webp" width="480" height="320" alt="">
+<img class="case c75" src="assets/case-75.webp" width="480" height="320" alt="">
+<img class="case c100" src="assets/case-100.webp" width="480" height="320" alt="">
+<img class="ghost" src="assets/case-100.webp" width="480" height="320" alt="">
+<img class="beam" src="assets/beam.webp" width="491" height="48.5" alt="">
+<span class="head"><img class="" src="assets/head.webp" width="56.5" height="102" alt=""></span>
 </div>
+<section class="m k0" aria-label="0%，13:20">
+
+<div class="read in-run in-ask"><p class="f">gear_case_v3</p><p class="lab">还要</p><p class="big">2:30</p><p class="end">15:50 打好</p><p>0 / 312 层</p><p>Z 0.0 毫米</p><p>用了 0:00</p></div>
+<div class="read in-pause in-askp"><p class="f">gear_case_v3</p><p class="lab">停住了，还要</p><p class="big">2:30</p><p class="end">停多久，晚多久</p><p>0 / 312 层</p><p>喷嘴抬到 10.0</p><p>用了 0:00</p></div>
+<div class="read in-off in-offp in-offw"><p class="f">gear_case_v3</p><p class="big zh">已急停</p><p class="long">还没开打<br>喷嘴和热床<br>都断电了</p></div>
+<a class="key in-run in-ask" href="#pause-0">暂停</a>
+<i id="pause-0" hidden></i><a class="key in-pause in-askp" href="#run-0">继续</a>
+<a class="stop in-run" href="#ask-0">急停</a>
+<div class="band q in-ask"><p><b>确定急停？</b><br>喷嘴和热床马上断电，这件还没开打。</p></div>
+<i id="ask-0" hidden></i><a class="no in-ask" href="#run-0">不停</a>
+<a class="stop sure in-ask" href="#off-0">确定<br>急停</a>
+<i id="off-0" hidden></i><a class="key in-off" href="#pause-0">解除急停</a>
+<a class="stop in-pause" href="#askp-0">急停</a>
+<div class="band q in-askp"><p><b>确定急停？</b><br>喷嘴和热床马上断电，这件还没开打。</p></div>
+<i id="askp-0" hidden></i><a class="no in-askp" href="#pause-0">不停</a>
+<a class="stop sure in-askp" href="#offp-0">确定<br>急停</a>
+<i id="offp-0" hidden></i><a class="key in-offp" href="#pause-0">解除急停</a>
+<b class="stop dead in-off in-offp in-offw">已停</b>
+<div class="band q in-off in-offp in-offw"><p>先弄清为什么停，再解除。<br>解除后喷嘴抬到一边等着，点“继续”才接着打。</p></div>
+</section>
+<section class="m k10" aria-label="10%，13:35">
+
+<div class="read in-run in-ask"><p class="f">gear_case_v3</p><p class="lab">还要</p><p class="big">2:15</p><p class="end">15:50 打好</p><p>31 / 312 层</p><p>Z 6.2 毫米</p><p>用了 0:15</p></div>
+<div class="read in-pause in-askp"><p class="f">gear_case_v3</p><p class="lab">停住了，还要</p><p class="big">2:15</p><p class="end">停多久，晚多久</p><p>31 / 312 层</p><p>喷嘴抬到 16.2</p><p>用了 0:15</p></div>
+<div class="read in-off in-offp in-offw"><p class="f">gear_case_v3</p><p class="big zh">已急停</p><p class="long">停在第 31 层<br>喷嘴和热床<br>都断电了</p></div>
+<a class="key in-run in-ask" href="#pause-10">暂停</a>
+<i id="pause-10" hidden></i><a class="key in-pause in-askp" href="#run-10">继续</a>
+<a class="stop in-run" href="#ask-10">急停</a>
+<div class="band q in-ask"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 31 层。</p></div>
+<i id="ask-10" hidden></i><a class="no in-ask" href="#run-10">不停</a>
+<a class="stop sure in-ask" href="#off-10">确定<br>急停</a>
+<i id="off-10" hidden></i><a class="key in-off" href="#pause-10">解除急停</a>
+<a class="stop in-pause" href="#askp-10">急停</a>
+<div class="band q in-askp"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 31 层。</p></div>
+<i id="askp-10" hidden></i><a class="no in-askp" href="#pause-10">不停</a>
+<a class="stop sure in-askp" href="#offp-10">确定<br>急停</a>
+<i id="offp-10" hidden></i><a class="key in-offp" href="#pause-10">解除急停</a>
+<b class="stop dead in-off in-offp in-offw">已停</b>
+<div class="band q in-off in-offp in-offw"><p>先弄清为什么停，再解除。<br>解除后喷嘴抬到一边等着，点“继续”才接着打。</p></div>
+</section>
+<section class="m k25" aria-label="25%，13:58">
+
+<div class="read in-run in-ask"><p class="f">gear_case_v3</p><p class="lab">还要</p><p class="big">1:52</p><p class="end">15:50 打好</p><p>78 / 312 层</p><p>Z 15.6 毫米</p><p>用了 0:38</p></div>
+<div class="read in-pause in-askp"><p class="f">gear_case_v3</p><p class="lab">停住了，还要</p><p class="big">1:52</p><p class="end">停多久，晚多久</p><p>78 / 312 层</p><p>喷嘴抬到 25.6</p><p>用了 0:38</p></div>
+<div class="read in-off in-offp in-offw"><p class="f">gear_case_v3</p><p class="big zh">已急停</p><p class="long">停在第 78 层<br>喷嘴和热床<br>都断电了</p></div>
+<a class="key in-run in-ask" href="#pause-25">暂停</a>
+<i id="pause-25" hidden></i><a class="key in-pause in-askp" href="#run-25">继续</a>
+<a class="stop in-run" href="#ask-25">急停</a>
+<div class="band q in-ask"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 78 层。</p></div>
+<i id="ask-25" hidden></i><a class="no in-ask" href="#run-25">不停</a>
+<a class="stop sure in-ask" href="#off-25">确定<br>急停</a>
+<i id="off-25" hidden></i><a class="key in-off" href="#pause-25">解除急停</a>
+<a class="stop in-pause" href="#askp-25">急停</a>
+<div class="band q in-askp"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 78 层。</p></div>
+<i id="askp-25" hidden></i><a class="no in-askp" href="#pause-25">不停</a>
+<a class="stop sure in-askp" href="#offp-25">确定<br>急停</a>
+<i id="offp-25" hidden></i><a class="key in-offp" href="#pause-25">解除急停</a>
+<b class="stop dead in-off in-offp in-offw">已停</b>
+<div class="band q in-off in-offp in-offw"><p>先弄清为什么停，再解除。<br>解除后喷嘴抬到一边等着，点“继续”才接着打。</p></div>
+</section>
+<section class="m k48" aria-label="48%，14:32">
+<i id="pause-x-48"></i><i id="off-x-48"></i><i id="offp-x-48"></i>
+<div class="read in-run in-ask"><p class="f">gear_case_v3</p><p class="lab">还要</p><p class="big">1:18</p><p class="end">15:50 打好</p><p>150 / 312 层</p><p>Z 30.0 毫米</p><p>用了 1:12</p></div>
+<div class="read in-pause in-askp"><p class="f">gear_case_v3</p><p class="lab">停住了，还要</p><p class="big">1:18</p><p class="end">停多久，晚多久</p><p>150 / 312 层</p><p>喷嘴抬到 40.0</p><p>用了 1:12</p></div>
+<div class="read in-off in-offp in-offw"><p class="f">gear_case_v3</p><p class="big zh">已急停</p><p class="long">停在第 150 层<br>喷嘴和热床<br>都断电了</p></div>
+<a class="key in-run in-ask" href="#pause-48">暂停</a>
+<i id="pause-48" hidden></i><a class="key in-pause in-askp" href="#run-48">继续</a>
+<a class="stop in-run" href="#ask-48">急停</a>
+<div class="band q in-ask"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 150 层。</p></div>
+<i id="ask-48" hidden></i><a class="no in-ask" href="#run-48">不停</a>
+<a class="stop sure in-ask" href="#off-48">确定<br>急停</a>
+<i id="off-48" hidden></i><a class="key in-off" href="#pause-48">解除急停</a>
+<a class="stop in-pause" href="#askp-48">急停</a>
+<div class="band q in-askp"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 150 层。</p></div>
+<i id="askp-48" hidden></i><a class="no in-askp" href="#pause-48">不停</a>
+<a class="stop sure in-askp" href="#offp-48">确定<br>急停</a>
+<i id="offp-48" hidden></i><a class="key in-offp" href="#pause-48">解除急停</a>
+<b class="stop dead in-off in-offp in-offw">已停</b>
+<div class="band q in-off in-offp in-offw"><p>先弄清为什么停，再解除。<br>解除后喷嘴抬到一边等着，点“继续”才接着打。</p></div>
+</section>
+<section class="m k58" aria-label="拉丝，14:47">
+
+<div class="read in-run in-ask"><p class="f">拉丝没处理</p><p class="lab">还要</p><p class="big">1:03</p><p class="end">15:50 打好</p><p>180 / 312 层</p><p>Z 36.0 毫米</p><p>用了 1:27</p></div>
+<div class="read in-warn in-askw"><p class="f">14:47 摄像头</p><p class="big zh">拉丝了</p><p class="long">第 156 层起歪了<br>喷嘴先抬开了<br>等你拿主意</p></div>
+<div class="read in-pause in-askp"><p class="f">14:47 停的</p><p class="big zh">停住了</p><p class="long">第 156 层起歪了<br>要重打的话<br>等凉了，连乱丝<br>一起取下来</p></div>
+<div class="read in-off in-offp in-offw"><p class="f">gear_case_v3</p><p class="big zh">已急停</p><p class="long">停在第 180 层<br>喷嘴和热床<br>都断电了</p></div>
+<a class="key in-run in-ask" href="#pause-58">暂停</a>
+<i id="pause-58" hidden></i><a class="key in-pause in-askp" href="#run-58">继续</a>
+<i id="warn-58" hidden></i><a class="key in-warn in-askw" href="#pause-58">停下来</a>
+<div class="band in-warn"><p><b>要停吗？</b>不停会越拉越乱</p><a class="key b go" href="#run-58">接着打</a></div>
+<a class="stop in-run" href="#ask-58">急停</a>
+<div class="band q in-ask"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 180 层。</p></div>
+<i id="ask-58" hidden></i><a class="no in-ask" href="#run-58">不停</a>
+<a class="stop sure in-ask" href="#off-58">确定<br>急停</a>
+<i id="off-58" hidden></i><a class="key in-off" href="#pause-58">解除急停</a>
+<a class="stop in-pause" href="#askp-58">急停</a>
+<div class="band q in-askp"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 180 层。</p></div>
+<i id="askp-58" hidden></i><a class="no in-askp" href="#pause-58">不停</a>
+<a class="stop sure in-askp" href="#offp-58">确定<br>急停</a>
+<i id="offp-58" hidden></i><a class="key in-offp" href="#pause-58">解除急停</a>
+<a class="stop in-warn" href="#askw-58">急停</a>
+<div class="band q in-askw"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 180 层。</p></div>
+<i id="askw-58" hidden></i><a class="no in-askw" href="#warn-58">不停</a>
+<a class="stop sure in-askw" href="#offw-58">确定<br>急停</a>
+<i id="offw-58" hidden></i><a class="key in-offw" href="#pause-58">解除急停</a>
+<b class="stop dead in-off in-offp in-offw">已停</b>
+<div class="band q in-off in-offp in-offw"><p>先弄清为什么停，再解除。<br>解除后喷嘴抬到一边等着，点“继续”才接着打。</p></div>
+</section>
+<section class="m k75" aria-label="75%，15:13">
+
+<div class="read in-run in-ask"><p class="f">gear_case_v3</p><p class="lab">还要</p><p class="big">0:37</p><p class="end">15:50 打好</p><p>234 / 312 层</p><p>Z 46.8 毫米</p><p>用了 1:53</p></div>
+<div class="read in-pause in-askp"><p class="f">gear_case_v3</p><p class="lab">停住了，还要</p><p class="big">0:37</p><p class="end">停多久，晚多久</p><p>234 / 312 层</p><p>喷嘴抬到 56.8</p><p>用了 1:53</p></div>
+<div class="read in-off in-offp in-offw"><p class="f">gear_case_v3</p><p class="big zh">已急停</p><p class="long">停在第 234 层<br>喷嘴和热床<br>都断电了</p></div>
+<a class="key in-run in-ask" href="#pause-75">暂停</a>
+<i id="pause-75" hidden></i><a class="key in-pause in-askp" href="#run-75">继续</a>
+<a class="stop in-run" href="#ask-75">急停</a>
+<div class="band q in-ask"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 234 层。</p></div>
+<i id="ask-75" hidden></i><a class="no in-ask" href="#run-75">不停</a>
+<a class="stop sure in-ask" href="#off-75">确定<br>急停</a>
+<i id="off-75" hidden></i><a class="key in-off" href="#pause-75">解除急停</a>
+<a class="stop in-pause" href="#askp-75">急停</a>
+<div class="band q in-askp"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 234 层。</p></div>
+<i id="askp-75" hidden></i><a class="no in-askp" href="#pause-75">不停</a>
+<a class="stop sure in-askp" href="#offp-75">确定<br>急停</a>
+<i id="offp-75" hidden></i><a class="key in-offp" href="#pause-75">解除急停</a>
+<b class="stop dead in-off in-offp in-offw">已停</b>
+<div class="band q in-off in-offp in-offw"><p>先弄清为什么停，再解除。<br>解除后喷嘴抬到一边等着，点“继续”才接着打。</p></div>
+</section>
+<section class="m k100" aria-label="100%，15:50">
+<i id="run-x-100"></i><i id="off-x-100"></i>
+<div class="read in-run in-ask"><p class="f">gear_case_v3</p><p class="lab">15:50</p><p class="big zh">打好了</p><p class="end">放凉了再取</p><p>312 / 312 层</p><p>Z 62.4 毫米</p><p>用了 2:30</p></div>
+<div class="read in-off in-offp in-offw"><p class="f">gear_case_v3</p><p class="big zh">已急停</p><p class="long">件已经打完<br>喷嘴和热床<br>都断电了</p></div>
+<a class="stop in-run" href="#ask-100">急停</a>
+<div class="band q in-ask"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件已经打完，不受影响。</p></div>
+<i id="ask-100" hidden></i><a class="no in-ask" href="#run-100">不停</a>
+<a class="stop sure in-ask" href="#off-100">确定<br>急停</a>
+<i id="off-100" hidden></i><a class="key in-off" href="#run-100">解除急停</a>
+<b class="stop dead in-off in-offp in-offw">已停</b>
+<div class="band q in-off in-offp in-offw"><p>先弄清为什么停，再解除。<br>解除后机器原地不动。</p></div>
+</section>
+<nav class="strip" aria-label="这一件的几个时刻"><i id="run-0" hidden></i><a class="t0" href="#run-0"><b>0%</b><span>13:20</span></a><i id="run-10" hidden></i><a class="t10" href="#run-10"><b>10%</b><span>13:35</span></a><i id="run-25" hidden></i><a class="t25" href="#run-25"><b>25%</b><span>13:58</span></a><i id="run-48" hidden></i><a class="t48" href="#run-48"><b>48%</b><span>14:32</span></a><i id="run-58" hidden></i><a class="t58" href="#warn-58"><b>拉丝</b><span>14:47</span></a><i id="run-75" hidden></i><a class="t75" href="#run-75"><b>75%</b><span>15:13</span></a><i id="run-100" hidden></i><a class="t100" href="#run-100"><b>100%</b><span>15:50</span></a></nav>
+<nav class="rail nav-run" aria-label="换屏"><b aria-current="page">打印</b><a href="02-thermal.html">耗材</a><a href="03-leveling.html">调平</a></nav>
+<nav class="rail nav-pause" aria-label="换屏"><b aria-current="page">打印</b><a href="02-thermal.html#x-pause">耗材</a><a href="03-leveling.html#x-pause">调平</a></nav>
+<nav class="rail nav-done" aria-label="换屏"><b aria-current="page">打印</b><a href="02-thermal.html#x-done">耗材</a><a href="03-leveling.html#x-done">调平</a></nav>
+</main>
 </body>
 </html>

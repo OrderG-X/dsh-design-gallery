@@ -1,0 +1,86 @@
+/* 院区和时段：整面瓷砖墙，一块砖一个选择，选中的是黑釉砖，约满的没上釉 */
+.nb { white-space: nowrap; }
+body { background: #d5d2cd; }
+.behind { position: relative; height: 20.4rem; overflow: hidden; background: var(--cab); }
+.behind::after { content: ""; position: absolute; inset: 0; background: rgb(16 18 22 / .6); }
+.behind .stat { position: relative; z-index: 2; color: #fff; }
+.behind .t { font-size: 17px; font-weight: 600; }
+.bench { position: relative; height: 24.4rem; background: #b9bbbb url(assets/steel.webp) center / cover; }
+.lab { position: absolute; left: -16.8rem; top: 2.2rem; width: 84rem; height: 15.51rem; }
+.lab img { width: 100%; height: 100%; filter: drop-shadow(.3rem 1rem .7rem rgb(20 22 26 / .5)); }
+.tag { position: absolute; left: 25.9rem; top: 1.9rem; width: 20.8rem; height: 11.8rem; display: flex; flex-direction: column; justify-content: center; gap: .3rem; font-size: 1.5rem; line-height: 2.1rem; color: #22262b; }
+.tag .nm { font-size: 1.46rem; }
+.nm b { margin-right: 1rem; font-size: 2.4rem; line-height: 3rem; }
+
+.wall { position: relative; z-index: 3; margin-top: -1rem; padding: 0 1.1rem 10.2rem; background: #d5d2cd; border-top: 1rem solid #c4c6c6; border-image: linear-gradient(#f4f5f5, #c3c5c5 30%, #8f9292) 1; box-shadow: 0 -1rem 2rem rgb(0 0 0 / .35); }
+.hd { position: relative; height: 5.2rem; padding-left: .5rem; display: flex; align-items: center; }
+.hd h1 { font-size: 2.1rem; }
+.cl { position: absolute; right: 0; top: .4rem; width: 44px; height: 44px; display: grid; place-items: center; }
+.cl svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.x { position: absolute; z-index: 2; right: 0; top: .4rem; width: 44px; height: 44px; border-radius: 6px; }
+legend { padding: 0 .5rem .5rem; font-size: 1.5rem; font-weight: 600; }
+fieldset { margin-bottom: .9rem; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; }
+.c { position: relative; }
+.c label, .full { position: relative; display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0 .6rem 0 1.2rem; border-radius: .8rem; background: center / 100% 100% no-repeat; font-size: 1.3rem; line-height: 1.8rem; color: #474c52; }
+.h112 { height: 11.2rem; } .h84 { height: 7rem; } .h66 { height: 6.6rem; }
+.h112 label { background-image: url(assets/tile-w112.webp); } .h84 label { background-image: url(assets/tile-w84.webp); } .h66 label { background-image: url(assets/tile-w66.webp); }
+.c b { font-size: 1.7rem; line-height: 2.4rem; color: var(--bk, var(--ink)); }
+.c b.fig { font-size: 2rem; font-weight: 700; }
+.c em { font-style: normal; }
+.full { position: absolute; inset: 0; background: #c5c1bb; box-shadow: inset 0 .1rem .3rem rgb(60 56 52 / .28); color: #484c51; cursor: not-allowed; }
+.full b { color: #44484d; font-weight: 500; }
+.tips { min-height: 5.4rem; padding: 0 .5rem; font-size: 1.5rem; line-height: 2.2rem; }
+.tips p { text-wrap: pretty; }
+.no { color: var(--warn); }
+.sum { flex: 1; min-width: 0; }
+.sum b { display: block; font-size: 1.6rem; line-height: 2.4rem; white-space: nowrap; }
+.sum small { display: block; font-size: 1.3rem; line-height: 1.8rem; white-space: nowrap; }
+.do .off { flex: none; width: 13.6rem; background: #b3b5b5; box-shadow: none; color: #30343a; }
+.ok { position: fixed; z-index: 31; right: max(16px, calc(50vw - 199px)); bottom: max(34px, 34px); width: 13.6rem; }
+/* 网址 # 后面记着选了什么：套餐 p、加项 a、院区 b、日期 d、时段 s */
+.bs { --f: 0; --t: 1; --c: 0; --hh: 8; --mi: 0; --sum: calc(468 + 812 * var(--f) + 95 * var(--t) + 110 * var(--c)); }
+.bs:not(:has(:target:is([id^="f-"]))) [data-p]:not([data-p~="q"]) { display: none; }
+.bs:has(:target[id^="f-"]) [data-p]:not([data-p~="f"]) { display: none; }
+.bs:has(:target[id^="f-"]) { --f: 1; }
+.bs:not(:has(:target:is([id*="-n-"], [id*="-c-"], [id*="-tc-"]))) [data-a]:not([data-a~="t"]) { display: none; }
+.bs:not(:has(:target:is([id*="-n-"], [id*="-c-"], [id*="-tc-"]))) { --t: 1; }
+.bs:has(:target[id*="-n-"]) [data-a]:not([data-a~="n"]) { display: none; }
+.bs:has(:target[id*="-n-"]) { --t: 0; }
+.bs:has(:target[id*="-c-"]) [data-a]:not([data-a~="c"]) { display: none; }
+.bs:has(:target[id*="-c-"]) { --t: 0; --c: 1; }
+.bs:has(:target[id*="-tc-"]) [data-a]:not([data-a~="tc"]) { display: none; }
+.bs:has(:target[id*="-tc-"]) { --t: 1; --c: 1; }
+.bs:is(:has(#bbj:checked), :not(:has([name="b"]:checked)):not(:has(:target:is([id*="-xx-"])))) [data-o="bbj"] { background-image: url(assets/tile-k112.webp); color: #d9dbde; --bk: #fff; }
+.bs:is(:has(#bbj:checked), :not(:has([name="b"]:checked)):not(:has(:target:is([id*="-xx-"])))) [data-b]:not([data-b~="bj"]) { display: none; }
+.bs:is(:has(#bxx:checked), :not(:has([name="b"]:checked)):has(:target[id*="-xx-"])) [data-o="bxx"] { background-image: url(assets/tile-k112.webp); color: #d9dbde; --bk: #fff; }
+.bs:is(:has(#bxx:checked), :not(:has([name="b"]:checked)):has(:target[id*="-xx-"])) [data-b]:not([data-b~="xx"]) { display: none; }
+.bs:is(:has(#d27:checked), :not(:has([name="d"]:checked)):not(:has(:target:is([id*="-26-"], [id*="-28-"])))) [data-o="d27"] { background-image: url(assets/tile-k84.webp); color: #d9dbde; --bk: #fff; }
+.bs:is(:has(#d27:checked), :not(:has([name="d"]:checked)):not(:has(:target:is([id*="-26-"], [id*="-28-"])))) [data-d]:not([data-d~="27"]) { display: none; }
+.bs:is(:has(#d26:checked), :not(:has([name="d"]:checked)):has(:target[id*="-26-"])) [data-o="d26"] { background-image: url(assets/tile-k84.webp); color: #d9dbde; --bk: #fff; }
+.bs:is(:has(#d26:checked), :not(:has([name="d"]:checked)):has(:target[id*="-26-"])) [data-d]:not([data-d~="26"]) { display: none; }
+.bs:is(:has(#d28:checked), :not(:has([name="d"]:checked)):has(:target[id*="-28-"])) [data-o="d28"] { background-image: url(assets/tile-k84.webp); color: #d9dbde; --bk: #fff; }
+.bs:is(:has(#d28:checked), :not(:has([name="d"]:checked)):has(:target[id*="-28-"])) [data-d]:not([data-d~="28"]) { display: none; }
+.bs:is(:has(#s0800:checked), :not(:has([name="s"]:checked)):not(:has(:target:is([id$="-0730"], [id$="-0830"], [id$="-0900"], [id$="-0930"], [id$="-1000"])))) [data-o="s0800"] { background-image: url(assets/tile-k66.webp); color: #d9dbde; --bk: #fff; }
+.bs:is(:has(#s0800:checked), :not(:has([name="s"]:checked)):not(:has(:target:is([id$="-0730"], [id$="-0830"], [id$="-0900"], [id$="-0930"], [id$="-1000"])))) [data-s]:not([data-s~="0800"]) { display: none; }
+.bs:is(:has(#s0800:checked), :not(:has([name="s"]:checked)):not(:has(:target:is([id$="-0730"], [id$="-0830"], [id$="-0900"], [id$="-0930"], [id$="-1000"])))) { --hh: 8; --mi: 0; }
+.bs:is(:has(#s0730:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0730"])) [data-o="s0730"] { background-image: url(assets/tile-k66.webp); color: #d9dbde; --bk: #fff; }
+.bs:is(:has(#s0730:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0730"])) [data-s]:not([data-s~="0730"]) { display: none; }
+.bs:is(:has(#s0730:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0730"])) { --hh: 7; --mi: 30; }
+.bs:is(:has(#s0830:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0830"])) [data-o="s0830"] { background-image: url(assets/tile-k66.webp); color: #d9dbde; --bk: #fff; }
+.bs:is(:has(#s0830:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0830"])) [data-s]:not([data-s~="0830"]) { display: none; }
+.bs:is(:has(#s0830:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0830"])) { --hh: 8; --mi: 30; }
+.bs:is(:has(#s0900:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0900"])) [data-o="s0900"] { background-image: url(assets/tile-k66.webp); color: #d9dbde; --bk: #fff; }
+.bs:is(:has(#s0900:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0900"])) [data-s]:not([data-s~="0900"]) { display: none; }
+.bs:is(:has(#s0900:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0900"])) { --hh: 9; --mi: 0; }
+.bs:is(:has(#s0930:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0930"])) [data-o="s0930"] { background-image: url(assets/tile-k66.webp); color: #d9dbde; --bk: #fff; }
+.bs:is(:has(#s0930:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0930"])) [data-s]:not([data-s~="0930"]) { display: none; }
+.bs:is(:has(#s0930:checked), :not(:has([name="s"]:checked)):has(:target[id$="-0930"])) { --hh: 9; --mi: 30; }
+.bs:is(:has(#s1000:checked), :not(:has([name="s"]:checked)):has(:target[id$="-1000"])) [data-o="s1000"] { background-image: url(assets/tile-k66.webp); color: #d9dbde; --bk: #fff; }
+.bs:is(:has(#s1000:checked), :not(:has([name="s"]:checked)):has(:target[id$="-1000"])) [data-s]:not([data-s~="1000"]) { display: none; }
+.bs:is(:has(#s1000:checked), :not(:has([name="s"]:checked)):has(:target[id$="-1000"])) { --hh: 10; --mi: 0; }
+.bs span[data-s] { white-space: nowrap; }
+.st { display: none; }
+.st:target, .bs:not(:has(.st:target)) #q-t-bj-27-0800 { display: contents; }
+.bs:has(.no) .tips { position: relative; }
+.no { position: absolute; inset: 0 .5rem auto; min-height: 5.4rem; background: #d5d2cd; }

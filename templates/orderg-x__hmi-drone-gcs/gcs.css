@@ -1,0 +1,227 @@
+/* 巡穹 GCS-7 地面站，屏幕 800×480。
+   整块屏就是飞机正看着的画面；白底黑字是说明，琥珀色只给“要当心”和返航。 */
+@view-transition{navigation:auto}
+:root{color-scheme:light;--ink:#0b0e0c;--amber:#ffb21a;--red:#a81400;
+  --num:"DIN Alternate","Bahnschrift","Roboto Condensed","Arial Narrow",Arial,"PingFang SC","Hiragino Sans GB",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow:auto;background:#d5d9d3}
+body{position:relative;width:800px;height:480px;margin:0 auto;overflow:hidden;background:#2b3528;color:var(--ink);
+  font:500 15px/21px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;user-select:none}
+a{color:inherit;text-decoration:none}
+b,h2,time{font-weight:700}
+dt,dd,p{white-space:nowrap}
+fieldset{border:0}
+.vh,input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
+.scene{position:absolute;inset:0;overflow:hidden}
+.logo{fill:currentColor;height:30px;width:48px}
+
+/* ---------- 飞机状态：网址 # 后面写哪个就是哪种情形，换屏时带着走 ----------
+   data-f 飞着 fly、悬停 hold、返航 home；data-w 风小 calm、风大 gust；data-ask 要不要弹返航确认 */
+.st{position:absolute;top:0;left:0;width:1px;height:1px}
+html:not(:has(.hold:target,.home:target)) [data-f]:not([data-f~=fly]),
+html:has(.hold:target) [data-f]:not([data-f~=hold]),
+html:has(.home:target) [data-f]:not([data-f~=home]),
+html:not(:has(.gust:target)) [data-w=gust],
+html:has(.gust:target) [data-w=calm],
+html:not(:has(.ask:target)) [data-ask=yes],
+html:has(.ask:target) [data-ask=no]{display:none!important}
+
+/* ---------- 右下角：悬停、返航，三屏同一个位置 ---------- */
+.cmds{view-transition-name:cmds;position:absolute;inset:0;z-index:9;pointer-events:none}
+.cmds>*{pointer-events:auto}
+.cmd{position:absolute;top:412px;height:58px;width:118px;display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:700;border:2px solid var(--ink)}
+.stop,.go,.is{left:536px}
+.stop{background:var(--ink);color:#fff;border-color:#fff}
+.go{left:414px;width:102px;background:#fff;font-size:20px}
+.rth,.no,.is[data-f=home]{left:674px}
+.rth{background:var(--amber)}
+.no{background:#fff;font-size:20px}
+.is{background:#dfe2dc;font-size:20px;border-style:dashed}
+.sure{position:absolute;left:528px;top:274px;width:272px;height:206px;background:#fff;padding:10px 8px}
+.sure p{white-space:normal;font-size:17px;line-height:26px;height:62px;padding:0 4px;text-wrap:balance}
+.mission .sure,.payload .sure{top:246px;height:234px}
+.mission .sure p,.payload .sure p{height:90px;font-size:19px;line-height:29px;padding-top:4px}
+.sure a{display:flex;align-items:center;justify-content:center;height:52px;font-size:22px;font-weight:700;background:var(--amber);border:2px solid var(--ink)}
+.cmd:active,.sure a:active{transform:translateY(1px)}
+a:focus-visible,input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 7px #fff;z-index:8}
+
+/* ---------- 左下角：另外两个画面，点一下换过去 ---------- */
+.pips{position:absolute;left:10px;top:310px;width:112px;z-index:3}
+.pip{height:75px;margin-bottom:10px;border:2px solid #fff;background:#fff 0 0/108px 46px no-repeat}
+.pip a{display:block;height:71px;padding-top:47px;text-align:center;line-height:23px;font-weight:700}
+.pip.p-tower{background-image:url(assets/pip-tower.webp)}
+.pip.p-map{background-image:url(assets/pip-map.webp)}
+.pip.p-clamp{background-image:url(assets/pip-clamp.webp)}
+
+/* ---------- 切换条 ---------- */
+.seg{position:absolute;z-index:4;background:#fff;border:2px solid #fff}
+.seg label{display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;position:relative}
+.seg :checked+label{background:var(--ink);color:#fff}
+
+/* ---------- 01 飞行姿态 ----------
+   水平线压在照片真的天际线上，1 度约 15 像素；线切到塔的哪里，飞机就跟哪里一样高 */
+/* 照片裁成 1000×750，按 0.8 倍铺满屏宽；--y 是云台低头后画面上移多少，--h 是天际线在屏上的高度 */
+.flight{--y:-58px;--h:180px;--fg:var(--ink)}
+.flight:has(#t1:checked){--y:-13px;--h:225px}
+.flight:has(#t8:checked){--y:-119px;--h:119px}
+.flight:has(#ir:checked){--fg:#fff}
+.scene .tower{view-transition-name:tower;position:absolute;left:0;top:0;width:800px;height:600px;background:url(assets/tower.webp) 0 0/800px 600px;transform:translateY(var(--y));transition:transform .45s,opacity .3s}
+.scene .ir{view-transition-name:none!important;background-image:url(assets/tower-ir.webp);opacity:0}
+body:has(#ir:checked) .scene .ir{opacity:1}
+.hud{position:absolute;left:0;top:var(--h);width:800px;height:0;transition:top .45s;color:#fff;z-index:1}
+.line{position:absolute;left:0;top:-2px;width:404px;height:4px;background:#fff;border:1px solid var(--ink);border-left:0}
+.compass i,.ladder i{position:absolute;font:700 15px/18px var(--num);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.compass i{top:4px;width:60px;margin-left:-30px;padding-top:8px;text-align:center}
+.compass i::before{content:"";position:absolute;left:28px;top:-3px;width:4px;height:10px;background:#fff;border:1px solid var(--ink);border-top:0}
+.compass b{position:absolute;left:14px;top:4px;padding-top:8px;font-size:15px;line-height:18px;white-space:nowrap;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.ladder{position:absolute;left:272px;top:0}
+.ladder i{left:-46px;width:92px;margin-top:-9px;text-align:center}
+.ladder i::before,.ladder i::after{content:"";position:absolute;top:7px;width:26px;height:4px;background:#fff;border:1px solid var(--ink)}
+.ladder i::before{left:0}.ladder i::after{right:0}
+/* 机身：低头 7 度，风小右倾 2 度，风大右倾 13 度；掉头以后风从左边来 */
+.body{position:absolute;left:212px;top:86px;width:120px;height:40px;transform:rotate(2deg);transition:transform .45s,top .45s;overflow:visible;pointer-events:none}
+.body path{fill:none;stroke:var(--amber);stroke-width:5;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
+.att{position:absolute;left:84px;top:86px;width:112px;text-align:right;font-weight:700;line-height:20px;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+html:has(.hold:target) .body{top:-5px}
+html:has(.hold:target) .att{top:34px}
+html:has(.gust:target) .body{transform:rotate(13deg)}
+html:has(.home:target) .body{transform:rotate(-2deg)}
+html:has(.gust.home:target) .body{transform:rotate(-13deg)}
+.nums{position:absolute;left:14px;bottom:5px;display:flex;align-items:flex-end;gap:12px;color:var(--fg)}
+.nums dd{display:flex;align-items:baseline;gap:4px;font-weight:700}
+.nums dd b{font:700 27px/28px var(--num)}
+.nums .alt{display:flex;align-items:flex-end;gap:6px}
+.nums .alt dt{order:2;margin:0 0 1px;font-weight:700;line-height:20px}
+.nums .alt b{font-size:58px;line-height:50px}
+.ph{position:absolute;left:366px;width:46px;text-align:center;background:#fff;color:var(--ink);font-weight:700;line-height:22px}
+.pa{top:-84px}.pb{top:68px}.pc{top:205px}
+.flight:has(#t8:checked) .pa,.flight:has(#t1:checked) .pc,html:has(.gust:target,.hold:target) .flight:not(:has(#t8:checked)) .pc{display:none}
+.top{position:absolute;left:14px;top:8px;color:var(--fg);z-index:2}
+.top p{display:flex;align-items:center;gap:12px}
+.top time{font:700 24px/30px var(--num)}
+.who b{font:700 20px/24px var(--num)}
+.wind a{position:absolute;left:366px;top:8px;width:92px;height:50px;padding-top:4px;text-align:center;line-height:19px;border:2px solid #fff;background:#fff;z-index:2}
+.wind b{display:block;font-size:16px}
+.wind a[data-w=gust]{background:var(--amber);color:var(--ink);border-color:var(--ink)}
+.lens{left:708px;top:10px;width:82px}
+.lens label{height:48px;font-size:17px}
+.tilt{left:708px;top:120px;width:82px}
+.tilt label{height:48px;flex-direction:column;line-height:20px}
+.tilt b{font:700 17px/19px var(--num)}
+.hot{position:absolute;left:694px;top:calc(var(--h) + 176px);opacity:0;visibility:hidden;transition:opacity .3s,top .45s;z-index:2}
+.flight:has(#ir:checked) .hot{opacity:1;visibility:visible}
+.hot .ring{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border:3px solid #fff;border-radius:50%}
+.flight:has(#t1:checked) .ring{left:-11px;top:-13px;width:22px;height:22px}
+.hot a{position:absolute;left:20px;top:-42px;width:78px;height:48px;padding:4px 0 0;background:#fff;color:var(--ink);text-align:center;line-height:19px}
+.flight:has(#t8:checked) .hot a{top:-20px}
+.hot b{display:block;font:700 20px/21px var(--num)}
+.say{position:absolute;left:132px;bottom:10px;width:390px;background:#fff;padding:6px 12px 7px;z-index:2}
+html:has(.hold:target) .flight .say{width:272px}
+html:has(.hold.gust:target) .flight .say{width:390px}
+.say p{white-space:normal;text-wrap:pretty}
+.say b{display:block;font-size:18px;line-height:24px}
+html:has(.gust:target) .flight .say{background:var(--amber)}
+
+/* ---------- 02 航线规划 ----------
+   底图 1260 像素宽，1 像素 1.174 米；航线在线路东南侧 35 米，六段加起来 2,400 米 */
+.map{view-transition-name:map;position:absolute;inset:0;background:url(assets/map.webp) 0 0/800px 480px}
+.route{position:absolute;inset:0}
+.route path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.route .nfz{fill:url(#no);stroke:#fff;stroke-width:2.5}
+.route .gap{stroke:#fff;stroke-width:2;stroke-dasharray:2 5}
+.route .case{stroke:var(--ink);stroke-width:7}
+.route .done{stroke:#fff;stroke-width:4}
+.route .todo{stroke:#fff;stroke-width:3;stroke-dasharray:9 7}
+.route path.back{opacity:0}
+.route path.back:not(.case){stroke:var(--amber);stroke-width:5}
+html:has(.ask:target) .route .back,html:has(.home:target) .route .back{opacity:1}
+html:has(.ask:target) .route .back:not(.case){stroke-dasharray:9 8}
+html:has(.home:target) .route .todo,html:has(.home:target) .route .left{opacity:.4}
+.route .fan{fill:var(--amber);fill-opacity:.4;stroke:var(--amber);stroke-width:2}
+.v{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.v.past{fill:var(--ink);stroke:#fff}
+.mission:has(#w1:checked) .v1,.mission:has(#w2:checked) .v2,.mission:has(#w3:checked) .v3,.mission:has(#w4:checked) .v4,.mission:has(#w5:checked) .v5,.mission:has(#w6:checked) .v6{r:8px;fill:var(--amber);stroke:var(--ink)}
+/* 飞机停在按路程算准的点上：3 号塔再往前 254 米 */
+.plane{position:absolute;width:52px;height:52px;margin:-26px;background:url(assets/plane.webp) 0 0/52px;transform:rotate(62deg);transition:transform .45s;z-index:1}
+html:has(.home:target) .plane{transform:rotate(235deg)}
+.tag{position:absolute;padding:0 7px;line-height:24px;background:#fff}
+.nf{left:36px;top:96px;background:var(--red);color:#fff;font-size:17px;line-height:28px}
+.gapn{left:240px;top:226px}
+.prog{position:absolute;left:298px;top:0;width:362px;background:#fff;padding:8px 12px 7px}
+.prog p:first-child{display:flex;align-items:baseline;gap:8px}
+.prog p b{font:700 24px/26px var(--num)}
+.prog time{margin-left:auto;font:700 17px/24px var(--num)}
+.bar{position:relative;height:10px;margin:5px 0 4px;background:#c9cdc6}
+.bar u{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar i{position:absolute;top:-2px;width:3px;height:14px;margin-left:-1.5px;background:var(--ink);box-shadow:0 0 0 1px #fff}
+.warn{margin:6px -12px -7px;padding:5px 12px;background:var(--amber);font-weight:700}
+.wps label{position:absolute;display:flex;align-items:center;gap:6px;height:48px;padding:0 8px;transform:translate(-50%,-50%);cursor:pointer;white-space:nowrap}
+.wps label::before{content:"";position:absolute;inset:11px 0;background:#fff;z-index:-1}
+.wps label{z-index:2}
+.wps label>*{position:relative}
+.wps label span{font:700 16px/20px var(--num)}
+.wps :checked+label::before{background:var(--amber);outline:2px solid var(--ink)}
+.wps .past::before{background:var(--ink)}
+.wps .past{color:#fff}
+.wps :checked+.past{color:var(--ink)}
+.card{position:absolute;left:528px;top:248px;width:272px;height:232px;background:#fff;padding:12px 12px 0}
+.d{display:none}
+.mission:has(#w1:checked) .d1,.mission:has(#w2:checked) .d2,.mission:has(#w3:checked) .d3,.mission:has(#w4:checked) .d4,.mission:has(#w5:checked) .d5,.mission:has(#w6:checked) .d6{display:block}
+.d h2{display:flex;align-items:baseline;justify-content:space-between;font-size:24px;line-height:32px;margin-bottom:4px}
+.d h2 span{font-size:16px}
+.d p{white-space:normal;text-wrap:pretty;font-size:16px;line-height:24px;margin-bottom:4px}
+
+/* ---------- 03 载荷自检 ---------- */
+.scene .clamp{view-transition-name:clamp;position:absolute;left:0;top:0;width:532px;height:480px;background:url(assets/clamp.webp) 0 0/532px 480px;transition:opacity .3s}
+.scene .clamp.ir{background-image:url(assets/clamp-ir.webp)}
+.payload .lens{left:10px;display:flex;width:180px}
+.payload .lens label{width:88px}
+.phases{position:absolute;left:12px;top:68px;width:182px;color:#fff}
+.phases p{display:flex;justify-content:space-between;font-size:16px;line-height:24px;font-weight:700}
+.phases p b{font:700 20px/24px var(--num)}
+.phases .bad{flex-direction:column}
+.phases .bad b{font-size:56px;line-height:46px}
+.phases small{font-size:24px}
+.phases .why{display:block;white-space:normal;font-size:15px;line-height:20px;margin-top:3px}
+.phases .why b{font:inherit;font-weight:700}
+.spot{position:absolute;left:392px;top:198px;width:106px;height:94px;
+  background:linear-gradient(#fff,#fff) 0 0/22px 3px,linear-gradient(#fff,#fff) 0 0/3px 22px,linear-gradient(#fff,#fff) 100% 0/22px 3px,linear-gradient(#fff,#fff) 100% 0/3px 22px,linear-gradient(#fff,#fff) 0 100%/22px 3px,linear-gradient(#fff,#fff) 0 100%/3px 22px,linear-gradient(#fff,#fff) 100% 100%/22px 3px,linear-gradient(#fff,#fff) 100% 100%/3px 22px;background-repeat:no-repeat}
+.spot span{position:absolute;right:0;top:-32px;padding:0 8px;background:#fff;font-weight:700;font-size:16px;line-height:26px;white-space:nowrap}
+.payload:has(#vis:checked) .onir,.payload:has(#ir:checked) .onvis{display:none!important}
+.gusty{position:absolute;left:204px;top:10px;width:312px;background:var(--amber);padding:6px 12px}
+.gusty b{display:block;font-size:18px;line-height:24px}
+.sheet{position:absolute;left:132px;bottom:10px;width:272px;background:#fff}
+.sheet table{width:100%;border-collapse:collapse;display:none}
+.sheet caption{text-align:left;font-weight:700;padding:6px 10px 2px}
+.sheet td{line-height:24px;white-space:nowrap}
+.sheet td:first-child{padding-left:10px}
+.sheet tr{display:none}
+.sheet:has(:checked) table{display:table}
+.sheet:has(#s1:checked) .r1,.sheet:has(#s2:checked) .r2{display:table-row}
+.sheet label{display:flex;align-items:center;justify-content:center;height:58px;border:2px solid var(--ink);font-size:20px;font-weight:700;cursor:pointer}
+.sheet .y,.sheet:has(#s1:checked) .onir .n,.sheet:has(#s2:checked) .onvis .n{display:none}
+.sheet:has(#s1:checked) .onir .y,.sheet:has(#s2:checked) .onvis .y{display:inline;font-size:16px}
+.sheet:has(#s1:focus-visible) .onir,.sheet:has(#s2:focus-visible) .onvis{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 7px #fff}
+.ship{position:absolute;left:528px;top:0;width:272px;height:480px;background:#fff}
+.drone{position:absolute;left:18px;top:6px;width:236px;height:236px;background:url(assets/drone.webp) 0 0/236px}
+.ship label{position:absolute;width:48px;height:48px;margin:-24px 0 0 -552px;border-radius:50%;cursor:pointer;display:grid;place-items:center;z-index:1}
+.ship label b{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--ink);font:700 15px/20px var(--num);text-align:center}
+.ship :checked+label{width:82px;height:82px;margin:-41px 0 0 -569px;background:rgba(255,178,26,.5)}
+.ship :checked+label b{background:var(--amber)}
+.mr{display:none;position:absolute;left:12px;top:246px;font-size:16px;line-height:23px}
+.mr b:first-child{margin-right:8px}
+.mr span b{font:700 20px/23px var(--num)}
+.payload:has(#m1:checked) .mr1,.payload:has(#m2:checked) .mr2,.payload:has(#m3:checked) .mr3,.payload:has(#m4:checked) .mr4,.payload:has(#m5:checked) .mr5,.payload:has(#m6:checked) .mr6{display:block}
+.batt{position:absolute;left:12px;top:300px;width:248px}
+.batt p{display:flex;align-items:baseline;gap:8px}
+.batt p b{font:700 22px/24px var(--num)}
+.batt time{margin-left:auto;font:700 17px/24px var(--num)}
+.cells{display:flex;gap:4px;margin:4px 0 5px}
+.cells i{flex:1;height:18px;border:2px solid var(--ink);background:linear-gradient(90deg,var(--ink) 76%,#fff 0)}
+
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,*::before,*::after{transition:none!important}
+}

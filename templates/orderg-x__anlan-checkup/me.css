@@ -1,0 +1,65 @@
+/* 我的体检：一人一层架子。空管是约好了，满管是查完了，架子空着就是该约了
+   每层高 203，第 n 层从 88 + 203n 开始；孔心 37.9 起，每孔隔 29.2 */
+main { padding-bottom: 11rem; }
+.wall { position: relative; height: 69.7rem; background: url(assets/me.webp) top / 39rem auto no-repeat; }
+.nav { padding-left: 16px; }
+.ly { position: absolute; left: 0; right: 0; height: 20.3rem; }
+.ly.l0 { top: 8.8rem; } .ly.l1 { top: 29.1rem; } .ly.l2 { top: 49.4rem; }
+.tube { top: .82rem; width: 2.47rem; height: 13.37rem; }
+.front { position: absolute; left: .8rem; top: 6.77rem; width: 20.57rem; height: 1.66rem; }
+.s { position: absolute; left: 26.3rem; top: 2.6rem; font-size: 1.5rem; line-height: 2.2rem; white-space: nowrap; }
+.s b { display: block; margin-bottom: .6rem; font-size: 2rem; line-height: 3rem; }
+.s .fig { font-size: 3rem; font-weight: 700; }
+.nm { position: absolute; left: 0; right: 0; top: 15.9rem; height: 4.4rem; padding: 0 1.6rem; display: flex; align-items: center; font-size: 1.5rem; }
+.nm b { margin-right: 1rem; font-size: 1.8rem; }
+.nm span { margin-left: auto; font-size: 1.6rem; font-weight: 600; text-decoration: underline; text-underline-offset: .4rem; }
+.nm em { margin-left: auto; font-style: normal; font-size: 1.46rem; color: var(--sub); }
+.go2 { position: absolute; z-index: 3; left: .4rem; right: .4rem; top: 0; height: 20.3rem; border-radius: .6rem; }
+.st .l0 { top: 8.8rem; } .st .l1 { top: 29.1rem; }
+.go2:focus-visible { outline-offset: -3px; box-shadow: none; }
+
+.ls, .tk, .pk { padding: 2.8rem 1.6rem 0; }
+h2 { font-size: 2.1rem; line-height: 2.8rem; }
+.rw { position: relative; min-height: 10rem; margin-top: 1rem; padding-left: 10rem; display: flex; align-items: center; border-block: 1px solid var(--line); overflow: hidden; font-size: 1.5rem; line-height: 2.2rem; }
+.rw b { display: block; font-size: 1.7rem; line-height: 2.6rem; }
+.mini { position: absolute; left: 0; top: 1rem; display: flex; gap: .5rem; }
+.mini img { width: 2.5rem; height: 13.54rem; }
+.old, .pk p { margin-top: .8rem; font-size: 1.5rem; line-height: 2.3rem; color: var(--sub); text-wrap: pretty; }
+.ticket { position: relative; margin-top: 1rem; display: flex; align-items: stretch; background: var(--key); -webkit-mask: radial-gradient(circle .7rem at 10.6rem 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle .7rem at 10.6rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle .7rem at 10.6rem 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle .7rem at 10.6rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+.ticket p { padding: 1.4rem 1.4rem 1.4rem 1.6rem; font-size: 1.5rem; line-height: 2.2rem; text-wrap: pretty; }
+.ticket p b { display: block; font-size: 1.7rem; line-height: 2.6rem; }
+.ticket .amt { flex: none; width: 10.6rem; padding-right: 0; display: flex; align-items: center; gap: .4rem; border-right: 2px dashed #8a5a12; }
+.ticket .amt b { font-size: 3.3rem; line-height: 1; }
+/* 网址 # 后面记着选了什么：套餐 p、加项 a、院区 b、日期 d、时段 s */
+.me { --f: 0; --t: 1; --c: 0; --hh: 8; --mi: 0; --sum: calc(468 + 812 * var(--f) + 95 * var(--t) + 110 * var(--c)); }
+.me:not(:has(:target:is([id^="f-"]))) [data-p]:not([data-p~="q"]) { display: none; }
+.me:has(:target[id^="f-"]) [data-p]:not([data-p~="f"]) { display: none; }
+.me:has(:target[id^="f-"]) { --f: 1; }
+.me:not(:has(:target:is([id*="-n-"], [id*="-c-"], [id*="-tc-"]))) [data-a]:not([data-a~="t"]) { display: none; }
+.me:not(:has(:target:is([id*="-n-"], [id*="-c-"], [id*="-tc-"]))) { --t: 1; }
+.me:has(:target[id*="-n-"]) [data-a]:not([data-a~="n"]) { display: none; }
+.me:has(:target[id*="-n-"]) { --t: 0; }
+.me:has(:target[id*="-c-"]) [data-a]:not([data-a~="c"]) { display: none; }
+.me:has(:target[id*="-c-"]) { --t: 0; --c: 1; }
+.me:has(:target[id*="-tc-"]) [data-a]:not([data-a~="tc"]) { display: none; }
+.me:has(:target[id*="-tc-"]) { --t: 1; --c: 1; }
+.me:not(:has(:target:is([id*="-xx-"]))) [data-b]:not([data-b~="bj"]) { display: none; }
+.me:has(:target[id*="-xx-"]) [data-b]:not([data-b~="xx"]) { display: none; }
+.me:not(:has(:target:is([id*="-26-"], [id*="-28-"]))) [data-d]:not([data-d~="27"]) { display: none; }
+.me:has(:target[id*="-26-"]) [data-d]:not([data-d~="26"]) { display: none; }
+.me:has(:target[id*="-28-"]) [data-d]:not([data-d~="28"]) { display: none; }
+.me:not(:has(:target:is([id$="-0730"], [id$="-0830"], [id$="-0900"], [id$="-0930"], [id$="-1000"]))) [data-s]:not([data-s~="0800"]) { display: none; }
+.me:not(:has(:target:is([id$="-0730"], [id$="-0830"], [id$="-0900"], [id$="-0930"], [id$="-1000"]))) { --hh: 8; --mi: 0; }
+.me:has(:target[id$="-0730"]) [data-s]:not([data-s~="0730"]) { display: none; }
+.me:has(:target[id$="-0730"]) { --hh: 7; --mi: 30; }
+.me:has(:target[id$="-0830"]) [data-s]:not([data-s~="0830"]) { display: none; }
+.me:has(:target[id$="-0830"]) { --hh: 8; --mi: 30; }
+.me:has(:target[id$="-0900"]) [data-s]:not([data-s~="0900"]) { display: none; }
+.me:has(:target[id$="-0900"]) { --hh: 9; --mi: 0; }
+.me:has(:target[id$="-0930"]) [data-s]:not([data-s~="0930"]) { display: none; }
+.me:has(:target[id$="-0930"]) { --hh: 9; --mi: 30; }
+.me:has(:target[id$="-1000"]) [data-s]:not([data-s~="1000"]) { display: none; }
+.me:has(:target[id$="-1000"]) { --hh: 10; --mi: 0; }
+.me span[data-s] { white-space: nowrap; }
+.st { display: none; }
+.st:target, .me:not(:has(.st:target)) #q-t-bj-27-0800 { display: contents; }

@@ -1,0 +1,59 @@
+/* 体检报告：三根查完的管子就是三个标签页。拎起哪根，下面就是哪根的结果
+   1u = 照片上 2.6 像素；孔心 116.5 / 195.2 / 273.8，管子宽 66.5、高 360 */
+main { padding-bottom: 11rem; }
+.rack { position: relative; height: 57rem; background: url(assets/report.webp) top / 39rem auto no-repeat; }
+.nav { padding-left: 16px; }
+.wl, .wr { position: absolute; top: 9.8rem; font-size: 1.46rem; line-height: 2rem; }
+.wl { left: .9rem; } .wr { right: .5rem; width: 7.4rem; }
+.wl .fig { font-size: 3rem; line-height: 3.4rem; font-weight: 700; }
+.rack label { position: absolute; top: 9rem; width: 7.86rem; height: 48rem; }
+.rack label:has(:focus-visible) { outline-offset: -3px; box-shadow: none; }
+.tube { left: .57rem; top: .07rem; width: 6.65rem; height: 36rem; }
+.tube i { position: absolute; left: .7rem; right: .7rem; top: 10.7rem; height: 7rem; display: grid; place-items: center; font-size: 1.6rem; line-height: 2.1rem; font-weight: 600; text-align: center; color: #2b2f35; }
+.rack label:has(:checked) .tube > span { transform: translateY(-1.3rem); }
+.front { position: absolute; left: 0; top: 25.1rem; width: 39rem; height: 4.46rem; pointer-events: none; }
+.rack > b { position: absolute; top: 52.2rem; width: 7.86rem; height: 4.8rem; display: grid; place-items: center; border-radius: .5rem .5rem 0 0; font-size: 1.5rem; pointer-events: none; }
+.rp:has(#t0:checked) .f0, .rp:has(#t1:checked) .f1, .rp:has(#t2:checked) .f2 { background: #212328; color: #fff; }
+.pn { display: none; padding: 2.2rem 1.6rem 0; border-top: .4rem solid #212328; }
+.rp:has(#t0:checked) .p0, .rp:has(#t1:checked) .p1, .rp:has(#t2:checked) .p2 { display: block; }
+h2 { font-size: 2.1rem; line-height: 2.8rem; text-wrap: balance; }
+.sm { font-size: 1.5rem; color: var(--sub); }
+
+/* 刻度条：深色一段是参考范围，圆点是这次的数 */
+.bar { position: relative; display: block; height: 1.4rem; }
+.bar::before { content: ""; position: absolute; inset: .5rem 0; background: linear-gradient(90deg, #c9c9c4 var(--l), #7b8085 var(--l) var(--r), #c9c9c4 var(--r)); }
+.bar::after { content: ""; position: absolute; left: var(--x); top: 0; width: 1.4rem; height: 1.4rem; margin-left: -.7rem; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--cab); }
+article { padding: 1.4rem 0 1.8rem; border-bottom: 1px solid var(--line); }
+article h3 { display: flex; align-items: baseline; font-size: 1.8rem; }
+article h3 span { margin-left: auto; font-size: 1.46rem; font-weight: 400; }
+article h3 .fig { font-size: 3.2rem; line-height: 4rem; font-weight: 700; color: var(--warn); }
+.sc { position: relative; height: 5.2rem; margin: .8rem 0 .4rem; }
+.sc .bar { height: 2.2rem; }
+.sc .bar::before { inset: .5rem 0; }
+.sc .bar::after { width: 2.2rem; height: 2.2rem; margin-left: -1.1rem; background: var(--key); border: .4rem solid var(--ink); }
+.sc em { position: absolute; top: 2.9rem; transform: translateX(-50%); font: 500 1.4rem/2rem var(--fig); color: var(--sub); }
+.sc em:first-of-type { transform: none; } .sc em:last-of-type { transform: translateX(-100%); }
+article p { font-size: 1.5rem; line-height: 2.3rem; text-wrap: pretty; }
+.again { margin: 2rem -1.6rem 3rem; padding: 1.8rem 1.6rem 2rem; background: #c9cac9 url(assets/steel.webp) center / cover; box-shadow: inset 0 1px 0 #f6f6f5, inset 0 -1px 0 #8f908f; }
+.again h3 { font-size: 1.8rem; }
+.again p { margin-top: .4rem; font-size: 1.5rem; line-height: 2.3rem; text-wrap: pretty; }
+.again a { margin-top: 1.2rem; }
+.pn li { min-height: 5.8rem; display: grid; grid-template-columns: 11.4rem 1fr 7.2rem; gap: 1.2rem; align-items: center; border-bottom: 1px solid var(--line); }
+.pn li b { display: block; font-size: 1.5rem; line-height: 2rem; white-space: nowrap; }
+.pn li small { display: block; font-size: 1.3rem; line-height: 1.8rem; color: var(--sub); white-space: nowrap; }
+.pn li .v { text-align: right; } .pn li .v b { font-size: 1.9rem; font-weight: 700; }
+
+.rest { padding-top: 3.4rem; }
+.rest h2 { margin: 0 1.6rem 1.2rem; }
+.xr { position: relative; }
+.xr img { width: 39rem; height: 28rem; object-fit: cover; object-position: 50% 36%; }
+.rest p:not(.doc) { font-size: 1.5rem; line-height: 2.3rem; text-wrap: pretty; }
+.rest p b { display: block; font-size: 1.8rem; line-height: 2.6rem; }
+.xr p { padding: 1.2rem 1.6rem 1.6rem; }
+.ln { position: relative; min-height: 11.6rem; padding: 0 1.6rem 0 15.4rem; display: flex; align-items: center; border-top: 1px solid var(--line); }
+.ln img { position: absolute; filter: drop-shadow(.3rem .5rem .45rem rgb(40 42 46 / .3)); }
+.pb img { left: -3rem; top: .6rem; width: 15.4rem; }
+.cl img { left: 1.6rem; top: 1.6rem; width: 11.6rem; }
+.cp img { left: 4rem; top: 1rem; width: 7.8rem; }
+.cu img { left: 1.8rem; top: 1.2rem; width: 10.6rem; }
+.rest .doc { font-size: 1.5rem; line-height: 2.3rem; text-wrap: balance; padding: 1.6rem 1.6rem 0; border-top: 1px solid var(--line); color: var(--sub); }

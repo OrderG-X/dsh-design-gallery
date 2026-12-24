@@ -1,146 +1,113 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=800,initial-scale=1">
+<meta name="viewport" content="width=800, height=480, initial-scale=1">
 <meta name="dsh-design" content="embedded 800x480">
+<meta name="color-scheme" content="light">
 <title>飞行姿态 · 巡穹 GCS-7</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="hmi.css">
+<link rel="stylesheet" href="gcs.css">
 </head>
-<body>
-<div class="hmi">
-  <header class="sb">
-    <div class="sb-l"><span class="brand">巡穹 GCS-7</span><span class="badge">自主巡航</span></div>
-    <div class="sb-m">
-      <span class="sb-it"><i class="led"></i>RTK <b class="ok" data-var="rtkState">固定</b> · <b data-var="satCount">19</b> 星</span>
-      <span class="sep"></span>
-      <span class="sb-it">图传 <b data-var="linkRssi">-62</b> dBm</span>
-      <span class="sep"></span>
-      <span class="sb-it">风速 <b data-var="wind">4.2</b> m/s</span>
-    </div>
-    <div class="sb-r">
-      <svg class="batt" width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" fill="none" stroke="#9EB0C4"/><rect x="2.5" y="2.5" width="13.7" height="7" rx="1" fill="#2EE58D"/><rect x="24" y="3.5" width="2" height="5" rx="1" fill="#9EB0C4"/></svg>
-      <span class="sb-it"><b data-var="cellCount">6S</b> <b data-var="packVolt">23.4</b> V · <b data-var="soc">76%</b> · <b data-var="flightTime">18</b> min</span>
-    </div>
-  </header>
+<body class="flight">
+<h1 class="vh">飞行姿态</h1>
+<div class="scene"><div class="tower"></div><div class="tower ir"></div></div>
 
-  <main class="main flight">
-    <section class="pn pfd" aria-label="主飞行显示">
-      <svg class="sv" width="518" height="354" viewBox="0 0 518 354" role="img" aria-label="主飞行显示：航向 045 度东北，地速 11.2 米每秒，相对高度 68.4 米，俯仰正 2.5 度，滚转 0 度">
-        <rect width="518" height="354" class="f-bg"/>
-        <rect x="74" y="58" width="370" height="158" class="f-sky"/>
-        <rect x="74" y="216" width="370" height="138" class="f-gnd"/>
+<section class="hud" aria-label="姿态和高度">
+  <div class="line"></div>
+  <div class="compass" aria-hidden="true"><b>镜头朝向</b><i style="left:124px"></i><i style="left:205px">北</i><i style="left:283px"></i><i style="left:359px">010</i></div>
+  <div class="ladder" aria-hidden="true"><i style="top:76px">5</i><i style="top:152px">10</i></div>
+  <svg class="body" viewBox="-60 -20 120 40" aria-hidden="true"><path d="M-54 0H-18L-9 11M54 0H18L9 11M0-3V3M-3 0H3"/></svg>
+  <p class="att"><span data-f="fly home">低头 7°</span><span data-f="hold">低头 1°</span><br><span data-w="calm"><span data-f="fly hold">右</span><span data-f="home">左</span>倾 2°</span><span data-w="gust"><span data-f="fly hold">右</span><span data-f="home">左</span>倾 13°</span></p>
+  <dl class="nums">
+    <div class="alt"><dt>离地<br>米</dt><dd><b>68.4</b></dd></div>
+    <div><dt>地速</dt><dd><b data-f="fly">11.2</b><b data-f="hold">0.0</b><b data-f="home" data-w="calm">11.2</b><b data-f="home" data-w="gust">9.0</b><span>米/秒</span></dd></div>
+    <div><dt>上升</dt><dd><b data-f="fly">0.2</b><b data-f="hold home">0.0</b><span>米/秒</span></dd></div>
+    <div><dt>离起飞点</dt><dd><b>717</b><span>米</span></dd></div>
+  </dl>
+  <span class="ph pa">A 相</span><span class="ph pb">B 相</span><span class="ph pc">C 相</span>
+</section>
 
-        <rect x="74" y="28" width="370" height="28" class="f-bg"/>
-        <g class="n k-line" shape-rendering="crispEdges"><path d="M74 28.5H444M74 55.5H444"/></g>
-        <g class="n k-line2"><path d="M83 28V33M147 28V33M179 28V33M243 28V33M275 28V33M339 28V33M371 28V33M435 28V33"/></g>
-        <g class="n k-mut"><path d="M211 28V37M307 28V37"/></g>
-        <g class="n k-text" stroke-width="2"><path d="M115 28V41M403 28V41"/></g>
-        <path d="M259 28V41" class="n k-cyn" stroke-width="2"/>
-        <g class="t1 mid am">
-          <text class="tb" x="115" y="48">N</text>
-          <text class="f-mut" x="211" y="48">030</text>
-          <text class="tb f-cyn" x="259" y="48" data-var="hdgCard">NE</text>
-          <text class="f-mut" x="307" y="48">060</text>
-          <text class="tb" x="403" y="48">E</text>
-        </g>
-        <rect x="211.5" y="0.5" width="95" height="25" rx="4" class="f-bg k-text"/>
-        <path d="M252.5 25.5H265.5L259 33.5Z" class="f-text"/>
-        <text class="t3 mid tb" x="221" y="13" data-var="hdg">045°</text>
-        <text class="t1 mid tb f-cyn" x="281" y="13" data-var="hdgCard">NE</text>
-
-        <g class="t1 mid">
-          <text x="4" y="8.5">地速</text>
-          <text class="f-mut" x="4" y="22.5">GS</text>
-          <text class="ae" x="514" y="8.5">相对高度</text>
-          <text class="f-mut ae" x="514" y="22.5">AGL</text>
-        </g>
-
-        <g class="n k-mut"><path d="M215 116H233M285 116H303M215 156H233M285 156H303M215 196H233M285 196H303M215 236H233M285 236H303M215 276H233M285 276H303"/></g>
-        <g class="n k-text" stroke-width="1.5"><path d="M195 136H233M285 136H323M203 176H233M285 176H315M233 176V182M285 176V182M203 256H233M285 256H315M233 256V250M285 256V250M195 296H233M285 296H323"/></g>
-        <g class="n k-text" stroke-width="2"><path d="M74 216H156M196 216H245M273 216H322M362 216H444"/></g>
-        <g class="t1 mid">
-          <text class="ae" x="189" y="176">+10°</text>
-          <text x="329" y="176">+10°</text>
-          <text class="ae" x="189" y="216">0°</text>
-          <text x="329" y="216">0°</text>
-          <text class="ae" x="189" y="256">-10°</text>
-          <text x="329" y="256">-10°</text>
-        </g>
-
-        <path d="M156.81 147A118 118 0 0 1 361.19 147" class="n k-mut" stroke-width="1.5"/>
-        <g class="n k-text" stroke-width="1.5"><path d="M156.81 147L149.01 142.5M175.56 122.56L171.32 118.32M200 103.81L195.5 96.01M218.64 95.12L216.59 89.48M238.51 89.79L237.47 83.88M279.49 89.79L280.53 83.88M299.36 95.12L301.41 89.48M318 103.81L322.5 96.01M342.44 122.56L346.68 118.32M361.19 147L368.99 142.5"/></g>
-        <g class="f-text"><path d="M175.56 122.56L166.1 120.88L173.88 113.1Z"/><path d="M342.44 122.56L344.12 113.1L351.9 120.88Z"/></g>
-        <g class="t1 mid am f-text">
-          <text x="138.62" y="136.5">60</text>
-          <text x="189.5" y="85.62">30</text>
-          <text x="211.46" y="75.38">20</text>
-          <text x="234.86" y="69.11">10</text>
-          <text x="283.14" y="69.11">10</text>
-          <text x="306.54" y="75.38">20</text>
-          <text x="328.5" y="85.62">30</text>
-          <text x="379.38" y="136.5">60</text>
-        </g>
-        <path d="M252.5 79.5H265.5L259 87.5Z" class="f-text"/>
-
-        <g class="n k-grn" stroke-width="3" stroke-linecap="round"><path d="M195 206H251M267 206H323M195 206V197M323 206V197"/></g>
-        <path d="M251 198H267V214H251Z" class="n k-grn" stroke-width="2"/>
-
-        <g class="n k-line" shape-rendering="crispEdges"><path d="M71.5 28V354M446.5 28V354"/></g>
-        <g class="n k-line2" shape-rendering="crispEdges"><path d="M66.5 353.6H71.5M66.5 335.6H71.5M66.5 299.6H71.5M66.5 281.6H71.5M66.5 263.6H71.5M66.5 245.6H71.5M66.5 209.6H71.5M66.5 191.6H71.5M66.5 173.6H71.5M66.5 155.6H71.5M66.5 119.6H71.5M66.5 101.6H71.5M66.5 83.6H71.5M66.5 65.6H71.5M66.5 29.6H71.5M446.5 344.84H452.5M446.5 318.84H452.5M446.5 305.84H452.5M446.5 292.84H452.5M446.5 266.84H452.5M446.5 253.84H452.5M446.5 240.84H452.5M446.5 214.84H452.5M446.5 201.84H452.5M446.5 188.84H452.5M446.5 162.84H452.5M446.5 149.84H452.5M446.5 136.84H452.5M446.5 110.84H452.5M446.5 97.84H452.5M446.5 84.84H452.5M446.5 58.84H452.5M446.5 45.84H452.5M446.5 32.84H452.5"/></g>
-        <g class="n k-mut" shape-rendering="crispEdges"><path d="M61.5 317.6H71.5M61.5 227.6H71.5M61.5 137.6H71.5M61.5 47.6H71.5M446.5 331.84H457.5M446.5 279.84H457.5M446.5 227.84H457.5M446.5 175.84H457.5M446.5 123.84H457.5M446.5 71.84H457.5"/></g>
-        <g class="t1 mid">
-          <text class="ae" x="57" y="317.6">5</text>
-          <text class="ae" x="57" y="47.6">20</text>
-          <text class="ae" x="57" y="227.6">10</text>
-          <text class="ae" x="57" y="137.6">15</text>
-          <text x="461" y="331.84">20</text>
-          <text x="461" y="279.84">40</text>
-          <text x="461" y="227.84">60</text>
-          <text x="461" y="175.84">80</text>
-          <text x="461" y="123.84">100</text>
-          <text x="461" y="71.84">120</text>
-        </g>
-
-        <rect x="0.5" y="191.5" width="100" height="28" rx="4" class="f-bg k-cyn"/>
-        <text class="t3 mid tb f-cyn" x="9" y="205.5" data-var="gs">11.2</text>
-        <text class="t1 f-mut" x="68" y="213.5">m/s</text>
-        <rect x="417.5" y="191.5" width="100" height="28" rx="4" class="f-bg k-cyn"/>
-        <text class="t3 mid tb f-cyn" x="433" y="205.5" data-var="alt">68.4</text>
-        <text class="t1 f-mut" x="492" y="213.5">m</text>
-      </svg>
-    </section>
-
-    <aside class="col" aria-label="遥测">
-      <section class="tile">
-        <div class="th"><span>距起飞点</span><span>航线里程 · 方位 <b data-var="bearing">045°</b></span></div>
-        <div class="tv"><b class="v-cyn" data-var="distHome">1,008</b><span class="tu">m</span></div>
-      </section>
-      <section class="tile">
-        <div class="th"><span>垂直速度</span><span>巡航高度 <b data-var="cruiseAlt">68.4</b> m</span></div>
-        <div class="tv"><b class="v-grn" data-var="vSpeed">+0.2</b><span class="tu">m/s</span></div>
-      </section>
-      <section class="tile">
-        <div class="th"><span>当前航段</span><span>总进度 <b data-var="progress">42%</b></span></div>
-        <div class="tv"><b data-var="leg">WP2 → WP3</b></div>
-      </section>
-      <section class="tile">
-        <div class="th"><span>云台俯仰</span><span class="rec" data-var="recState"><i></i>双光录制中</span></div>
-        <div class="tv"><b data-var="gimbalPitch">-35</b><span class="tu">° 向下</span></div>
-      </section>
-    </aside>
-  </main>
-
-  <nav class="dock" aria-label="屏幕切换与飞行安全操作">
-    <a class="dk on" href="01-flight.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h5M15.5 12h5M12 9.5v5"/></svg>飞行姿态</a>
-    <a class="dk" href="02-mission.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19h6a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h6"/></svg>航线规划</a>
-    <a class="dk" href="03-payload.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2.5v4.5M12 17v4.5M2.5 12H7M17 12h4.5"/></svg>载荷自检</a>
-    <div class="keys">
-      <button type="button" class="key">悬停 HOLD</button>
-      <button type="button" class="key rtl">一键返航</button>
-    </div>
-  </nav>
+<header class="top">
+  <p class="who"><svg class="logo" viewBox="0 0 160 100" role="img" aria-label="巡穹"><path d="M28.7 20.8 20.2 23.9Q19 18.6 17.4 13.7Q15.7 8.9 13.6 4.9L22 1.8Q24.1 6.1 25.8 10.9Q27.4 15.8 28.7 20.8ZM40.5 78.6 32.3 80.3Q32.1 72.8 31.5 65Q30.9 57.3 30 50.2Q29 43.2 27.7 37.8Q32.3 28.4 34.7 19.8Q37 11.2 38.6 2L46.8 3.3Q46 8.6 44.5 14.6Q43 20.6 41 26.6Q38.9 32.7 36.4 38.1Q38.3 48.4 39.2 58.9Q40.2 69.4 40.5 78.6ZM54.5 78.6 46.3 80.3Q46.1 72.8 45.5 65Q44.9 57.3 44 50.2Q43 43.2 41.7 37.8Q46.3 28.4 48.7 19.8Q51 11.2 52.6 2L60.8 3.3Q60 8.6 58.5 14.6Q57 20.6 55 26.6Q52.9 32.7 50.4 38.1Q52.3 48.4 53.2 58.9Q54.2 69.4 54.5 78.6ZM69.1 78.6 60.9 80.3Q60.7 72.8 60.1 65Q59.5 57.3 58.5 50.2Q57.6 43.2 56.3 37.8Q60.9 28.4 63.3 19.8Q65.6 11.2 67.2 2L75.4 3.3Q74.6 8.6 73.1 14.6Q71.6 20.6 69.6 26.6Q67.5 32.7 65 38.1Q66.9 48.4 67.8 58.9Q68.8 69.4 69.1 78.6ZM6.2 94.8 1 87.6Q4.3 84.8 7.1 82Q9.9 79.2 12.4 76.1L16.6 40H8.3L9.3 31H18.2Q22 31 24 33.4Q25.9 35.8 25.4 40.2L21.4 74.3Q25.1 80.7 32.2 84Q39.2 87.2 47.9 87.2Q54.8 87.2 60.1 86Q65.4 84.7 69.7 82.5L72.6 90.3Q67.8 92.9 61.5 94.4Q55.1 95.9 46.9 95.9Q38.8 95.9 30.8 93Q22.8 90 17.3 83.3Q14.8 86.3 12 89.2Q9.2 92.1 6.2 94.8ZM101.8 21.5H93L94.7 5.9H121.3L122 -0.8H131.2L130.5 5.9H150.7Q154.6 5.9 156.4 7.9Q158.1 9.9 157.9 13.2L156.9 21.5H148.2L149 13.5H102.7ZM93.6 34.2 91.2 26.6Q98 25.3 104.5 22.3Q111.1 19.3 116 15.1L121 21.1Q115.2 25.7 108.1 29Q101 32.4 93.6 34.2ZM156.5 27.1 153 34.5Q146.9 30.4 140.7 27.6Q134.4 24.9 128.5 23.2L132.4 16.3Q137.8 17.9 144.1 20.6Q150.4 23.3 156.5 27.1ZM118 77.9Q119.2 83.4 122.8 85.6Q126.4 87.8 129.9 87.8Q132.6 87.8 134.8 87.1Q137 86.4 138.5 84.3Q140 82.2 140.5 78L141.2 72H92.8L98.3 47.8H138.9L139.7 40.5H102.8L103.7 32.2H140.8Q145 32.2 147.2 34.3Q149.4 36.4 148.9 40.5L147.2 56H105.8L103.6 63.8H141.9Q146.1 63.8 148.5 65.8Q150.8 67.8 150.3 71.9L149.5 78.9Q148.5 87.7 143.2 91.8Q138 95.8 130.2 95.8Q123.2 95.8 117.8 92.3Q112.3 88.9 110.1 81.3Z"/></svg><time>15:12:40</time><span>电量 <b>76%</b>，还能飞 <span data-w="calm">18</span><span data-w="gust">12</span> 分钟</span></p>
+  <p>12 月 23 日 周三<span>机头 <span data-f="fly hold">062°</span><span data-f="home">235°</span></span><span>卫星 19 颗</span><span>图传良好</span></p>
+</header>
+<div class="wind">
+  <a data-w="calm" data-f="fly" href="#gust" aria-label="东南风 3.4 米每秒，点开看阵风 12 米每秒时的画面">东南风<b>3.4 米/秒</b></a>
+  <a data-w="calm" data-f="hold" href="#gust-hold" aria-label="东南风 3.4 米每秒，点开看阵风 12 米每秒时的画面">东南风<b>3.4 米/秒</b></a>
+  <a data-w="calm" data-f="home" href="#gust-home" aria-label="东南风 3.4 米每秒，点开看阵风 12 米每秒时的画面">东南风<b>3.4 米/秒</b></a>
+  <a data-w="gust" data-f="fly" href="#fly" aria-label="阵风 12 米每秒，点开看风小下来的画面">东南阵风<b>12 米/秒</b></a>
+  <a data-w="gust" data-f="hold" href="#hold" aria-label="阵风 12 米每秒，点开看风小下来的画面">东南阵风<b>12 米/秒</b></a>
+  <a data-w="gust" data-f="home" href="#home" aria-label="阵风 12 米每秒，点开看风小下来的画面">东南阵风<b>12 米/秒</b></a>
 </div>
+
+<fieldset class="seg lens"><legend class="vh">看哪种画面</legend>
+  <input type="radio" name="lens" id="vis" checked><label for="vis">可见光</label>
+  <input type="radio" name="lens" id="ir"><label for="ir">热像</label>
+</fieldset>
+<fieldset class="seg tilt"><legend class="vh">云台俯仰</legend>
+  <input type="radio" name="tilt" id="t1"><label for="t1">塔头<b>−1°</b></label>
+  <input type="radio" name="tilt" id="t4" checked><label for="t4">横担<b>−4°</b></label>
+  <input type="radio" name="tilt" id="t8"><label for="t8">塔身<b>−8°</b></label>
+</fieldset>
+
+<div class="hot">
+<i class="ring"></i>
+  <a data-f="fly" data-w="calm" href="03-payload.html"><b>54.2 ℃</b>B 相线夹</a>
+  <a data-f="hold" data-w="calm" href="03-payload.html#hold"><b>54.2 ℃</b>B 相线夹</a>
+  <a data-f="home" data-w="calm" href="03-payload.html#home"><b>54.2 ℃</b>B 相线夹</a>
+  <a data-f="fly" data-w="gust" href="03-payload.html#gust"><b>54.2 ℃</b>B 相线夹</a>
+  <a data-f="hold" data-w="gust" href="03-payload.html#gust-hold"><b>54.2 ℃</b>B 相线夹</a>
+  <a data-f="home" data-w="gust" href="03-payload.html#gust-home"><b>54.2 ℃</b>B 相线夹</a>
+</div>
+
+<section class="say" aria-live="polite">
+  <p data-f="fly" data-w="calm"><b>自动巡线，前面是 4 号塔</b>还有 41 米，4 秒后到，到了停 2&nbsp;分&nbsp;10&nbsp;秒</p>
+  <p data-f="hold" data-w="calm"><b>已悬停，离地 68.4 米</b>离 4 号塔航点还有 41 米，要继续巡线就按“接着飞”</p>
+  <p data-f="home" data-w="calm"><b>正在返航，直飞起降点</b>1&nbsp;分&nbsp;31&nbsp;秒后落地，那时还剩 71% 电</p>
+  <p data-f="fly" data-w="gust"><b>阵风 12 米/秒，建议返航</b>巡检上限 10 米/秒。横风正把飞机往导线那边推，塔就在 54 米外。电够回去：1&nbsp;分&nbsp;54&nbsp;秒落地，还剩 67%。</p>
+  <p data-f="hold" data-w="gust"><b>已悬停，阵风 12 米/秒，建议返航</b>停着也费电，只够再飞 12 分钟。现在回去要 1&nbsp;分&nbsp;54&nbsp;秒，落地还剩 67%。</p>
+  <p data-f="home" data-w="gust"><b>正在返航，横风 12 米/秒</b>地速压到 9.0 米/秒，1&nbsp;分&nbsp;54&nbsp;秒后落地，还剩 67% 电</p>
+</section>
+<nav class="pips" aria-label="换个画面">
+<div class="pip p-map">
+  <a data-f="fly" data-w="calm" href="02-mission.html">航线规划</a>
+  <a data-f="hold" data-w="calm" href="02-mission.html#hold">航线规划</a>
+  <a data-f="home" data-w="calm" href="02-mission.html#home">航线规划</a>
+  <a data-f="fly" data-w="gust" href="02-mission.html#gust">航线规划</a>
+  <a data-f="hold" data-w="gust" href="02-mission.html#gust-hold">航线规划</a>
+  <a data-f="home" data-w="gust" href="02-mission.html#gust-home">航线规划</a>
+</div>
+<div class="pip p-clamp">
+  <a data-f="fly" data-w="calm" href="03-payload.html">载荷自检</a>
+  <a data-f="hold" data-w="calm" href="03-payload.html#hold">载荷自检</a>
+  <a data-f="home" data-w="calm" href="03-payload.html#home">载荷自检</a>
+  <a data-f="fly" data-w="gust" href="03-payload.html#gust">载荷自检</a>
+  <a data-f="hold" data-w="gust" href="03-payload.html#gust-hold">载荷自检</a>
+  <a data-f="home" data-w="gust" href="03-payload.html#gust-home">载荷自检</a>
+</div>
+</nav>
+<i class="st fly" id="fly"></i><i class="st fly ask" id="ask"></i><i class="st hold" id="hold"></i><i class="st hold ask" id="hold-ask"></i><i class="st home" id="home"></i>
+<i class="st gust fly" id="gust"></i><i class="st gust fly ask" id="gust-ask"></i><i class="st gust hold" id="gust-hold"></i><i class="st gust hold ask" id="gust-hold-ask"></i><i class="st gust home" id="gust-home"></i>
+<section class="cmds" aria-label="悬停和返航">
+<div class="sure" data-ask="yes" role="group" aria-label="确认返航">
+  <p data-w="calm">直飞起降点要 <b>1&nbsp;分&nbsp;31&nbsp;秒</b>，<br>落地时还剩 <b>71%</b> 电。</p>
+  <p data-w="gust">横风里回去要 <b>1&nbsp;分&nbsp;54&nbsp;秒</b>，<br>落地时还剩 <b>67%</b> 电。</p>
+  <a data-w="calm" href="#home">确定返航</a>
+  <a data-w="gust" href="#gust-home">确定返航</a>
+</div>
+<a class="cmd go" data-f="hold" data-w="calm" href="#fly">接着飞</a>
+<a class="cmd stop" data-f="fly home" data-w="calm" href="#hold">悬停</a>
+<a class="cmd stop" data-f="fly home" data-w="gust" href="#gust-hold">悬停</a>
+<p class="cmd is" data-f="hold">已悬停</p>
+<a class="cmd rth" data-f="fly" data-w="calm" data-ask="no" href="#ask">返航</a>
+<a class="cmd rth" data-f="hold" data-w="calm" data-ask="no" href="#hold-ask">返航</a>
+<a class="cmd rth" data-f="fly" data-w="gust" data-ask="no" href="#gust-ask">返航</a>
+<a class="cmd rth" data-f="hold" data-w="gust" data-ask="no" href="#gust-hold-ask">返航</a>
+<a class="cmd no" data-f="fly" data-w="calm" data-ask="yes" href="#fly">先不返航</a>
+<a class="cmd no" data-f="hold" data-w="calm" data-ask="yes" href="#hold">先不返航</a>
+<a class="cmd no" data-f="fly" data-w="gust" data-ask="yes" href="#gust">先不返航</a>
+<a class="cmd no" data-f="hold" data-w="gust" data-ask="yes" href="#gust-hold">先不返航</a>
+<p class="cmd is" data-f="home">正在返航</p>
+</section>
 </body>
 </html>
