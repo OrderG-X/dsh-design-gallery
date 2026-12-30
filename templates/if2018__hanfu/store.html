@@ -1,0 +1,98 @@
+﻿<!doctype html>
+<html lang="zh-CN" data-state="default">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="miniprogram 375x812">
+<meta name="dsh-states" content="default:预约, booked:预约成功">
+<title>到店预约 · 栖云汉服馆</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<style>
+.map { position: relative; height: 150px; margin: 0 20px; border-radius: var(--radius-md) var(--radius-md) 0 0; overflow: hidden; background: #DCE5E0; }
+.map svg.bg { width: 100%; height: 100%; }
+.info { margin: 0 20px; padding: 14px; background: var(--color-surface); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+.info b { font-size: 16px; }
+.info p { font-size: 12px; color: var(--color-muted); }
+.acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.acts button { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--color-line); border-radius: 999px; font-size: 13px; }
+.acts .ic { width: 17px; height: 17px; color: var(--color-primary); }
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.slots button { min-height: 48px; border-radius: var(--radius-sm); background: var(--color-surface); border: 1.5px solid var(--color-line); font-size: 14px; line-height: 1.35; }
+.slots small { display: block; font-size: 11px; color: var(--color-muted); }
+.slots button[aria-pressed="true"] { background: var(--color-primary-soft); border-color: var(--color-primary); color: var(--color-primary); font-weight: 600; }
+.slots button[aria-pressed="true"] small { color: var(--color-primary); }
+.slots button:disabled { background: var(--color-surface-2); border-style: dashed; color: #6E7B75; }
+.cta { width: 100%; margin-top: 22px; }
+.tip { text-align: center; font-size: 12px; color: var(--color-muted); margin-top: 8px; }
+.ticket { margin: 20px; padding: 28px 20px 20px; background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); text-align: center; }
+.ticket h1 { font-size: 24px; margin-bottom: 4px; }
+.ticket img { height: 190px; margin: 6px 0 14px; }
+.ticket dl { border-top: 1px dashed var(--color-line); padding-top: 12px; text-align: left; font-size: 14px; }
+.ticket dl div { display: flex; justify-content: space-between; padding: 5px 0; }
+.ticket dt { color: var(--color-muted); }
+.ticket .btn { width: 100%; margin-top: 16px; }
+[data-state="default"] .done, [data-state="booked"] .form { display: none; }
+</style>
+</head>
+<body>
+<header class="mp-top">
+  <div class="mp-status"><span>9:41</span><i></i></div>
+  <div class="mp-nav">到店</div>
+</header>
+<main class="mp-page">
+  <div class="form">
+    <div class="map">
+      <svg class="bg" viewBox="0 0 335 150" preserveAspectRatio="xMidYMid slice" aria-label="门店位置示意图" role="img">
+        <path d="M-10 104 H345" stroke="#FBFCFB" stroke-width="18"/><path d="M92 -10 V160 M262 -10 V160" stroke="#FBFCFB" stroke-width="9"/>
+        <path d="M-10 26 C80 50 150 4 345 34" fill="none" stroke="#A9C3C0" stroke-width="14"/>
+        <text x="14" y="108" font-size="10" fill="#4C5B55">河坊街</text><text x="268" y="142" font-size="10" fill="#4C5B55">中山中路</text>
+        <path d="M176 94 c-13-16-17-22-17-30 a17 17 0 1 1 34 0 c0 8-4 14-17 30z" fill="#963726"/><circle cx="176" cy="64" r="6" fill="#FFF8F0"/>
+      </svg>
+    </div>
+    <div class="info">
+      <b>栖云汉服馆 · 河坊街店</b>
+      <p>杭州市上城区河坊街 118 号 2 楼，地铁定安路站步行约 8 分钟</p>
+      <div class="acts">
+        <button data-toast="正式版将打开微信地图导航"><svg class="ic"><use href="icons.svg#ic-tabler-map-pin-outline"/></svg>导航</button>
+        <button data-toast="正式版将拨打门店电话"><svg class="ic"><use href="icons.svg#ic-tabler-phone-outline"/></svg>电话</button>
+        <button data-toast="正式版将添加店长企业微信"><svg class="ic"><use href="icons.svg#ic-tabler-heart-outline"/></svg>加店长</button>
+      </div>
+    </div>
+    <section class="sec" style="padding-top:22px">
+      <div class="sec-head"><h2>哪天来</h2></div>
+      <div class="slots num" data-group="day">
+        <button aria-pressed="true">今天<small>12月30日</small></button><button aria-pressed="false">周四<small>12月31日</small></button>
+        <button aria-pressed="false">周五<small>1月1日</small></button><button aria-pressed="false">周六<small>1月2日</small></button>
+      </div>
+    </section>
+    <section class="sec" style="padding-top:18px">
+      <div class="sec-head"><h2>几点到</h2></div>
+      <div class="slots num" data-group="time">
+        <button disabled aria-pressed="false">09:30<small>已约满</small></button><button aria-pressed="false">11:00<small>余 2 位</small></button>
+        <button aria-pressed="true">13:30<small>余 5 位</small></button><button aria-pressed="false">15:00<small>余 4 位</small></button>
+      </div>
+      <button class="btn btn-primary cta" id="ok">微信一键预约</button>
+      <p class="tip">预约免费，到店再付款；暂不授权也可打电话预约</p>
+    </section>
+  </div>
+  <div class="done">
+    <div class="ticket">
+      <h1>约好啦</h1>
+      <img src="assets/museum-object-round-fan.webp" alt="鹤纹长柄团扇">
+      <dl class="num">
+        <div><dt>到店时间</dt><dd id="when">今天 13:30</dd></div>
+        <div><dt>门店</dt><dd>河坊街 118 号 2 楼</dd></div>
+        <div><dt>预约号</dt><dd>QY-1230-07</dd></div>
+      </dl>
+      <button class="btn btn-primary" data-toast="正式版将生成邀请卡片发给好友">叫上好友一起穿</button>
+      <button class="btn" id="again">修改时间</button>
+    </div>
+  </div>
+</main>
+<nav class="mp-tabbar">
+  <a href="index.html"><svg class="ic"><use href="icons.svg#ic-tabler-home-outline"/></svg>首页</a>
+  <a href="wardrobe.html"><svg class="ic"><use href="icons.svg#ic-tabler-heart-outline"/></svg>衣橱</a>
+  <a href="store.html" aria-current="page"><svg class="ic"><use href="icons.svg#ic-tabler-map-pin-outline"/></svg>到店</a>
+</nav>
+<div class="toast" role="status" hidden></div>
+</body>
+</html>
