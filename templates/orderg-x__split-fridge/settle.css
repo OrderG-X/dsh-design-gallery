@@ -1,0 +1,47 @@
+/* 结账：冰箱贴离“两清”那条线多远，就是差多少钱，1 元 = 0.1rem。给一笔，撕一张 */
+body { --zero: 29.6rem; }
+body:has(:is(#k100, #k101, #k110, #k111):target) { --t1: 1; }
+body:has(:is(#k010, #k011, #k110, #k111):target) { --t2: 1; }
+body:has(:is(#k001, #k011, #k101, #k111):target) { --t3: 1; }
+main { background: #c4a566 url(assets/door.webp) -13.6rem -11.9rem / 92rem 163.6rem no-repeat; padding-bottom: 5rem; }
+.stat { color: var(--ink); }
+.v { display: block; }
+.head { position: absolute; left: 1.8rem; right: 1.8rem; top: 9.2rem; } .head h2 { font-size: 2.5rem; line-height: 3.4rem; font-weight: 600; } .head p { font-size: 1.4rem; line-height: 2.1rem; }
+.bal { position: absolute; left: 1.2rem; right: 1.2rem; top: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.bal::before { content: ""; position: absolute; left: .4rem; right: .4rem; top: calc(var(--zero) - 1px); height: 2px; background: var(--ink); }
+.bal li { position: relative; height: 1px; }
+.rod { position: absolute; left: 50%; width: 4px; margin-left: -2px; background: var(--ink); height: calc(var(--v) * .1rem); transition: height .5s cubic-bezier(.3,.75,.3,1); }
+.up .rod { bottom: calc(1px - var(--zero)); } .dn .rod { top: var(--zero); }
+.who { position: absolute; left: 0; right: 0; top: var(--zero); transition: transform .5s cubic-bezier(.3,.75,.3,1); }
+.up .who { transform: translateY(calc(var(--v) * -.1rem)); } .dn .who { transform: translateY(calc(var(--v) * .1rem)); }
+.who .mag { position: absolute; left: 50%; top: 0; width: 7rem; transform: translate(-50%, -50%); } .who .tomato { width: 5.6rem; }
+.who p { position: absolute; left: -1rem; right: -1rem; text-align: center; font-size: 1.4rem; line-height: 1.9rem; } .who b { display: block; font-size: 1.5rem; font-weight: 600; }
+.up p { bottom: 2.3rem; } .dn p { top: 2.7rem; }
+.trs { position: absolute; left: 1.35rem; top: 44.2rem; display: flex; gap: .7rem; }
+
+.tr { width: 11.1rem; height: 20.2rem; transform: rotate(var(--r)); color: var(--print); font: 400 1.4rem/2rem var(--th); text-align: center; }
+.ha, .hb { position: absolute; left: -.6rem; width: 12.3rem; display: block; transition: transform .34s cubic-bezier(.3,.6,.3,1); }
+.ha::before, .hb::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(assets/half-a.webp) 0 0/100% 100%; opacity: 0; } .hb::before { background-image: url(assets/half-b.webp); }
+body:has(:is(#k100, #k101, #k110, #k111):target) .tr0::before { opacity: 0; } body:has(:is(#k100, #k101, #k110, #k111):target) .tr0 :is(.ha, .hb)::before { opacity: 1; }
+body:has(:is(#k010, #k011, #k110, #k111):target) .tr1::before { opacity: 0; } body:has(:is(#k010, #k011, #k110, #k111):target) .tr1 :is(.ha, .hb)::before { opacity: 1; }
+body:has(:is(#k001, #k011, #k101, #k111):target) .tr2::before { opacity: 0; } body:has(:is(#k001, #k011, #k101, #k111):target) .tr2 :is(.ha, .hb)::before { opacity: 1; }
+.ha { top: -.6rem; height: 12rem; padding-top: 1.5rem; z-index: 1; }
+.hb { top: 10rem; height: 10.16rem; padding-top: 2.6rem; z-index: 0; }
+.pair { display: flex; align-items: center; justify-content: center; gap: .2rem; height: 3.8rem; } .pair .mag { width: 4.2rem; } .pair .tomato { width: 3.6rem; } .pair svg { width: 1.8rem; fill: none; stroke: var(--print); stroke-width: 1.8; }
+.wh { display: block; } .tr .dh { font-size: 1.9rem; line-height: 3.2rem; font-weight: 600; }
+.hb span { font: 600 1.5rem/3.6rem var(--cn); display: inline-block; padding: 0 1rem; border: 1.5px solid var(--print); border-radius: .3rem; } .hb .z { display: none; }
+body:has(:is(#k100, #k101, #k110, #k111):target) .tr0 .ha { transform: translate(-.2rem, -.7rem) rotate(-3deg); } body:has(:is(#k100, #k101, #k110, #k111):target) .tr0 .hb { transform: translate(.1rem, 1.5rem) rotate(5deg); }
+body:has(:is(#k100, #k101, #k110, #k111):target) .tr0 .a { display: none; } body:has(:is(#k100, #k101, #k110, #k111):target) .tr0 .z { display: inline-block; border-color: transparent; text-decoration: underline; text-underline-offset: .3rem; }
+body:has(:is(#k010, #k011, #k110, #k111):target) .tr1 .ha { transform: translate(-.2rem, -.7rem) rotate(-3deg); } body:has(:is(#k010, #k011, #k110, #k111):target) .tr1 .hb { transform: translate(.1rem, 1.5rem) rotate(5deg); }
+body:has(:is(#k010, #k011, #k110, #k111):target) .tr1 .a { display: none; } body:has(:is(#k010, #k011, #k110, #k111):target) .tr1 .z { display: inline-block; border-color: transparent; text-decoration: underline; text-underline-offset: .3rem; }
+body:has(:is(#k001, #k011, #k101, #k111):target) .tr2 .ha { transform: translate(-.2rem, -.7rem) rotate(-3deg); } body:has(:is(#k001, #k011, #k101, #k111):target) .tr2 .hb { transform: translate(.1rem, 1.5rem) rotate(5deg); }
+body:has(:is(#k001, #k011, #k101, #k111):target) .tr2 .a { display: none; } body:has(:is(#k001, #k011, #k101, #k111):target) .tr2 .z { display: inline-block; border-color: transparent; text-decoration: underline; text-underline-offset: .3rem; }
+.act { position: absolute; left: 1.8rem; right: 1.8rem; top: 67.4rem; }
+
+.tb { margin: 67.2rem 1.8rem 0; padding: 2rem 1.2rem 2.4rem; color: var(--print); }
+.tb h2 { font: 600 1.7rem/2.6rem var(--cn); margin-bottom: .8rem; } .tb p { font-size: 1.4rem; line-height: 2.1rem; margin-top: 1.2rem; }
+table { width: 100%; border-collapse: collapse; font: 400 1.4rem/1.8rem var(--th); letter-spacing: -.04em; }
+th { text-align: left; font-weight: 500; } th { white-space: nowrap; } th small { display: block; font-size: 1.2rem; font-weight: 400; } td, thead th:not(:first-child) { text-align: right; } thead th { vertical-align: bottom; padding-bottom: .5rem; } thead .mag { width: 3.8rem; margin-left: auto; } thead .tomato { width: 3.1rem; }
+tr > * { padding: .5rem 0; border-top: 1px dashed #a39d90; } thead tr > * { border: 0; } td { position: relative; }
+.pd { font-weight: 700; } .pd::after { content: ""; position: absolute; right: -.45rem; top: 50%; width: 5.2rem; height: 2.5rem; margin-top: -1.25rem; border: 1.6px solid var(--pen); border-radius: 50%; transform: rotate(-4deg); }
+.nt > * { font-weight: 700; border-top: 2px solid var(--print); } .ft > * { border-top: 2px solid var(--print); }

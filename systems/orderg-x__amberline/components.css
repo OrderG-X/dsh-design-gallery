@@ -235,3 +235,48 @@ body { margin: 0; }
   .series { min-width: 0; }
   .panel { break-inside: avoid; }
 }
+
+/* 合约工作区。图和盘口共用可用高度。 */
+.order-screen,.market-tape {display:grid;grid-template-columns:minmax(0,2.2fr) minmax(290px,1fr);gap:12px;margin-top:12px}
+.order-screen .chart {display:grid;align-content:space-between;gap:6px;padding:18px}
+.order-screen h1 {color:var(--copper);font:700 var(--text-heading)/1.2 var(--font-data)}
+.order-screen .plot {grid-template-rows:clamp(190px,29vh,360px) clamp(54px,7vh,90px) 24px}
+.order-screen .panel:not(.chart) {display:grid;grid-template-rows:auto 1fr auto}
+.order-screen .depth {font-size:14px}
+.order-screen .qty-track {height:11px}
+.order-screen label,.index a {display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+.order-screen label {gap:5px;color:var(--ink);font:14px var(--font-ui)}
+.order-screen input {accent-color:var(--copper);margin:0}
+.order-screen:has(#raw-price:checked) :is(.avg,.ma5,.ma10) {display:none}
+.market-tape {grid-template-columns:minmax(580px,1.85fr) minmax(0,1fr)}
+.market-tape .series {min-width:0}
+.market-tape .log {font-size:13px}
+.market-tape .log li {padding-block:10px}
+.sector-sheet {margin-top:12px}
+.sector-sheet .heatmap {grid-template-columns:repeat(8,1fr)}
+@media(max-width:1100px){.market-tape .log li{grid-template-columns:1fr auto;gap:4px}.market-tape .log li>:last-child{grid-column:1/-1}.sector-sheet .heatmap{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:920px){.order-screen,.market-tape,.market-pair,.reference{grid-template-columns:minmax(0,1fr)}.order-screen .depth td{height:32px}}
+@media screen and (max-width:680px){
+ .order-screen .chart {padding:10px}
+ .order-screen .chart-key {gap:2px}
+ .order-screen .plot {grid-template-rows:190px 50px 25px}
+ .sector-sheet .heatmap {grid-template-columns:repeat(2,1fr)}
+ .series {display:block;min-width:0}
+ .series tbody {display:block}
+ .series thead {position:absolute;clip-path:inset(50%);width:1px}
+ .series tbody tr {display:grid;grid-template-columns:1fr 1fr 1fr;padding:6px 0;border-top:1px solid var(--rule)}
+ .series tbody :is(th,td) {padding:3px 5px;border:0;height:auto;align-self:center}
+ .series tbody td:nth-child(2) {grid-column:span 2}
+ .series tbody td:nth-child(6) {grid-column:span 2;text-align:left}
+ .series td:nth-child(6)::before {content:"成交量 ";color:var(--muted)}
+ .series tbody .num:nth-child(3){text-align:left}
+ .spec-table {table-layout:fixed}
+ .spec-table :is(td,th) {white-space:normal;padding:6px 2px}
+ .spec-table th:nth-child(2) {width:62px}
+ .scale-row {gap:5px}
+ .chart-foot {flex-wrap:wrap}
+}
+
+.order-screen .legend label {order:-1}
+.order-screen .legend label:has(:focus-visible) {outline:2px solid var(--key)}
+@media(min-width:1101px){.order-screen .plot {grid-template-rows:clamp(190px,24vh,360px) clamp(54px,6vh,90px) 24px}.order-screen .chart {padding:12px 18px}}

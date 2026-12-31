@@ -409,3 +409,62 @@
 @media (prefers-reduced-motion: reduce) {
   .hmi *, .hmi *::before, .hmi *::after { animation: none !important; transition: none !important; }
 }
+
+/* 主轴回放面板 */
+.machine-log {max-width:1440px;margin:auto;padding:0 3vw 48px;font-size:16px}
+.machine-log>header,.fixture,.replay-keys,.speed-limit,.inspection>div,.meter-spec p {display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.machine-log>header {min-height:76px}
+.machine-log h1 {font-size:24px}
+.machine-log .edition-key,.fixture .lamp,.replay-keys>span,.meter-spec code {margin-left:auto}
+.spindle {border:2px solid var(--color-line-strong);background:var(--color-surface-2);padding:0 16px 18px;box-shadow:var(--shadow-raise)}
+.fixture {padding:18px 4px}
+.fixture b {letter-spacing:.05em}
+.spindle-frame {display:grid;grid-template-columns:1.42fr 1fr;gap:16px}
+.spindle:has(#fast:checked) .warming,.spindle:has(#slow:checked) .at-speed {display:none}
+.spindle-face,.spindle-meters {background:var(--color-window);border:1px solid var(--color-line);box-shadow:var(--shadow-recess)}
+.spindle-face {display:grid;align-content:center}
+.tachometer {position:relative;font-family:var(--font-mono);width:100%;max-width:720px;margin:auto}
+.tachometer svg {display:block;width:100%}
+.tachometer figcaption {position:absolute;inset:42% 0 auto;text-align:center;font-size:clamp(15px,1.5vw,20px);font-family:var(--font-sans);color:var(--color-text)}
+.tachometer .readout {font-size:clamp(42px,6.1vw,88px);color:var(--color-success-text);justify-content:center;margin:8px auto}
+.speed-limit {justify-content:space-between;margin:0 6% 24px;padding-top:16px;border-top:1px solid var(--color-line);color:var(--color-warning-text)}
+.spindle-meters {display:grid;align-content:space-evenly;padding:8px 6% 24px;gap:6px}
+.spindle-meters .gauge-head {margin-top:12px;align-items:baseline;justify-content:space-between}
+.spindle-meters .gauge-foot {display:flex;justify-content:space-between;color:var(--color-muted);font:14px var(--font-mono)}
+.spindle-meters .ledbar {height:34px}
+.spindle-meters .ledbar i,.machine-log .lamp::before {box-shadow:none}
+.replay-keys {padding-top:18px}
+.replay-keys label {background:var(--color-surface-3)}
+.replay-keys label:has(:checked) {background:var(--color-primary);color:var(--color-primary-ink);box-shadow:var(--shadow-press)}
+.machine-caption {padding:16px 0;color:var(--color-muted);text-align:right;font-size:14px}
+.inspection {margin:36px 0}
+.inspection>div,.meter-spec p {min-height:56px;justify-content:space-between;border-bottom:1px solid var(--color-line)}
+.inspection .lamp,.meter-spec .lamp {font-size:16px}
+.meter-spec {display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.machine-log h2 {font-size:20px;margin-bottom:12px}
+.meter-spec code {font-size:14px}
+@media(max-width:760px){
+ .machine-log>header,.fixture,.replay-keys,.speed-limit,.meter-spec p {gap:8px}
+ .machine-log>header {padding:10px 0;justify-content:space-between}
+ .machine-log h1 {font-size:18px}
+ .spindle {display:flex;flex-direction:column;padding:0 8px 10px}
+ .fixture {order:-2;font-size:14px}
+ .replay-keys {order:-1;padding:0 0 14px;font-size:14px}
+ .replay-keys .btn-row {order:3;width:100%}
+ .replay-keys label {padding:0;flex:1}
+ .spindle-frame,.meter-spec {grid-template-columns:1fr}
+ .speed-limit {font-size:14px;margin-bottom:14px}
+ .spindle-meters .readout {font-size:36px}
+ .spindle-meters .ledbar {height:26px}
+ .tachometer .readout {font-size:12vw}
+ .machine-log .edition-key {margin-left:0}
+}
+
+.sample-choice {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.sample-choice:focus-visible {outline:none}
+label:has(> .sample-choice:focus-visible) {outline:3px solid currentColor;outline-offset:3px}
+
+.sample-compare {margin-top:30px}
+.sample-compare p {font-size:14px;color:var(--color-muted);margin-top:8px}
+.machine-log:has(#slow:checked) .sample-compare tr>:nth-child(2),.machine-log:has(#fast:checked) .sample-compare tr>:nth-child(3) {background:var(--color-primary-soft);color:var(--color-primary-text);font-weight:700}
+@media(max-width:550px){.sample-compare .table :is(th,td){padding:4px;font-size:14px}}

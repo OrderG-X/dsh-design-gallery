@@ -1,0 +1,93 @@
+/* 照片 1080 宽按 .04352rem/px 缩，坐标都从照片里量：面板 (195,546) 到 (886,1397)，压片夹下沿 y=601 */
+body:has(.st:is(.six, .cat, .rabbit):target) .w-dog0,
+body:not(:has(.st.six:target)) .w-dog6,
+body:has(.st.off:target) .w-on,
+body:not(:has(.st.off:target)) .w-off { display: none !important; }
+
+.index { --in: cubic-bezier(.3, .9, .4, 1); }
+.top { position: absolute; inset: 0 0 auto; }
+.top h1 { position: absolute; left: 1.5rem; top: 48px; }
+.logo { display: block; height: 3.1rem; }
+.wall { position: absolute; inset: 0 0 auto; height: 58.6rem; overflow: hidden; }
+.wall::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 11rem; background: linear-gradient(rgb(28 34 36 / .5), rgb(28 34 36 / 0)); }
+.wall::after { content: ""; position: absolute; inset: 0; background: #12181a; opacity: 0; transition: opacity .3s; }
+.wall img { position: absolute; left: -4.77rem; top: -10.95rem; width: 47rem; max-width: none; height: auto; }
+.lit { transition: opacity .55s linear(0, .75 14%, .15 26%, .9 46%, .55 58%, 1); }
+
+.panel { position: absolute; left: 3.71rem; top: 12.8rem; width: 30.12rem; height: 37.1rem; overflow: hidden; }
+.film { position: absolute; top: 1.27rem; left: .4rem; width: 23.75rem; height: auto; transform: translateY(39rem); opacity: 0; visibility: hidden; transition: transform .5s var(--in), opacity .5s, visibility .5s, filter .3s; }
+:is(.f-cat, .f-rabbit) { width: 29.3rem; }
+body:not(:has(.st:is(.six, .cat, .rabbit):target)) .f-dog0,
+body:has(.st.six:target) .f-dog6,
+body:has(.st.cat:target) .f-cat,
+body:has(.st.rabbit:target) .f-rabbit { transform: none; opacity: 1; visibility: visible; }
+/* 番薯两张是同机位，原地换，骨痂就在同一处长出来 */
+body:not(:has(.st:is(.cat, .rabbit):target)) :is(.f-dog0, .f-dog6) { transform: none; }
+.clips { position: absolute; left: 0; top: -.26rem; width: 30.12rem; height: auto; }
+
+.notes { position: absolute; inset: 0; width: 30.1rem; height: 37.1rem; fill: #ff5d49; transition: opacity .25s; }
+.notes .ln { fill: none; stroke: #ff5d49; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.notes :is(.w-cat, .w-rabbit) > path:first-child { fill: var(--wax); }
+.notes :is(.w-cat, .w-rabbit) .ln { stroke: #e8402f; }
+
+/* 放大镜：镜心永远对着医生圈的那一点。--x --y 是那一点在片子上的位置，--z 放大几倍 */
+.lens { --d: 11.2rem; --z: 3.2; --x: 11.2rem; --y: 15.36rem; --w: 23.75rem; --cx: 24.1rem; --cy: 26.2rem; position: absolute; z-index: 2; left: calc(var(--cx) - var(--d) / 2); top: calc(var(--cy) - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; transition: left .4s, top .4s, width .4s, height .4s; }
+.glass { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: #101314; border: .35rem solid #8d9599; box-shadow: 0 0 0 1px #4d5659, .2rem .5rem .9rem rgb(18 24 26 / .5); }
+.glass img { position: absolute; left: calc(var(--d) / 2 - .35rem - var(--x) * var(--z)); top: calc(var(--d) / 2 - .35rem - var(--y) * var(--z)); width: calc(var(--w) * var(--z)); max-width: none; height: auto; opacity: 0; transition: left .4s, top .4s, width .4s, opacity .4s; }
+.lens i { position: absolute; right: .2rem; bottom: .2rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--lit); box-shadow: 0 0 0 1px #4d5659; }
+.lens i::before, .lens i::after { content: ""; position: absolute; left: .6rem; top: 1.1rem; width: 1.2rem; height: .2rem; background: var(--ink); }
+.lens i::after { transform: rotate(90deg); }
+.lens:has(:checked) i::after { opacity: 0; }
+body:has(.st.cat:target) .lens { --x: 18.6rem; --y: 13rem; --w: 29.3rem; --z: 3; --cx: 24.2rem; --cy: 30.9rem; }
+body:has(.st.rabbit:target) .lens { --x: 13.35rem; --y: 13.45rem; --w: 29.3rem; --z: 2; --cx: 24.2rem; --cy: 30.9rem; }
+body .lens.lens.lens:has(#zoom:checked) { --d: 26.4rem; --z: 5; --cx: 14.3rem; --cy: 22.4rem; }
+body:has(.st.rabbit:target) .lens.lens.lens:has(#zoom:checked) { --z: 3.2; }
+body:not(:has(.st:is(.six, .cat, .rabbit):target)) .l-dog0, body:has(.st.six:target) .l-dog6, body:has(.st.cat:target) .l-cat, body:has(.st.rabbit:target) .l-rabbit { opacity: 1; }
+.panel:has(#zoom:checked) .notes { opacity: 0; }
+
+.tags { position: absolute; z-index: 3; right: .1rem; top: 2.7rem; display: grid; gap: .4rem; }
+.tags a { width: 6.3rem; height: 4.6rem; display: grid; place-content: center; text-align: center; background: #59656a; color: #fff; font-size: 1.3rem; line-height: 1.3; font-weight: 500; border-radius: 2px; box-shadow: .1rem .2rem .3rem rgb(18 24 26 / .35); }
+.tags small { font-size: 1.2rem; }
+body:not(:has(.st.six:target)) .t0, body:has(.st.six:target) .t6 { background: #fff; color: var(--ink); font-weight: 600; }
+.tag { position: absolute; left: .9rem; top: 25.2rem; font-size: 1.3rem; color: var(--ink2); }
+
+.ledge { position: absolute; z-index: 4; left: 0; right: 0; top: 49.6rem; height: 9rem; }
+.pet { position: absolute; bottom: 0; }
+.pet img { position: relative; width: 100%; height: auto; transition: filter .3s; }
+.pet::before { content: ""; position: absolute; left: 4%; right: 2%; bottom: -.35rem; height: .8rem; border-radius: 50%; background: radial-gradient(closest-side, rgb(14 18 19 / .75), rgb(14 18 19 / 0)); }
+.pet b { position: absolute; top: calc(100% + .9rem); left: 50%; width: 8.4rem; height: 2.6rem; margin-left: -4.2rem; display: grid; place-items: center; font-size: 1.5rem; font-weight: 500; border-radius: 2px; }
+.pet .hit { left: 50%; right: auto; width: 8.8rem; margin-left: -4.4rem; bottom: -3.6rem; }
+.p-dog { left: 2.7rem; width: 6.1rem; }
+.p-cat { left: 10.4rem; width: 9rem; }
+.p-rabbit { left: 20.4rem; width: 7.8rem; }
+body:not(:has(.st:is(.cat, .rabbit):target)) .p-dog b, body:has(.st.cat:target) .p-cat b, body:has(.st.rabbit:target) .p-rabbit b { background: var(--lit); color: var(--ink); font-weight: 600; }
+
+/* 墙上那只翘板开关：亮的时候按下半截 */
+.sw { position: absolute; right: 1.7rem; bottom: -3.5rem; }
+.sw a { position: relative; display: grid; align-items: end; justify-items: center; width: 5.4rem; height: 10rem; font-size: 1.5rem; line-height: 2.6rem; font-weight: 500; }
+.sw a::before { content: ""; position: absolute; left: .7rem; top: .1rem; width: 4rem; height: 5.6rem; border-radius: 3px; background: #dcdfd9; box-shadow: .1rem .3rem .5rem rgb(18 24 26 / .5), inset 0 0 0 1px #f6f7f4; }
+.sw a::after { content: ""; position: absolute; left: 1.8rem; top: 1.2rem; width: 1.8rem; height: 3.4rem; border-radius: 2px; background: linear-gradient(#c4c9c3 50%, #fbfcfa 50%); box-shadow: 0 0 0 1px #8d9590; }
+.sw .w-off::after { background: linear-gradient(#fbfcfa 50%, #aab0aa 50%); }
+
+.desk { position: relative; margin-top: 0; padding: 62.3rem 1.6rem 0; }
+.desk::before { content: ""; position: absolute; left: 0; right: 0; top: 58.6rem; bottom: 0; background: linear-gradient(#a9b1b0 0 .5rem, #171c1e .5rem .6rem, var(--lead) .6rem); }
+.say { position: relative; height: 7.8rem; }
+.say p { white-space: nowrap; font-size: 1.6rem; line-height: 2.05rem; }
+.say .by { display: flex; justify-content: space-between; font-size: 1.2rem; line-height: 1.6rem; color: var(--sub); }
+.dim { color: var(--sub); }
+.next { position: relative; line-height: 2.2rem; }
+.next p { display: flex; align-items: baseline; }
+.next span { color: var(--sub); margin-right: .5em; }
+.next b { font-size: 1.6rem; }
+.next small { margin-left: auto; font-size: 1.2rem; color: var(--sub); }
+
+/* 关灯 */
+.index:has(.st.off:target) .lit { opacity: 0; transition: opacity .12s; }
+.index:has(.st.off:target) .wall::after { opacity: .5; }
+.index:has(.st.off:target) .film { filter: brightness(.42); }
+.index:has(.st.off:target) .notes { opacity: 0; }
+.index:has(.st.off:target) .pet img { filter: brightness(.62); }
+.panel:has(#zoom:checked) .tag { visibility: hidden; }
+/* 片子自己的角标，跟着片子亮、跟着片子暗 */
+.side { position: absolute; left: .9rem; top: 3.4rem; padding: 0 .4rem; border: 1px solid #cfd6d8; color: #e9eef0; font-size: 1.2rem; line-height: 1.7rem; font-weight: 600; letter-spacing: .08em; }
+.index:has(.st.off:target) .side { opacity: .4; }

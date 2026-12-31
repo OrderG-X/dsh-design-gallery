@@ -1,0 +1,218 @@
+/* 记一笔：小票就是表单。划掉的不分，划掉的人不吃，冰箱贴压上去就是谁付的 */
+main { height: 81.2rem; }
+.door { transform-origin: 0 0; transform: translate(-30.3rem, -10.94rem) scale(1.848); transition: transform .55s cubic-bezier(.4,.1,.2,1); }
+.stat { color: var(--ink); transition: color .4s; }
+.near { transition: opacity .25s; } .far, .new, .fin { opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.form { position: absolute; z-index: 3; left: 2rem; top: 10.6rem; width: 28rem; transform-origin: 50% 0; transform: rotate(-.7deg); transition: transform .5s cubic-bezier(.4,.1,.2,1), opacity .15s .4s, visibility 0s .55s; }
+.paper { padding: 4.4rem 1.6rem 1.5rem; color: var(--print); font: 400 1.5rem/2.2rem var(--th); }
+.paper h2 { font: 600 1.8rem/2.8rem var(--th); text-align: center; } .paper .dt { font-size: 1.2rem; text-align: center; letter-spacing: -.03em; white-space: nowrap; }
+.hint { font: 400 1.3rem/2rem var(--cn); margin-top: .6rem; } small { font-size: 1.3rem; }
+.li { position: relative; display: grid; grid-template-columns: 1fr auto 6rem; align-items: center; height: 4.4rem; border-top: 1px dashed #a39d90; } .li b { text-align: right; font-weight: 500; } .li em { font: 600 1.3rem/1 var(--cn); color: var(--pen); visibility: hidden; }
+.li::after { content: ""; position: absolute; left: -.4rem; right: -.4rem; top: 50%; height: 2px; background: var(--pen); transform: rotate(-.8deg) scaleX(0); transform-origin: 0 50%; transition: transform .2s; }
+.li:not(:has(:checked))::after { transform: rotate(-.8deg) scaleX(1); } .li:not(:has(:checked)) em { visibility: visible; transform: translate(-.6rem, -1.2rem); }
+.paper .sum { border-top: 1px dashed #8b867c; padding-top: .5rem; line-height: 3rem; font-weight: 600; } .sum b { font-size: 2rem; }
+.vsum::before { content: var(--sum, "0.00"); } .vs::before { content: var(--s); } .vn::before { content: var(--n); } .vr::before { content: var(--rem); }
+.wi:focus-visible + .pc { outline: 3px solid #1d4fb8; outline-offset: 0; } .ppl { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); } .pc { position: relative; height: 7.4rem; text-align: center; font-size: 1.4rem; line-height: 1.8rem; } .pc .mag { height: 3.2rem; width: auto; margin: 0 auto .2rem; } .pc span { display: block; font-family: var(--cn); } .pc b { font-weight: 600; }
+.pc b::before { content: var(--s, "0.00"); } .wi:not(:checked) + .pc b::before { content: "不参与"; font-weight: 400; } .wi:not(:checked) + .pc .mag { opacity: .3; }
+.pc::after { content: ""; position: absolute; left: .4rem; right: .4rem; top: 4.3rem; height: 2px; background: var(--pen); transform: rotate(-5deg) scaleX(0); transition: transform .2s; } .wi:not(:checked) + .pc::after { transform: rotate(-5deg) scaleX(1); }
+body:has(#pL:checked) .wi:checked + .cL b::before { content: var(--p, "0.00"); }
+body:has(#pF:checked) .wi:checked + .cF b::before { content: var(--p, "0.00"); }
+body:has(#pT:checked) .wi:checked + .cT b::before { content: var(--p, "0.00"); }
+body:has(#pC:checked) .wi:checked + .cC b::before { content: var(--p, "0.00"); }
+.note { font: 400 1.3rem/2rem var(--cn); height: 2rem; white-space: nowrap; } .note > span, .n-r, i[class^="n"] { display: none; }
+body:has(#pL:checked) .nL { display: inline; }
+body:has(#pF:checked) .nF { display: inline; }
+body:has(#pT:checked) .nT { display: inline; }
+body:has(#pC:checked) .nC { display: inline; }
+body:has(.li :checked):has(.wi:checked) .n-ok, body:not(:has(.li :checked)) .n-i, body:has(.li :checked):not(:has(.wi:checked)) .n-p { display: inline; }
+.pay { position: absolute; z-index: 4; left: 0; right: 0; top: 60.6rem; border: 0; } .pay legend { padding-left: 2.2rem; font-size: 1.4rem; line-height: 2rem; font-weight: 600; }
+.py { position: absolute; left: var(--x); top: .1rem; width: 7.8rem; height: 7.4rem; } .py .mag { position: absolute; left: .4rem; top: .5rem; width: 7rem; transition: transform .4s cubic-bezier(.3,.75,.3,1); } .py .tomato { width: 5rem; left: 1.4rem; } .py span { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 1.4rem; line-height: 1.9rem; }
+.py:has(:checked) .mag { transform: translate(var(--dx), -54.6rem) scale(1.25); } .py:has(:checked) span { font-weight: 700; text-decoration: underline; text-underline-offset: .3rem; text-decoration-thickness: 2px; }
+.act { position: absolute; z-index: 4; left: 2.2rem; right: 2.2rem; top: 71.4rem; } .off { display: none; background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+body:not(:has(.li :checked)) :is(.act label, #stick), body:not(:has(.wi:checked)) :is(.act label, #stick) { display: none; } body:not(:has(.li :checked)) .off, body:not(:has(.wi:checked)) .off { display: grid; }
+#stick:checked, body:has(#edit:checked) #edit { display: none; }
+.cnt { font-weight: 400; } body:not(:has(.li :checked)) .cnt, body:not(:has(.wi:checked)) .cnt { display: none; }
+/* 贴上去：退后一步，看见整扇门 */
+.new { z-index: 3; transform: rotate(var(--a)) scale(2.4); } .new .on { display: none; }
+body:has(#pL:checked) .kL { display: block; }
+body:has(#pF:checked) .kF { display: block; }
+body:has(#pT:checked) .kT { display: block; }
+body:has(#pC:checked) .kC { display: block; }
+body:not(:has(#i0:checked)) .x0 { background: linear-gradient(var(--pen), var(--pen)) 0 52%/100% 1.5px no-repeat; }
+body:not(:has(#i1:checked)) .x1 { background: linear-gradient(var(--pen), var(--pen)) 0 52%/100% 1.5px no-repeat; }
+body:not(:has(#i2:checked)) .x2 { background: linear-gradient(var(--pen), var(--pen)) 0 52%/100% 1.5px no-repeat; }
+body:not(:has(#i3:checked)) .x3 { background: linear-gradient(var(--pen), var(--pen)) 0 52%/100% 1.5px no-repeat; }
+.fin { position: absolute; z-index: 4; left: 3.5rem; right: 3.6rem; top: 59.8rem; } .fin h2 { font-size: 2.4rem; line-height: 3.2rem; font-weight: 600; } .fin p { font-size: 1.5rem; line-height: 2.2rem; margin: .1rem 0 .8rem; } .fin b { display: none; font-weight: 600; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .lt { background: var(--cream); color: var(--ink); }
+.vb::before { content: var(--bo); } body:has(#wT:checked) .vb::before { content: var(--bi); }
+body:has(#pT:checked) .m-me, body:not(:has(#pT:checked)):has(#wT:checked) .m-owe, body:not(:has(#pT:checked)):not(:has(#wT:checked)) .m-out { display: inline; }
+body:has(#pT:checked):has(#wT:checked):not(:has(.wi:checked ~ .wi:checked)) .m-me { display: none; } body:has(#pT:checked):has(#wT:checked):not(:has(.wi:checked ~ .wi:checked)) .m-solo { display: inline; }
+body:has(#stick:checked) .door { transform: none; } body:has(#stick:checked) .stat { color: #fff; }
+body:has(#stick:checked) .near, body:has(#stick:checked) .form { opacity: 0; visibility: hidden; }
+body:has(#stick:checked) .form { transform: translate(1.4rem, 17.6rem) rotate(-1.6deg) scale(.32); }
+body:has(#stick:checked) :is(.far, .fin, .new) { opacity: 1; visibility: visible; transition: opacity .3s .3s, transform .4s .3s; } body:has(#stick:checked) .new { transform: rotate(var(--a)); }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked) { --sum: "12.50"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "12.50"; --p: "12.50"; --bi: "0.00"; --bo: "12.50"; --n: "1"; --rem: "0"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "6.25"; --p: "6.25"; --bi: "6.25"; --bo: "12.50"; --n: "2"; --rem: "0"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "4.16"; --p: "4.18"; --bi: "8.32"; --bo: "12.48"; --n: "3"; --rem: "2"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "3.12"; --p: "3.14"; --bi: "9.36"; --bo: "12.48"; --n: "4"; --rem: "2"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)) { --sum: "19.90"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "19.90"; --p: "19.90"; --bi: "0.00"; --bo: "19.90"; --n: "1"; --rem: "0"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "9.95"; --p: "9.95"; --bi: "9.95"; --bo: "19.90"; --n: "2"; --rem: "0"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "6.63"; --p: "6.64"; --bi: "13.26"; --bo: "19.89"; --n: "3"; --rem: "1"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "4.97"; --p: "4.99"; --bi: "14.91"; --bo: "19.88"; --n: "4"; --rem: "2"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked) { --sum: "32.40"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "32.40"; --p: "32.40"; --bi: "0.00"; --bo: "32.40"; --n: "1"; --rem: "0"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "16.20"; --p: "16.20"; --bi: "16.20"; --bo: "32.40"; --n: "2"; --rem: "0"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "10.80"; --p: "10.80"; --bi: "21.60"; --bo: "32.40"; --n: "3"; --rem: "0"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "8.10"; --p: "8.10"; --bi: "24.30"; --bo: "32.40"; --n: "4"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)) { --sum: "26.90"; }
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "26.90"; --p: "26.90"; --bi: "0.00"; --bo: "26.90"; --n: "1"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "13.45"; --p: "13.45"; --bi: "13.45"; --bo: "26.90"; --n: "2"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "8.96"; --p: "8.98"; --bi: "17.92"; --bo: "26.88"; --n: "3"; --rem: "2"; }
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "6.72"; --p: "6.74"; --bi: "20.16"; --bo: "26.88"; --n: "4"; --rem: "2"; }
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked) { --sum: "39.40"; }
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "39.40"; --p: "39.40"; --bi: "0.00"; --bo: "39.40"; --n: "1"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "19.70"; --p: "19.70"; --bi: "19.70"; --bo: "39.40"; --n: "2"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "13.13"; --p: "13.14"; --bi: "26.26"; --bo: "39.39"; --n: "3"; --rem: "1"; }
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "9.85"; --p: "9.85"; --bi: "29.55"; --bo: "39.40"; --n: "4"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)) { --sum: "46.80"; }
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "46.80"; --p: "46.80"; --bi: "0.00"; --bo: "46.80"; --n: "1"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "23.40"; --p: "23.40"; --bi: "23.40"; --bo: "46.80"; --n: "2"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "15.60"; --p: "15.60"; --bi: "31.20"; --bo: "46.80"; --n: "3"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "11.70"; --p: "11.70"; --bi: "35.10"; --bo: "46.80"; --n: "4"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked) { --sum: "59.30"; }
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "59.30"; --p: "59.30"; --bi: "0.00"; --bo: "59.30"; --n: "1"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "29.65"; --p: "29.65"; --bi: "29.65"; --bo: "59.30"; --n: "2"; --rem: "0"; }
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "19.76"; --p: "19.78"; --bi: "39.52"; --bo: "59.28"; --n: "3"; --rem: "2"; }
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "14.82"; --p: "14.84"; --bi: "44.46"; --bo: "59.28"; --n: "4"; --rem: "2"; }
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):not(:has(#i3:checked)) { --sum: "11.80"; }
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "11.80"; --p: "11.80"; --bi: "0.00"; --bo: "11.80"; --n: "1"; --rem: "0"; }
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "5.90"; --p: "5.90"; --bi: "5.90"; --bo: "11.80"; --n: "2"; --rem: "0"; }
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "3.93"; --p: "3.94"; --bi: "7.86"; --bo: "11.79"; --n: "3"; --rem: "1"; }
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "2.95"; --p: "2.95"; --bi: "8.85"; --bo: "11.80"; --n: "4"; --rem: "0"; }
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked) { --sum: "24.30"; }
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "24.30"; --p: "24.30"; --bi: "0.00"; --bo: "24.30"; --n: "1"; --rem: "0"; }
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "12.15"; --p: "12.15"; --bi: "12.15"; --bo: "24.30"; --n: "2"; --rem: "0"; }
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "8.10"; --p: "8.10"; --bi: "16.20"; --bo: "24.30"; --n: "3"; --rem: "0"; }
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "6.07"; --p: "6.09"; --bi: "18.21"; --bo: "24.28"; --n: "4"; --rem: "2"; }
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)) { --sum: "31.70"; }
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "31.70"; --p: "31.70"; --bi: "0.00"; --bo: "31.70"; --n: "1"; --rem: "0"; }
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "15.85"; --p: "15.85"; --bi: "15.85"; --bo: "31.70"; --n: "2"; --rem: "0"; }
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "10.56"; --p: "10.58"; --bi: "21.12"; --bo: "31.68"; --n: "3"; --rem: "2"; }
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "7.92"; --p: "7.94"; --bi: "23.76"; --bo: "31.68"; --n: "4"; --rem: "2"; }
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked) { --sum: "44.20"; }
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "44.20"; --p: "44.20"; --bi: "0.00"; --bo: "44.20"; --n: "1"; --rem: "0"; }
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "22.10"; --p: "22.10"; --bi: "22.10"; --bo: "44.20"; --n: "2"; --rem: "0"; }
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "14.73"; --p: "14.74"; --bi: "29.46"; --bo: "44.19"; --n: "3"; --rem: "1"; }
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "11.05"; --p: "11.05"; --bi: "33.15"; --bo: "44.20"; --n: "4"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)) { --sum: "38.70"; }
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "38.70"; --p: "38.70"; --bi: "0.00"; --bo: "38.70"; --n: "1"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "19.35"; --p: "19.35"; --bi: "19.35"; --bo: "38.70"; --n: "2"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "12.90"; --p: "12.90"; --bi: "25.80"; --bo: "38.70"; --n: "3"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "9.67"; --p: "9.69"; --bi: "29.01"; --bo: "38.68"; --n: "4"; --rem: "2"; }
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked) { --sum: "51.20"; }
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "51.20"; --p: "51.20"; --bi: "0.00"; --bo: "51.20"; --n: "1"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "25.60"; --p: "25.60"; --bi: "25.60"; --bo: "51.20"; --n: "2"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "17.06"; --p: "17.08"; --bi: "34.12"; --bo: "51.18"; --n: "3"; --rem: "2"; }
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "12.80"; --p: "12.80"; --bi: "38.40"; --bo: "51.20"; --n: "4"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)) { --sum: "58.60"; }
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "58.60"; --p: "58.60"; --bi: "0.00"; --bo: "58.60"; --n: "1"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "29.30"; --p: "29.30"; --bi: "29.30"; --bo: "58.60"; --n: "2"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "19.53"; --p: "19.54"; --bi: "39.06"; --bo: "58.59"; --n: "3"; --rem: "1"; }
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "14.65"; --p: "14.65"; --bi: "43.95"; --bo: "58.60"; --n: "4"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):has(#i3:checked) { --sum: "71.10"; }
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked):not(:has(.wi:checked ~ .wi:checked)) { --s: "71.10"; --p: "71.10"; --bi: "0.00"; --bo: "71.10"; --n: "1"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "35.55"; --p: "35.55"; --bi: "35.55"; --bo: "71.10"; --n: "2"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) { --s: "23.70"; --p: "23.70"; --bi: "47.40"; --bo: "71.10"; --n: "3"; --rem: "0"; }
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) { --s: "17.77"; --p: "17.79"; --bi: "53.31"; --bo: "71.08"; --n: "4"; --rem: "2"; }
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .n-r,
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .n-r,
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .n-r,
+body:not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .n-r,
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .n-r,
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .n-r,
+body:not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .n-r,
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .n-r,
+body:not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .n-r,
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .n-r,
+body:has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .n-r,
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .n-r,
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .n-r,
+body:has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .n-r,
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .n-r,
+body:has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .n-r,
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .n-r,
+body:has(#i0:checked):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .n-r { display: inline; }
+body:has(#pL:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):has(#i0:checked):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cL b::before,
+body:has(#pL:checked):has(#i0:checked):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cL b::before { content: "出 " var(--rem) " 分"; }
+body:has(#pF:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):has(#i0:checked):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cF b::before,
+body:has(#pF:checked):has(#i0:checked):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cF b::before { content: "出 " var(--rem) " 分"; }
+body:has(#pT:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):has(#i0:checked):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cT b::before,
+body:has(#pT:checked):has(#i0:checked):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cT b::before { content: "出 " var(--rem) " 分"; }
+body:has(#pC:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):not(:has(#i0:checked)):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):not(:has(#i0:checked)):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):not(:has(#i0:checked)):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):has(#i0:checked):not(:has(#i1:checked)):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):has(#i0:checked):not(:has(#i1:checked)):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):has(#i0:checked):has(#i1:checked):not(:has(#i2:checked)):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):has(#i0:checked):has(#i1:checked):has(#i2:checked):not(:has(#i3:checked)):has(.wi:checked ~ .wi:checked ~ .wi:checked):not(:has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked)) .wi:not(:checked) + .cC b::before,
+body:has(#pC:checked):has(#i0:checked):has(#i1:checked):has(#i2:checked):has(#i3:checked):has(.wi:checked ~ .wi:checked ~ .wi:checked ~ .wi:checked) .wi:not(:checked) + .cC b::before { content: "出 " var(--rem) " 分"; }

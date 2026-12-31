@@ -3,7 +3,23 @@
 给公共服务、公益组织和健康与社会保障类办事流程用的无障碍设计系统：洁白纸面、暖石分块、纯炭墨正文。主按钮是带 3px 实体底台的松绿台阶，键盘焦点是谁都看得见的亮黄底块；错误、通知、提醒各有一种颜色，而且从不只靠颜色。目标是让视力下降的老人、第一次办事的家属、只用键盘或读屏的人，都能一次把事办完。
 An accessible design system for public services, nonprofits and health or welfare forms: a white paper canvas, warm stone blocks, pure charcoal ink, solid-ledge green buttons, an unmissable yellow keyboard focus, and strict semantic colors that never rely on color alone.
 
-文件：`tokens.css`（设计变量，含「夜间护眼」深色主题）、`components.css`（组件类，全部取变量）、`components.html`（组件样张，场景是虚构的「清泉乡村适老与助学服务平台」）。新设计里先 link `tokens.css`，再 link `components.css`；body 加 `class="canvas"` 铺上画布色和默认字体。
+文件：`tokens.css`（设计变量，含「夜间护眼」深色主题）、`components.css`（组件类，全部取变量）、`components.html`（组件样张，含虚构的竹湾街坊书屋与清泉乡村适老与助学服务平台）。新设计里先 link `tokens.css`，再 link `components.css`；body 加 `class="canvas"` 铺上画布色和默认字体。
+
+## 适合做什么 / 别拿它做什么
+
+适合公共服务、公益组织、健康与社会保障业务，包括网点预约、材料核对和办理回执。别用于密集运营报表或营销落地页。每个问题都需要完整标签和独立的纠错空间。
+
+## 三种现成的页面排法
+
+- 领取安排。表单约六成，清单约三成，中间留白。地点是第一问，主操作放在最后一项下方。手机先填再核对，错误链接返回原字段。
+- 资格自查。单列限 66ch，最大字号写当前问题，选项每行至少 48px，下方展开条件说明。手机每个答案独占一行，保留整行可点。
+- 办结回执。上方三分之一突出结果和回执号，下方两列分别放所需材料和办理时间。手机改为结果、时间、材料的顺序，编号单列显示。
+
+## 容易做俗的地方
+
+黄底专供键盘焦点，不能当高亮贴纸。已选地点要有实心圆，漏填要说清具体位数。表单试填不生成回执，只有服务端确认后才显示“已提交”。
+
+页尾按用途展开组件示例。复制时保留组件结构和状态属性，去掉仅用于静态展示的 `inert`，再接入实际操作。
 
 ## 原则
 

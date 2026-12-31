@@ -1,0 +1,47 @@
+/* 挂号：点它身上不舒服的地方。三只各有一份症状、时段和确认单，谁的号就是谁的 */
+.one:not(:has(.q-leg:checked)) .s-leg, .one:not(:has(.q-eat:checked)) .s-eat, .one:not(:has(.q-ear:checked)) .s-ear, .one:not(:has(.q-jab:checked)) .s-jab, 
+.one:not(:has(.c0:checked)) .z0, .one:not(:has(.c1:checked)) .z1, .one:not(:has(.c2:checked)) .z2, .one:not(:has(.c3:checked)) .z3, .one:not(:has(.c4:checked)) .z4, .one:not(:has(.c5:checked)) .z5 { display: none !important; }
+
+.stand { position: relative; height: 29.6rem; margin-top: -1px; background: #7b7e76 url(assets/wall.webp) 0 -14.8rem / 41.8rem auto; }
+.stand::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(28 34 36 / .3), rgb(28 34 36 / 0) 60%); }
+.stand > img { position: absolute; bottom: .8rem; height: auto; }
+.stand::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.6rem; background: linear-gradient(#b4bcba, #98a2a1 80%, #171c1e 81%); }
+.stand > img { z-index: 1; filter: drop-shadow(.2rem .3rem .2rem rgb(18 24 26 / .4)); }
+.wire { position: absolute; z-index: 2; pointer-events: none; inset: 0; width: 37.5rem; height: 29.6rem; }
+.wire path { stroke: #fff; stroke-width: 1.4; fill: none; }
+.wire circle { fill: rgb(28 34 36 / .55); stroke: #fff; stroke-width: 1.6; }
+.one:has(.q-leg:checked) .g-leg, .one:has(.q-eat:checked) .g-eat, .one:has(.q-ear:checked) .g-ear, .one:has(.q-jab:checked) .g-jab { & path { stroke: #ff4a36; stroke-width: 2.4; } & circle { fill: #ff4a36; stroke: #fff; } }
+/* 身上的圆点也能点，点得着的一块是 44 见方 */
+.dot { position: absolute; z-index: 3; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; }
+.sy { position: absolute; z-index: 3; width: 8.2rem; height: 44px; display: grid; place-items: center; background: var(--lead2); color: #fff; font-size: 1.5rem; font-weight: 500; border-radius: 2px; }
+.sy:has(:checked) { background: var(--lit); color: var(--ink); font-weight: 600; }
+
+.desk { padding: 1rem 1.6rem 1.6rem; }
+.dep > div { display: flex; align-items: baseline; gap: 1.2rem; }
+h2 { font-size: 2.6rem; line-height: 1.25; }
+.dep p { color: var(--sub); }
+.pre { margin: .5rem 0 1rem; }
+.pre b { display: block; font-size: 1.7rem; line-height: 1.45; }
+.pre p { color: var(--sub); }
+.day { display: grid; grid-template-columns: 6.6rem repeat(4, 1fr); gap: .5rem; margin-bottom: .6rem; align-items: center; }
+.day p { font-size: 1.5rem; line-height: 1.3; }
+.day small { display: block; font-size: 1.2rem; color: var(--sub); }
+.day label, .full { height: 44px; display: grid; place-content: center; text-align: center; border-radius: 2px; font: 500 1.6rem/1.15 var(--fig); background: var(--lead2); }
+.day label:has(:checked) { background: var(--lit); color: var(--ink); font-weight: 700; }
+.full { background: none; box-shadow: inset 0 0 0 1px var(--lead2); color: #9aa6aa; }
+.full small { display: inline-block; font-family: var(--cn); color: inherit; }
+.go { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: .9rem; background: var(--wax); color: #fff; font-size: 1.7rem; font-weight: 600; border-radius: 2px; }
+.go.line { background: none; box-shadow: inset 0 0 0 1.5px var(--sub); }
+.foot { margin-top: .9rem; font-size: 1.2rem; color: var(--sub); }
+.big { font-size: 2.2rem; line-height: 1.5; font-weight: 600; }
+.done, .go.line, .f1 { display: none; }
+.one:has(.ok:checked) :is(.dep, .days, .go:not(.line), .f0) { display: none; }
+.one:has(.ok:checked) :is(.done, .f1) { display: block; }
+.one:has(.ok:checked) .go.line { display: flex; }
+.one:has(.ok:checked) .pre { padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--lead2); }
+.act:has(:focus-visible) .go { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--wax); }
+/* 挂好以后别的症状先收起来，票上写的就是挂的那样 */
+.one:has(.ok:checked) :is(.sy:not(:has(:checked)), .dot) { visibility: hidden; }
+.one:has(.ok:checked) .wire g { opacity: 0; }
+.one:has(.ok:checked):has(.q-leg:checked) .wire .g-leg, .one:has(.ok:checked):has(.q-eat:checked) .wire .g-eat, .one:has(.ok:checked):has(.q-ear:checked) .wire .g-ear, .one:has(.ok:checked):has(.q-jab:checked) .wire .g-jab { opacity: 1; }
+.v-dog{left:9.2rem;width:19.2rem}.v-cat{left:1.4rem;width:25.9rem}.v-rabbit{left:6.2rem;width:24.1rem}

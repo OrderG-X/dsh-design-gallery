@@ -3,7 +3,26 @@
 给美术馆策展、建筑事务所官网、双语图录出版、艺术空间档期和设计年鉴用的设计系统：暖档案棉纸做底，纯白图版面放图，深墨炭黑写字，只用一种建筑陶红标编号刻度、当前展期和核心交互。宋体管展名和导语，黑体管界面和正文，等宽字体只管图版号、展览编号和尺寸。角全是直的，没有渐变，没有阴影；2px 主线开栏，1px 发丝线分行。安静、精确，像一本算得平的图录。
 Folio is a Swiss-grid system for curators, architecture studios, bilingual catalogues and design annuals: warm archival paper, white plates, ink black, and one terracotta reserved for folio numbers, the current show and core actions. A Song serif carries exhibition titles and pull quotes, a system sans carries the interface and body text, monospace is reserved for plate numbers, exhibition codes and dimensions. Every corner is square, there are no gradients or shadows, a 2px rule opens each section and a 1px hairline separates rows. Calm and exact, like a catalogue whose numbers add up.
 
-文件：`tokens.css`（设计变量，日间图录、展厅暗夜两套主题）、`components.css`（组件类，全部取变量）、`components.html`（样张）。新页面先 link `tokens.css`，再 link `components.css`；给 `body` 加 `class="folio"`，页面就铺上棉纸和默认字体。样张里的南岸当代艺术馆、四场展览、艺术家、作品、出版物和全部数字都是虚构的。
+文件：`tokens.css`（设计变量，日间图录、展厅暗夜两套主题）、`components.css`（组件类，全部取变量）、`components.html`（样张）。新页面先 link `tokens.css`，再 link `components.css`；给 `body` 加 `class="folio"`，页面就铺上棉纸和默认字体。示例中的机构、档期和出版信息均虚构，首屏三幅植物图的馆藏来源见 `design.json`。
+
+## 适合做什么 / 别拿它做什么
+
+适合以作品为主的展览、建筑作品集和双语图录。别用来做密集选品或限时抢购。展期和图签需要独立留白。
+
+- 适合：美术馆和艺术空间的官网与档期页、展览图录和双语出版物、建筑事务所的作品与年表页、设计年鉴和作品集、文化机构的票务与导览预约页。
+- 不太适合：促销和电商页面、娱乐和社交产品、给儿童看的产品——会显得太冷静、太讲究。
+
+## 三种现成的页面排法
+
+- 展览入口。三成放展名和起止日期，七成放图版，选中作品占图墙约七成。手机展期靠右，图墙转入下一行，保留相邻图版供切换。
+- 单件图录。十二栏里八栏显示未裁切作品，四栏放双语名、材料和尺寸。作品最醒目。手机先完整图再图签，细部另起一图并标明局部。
+- 档期与项目年表。顶部六分之一固定当前展览或项目，其下日期占两栏，名称和地点占七栏，状态及导览入口占三栏。手机按年分组，地点并到名称下方。
+
+## 容易做俗的地方
+
+只在作品有编号时排编号。展期数字可放大，别让陶红漫到作品底色。局部展示需要明说，图签里的全作尺寸不能借给裁切图。
+
+页尾按用途展开组件示例。复制时保留组件结构和状态属性，去掉仅用于静态展示的 `inert`，再接入实际操作。
 
 ## 原则
 
@@ -97,7 +116,7 @@ Folio is a Swiss-grid system for curators, architecture studios, bilingual catal
 ## 网格
 
 - `.wrap` 是版心：最宽 1280，左右各留页边。
-- `.grid` 是 12 栏网格，`.c-1` 到 `.c-12` 是跨几栏，`.s-2` 到 `.s-12` 是从第几栏起排。1280 宽时一栏正好 84px：1280 = 48 + 12 × 84 + 11 × 16 + 48。
+- `.grid` 是 12 栏网格，`.c-1` 到 `.c-12` 是跨几栏，`.s-2` 到 `.s-10` 是从第几栏起排。1280 宽时一栏正好 84px：1280 = 48 + 12 × 84 + 11 × 16 + 48。
 - 960 以下跨 1 到 4 栏的元素各占一半宽，跨 5 栏以上的占满；640 以下全部占满。
 - 间距 8 的倍数排版，所有东西落在 8px 基线上。
 
@@ -122,9 +141,9 @@ Folio is a Swiss-grid system for curators, architecture studios, bilingual catal
 
 **底子** `.folio`（棉纸 + 默认字体，给 body）`.rule` `.rule-heavy` `.rule-double` `.rule-tick`；卷标 `.fno`（等宽编号加一道陶红刻度，`.fno-muted` 是石板灰版本）；印记 `.mark`（墨底方章，放馆名首字，`.mark-sm` `.mark-lg`）；图标 `.ic`（24 格、1.5px 线、方头方角，内联 svg）。
 
-**文字** `.display` `.h1` `.h2` `.h3`（宋体）`.h4`（黑体 600）`.title-en`（展名的英文随行）`.kicker`（栏目眉）`.lead` `.body` `.small` `.caption` `.meta` `.num` `.mono` `.link`（墨字陶红下划线，自己站到 24px 高）`.bi`（中文在上、英文在下）`.kbd`。
+**文字** `.display` `.h1` `.h2` `.h3`（宋体）`.h4`（黑体 600）`.title-en`（展名的英文随行）`.kicker`（栏目眉）`.lead` `.body` `.small` `.caption` `.meta` `.num` `.mono` `.link`（墨字陶红下划线，自己站到 24px 高）`.bi`（中文在上、英文在下）。
 
-**版面** `.wrap` `.grid` `.c-1` 到 `.c-12` `.s-2` 到 `.s-12` `.stack` `.stack-tight` `.stack-loose` `.row` `.row-between` `.row-top` `.measure` `.grow`；目录 `.index`（编号、条目、页码三栏，一条一条发丝线）。
+**版面** `.wrap` `.grid` `.c-1` 到 `.c-12` `.s-2` 到 `.s-10` `.stack` `.stack-tight` `.stack-loose` `.row` `.row-between` `.row-top` `.measure` `.grow`；目录 `.index`（编号、条目、页码三栏，一条一条发丝线）。
 
 **按钮** `.btn`（墨色实心）`.btn-outline`（描边）`.btn-quiet`（下划线）`.btn-accent`（陶红实心，只给预约、购票，一块区域一个）；`.btn-sm` 32 · 默认 40 · `.btn-lg` 48；`.btn-icon` 正方形图标按钮（必须写 `aria-label`）；`.btn-group` 按钮组（`aria-pressed="true"` 的那个墨底）；`.btn-block`。禁用写 `disabled` 或 `aria-disabled="true"`，用浅灰底加石板灰字，不用透明度。
 - 用：一块区域只有一个实心按钮；文案动词开头、说清结果。
@@ -181,11 +200,6 @@ Folio is a Swiss-grid system for curators, architecture studios, bilingual catal
 - 展厅暗夜画册 `data-theme="dark"`：黑曜石纸 `#141311`、象牙白字 `#F3EFE6`（16.18:1）、暖石板灰次要字 `#B0A99C`（7.96:1）。主按钮反过来用象牙色，黑曜石字对它 16.18:1；陶红调成柔陶红 `#E06D53`，对底 5.73:1；焦点框也用它。
 - 给 `html` 或任何一块加 `data-theme`，同一套变量换值，组件不用改；带 `data-theme` 的元素会自己铺上底色和字色。网页要跟随系统时，把 `[data-theme="dark"]` 换成 `@media (prefers-color-scheme: dark) { :root { … } }`。
 - 先在日间下调好，再切到暗夜看一遍；两个主题里每个文字配对都要在 4.5:1 以上。并排对比卡里不用粘性定位。
-
-## 适合 / 不适合
-
-- 适合：美术馆和艺术空间的官网与档期页、展览图录和双语出版物、建筑事务所的作品与年表页、设计年鉴和作品集、文化机构的票务与导览预约页。
-- 不太适合：促销和电商页面、娱乐和社交产品、给儿童看的产品——会显得太冷静、太讲究。
 
 ## In English
 

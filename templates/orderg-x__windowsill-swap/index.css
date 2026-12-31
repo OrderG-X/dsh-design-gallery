@@ -1,0 +1,63 @@
+body.index{display:flex;background:var(--deep);color:#fff}
+main{display:flex;flex-direction:column;width:100%;min-height:100vh;min-height:100svh;padding-bottom:var(--bar)}
+.wall{position:relative;height:calc(1584*var(--u));overflow:clip;color:#fff}
+.wall>img{position:absolute;inset:0 0 auto;width:100%;height:auto}
+.wall .dusk{transition:opacity .7s}body:has(#day:checked) .dusk{opacity:0}
+/* 东西：窗台坐标乘 --u */
+.it{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
+.it img{position:relative;width:100%;height:100%;filter:brightness(.8) saturate(.92);transition:filter .7s}
+body:has(#day:checked) .it img{filter:none}
+.sh{position:absolute;left:0;right:0;bottom:calc(-5*var(--u));height:calc(13*var(--u));background:radial-gradient(closest-side,rgb(4 7 14/.85),rgb(4 7 14/.45) 60%,transparent)}
+.sl{position:absolute;z-index:5;width:25px;margin-left:-12.5px;pointer-events:none}   /* 条子压在选框上面 */
+body:has(#fhome:checked) .away .sl{filter:brightness(.42)}
+.it.in>:is(img,.sh){z-index:3}.lay{position:absolute;inset:0;z-index:auto}
+.dim{position:absolute;z-index:2;left:0;top:0;width:100%;height:auto;fill:#070b14;opacity:0;transition:opacity .45s;pointer-events:none}
+body:has(#fhome:checked) .dim{opacity:.66}
+/* 窗 */
+.win{position:absolute;z-index:4;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));cursor:pointer}
+.win i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--r)*var(--u));border:2.5px solid transparent;border-radius:3px}
+.win b{position:absolute;left:calc(208*var(--u));bottom:calc(8*var(--u));padding:1px 3px;font-size:13px;line-height:16px;font-weight:700;border-radius:2px;background:rgb(16 18 24/.3);transition:color .7s,background .7s}.edge b{left:auto;right:1px}
+.win small{position:absolute;left:0;bottom:100%;padding:0 3px;background:inherit;border-radius:2px 2px 0 0;font-size:12px;line-height:15px;white-space:nowrap}
+.win:has(:checked) i{border-color:#fff;box-shadow:0 0 0 1.5px var(--deep)}.win.win:has(:checked) b{background:var(--blue)!important;color:#fff}
+.win:has(:focus-visible){outline:0}.win:has(:focus-visible){box-shadow:none!important}.win:has(:focus-visible) i{box-shadow:var(--ring)}
+body:has(#wnone:focus-visible) .plate{box-shadow:var(--ring)}
+/* 墙上的红漆字，傍晚看成白漆 */
+.top{position:absolute;z-index:5;inset:0 0 auto}.top h1{position:absolute;left:16px;top:43px}.top h1 svg{height:36px;width:auto;fill:currentColor}
+.sky{position:absolute;right:16px;top:40px;height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;cursor:pointer}.sky span{padding:6px 10px;border:1.5px solid;border-radius:4px;background:rgb(16 18 24/.3)}body:has(#day:checked):not(:has(#fhome:checked))  .sky span{background:rgb(255 251 243/.6)}body:has(#day:checked):not(:has(#fhome:checked)) .win b{background:none}.sky .b{display:none}
+.top{transition:color .7s}
+body:has(#day:checked) .top{color:#64110c}body:has(#day:checked) .top .stat{color:var(--ink)}body:has(#day:checked) .wall{color:#33241c}
+body:has(#day:checked) .sky .a{display:none}body:has(#day:checked) .sky .b{display:block}
+body:has(#fhome:checked) .wall,body:has(#fhome:checked) .top,body:has(#fhome:checked) .top .stat{color:#fff!important}
+/* 门牌 */
+.desk{flex:1;display:flex;flex-direction:column;gap:8px;padding:8px 12px 8px;background:var(--deep)}
+.seg{display:grid;grid-template-columns:2fr 3fr;gap:8px}.seg label{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;height:44px;font-size:15px;border-radius:4px;background:#21446f;cursor:pointer}.seg b{font-size:19px}
+.seg label:has(:checked){background:var(--white);color:var(--deep);font-weight:600}
+.p-none{grid-template-columns:76px 1fr;align-items:center}.b3{grid-row:1/3;align-self:center;display:flex;align-items:baseline;gap:3px;font-size:19px;font-weight:700}.b3 .num{margin:0;height:58px}
+.c,nav i{position:absolute;right:24px;bottom:calc(var(--bar) + 18px);height:44px;width:70px;align-items:center;justify-content:center;background:var(--lamp);color:#1b1505;border-radius:4px;font-size:15px;font-weight:700}
+/* 点自己家时，“我要送”多出一个按钮，去处一样 */
+nav .n1{position:static;margin-left:33.33%}nav i{display:none;font-style:normal}nav i:before{content:"摆一样"}nav:not([id$="-000"]) i:before{content:"改一改"}body:has(#w602:checked) nav i{display:flex}
+
+/* 选中哪扇窗 */
+.pl,.c{display:none}body:has(#wnone:checked) .p-none{display:grid}
+body:not(:has(#fhome:checked)) .f-home,body:has(#fhome:checked) .f-all{display:none}
+body:has(#w601:checked) .p-601{display:grid}
+body:has(#w602:checked) .p-602{display:grid}
+body:has(#w603:checked) .p-603{display:grid}
+body:has(#w501:checked) .p-501{display:grid}
+body:has(#w502:checked) .p-502{display:grid}
+body:has(#w503:checked) .p-503{display:grid}
+body:has(#w401:checked) .p-401{display:grid}
+body:has(#w402:checked) .p-402{display:grid}
+body:has(#w403:checked) .p-403{display:grid}
+body:has(#w301:checked) .p-301{display:grid}
+body:has(#w302:checked) .p-302{display:grid}
+body:has(#w303:checked) .p-303{display:grid}
+body:has(#w201:checked) .p-201{display:grid}
+body:has(#w202:checked) .p-202{display:grid}
+body:has(#w203:checked) .p-203{display:grid}
+body:has(#w301:checked) .c-301{display:flex}
+body:has(#w603:checked) .c-603{display:flex}
+body:has(#w501:checked) .c-501{display:flex}
+body:has(#w502:checked) .c-502{display:flex}
+body:has(#w401:checked) .c-401{display:flex}
+body:has(#w203:checked) .c-203{display:flex}

@@ -547,3 +547,56 @@ ruby rt { font: var(--weight-bold) 0.36em/1 var(--font-sans); color: var(--color
 .legend { display: flex; flex-wrap: wrap; gap: var(--space-4); font: var(--weight-medium) var(--text-xs)/1 var(--font-sans); color: var(--color-muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 12px; height: 12px; border-radius: 4px; background: var(--c, var(--sky)); }
+
+/* 看图计数，数字在选择后附着到各个实物下方 */
+.cup-game {display:grid;align-content:space-evenly;justify-items:center;gap:18px;background:var(--color-bg);min-height:100svh;padding:12px 4vw 26px}
+.cup-game header {width:min(1040px,100%);display:flex;justify-content:space-between;align-items:center;color:var(--color-accent-text)}
+.cup-game h1 {font:var(--weight-black) clamp(34px,5vw,72px)/1.2 var(--font-display)}
+.cup-board {width:min(970px,98%);display:grid;gap:22px}
+.cup-row {display:flex;justify-content:center;gap:6%;align-items:end;border-bottom:12px solid var(--sky);padding:0 3% 18px}
+.cup-row.red {width:74%;justify-self:center}
+.cup-row span {display:grid;justify-items:center;position:relative;width:24%}
+.cup-row.red span {width:34%}
+.cup-row img {object-fit:contain;object-position:bottom;width:100%;height:clamp(105px,17vh,215px)}
+.cup-row.red img {height:clamp(76px,13vh,165px)}
+.cup-row b {position:absolute;top:100%;border-radius:50%;font:900 22px/42px var(--font-display);width:42px;text-align:center;background:var(--sun);display:none}
+.cup-game:has(:checked) .cup-row b {display:block}
+.cup-answers {width:min(720px,100%);display:flex;gap:clamp(14px,3vw,40px);margin-top:22px}
+.cup-answers .option {justify-content:center;padding:10px 0;font-size:clamp(36px,4vw,56px);min-height:82px}
+.cup-answers .option:has(:checked) {background:var(--sun);border-style:dashed}
+.cup-answers .option:has(#cups5:checked) {background:var(--leaf);border-style:solid}
+.cup-answers .option:has(:focus-visible) {outline-offset:8px}
+.cup-response {min-height:48px;font-size:var(--text-lg);font-weight:var(--weight-bold);text-align:center}
+.cup-response p:not(:first-child),.cup-game:has(:checked) .cup-response p:first-child {display:none}
+.cup-game:has(#cups4:checked) .for4,.cup-game:has(#cups6:checked) .for6 {display:block;color:var(--color-danger)}
+.cup-game:has(#cups5:checked) .for5 {display:block;color:var(--color-success)}
+.cup-adult,.cup-tools {padding:52px max(6vw,calc((100% - 960px)/2));background:var(--color-surface)}
+.cup-adult h2,.cup-tools h2 {font-size:var(--text-2xl);margin-bottom:20px}
+.cup-adult summary {color:var(--color-primary);font-weight:600;margin-top:12px}
+.cup-adult strong {font-size:var(--text-3xl)}
+.cup-tools {background:var(--color-primary-soft)}
+.cup-tools>div {display:flex;flex-wrap:wrap;margin-bottom:40px}
+.cup-tools span {flex:1 0 120px;padding:20px 0;text-align:center;font-weight:800}
+.cup-tools p {margin:16px 0}
+@media(max-width:640px){
+ .cup-game {padding-inline:5vw}
+ .cup-row {justify-content:space-between;padding-inline:0;border-width:9px}
+ .cup-row span {width:29%}
+ .cup-row.red span {width:43%}
+ .cup-row b {width:34px;font-size:18px;line-height:34px}
+ .cup-response {font-size:18px;min-height:62px}
+ .cup-game h1 {font-size:9vw}
+}
+
+.sample-choice {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.sample-choice:focus-visible {outline:none}
+label:has(> .sample-choice:focus-visible) {outline:3px solid currentColor;outline-offset:3px}
+
+.cup-answers .option:has(:checked):not(:has(#cups5:checked)) {background:var(--color-danger-soft);border-color:var(--coral);border-style:dashed}
+.cup-adult .parent-note {margin:-8px 0 20px;color:var(--color-muted);font-size:14px}
+.teaching-notes {border-top:1px solid var(--color-line-strong);padding-top:24px;margin-top:24px}
+.teaching-notes h3 {margin-bottom:8px}
+.teaching-notes p[class],.cup-lesson:has(:checked) .teaching-notes p:not([class]) {display:none}
+.cup-lesson:has(#cups4:checked) .note4,.cup-lesson:has(#cups5:checked) .note5,.cup-lesson:has(#cups6:checked) .note6 {display:block}
+.cup-adult summary {min-height:48px}
+.cup-lesson .cup-adult {font-size:16px}

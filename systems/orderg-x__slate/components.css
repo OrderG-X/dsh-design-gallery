@@ -259,3 +259,64 @@
 .progress > i { display: block; height: 100%; border-radius: inherit; background: var(--color-primary); }
 .progress-warning > i { background: var(--color-warning-fill); }
 .progress-danger > i { background: var(--color-danger); }
+
+/* 场地日程。每个轨道共九列，时间标在列起点。 */
+.booking-desk {max-width:1520px;margin:auto;padding:0 4vw 64px}
+.booking-desk header,.plan-tools,.booking-key {display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.booking-desk header {min-height:64px;border-bottom:1px solid var(--color-line)}
+.booking-desk header a {font-size:14px;color:var(--color-link);align-content:center;min-height:44px}
+.booking-desk .edition-key,.plan-tools label {margin-left:auto}
+.plan-tools {margin:28px 0 12px}
+.plan-tools h1 {font-size:var(--text-3xl)}
+.plan-tools label {min-height:44px}
+.booking-key {gap:16px;font-size:14px;margin-bottom:20px}
+.booking-key span::before {display:inline-block;content:"";width:16px;height:12px;margin-right:6px;background:var(--tint);border:1px var(--edge) var(--tone)}
+.booking-desk .locked {--tone:var(--color-primary);--tint:var(--color-primary-soft);--edge:solid}
+.booking-desk .await {--tone:var(--color-accent);--tint:var(--color-accent-soft);--edge:dashed}
+.booking-desk .quiet {--tint:var(--color-surface-2)}
+.booking-key b {color:var(--color-muted);font-weight:500}
+.booking-key b:last-child,.bay-plan:has(#pending:checked) :is(.locked,.booking-key b:first-of-type,.bay:not(.hours):not(:has(.await))) {display:none}
+.bay-plan:has(#pending:checked) .booking-key b:last-child {display:block}
+.plan-grid {border:1px solid var(--color-line-strong);background:var(--color-surface);padding-right:40px;border-radius:var(--radius-md)}
+.bay {display:grid;grid-template-columns:120px minmax(0,1fr)}
+.bay strong {font-size:16px;font-weight:600;align-content:center;padding-left:20px}
+.bay+.bay {border-top:1px solid var(--color-line)}
+.bay.hours {height:44px;color:var(--color-muted)}
+.hours div {display:flex;align-items:center;justify-content:space-between}
+.hours span {width:0;text-indent:-2.5ch;font:13px var(--font-mono)}
+.bookings {display:grid;grid-template-columns:repeat(9,1fr);padding:7px 0;min-height:clamp(68px,8vh,86px);background:linear-gradient(to right,var(--color-line) 1px,transparent 1px) 0 0/calc(100% / 9) 100%;border-right:1px solid var(--color-line)}
+.bookings>div {display:flex;align-items:center;justify-content:space-between;gap:2px 8px;flex-wrap:wrap;grid-column:var(--begin)/span var(--duration);margin:0 3px;padding:4px 12px;background:var(--tint);border:1px var(--edge) var(--tone);border-radius:4px;font-size:14px}
+.bookings time {font:13px var(--font-mono)}
+.bay-plan>p {font-size:14px;color:var(--color-muted);margin:14px 0}
+.booking-desk h2 {margin:40px 0 16px;font-size:22px}
+.booking-desk .table td {height:48px}
+.booking-spec p {display:grid;align-items:center;grid-template-columns:100px 1fr auto;gap:16px;margin-top:8px;font-size:16px}
+.booking-spec p>span:first-child {text-align:center;padding:8px;background:var(--tint)}
+@media(max-width:850px){
+ .booking-desk header,.plan-tools {gap:8px 12px}
+ .plan-tools time {order:3;width:100%;font-size:14px}
+ .plan-grid {padding:0 12px}
+ .bay {grid-template-columns:1fr;gap:8px;padding:12px 0}
+ .bay strong {padding:0}
+ .bay.hours {display:none}
+ .bookings {display:flex;flex-direction:column;gap:8px;background:none;padding:0;border:0;min-height:0}
+ .bookings>div {padding:10px;margin:0}
+ .bookings .await b::after {content:" 待确认";font-size:12px;font-weight:500}
+ .booking-desk .table :is(thead){position:absolute;clip-path:inset(50%);width:1px}
+ .booking-desk .table,.booking-desk tbody {display:block}
+ .booking-desk tbody tr {display:grid;grid-template-columns:1fr 1fr 1.2fr;padding:12px 0;border-bottom:1px solid var(--color-line)}
+ .booking-desk .table td {height:auto;padding:4px 0;border:none}
+ .booking-desk .table td:last-child {grid-column:span 2;text-align:right}
+}
+
+.sample-choice {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.sample-choice:focus-visible {outline:none}
+label:has(> .sample-choice:focus-visible) {outline:3px solid currentColor;outline-offset:3px}
+
+.plan-grid {padding-right:0}
+.bay {padding-right:40px}
+.bay.hours {padding-right:0}
+.hours div {padding:0 0 0 0;margin-left:-20px;margin-right:20px}
+.hours span {text-indent:0;min-width:40px;width:40px;text-align:center}
+.booking-spec p {grid-template-columns:76px minmax(0,1fr) 54px;gap:12px}
+@media(max-width:850px){.bay {padding-right:0}.plan-grid {padding-right:12px}}

@@ -131,7 +131,8 @@
 }
 
 /* 米黄：长时间阅读的护眼纸色。<html data-theme="sepia">（或给某一块加） */
-[data-theme="sepia"] {
+[data-theme="sepia"],
+:root:has(> body.specimen #sample-sepia:checked) {
   --color-bg: #EFE4CC;
   --color-surface: #F6EDD9;
   --color-surface-2: #E5D7B9;
@@ -163,7 +164,8 @@
 
 /* 夜读：暖黑底、米色字，不用纯黑纯白。<html data-theme="dark">。
    网页要跟随系统时，把选择器换成 @media (prefers-color-scheme: dark) { :root { … } } */
-[data-theme="dark"] {
+[data-theme="dark"],
+:root:has(> body.specimen #sample-dark:checked) {
   --color-bg: #141310;
   --color-surface: #1C1A16;
   --color-surface-2: #26231D;
@@ -210,3 +212,6 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --dur: 0ms; --dur-slow: 0ms; }
 }
+
+:root, [data-theme="light"] { color-scheme: light; }
+[data-theme="dark"], :root:has(> body.specimen #sample-dark:checked) { color-scheme: dark; }

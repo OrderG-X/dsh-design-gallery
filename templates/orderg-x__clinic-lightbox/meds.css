@@ -1,0 +1,55 @@
+/* 吃药：药盒摆在灯箱上，一格一顿 */
+@property --left { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@counter-style half { system: fixed 0; symbols: "吃完了" "半天" "1 天" "1 天半" "2 天" "2 天半" "3 天" "3 天半" "4 天" "4 天半" "5 天"; }
+@counter-style whole { system: fixed 0; symbols: "吃完了" "1 天" "2 天" "3 天"; }
+.light { background: var(--lit); color: var(--ink); border-top: .8rem solid #8d9599; box-shadow: inset 0 1px 0 #565f62; padding: .8rem 1.6rem 2rem; }
+.sum { display: flex; align-items: flex-end; justify-content: space-between; font-size: 1.3rem; line-height: 1.4; color: var(--ink2); }
+.sum b { display: block; font: 700 3.4rem/1.05 var(--fig); color: var(--ink); }
+.sum i { font: 500 2.4rem/1 var(--fig); padding-bottom: 2.2rem; }
+.sum .r, .sum .r b { color: var(--wax); }
+.eq > p:last-child { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid #aab4b8; line-height: 1.5; }
+.cols { margin: .7rem 0 .2rem 9.7rem; display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-size: 1.4rem; font-weight: 600; }
+.kit { display: grid; grid-template-columns: 9.7rem 24.6rem; }
+/* 药盒图 5.2×7.2 格：四周沿 .1，每格高 1、宽 2.5 */
+.tray { --u: calc(24.6rem / 5.2); position: relative; height: calc(var(--u) * 7.2); box-shadow: 0 .3rem .8rem rgb(50 70 80 / .35); border-radius: .4rem; }
+.tray img { width: 100%; height: 100%; border-radius: .4rem; }
+.days { padding-top: calc(24.6rem / 52); }
+.days p { height: calc(24.6rem / 5.2); display: flex; flex-direction: column; justify-content: center; font-size: 1.5rem; line-height: 1.25; }
+.days small { font-size: 1.2rem; color: var(--ink2); }
+.now, .now small { color: var(--wax); font-weight: 600; }
+.cell { position: absolute; left: calc(var(--u) * (.1 + 2.5 * var(--c))); top: calc(var(--u) * (.1 + var(--r))); width: calc(var(--u) * 2.5); height: var(--u); }
+.pill { position: absolute; inset: 0; background: url(assets/pill-dog.webp) calc(var(--u) * (-.1 - 2.5 * var(--c))) calc(var(--u) * (-.1 - var(--r))) / 24.6rem auto; transition: opacity .35s, visibility .35s; }
+.t-cat .pill { background-image: url(assets/pill-cat.webp); }
+.t-rabbit .pill { background-image: url(assets/pill-rabbit.webp); }
+.ate { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.3rem; color: var(--ink2); visibility: hidden; }
+.past { visibility: visible; }
+/* 五格今天的药：井号里记着吃过，药就没了，字才出来 */
+body:has(.st.da:target) .c-da .pill, body:has(.st.dp:target) .c-dp .pill, body:has(.st.cp:target) .c-cp .pill, body:has(.st.ra:target) .c-ra .pill, body:has(.st.rp:target) .c-rp .pill { opacity: 0; visibility: hidden; }
+body:has(.st.da:target) .c-da .ate, body:has(.st.dp:target) .c-dp .ate, body:has(.st.cp:target) .c-cp .ate, body:has(.st.ra:target) .c-ra .ate, body:has(.st.rp:target) .c-rp .ate { visibility: visible; }
+.cell .hit:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; box-shadow: none; }
+.no { position: absolute; left: 0; width: 50%; top: 0; bottom: 0; display: grid; place-items: center; font-size: 1.4rem; color: var(--ink2); }
+.mark { position: absolute; left: -.5rem; top: calc(var(--u) * (.1 + var(--t)) - .4rem); width: 25.6rem; height: calc(var(--u) + .8rem); fill: none; stroke: #d8392b; stroke-width: 2.6; stroke-linecap: round; pointer-events: none; overflow: visible; }
+.t-cat .mark { left: 48%; width: 54%; }
+.mark path { vector-effect: non-scaling-stroke; }
+
+.demo { margin-top: .2rem; font-size: 1.4rem; line-height: 1.5; font-weight: 600; color: var(--wax); }
+.sta { margin-top: .7rem; counter-reset: k var(--left); }
+.left { font-size: 2rem; line-height: 1.35; font-weight: 600; }
+.left b { font-family: var(--fig); font-size: 2.6rem; }
+.keep { font-size: 1.2rem; line-height: 1.5; color: var(--ink2); }
+.sub { margin-top: .8rem; font-size: 1.3rem; color: var(--ink2); }
+.c-dog { --left: 10; }
+.c-rabbit { --left: 4; }
+.c-cat { --left: 3; }
+body:has(.st:is(.da, .dp):target) .c-dog { --left: 9; }
+body:has(.st.da.dp:target) .c-dog { --left: 8; }
+body:has(.st:is(.ra, .rp):target) .c-rabbit { --left: 3; }
+body:has(.st.ra.rp:target) .c-rabbit { --left: 2; }
+body:has(.st.cp:target) .c-cat { --left: 2; }
+.n::before { content: counter(k); }
+.dd::before { content: counter(k, half); }
+.c-cat .dd::before { content: counter(k, whole); }
+.sta span { display: none; }
+body:not(:has(.st.da:target)):not(:has(.st.dp:target)) .c-dog .n00, body:has(.st.da:target):not(:has(.st.dp:target)) .c-dog .n10, body:has(.st.da:target):has(.st.dp:target) .c-dog .n11, body:not(:has(.st.da:target)):has(.st.dp:target) .c-dog .n01,
+body:not(:has(.st.ra:target)):not(:has(.st.rp:target)) .c-rabbit .n00, body:has(.st.ra:target):not(:has(.st.rp:target)) .c-rabbit .n10, body:has(.st.ra:target):has(.st.rp:target) .c-rabbit .n11, body:not(:has(.st.ra:target)):has(.st.rp:target) .c-rabbit .n01,
+body:not(:has(.st.cp:target)) .c-cat .n0, body:has(.st.cp:target) .c-cat .n1 { display: inline; }

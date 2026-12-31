@@ -1,0 +1,43 @@
+/* 小满宠物医院：选中的东西就是灯亮着的东西。1rem = 375 宽手机上的 10px。 */
+:root { color-scheme: light; --lead: #2b3235; --lead2: #465156; --sub: #c3cdd0; --lit: #f1f6fa; --ink: #1c2225; --ink2: #4b565b; --wax: #c02c20; --cn: "PingFang SC", "HarmonyOS Sans SC", "MiSans", system-ui, sans-serif; --fig: "DIN Alternate", "Avenir Next", "PingFang SC", system-ui, sans-serif; }
+@view-transition { navigation: auto; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: calc(min(100vw, 430px) / 37.5); background: var(--lead); overflow-x: hidden; scroll-padding-bottom: 100px; -webkit-text-size-adjust: 100%; }
+body { position: relative; width: 37.5rem; min-height: 100vh; margin: 0 auto; overflow-x: clip; background: var(--lead); color: var(--lit); font: 400 1.5rem/1.55 var(--cn); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+main { padding-bottom: 84px; }
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+label, summary, a { cursor: pointer; }
+i, em { font-style: normal; }
+ul { list-style: none; }
+b, strong, h1, h2 { font-weight: 600; }
+.vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+:is(a, summary):focus-visible, label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--wax); }
+/* 状态写在井号里：.st 是看不见的落点，选中哪个，页面就照哪个显示。没有井号就是番薯、今天的药都没吃 */
+.st { position: fixed; left: 0; top: 0; width: 0; height: 0; }
+.hit { position: absolute; inset: 0; z-index: 2; }
+body:has(.st:is(.cat, .rabbit):target) .w-dog,
+body:not(:has(.st.cat:target)) .w-cat,
+body:not(:has(.st.rabbit:target)) .w-rabbit { display: none !important; }
+
+.top { position: relative; z-index: 5; }
+.stat { height: 44px; padding: 0 22px 0 32px; display: flex; align-items: center; justify-content: space-between; font: 600 15px/1 var(--fig); }
+.stat svg { fill: currentColor; }
+.bar { height: 44px; padding: 0 101px 0 1.6rem; display: flex; align-items: center; }
+.bar h1 { font-size: 2.2rem; letter-spacing: .04em; }
+:is(.visit, .meds, .bill) .top { background: #7b7e76 url(assets/wall.webp) 0 -1.5rem / 41.8rem auto; }
+:is(.visit, .meds, .bill) .top::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(28 34 36 / .62), rgb(28 34 36 / .3)); }
+.top > * { position: relative; }
+
+/* 三只的名牌：亮着的是正在看的 */
+.pick { display: flex; gap: .6rem; padding: .3rem 1.6rem .8rem; }
+.pk { flex: 1; position: relative; }
+.pick a { height: 44px; display: grid; place-items: center; background: var(--lead2); color: #fff; font-size: 1.6rem; font-weight: 500; border-radius: 2px; }
+body:not(:has(.st:is(.cat, .rabbit):target)) .k-dog a, body:has(.st.cat:target) .k-cat a, body:has(.st.rabbit:target) .k-rabbit a { background: var(--lit); color: var(--ink); font-weight: 600; }
+
+.tabs { position: fixed; z-index: 30; left: 50%; bottom: 0; width: min(100%, 430px); height: 84px; padding: 5px 1.2rem 34px; transform: translateX(-50%); display: flex; gap: .4rem; background: #1f2527; view-transition-name: tabs; }
+.tabs > * { flex: 1; display: grid; place-items: center; border-radius: 2px; font-size: 1.6rem; font-weight: 500; color: var(--sub); }
+.tabs .on { background: var(--lit); color: var(--ink); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } @view-transition { navigation: none; } }
+body:has(.st.m0:target) .q:not(.m0){display:none}body:has(.st.m1:target) .q:not(.m1){display:none}body:has(.st.m2:target) .q:not(.m2){display:none}body:has(.st.m3:target) .q:not(.m3){display:none}body:has(.st.m4:target) .q:not(.m4){display:none}body:has(.st.m5:target) .q:not(.m5){display:none}body:has(.st.m6:target) .q:not(.m6){display:none}body:has(.st.m7:target) .q:not(.m7){display:none}body:has(.st.m8:target) .q:not(.m8){display:none}body:has(.st.m9:target) .q:not(.m9){display:none}body:has(.st.m10:target) .q:not(.m10){display:none}body:has(.st.m11:target) .q:not(.m11){display:none}body:has(.st.m12:target) .q:not(.m12){display:none}body:has(.st.m13:target) .q:not(.m13){display:none}body:has(.st.m14:target) .q:not(.m14){display:none}body:has(.st.m15:target) .q:not(.m15){display:none}body:has(.st.m16:target) .q:not(.m16){display:none}body:has(.st.m17:target) .q:not(.m17){display:none}body:has(.st.m18:target) .q:not(.m18){display:none}body:has(.st.m19:target) .q:not(.m19){display:none}body:has(.st.m20:target) .q:not(.m20){display:none}body:has(.st.m21:target) .q:not(.m21){display:none}body:has(.st.m22:target) .q:not(.m22){display:none}body:has(.st.m23:target) .q:not(.m23){display:none}body:has(.st.m24:target) .q:not(.m24){display:none}body:has(.st.m25:target) .q:not(.m25){display:none}body:has(.st.m26:target) .q:not(.m26){display:none}body:has(.st.m27:target) .q:not(.m27){display:none}body:has(.st.m28:target) .q:not(.m28){display:none}body:has(.st.m29:target) .q:not(.m29){display:none}body:has(.st.m30:target) .q:not(.m30){display:none}body:has(.st.m31:target) .q:not(.m31){display:none}body:not(:has(.st:target)) .q:not(.m0){display:none}

@@ -1,0 +1,194 @@
+:root{color-scheme:light;--paper:#f8f9fa;--ink:#192129;--steel:#45515b;--line:#b5bec6;--red:#bf331c;--pale:#e5e9ed}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,main{width:800px;height:480px}
+body{font:500 18px/1.35 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+main{position:relative;overflow:hidden}
+body>i{position:absolute;left:0;top:0}
+a,label,summary{color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+label{position:relative}
+input{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+a:focus-visible,summary:focus-visible,label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+a:active,summary:active,label:active{box-shadow:inset 0 0 0 3px var(--ink)}
+.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.drum,.shot,.dial{position:absolute;top:0;left:0;width:456px;height:400px}
+.drum{background:#d7dce5}
+header,.console,.interlock{position:absolute;left:474px;right:18px}
+header{display:flex;align-items:center;top:0;height:55px;border-bottom:1px solid var(--line);font-size:21px;font-weight:750;letter-spacing:1px;gap:8px}
+header .brand{width:30px;height:30px;stroke-width:2.7;color:var(--red)}
+header span{margin-left:auto;font-size:18px;letter-spacing:0;color:var(--steel);font-weight:650}
+.console,.interlock{top:55px;bottom:80px}
+h1,h2{display:flex;align-items:center;font-size:31px;font-weight:750;gap:10px}
+h1 .i,h2 .i{width:36px;height:36px;stroke-width:2.5}
+footer{position:absolute;bottom:0;left:0;right:0;height:80px;border-top:1px solid var(--line);background:#e8ebef}
+.key,.lockState,.blocked{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:8px;height:60px;white-space:nowrap;font-size:21px;font-weight:650}
+.key{border:1.5px solid #8e9aa4;background:var(--paper)}
+footer .key,.lockState,.blocked{position:absolute;top:9px}
+.call,.sent{width:126px;left:14px}
+.alarm,.halted{width:158px;left:152px;border:2px solid var(--red);color:var(--red)}
+.exit,.halted,.sent,.reported,.load,.blocked,.interlock,.receipt,.refund,.quote,.start .tools .for-daily,.start .tools .for-quick,.start .tools .for-quilt,.start .tools .for-dry,.wait,.early,.late,.reading,.cycle,.actions,.hold,.reading em,.actions :is(.resume,.accept,.cancel),.fault .primary b{display:none}
+.secondary,.lockState,.doorKey{left:322px;width:134px}
+.lockState{color:var(--steel);font-size:18px;gap:6px}
+.lockState .i{width:22px}
+.primary{width:308px;left:474px;background:var(--ink);color:white;font-size:21px;border:0}
+.primary .arrow{margin-left:14px}
+a.primary:active,label.primary:active{box-shadow:inset 0 0 0 4px #88939b}
+main:has(#call:checked) :is(.call,.unreported){display:none}
+main:has(#call:checked) .sent{display:flex;background:transparent;border:0}
+main:has(#call:checked) .reported{display:block}
+/* 急停独立于程序，键盘第一焦点与触屏共用一个控件。 */
+.alarm{position:absolute;top:410px;list-style:none;z-index:2}
+.alarm::-webkit-details-marker{display:none}
+.emergency[open],main:has(.emergency[open]) :is(.console,.tools,.dial){display:none}
+main:has(.emergency[open]) .halted{display:flex;background:var(--red);color:white}
+main:has(.emergency[open]) .exit{display:flex}
+main:has(.emergency[open]) .stopped{display:block}
+.rebate{display:none;justify-content:space-between;align-items:center;padding:12px 0;border-block:1px solid var(--line);font-size:21px}
+.rebate strong{font-size:31px}
+.running .hot,.running:has(.s4:target) .wet{display:none}
+.running:has(.s4:target) .hot{display:block}
+.running:has(.s3:target) main:has(.emergency[open]) .photo-spin{visibility:hidden}
+.running:has(.s3:target) main:has(.emergency[open]) .photo-loaded{visibility:visible}
+.done:not(:has(i:target)) .amount-daily,.done:has(#daily:target) .amount-daily,.done:has(#quick:target) .amount-quick,.done:has(#quilt:target) .amount-quilt,.done:has(#dry:target) .amount-dry{display:flex}
+.fault .suds,.fault:has(.sudsy:target) .clear{visibility:hidden}
+.fault:has(.sudsy:target) .suds{visibility:visible}
+.interlock h2{color:var(--red);font-size:31px;margin:19px 0 14px}
+.interlock p,.notice p,.done p,.receipt p{font-size:21px;line-height:1.55;margin:13px 0}
+.interlock p{font-size:18px;margin:12px 0}.interlock p.unreported,.reported{font-weight:650}
+.quote,.reading p,.wait,.refund{align-items:baseline;font-weight:600;font-size:21px;gap:9px}
+.quote b,.reading b,.wait b,.refund b{font:700 84px/.98 "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.quote{height:92px}
+.quote div{font-size:18px;color:var(--steel);margin-left:auto;align-self:center;text-align:right}
+.quote strong{display:block;font-size:31px;font-weight:700;color:var(--ink)}
+.start header{height:46px}
+.start .console{top:46px}
+.options{display:grid;gap:12px}
+.option{height:56px;display:flex;align-items:center;padding:0 13px;gap:12px;border-radius:7px;border:1px solid var(--line);font-size:21px;font-weight:650}
+.option span{margin-left:auto;font-size:18px;font-weight:550;color:var(--steel)}
+.option i{width:21px;height:21px;border:1.5px solid #88939b;border-radius:50%;display:grid;place-items:center}
+.option i svg{width:15px;height:15px;stroke-width:3;visibility:hidden}
+.option:has(:checked),.times label:has(:checked){background:var(--red);color:white;border-color:var(--red)}
+.option:has(:checked) span{color:white}
+.option:has(:checked) i{background:white;color:var(--red);border-color:white}
+.option:has(:checked) i svg{visibility:visible}
+.start:has(#daily:checked) main .for-daily,.start:has(#quick:checked) main .for-quick,.start:has(#quilt:checked) main .for-quilt,.start:has(#dry:checked) main .for-dry{display:flex}
+.start .shot,.running .shot{visibility:hidden}
+.start:has(#empty:target) .empty,.start:has(#load:target) .ajar,.start:not(:has(#empty:target,#load:target)) .loaded{visibility:visible}
+.start:has(#empty:target) main .tools :is(.doorKey,.primary),.start:has(#load:target) main .tools :is(.unlatch,a.primary),.start:not(:has(#load:target)) .latch{display:none}
+.start:has(#empty:target) main .tools .load,.start:has(#load:target) main .tools .blocked{display:flex}
+span.part{display:none;background:var(--red);color:white;border-color:var(--red)}
+.blocked{background:#d3dae0;color:var(--steel);font-size:21px}
+.dial{stroke-width:7;fill:none}
+.track{stroke:#fff}
+.elapsed{stroke:var(--red);stroke-dasharray:1;stroke-dashoffset:var(--left)}
+.reading{flex-direction:column;padding-top:14px}
+.reading h1{justify-content:space-between}
+.reading small{font-size:18px;font-weight:550;color:var(--steel)}
+.reading p{display:flex;height:108px;align-items:baseline;justify-content:center;padding-top:5px;color:var(--steel)}
+.reading b{color:var(--ink)}
+.steps,.more,.times{display:flex;justify-content:space-between;gap:12px}
+.running .console{left:464px;right:8px}
+.reading,.more,.hold{margin-inline:10px}
+.part{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--line);height:94px;border-radius:6px;font-size:18px;font-weight:650}
+.part small{max-width:100%;text-align:center;font:500 18px/1.35 "Helvetica Neue",Arial,"PingFang SC",sans-serif;letter-spacing:-.85px;white-space:nowrap;transform:scaleX(.88)}
+.more{margin-top:12px;border-top:1px solid var(--line)}
+.more :is(a,span){height:59px;display:none;align-items:center;gap:4px;font-size:18px;font-weight:600;color:var(--steel)}
+.more .next{width:18px}
+.more .warn{width:21px}
+.more span .i{margin-right:5px}.inlet .i{color:var(--red)}.pickup{margin-left:auto}
+.pause{stroke-width:4}
+body:has(.asking:target) :is(.lockState,.normal),body:has(.paused:target) :is(.reading h1 span,.normal),body.running:has(.state:is(.asking,.paused):target) main .cycle{display:none}
+body:has(.asking:target) .actions :is(.accept,.cancel),body:has(.paused:target) .actions .resume,body:has(.paused:target) .reading em{display:flex}
+body:has(.paused:target) .reading em{font-style:normal;color:var(--red)}
+body:has(:is(.asking,.paused):target) .hold{display:block;margin:40px 0;font-size:21px;text-align:center}
+.accept{background:var(--red)}
+.notice h1{margin:22px 0 6px}
+.done h1 .i{background:var(--red);stroke:white;border-radius:100%;padding:5px}
+.times{position:absolute;bottom:16px;width:100%;gap:10px}
+.times label{flex:1;font-size:18px;height:56px}
+.done:has(#wait3:checked) .w3,.done:has(#wait15:checked) .w15,.done:has(#wait18:checked) .w18{display:flex}
+.done:has(#wait18:checked) .late,.done:not(:has(#wait18:checked)) .early{display:block}
+.notice h1{color:var(--red)}
+.notice p{font-size:18px;line-height:1.7}
+.notice p+p{font-size:18px;font-weight:650}
+.refund{padding-bottom:10px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+.refund b{margin-left:auto}
+.fault:not(:has(.job-quick:target,.job-quilt:target)) :is(.refund-daily,.amount-daily),.fault:has(.job-quick:target) :is(.refund-quick,.amount-quick),.fault:has(.job-quilt:target) :is(.refund-quilt,.amount-quilt){display:flex}
+.fault:not(:has(#bill:checked)) main .receipt,.fault:has(#bill:checked) main :is(.notice,.refund,.primary span){display:none}
+.fault:has(#bill:checked) .primary b{display:block}
+.receipt{flex-direction:column;padding-top:40px}
+.receipt p{font-size:21px;line-height:2}
+@media(prefers-reduced-motion:reduce){*{animation:none;transition:none}}
+/* 暂停与取衣 */
+.reading em{font-size:31px}
+.hold{padding:22px 0;border-block:1px solid var(--line)}
+.dryOnly{display:flex;width:100%;align-items:center;height:94px;gap:14px;justify-content:center;color:var(--steel);border-top:1px solid var(--line);font-size:21px}
+.dryOnly .i{width:36px;height:36px;color:var(--red)}
+.done h1{margin-top:17px;font-size:31px}
+.done p{font-size:21px;line-height:1.6;margin-top:12px;letter-spacing:.1px}
+.wait{align-items:center;gap:12px;margin-top:13px;padding-bottom:10px;margin-bottom:-10px}
+.wait span{font-size:18px;color:var(--steel);line-height:1.4;font-weight:550}
+.wait b{margin-left:8px}
+.times{bottom:14px;gap:12px}
+.times label{background:transparent;border:0;border-radius:0;border-top:3px solid var(--line);color:var(--steel)}
+.times label:has(:checked){background:transparent;color:var(--red);border-color:var(--red)}
+.times label:has(:checked)::before{content:"";position:absolute;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--red)}
+body:has(.daily-0:target) { --left: 1.0000000000; }
+body:has(.daily-0:target) .v-daily-0 {display:flex}
+:is(body:has(.daily-1:target),body.running:not(:has(.state:target))) { --left: 0.9473684211; }
+:is(body:has(.daily-1:target),body.running:not(:has(.state:target))) .v-daily-1 {display:flex}
+body:has(.daily-2:target) { --left: 0.5789473684; }
+body:has(.daily-2:target) .v-daily-2 {display:flex}
+body:has(.daily-3:target) { --left: 0.3684210526; }
+body:has(.daily-3:target) .v-daily-3 {display:flex}
+body:has(.daily-4:target) { --left: 0.2368421053; }
+body:has(.daily-4:target) .v-daily-4 {display:flex}
+:is(body:has(.daily:target),body.running:not(:has(.state:target))) .amount-daily {display:flex}
+:is(body:has(.daily:target),body.running:not(:has(.state:target))) .daily-nav { display:block }
+body:has(.quick-0:target) { --left: 1.0000000000; }
+body:has(.quick-0:target) .v-quick-0 {display:flex}
+body:has(.quick-1:target) { --left: 0.9444444444; }
+body:has(.quick-1:target) .v-quick-1 {display:flex}
+body:has(.quick-2:target) { --left: 0.6111111111; }
+body:has(.quick-2:target) .v-quick-2 {display:flex}
+body:has(.quick-3:target) { --left: 0.3888888889; }
+body:has(.quick-3:target) .v-quick-3 {display:flex}
+body:has(.quick-4:target) { --left: 0.2222222222; }
+body:has(.quick-4:target) .v-quick-4 {display:flex}
+body:has(.quick:target) .amount-quick {display:flex}
+body:has(.quick:target) .quick-nav { display:block }
+body:has(.quilt-0:target) { --left: 1.0000000000; }
+body:has(.quilt-0:target) .v-quilt-0 {display:flex}
+body:has(.quilt-1:target) { --left: 0.9272727273; }
+body:has(.quilt-1:target) .v-quilt-1 {display:flex}
+body:has(.quilt-2:target) { --left: 0.5636363636; }
+body:has(.quilt-2:target) .v-quilt-2 {display:flex}
+body:has(.quilt-3:target) { --left: 0.3454545455; }
+body:has(.quilt-3:target) .v-quilt-3 {display:flex}
+body:has(.quilt-4:target) { --left: 0.2181818182; }
+body:has(.quilt-4:target) .v-quilt-4 {display:flex}
+body:has(.quilt:target) .amount-quilt {display:flex}
+body:has(.quilt:target) .quilt-nav { display:block }
+body:has(.dry-4:target) { --left: 1.0000000000; }
+body:has(.dry-4:target) .v-dry-4 {display:flex}
+body:has(.dry:target) .amount-dry {display:flex}
+body:has(.dry:target) .dry-nav { display:block }
+body:has(.s0:target) .more .inlet {display:flex}
+body:has(.s0:target) .photo-loaded {visibility:visible}
+body:has(.s0:target) a.p0 {display:none}
+body:has(.s0:target) span.p0 {display:flex}
+:is(body:has(.s1:target),body.running:not(:has(.state:target))) .more .suds {display:flex}
+:is(body:has(.s1:target),body.running:not(:has(.state:target))) .photo-wash {visibility:visible}
+:is(body:has(.s1:target),body.running:not(:has(.state:target))) a.p1 {display:none}
+:is(body:has(.s1:target),body.running:not(:has(.state:target))) span.p1 {display:flex}
+body:has(.s2:target) .more .clear {display:flex}
+body:has(.s2:target) .photo-rinse {visibility:visible}
+body:has(.s2:target) a.p2 {display:none}
+body:has(.s2:target) span.p2 {display:flex}
+body:has(.s3:target) .more .spinning {display:flex}
+body:has(.s3:target) .photo-spin {visibility:visible}
+body:has(.s3:target) a.p3 {display:none}
+body:has(.s3:target) span.p3 {display:flex}
+body:has(.s4:target) .more .pickup {display:flex}
+body:has(.s4:target) .photo-dry {visibility:visible}
+body:has(.s4:target) a.p4 {display:none}
+body:has(.s4:target) span.p4 {display:flex}

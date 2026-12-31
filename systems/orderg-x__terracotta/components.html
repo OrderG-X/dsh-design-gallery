@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,624 +8,703 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <style>
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  body { margin: 0; background: var(--color-bg); color: var(--color-text); font: var(--weight-regular) var(--text-md)/var(--leading-normal) var(--font-sans); -webkit-font-smoothing: antialiased; }
-  .sym { display: none; }
+/* 以下是样张排版。配色由本页原生单选控件切换。 */
+*, *::before, *::after { box-sizing:border-box }
+body.specimen { margin:0; background:var(--color-bg); color:var(--color-text); font-family:var(--font-sans); font-size:16px; line-height:1.6 }
+:where(h1,h2,h3,p,figure,dl,dd,blockquote) { margin:0 }
+:where(h1,h2,h3,summary) { text-wrap:balance; line-height:1.28 }
+:where(p,li) { text-wrap:pretty }
+:where(a) { color:inherit; text-underline-offset:4px }
+:where(label,summary,input[type=radio],input[type=checkbox]) { cursor:pointer }
+:where(summary,.credit a) { min-height:48px; padding:12px 0; font-weight:600 }
+:where(a,summary,input,button):focus-visible { outline:3px solid currentColor; outline-offset:4px }
+img { display:block; max-width:100% }
+.modes { display:flex; gap:4px; align-items:center; font:500 14px/1.4 var(--font-sans) }
+.modes label { display:grid; place-items:center; position:relative; min-width:48px; min-height:48px }
+.modes input,.blind { position:absolute; width:1px; height:1px; opacity:0; margin:0 }
+.modes input:checked + span { text-decoration:underline 2px; text-underline-offset:6px; font-weight:700 }
+.modes input:focus-visible + span, .blind:focus-visible + span { outline:3px solid currentColor; outline-offset:4px }
+.guide { width:min(1120px,92%); margin:auto; padding-top:40px }
+.notes { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:6%; padding:56px 0; border-top:1px solid var(--color-line) }
+.notes > div:first-child p { margin-top:14px; color:var(--color-muted); max-width:32em }
+.notes h2 { font:600 28px/1.3 var(--font-display,var(--font-sans)) }
+.notes code { font:14px/1.4 var(--font-mono); color:var(--color-muted); white-space:nowrap }
+.inks { display:grid; list-style:none; padding:0; margin:0; align-content:start }
+.inks li,.sizes > div,.credit { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid var(--color-line); flex-wrap:wrap }
+.inks i { width:28%; height:32px; border:1px solid var(--color-line) }
+.inks code { margin-left:auto }
+.sizes span { line-height:1.25; font-variant-numeric:tabular-nums }
+.credit { border-top:1px solid var(--color-line); border-bottom:0; color:var(--color-muted); font-size:14px; padding-bottom:max(32px,env(safe-area-inset-bottom)) }
+.credit a { display:inline-flex; white-space:nowrap; align-items:center; color:var(--color-text) }
+@media(max-width:760px){
+ .guide { width:calc(100% - 40px) }
+ .notes { grid-template-columns:100%; padding:36px 0; gap:24px }
+ .notes code { font-size:12px }
+ .inks i { width:17% }
+ .sizes > div { align-items:baseline }
+ .credit { display:grid; gap:0 }
+ .credit a { width:fit-content }
+}
+@media(prefers-reduced-motion:reduce){ *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important } }
 
-  .top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-5); height: 64px; padding: 0 var(--space-7); background: var(--color-bg); border-bottom: 1px solid var(--color-line); }
-  .mark { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; color: var(--color-text); text-decoration: none; font: var(--weight-display) var(--text-xl)/1 var(--font-display); }
-  .mark svg { width: 30px; height: 30px; }
-  .mark em { font-style: normal; font: var(--weight-regular) var(--text-xs)/1 var(--font-sans); color: var(--color-muted); letter-spacing: 0.06em; margin-left: 2px; }
-  .toc { display: flex; gap: 2px; margin-left: auto; }
-  .toc a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: var(--radius-full); color: var(--color-muted); text-decoration: none; font-size: var(--text-sm); }
-  .toc a:hover { background: var(--color-surface-2); color: var(--color-text); }
+.atelier { display:grid; grid-template-columns:58% 42%; min-height:100svh }
+.shelf { background:var(--color-primary); color:var(--color-primary-ink); display:flex; flex-direction:column; padding:0 8% }
+.shelf header { display:flex; justify-content:space-between; align-items:center; padding:32px 0 20px; border-bottom:1px solid currentColor }
+.shelf svg { width:164px }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:4%; flex:auto; align-items:end; padding:44px 0 }
+.pair label { display:flex; flex-direction:column; align-items:center; gap:28px; position:relative }
+.pair img { max-height:58svh; filter:drop-shadow(0 14px 10px rgb(45 18 10 / .26)) }
+.pair label:last-child img { max-height:65svh }
+.pair b { padding:8px 12px; font:400 22px/1.4 var(--font-display); border-bottom:3px solid transparent }
+.pair input:checked ~ b { font-weight:600; border-color:currentColor }
+.pair label:hover b { text-decoration:underline; text-underline-offset:4px }
+.order { padding:20px 14% 64px; display:flex; flex-direction:column; justify-content:center; align-items:stretch }
+.order .modes { align-self:end; margin-bottom:auto }
+.offer { margin:48px 0 32px }
+.offer h1 { font-size:clamp(36px,3.8vw,56px) }
+.offer p { margin-top:20px; max-width:24em }
+.order .price { font-size:32px }
+.order .check,.bill { display:flex; align-items:center; min-height:56px; border-top:1px solid var(--color-line); font-size:16px }
+.order .check span { margin-left:auto }
+.order .caption { margin-bottom:28px }
+.bill { justify-content:space-between; padding:24px 0 }
+.order details { margin-bottom:auto }
+.order summary::-webkit-details-marker { display:none }
+.order .table td { padding:0 4px }
+.order .btn:focus-visible,.order input:focus-visible { outline:3px solid var(--color-text); outline-offset:4px }
+.atelier:has(#round:checked) .long,.atelier:has(#long:checked) .round,.atelier:has(#gift:checked) .plain,.atelier:not(:has(#gift:checked)) .gift,details[open] .closed,details:not([open]) .opened { display:none }
+.guide { padding-top:68px }
+.guide summary { padding:16px 0; border-bottom:1px solid var(--color-line) }
+.guide details p { padding-block:16px }
+.inks { display:flex; flex-wrap:wrap; gap:16px }
+.inks li { flex:1 1 27%; display:grid; gap:4px; border:0; padding:0 }
+.inks i { width:100%; height:72px; border-radius:var(--radius-md); margin-bottom:6px }
+.inks code { margin:0; font-size:12px }
+@media(max-width:1100px){ .order { padding-inline:10% } }
+@media(max-width:800px){
+ .atelier { grid-template-columns:100% }
+ .shelf { padding:0 7% }
+ .shelf header { padding:16px 0 10px; font-size:14px }
+ .shelf svg { width:116px }
+ .pair { padding:24px 0 16px }
+ .pair label { gap:14px }
+ .pair img { max-height:27svh }
+ .pair label:last-child img { max-height:31svh }
+ .pair b { font-size:18px; padding:4px 8px }
+ .order { padding:8px 6% 24px }
+ .offer { margin:0 0 16px }
+ .order .price { font-size:26px }
+ .offer h1 { font-size:32px }
+ .offer p { margin-top:12px }
+ .order .caption { margin-bottom:16px }
+ .bill { padding:12px 0 }
+ .guide { padding-top:24px }
+ .inks li { flex-basis:41% }
+}
 
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-7); }
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: var(--space-7); align-items: center; padding: var(--space-7) 0 var(--space-8); }
-  .hero .display { font-size: 84px; line-height: 1; margin: var(--space-4) 0 var(--space-2); }
-  .hero .latin { display: block; font: italic var(--weight-display) 44px/1.1 var(--font-display); color: var(--color-primary); letter-spacing: 0; margin-bottom: var(--space-5); }
-  .hero .lead { max-width: 25em; }
-  .hero-cta { display: flex; gap: var(--space-3); margin-top: var(--space-6); }
-  .specs { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--space-1) var(--space-6); margin: var(--space-6) 0 0; padding-top: var(--space-5); border-top: 1px solid var(--color-line); }
-  .specs dt { font-size: var(--text-xs); color: var(--color-muted); letter-spacing: 0.06em; }
-  .specs dd { margin: 0; font: var(--weight-display) var(--text-lg)/1.3 var(--font-display); }
+.notes .table :is(td,th) { padding-inline:6px }
+.notes .table thead th { font-size:14px }
+@media(min-width:960px){
+ .notes:has(.inks) { display:block }
+ .notes:has(.inks) p { max-width:none; margin-bottom:28px }
+ .inks li { flex:1 }
+ .inks i { height:114px }
+}
+/* 索引样式 */
+@scope (.example-body) {
+ @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; }
+}
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font: var(--weight-regular) var(--text-md)/var(--leading-normal) var(--font-sans); -webkit-font-smoothing: antialiased; }
+.sym { display: none; }
+.top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-5); height: 64px; padding: 0 var(--space-7); background: var(--color-bg); border-bottom: 1px solid var(--color-line); }
+.mark { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; color: var(--color-text); text-decoration: none; font: var(--weight-display) var(--text-xl)/1 var(--font-display); }
+.mark svg { width: 30px; height: 30px; }
+.mark em { font-style: normal; font: var(--weight-regular) var(--text-xs)/1 var(--font-sans); color: var(--color-muted); letter-spacing: 0.06em; margin-left: 2px; }
+.toc { display: flex; gap: 2px; margin-left: auto; }
+.toc a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: var(--radius-full); color: var(--color-muted); text-decoration: none; font-size: var(--text-sm); }
+.toc a:hover { background: var(--color-surface-2); color: var(--color-text); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-7); }
+.hero .display { font-size: 84px; line-height: 1; margin: var(--space-4) 0 var(--space-2); }
+.hero .lead { max-width: 25em; }
+.specs { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--space-1) var(--space-6); margin: var(--space-6) 0 0; padding-top: var(--space-5); border-top: 1px solid var(--color-line); }
+.specs dt { font-size: var(--text-xs); color: var(--color-muted); letter-spacing: 0.06em; }
+.specs dd { margin: 0; font: var(--weight-display) var(--text-lg)/1.3 var(--font-display); }
+.shop { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start; }
+.shop .stack { display: grid; gap: var(--space-4); }
+.quote { margin: var(--space-3) 0 var(--space-4); font: var(--weight-display) var(--text-lg)/1.55 var(--font-display); }
+.who { display: flex; align-items: center; gap: var(--space-3); }
+.sec { padding: var(--space-8) 0 0; scroll-margin-top: 72px; }
+.sec-no { font: italic var(--weight-display) var(--text-xl)/1 var(--font-display); color: var(--color-primary); }
+.sub { margin: var(--space-6) 0 var(--space-3); font: var(--weight-medium) var(--text-xs)/1 var(--font-sans); letter-spacing: 0.12em; color: var(--color-muted); }
+.sub:first-child { margin-top: 0; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.panel { padding: var(--space-6); border-radius: var(--radius-xl); background: var(--color-surface); border: 1px solid var(--color-line); }
+.panel-sand { background: var(--color-surface-2); border-color: transparent; }
+code.v { font: var(--weight-regular) var(--text-xs)/1.4 var(--font-mono); color: var(--color-muted); }
+.tiles { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: var(--space-4); }
+.tile { margin: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-line); }
+.tile i { display: flex; align-items: flex-end; justify-content: space-between; height: 120px; padding: var(--space-4); box-sizing: border-box; font: normal var(--weight-display) var(--text-xl)/1 var(--font-display); }
+.tile i small { font: var(--weight-medium) var(--text-xs)/1 var(--font-sans); letter-spacing: 0.04em; }
+.tile.big i { height: 260px; font-size: var(--text-3xl); }
+.tile figcaption { display: grid; gap: 2px; padding: var(--space-3) var(--space-4) var(--space-4); font-size: var(--text-sm); }
+.tile b { font: var(--weight-semibold) var(--text-md)/1.3 var(--font-sans); }
+.tile span { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.tile-col { display: grid; gap: var(--space-4); align-content: start; }
+.tiles-2 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-4); }
+.tiles-2 .tile i { height: 64px; }
+.type-big { font: var(--weight-display) 64px/1.1 var(--font-display); margin: 0 0 var(--space-3); letter-spacing: -0.01em; }
+.scale-row { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-line); }
+.scale-row:last-child { border-bottom: 0; }
+.scale-row code { font: var(--weight-regular) var(--text-xs)/1.4 var(--font-mono); color: var(--color-muted); }
+.scale-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-5); }
+.pair div { padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-2); }
+.pair b { display: block; font: var(--weight-display) var(--text-2xl)/1.2 var(--font-display); margin-bottom: var(--space-2); }
+.pair .sans { font: var(--weight-medium) var(--text-2xl)/1.2 var(--font-sans); }
+.spaces { display: grid; gap: 10px; }
+.space { display: grid; grid-template-columns: 86px 32px 1fr; align-items: center; gap: var(--space-3); font-size: var(--text-sm); }
+.space i { display: block; height: 14px; border-radius: 4px; background: var(--color-primary); opacity: 0.8; }
+.space code { font: var(--weight-regular) var(--text-xs)/1 var(--font-mono); color: var(--color-muted); }
+.radii { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+.radii div { display: grid; justify-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-muted); }
+.radii i { display: block; width: 64px; height: 64px; background: var(--color-primary-soft); border: 1px solid color-mix(in oklab, var(--color-primary) 30%, transparent); }
+.shadows { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+.shadows div { height: 88px; border-radius: var(--radius-lg); background: var(--color-surface); display: grid; place-items: center; font: var(--weight-regular) var(--text-xs)/1 var(--font-mono); color: var(--color-muted); }
+.matrix { display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)); align-items: center; gap: var(--space-4); }
+.matrix .h { font: var(--weight-medium) var(--text-xs)/1 var(--font-sans); letter-spacing: 0.06em; color: var(--color-muted); }
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-4); }
+.rule { display: grid; grid-template-columns: 20px 1fr; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--color-surface-2); font-size: var(--text-sm); line-height: 1.65; }
+.rule svg { width: 20px; height: 20px; }
+.rule.do svg { color: var(--color-accent); }
+.rule.dont svg { color: var(--color-danger); }
+.rule p { margin: 0; }
+.rule b { font-weight: var(--weight-semibold); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+.form .full { grid-column: 1 / -1; }
+.opts { display: grid; gap: var(--space-2); }
+.summary { display: grid; gap: var(--space-3); }
+.sum-row { display: flex; justify-content: space-between; font-size: var(--text-md); }
+.sum-row.total { padding-top: var(--space-3); border-top: 1px solid var(--color-line); align-items: baseline; }
+.item { display: flex; align-items: center; gap: var(--space-3); }
+.thumb { width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--color-sand); flex: none; overflow: hidden; }
+.thumb svg { width: 100%; height: 100%; display: block; }
+.item p { margin: 0; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); font-size: var(--text-sm); color: var(--color-muted); }
+.steps span:nth-child(2) { text-align: center; padding-right: 12%; }
+.steps span:nth-child(3) { text-align: center; padding-left: 12%; }
+.steps span:last-child { text-align: right; }
+.steps .done { color: var(--color-text); }
+.steps .now { color: var(--color-primary-hover); font-weight: var(--weight-medium); }
+.table-foot { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-5); border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: var(--text-sm); }
+.stage { position: relative; border-radius: var(--radius-xl); overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-line); }
+.stage .modal-scrim { position: absolute; inset: 0; }
+.ghost { height: 440px; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); padding: var(--space-6); box-sizing: border-box; }
+.ghost i { display: block; border-radius: var(--radius-lg); background: var(--color-sand); }
+.ghost div { display: grid; gap: var(--space-3); align-content: start; }
+.ghost div i { height: 14px; background: var(--color-surface-2); border-radius: var(--radius-sm); }
+.toasts { display: grid; gap: var(--space-3); justify-items: center; padding: var(--space-6); border-radius: var(--radius-xl); background: var(--color-surface-2); }
+.dark-panel { display: grid; grid-template-columns: 300px 1fr; gap: var(--space-6); padding: var(--space-6); border-radius: var(--radius-xl); background: var(--color-bg); color: var(--color-text); }
+.foot { margin-top: var(--space-8); background: var(--color-inverse); color: var(--color-inverse-ink); }
+.foot .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: var(--space-6); padding-bottom: var(--space-6); font-size: var(--text-sm); }
+.foot b { font: var(--weight-display) var(--text-xl)/1 var(--font-display); }
 
-  .shop { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start; }
-  .shop .stack { display: grid; gap: var(--space-4); }
-  .quote { margin: var(--space-3) 0 var(--space-4); font: var(--weight-display) var(--text-lg)/1.55 var(--font-display); }
-  .who { display: flex; align-items: center; gap: var(--space-3); }
-
-  .sec { padding: var(--space-8) 0 0; scroll-margin-top: 72px; }
-  .sec-head { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 380px); gap: var(--space-5); align-items: baseline; margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-line); }
-  .sec-no { font: italic var(--weight-display) var(--text-xl)/1 var(--font-display); color: var(--color-primary); }
-  .sec-head p { margin: 0; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.6; }
-  .sub { margin: var(--space-6) 0 var(--space-3); font: var(--weight-medium) var(--text-xs)/1 var(--font-sans); letter-spacing: 0.12em; color: var(--color-muted); }
-  .sub:first-child { margin-top: 0; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
-  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-  .panel { padding: var(--space-6); border-radius: var(--radius-xl); background: var(--color-surface); border: 1px solid var(--color-line); }
-  .panel-sand { background: var(--color-surface-2); border-color: transparent; }
-  code.v { font: var(--weight-regular) var(--text-xs)/1.4 var(--font-mono); color: var(--color-muted); }
-
-  .tiles { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: var(--space-4); }
-  .tile { margin: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-line); }
-  .tile i { display: flex; align-items: flex-end; justify-content: space-between; height: 120px; padding: var(--space-4); box-sizing: border-box; font: normal var(--weight-display) var(--text-xl)/1 var(--font-display); }
-  .tile i small { font: var(--weight-medium) var(--text-xs)/1 var(--font-sans); letter-spacing: 0.04em; }
-  .tile.big i { height: 260px; font-size: var(--text-3xl); }
-  .tile figcaption { display: grid; gap: 2px; padding: var(--space-3) var(--space-4) var(--space-4); font-size: var(--text-sm); }
-  .tile b { font: var(--weight-semibold) var(--text-md)/1.3 var(--font-sans); }
-  .tile span { color: var(--color-muted); font-variant-numeric: tabular-nums; }
-  .tile-col { display: grid; gap: var(--space-4); align-content: start; }
-  .tiles-2 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-4); }
-  .tiles-2 .tile i { height: 64px; }
-
-  .type-big { font: var(--weight-display) 64px/1.1 var(--font-display); margin: 0 0 var(--space-3); letter-spacing: -0.01em; }
-  .scale-row { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-line); }
-  .scale-row:last-child { border-bottom: 0; }
-  .scale-row code { font: var(--weight-regular) var(--text-xs)/1.4 var(--font-mono); color: var(--color-muted); }
-  .scale-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-5); }
-  .pair div { padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-2); }
-  .pair b { display: block; font: var(--weight-display) var(--text-2xl)/1.2 var(--font-display); margin-bottom: var(--space-2); }
-  .pair .sans { font: var(--weight-medium) var(--text-2xl)/1.2 var(--font-sans); }
-
-  .spaces { display: grid; gap: 10px; }
-  .space { display: grid; grid-template-columns: 86px 32px 1fr; align-items: center; gap: var(--space-3); font-size: var(--text-sm); }
-  .space i { display: block; height: 14px; border-radius: 4px; background: var(--color-primary); opacity: 0.8; }
-  .space code { font: var(--weight-regular) var(--text-xs)/1 var(--font-mono); color: var(--color-muted); }
-  .radii { display: flex; flex-wrap: wrap; gap: var(--space-5); }
-  .radii div { display: grid; justify-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-muted); }
-  .radii i { display: block; width: 64px; height: 64px; background: var(--color-primary-soft); border: 1px solid color-mix(in oklab, var(--color-primary) 30%, transparent); }
-  .shadows { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
-  .shadows div { height: 88px; border-radius: var(--radius-lg); background: var(--color-surface); display: grid; place-items: center; font: var(--weight-regular) var(--text-xs)/1 var(--font-mono); color: var(--color-muted); }
-
-  .matrix { display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)); align-items: center; gap: var(--space-4); }
-  .matrix .h { font: var(--weight-medium) var(--text-xs)/1 var(--font-sans); letter-spacing: 0.06em; color: var(--color-muted); }
-
-  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-4); }
-  .rule { display: grid; grid-template-columns: 20px 1fr; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--color-surface-2); font-size: var(--text-sm); line-height: 1.65; }
-  .rule svg { width: 20px; height: 20px; }
-  .rule.do svg { color: var(--color-accent); }
-  .rule.dont svg { color: var(--color-danger); }
-  .rule p { margin: 0; }
-  .rule b { font-weight: var(--weight-semibold); }
-
-  .form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
-  .form .full { grid-column: 1 / -1; }
-  .opts { display: grid; gap: var(--space-2); }
-  .summary { display: grid; gap: var(--space-3); }
-  .sum-row { display: flex; justify-content: space-between; font-size: var(--text-md); }
-  .sum-row.total { padding-top: var(--space-3); border-top: 1px solid var(--color-line); align-items: baseline; }
-  .item { display: flex; align-items: center; gap: var(--space-3); }
-  .thumb { width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--color-sand); flex: none; overflow: hidden; }
-  .thumb svg { width: 100%; height: 100%; display: block; }
-  .item p { margin: 0; }
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); font-size: var(--text-sm); color: var(--color-muted); }
-  .steps span:nth-child(2) { text-align: center; padding-right: 12%; }
-  .steps span:nth-child(3) { text-align: center; padding-left: 12%; }
-  .steps span:last-child { text-align: right; }
-  .steps .done { color: var(--color-text); }
-  .steps .now { color: var(--color-primary-hover); font-weight: var(--weight-medium); }
-  .table-foot { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-5); border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: var(--text-sm); }
-
-  .stage { position: relative; border-radius: var(--radius-xl); overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-line); }
-  .stage .modal-scrim { position: absolute; inset: 0; }
-  .ghost { height: 440px; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); padding: var(--space-6); box-sizing: border-box; }
-  .ghost i { display: block; border-radius: var(--radius-lg); background: var(--color-sand); }
-  .ghost div { display: grid; gap: var(--space-3); align-content: start; }
-  .ghost div i { height: 14px; background: var(--color-surface-2); border-radius: var(--radius-sm); }
-  .toasts { display: grid; gap: var(--space-3); justify-items: center; padding: var(--space-6); border-radius: var(--radius-xl); background: var(--color-surface-2); }
-  .dark-panel { display: grid; grid-template-columns: 300px 1fr; gap: var(--space-6); padding: var(--space-6); border-radius: var(--radius-xl); background: var(--color-bg); color: var(--color-text); }
-  .foot { margin-top: var(--space-8); background: var(--color-inverse); color: var(--color-inverse-ink); }
-  .foot .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: var(--space-6); padding-bottom: var(--space-6); font-size: var(--text-sm); }
-  .foot b { font: var(--weight-display) var(--text-xl)/1 var(--font-display); }
+}
+.catalog-index { width:min(92%,1200px); margin:32px auto 64px; color:var(--color-text); font:16px/1.6 var(--font-sans) }
+.catalog-index > h2 { font:600 30px/1.4 var(--font-display,var(--font-sans)) }
+.catalog-index > p { margin:10px 0 24px; color:var(--color-muted) }
+.catalog-index > a { display:inline-flex; margin:24px 0 0; align-items:center; min-height:48px }
+.catalog-index > svg.sym { position:absolute; width:0; height:0; overflow:hidden }
+.catalog-item { border-top:1px solid var(--color-line) }
+.catalog-item > summary { display:grid; grid-template-columns:25% 1fr 24px; align-items:center; gap:16px; padding:20px 0; list-style:none }
+.catalog-item > summary::-webkit-details-marker { display:none }
+.catalog-item > summary b { font-size:18px }
+.catalog-item > summary span { color:var(--color-muted); font-weight:400; line-height:1.6 }
+.catalog-item > summary::after { content:"+"; text-align:center; font-size:24px }
+.catalog-item[open] > summary::after { content:"−" }
+.catalog-item > summary:hover b { text-decoration:underline; text-underline-offset:5px }
+.example-frame { padding:12px 0 40px; min-width:0 }
+.example-body { min-width:0; display:grid; grid-template-columns:minmax(0,1fr); gap:24px; text-align:left; background:var(--color-bg); color:var(--color-text) }
+.example-body > * { min-width:0; max-width:100% }
+.example-body :is(.topbar,.navbar,.tabbar,.toast,.modal-scrim,.dialog-scrim,.scrim,.overlay) { position:relative; inset:auto }
+.example-body .sub { margin:18px 0 0 }
+.example-body .sub h3 { font-size:19px }
+.example-body :is(.eyebrow,.overline,.kicker,.metric-eyebrow) { font-size:14px; letter-spacing:normal; text-transform:none }
+.example-body .product-art .device { max-height:128px }
+.example-body .card-media img { width:100%; height:100%; object-fit:contain; padding:20px; min-height:0 }
+.example-body .thumb img { display:block; width:100%; height:100%; object-fit:contain }
+.example-body .grid-3:has(> .card-raised) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.example-body .card-media:has(img) { display:flex; justify-content:center; align-items:center; height:280px }
+.example-body .dark-panel img { width:100%; max-height:220px; object-fit:contain }
+.example-body .grid-3:has(> .stat) { display:block }
+.example-body .stat { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:baseline }
+.example-body .stat .stat-value { font-size:22px }
+.example-body .stat .stat-label { margin-right:auto }
+.example-body .footer { margin:0; padding:24px 0 }
+.example-body .footer .display { font-size:32px; margin-bottom:12px }
+.example-body :is(.btn,.link,label,a,button,input) { cursor:default }
+.example-body img { object-fit:contain }
+@media(max-width:760px) {
+ .catalog-index { width:calc(100% - 40px) }
+ .catalog-item > summary { grid-template-columns:auto 24px; row-gap:6px }
+ .catalog-item > summary span { grid-row:2; font-size:14px }
+ .catalog-item > summary::after { grid-column:2; grid-row:1 }
+ .example-body .grid-3:has(> .card-raised) { grid-template-columns:100% }
+ .example-body .btn-group { flex-wrap:wrap }
+ .example-body .sub { flex-wrap:wrap }
+ .example-body .display { font-size:32px }
+ .example-body :is(.title-display,.title-1) { font-size:32px }
+ .example-body .table-wrap,.example-body .tbl-wrap,.example-body .compare-wrap { max-width:100%; overflow:auto }
+}
+.example-body .sep { color:var(--color-muted) }
+.example-body :is(button,input,textarea,select):disabled { color:var(--color-muted); opacity:1; -webkit-text-fill-color:currentColor }
+.example-body :is(.tag-sm,.badge,.badge-quiet,.avatar-sm,.flow-meta,.fine,.stat-sub,.v,.caption,.mono,.small,.is-gap,.steps small,.tabbar a,.select-bar button,.legend li,.bars-labels span,.tour-slot small,.acct-txt span,.stack-tight small,.risk-labels li,.space code,.lab code) { font-size:max(12px,var(--text-xs)) }
+.example-body .sub .mono { white-space:normal }
+.example-body .grid-3:has(> .stat) { grid-template-columns:1fr }
+.example-body .card-media img { flex:1; min-width:0 }
+.example-body .table,.example-body .tbl { line-height:1.55 }
+.example-body .table-wrap,.example-body .tbl-wrap,.example-body .compare-wrap,.example-body .table-scroll,.example-body .matrix-scroll { overflow-x:auto; max-width:100% }
+.example-body :where(.btn-matrix,.matrix,.states) > * { min-width:0 }
+.example-body .btn { max-width:100% }
+.example-body .matrix,.example-body .btn-matrix { row-gap:14px }
+.example-body .switch-field { flex-wrap:wrap }
+.example-body .alert :is(.alert-title,.alert-text) { text-wrap:pretty }
+.example-body .card { min-width:0 }
+.example-body .stat-value { white-space:normal }
+@media(max-width:1100px) {
+ .example-body :is(.read-grid,.grid-84,.grid-75,.grid-57,.g-46,.g-73,.g-64,.fb-grid,.ctl-grid,.theme-pair,.phones,.g-4,.dark-strip,.grid-4) { grid-template-columns:minmax(0,1fr)!important; gap:20px }
+ .example-body .phones { justify-items:center }
+ .example-body :is(.g-2,.g-3,.grid-2,.grid-3,.grid-4,.read-grid,.grid-75,.grid-84,.grid-57,.g-64,.g-73,.fb-grid,.ctl-grid,.dark-strip,.dark-panel,.form-grid,.themes,.states,.theme-cols) > * { min-width:0; max-width:100% }
+}
+@media(max-width:800px) {
+ .example-body :is(.g-2,.g-3,.grid-2,.grid-3,.grid-4,.states,.themes,.form-grid,.showcase-split,.type-row,.dark-panel,.form,.fields,.theme-panels,.market-pair,.rules,.num-demo,.window-body,.empties,.bento,.form-demo,.features,.details,.theme-cols,.front,.front .story-lead,.toast-row,.shadows) { grid-template-columns:minmax(0,1fr)!important; gap:16px }
+ .example-body :is(.grid-2,.grid-3,.grid-4,.grid-75,.grid-84,.form-grid,.form,.bento,.theme-pair,.features,.type-row) > * { grid-column:1!important; grid-row:auto!important; min-width:0 }
+ .example-body :is(.ctl-row,.alert,.topbar-inner,.tabs,.breadcrumb,.btn-group,.alert-actions,.theme-cap,.modal-actions,.card-footer,.hero-row,.stack-h,.card-head,.row,.row-between,.segmented,.reader-row,.toolbar,.profile-row,.input-group,.banner,.newsletter,.split-meta,.btn-row,.modal-footer,.footer-row,.tabbar,.pagination,.reader-actions) { flex-wrap:wrap; height:auto; row-gap:10px }
+ .example-body :is(.demo,.panel,.frame-pad,.card-body,.card-foot,.card-head,.theme-panel,.theme-card,.theme-stage,.dark-stage,.dark-panel,.stage,.showcase,.product-card,.section-body,.window-body,.card,.input-demo,.stat,.form-demo) { padding-inline:12px }
+ .example-body :is(.lab, .spec,.label,.sub,.meta,.hint,.title-2,.spec span,.caption,.theme-cap,.theme-cap b,.btn,.switch-field span,.g-3 code) { white-space:normal; text-wrap:pretty }
+ .example-body :is(.table,.tbl,.program,.compare,.tour,.matrix table) { min-width:620px }
+ .example-body .btn { min-height:36px; height:auto; padding:8px 12px }
+ .example-body .btn-icon { padding:6px }
+ .example-body .btn-matrix,.example-body .matrix:not(table) { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+ .example-body :is(.btn-matrix,.matrix:not(table)) > :is(.lab,.lbl,.row-title,.matrix-name,b,strong,small,code) { flex:0 0 100% }
+ .example-body .grid-3 .stat { padding-inline:0 }
+ .example-body .pair { padding:0 }
+ .example-body .card-media { max-width:100%; margin-inline:0; aspect-ratio:auto }
+ .example-body :is(.modal-scrim,.dialog-scrim,.scrim) { padding:12px }
+ .example-body :is(.modal,.dialog,.toast,.phone,.mini-app,.reader-panel,.sel-demo,.select-bar,.story,.front,.story-thumb,.ctl,.compare-wrap,.toast-area,.settings-group,.newsletter,.menu) { max-width:100%; min-width:0 }
+ .example-body .tabbar a { white-space:nowrap }
+ .example-body .settings-row { padding-inline:12px }
+ .example-body .ctl-row { grid-template-columns:minmax(0,1fr) }
+ .example-body .read-grid { gap:24px }
+ .example-body .toast { white-space:normal; flex-wrap:wrap; border-radius:10px; height:auto; padding:12px }
+ .example-body .scale-row { grid-template-columns:96px minmax(0,1fr) }
+ .example-body .caption.num { white-space:normal }
+ .example-body .showcase-split { display:grid }
+ .example-body .showcase-split img { width:100% }
+ .example-body .tile { padding:22px 18px; min-width:0 }
+ .example-body .tile-art { display:none }
+ .example-body .theme-cap { display:grid; gap:4px }
+ .example-body .dark-strip > * { max-width:100% }
+ .example-body .prose { width:100% }
+ .example-body .stat-sub { display:flex; flex-wrap:wrap }
+ .example-body .theme-cap .mono { white-space:normal }
+ .example-body :is(.sub, .lab) { flex-wrap:wrap; gap:8px }
+ .example-body .license { white-space:normal }
+ .example-body .audit-code { white-space:normal }
+}
+.example-table { min-width:0; max-width:100%; overflow-x:auto }
+.example-body .toc a.is-read { color:var(--color-muted) }
+.example-body :is(.ph-tools a,.footnote-ref a,.risk-level span,.tour small,.tour th small) { font-size:12px }
+.example-body .btn-matrix .h small { font-size:12px }
+@media(max-width:900px){
+ .example-body .annot.prose { display:block }
+ .example-body .annot.prose .an { margin-block:12px 22px; padding:10px 14px; background:var(--color-surface-2); border:0; color:var(--color-text) }
+ .example-body .annot.prose .an code { color:var(--color-text) }
+ .example-body .audit li { grid-template-columns:minmax(0,1fr) auto; gap:6px 12px; padding:14px 0 }
+ .example-body .audit li span { grid-column:1/-1 }
+ .example-body .flow-h .flow-meta { white-space:normal; overflow-wrap:anywhere }
+ .example-body .flow-h li { padding-inline:2px }
+ .example-body .audit code { grid-column:1/-1 }
+ .example-body .audit { min-width:0 }
+ .example-body .btn-matrix > .h,.example-body .matrix > span.h { white-space:normal }
+ .example-body .btn-matrix > .h small { overflow-wrap:anywhere }
+ .example-body .matrix > span.h:nth-child(n+6),.example-body .btn-matrix > span.h:nth-child(n+8) { flex:0 0 100%; border-top:1px solid var(--color-line); padding-top:12px }
+}
+@media(max-width:800px){
+ .example-body .newsletter.is-inline { display:flex; align-items:stretch; flex-direction:column; gap:12px }
+ .example-body .newsletter-form { min-width:0 }
+ .example-body .rows li { grid-template-columns:1fr 1.35fr; gap:8px; padding:12px; height:auto }
+ .example-body .rows .num { text-align:right; font-size:13px }
+ .example-body .rows li .what { text-align:right }
+ .example-body .rows .amt::before { content:"金额 "; font-size:12px }
+ .example-body .rows .bal::before { content:"余额 "; font-size:12px }
+ .example-body .split { display:grid; grid-template-columns:100%; gap:16px }
+ .example-body .split>* { width:auto; min-width:0 }
+ .example-body :is(.statement,.voucher-meta,.voucher-meta.is-3,.overview-kpis,.overview,.overview-foot,.overview-main) { grid-template-columns:100%; column-gap:0 }
+ .example-body .overview-main { padding:12px }
+ .example-body .overview-total { font-size:26px }
+ .example-body .scale-row:has(code) { display:grid; grid-template-columns:100%; gap:6px }
+ .example-body .scale-row:has(code) span { white-space:normal; overflow:visible; text-wrap:balance }
+ .example-body .navbar { flex-wrap:wrap; height:auto; padding:12px; gap:10px }
+ .example-body .navbar .links { flex-wrap:wrap; gap:8px 14px }
+ .example-body .navbar .links a,.example-body .navbar .brand { white-space:nowrap }
+ .example-body .table .item { min-width:185px }
+ .example-body .window-main { padding:16px 8px }
+ .example-body .window-main .settings-row { flex-wrap:wrap; gap:10px }
+ .example-body .window-main .settings-label { min-width:118px }
+ .example-body .window-main .settings-row > .segmented { flex:1 0 100%; max-width:100% }
+ .example-body .patient { grid-template-columns:auto minmax(0,1fr) }
+ .example-body .patient-flags { grid-column:1/-1; justify-content:start }
+ .example-body .sign-row { flex-wrap:wrap }
+ .example-body .input-group :is(input,select) { min-width:0 }
+}
 </style>
 </head>
-<body>
-<svg class="sym" aria-hidden="true">
-  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19 14 10"/></symbol>
-  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11M11 10V5a1.5 1.5 0 0 1 3 0v6M14 10V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L3.6 14a1.5 1.5 0 0 1 2.4-1.8L8 14"/></symbol>
-  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
-  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.8-5"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 10v4M12 17v.5"/></symbol>
-  <symbol id="i-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8 12 4l8 4v8l-8 4-8-4z"/><path d="m4 8 8 4 8-4M12 12v8"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-3.5-5-1.3S10 9 12 9c2 0 5 .9 5-1.3S13.5 6 12 9"/></symbol>
-  <symbol id="vase" viewBox="0 0 400 300">
-    <rect width="400" height="300" fill="#E9DCCB"/>
-    <circle cx="318" cy="78" r="54" fill="#F3E8DA"/>
-    <rect y="236" width="400" height="64" fill="#DCC8B0"/>
-    <ellipse cx="200" cy="238" rx="66" ry="8" fill="#C4A988"/>
-    <path d="M199 112c-3-28-12-52-30-78" fill="none" stroke="#5B5634" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M195 82c8-14 22-22 38-24" fill="none" stroke="#5B5634" stroke-width="2" stroke-linecap="round"/>
-    <ellipse cx="168" cy="40" rx="9" ry="4" transform="rotate(-50 168 40)" fill="#7C8645"/>
-    <ellipse cx="180" cy="56" rx="10" ry="4.5" transform="rotate(30 180 56)" fill="#626B33"/>
-    <ellipse cx="186" cy="74" rx="10" ry="4.5" transform="rotate(-40 186 74)" fill="#7C8645"/>
-    <ellipse cx="222" cy="60" rx="10" ry="4.5" transform="rotate(-20 222 60)" fill="#626B33"/>
-    <ellipse cx="236" cy="57" rx="8" ry="4" transform="rotate(10 236 57)" fill="#8E9852"/>
-    <path d="M183 108h34c-2 8-3 14-3 20 34 12 46 44 38 76-5 18-16 28-30 30h-44c-14-2-25-12-30-30-8-32 4-64 38-76 0-6-1-12-3-20z" fill="#AE4F3B"/>
-    <path d="M186 128c-26 9-40 28-40 52 10 6 16-4 24 4 9 9 16-3 26 3 10 7 18-4 28 2 9 6 16-1 22-6 0-28-15-45-34-55-8 3-18 3-26 0z" fill="#C97A5E"/>
-    <path d="M183 108h34" stroke="#8F3F2E" stroke-width="3" stroke-linecap="round"/>
-    <path d="M160 160c-6 14-6 30 0 44" fill="none" stroke="#E2A487" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-    <circle cx="214" cy="206" r="2" fill="#8F3F2E" opacity=".6"/><circle cx="196" cy="216" r="1.6" fill="#8F3F2E" opacity=".6"/><circle cx="230" cy="190" r="1.4" fill="#8F3F2E" opacity=".6"/><circle cx="178" cy="200" r="1.4" fill="#8F3F2E" opacity=".6"/>
-  </symbol>
-  <symbol id="mug" viewBox="0 0 400 300">
-    <rect width="400" height="300" fill="#E4E2CF"/>
-    <rect y="230" width="400" height="70" fill="#D3D0B6"/>
-    <ellipse cx="200" cy="232" rx="78" ry="8" fill="#B9B596"/>
-    <path d="M236 150c30 0 34 46 4 50" fill="none" stroke="#EFE7DA" stroke-width="12" stroke-linecap="round"/>
-    <path d="M146 120h100v86c0 16-10 26-26 26h-48c-16 0-26-10-26-26z" fill="#F4EEE4"/>
-    <path d="M146 120h100v30c-18 8-34-6-50 2s-34 4-50-4z" fill="#626B33"/>
-    <ellipse cx="196" cy="120" rx="50" ry="6" fill="#4E5629"/>
-    <path d="M172 92c-6-10 6-16 0-26M198 92c-6-10 6-16 0-26M224 92c-6-10 6-16 0-26" fill="none" stroke="#B9B596" stroke-width="2.4" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="candle" viewBox="0 0 400 300">
-    <rect width="400" height="300" fill="#EFD9CB"/>
-    <rect y="232" width="400" height="68" fill="#E2C4B1"/>
-    <ellipse cx="200" cy="234" rx="70" ry="8" fill="#CFA78F"/>
-    <rect x="140" y="124" width="120" height="110" rx="14" fill="#2E231D"/>
-    <rect x="140" y="160" width="120" height="44" fill="#E9DCCB"/>
-    <text x="200" y="188" text-anchor="middle" font-family="Iowan Old Style, Georgia, serif" font-size="15" fill="#2E231D" letter-spacing="2">CEDAR</text>
-    <ellipse cx="200" cy="124" rx="60" ry="8" fill="#F6EEE5"/>
-    <path d="M200 120v-12" stroke="#2E231D" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M200 106c-8-10 0-22 0-30 8 10 10 20 0 30z" fill="#E0A04A"/>
-    <path d="M200 103c-3-5 0-10 0-14 3 5 4 9 0 14z" fill="#F6E1B0"/>
-  </symbol>
-  <symbol id="cloth" viewBox="0 0 400 300">
-    <rect width="400" height="300" fill="#DCE0CF"/>
-    <path d="M80 210 200 120l120 90-120 50z" fill="#F3EEE4"/>
-    <path d="M80 210 200 260l120-50" fill="none" stroke="#CDBFA8" stroke-width="2"/>
-    <path d="M110 205 200 140M140 210l92-70M290 205 200 140M260 210l-92-70" stroke="#AE4F3B" stroke-width="3" opacity=".75"/>
-    <path d="M200 120v140" stroke="#CDBFA8" stroke-width="1.5"/>
-  </symbol>
-</svg>
+<body class="pottery specimen" id="top">
+<main class="atelier">
+<section class="shelf" aria-label="选择瓶型">
+<header><svg viewBox="0 0 428 100" fill="currentColor" role="img" aria-label="陶屿小舍"><path d="M19.8 13V14L20 15H23.4L27 15.2V14.4V13.6H31.2H35.6V22.4Q35.6 31.2 35.3 32.5Q35 33.8 34.4 34.8Q33.8 35.8 33.2 36.6Q32.2 37.6 31.2 38.2L30 38.6L31 39Q31.8 39.4 33 40.6Q34 41.6 34.4 42.8Q35 44 35.4 45.2Q35.6 46.4 35.6 55V63.6L33.4 63.8Q31.2 64 27 64H22.6V62V60H24.8H27V39.6V19H23.4H19.8V51.4Q19.8 83.6 19.6 84.8Q19.2 86.2 18.8 87Q18.2 88 17.5 88.8Q16.8 89.6 15.4 90.3Q14 91 12.6 91H11.2V52V13H15.4ZM53.2 13 53 13.6Q53 14 52.6 15.4Q52.4 16.8 51.8 18.8Q51 20.8 51 20.9Q51 21 66.8 21H82.4V20.2V19.4H86.6H91V49.8Q91 80.4 90.6 82.1Q90.2 83.8 89.3 85.6Q88.4 87.4 87.4 88.4Q86.4 89.4 85.7 89.8Q85 90.2 83.6 90.2H82.4V57.6V25H65.8H49.2L48.4 26.4Q47.4 27.8 46.2 29.6Q44.8 31.4 43 33.2Q41.4 34.8 39.6 36.4Q38 37.8 37.7 37.8Q37.4 37.8 37.4 37Q37.4 36.2 38.2 34.4Q39.2 32.6 40.4 29.4Q41.8 26.2 42.8 22.6Q43.8 18.6 44.2 16.6Q44.8 14.2 44.8 13.6Q45 13 49 13ZM56.2 28.6 56 29.2Q55.8 29.6 55.4 31.4Q54.8 33 54.4 34Q53.8 35.2 53.8 35.3Q53.8 35.4 63.6 35.4H73.2V37.2V39L68.8 39.2H64.2V44.4L64 49.6H71.4H78.6V51.6L78.8 53.4H71.4H64V58.6Q64 63.6 63.8 65Q63.4 66.4 63 67.4Q62.4 68.6 62.2 69Q61.8 69.2 62.4 69.4Q62.8 69.4 66.2 69.4H70.6V63.2V57.2H73.8H76.8V62.8Q76.8 68.4 76.6 69.8Q76.2 71 75.6 72.2Q75 73.2 74.4 74.1Q73.8 75 72.8 75.6Q72 76.2 71.4 76.4L70.6 76.6V75V73.2H60.2H49.6L48.6 74.4Q47.8 75.4 46.6 76Q45.6 76.6 45.5 76.5Q45.4 76.4 45.2 66.8V57.2H48.4H51.6V62.2Q51.6 67.4 51.4 68.4L51.2 69.4H54.6H58V61.4V53.4H50.6H43.4V51.6V49.6H50.6H58V44.4V39H54.8H51.6L51 40.2Q50.2 41.4 48.6 43.4Q46.8 45.4 45.2 46.8Q43.6 48.2 42.8 48.8Q41.8 49.6 41.6 49.6Q41.6 49.6 41.6 48.8Q41.6 48 43 45.6Q44.2 43.2 45.6 40.4Q46.6 38 47.6 35.4Q48.2 33.4 48.8 31Q49.2 29.8 49.4 28.8Q49.4 28.6 52.8 28.6ZM174.6 13V19.8V26.6L187 26.8H199.4V28.6V30.4H187L174.6 30.6V36.6Q174.4 42.6 174 43.6Q173.8 44.4 173.6 44.8L174.6 45.2Q175.8 45.2 181.4 45.2Q189.4 45.2 189.4 44.9Q189.4 44.6 193.6 44.6H197.8V63.4Q197.8 82.4 197.4 83.6Q197 85 196.4 86.2Q195.6 87.6 194.6 88.4Q193.6 89.2 192 90Q190.2 90.8 189.8 91L189.4 91.2V70V48.8H179.6H170L168.4 49.6Q166.8 50.2 166.4 50.2Q166 50.2 166 31.6V13H170.4ZM142.6 13.4V40.8L142.4 68.2L141.8 69.6Q141.8 70 141.6 70.4Q141.4 70.8 141.3 71.1Q141.2 71.4 141.2 71.4Q141 71.6 143.8 71.2Q147 70.8 147.2 70.6H147.6V50.8V30.8H151.8H156V51.2Q156 71.6 155.8 73Q155.4 74.4 154.8 75.4Q154.2 76.6 152.8 77.8Q151.4 79 150 79.7Q148.6 80.4 148.2 80.4L147.6 80.6V77.6V74.4L146.8 74.6Q146.2 74.6 136.6 76Q127.2 77.4 126.8 78Q126.2 78.8 125.2 79.8Q124 80.8 122.4 81.6Q120.8 82.4 120.2 82.4H119.8V56.6L120 31H124L128.2 30.8V52Q128.2 73.2 128.4 73.4Q128.6 73.4 131.4 73Q132 73 132.7 72.9Q133.4 72.8 133.8 72.7Q134.2 72.6 134.2 72.6Q134.2 72.6 134.2 43V13.4H138.4ZM186.2 63.4V65.2V67H171.8L157.4 67.2V65.4Q157.4 63.6 157.6 63.4Q157.8 63.2 172 63.4ZM270.8 9.6V47.2Q270.8 84.8 270.3 86.3Q269.8 87.8 269 89.6Q268.2 91.4 267.4 92.4Q266.8 93.2 265.8 93.9Q264.8 94.6 263.6 94.6H262.2V52V9.6H266.6ZM282.2 34.2Q284 35 285.7 36.3Q287.4 37.6 289.8 40Q291.8 42 293.8 44.6Q295.8 47 296.8 48.6Q298.2 50.6 300 53.6Q301.8 56.6 303.6 60Q305.2 63.4 305.6 64.4L306 65.4H305.4Q305.2 65.4 299.2 66Q293.6 66.4 293.6 66.4Q293.4 66.2 292.6 63Q291.2 58.2 290.6 56.8Q289.6 53.6 288.6 50.8Q287.2 47.2 285.6 44.2Q284.2 41 283.1 39.3Q282 37.6 280.8 36.4L279.4 35L280 34.2Q280.4 33.4 280.6 33.4Q280.6 33.4 282.2 34.2ZM249.4 33.8V41.6Q249.4 49.4 249.1 51.8Q248.8 54.2 248.2 56.2Q247.6 58.2 246.6 60.4Q245.4 62.8 244.4 64.4Q243.4 66.2 241.8 68.1Q240.2 70 238.6 71.4Q236.8 72.6 235.4 73.6Q234 74.8 232 75.6Q230.2 76.8 230 76.8Q229.8 76.8 229.8 75V73.4L231 72.6Q232.2 71.8 233.5 70.6Q234.8 69.4 236 67.8Q237.2 66.2 238.2 64.6Q238.8 63 239.4 61.2Q240.2 59.2 240.4 57.8Q240.8 55.8 240.8 44.8V33.8H245ZM383 13.8Q383.6 15 384.6 16.8Q385.8 18.6 387.4 20.4Q388.8 22.2 391.4 24.8Q394.2 27.4 396.9 29.6Q399.6 31.8 403 34.2Q406.6 36.4 408.2 37.4Q410.2 38.6 410.2 38.6Q410.4 38.6 410.8 43.2Q411.2 47.8 411.1 47.9Q411 48 408.6 46.8Q406.2 45.4 403 43.2Q400 41.2 397.4 39.2Q395 37.2 392.8 35Q390.6 32.8 388.6 30.2Q386.6 27.4 385.8 26.2Q385 24.8 384.2 23Q383.2 21 382.6 19.8Q382.4 19.4 382.2 18.9Q382 18.4 381.9 18Q381.8 17.6 381.8 17.6Q381.6 16.8 381 18Q381 18.2 380.8 18.8Q380 20.8 379 22.6Q378.2 24.2 376.8 26Q375.4 28 373 30.2Q370.6 32.6 367.8 34.8Q365 37 362 38.6Q359.2 40.4 355 42.4Q350.4 44.8 346 46.4Q340.8 48.6 339.4 49.2Q337.4 50 337 50.2Q336.8 50.2 336.7 50.1Q336.6 50 336.6 49.6Q336.6 49 336.8 48.8Q337 48.6 338.2 48Q339.8 47.4 343 46Q346 44.4 348.8 42.8Q351.2 41.4 354 39.4Q356.4 37.8 359 35.6Q361.4 33.6 363.2 31.8Q364.6 30.2 366.2 28.2Q367.8 26 368.8 24.4Q369.8 22.8 371 20.6Q372 18.4 372.6 16.6Q373.2 14.4 373.4 13.8L373.6 13L377.6 11.4Q381.8 9.8 382.2 9.6Q382.4 9.6 382.4 11.2Q382.4 12.8 383 13.8ZM392.6 35.8 392.4 37.8V39.6L388.4 39.8H384.4L384.6 45.6V51.2L400.4 51.4H416.2V53.4V55.2H400.4H384.4V57.4Q384.4 59.4 384 61Q383.4 62.8 382.6 64Q381.8 65 381.6 65Q381.4 65 381.4 65.3Q381.4 65.6 388 65.6H394.6V64.6V63.8H398.6H402.6V74.6Q402.8 81 402.7 83.6Q402.6 86.2 402.4 87.4Q402 89.4 401.4 90.6Q400.8 91.8 399.9 92.7Q399 93.6 398.1 94.1Q397.2 94.6 395.8 94.6H394.6V91.8V89H380H365.4L364.6 90.4Q364 91.8 363.2 92.6Q362.6 93.4 361.1 94.1Q359.6 94.8 358.8 94.6H357.6V79.2V63.8H361.8H365.8V64.6V65.6H371H376V60.4V55.2H360.2H344.4V53.2V51.4H360.2H376V45.6V39.8H372.2L368.2 39.6V37.8L368 35.8H380.2ZM365.8 85.4H394.6V69.4H365.8Z"/></svg><span>白釉双瓶</span></header>
+<div class="pair">
+<label><input class="blind" type="radio" name="vessel" id="round" checked><span><img src="assets/object-gourd-bottle.webp" alt="白釉葫芦瓶"></span><b>葫芦瓶</b></label>
+<label><input class="blind" type="radio" name="vessel" id="long"><span><img src="assets/object-white-bottle.webp" alt="白釉长颈瓶"></span><b>长颈瓶</b></label>
+</div>
+</section>
+<div class="order">
+<div class="modes" role="group" aria-label="页面配色"><label><input type="radio" name="paper" id="sample-light" checked><span>浅色</span></label><label><input type="radio" name="paper" id="sample-dark" ><span>深色</span></label></div>
+<div class="offer" aria-live="polite">
+<div class="round"><h1 class="display">白釉葫芦瓶</h1><p>上小下大，两段圆腹在腰间收紧。想给矮柜添一件摆设，可以单独放这一只。</p><p class="price"><small>¥</small>268</p></div>
+<div class="long"><h1 class="display">白釉长颈瓶</h1><p>从瓶口到肩部是一段细长的弧线。留出两侧的空位，窄窗台上也能看清轮廓。</p><p class="price"><small>¥</small>218</p></div>
+</div>
+<label class="check"><input id="gift" type="checkbox">换成牛皮纸礼盒<span>加 ¥18</span></label>
+<p class="caption">默认用瓦楞纸盒单只装，含运费。</p>
+<div class="bill" aria-live="polite"><b>一只合计</b><span class="price"><small>¥</small><span class="round"><span class="plain">268</span><span class="gift">286</span></span><span class="long"><span class="plain">218</span><span class="gift">236</span></span></span></div>
+<details><summary class="btn btn-block"><span class="closed">核对选款与费用</span><span class="opened">收起明细</span></summary>
+<table class="table" aria-label="选款清单"><tbody>
+<tr><td><span class="round">葫芦瓶</span><span class="long">长颈瓶</span> × 1</td><td class="num">¥<span class="round">268</span><span class="long">218</span></td></tr>
+<tr><td><span class="plain">瓦楞纸盒</span><span class="gift">牛皮纸礼盒</span></td><td class="num">¥<span class="plain">0</span><span class="gift">18</span></td></tr><tr><td>运费</td><td class="num">¥0</td></tr></tbody></table></details>
+</div></main>
+<div class="guide" id="guide">
+<section class="notes" id="两种包装的到手价"><div><h2>两种包装的到手价</h2><p>每只加 18 元换礼盒，运费已含在价格里。</p></div>
+<table class="table"><thead><tr><th>器形</th><th class="num">普通装</th><th class="num">礼盒装</th></tr></thead><tbody><tr><td>葫芦瓶</td><td class="num">¥268</td><td class="num">¥286</td></tr><tr><td>长颈瓶</td><td class="num">¥218</td><td class="num">¥236</td></tr></tbody></table></section><section class="notes" id="拆箱前后"><div><h2>拆箱前后</h2><p>图中为器形示意，两只瓶子分别定价。陈列图不用于比较实物尺寸。</p></div>
+<div><details><summary>两只会一起寄来吗？</summary><p>一次只选一只。瓶名下方有短线的那只，就是清单里的款式。</p></details><details><summary>礼盒里有什么？</summary><p>内盒换成带纸托的牛皮纸礼盒，外层仍有运输箱。礼盒不增加瓶子数量。</p></details></div></section><section class="notes" id="从釉面到包装"><div><h2>从釉面到包装</h2><p>用实色托出浅釉，规格和小字移到米白区。橄榄色只作辅助。</p></div>
+<ul class="inks"><li><i style="background:var(--color-primary)"></i><span>陶土</span><code>--color-primary</code></li><li><i style="background:var(--color-sand)"></i><span>沙色</span><code>--color-sand</code></li><li><i style="background:var(--color-bg)"></i><span>米白</span><code>--color-bg</code></li><li><i style="background:var(--color-text)"></i><span>深赭</span><code>--color-text</code></li><li><i style="background:var(--color-muted)"></i><span>陶灰</span><code>--color-muted</code></li><li><i style="background:var(--color-accent)"></i><span>橄榄</span><code>--color-accent</code></li></ul></section><section class="notes" id="名签和价签"><div><h2>名签和价签</h2><p>标题只写釉色与器形，价格紧跟单件说明。礼盒另起一行，标明加价。</p></div>
+<div class="sizes"><div><span style="font-size:var(--text-3xl);font-family:var(--font-display)">白釉长颈瓶</span><code>--text-3xl <b>40px</b></code></div><div><span style="font-size:var(--text-2xl);font-family:var(--font-display)">¥218</span><code>--text-2xl <b>28px</b></code></div><div><span style="font-size:var(--text-md);font-family:var(--font-sans)">换成牛皮纸礼盒</span><code>--text-md <b>16px</b></code></div><div><span style="font-size:var(--text-sm);font-family:var(--font-sans)">单只装，含运费</span><code>--text-sm <b>14px</b></code></div></div></section>
+<footer class="credit"><span>陶土 Terracotta　适合小批量器物选款和费用核对。</span><a href="#top">回到页首 ↑</a></footer>
+</div>
+<section class="catalog-index" id="examples" aria-label="组件写法">
+<h2>店铺组件</h2>
+<p>展开查看组件的静态示例。示例中的操作和数据仅用于对照样式。</p>
+<svg aria-hidden="true" class="sym">
+<symbol fill="none" id="spec-i-bag" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"></path><path d="M9 10V7a3 3 0 0 1 6 0v3"></path></symbol>
+<symbol fill="none" id="spec-i-heart" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></symbol>
+<symbol fill="none" id="spec-i-search" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4-4"></path></symbol>
+<symbol fill="none" id="spec-i-arrow" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+<symbol fill="none" id="spec-i-left" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></symbol>
+<symbol fill="none" id="spec-i-right" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></symbol>
+<symbol fill="none" id="spec-i-x" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol>
+<symbol fill="none" id="spec-i-leaf" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"></path><path d="M5 19 14 10"></path></symbol>
+<symbol fill="none" id="spec-i-hand" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11M11 10V5a1.5 1.5 0 0 1 3 0v6M14 10V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L3.6 14a1.5 1.5 0 0 1 2.4-1.8L8 14"></path></symbol>
+<symbol fill="none" id="spec-i-truck" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></symbol>
+<symbol fill="none" id="spec-i-ok" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12.3 2.4 2.4 4.8-5"></path></symbol>
+<symbol fill="none" id="spec-i-info" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></symbol>
+<symbol fill="none" id="spec-i-warn" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path><path d="M12 10v4M12 17v.5"></path></symbol>
+<symbol fill="none" id="spec-i-err" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m9 9 6 6M15 9l-6 6"></path></symbol>
+<symbol fill="currentColor" id="spec-i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"></path></symbol>
+<symbol fill="none" id="spec-i-user" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"></circle><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"></path></symbol>
+<symbol fill="none" id="spec-i-box" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 8 12 4l8 4v8l-8 4-8-4z"></path><path d="m4 8 8 4 8-4M12 12v8"></path></symbol>
+<symbol fill="none" id="spec-i-pin" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></symbol>
+<symbol fill="none" id="spec-i-gift" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="11" rx="1" width="16" x="4" y="9"></rect><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-3.5-5-1.3S10 9 12 9c2 0 5 .9 5-1.3S13.5 6 12 9"></path></symbol>
+</svg><details class="catalog-item" id="pattern-1" name="patterns">
+<summary><b>商品陈列</b><span>两件器物并排时，对照普通商品与推荐商品的写法。</span></summary>
+<div class="example-frame"><div class="example-body">
+<div class="grid-3">
+<article class="card">
+<a aria-label="白釉葫芦瓶" class="card-media" href="#examples" inert=""><img alt="" src="assets/object-gourd-bottle.webp"/></a>
+<div class="row" style="justify-content:space-between"><h3 class="card-title">白釉葫芦瓶</h3><span class="price">¥268</span></div>
+<p class="card-meta">双腹，单只装</p>
+<div class="card-footer"><span class="row" style="gap:6px"><span class="dot dot-success"></span><span class="caption">有货</span></span><button class="btn btn-secondary btn-sm" inert="">加入购物袋</button></div>
+</article>
+<article class="card card-raised">
+<a aria-label="白釉长颈瓶" class="card-media" href="#examples" inert=""><img alt="" src="assets/object-white-bottle.webp"/></a>
+<div class="row" style="justify-content:space-between"><h3 class="card-title">白釉长颈瓶</h3><span class="price">¥218</span></div>
+<p class="card-meta">细颈，单只装</p>
+<div class="card-footer"><span class="tag tag-primary">本周推荐</span><button class="btn btn-sm" inert="">加入购物袋</button></div>
+</article>
 
-<header class="top">
-  <a class="mark" href="#top" id="top">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#AE4F3B"/><path d="M12 9h8c-.6 2-.8 3.4-.8 4.6 4.8 1.8 6.4 6.2 5.2 10.2-.8 2.4-2.4 3.4-4.2 3.4h-8.4c-1.8 0-3.4-1-4.2-3.4-1.2-4 .4-8.4 5.2-10.2 0-1.2-.2-2.6-.8-4.6z" fill="#F9F5EF"/><path d="M8.6 18.4c4.4 1.4 10.4 1.4 14.8 0" stroke="#626B33" stroke-width="1.6" fill="none"/></svg>
-    陶土 Terracotta<em>设计系统 1.0</em>
-  </a>
-  <nav class="toc" aria-label="目录">
-    <a href="#color">颜色</a><a href="#type">字体</a><a href="#space">间距</a><a href="#buttons">按钮</a><a href="#forms">表单</a><a href="#tags">标签</a><a href="#cards">卡片</a><a href="#table">表格</a><a href="#feedback">提示</a><a href="#navs">导航</a><a href="#modal">弹窗</a><a href="#avatar">头像</a><a href="#empty">空状态</a>
-  </nav>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <p class="overline">设计系统 · 生活方式品牌</p>
-      <h1 class="display">陶土</h1>
-      <span class="latin">Terracotta</span>
-      <p class="lead">陶土橙、米白和一点橄榄绿。衬线标题配无衬线正文，圆角像手捏过的边，阴影带着窑火的暖。给器物、家居、茶与香、手作小店用。</p>
-      <div class="hero-cta"><a class="btn btn-lg" href="#cards">看组件<svg><use href="#i-arrow"/></svg></a><a class="btn btn-secondary btn-lg" href="#color">配色与字体</a></div>
-      <dl class="specs">
-        <dt>标题</dt><dt>圆角</dt><dt>正文对比</dt>
-        <dd>衬线 · 宋体</dd><dd>6 / 10 / 14</dd><dd>14.4 : 1</dd>
-      </dl>
-    </div>
-    <div class="shop" aria-label="组件组合示例">
-      <article class="card card-raised">
-        <a class="card-media" href="#cards" aria-label="灰釉粗陶花器"><svg><use href="#vase"/></svg></a>
-        <div class="row" style="gap:6px;margin-bottom:var(--space-3)"><span class="tag tag-accent"><svg><use href="#i-hand"/></svg>手作</span><span class="tag tag-primary">限量 30 件</span></div>
-        <h3 class="card-title">灰釉粗陶花器</h3>
-        <p class="card-meta">手工拉坯 · 高 18 cm · 景德镇窑口</p>
-        <div class="card-footer"><span class="price"><small>¥</small>168</span><a class="btn btn-sm" href="#forms"><svg><use href="#i-bag"/></svg>加入购物袋</a></div>
-      </article>
-      <div class="stack">
-        <div class="card">
-          <p class="overline">季节来信</p>
-          <h3 class="h3" style="margin:var(--space-2) 0 var(--space-2)">冬天的第一窑，先告诉你</h3>
-          <p class="caption" style="margin-bottom:var(--space-4)">每月一封，新品、窑烧排期和工坊开放日。</p>
-          <div class="input-group"><input class="input" placeholder="邮箱地址" aria-label="邮箱地址"><button class="btn btn-icon" aria-label="订阅"><svg><use href="#i-arrow"/></svg></button></div>
-        </div>
-        <div class="card card-quiet">
-          <div class="rating" aria-label="5 星"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
-          <p class="quote">“釉色比照片里更温柔，插一枝干芦苇就很好看。”</p>
-          <div class="who"><span class="avatar avatar-sm avatar-primary">宋</span><span class="caption">宋晚晴 · 已购 3 次</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="color">
-    <div class="sec-head"><span class="sec-no">01</span><h2 class="h1">颜色</h2><p>大面积是米白和纸白，陶土只落在要点的地方，橄榄绿是一点点自然的气息。</p></div>
-    <div class="tiles">
-      <figure class="tile big"><i style="background:var(--color-primary);color:var(--color-primary-ink)">陶土<small>白字 5.3 : 1</small></i><figcaption><b>主色 primary</b><code class="v">--color-primary</code><span>#AE4F3B · 主按钮、选中、价格强调</span></figcaption></figure>
-      <div class="tile-col">
-        <figure class="tile"><i style="background:var(--color-primary-hover);color:var(--color-primary-ink)">深陶<small>6.9 : 1</small></i><figcaption><b>primary-hover</b><span>#923F2E · 悬停、浅底上的字</span></figcaption></figure>
-        <figure class="tile"><i style="background:var(--color-primary-soft);color:var(--color-primary-hover)">浅陶<small>6.0 : 1</small></i><figcaption><b>primary-soft</b><span>#F7E6DD · 标签、选中底</span></figcaption></figure>
-      </div>
-      <div class="tile-col">
-        <figure class="tile"><i style="background:var(--color-accent);color:#FFFFFF">橄榄<small>5.7 : 1</small></i><figcaption><b>点缀 accent</b><span>#626B33 · 手作、有机、自然</span></figcaption></figure>
-        <figure class="tile"><i style="background:var(--color-accent-soft);color:var(--color-accent)">浅橄榄<small>4.9 : 1</small></i><figcaption><b>accent-soft</b><span>#ECEDDB</span></figcaption></figure>
-      </div>
-      <div class="tile-col">
-        <figure class="tile"><i style="background:var(--color-text);color:var(--color-bg)">深赭<small>14.4 : 1</small></i><figcaption><b>正文 text</b><span>#2B201B</span></figcaption></figure>
-        <figure class="tile"><i style="background:var(--color-muted);color:var(--color-bg)">陶灰<small>5.9 : 1</small></i><figcaption><b>次要 muted</b><span>#6B5A50</span></figcaption></figure>
-      </div>
-    </div>
-    <div class="tiles-2">
-      <figure class="tile"><i style="background:var(--color-bg)"></i><figcaption><b>米白 bg</b><span>#F9F5EF</span></figcaption></figure>
-      <figure class="tile"><i style="background:var(--color-surface)"></i><figcaption><b>纸白 surface</b><span>#FFFDFA</span></figcaption></figure>
-      <figure class="tile"><i style="background:var(--color-surface-2)"></i><figcaption><b>浅沙 surface-2</b><span>#F2EBE1</span></figcaption></figure>
-      <figure class="tile"><i style="background:var(--color-sand)"></i><figcaption><b>沙 sand</b><span>#E9DCCB · 商品图底</span></figcaption></figure>
-      <figure class="tile"><i style="background:var(--color-line)"></i><figcaption><b>线 line</b><span>#E8DED1</span></figcaption></figure>
-      <figure class="tile"><i style="background:var(--color-line-strong)"></i><figcaption><b>控件边</b><span>#CBB9A6</span></figcaption></figure>
-    </div>
-    <p class="sub">状态色：浅底配深字</p>
-    <div class="row" style="gap:var(--space-3)">
-      <span class="tag tag-success" style="height:32px;padding:0 16px">成功 #2A7049 · 5.1 : 1</span>
-      <span class="tag tag-warning" style="height:32px;padding:0 16px">提醒 #8C5A0B · 5.0 : 1</span>
-      <span class="tag tag-danger" style="height:32px;padding:0 16px">错误 酒红 #A2303F · 5.6 : 1</span>
-      <span class="tag" style="height:32px;padding:0 16px;background:var(--color-info-soft);color:var(--color-info)">信息 #3D6680 · 5.1 : 1</span>
-    </div>
-    <div class="rules">
-      <div class="rule do"><svg><use href="#i-ok"/></svg><p><b>错误用酒红，不用陶土</b>：主色本身偏红，报错一律用 danger，才分得清「点这里」和「出问题了」。</p></div>
-      <div class="rule dont"><svg><use href="#i-err"/></svg><p><b>别把沙色当底放小字</b>：sand 是商品图、大色块用的，正文放在 bg / surface 上。</p></div>
-    </div>
-  </section>
-
-  <section class="sec" id="type">
-    <div class="sec-head"><span class="sec-no">02</span><h2 class="h1">字体</h2><p>标题用衬线（拉丁字母 Iowan，中文宋体），常规字重、靠字号撑场；正文用系统无衬线，行高 1.65。</p></div>
-    <div class="grid-2" style="grid-template-columns:1.1fr 1fr;align-items:start">
-      <div class="panel">
-        <p class="type-big">慢慢做，<br>好好用。</p>
-        <p class="lead">一只杯子从揉泥到出窑要二十一天。我们把这段时间留在釉色里，也留在你每天的第一杯茶里。</p>
-        <div class="pair">
-          <div><b>器物 Vessel</b><span class="caption">--font-display · 衬线 400</span></div>
-          <div><b class="sans">器物 Vessel</b><span class="caption">--font-sans · 无衬线 500</span></div>
-        </div>
-      </div>
-      <div class="panel" style="padding-top:var(--space-3);padding-bottom:var(--space-3)">
-        <div class="scale-row"><code>4xl · 56 衬线</code><span class="display" style="font-size:var(--text-4xl)">秋日窑火</span></div>
-        <div class="scale-row"><code>3xl · 40 衬线</code><span class="h1">新品系列</span></div>
-        <div class="scale-row"><code>2xl · 28 衬线</code><span class="h2">工坊的故事</span></div>
-        <div class="scale-row"><code>xl · 22 衬线</code><span style="font:var(--weight-display) var(--text-xl)/1.3 var(--font-display)">价格 ¥168</span></div>
-        <div class="scale-row"><code>lg · 18 衬线 600</code><span class="h3">卡片标题</span></div>
-        <div class="scale-row"><code>md · 16 正文</code><span class="body">每一件都略有不同。</span></div>
-        <div class="scale-row"><code>sm · 14 说明</code><span class="caption">高 18 cm · 口径 6 cm</span></div>
-        <div class="scale-row"><code>xs · 12 标签</code><span class="overline">New arrival · 新到</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="space">
-    <div class="sec-head"><span class="sec-no">03</span><h2 class="h1">间距、圆角、阴影</h2><p>4 / 8 的倍数，留白比工具类产品多一档；圆角中等，阴影是暖棕色的。</p></div>
-    <div class="grid-3">
-      <div class="panel">
-        <p class="sub">间距</p>
-        <div class="spaces">
-          <div class="space"><code>--space-1</code><span>4</span><i style="width:4px"></i></div>
-          <div class="space"><code>--space-2</code><span>8</span><i style="width:8px"></i></div>
-          <div class="space"><code>--space-3</code><span>12</span><i style="width:12px"></i></div>
-          <div class="space"><code>--space-4</code><span>16</span><i style="width:16px"></i></div>
-          <div class="space"><code>--space-5</code><span>24</span><i style="width:24px"></i></div>
-          <div class="space"><code>--space-6</code><span>32</span><i style="width:32px"></i></div>
-          <div class="space"><code>--space-7</code><span>48</span><i style="width:48px"></i></div>
-          <div class="space"><code>--space-8</code><span>64</span><i style="width:64px"></i></div>
-        </div>
-      </div>
-      <div class="panel">
-        <p class="sub">圆角</p>
-        <div class="radii">
-          <div><i style="border-radius:var(--radius-sm)"></i>sm 6 · 小图</div>
-          <div><i style="border-radius:var(--radius-md)"></i>md 10 · 按钮</div>
-          <div><i style="border-radius:var(--radius-lg)"></i>lg 14 · 卡片</div>
-          <div><i style="border-radius:var(--radius-xl)"></i>xl 20 · 弹窗</div>
-          <div><i style="border-radius:var(--radius-full)"></i>full · 标签</div>
-        </div>
-      </div>
-      <div class="panel panel-sand">
-        <p class="sub">阴影</p>
-        <div class="shadows" style="grid-template-columns:1fr">
-          <div style="box-shadow:var(--shadow-sm);height:56px">--shadow-sm 按钮</div>
-          <div style="box-shadow:var(--shadow-md);height:56px">--shadow-md 悬浮卡片</div>
-          <div style="box-shadow:var(--shadow-lg);height:56px">--shadow-lg 弹窗</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="buttons">
-    <div class="sec-head"><span class="sec-no">04</span><h2 class="h1">按钮</h2><p>默认 44 高；主按钮实心陶土，次按钮细描边，文字按钮带下划线，像杂志里的「阅读全文」。</p></div>
-    <div class="panel">
-      <div class="matrix">
-        <span></span><span class="h">主 .btn</span><span class="h">次 .btn-secondary</span><span class="h">文字 .btn-ghost</span><span class="h">危险 .btn-danger</span>
-        <span class="h">lg · 52</span>
-        <span><button class="btn btn-lg">立即购买</button></span>
-        <span><button class="btn btn-secondary btn-lg">预约到店</button></span>
-        <span><button class="btn btn-ghost btn-lg">阅读全文</button></span>
-        <span><button class="btn btn-danger btn-lg">取消订单</button></span>
-        <span class="h">md · 44</span>
-        <span><button class="btn"><svg><use href="#i-bag"/></svg>加入购物袋</button></span>
-        <span><button class="btn btn-secondary"><svg><use href="#i-heart"/></svg>收藏</button></span>
-        <span><button class="btn btn-ghost">查看工艺<svg><use href="#i-arrow"/></svg></button></span>
-        <span><button class="btn btn-danger btn-secondary">移出购物袋</button></span>
-        <span class="h">sm · 36</span>
-        <span><button class="btn btn-sm">选好了</button></span>
-        <span><button class="btn btn-secondary btn-sm">换个颜色</button></span>
-        <span><button class="btn btn-ghost btn-sm">尺寸说明</button></span>
-        <span><button class="btn btn-danger btn-sm">删除</button></span>
-        <span class="h">禁用</span>
-        <span><button class="btn" disabled>已售罄</button></span>
-        <span><button class="btn btn-secondary" disabled>预约已满</button></span>
-        <span><button class="btn btn-ghost" disabled>阅读全文</button></span>
-        <span><button class="btn btn-danger" disabled>取消订单</button></span>
-      </div>
-      <div class="row" style="margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid var(--color-line);gap:var(--space-4)">
-        <span class="caption" style="width:96px">图标 / 状态</span>
-        <button class="btn btn-secondary btn-icon" aria-label="收藏"><svg><use href="#i-heart"/></svg></button>
-        <button class="btn btn-icon" aria-label="购物袋"><svg><use href="#i-bag"/></svg></button>
-        <button class="btn is-hover">悬停</button>
-        <button class="btn btn-secondary" style="box-shadow:var(--ring)">键盘焦点</button>
-        <button class="btn btn-block" style="width:240px"><svg><use href="#i-bag"/></svg>结算 · ¥ 412</button>
-      </div>
-    </div>
-    <div class="rules">
-      <div class="rule do"><svg><use href="#i-ok"/></svg><p><b>一屏一个陶土按钮</b>：商品页是「加入购物袋」，结算页是「去付款」。其他都用描边或文字按钮。</p></div>
-      <div class="rule dont"><svg><use href="#i-err"/></svg><p><b>别做胶囊形主按钮</b>：按钮是 10 圆角的方块；全圆只留给标签、图标按钮和分页。</p></div>
-    </div>
-  </section>
-
-  <section class="sec" id="forms">
-    <div class="sec-head"><span class="sec-no">05</span><h2 class="h1">表单</h2><p>44 高、纸白底、1px 暖灰边；聚焦时陶土边加一圈浅光。说明在下面，出错时一句话说怎么改。</p></div>
-    <div class="grid-2" style="grid-template-columns:1.3fr 1fr;align-items:start">
-      <div class="panel">
-        <div class="form">
-          <div class="field"><label class="label" for="t1">收件人称呼</label><input class="input" id="t1" value="宋小姐"></div>
-          <div class="field"><label class="label" for="t2">配送城市</label><select class="select" id="t2"><option>杭州</option><option>上海</option><option>成都</option></select></div>
-          <div class="field"><label class="label" for="t3">杯底刻字<span class="opt">选填</span></label><input class="input is-focus" id="t3" value="给阿禾"><p class="hint">最多 6 个字，刻在杯底，不能退换</p></div>
-          <div class="field"><label class="label" for="t4">优惠码</label><div class="input-group"><input class="input" id="t4" value="AUTUMN" aria-invalid="true"><button class="btn btn-secondary">使用</button></div><p class="hint is-error">这个优惠码 11 月 1 日已过期</p></div>
-          <div class="field full"><label class="label" for="t5">礼物卡片留言</label><textarea class="textarea" id="t5">愿新的一年，每天都有一杯热茶。</textarea></div>
-          <div class="field full">
-            <span class="label">配送方式</span>
-            <div class="grid-2" style="gap:var(--space-3)">
-              <label class="choice"><input type="radio" name="ship" checked><span><b style="font-weight:500">普通快递</b><br><span class="caption">3–5 天 · 满 299 包邮</span></span></label>
-              <label class="choice"><input type="radio" name="ship"><span><b style="font-weight:500">门店自提</b><br><span class="caption">工坊开放日可取</span></span></label>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="panel">
-        <span class="label">包装</span>
-        <div class="opts" style="margin:var(--space-3) 0 var(--space-5)">
-          <label class="check"><input type="checkbox" checked>亚麻布袋包装</label>
-          <label class="check"><input type="checkbox" checked>附手写卡片</label>
-          <label class="check"><input type="checkbox">隐藏价格标签</label>
-          <label class="check"><input type="checkbox" disabled>木箱包装（这件不支持）</label>
-        </div>
-        <span class="label">釉色</span>
-        <div class="opts" style="margin:var(--space-3) 0 var(--space-5)">
-          <label class="radio"><input type="radio" name="glaze" checked>灰釉</label>
-          <label class="radio"><input type="radio" name="glaze">赭石</label>
-          <label class="radio"><input type="radio" name="glaze">素烧</label>
-        </div>
-        <div class="opts" style="gap:var(--space-3)">
-          <label class="switch"><input type="checkbox" role="switch" checked>礼物模式</label>
-          <label class="switch"><input type="checkbox" role="switch">到货前提醒我</label>
-        </div>
-        <div class="row" style="margin-top:var(--space-5);justify-content:space-between"><span class="label">数量</span><div class="stepper"><button aria-label="减一" disabled>−</button><span>1</span><button aria-label="加一">+</button></div></div>
-      </div>
-    </div>
-    <div class="rules">
-      <div class="rule do"><svg><use href="#i-ok"/></svg><p><b>选规格用选项卡片</b>：配送方式、尺寸这类二三选一的，用 .choice 把说明一起放进去。</p></div>
-      <div class="rule dont"><svg><use href="#i-err"/></svg><p><b>别把整个表单塞进一行两列以上</b>：生活方式的表单要松，最多两列。</p></div>
-    </div>
-  </section>
-
-  <section class="sec" id="tags">
-    <div class="sec-head"><span class="sec-no">06</span><h2 class="h1">标签与状态</h2><p>标签是全圆的小胶囊，字距放宽一点；橄榄色留给「手作」「有机」这类和自然有关的词。</p></div>
-    <div class="grid-2">
-      <div class="panel">
-        <p class="sub">商品标签</p>
-        <div class="row"><span class="tag tag-accent"><svg><use href="#i-leaf"/></svg>植物染</span><span class="tag tag-accent"><svg><use href="#i-hand"/></svg>手作</span><span class="tag tag-primary">新到</span><span class="tag tag-solid">限量</span><span class="tag">陶瓷</span><span class="tag tag-outline">高 18 cm</span></div>
-        <p class="sub">订单状态</p>
-        <div class="row"><span class="tag tag-warning">待发货</span><span class="tag tag-primary">运输中</span><span class="tag tag-success">已签收</span><span class="tag tag-danger">已退款</span></div>
-      </div>
-      <div class="panel">
-        <p class="sub">角标、状态点、评分</p>
-        <div class="row" style="gap:var(--space-6)">
-          <span class="row" style="gap:var(--space-2)"><svg width="22" height="22"><use href="#i-bag"/></svg><span class="badge">2</span></span>
-          <span class="row" style="gap:var(--space-2)">消息<span class="badge badge-muted">12</span></span>
-          <span class="row" style="gap:var(--space-2)"><span class="dot dot-success"></span>有货</span>
-          <span class="row" style="gap:var(--space-2)"><span class="dot dot-warning"></span>仅剩 3 件</span>
-          <span class="row" style="gap:var(--space-2)"><span class="dot"></span>售罄</span>
-        </div>
-        <p class="sub">进度</p>
-        <div style="display:grid;gap:var(--space-3)">
-          <div><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="caption">冬季窑 · 已预订</span><span class="caption">64 / 80</span></div><div class="progress"><i style="width:80%"></i></div></div>
-          <div class="row" style="gap:var(--space-3)"><span class="rating" aria-label="4 星"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg></span><span class="caption">4.8 · 126 条评价</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="cards">
-    <div class="sec-head"><span class="sec-no">07</span><h2 class="h1">卡片</h2><p>商品卡：上面一张沙色底的图，下面衬线标题和价格。平时只有细边，悬浮、重点推荐时才用暖阴影。</p></div>
-    <div class="grid-3">
-      <article class="card">
-        <a class="card-media" href="#cards" aria-label="燕麦釉马克杯"><svg><use href="#mug"/></svg></a>
-        <div class="row" style="justify-content:space-between"><h3 class="card-title">燕麦釉马克杯</h3><span class="price"><small>¥</small>98</span></div>
-        <p class="card-meta">320 ml · 可进洗碗机</p>
-        <div class="card-footer"><span class="row" style="gap:6px"><span class="dot dot-success"></span><span class="caption">有货</span></span><button class="btn btn-secondary btn-sm">加入购物袋</button></div>
-      </article>
-      <article class="card card-raised">
-        <a class="card-media" href="#cards" aria-label="雪松香薰蜡烛"><svg><use href="#candle"/></svg></a>
-        <div class="row" style="justify-content:space-between"><h3 class="card-title">雪松香薰蜡烛</h3><span class="price"><small>¥</small>128<s>¥158</s></span></div>
-        <p class="card-meta">燃烧约 40 小时 · 大豆蜡</p>
-        <div class="card-footer"><span class="tag tag-primary">本周推荐</span><button class="btn btn-sm">加入购物袋</button></div>
-      </article>
-      <article class="card">
-        <a class="card-media" href="#cards" aria-label="亚麻十字绣桌旗"><svg><use href="#cloth"/></svg></a>
-        <div class="row" style="justify-content:space-between"><h3 class="card-title">亚麻十字绣桌旗</h3><span class="price"><small>¥</small>186</span></div>
-        <p class="card-meta">40 × 180 cm · 植物染</p>
-        <div class="card-footer"><span class="row" style="gap:6px"><span class="dot dot-warning"></span><span class="caption">仅剩 3 件</span></span><button class="btn btn-secondary btn-sm">加入购物袋</button></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="sec" id="table">
-    <div class="sec-head"><span class="sec-no">08</span><h2 class="h1">表格</h2><p>表头小字、字距放宽、没有底色；行高 56，只有横线。金额右对齐、等宽。</p></div>
-    <div class="table-wrap">
-      <table class="table">
-        <thead><tr><th>订单</th><th>商品</th><th>下单日期</th><th>状态</th><th class="num">金额</th><th></th></tr></thead>
-        <tbody>
-          <tr><td class="muted">TC-24117</td><td><div class="item"><span class="thumb"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#vase"/></svg></span><div><p>灰釉粗陶花器</p><p class="caption">灰釉 · ×1</p></div></div></td><td>11 月 6 日</td><td><span class="tag tag-primary">运输中</span></td><td class="num">¥168.00</td><td class="num"><a class="btn btn-ghost btn-sm" href="#table">查看</a></td></tr>
-          <tr><td class="muted">TC-24093</td><td><div class="item"><span class="thumb"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#mug"/></svg></span><div><p>燕麦釉马克杯</p><p class="caption">燕麦 · ×2</p></div></div></td><td>11 月 2 日</td><td><span class="tag tag-success">已签收</span></td><td class="num">¥196.00</td><td class="num"><a class="btn btn-ghost btn-sm" href="#table">再买一次</a></td></tr>
-          <tr><td class="muted">TC-23980</td><td><div class="item"><span class="thumb"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#candle"/></svg></span><div><p>雪松香薰蜡烛</p><p class="caption">200 g · ×1</p></div></div></td><td>10 月 27 日</td><td><span class="tag tag-warning">待发货</span></td><td class="num">¥128.00</td><td class="num"><a class="btn btn-ghost btn-sm" href="#table">修改</a></td></tr>
-          <tr><td class="muted">TC-23871</td><td><div class="item"><span class="thumb"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#cloth"/></svg></span><div><p>亚麻十字绣桌旗</p><p class="caption">40 × 180 · ×1</p></div></div></td><td>10 月 19 日</td><td><span class="tag tag-danger">已退款</span></td><td class="num muted">¥186.00</td><td class="num"><a class="btn btn-ghost btn-sm" href="#table">详情</a></td></tr>
-        </tbody>
-      </table>
-      <div class="table-foot"><span>共 12 笔订单</span><nav class="pagination" aria-label="分页"><a href="#table" aria-label="上一页"><svg width="16" height="16"><use href="#i-left"/></svg></a><a href="#table" aria-current="page">1</a><a href="#table">2</a><a href="#table">3</a><a href="#table" aria-label="下一页"><svg width="16" height="16"><use href="#i-right"/></svg></a></nav></div>
-    </div>
-  </section>
-
-  <section class="sec" id="feedback">
-    <div class="sec-head"><span class="sec-no">09</span><h2 class="h1">提示条与轻提示</h2><p>提示条是没有边框的浅色块；轻提示是底部居中的深赭色胶囊，2–3 秒后消失。</p></div>
-    <div class="banner" style="border-radius:var(--radius-md);margin-bottom:var(--space-4)"><svg width="18" height="18"><use href="#i-truck"/></svg>立冬前下单，12 月 1 日前到家 · 满 299 包邮 <a href="#feedback">看配送说明</a></div>
-    <div class="grid-2" style="grid-template-columns:1.3fr 1fr;align-items:start">
-      <div style="display:grid;gap:var(--space-3)">
-        <div class="alert" role="status"><svg><use href="#i-info"/></svg><p class="alert-title">冬季窑 12 月 8 日开窑</p><p class="alert-text">现在预订的花器会在开窑后 3 天内发出。</p></div>
-        <div class="alert alert-success" role="status"><svg><use href="#i-ok"/></svg><p class="alert-title">包裹已经出发</p><p class="alert-text">预计 11 月 9 日送到，签收前会再提醒你一次。</p></div>
-        <div class="alert alert-warning" role="status"><svg><use href="#i-warn"/></svg><p class="alert-title">赭石釉只剩 3 件</p><p class="alert-text">手工烧制，这一窑卖完要等到明年春天。</p><a class="btn btn-secondary btn-sm alert-action" href="#cards">先留一件</a></div>
-        <div class="alert alert-danger" role="alert"><svg><use href="#i-err"/></svg><p class="alert-title">地址不完整，暂时没法发货</p><p class="alert-text">补上门牌号，我们今天就能寄出。</p><a class="btn btn-secondary btn-sm alert-action" href="#forms">去补充</a></div>
-      </div>
-      <div class="toasts">
-        <p class="caption">轻提示 <code class="v">.toast</code></p>
-        <div class="toast" role="status"><svg><use href="#i-ok"/></svg>已加入购物袋<a class="btn btn-ghost btn-sm" href="#forms">去结算</a></div>
-        <div class="toast" role="status"><svg><use href="#i-heart"/></svg>收进了「我的收藏」</div>
-        <div class="toast toast-danger" role="alert"><svg><use href="#i-err"/></svg>网络有点慢，再试一次<a class="btn btn-ghost btn-sm" href="#feedback">重试</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="navs">
-    <div class="sec-head"><span class="sec-no">10</span><h2 class="h1">标签页与导航</h2><p>顶栏 64 高，衬线的店名在左；标签页是细下划线，分段控件是全圆的沙色槽。</p></div>
-    <div class="table-wrap" style="overflow:hidden">
-      <div class="navbar">
-        <a class="brand" href="#navs"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#AE4F3B"/><path d="M12 9h8c-.6 2-.8 3.4-.8 4.6 4.8 1.8 6.4 6.2 5.2 10.2-.8 2.4-2.4 3.4-4.2 3.4h-8.4c-1.8 0-3.4-1-4.2-3.4-1.2-4 .4-8.4 5.2-10.2 0-1.2-.2-2.6-.8-4.6z" fill="#F9F5EF"/></svg>窑边小铺</a>
-        <nav class="links" aria-label="主导航"><a href="#navs" aria-current="page">新品</a><a href="#navs">器物</a><a href="#navs">织物</a><a href="#navs">香与茶</a><a href="#navs">工坊</a></nav>
-        <span class="spacer"></span>
-        <a class="btn btn-ghost btn-icon" href="#navs" aria-label="搜索" style="text-decoration:none"><svg><use href="#i-search"/></svg></a>
-        <a class="btn btn-ghost btn-icon" href="#navs" aria-label="我的" style="text-decoration:none"><svg><use href="#i-user"/></svg></a>
-        <a class="btn btn-secondary btn-sm" href="#navs"><svg><use href="#i-bag"/></svg>购物袋<span class="badge">2</span></a>
-      </div>
-      <div style="padding:var(--space-5) var(--space-6) var(--space-6)">
-        <nav class="breadcrumb" aria-label="位置"><a href="#navs">首页</a><span>/</span><a href="#navs">器物</a><span>/</span><span aria-current="page">灰釉粗陶花器</span></nav>
-        <div class="tabs" role="tablist" style="margin-top:var(--space-4)">
-          <a class="tab" role="tab" aria-selected="true" href="#navs">商品详情</a>
-          <a class="tab" role="tab" href="#navs">工艺与保养</a>
-          <a class="tab" role="tab" href="#navs">评价<span class="badge badge-muted">126</span></a>
-          <a class="tab" role="tab" href="#navs">配送与退换</a>
-        </div>
-        <div class="row" style="margin-top:var(--space-5);justify-content:space-between">
-          <div class="segmented" role="tablist"><a class="tab" role="tab" aria-selected="true" href="#navs">全部</a><a class="tab" role="tab" href="#navs">花器</a><a class="tab" role="tab" href="#navs">杯盘</a><a class="tab" role="tab" href="#navs">织物</a></div>
-          <nav class="pagination" aria-label="分页"><a href="#navs" aria-label="上一页"><svg width="16" height="16"><use href="#i-left"/></svg></a><a href="#navs">1</a><a href="#navs" aria-current="page">2</a><a href="#navs">3</a><a href="#navs" aria-label="下一页"><svg width="16" height="16"><use href="#i-right"/></svg></a></nav>
-        </div>
-      </div>
-    </div>
-    <div class="grid-2" style="grid-template-columns:280px 1fr;margin-top:var(--space-5)">
-      <div class="panel" style="padding:var(--space-4)">
-        <nav class="nav" aria-label="我的账户">
-          <a class="nav-item" href="#navs" aria-current="page"><svg><use href="#i-box"/></svg>我的订单<span class="badge">1</span></a>
-          <a class="nav-item" href="#navs"><svg><use href="#i-heart"/></svg>收藏</a>
-          <a class="nav-item" href="#navs"><svg><use href="#i-pin"/></svg>收货地址</a>
-          <a class="nav-item" href="#navs"><svg><use href="#i-gift"/></svg>礼品卡</a>
-        </nav>
-      </div>
-      <div class="panel">
-        <div class="row" style="justify-content:space-between;margin-bottom:var(--space-4)">
-          <div><p class="caption">订单 TC-24117 · 11 月 6 日</p><p class="h2" style="margin-top:4px">在路上了，后天到</p></div>
-          <span class="tag tag-primary">运输中</span>
-        </div>
-        <div class="progress" style="margin-bottom:var(--space-3)"><i style="width:66%"></i></div>
-        <div class="steps"><span class="done">已下单</span><span class="done">出窑打包</span><span class="now">运输中</span><span>签收</span></div>
-        <div class="card-footer"><div class="item"><span class="thumb"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#vase"/></svg></span><div><p>灰釉粗陶花器</p><p class="caption">灰釉 · 高 18 cm · ×1</p></div></div><a class="btn btn-secondary btn-sm" href="#table">物流详情</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="modal">
-    <div class="sec-head"><span class="sec-no">11</span><h2 class="h1">弹窗</h2><p>20 圆角、32 内边距、衬线标题。只问一件事，按钮写清后果。</p></div>
-    <div class="stage">
-      <div class="ghost" aria-hidden="true"><i></i><div><i style="width:40%"></i><i style="width:80%;height:28px"></i><i></i><i style="width:90%"></i><i style="width:60%"></i><i style="width:50%;height:44px;margin-top:16px;border-radius:10px"></i></div></div>
-      <div class="modal-scrim">
-        <div class="modal" role="dialog" aria-labelledby="m1">
-          <div class="modal-header"><h3 class="modal-title" id="m1">把它移出购物袋？</h3><button class="btn btn-ghost btn-icon btn-sm" aria-label="关闭" style="text-decoration:none"><svg><use href="#i-x"/></svg></button></div>
-          <div class="modal-body">
-            <div class="item" style="margin-bottom:var(--space-4)"><span class="thumb"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#vase"/></svg></span><div><p>灰釉粗陶花器</p><p class="caption">限量 30 件，移出后不再为你保留</p></div></div>
-            <label class="check"><input type="checkbox">放进「我的收藏」，以后再看</label>
-          </div>
-          <div class="modal-footer"><button class="btn btn-secondary">留着</button><button class="btn btn-danger">移出</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="avatar">
-    <div class="sec-head"><span class="sec-no">12</span><h2 class="h1">头像</h2><p>圆形、衬线首字；底色在沙、浅陶、浅橄榄里轮换。</p></div>
-    <div class="panel">
-      <div class="row" style="gap:var(--space-7)">
-        <div class="row" style="gap:var(--space-3)"><span class="avatar avatar-lg avatar-primary">苏</span><span class="avatar">林</span><span class="avatar avatar-sm avatar-accent">禾</span></div>
-        <div class="row" style="gap:var(--space-3)"><span class="avatar-group"><span class="avatar">苏</span><span class="avatar avatar-primary">宋</span><span class="avatar avatar-accent">叶</span><span class="avatar" style="font-family:var(--font-sans);font-size:var(--text-sm)">+9</span></span><span class="caption">12 位手艺人</span></div>
-        <div class="row" style="gap:var(--space-3)"><span class="avatar avatar-lg avatar-accent">苏</span><div><p class="h3">苏木</p><p class="caption">窑主 · 做陶第 14 年</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="empty">
-    <div class="sec-head"><span class="sec-no">13</span><h2 class="h1">空状态</h2><p>一幅小小的线条插画、一句温和的话、一个去处。</p></div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="empty">
-          <div class="empty-art"><svg viewBox="0 0 120 96" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="60" cy="86" rx="40" ry="5" fill="#F2EBE1" stroke="none"/><path d="M28 40h64l-7 42H35z" stroke="#2B201B" stroke-width="2"/><path d="M42 40c0-14 8-24 18-24s18 10 18 24" stroke="#2B201B" stroke-width="2"/><path d="M33 54h54M35 68h50" stroke="#CBB9A6" stroke-width="2"/><path d="M48 40v42M60 40v42M72 40v42" stroke="#CBB9A6" stroke-width="2"/><path d="M92 18c4 6 2 12-4 14M96 30c6 0 9 5 8 10" stroke="#626B33" stroke-width="2"/></svg></div>
-          <h3 class="empty-title">购物袋还是空的</h3>
-          <p class="empty-text">逛逛这周新出窑的器物，或者从收藏里挑一件。</p>
-          <div class="row" style="justify-content:center"><a class="btn" href="#cards">看看新品</a><a class="btn btn-ghost" href="#navs">我的收藏</a></div>
-        </div>
-      </div>
-      <div class="card card-quiet">
-        <div class="empty">
-          <div class="empty-art"><svg viewBox="0 0 120 96" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="60" cy="86" rx="34" ry="5" fill="#E9DCCB" stroke="none"/><path d="M50 30h20c-1 4-1.5 7-1.5 10 13 5 17 17 13 28-2 7-6 10-11 10H50c-5 0-9-3-11-10-4-11 0-23 13-28 0-3-.5-6-2-10z" stroke="#AE4F3B" stroke-width="2"/><path d="M42 58c12 4 24 4 36 0" stroke="#AE4F3B" stroke-width="2"/><path d="M82 22l6-6M86 30h8M36 22l-6-6" stroke="#CBB9A6" stroke-width="2"/></svg></div>
-          <h3 class="empty-title">这个系列还在窑里</h3>
-          <p class="empty-text">「赭石」系列 12 月 8 日开窑，留个提醒，出窑第一时间告诉你。</p>
-          <button class="btn btn-secondary">出窑提醒我</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="dark">
-    <div class="sec-head"><span class="sec-no">14</span><h2 class="h1">深色</h2><p>&lt;html data-theme="dark"&gt;：夜里的窑。深赭底、亮一点的陶土，组件不用改。</p></div>
-    <div class="dark-panel" data-theme="dark">
-      <article class="card">
-        <span class="card-media" aria-hidden="true"><svg><use href="#candle"/></svg></span>
-        <div class="row" style="justify-content:space-between"><h3 class="card-title">雪松香薰蜡烛</h3><span class="price"><small>¥</small>128</span></div>
-        <p class="card-meta">燃烧约 40 小时</p>
-        <div class="card-footer"><span class="tag tag-accent">大豆蜡</span><button class="btn btn-sm">加入购物袋</button></div>
-      </article>
-      <div style="display:grid;gap:var(--space-4);align-content:start">
-        <p class="overline">夜间阅读</p>
-        <p class="h1">睡前点一支，房间里有雪松和旧书的味道。</p>
-        <div class="alert alert-success"><svg><use href="#i-ok"/></svg><p class="alert-title">包裹已经出发</p><p class="alert-text">预计 11 月 9 日送到。</p></div>
-        <div class="row"><button class="btn">立即购买</button><button class="btn btn-secondary">收藏</button><label class="switch"><input type="checkbox" role="switch" checked>礼物模式</label></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="foot"><div class="wrap"><b>陶土 Terracotta</b><span>设计系统 1.0 · 2026 年 11 月 · CC0-1.0</span></div></footer>
+</div>
+</div></div>
+</details>
+<details class="catalog-item" id="pattern-2" name="patterns">
+<summary><b>选项与留言</b><span>选择配送、修改数量或补充礼物留言时使用。</span></summary>
+<div class="example-frame"><div class="example-body">
+<div class="grid-2" style="grid-template-columns:1.3fr 1fr;align-items:start">
+<div class="panel">
+<div class="form">
+<div class="field"><label class="label" for="spec-t1" inert="">收件人称呼</label><input class="input" id="spec-t1" inert="" value="宋小姐"/></div>
+<div class="field"><label class="label" for="spec-t2" inert="">配送城市</label><select class="select" id="spec-t2" inert=""><option>杭州</option><option>上海</option><option>成都</option></select></div>
+<div class="field"><label class="label" for="spec-t3" inert="">杯底刻字<span class="opt">选填</span></label><input class="input is-focus" id="spec-t3" inert="" value="给阿禾"/><p class="hint">最多 6 个字，刻在杯底，不能退换</p></div>
+<div class="field"><label class="label" for="spec-t4" inert="">优惠码</label><div class="input-group"><input aria-invalid="true" class="input" id="spec-t4" inert="" value="AUTUMN"/><button class="btn btn-secondary" inert="">使用</button></div><p class="hint is-error">这个优惠码 11 月 1 日已过期</p></div>
+<div class="field full"><label class="label" for="spec-t5" inert="">礼物卡片留言</label><textarea class="textarea" id="spec-t5" inert="">愿新的一年，每天都有一杯热茶。</textarea></div>
+<div class="field full">
+<span class="label">配送方式</span>
+<div class="grid-2" style="gap:var(--space-3)">
+<label class="choice" inert=""><input checked="" inert="" name="demo-ship" type="radio"/><span><b style="font-weight:500">普通快递</b><br/><span class="caption">3–5 天，满 299 包邮</span></span></label>
+<label class="choice" inert=""><input inert="" name="demo-ship" type="radio"/><span><b style="font-weight:500">门店自提</b><br/><span class="caption">工坊开放日可取</span></span></label>
+</div>
+</div>
+</div>
+</div>
+<div class="panel">
+<span class="label">包装</span>
+<div class="opts" style="margin:var(--space-3) 0 var(--space-5)">
+<label class="check" inert=""><input checked="" inert="" type="checkbox"/>亚麻布袋包装</label>
+<label class="check" inert=""><input checked="" inert="" type="checkbox"/>附手写卡片</label>
+<label class="check" inert=""><input inert="" type="checkbox"/>隐藏价格标签</label>
+<label class="check" inert=""><input disabled="" inert="" type="checkbox"/>木箱包装（这件不支持）</label>
+</div>
+<span class="label">釉色</span>
+<div class="opts" style="margin:var(--space-3) 0 var(--space-5)">
+<label class="radio" inert=""><input checked="" inert="" name="demo-glaze" type="radio"/>白釉</label>
+<label class="radio" inert=""><input inert="" name="demo-glaze" type="radio"/>赭石</label>
+<label class="radio" inert=""><input inert="" name="demo-glaze" type="radio"/>素烧</label>
+</div>
+<div class="opts" style="gap:var(--space-3)">
+<label class="switch" inert=""><input checked="" inert="" role="switch" type="checkbox"/>礼物模式</label>
+<label class="switch" inert=""><input inert="" role="switch" type="checkbox"/>到货前提醒我</label>
+</div>
+<div class="row" style="margin-top:var(--space-5);justify-content:space-between"><span class="label">数量</span><div class="stepper"><button aria-label="减一" disabled="" inert="">−</button><span>1</span><button aria-label="加一" inert="">+</button></div></div>
+</div>
+</div>
+</div></div>
+</details>
+<details class="catalog-item" id="pattern-3" name="patterns">
+<summary><b>订单清单</b><span>把每笔订单的件数、时间和金额放在同一行。</span></summary>
+<div class="example-frame"><div class="example-body">
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th>订单</th><th>商品</th><th>下单日期</th><th>状态</th><th class="num">金额</th><th></th></tr></thead>
+<tbody>
+<tr><td class="muted">TC-24117</td><td><div class="item"><span class="thumb"><img alt="" src="assets/object-gourd-bottle.webp"/></span><div><p>白釉葫芦瓶</p><p class="caption">白釉，×1</p></div></div></td><td>11 月 6 日</td><td><span class="tag tag-primary">运输中</span></td><td class="num">¥268.00</td><td class="num"><a class="btn btn-ghost btn-sm" href="#examples" inert="">查看</a></td></tr>
+<tr><td class="muted">TC-24093</td><td><div class="item"><div><p>燕麦釉马克杯</p><p class="caption">燕麦，×2</p></div></div></td><td>11 月 2 日</td><td><span class="tag tag-success">已签收</span></td><td class="num">¥196.00</td><td class="num"><a class="btn btn-ghost btn-sm" href="#examples" inert="">再买一次</a></td></tr>
+<tr><td class="muted">TC-23980</td><td><div class="item"><div><p>雪松香薰蜡烛</p><p class="caption">200 g，×1</p></div></div></td><td>10 月 27 日</td><td><span class="tag tag-warning">待发货</span></td><td class="num">¥128.00</td><td class="num"><a class="btn btn-ghost btn-sm" href="#examples" inert="">修改</a></td></tr>
+<tr><td class="muted">TC-23871</td><td><div class="item"><div><p>亚麻十字绣桌旗</p><p class="caption">40 × 180，×1</p></div></div></td><td>10 月 19 日</td><td><span class="tag tag-danger">已退款</span></td><td class="num muted">¥186.00</td><td class="num"><a class="btn btn-ghost btn-sm" href="#examples" inert="">详情</a></td></tr>
+</tbody>
+</table>
+<div class="table-foot"><span>共 12 笔订单</span><nav aria-label="分页" class="pagination"><a aria-label="上一页" href="#examples" inert=""><svg height="16" width="16"><use href="#spec-i-left"></use></svg></a><a aria-current="page" href="#examples" inert="">1</a><a href="#examples" inert="">2</a><a href="#examples" inert="">3</a><a aria-label="下一页" href="#examples" inert=""><svg height="16" width="16"><use href="#spec-i-right"></use></svg></a></nav></div>
+</div>
+</div></div>
+</details>
+<details class="catalog-item" id="pattern-4" name="patterns">
+<summary><b>订单导航</b><span>从分类进入商品，或从个人中心回查配送进度。</span></summary>
+<div class="example-frame"><div class="example-body">
+<div class="table-wrap" style="overflow:hidden">
+<div class="navbar">
+<a class="brand" href="#examples" inert=""><svg aria-hidden="true" height="26" viewBox="0 0 32 32" width="26"><circle cx="16" cy="16" fill="#AE4F3B" r="16"></circle><path d="M12 9h8c-.6 2-.8 3.4-.8 4.6 4.8 1.8 6.4 6.2 5.2 10.2-.8 2.4-2.4 3.4-4.2 3.4h-8.4c-1.8 0-3.4-1-4.2-3.4-1.2-4 .4-8.4 5.2-10.2 0-1.2-.2-2.6-.8-4.6z" fill="#F9F5EF"></path></svg>窑边小铺</a>
+<nav aria-label="主导航" class="links"><a aria-current="page" href="#examples" inert="">新品</a><a href="#examples" inert="">器物</a><a href="#examples" inert="">织物</a><a href="#examples" inert="">香与茶</a><a href="#examples" inert="">工坊</a></nav>
+<span class="spacer"></span>
+<a aria-label="搜索" class="btn btn-ghost btn-icon" href="#examples" inert="" style="text-decoration:none"><svg><use href="#spec-i-search"></use></svg></a>
+<a aria-label="我的" class="btn btn-ghost btn-icon" href="#examples" inert="" style="text-decoration:none"><svg><use href="#spec-i-user"></use></svg></a>
+<a class="btn btn-secondary btn-sm" href="#examples" inert=""><svg><use href="#spec-i-bag"></use></svg>购物袋<span class="badge">2</span></a>
+</div>
+<div style="padding:var(--space-5) var(--space-6) var(--space-6)">
+<nav aria-label="位置" class="breadcrumb"><a href="#examples" inert="">首页</a><span>/</span><a href="#examples" inert="">器物</a><span>/</span><span aria-current="page">白釉葫芦瓶</span></nav>
+<div class="tabs" role="tablist" style="margin-top:var(--space-4)">
+<a aria-selected="true" class="tab" href="#examples" inert="" role="tab">商品详情</a>
+<a class="tab" href="#examples" inert="" role="tab">工艺与保养</a>
+<a class="tab" href="#examples" inert="" role="tab">评价<span class="badge badge-muted">126</span></a>
+<a class="tab" href="#examples" inert="" role="tab">配送与退换</a>
+</div>
+<div class="row" style="margin-top:var(--space-5);justify-content:space-between">
+<div class="segmented" role="tablist"><a aria-selected="true" class="tab" href="#examples" inert="" role="tab">全部</a><a class="tab" href="#examples" inert="" role="tab">花器</a><a class="tab" href="#examples" inert="" role="tab">杯盘</a><a class="tab" href="#examples" inert="" role="tab">织物</a></div>
+<nav aria-label="分页" class="pagination"><a aria-label="上一页" href="#examples" inert=""><svg height="16" width="16"><use href="#spec-i-left"></use></svg></a><a href="#examples" inert="">1</a><a aria-current="page" href="#examples" inert="">2</a><a href="#examples" inert="">3</a><a aria-label="下一页" href="#examples" inert=""><svg height="16" width="16"><use href="#spec-i-right"></use></svg></a></nav>
+</div>
+</div>
+</div>
+<div class="grid-2" style="grid-template-columns:280px 1fr;margin-top:var(--space-5)">
+<div class="panel" style="padding:var(--space-4)">
+<nav aria-label="我的账户" class="nav">
+<a aria-current="page" class="nav-item" href="#examples" inert=""><svg><use href="#spec-i-box"></use></svg>我的订单<span class="badge">1</span></a>
+<a class="nav-item" href="#examples" inert=""><svg><use href="#spec-i-heart"></use></svg>收藏</a>
+<a class="nav-item" href="#examples" inert=""><svg><use href="#spec-i-pin"></use></svg>收货地址</a>
+<a class="nav-item" href="#examples" inert=""><svg><use href="#spec-i-gift"></use></svg>礼品卡</a>
+</nav>
+</div>
+<div class="panel">
+<div class="row" style="justify-content:space-between;margin-bottom:var(--space-4)">
+<div><p class="caption">订单 TC-24117，11 月 6 日</p><p class="h2" style="margin-top:4px">在路上了，后天到</p></div>
+<span class="tag tag-primary">运输中</span>
+</div>
+<div class="progress" style="margin-bottom:var(--space-3)"><i style="width:66%"></i></div>
+<div class="steps"><span class="done">已下单</span><span class="done">出窑打包</span><span class="now">运输中</span><span>签收</span></div>
+<div class="card-footer"><div class="item"><span class="thumb"><img alt="" src="assets/object-gourd-bottle.webp"/></span><div><p>白釉葫芦瓶</p><p class="caption">白釉，高 18 cm，×1</p></div></div><a class="btn btn-secondary btn-sm" href="#examples" inert="">物流详情</a></div>
+</div>
+</div>
+</div></div>
+</details>
+<details class="catalog-item" id="pattern-5" name="patterns">
+<summary><b>确认与提示</b><span>移出商品之前先确认，操作结束后再给结果。</span></summary>
+<div class="example-frame"><div class="example-body">
+<div class="stage">
+<div aria-hidden="true" class="ghost"><i></i><div><i style="width:40%"></i><i style="width:80%;height:28px"></i><i></i><i style="width:90%"></i><i style="width:60%"></i><i style="width:50%;height:44px;margin-top:16px;border-radius:10px"></i></div></div>
+<div class="modal-scrim">
+<div aria-labelledby="spec-m1" class="modal" role="dialog">
+<div class="modal-header"><h3 class="modal-title" id="spec-m1">把它移出购物袋？</h3><button aria-label="关闭" class="btn btn-ghost btn-icon btn-sm" inert="" style="text-decoration:none"><svg><use href="#spec-i-x"></use></svg></button></div>
+<div class="modal-body">
+<div class="item" style="margin-bottom:var(--space-4)"><span class="thumb"><img alt="" src="assets/object-gourd-bottle.webp"/></span><div><p>白釉葫芦瓶</p><p class="caption">限量 30 件，移出后不再为你保留</p></div></div>
+<label class="check" inert=""><input inert="" type="checkbox"/>放进「我的收藏」，以后再看</label>
+</div>
+<div class="modal-footer"><button class="btn btn-secondary" inert="">留着</button><button class="btn btn-danger" inert="">移出</button></div>
+</div>
+</div>
+</div>
+<div class="banner" style="border-radius:var(--radius-md);margin-bottom:var(--space-4)"><svg height="18" width="18"><use href="#spec-i-truck"></use></svg>立冬前下单，12 月 1 日前到家，满 299 包邮 <a href="#examples" inert="">看配送说明</a></div>
+<div class="grid-2" style="grid-template-columns:1.3fr 1fr;align-items:start">
+<div style="display:grid;gap:var(--space-3)">
+<div class="alert" role="status"><svg><use href="#spec-i-info"></use></svg><p class="alert-title">冬季窑 12 月 8 日开窑</p><p class="alert-text">现在预订的花器会在开窑后 3 天内发出。</p></div>
+<div class="alert alert-success" role="status"><svg><use href="#spec-i-ok"></use></svg><p class="alert-title">包裹已经出发</p><p class="alert-text">预计 11 月 9 日送到，签收前会再提醒你一次。</p></div>
+<div class="alert alert-warning" role="status"><svg><use href="#spec-i-warn"></use></svg><p class="alert-title">赭石釉只剩 3 件</p><p class="alert-text">手工烧制，这一窑卖完要等到明年春天。</p><a class="btn btn-secondary btn-sm alert-action" href="#examples" inert="">先留一件</a></div>
+<div class="alert alert-danger" role="alert"><svg><use href="#spec-i-err"></use></svg><p class="alert-title">地址不完整，暂时没法发货</p><p class="alert-text">补上门牌号，我们今天就能寄出。</p><a class="btn btn-secondary btn-sm alert-action" href="#examples" inert="">去补充</a></div>
+</div>
+<div class="toasts">
+<p class="caption">轻提示 <code class="v">.toast</code></p>
+<div class="toast" role="status"><svg><use href="#spec-i-ok"></use></svg>已加入购物袋<a class="btn btn-ghost btn-sm" href="#examples" inert="">去结算</a></div>
+<div class="toast" role="status"><svg><use href="#spec-i-heart"></use></svg>收进了「我的收藏」</div>
+<div class="toast toast-danger" role="alert"><svg><use href="#spec-i-err"></use></svg>网络有点慢，再试一次<a class="btn btn-ghost btn-sm" href="#examples" inert="">重试</a></div>
+</div>
+</div>
+</div></div>
+</details>
+<details class="catalog-item" id="pattern-6" name="patterns">
+<summary><b>空购物袋</b><span>没有商品或系列尚未开放时，告诉顾客可以去哪里。</span></summary>
+<div class="example-frame"><div class="example-body">
+<div class="grid-2">
+<div class="card">
+<div class="empty">
+<div class="empty-art"><svg aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 120 96"><ellipse cx="60" cy="86" fill="#F2EBE1" rx="40" ry="5" stroke="none"></ellipse><path d="M28 40h64l-7 42H35z" stroke="#2B201B" stroke-width="2"></path><path d="M42 40c0-14 8-24 18-24s18 10 18 24" stroke="#2B201B" stroke-width="2"></path><path d="M33 54h54M35 68h50" stroke="#CBB9A6" stroke-width="2"></path><path d="M48 40v42M60 40v42M72 40v42" stroke="#CBB9A6" stroke-width="2"></path><path d="M92 18c4 6 2 12-4 14M96 30c6 0 9 5 8 10" stroke="#626B33" stroke-width="2"></path></svg></div>
+<h3 class="empty-title">购物袋还是空的</h3>
+<p class="empty-text">逛逛这周新出窑的器物，或者从收藏里挑一件。</p>
+<div class="row" style="justify-content:center"><a class="btn" href="#examples" inert="">看看新品</a><a class="btn btn-ghost" href="#examples" inert="">我的收藏</a></div>
+</div>
+</div>
+<div class="card card-quiet">
+<div class="empty">
+<div class="empty-art"><svg aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 120 96"><ellipse cx="60" cy="86" fill="#E9DCCB" rx="34" ry="5" stroke="none"></ellipse><path d="M50 30h20c-1 4-1.5 7-1.5 10 13 5 17 17 13 28-2 7-6 10-11 10H50c-5 0-9-3-11-10-4-11 0-23 13-28 0-3-.5-6-2-10z" stroke="#AE4F3B" stroke-width="2"></path><path d="M42 58c12 4 24 4 36 0" stroke="#AE4F3B" stroke-width="2"></path><path d="M82 22l6-6M86 30h8M36 22l-6-6" stroke="#CBB9A6" stroke-width="2"></path></svg></div>
+<h3 class="empty-title">这个系列还在窑里</h3>
+<p class="empty-text">「赭石」系列 12 月 8 日开窑，留个提醒，出窑第一时间告诉你。</p>
+<button class="btn btn-secondary" inert="">出窑提醒我</button>
+</div>
+</div>
+</div>
+</div></div>
+</details>
+<details class="catalog-item" id="pattern-7" name="patterns">
+<summary><b>价格与口碑</b><span>比较价签、库存、评分与买家头像的排法。</span></summary>
+<div class="example-frame"><div class="example-body">
+<div class="grid-2">
+<div class="panel">
+<p class="sub">商品标签</p>
+<div class="row"><span class="tag tag-accent"><svg><use href="#spec-i-leaf"></use></svg>植物染</span><span class="tag tag-accent"><svg><use href="#spec-i-hand"></use></svg>手作</span><span class="tag tag-primary">新到</span><span class="tag tag-solid">限量</span><span class="tag">陶瓷</span><span class="tag tag-outline">高 18 cm</span></div>
+<p class="sub">订单状态</p>
+<div class="row"><span class="tag tag-warning">待发货</span><span class="tag tag-primary">运输中</span><span class="tag tag-success">已签收</span><span class="tag tag-danger">已退款</span></div>
+</div>
+<div class="panel">
+<p class="sub">角标、状态点、评分</p>
+<div class="row" style="gap:var(--space-6)">
+<span class="row" style="gap:var(--space-2)"><svg height="22" width="22"><use href="#spec-i-bag"></use></svg><span class="badge">2</span></span>
+<span class="row" style="gap:var(--space-2)">消息<span class="badge badge-muted">12</span></span>
+<span class="row" style="gap:var(--space-2)"><span class="dot dot-success"></span>有货</span>
+<span class="row" style="gap:var(--space-2)"><span class="dot dot-warning"></span>仅剩 3 件</span>
+<span class="row" style="gap:var(--space-2)"><span class="dot"></span>售罄</span>
+</div>
+<p class="sub">进度</p>
+<div style="display:grid;gap:var(--space-3)">
+<div><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="caption">冬季窑，已预订</span><span class="caption">64 / 80</span></div><div class="progress"><i style="width:80%"></i></div></div>
+<div class="row" style="gap:var(--space-3)"><span aria-label="4 星" class="rating"><svg><use href="#spec-i-star"></use></svg><svg><use href="#spec-i-star"></use></svg><svg><use href="#spec-i-star"></use></svg><svg><use href="#spec-i-star"></use></svg><svg class="off"><use href="#spec-i-star"></use></svg></span><span class="caption">4.8，126 条评价</span></div>
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="row" style="gap:var(--space-7)">
+<div class="row" style="gap:var(--space-3)"><span class="avatar avatar-lg avatar-primary">苏</span><span class="avatar">林</span><span class="avatar avatar-sm avatar-accent">禾</span></div>
+<div class="row" style="gap:var(--space-3)"><span class="avatar-group"><span class="avatar">苏</span><span class="avatar avatar-primary">宋</span><span class="avatar avatar-accent">叶</span><span class="avatar" style="font-family:var(--font-sans);font-size:var(--text-sm)">+9</span></span><span class="caption">12 位手艺人</span></div>
+<div class="row" style="gap:var(--space-3)"><span class="avatar avatar-lg avatar-accent">苏</span><div><p class="h3">苏木</p><p class="caption">窑主，做陶第 14 年</p></div></div>
+</div>
+</div>
+<div class="grid-2" style="grid-template-columns:1.1fr 1fr;align-items:start">
+<div class="panel">
+<p class="type-big">白釉<br/>花器</p>
+<p class="lead">葫芦瓶有两段圆腹，长颈瓶从细口过渡到宽肩。</p>
+<div class="pair">
+<div><b>器物 Vessel</b><span class="caption">--font-display，衬线 400</span></div>
+<div><b class="sans">器物 Vessel</b><span class="caption">--font-sans，无衬线 500</span></div>
+</div>
+</div>
+<div class="panel" style="padding-top:var(--space-3);padding-bottom:var(--space-3)">
+<div class="scale-row"><code>4xl，56 衬线</code><span class="display" style="font-size:var(--text-4xl)">秋日窑火</span></div>
+<div class="scale-row"><code>3xl，40 衬线</code><span class="h1">新品系列</span></div>
+<div class="scale-row"><code>2xl，28 衬线</code><span class="h2">工坊的故事</span></div>
+<div class="scale-row"><code>xl，22 衬线</code><span style="font:var(--weight-display) var(--text-xl)/1.3 var(--font-display)">价格 ¥168</span></div>
+<div class="scale-row"><code>lg，18 衬线 600</code><span class="h3">卡片标题</span></div>
+<div class="scale-row"><code>md，16 正文</code><span class="body">每一件都略有不同。</span></div>
+<div class="scale-row"><code>sm，14 说明</code><span class="caption">高 18 cm，口径 6 cm</span></div>
+<div class="scale-row"><code>xs，12 标签</code><span class="overline">本月新到</span></div>
+</div>
+</div>
+</div></div>
+</details>
+<details class="catalog-item" id="pattern-8" name="patterns">
+<summary><b>购买操作</b><span>对照主次按钮、焦点、禁用和等待状态。</span></summary>
+<div class="example-frame"><div class="example-body">
+<div class="panel">
+<div class="matrix">
+<span></span><span class="h">主 .btn</span><span class="h">次 .btn-secondary</span><span class="h">文字 .btn-ghost</span><span class="h">危险 .btn-danger</span>
+<span class="h">lg，52</span>
+<span><button class="btn btn-lg" inert="">立即购买</button></span>
+<span><button class="btn btn-secondary btn-lg" inert="">预约到店</button></span>
+<span><button class="btn btn-ghost btn-lg" inert="">阅读全文</button></span>
+<span><button class="btn btn-danger btn-lg" inert="">取消订单</button></span>
+<span class="h">md，44</span>
+<span><button class="btn" inert=""><svg><use href="#spec-i-bag"></use></svg>加入购物袋</button></span>
+<span><button class="btn btn-secondary" inert=""><svg><use href="#spec-i-heart"></use></svg>收藏</button></span>
+<span><button class="btn btn-ghost" inert="">查看工艺<svg><use href="#spec-i-arrow"></use></svg></button></span>
+<span><button class="btn btn-danger btn-secondary" inert="">移出购物袋</button></span>
+<span class="h">sm，36</span>
+<span><button class="btn btn-sm" inert="">选好了</button></span>
+<span><button class="btn btn-secondary btn-sm" inert="">换个颜色</button></span>
+<span><button class="btn btn-ghost btn-sm" inert="">尺寸说明</button></span>
+<span><button class="btn btn-danger btn-sm" inert="">删除</button></span>
+<span class="h">禁用</span>
+<span><button class="btn" disabled="" inert="">已售罄</button></span>
+<span><button class="btn btn-secondary" disabled="" inert="">预约已满</button></span>
+<span><button class="btn btn-ghost" disabled="" inert="">阅读全文</button></span>
+<span><button class="btn btn-danger" disabled="" inert="">取消订单</button></span>
+</div>
+<div class="row" style="margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid var(--color-line);gap:var(--space-4)">
+<span class="caption" style="width:96px">图标 / 状态</span>
+<button aria-label="收藏" class="btn btn-secondary btn-icon" inert=""><svg><use href="#spec-i-heart"></use></svg></button>
+<button aria-label="购物袋" class="btn btn-icon" inert=""><svg><use href="#spec-i-bag"></use></svg></button>
+<button class="btn is-hover" inert="">悬停</button>
+<button class="btn btn-secondary" inert="" style="box-shadow:var(--ring)">键盘焦点</button>
+<button class="btn btn-block" inert="" style="width:240px"><svg><use href="#spec-i-bag"></use></svg>结算，¥ 412</button>
+</div>
+</div>
+<div class="dark-panel" data-theme="dark">
+<article class="card">
+<span aria-hidden="true" aria-label="白釉长颈瓶" class="card-media"><img alt="" src="assets/object-white-bottle.webp"/></span>
+<div class="row" style="justify-content:space-between"><h3 class="card-title">白釉长颈瓶</h3><span class="price">¥218</span></div>
+<p class="card-meta">细颈，单只装</p>
+<div class="card-footer"><span class="tag tag-accent">大豆蜡</span><button class="btn btn-sm" inert="">加入购物袋</button></div>
+</article>
+<div style="display:grid;gap:var(--space-4);align-content:start">
+<p class="overline">夜间陈列</p>
+<p class="h1">深色底上的白釉长颈瓶。</p>
+<div class="alert alert-success"><svg><use href="#spec-i-ok"></use></svg><p class="alert-title">包裹已经出发</p><p class="alert-text">预计 11 月 9 日送到。</p></div>
+<div class="row"><button class="btn" inert="">立即购买</button><button class="btn btn-secondary" inert="">收藏</button><label class="switch" inert=""><input checked="" inert="" role="switch" type="checkbox"/>礼物模式</label></div>
+</div>
+</div>
+</div></div>
+</details>
+<a href="#top">回到页首 ↑</a></section>
 </body>
 </html>

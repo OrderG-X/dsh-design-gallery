@@ -1,0 +1,105 @@
+/* 楼下有人要：颜色从楼里来。门牌蓝、搪瓷白、灯光黄、红漆字 */
+:root{color-scheme:light;--blue:#1b549c;--deep:#0e2f5c;--white:#f7f8f6;--lamp:#f6b53a;--red:#8c1c15;--ink:#13233a;--stone:#cfccc5;
+--vw:min(100vw,430px);--p:calc(var(--vw)/390);--u:calc(var(--vw)/1080);--bar:66px}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#2b2f36;overflow:auto;-webkit-text-size-adjust:100%}
+body{position:relative;width:var(--vw);min-height:100vh;min-height:100svh;margin:0 auto;overflow-x:clip;font:15px/1.45 -apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+img,svg{display:block}a{color:inherit;text-decoration:none}ul{list-style:none}fieldset{border:0;min-width:0}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;margin:0}
+.stat{position:absolute;z-index:6;top:15px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 24px 0 28px;font-size:15px;font-weight:600;line-height:18px;pointer-events:none}.stat svg{fill:currentColor}
+.num{fill:currentColor;height:1em;width:auto}
+/* 焦点框：白、深、白三道，黄底蓝底白底都看得见 */
+:root{--ring:0 0 0 2px #fff,0 0 0 5px #10131a,0 0 0 7px #fff}
+a:focus-visible,summary:focus-visible,label:has(:focus-visible){outline:2px solid transparent;box-shadow:var(--ring)!important;z-index:3}
+/* 底栏：当前这屏是固定的一格，另两格跟着状态走 */
+.bar,nav{position:fixed;bottom:0;left:50%;width:var(--vw);height:var(--bar);transform:translateX(-50%)}
+.bar{z-index:8;background:var(--nav,var(--deep));color:var(--navt,#fff)}nav{z-index:9;color:var(--navt,#fff);pointer-events:none}nav a{pointer-events:auto}
+.n0,.n1,.n2{position:absolute;top:0;width:33.33%;height:52px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500}.n0{left:0}.n1{left:33.33%}.n2{left:66.66%}
+.bar span{font-weight:700}.bar span:before{content:"";position:absolute;top:0;width:44px;height:4px;background:currentColor}
+/* 条子 */
+.slip{width:100%;height:auto;overflow:visible;transform-origin:50% 0;transform:rotate(-4deg);filter:drop-shadow(0 1px 1px rgb(0 0 0/.35))}.pp{fill:#fbf6e6}.tp{fill:#d9b765;opacity:.92}.ink{fill:var(--red);stroke:var(--red);stroke-width:2.6}
+/* 门牌 */
+.plate{position:relative;flex:1;min-height:122px;padding:12px 14px;border-radius:8px;background:var(--blue);display:flex}
+.plate:before{content:"";position:absolute;inset:4px;border:1.5px solid #fff;border-radius:5px;pointer-events:none}
+.pl{flex:1;grid-template-columns:82px 1fr;grid-template-rows:auto 1fr;column-gap:8px;align-content:center}
+.pl .num{height:50px;margin:4px 0 0 2px}.pl .st{grid-column:1;display:flex;align-items:center;gap:6px;font-size:13px;margin:4px 0 0 2px}
+.st i{width:10px;height:10px;border:1.5px solid #fff}.st .lit{background:var(--lamp);border-color:var(--lamp)}
+.tx{grid-column:2;grid-row:1/3;align-self:center}.tx h2{font-size:19px;line-height:1.35}.tx p{font-size:14px;line-height:1.5}.tx .hl{color:#ffdc93;font-weight:600}
+/* 特写台 */
+.stage{position:relative;overflow:hidden}.stage .bg{width:100%;height:auto}
+.th,.hang,.tag{position:absolute;left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p))}
+.th{width:calc(var(--w)*var(--p));height:calc(var(--h)*var(--p))}.th img{position:relative;width:100%;height:100%}
+.th:before{content:"";position:absolute;left:3%;right:3%;bottom:calc(-5*var(--p));height:calc(13*var(--p));background:radial-gradient(closest-side,rgb(6 9 16/.7),rgb(6 9 16/.4) 55%,transparent)}
+.hang{width:calc(76*var(--p))}
+.who{position:absolute;right:16px;top:calc(50px);display:flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 4px;background:var(--white);color:var(--ink);font-size:14px;font-weight:600;border-radius:4px}
+.who span,.mine h1 span{display:flex;align-items:center;height:26px;padding:0 8px;background:var(--blue);color:#fff;border-radius:3px;font-size:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.three label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;border-radius:4px;font-size:15px;cursor:pointer}
+.t,.t1,.t2,.t3,.u1,.u2,.u3,.h,.chg summary{position:absolute;bottom:calc(var(--bar) + 12px);height:50px;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:17px;font-weight:700}
+.t,.t1,.t2,.t3{left:16px;right:16px;background:var(--blue);color:#fff}.h{width:calc(50% - 20px);font-size:16px}.h.l{left:16px}.h.r{right:16px}
+@keyframes drop{0%{transform:translateY(-26px) rotate(3deg);opacity:0}60%{transform:none;opacity:1}78%{transform:rotate(-2deg)}100%{transform:none}}
+.hang,.it>.sl{animation:drop .5s ease-out both;transform-origin:50% 0}
+@media (prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}@view-transition{navigation:none}}
+
+/* 没有脚本，约了谁家的东西、自己摆了什么都记在网址 # 里，每种状态一条底栏；接上真数据后只留一条。对不上当前状态的就藏起来 */
+nav{display:none}nav:target,body:not(:has(nav:target)) .d{display:block}
+body:not(:has(nav:is([id^="L1"],[id^="L2"],[id^="L3"]):target)) .h-L,
+body:not(:has(nav[id^="L1"]:target)) .h-L1,
+body:not(:has(nav[id^="L2"]:target)) .h-L2,
+body:not(:has(nav[id^="L3"]:target)) .h-L3,
+body:has(nav:is([id^="L1"],[id^="L2"],[id^="L3"]):target) .h-no-L,
+body.index:not(:has(nav:not([id^="0"],[id^="L"]):target)) .h-other-L,
+body.index:has(nav:not([id^="0"],[id^="L"]):target) .h-no-L,
+body.index:has(nav:not([id^="0"],[id^="L"]):target) .p-301 .lk,
+body:not(:has(nav:is([id^="B1"],[id^="B2"],[id^="B3"]):target)) .h-B,
+body:not(:has(nav[id^="B1"]:target)) .h-B1,
+body:not(:has(nav[id^="B2"]:target)) .h-B2,
+body:not(:has(nav[id^="B3"]:target)) .h-B3,
+body:has(nav:is([id^="B1"],[id^="B2"],[id^="B3"]):target) .h-no-B,
+body.index:not(:has(nav:not([id^="0"],[id^="B"]):target)) .h-other-B,
+body.index:has(nav:not([id^="0"],[id^="B"]):target) .h-no-B,
+body.index:has(nav:not([id^="0"],[id^="B"]):target) .p-603 .lk,
+body:not(:has(nav:is([id^="O1"],[id^="O2"],[id^="O3"]):target)) .h-O,
+body:not(:has(nav[id^="O1"]:target)) .h-O1,
+body:not(:has(nav[id^="O2"]:target)) .h-O2,
+body:not(:has(nav[id^="O3"]:target)) .h-O3,
+body:has(nav:is([id^="O1"],[id^="O2"],[id^="O3"]):target) .h-no-O,
+body.index:not(:has(nav:not([id^="0"],[id^="O"]):target)) .h-other-O,
+body.index:has(nav:not([id^="0"],[id^="O"]):target) .h-no-O,
+body.index:has(nav:not([id^="0"],[id^="O"]):target) .p-501 .lk,
+body:not(:has(nav:is([id^="K1"],[id^="K2"],[id^="K3"]):target)) .h-K,
+body:not(:has(nav[id^="K1"]:target)) .h-K1,
+body:not(:has(nav[id^="K2"]:target)) .h-K2,
+body:not(:has(nav[id^="K3"]:target)) .h-K3,
+body:has(nav:is([id^="K1"],[id^="K2"],[id^="K3"]):target) .h-no-K,
+body.index:not(:has(nav:not([id^="0"],[id^="K"]):target)) .h-other-K,
+body.index:has(nav:not([id^="0"],[id^="K"]):target) .h-no-K,
+body.index:has(nav:not([id^="0"],[id^="K"]):target) .p-502 .lk,
+body:not(:has(nav:is([id^="E1"],[id^="E2"],[id^="E3"]):target)) .h-E,
+body:not(:has(nav[id^="E1"]:target)) .h-E1,
+body:not(:has(nav[id^="E2"]:target)) .h-E2,
+body:not(:has(nav[id^="E3"]:target)) .h-E3,
+body:has(nav:is([id^="E1"],[id^="E2"],[id^="E3"]):target) .h-no-E,
+body.index:not(:has(nav:not([id^="0"],[id^="E"]):target)) .h-other-E,
+body.index:has(nav:not([id^="0"],[id^="E"]):target) .h-no-E,
+body.index:has(nav:not([id^="0"],[id^="E"]):target) .p-401 .lk,
+body:not(:has(nav:is([id^="P1"],[id^="P2"],[id^="P3"]):target)) .h-P,
+body:not(:has(nav[id^="P1"]:target)) .h-P1,
+body:not(:has(nav[id^="P2"]:target)) .h-P2,
+body:not(:has(nav[id^="P3"]:target)) .h-P3,
+body:has(nav:is([id^="P1"],[id^="P2"],[id^="P3"]):target) .h-no-P,
+body.index:not(:has(nav:not([id^="0"],[id^="P"]):target)) .h-other-P,
+body.index:has(nav:not([id^="0"],[id^="P"]):target) .h-no-P,
+body.index:has(nav:not([id^="0"],[id^="P"]):target) .p-203 .lk,
+body:not(:has(nav:not([id$="-000"]):target)) .g-any,
+body:has(nav:not([id$="-000"]):target) .g-0,
+body:not(:has(nav[id*="-t"]:target)) .g-t,
+body:not(:has(nav[id*="-f"]:target)) .g-f,
+body:not(:has(nav[id*="-g"]:target)) .g-g,
+body:not(:has(nav:is([id*="-t1"],[id*="-f1"],[id*="-g1"]):target)) .gc-1,
+body:not(:has(nav:is([id*="-t2"],[id*="-f2"],[id*="-g2"]):target)) .gc-2,
+body:not(:has(nav:is([id*="-t3"],[id*="-f3"],[id*="-g3"]):target)) .gc-3,
+body:not(:has(nav:not([id$="000"])[id$="1"]:target)) .gh-1,
+body:not(:has(nav:not([id$="000"])[id$="2"]:target)) .gh-2,
+body:not(:has(nav:not([id$="000"])[id$="3"]:target)) .gh-3{display:none!important}

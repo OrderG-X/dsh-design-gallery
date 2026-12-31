@@ -1,0 +1,62 @@
+/* 冰箱门：点一张小票，它从门上那个位置放大到面前 */
+.word { position: absolute; left: 3.6rem; top: 5.7rem; line-height: 0; } .word svg { width: 9.4rem; }
+.bit { transition: opacity .2s; }
+/* 小票拿到面前时，门上的东西都不接焦点 */
+body:has([id*="-r"]:target) .hit { visibility: hidden; }
+body:has([id$="-r1"]:target) .b-r1,
+body:has([id$="-r5"]:target) .b-r5,
+body:has([id$="-r4"]:target) .b-r4,
+body:has([id$="-r3"]:target) .b-r3,
+body:has([id$="-r6"]:target) .b-r6,
+body:has([id$="-r7"]:target) .b-r7 { opacity: 0; }
+.blank .pp { height: 11.6rem; padding: 0; display: grid; place-items: center; text-align: center; font-size: 1.5rem; line-height: 2.1rem; font-weight: 600; }
+.pull { position: absolute; left: 31.4rem; top: 23rem; width: 4.6rem; height: 21.4rem; display: flex; align-items: flex-end; justify-content: center; font-size: 1.4rem; line-height: 1.8rem; font-weight: 600; padding-bottom: .8rem; }
+.say { position: absolute; left: 3.5rem; right: 3.6rem; top: 61.2rem; }
+.say h2 { font-size: 1.9rem; line-height: 4.4rem; font-weight: 600; white-space: nowrap; }
+.say h2 b { font-size: 4.2rem; font-weight: 700; letter-spacing: -.02em; }
+.say p { font-size: 1.4rem; line-height: 2.1rem; margin-bottom: 1.1rem; }
+.say .go { height: 5rem; }
+.s-mine h2, .s-clear h2 { font-size: 3rem; }
+/* 拿到面前 */
+.big { position: absolute; inset: 0; z-index: 10; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .22s, visibility 0s .3s; }
+.shade { position: absolute; inset: 0; z-index: 9; background: rgb(27 15 4 / .66); visibility: hidden; opacity: 0; transition: opacity .22s, visibility 0s .22s; } .shade a { position: absolute; inset: 0; }
+body:has([id*="-r"]:target) .shade { visibility: visible; opacity: 1; transition: opacity .18s; }
+.slip { position: absolute; left: 4.25rem; top: 9.6rem; width: 29rem; transform-origin: 50% 0; transform: translate(var(--fx), var(--fy)) rotate(var(--fa)) scale(.31); transition: transform .32s cubic-bezier(.3,.75,.3,1); }
+#b-r1 .slip { --fx: -11.25rem; --fy: 0.60rem; --fa: -2deg; }
+#b-r5 .slip { --fx: -1.45rem; --fy: 1.90rem; --fa: 1.8deg; }
+#b-r4 .slip { --fx: 8.25rem; --fy: 0.40rem; --fa: -1deg; }
+#b-r3 .slip { --fx: -10.85rem; --fy: 17.30rem; --fa: 1.5deg; }
+#b-r2 .slip { --fx: -1.45rem; --fy: 19.80rem; --fa: -2.2deg; }
+#b-r6 .slip { --fx: 8.15rem; --fy: 20.60rem; --fa: -1.6deg; }
+#b-r7 .slip { --fx: -11.15rem; --fy: 34.20rem; --fa: -1.8deg; }
+body:has([id$="-r1"]:target) #b-r1,
+body:has([id$="-r5"]:target) #b-r5,
+body:has([id$="-r4"]:target) #b-r4,
+body:has([id$="-r3"]:target) #b-r3,
+body:has([id$="-r2"]:target) #b-r2,
+body:has([id$="-r6"]:target) #b-r6,
+body:has([id$="-r7"]:target) #b-r7 { visibility: visible; opacity: 1; transition: opacity .18s; }
+body:has([id$="-r1"]:target) #b-r1 .slip,
+body:has([id$="-r5"]:target) #b-r5 .slip,
+body:has([id$="-r4"]:target) #b-r4 .slip,
+body:has([id$="-r3"]:target) #b-r3 .slip,
+body:has([id$="-r2"]:target) #b-r2 .slip,
+body:has([id$="-r6"]:target) #b-r6 .slip,
+body:has([id$="-r7"]:target) #b-r7 .slip { transform: rotate(-.6deg); }
+.paper { position: relative; padding: 5.4rem 2.2rem 2.2rem; color: var(--print); font: 400 1.5rem/2.5rem var(--th); }
+.paper .on { position: absolute; left: 50%; top: -2.6rem; width: 11rem; margin-left: -5.5rem; } .paper .on.tomato { width: 8.4rem; margin-left: -4.2rem; top: -3.4rem; }
+.paper h2 { font: 600 1.9rem/3.4rem var(--th); text-align: center; } .paper .dt { font-size: 1.3rem; line-height: 2rem; text-align: center; margin-bottom: .8rem; }
+.paper dl { border-top: 1px dashed #8b867c; padding-top: .7rem; } .paper small { font-size: 1.3rem; }
+.paper .sum { border-top: 1px dashed #8b867c; margin-top: .7rem; padding-top: .7rem; line-height: 3.2rem; font-weight: 600; } .paper .sum dd { font-size: 1.9rem; }
+.pen { color: var(--pen); font-family: var(--cn); font-weight: 600; }
+.paper h3 { border-top: 1px dashed #8b867c; margin-top: .7rem; padding-top: .7rem; font-size: 1.5rem; font-weight: 600; }
+.paper li { display: grid; grid-template-columns: 3.4rem 3.6rem 1fr auto; align-items: center; height: 2.9rem; } .paper li .mag { width: 3rem; } .paper li .tomato { width: 2.5rem; margin-left: .25rem; }
+.paper li b { font-weight: 600; } .paper .no b, .paper .no span { font-weight: 400; } .no .mag { opacity: .38; }
+.paper .note { font-size: 1.3rem; line-height: 2rem; margin-top: .4rem; }
+.paper .me { font: 600 1.6rem/2.6rem var(--cn); color: var(--pen); margin-top: .5rem; } .me b { font-size: 2rem; border-bottom: 2px solid; }
+.put { pointer-events: auto; display: grid; place-items: center; height: 4.8rem; margin-top: 2.2rem; border-radius: .4rem; background: var(--cream); color: var(--ink); font-size: 1.7rem; font-weight: 600; }
+
+.torn .paper { margin: 0 -1.56rem; padding: 6.6rem 3.8rem 2rem; background: url(assets/half-a.webp) 0 0/100% 100%; }
+.torn .paper .on { top: -1rem; }
+.torn .paper.h1 { height: 31.3rem; } .torn .paper.h2 { height: 26.5rem; margin-top: -1rem; padding: 5rem 4rem 0; background-image: url(assets/half-b.webp); transform: translateX(.8rem) rotate(2.4deg); }
+.torn .paper.h2 p { font-family: var(--cn); line-height: 2.4rem; margin-bottom: .6rem; }
